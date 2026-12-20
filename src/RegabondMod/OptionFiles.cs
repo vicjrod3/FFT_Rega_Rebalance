@@ -30,6 +30,20 @@ public static class OptionFiles
     private const int Reequip = 480;
     private static readonly int[] MythrilMagicItems = { 22, 72, 88, 190 };
     private static readonly int[] ReplacedAbilities = { 413, 479 };
+    private const int FirstGenericJob = 74, LastGenericJob = 93;
+    private const int MonsterSpawnRow = 3;
+
+    /// <summary>JobData rows of monsters (94-159 and the variants at 169-173). 160-168 are unnamed human-type jobs.</summary>
+    private static bool IsMonsterJob(int id) => id is >= 94 and <= 159 or >= 169 and <= 173;
+
+    /// <summary>Copies Options\{option}\Regabond\{file} into place, or removes it to fall back to vanilla.</summary>
+    private static void SwapFile(string modDir, string file, string option, bool regabond, List<string> changed)
+    {
+        if (regabond)
+            CopyIfDifferent(Path.Combine(modDir, "Options", option, "Regabond", file), Path.Combine(modDir, file), changed);
+        else
+            DeleteIfPresent(Path.Combine(modDir, file), changed);
+    }
 
     /// <summary>Returns the files it changed (empty when everything already matched the settings).</summary>
     public static List<string> Apply(string modDir, Config config)
@@ -42,8 +56,11 @@ public static class OptionFiles
         else
             DeleteIfPresent(Path.Combine(modDir, StatusFile), changed);
 
-        string spellChoice = config.SpellPower == SpellPower.Times1_3 ? "x1.3" : "x1.0";
-        CopyIfDifferent(Path.Combine(modDir, "Options", "SpellPower", spellChoice, SpellFile), Path.Combine(modDir, SpellFile), changed);
+        string spellChoice = (config.SpellPower == SpellPower.Times1_3 ? "x1.3" : "x1.0") + "_" + config.SpellEconomy;
+        CopyIfDifferent(Path.Combine(modDir, "Options", "Spells", spellChoice, SpellFile), Path.Combine(modDir, SpellFile), changed);
+
+        SwapFile(modDir, Path.Combine(Nxd, "difficultylevel.nxd"), "Difficulty", config.Difficulty == RegabondOrVanilla.Regabond, changed);
+        SwapFile(modDir, Path.Combine(Tables, "MonsterJobCommandData.xml"), "Monsters", config.MonsterToughness == RegabondOrVanilla.Regabond, changed);
 
         foreach (string name in TextFiles)
         {
@@ -54,19 +71,56 @@ public static class OptionFiles
                 DeleteIfPresent(dst, changed);
         }
 
-        PatchTable(modDir, "SpawnData.xml", "Spawn", changed, config.HpScale == HpScale.Times1_0 ? null : t =>
+        bool vanillaMonsters = config.MonsterToughness == RegabondOrVanilla.Vanilla;
+        bool vanillaPacing = config.CombatPacing == RegabondOrVanilla.Vanilla;
+
+        PatchTable(modDir, "SpawnData.xml", "Spawn", changed, config.HpScale == HpScale.Times1_0 && !vanillaMonsters ? null : t =>
         {
-            double scale = config.HpScale switch { HpScale.Times1_3 => 1.3, HpScale.Times1_5 => 1.5, _ => 2.0 };
-            for (int id = 0; id < BaseHp.Length; id++)
-                t.Set(id, "HP", (int)Math.Round(BaseHp[id] * scale, MidpointRounding.AwayFromZero));
+            if (config.HpScale != HpScale.Times1_0)
+            {
+                double scale = config.HpScale switch { HpScale.Times1_3 => 1.3, HpScale.Times1_5 => 1.5, _ => 2.0 };
+                for (int id = 0; id < BaseHp.Length; id++)
+                    t.Set(id, "HP", (int)Math.Round(BaseHp[id] * scale, MidpointRounding.AwayFromZero));
+            }
+            if (vanillaMonsters)
+                t.Remove(MonsterSpawnRow, "MP");
         });
 
-        PatchTable(modDir, "JobData.xml", "Job", changed, config.SquireReequip == OnOff.On ? null : t =>
+        bool editJobs = config.SquireReequip == OnOff.Off || config.GenericInnates == OnOff.Off || vanillaPacing || vanillaMonsters;
+        PatchTable(modDir, "JobData.xml", "Job", changed, !editJobs ? null : t =>
         {
-            foreach (int id in ReequipJobs)
-                for (int slot = 1; slot <= 4; slot++)
-                    if (t.Get(id, $"InnateAbilityId{slot}") == Reequip.ToString(CultureInfo.InvariantCulture))
+            if (config.SquireReequip == OnOff.Off)
+                foreach (int id in ReequipJobs)
+                    for (int slot = 1; slot <= 4; slot++)
+                        if (t.Get(id, $"InnateAbilityId{slot}") == Reequip.ToString(CultureInfo.InvariantCulture))
+                            t.Remove(id, $"InnateAbilityId{slot}");
+            if (config.GenericInnates == OnOff.Off)
+                for (int id = FirstGenericJob; id <= LastGenericJob; id++)
+                    for (int slot = 1; slot <= 4; slot++)
                         t.Remove(id, $"InnateAbilityId{slot}");
+            foreach (int id in t.Ids())
+            {
+                if (IsMonsterJob(id))
+                {
+                    if (vanillaMonsters)
+                        t.RemoveAllFields(id);
+                }
+                else if (vanillaPacing)
+                {
+                    t.Remove(id, "HPMultiplier");
+                    t.Remove(id, "HPGrowth");
+                    t.Remove(id, "CharacterEvasion");
+                }
+            }
+        });
+
+        PatchTable(modDir, "ItemWeaponData.xml", "ItemWeapon", changed, !vanillaPacing ? null : t =>
+        {
+            foreach (int id in t.Ids())
+            {
+                t.Remove(id, "Power");
+                t.Remove(id, "Evasion");
+            }
         });
 
         PatchTable(modDir, "ItemData.xml", "Item", changed, config.MythrilMagic == OnOff.On ? null : t =>
@@ -75,9 +129,10 @@ public static class OptionFiles
                 t.Remove(id, "EquipBonusId");
         });
 
-        PatchTable(modDir, "AbilityData.xml", "Ability", changed, config.ReplacedAbilityJp == JpCostOwner.Regabond ? null : t =>
+        bool vanillaJp = config.JpCosts == RegabondOrVanilla.Vanilla;
+        PatchTable(modDir, "AbilityData.xml", "Ability", changed, config.ReplacedAbilityJp == JpCostOwner.Regabond && !vanillaJp ? null : t =>
         {
-            foreach (int id in ReplacedAbilities)
+            foreach (int id in vanillaJp ? t.Ids() : ReplacedAbilities.ToList())
                 t.Remove(id, "JPCost");
         });
 
@@ -117,6 +172,18 @@ public static class OptionFiles
             .FirstOrDefault(r => (string?)r.Element("Id") == id.ToString(CultureInfo.InvariantCulture));
 
         public string? Get(int id, string field) => (string?)Row(id)?.Element(field);
+
+        public List<int> Ids() => doc.Root?.Element("Entries")?.Elements(rowTag)
+            .Select(r => int.Parse((string)r.Element("Id")!, CultureInfo.InvariantCulture)).ToList() ?? new();
+
+        /// <summary>Leaves only the Id, so the row inherits every value.</summary>
+        public void RemoveAllFields(int id)
+        {
+            var row = Row(id);
+            if (row == null) return;
+            foreach (var el in row.Elements().Where(e => e.Name != "Id").ToList())
+                Remove(id, el.Name.LocalName);
+        }
 
         public void Set(int id, string field, int value)
         {
