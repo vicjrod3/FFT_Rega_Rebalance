@@ -53,3 +53,37 @@ per stage. It reproduces the 12 exactly: Lv11 Mediator PA 3 × WP 4.
   get the same treatment.
 - **Model vs play:** the model gives 24–28 per monster hit at Lv10, against 30–40 seen at Lv11. Level, Brave and
   variance account for the gap.
+
+## Variant B: human job HP multipliers ×1.6 instead of base HP
+
+- Base HP stays at 30. Every human/unique job's HP multiplier is ×1.6.
+- It's live: one value per job row, and it works on existing units too.
+- Monsters keep the base HP 35 → 45 change; several monster multipliers are already 170–190.
+
+| Lv | Average hit | Hits to kill: enemy Knight / Skeleton / Bomb | Skeleton / Bomb hit | Party HP: Knight / Mediator | Monster hits to KO: Knight / Mediator |
+|---|---|---|---|---|---|
+| 10 | 22 | 4.1 / 5.1 / 4.0 | 8 / 15 | 92 / 67 | 8.0 / 5.8 |
+| 25 | 34 | 4.6 / 6.4 / 4.9 | 24 / 24 | 158 / 115 | 6.6 / 4.8 |
+| 45 | 61 | 4.0 / 5.8 / 4.4 | 40 / 54 | 246 / 179 | 5.2 / 3.8 |
+
+This is within about 4% of the base-50 proposal at every level: ×1.6 vs ×1.67.
+
+**255 cap:** 13 of 103 human/unique rows go over and would be clamped. All of them are story/boss jobs, and generic jobs
+are unaffected.
+
+| Row | Job | Multiplier now | At ×1.6 | Effective after the cap |
+|---|---|---|---|---|
+| 8, 9 | Ark Knight, Rune Knight | 170 | 272 | ×1.50 |
+| 13 | Sword Saint (Orlandeau) | 160 | 256 | ×1.59 |
+| 16 | Celebrant | 160 | 256 | ×1.59 |
+| 27 | Ark Knight | 190 | 304 | ×1.34 |
+| 36, 45, 51 | story jobs | 160–170 | 256–272 | ×1.50–1.59 |
+| 40 | White Knight | 200 | 320 | ×1.27 |
+| 164, 165, 167, 168 | unnamed human-type jobs | 160–190 | 256–304 | ×1.34–1.59 |
+
+**Trade-offs vs base 50:**
+- **Pro:** live; base stats untouched.
+- **Con:** the boss knights above get relatively less HP than everyone else (×1.27–1.59). If that matters, their HP
+  growth can be lowered to compensate (growth is also live).
+- **HP scale option:** with variant B, it moves to the job multipliers for humans too. ×1.3 on top of ×1.6 = ×2.08,
+  which clamps many more rows. Practical limit: offer ×1.0/×1.2/×1.3, or keep the option's extra on base HP.

@@ -29,9 +29,16 @@ def stat(base, growth, mult, level):
     return raw * mult // 1638400
 
 
+HP_SCALE = {'human': 1.0}
+MONSTER = set(range(94, 160)) | set(range(169, 174))
+
+
 def unit(job, level, base, mon_pa_scale=1.0):
+    hpm = jv(job, 'HPMultiplier')
+    if job not in MONSTER:
+        hpm = min(255, round(hpm * HP_SCALE['human']))
     return {
-        'HP': stat(base['HP'], jv(job, 'HPGrowth'), jv(job, 'HPMultiplier'), level),
+        'HP': stat(base['HP'], jv(job, 'HPGrowth'), hpm, level),
         'PA': stat(base['PA'], jv(job, 'PAGrowth'), round(jv(job, 'PAMultiplier') * mon_pa_scale), level),
         'SP': stat(base['SP'], jv(job, 'SpeedGrowth'), jv(job, 'SpeedMultiplier'), level),
     }
@@ -75,3 +82,12 @@ def scenario(name, human_hp, monster_hp, wp_bonus, mon_pa):
 
 scenario('Current 2.4.2', 30, 35, (0, 0, 0), 1.0)
 scenario('Proposal: human HP 30->50, monster HP 35->45, bows/crossbows +1 WP, monster PA x0.7', 50, 45, (0, 1, 1), 0.7)
+
+HP_SCALE['human'] = 1.6
+scenario('Variant B: human job HP multipliers x1.6 (base HP stays 30), monster HP 35->45, bows/crossbows +1 WP, '
+         'monster PA x0.7', 30, 45, (0, 1, 1), 0.7)
+rows = sorted(i for i in vj if i not in MONSTER)
+over = [(i, jv(i, 'HPMultiplier'), round(jv(i, 'HPMultiplier') * 1.6)) for i in rows if jv(i, 'HPMultiplier') * 1.6 > 255]
+print('Human/unique job rows:', len(rows), '| over 255 at x1.6 (clamped):', len(over))
+for i, a, b in over:
+    print(f'  row {i}: {a} -> {b}, clamped to 255 ({255 / a:.2f}x)')
