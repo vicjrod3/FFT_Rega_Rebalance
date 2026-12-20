@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Regabond: status durations (Counter only). Timed statuses tick on the game clock; Doom counts the target's turns. -->
+<StatusEffectTable>
+  <Version>1</Version>
+  <Entries>
+    <StatusEffect>
+      <Id>24</Id> <!-- Poison: vanilla 36 -->
+      <Counter>63</Counter>
+    </StatusEffect>
+    <StatusEffect>
+      <Id>25</Id> <!-- Regen: vanilla 36 -->
+      <Counter>32</Counter>
+    </StatusEffect>
+    <StatusEffect>
+      <Id>28</Id> <!-- Haste: vanilla 32 -->
+      <Counter>28</Counter>
+    </StatusEffect>
+    <StatusEffect>
+      <Id>29</Id> <!-- Slow: vanilla 24 -->
+      <Counter>36</Counter>
+    </StatusEffect>
+    <StatusEffect>
+      <Id>35</Id> <!-- Sleep: vanilla 60 -->
+      <Counter>48</Counter>
+    </StatusEffect>
+    <StatusEffect>
+      <Id>36</Id> <!-- Immobilize: vanilla 24 -->
+      <Counter>32</Counter>
+    </StatusEffect>
+    <StatusEffect>
+      <Id>37</Id> <!-- Disable: vanilla 24 -->
+      <Counter>32</Counter>
+    </StatusEffect>
+    <StatusEffect>
+      <Id>38</Id> <!-- Reflect: vanilla 32 -->
+      <Counter>24</Counter>
+    </StatusEffect>
+    <StatusEffect>
+      <Id>39</Id> <!-- Doom: vanilla 3 -->
+      <Counter>4</Counter>
+    </StatusEffect>
+  </Entries>
+</StatusEffectTable>

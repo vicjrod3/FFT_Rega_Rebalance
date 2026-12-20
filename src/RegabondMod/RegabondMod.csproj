@@ -17,9 +17,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Both are provided at runtime by Reloaded-II and the FFTIVC mod loader: compile against them only. -->
+    <!-- Provided at runtime by Reloaded-II: compile against it only. -->
     <PackageReference Include="Reloaded.Mod.Interfaces" Version="2.4.0" ExcludeAssets="runtime" />
-    <PackageReference Include="fftivc.utility.modloader.Interfaces" Version="1.6.1" ExcludeAssets="runtime" />
   </ItemGroup>
 
 </Project>
