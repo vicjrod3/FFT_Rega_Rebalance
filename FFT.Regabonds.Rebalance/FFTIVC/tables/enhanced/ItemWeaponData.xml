@@ -61,24 +61,24 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>7</Id> <!-- Orichalcum Dirk -->
-      <Power>7</Power>
+      <Power>6</Power>
       <Evasion>15</Evasion>
       <OptionsAbilityId>14</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>8</Id> <!-- Assassin's Dagger -->
-      <Power>7</Power>
+      <Power>6</Power>
       <Evasion>15</Evasion>
     </ItemWeapon>
     <ItemWeapon>
       <Id>9</Id> <!-- Air Knife -->
-      <Power>8</Power>
+      <Power>6</Power>
       <Evasion>15</Evasion>
       <OptionsAbilityId>18</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>10</Id> <!-- Zwill Straightblade -->
-      <Power>8</Power>
+      <Power>7</Power>
       <Evasion>15</Evasion>
     </ItemWeapon>
     <ItemWeapon>

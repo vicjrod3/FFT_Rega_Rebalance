@@ -24,6 +24,10 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
   <Version>1</Version>
   <Entries>
     <Item>
+      <Id>1</Id> <!-- Dagger: +1 Speed (Regabond 2.4.6) -->
+      <EquipBonusId>79</EquipBonusId>
+    </Item>
+    <Item>
       <Id>9</Id> <!-- Air Knife -->
       <EquipBonusId>33</EquipBonusId>
     </Item>
