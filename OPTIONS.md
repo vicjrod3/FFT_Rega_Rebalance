@@ -1089,7 +1089,14 @@ Damage is roughly power × MA, so Times1_3 is about +30% magic damage.
 - Guests and your own units never change; gear and abilities are untouched.
 - Files: `fftpack/battle_entd1-4_ent.bin` and `event_btlevt_bin_entrydata_add_ent.bin`, written at start-up from the
   vanilla copies in `Options/Encounters/Vanilla`. At Vanilla they're removed.
-- Conflicts with mods that replace the same files (Ivalice ReMixed, Antidote).
+- Fixed-level story enemies get +N on their fixed level, so they still don't track the party. Only the
+  party-relative ones follow your level.
+- **Conflicts:**
+  - When any of these options is on, Regabond writes the five encounter files whole, from vanilla copies. That
+    **overrides other mods' encounter changes** (Ivalice ReMixed and Antidote replace these files).
+  - WotL Restoration 3.1.0 doesn't ship them, so it isn't affected.
+  - Regenerating from whatever other mods load would need the DLL to read their files in load order. Possible later,
+    but not built.
 - Not yet tested in game. Details: `research/encounters.md`.
 
 ## Already the case, so no option

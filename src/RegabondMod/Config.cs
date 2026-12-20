@@ -142,15 +142,18 @@ public class Config : Configurable<Config>
     [DisplayName("Story enemy level (experimental)")]
     [Description("Vanilla (default): story and side battle enemies keep the game's levels. Plus2/4/6: every enemy unit is " +
                  "2/4/6 levels higher - fixed levels (most story battles, e.g. Lenalian Plateau 5-8, Fort Besselat 35-39) and " +
-                 "party-relative ones alike (max 99). Guests and your own units are never touched. Includes WotL's added " +
-                 "battles. Untested in game. Files: battle_entd1-4, entrydata_add_ent.")]
+                 "party-relative ones alike (max 99). Fixed-level enemies get +N on their fixed level, so they still don't track " +
+                 "the party. Guests and your own units are never touched. Includes WotL's added battles. When on, this " +
+                 "replaces the encounter files whole and overrides other mods' encounter changes (e.g. Ivalice ReMixed, " +
+                 "Antidote); WotL Restoration doesn't change them. Untested in game. Files: battle_entd1-4, entrydata_add_ent.")]
     [DefaultValue(EnemyLevel.Vanilla)]
     public EnemyLevel StoryEnemyLevel { get; set; } = EnemyLevel.Vanilla;
 
     [Category("Encounters")]
     [DisplayName("Random battle enemy level (experimental)")]
     [Description("Vanilla (default): random battle enemies (and Deep Dungeon floors) are at the party's level. " +
-                 "Plus2/4/6: party level + 2/4/6. Untested in game. Files: battle_entd1-2.")]
+                 "Plus2/4/6: party level + 2/4/6. When on, overrides other mods' encounter changes (see Story enemy level). " +
+                 "Untested in game. Files: battle_entd1-2.")]
     [DefaultValue(EnemyLevel.Vanilla)]
     public EnemyLevel RandomEnemyLevel { get; set; } = EnemyLevel.Vanilla;
 
