@@ -76,7 +76,7 @@ Written down from Victor's description on 2026-12-19, so every later change can 
 - **Rampart**: Knight zone of control. It writes Knight's InnateAbilityId1 (481), so Regabond keeps Knight's Parry in
   InnateAbilityId2 and leaves slot 1 unset. Load below Regabond.
 - **Pincer Attack** (on hold): tested 2026-12-20, it works alone but logs "DISABLED (code mismatch)" when a mod loading
-  before it patches the battle code - almost certainly WotL Restoration (Shared JP ruled out). While disabled it still
+  before it patches the battle code - confirmed to be WotL Restoration 3.1.0 (modloader + WotL + Pincer test). While disabled it still
   renames Evasive Stance, so leave it unticked. If its author adds WotL support: it writes Squire's InnateAbilityId1 (479),
   so Regabond keeps Squire's Reequip in InnateAbilityId2.
 - **Overwatch**: replaces Aim +20 (413) with a readied attack; its JP cost 900 overrides Regabond's 480 when loaded below.
