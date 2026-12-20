@@ -1,15 +1,35 @@
+using System.Globalization;
+using System.Text;
+using System.Xml.Linq;
+
 namespace FFT.Regabonds.Rebalance;
 
 /// <summary>
 /// Puts the files for the chosen settings into the mod's own FFTIVC folder, where the FFTIVC mod loader reads them
-/// like any other mod file. The alternatives are kept under Options\. The mod's FFTIVC folder ships with the defaults,
-/// so the mod works as designed even without this code.
+/// like any other mod file. Alternatives and unmodified originals are kept under Options\. The mod's FFTIVC folder
+/// ships with the defaults, so the mod works as designed even without this code.
+///
+/// Whole-file options copy or delete a file. Table options start from Options\Base\ (the shipped table) and change
+/// single fields of single rows, so several options can share one table; with every option of a table at its
+/// default the base file is copied byte for byte.
+///
 /// Runs when settings are saved on the Configure Mod page, and again at game start in case an update reset the files.
 /// </summary>
 public static class OptionFiles
 {
-    private static readonly string StatusFile = Path.Combine("FFTIVC", "tables", "enhanced", "StatusEffectData.xml");
-    private static readonly string SpellFile = Path.Combine("FFTIVC", "data", "enhanced", "nxd", "overrideabilityactiondata.nxd");
+    private static readonly string Tables = Path.Combine("FFTIVC", "tables", "enhanced");
+    private static readonly string Nxd = Path.Combine("FFTIVC", "data", "enhanced", "nxd");
+    private static readonly string StatusFile = Path.Combine(Tables, "StatusEffectData.xml");
+    private static readonly string SpellFile = Path.Combine(Nxd, "overrideabilityactiondata.nxd");
+    private static readonly string[] TextFiles = { "ability.en.nxd", "item.en.nxd", "jobcommand.en.nxd" };
+
+    /// <summary>Starting HP of SpawnData rows 0-3 (male, female, Ramza, monster) in the shipped mod.</summary>
+    private static readonly int[] BaseHp = { 30, 30, 30, 35 };
+
+    private static readonly int[] ReequipJobs = { 1, 2, 3, 4, 7, 74 };
+    private const int Reequip = 480;
+    private static readonly int[] MythrilMagicItems = { 22, 72, 88, 190 };
+    private static readonly int[] ReplacedAbilities = { 413, 479 };
 
     /// <summary>Returns the files it changed (empty when everything already matched the settings).</summary>
     public static List<string> Apply(string modDir, Config config)
@@ -25,17 +45,124 @@ public static class OptionFiles
         string spellChoice = config.SpellPower == SpellPower.Times1_3 ? "x1.3" : "x1.0";
         CopyIfDifferent(Path.Combine(modDir, "Options", "SpellPower", spellChoice, SpellFile), Path.Combine(modDir, SpellFile), changed);
 
+        foreach (string name in TextFiles)
+        {
+            string dst = Path.Combine(modDir, Nxd, name);
+            if (config.Text == TextChoice.Regabond)
+                CopyIfDifferent(Path.Combine(modDir, "Options", "Text", "Regabond", Nxd, name), dst, changed);
+            else
+                DeleteIfPresent(dst, changed);
+        }
+
+        PatchTable(modDir, "SpawnData.xml", "Spawn", changed, config.HpScale == HpScale.Times1_0 ? null : t =>
+        {
+            double scale = config.HpScale switch { HpScale.Times1_3 => 1.3, HpScale.Times1_5 => 1.5, _ => 2.0 };
+            for (int id = 0; id < BaseHp.Length; id++)
+                t.Set(id, "HP", (int)Math.Round(BaseHp[id] * scale, MidpointRounding.AwayFromZero));
+        });
+
+        PatchTable(modDir, "JobData.xml", "Job", changed, config.SquireReequip == OnOff.On ? null : t =>
+        {
+            foreach (int id in ReequipJobs)
+                for (int slot = 1; slot <= 4; slot++)
+                    if (t.Get(id, $"InnateAbilityId{slot}") == Reequip.ToString(CultureInfo.InvariantCulture))
+                        t.Remove(id, $"InnateAbilityId{slot}");
+        });
+
+        PatchTable(modDir, "ItemData.xml", "Item", changed, config.MythrilMagic == OnOff.On ? null : t =>
+        {
+            foreach (int id in MythrilMagicItems)
+                t.Remove(id, "EquipBonusId");
+        });
+
+        PatchTable(modDir, "AbilityData.xml", "Ability", changed, config.ReplacedAbilityJp == JpCostOwner.Regabond ? null : t =>
+        {
+            foreach (int id in ReplacedAbilities)
+                t.Remove(id, "JPCost");
+        });
+
         return changed;
+    }
+
+    /// <summary>Writes FFTIVC\tables\enhanced\{file}: the base table as is when <paramref name="edit"/> is null, else edited.</summary>
+    private static void PatchTable(string modDir, string file, string rowTag, List<string> changed, Action<Table>? edit)
+    {
+        string src = Path.Combine(modDir, "Options", "Base", Tables, file);
+        string dst = Path.Combine(modDir, Tables, file);
+        if (edit == null)
+        {
+            CopyIfDifferent(src, dst, changed);
+            return;
+        }
+        if (!File.Exists(src))
+            throw new FileNotFoundException("Option file missing", src);
+
+        byte[] original = File.ReadAllBytes(src);
+        string text = new UTF8Encoding(false).GetString(original).TrimStart('\uFEFF');
+        var doc = XDocument.Parse(text, LoadOptions.PreserveWhitespace);
+        edit(new Table(doc, rowTag));
+        // Keep the base file's BOM, declaration and line endings so only the edited lines differ.
+        // (ToString writes Windows line breaks; the whitespace after the declaration is kept as a document node.)
+        string output = (doc.Declaration?.ToString() ?? "") + doc.ToString(SaveOptions.DisableFormatting).Replace("\r\n", "\n");
+        if (text.Contains("\r\n"))
+            output = output.Replace("\n", "\r\n");
+        bool bom = original.Length >= 3 && original[0] == 0xEF && original[1] == 0xBB && original[2] == 0xBF;
+        WriteIfDifferent(dst, new UTF8Encoding(bom).GetPreamble().Concat(new UTF8Encoding(false).GetBytes(output)).ToArray(), changed);
+    }
+
+    /// <summary>Field access on the rows of one modloader table XML (Entries/&lt;rowTag&gt; with an Id child).</summary>
+    private sealed class Table(XDocument doc, string rowTag)
+    {
+        private XElement? Row(int id) => doc.Root?.Element("Entries")?.Elements(rowTag)
+            .FirstOrDefault(r => (string?)r.Element("Id") == id.ToString(CultureInfo.InvariantCulture));
+
+        public string? Get(int id, string field) => (string?)Row(id)?.Element(field);
+
+        public void Set(int id, string field, int value)
+        {
+            string text = value.ToString(CultureInfo.InvariantCulture);
+            var row = Row(id);
+            if (row == null)
+            {
+                var entries = doc.Root!.Element("Entries")!;
+                entries.Add(new XText("  "), new XElement(rowTag,
+                    new XText("\n      "), new XElement("Id", id),
+                    new XText("\n      "), new XElement(field, text),
+                    new XText("\n    ")), new XText("\n  "));
+                return;
+            }
+            var el = row.Element(field);
+            if (el != null) { el.Value = text; return; }
+            var idEl = row.Element("Id")!;
+            // Keep the Id line's trailing comment on the Id line.
+            XNode after = idEl.NextNode is XText t && !t.Value.Contains('\n') && t.NextNode is XComment c ? c : idEl;
+            after.AddAfterSelf(new XText("\n      "), new XElement(field, text));
+        }
+
+        public void Remove(int id, string field)
+        {
+            var el = Row(id)?.Element(field);
+            if (el == null) return;
+            // Drop the element with its line: the indentation before it and a comment on the same line.
+            if (el.NextNode is XText t && !t.Value.Contains('\n') && t.NextNode is XComment c) { c.Remove(); t.Remove(); }
+            if (el.PreviousNode is XText ws && string.IsNullOrWhiteSpace(ws.Value)) ws.Remove();
+            el.Remove();
+        }
     }
 
     private static void CopyIfDifferent(string src, string dst, List<string> changed)
     {
         if (!File.Exists(src))
             throw new FileNotFoundException("Option file missing", src);
-        if (File.Exists(dst) && File.ReadAllBytes(src).AsSpan().SequenceEqual(File.ReadAllBytes(dst)))
+        WriteIfDifferent(dst, File.ReadAllBytes(src), changed);
+    }
+
+    private static void WriteIfDifferent(string dst, byte[] bytes, List<string> changed)
+    {
+        if (File.Exists(dst) && bytes.AsSpan().SequenceEqual(File.ReadAllBytes(dst)))
             return;
         Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
-        File.Copy(src, dst, true);
+        File.WriteAllBytes(dst, bytes);
         changed.Add(dst);
     }
 

@@ -17,7 +17,9 @@ public class Mod : IMod
         var logger = (ILogger)loader.GetLogger();
         string modDir = loader.GetDirectoryForModId(modConfig.ModId);
         var config = Config.FromFile(Path.Combine(loader.GetModConfigDirectory(modConfig.ModId), "Config.json"), "Regabond's Rebalance");
-        string summary = $"status durations {config.StatusDurations}, spell power {(config.SpellPower == SpellPower.Times1_3 ? "x1.3" : "x1.0")}";
+        string summary = $"status durations {config.StatusDurations}, HP scale {config.HpScale}, spell power {config.SpellPower}, " +
+                         $"Squire Reequip {config.SquireReequip}, Mythril magic {config.MythrilMagic}, " +
+                         $"Evasive Stance/Aim +20 JP {config.ReplacedAbilityJp}, text {config.Text}";
 
         try
         {
