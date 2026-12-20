@@ -46,6 +46,11 @@ public static class OptionFiles
     }
 
     /// <summary>Returns the files it changed (empty when everything already matched the settings).</summary>
+    /// <summary>Romandan Pistol, Mythril Gun, Stoneshooter: WP for the game's WP x WP.</summary>
+    private static readonly (int Id, int Wp)[] GunWpWithoutHook = { (71, 5), (72, 5), (73, 12) };
+    /// <summary>Battle Axe, Giant's Axe, Slasher, Iron Flail, Flail of Flame, Morning Star: WP for the game's 1..PA roll.</summary>
+    private static readonly (int Id, int Wp)[] AxeFlailWpWithoutHook = { (48, 8), (49, 9), (50, 12), (67, 8), (68, 10), (69, 14) };
+
     public static List<string> Apply(string modDir, Config config)
     {
         var changed = new List<string>();
@@ -134,13 +139,18 @@ public static class OptionFiles
             }
         });
 
-        PatchTable(modDir, "ItemWeaponData.xml", "ItemWeapon", changed, !vanillaPacing ? null : t =>
+        bool gunOff = config.GunDamage == OnOff.Off, axeFlailOff = config.AxeFlailRange == OnOff.Off;
+        PatchTable(modDir, "ItemWeaponData.xml", "ItemWeapon", changed, !vanillaPacing && !gunOff && !axeFlailOff ? null : t =>
         {
-            foreach (int id in t.Ids())
-            {
-                t.Remove(id, "Power");
-                t.Remove(id, "Evasion");
-            }
+            // The WP of guns, axes and flails is tuned for the weapon hooks (WeaponHooks); with a hook off, the 2.4.5 WP.
+            if (gunOff) foreach (var (id, wp) in GunWpWithoutHook) t.Set(id, "Power", wp);
+            if (axeFlailOff) foreach (var (id, wp) in AxeFlailWpWithoutHook) t.Set(id, "Power", wp);
+            if (vanillaPacing)
+                foreach (int id in t.Ids())
+                {
+                    t.Remove(id, "Power");
+                    t.Remove(id, "Evasion");
+                }
         });
 
         PatchTable(modDir, "ItemData.xml", "Item", changed, config.MythrilMagic == OnOff.On ? null : t =>

@@ -27,6 +27,8 @@ At a glance (default first):
 | Mythril magic bonus | On / Off | ItemData |
 | WotL legendary items in shops (experimental) | Never / LateGame / Always | WotLItemData (read by WotL Restoration) |
 | Evasive Stance / Aim +20 JP cost | Regabond / OtherMods | AbilityData |
+| Gun damage | On / Off | DLL hook (formula 3); Off also restores gun WP 5/5/12 |
+| Axe and flail damage range | On / Off | DLL hook (weapon XA); Off also restores axe/flail WP |
 | Text | Regabond / Vanilla / RegabondPlusScaling | ability.en, item.en, jobcommand.en, job.en |
 
 **How options overlap:**
@@ -248,9 +250,9 @@ Summary:
 | Kiku-ichimonji | — | 5 (15) |
 | Masamune | — | 5 (15) |
 | Chirijiraden | 22 (25) | 5 (15) |
-| Battle Axe | 8 (9) | — |
-| Giant's Axe | 9 (12) | — |
-| Slasher | 12 (16) | — |
+| Battle Axe | 6 (9) | — |
+| Giant's Axe | 8 (12) | — |
+| Slasher | 11 (16) | — |
 | Rod | 2 (3) | 5 (20) |
 | Thunder Rod | 2 (3) | 5 (20) |
 | Flame Rod | 2 (3) | 5 (20) |
@@ -267,13 +269,13 @@ Summary:
 | Golden Staff | 4 (6) | 20 (15) |
 | Zeus Mace | 4 (6) | — |
 | Staff of the Magi | 4 (7) | — |
-| Iron Flail | 8 (9) | — |
-| Flail of Flame | 10 (11) | — |
-| Morning Star | 14 (16) | — |
+| Iron Flail | 9 (9) | — |
+| Flail of Flame | 11 (11) | — |
+| Morning Star | 15 (16) | — |
 | Scorpion Tail | 8 (23) | — |
 | Romandan Pistol | 5 (6) | — |
-| Mythril Gun | 5 (8) | — |
-| Stoneshooter | 12 (16) | — |
+| Mythril Gun | 6 (8) | — |
+| Stoneshooter | 7 (16) | — |
 | Glacial Gun | 15 (20) | — |
 | Blaze Gun | 15 (21) | — |
 | Blaster | 15 (22) | — |
@@ -1065,6 +1067,14 @@ Damage is roughly power × MA, so Times1_3 is about +30% magic damage.
 - **Regabond** (default): English names and descriptions match this mod.
 - **Vanilla**: Regabond's text files are left out, so the game's (or WotL Restoration's) text shows. Descriptions may
   then not match the numbers.
+- **Weapon hooks** (2.4.6, on by default): the first options that change the game's code instead of a table. Details
+  are in research/damage_code.md.
+  - **Gun damage:** guns deal WP × (3 + level/5): Romandan Pistol 5, Mythril Gun 6, Stoneshooter 7, about 6 hits at
+    every level. Off: WP × WP, with WP 5/5/12.
+  - **Axe and flail damage range:** axes roll 75–100% of PA, flails 50–100%. Axes 6/8/11, flails 9/11/15. Off: 1..PA
+    with the 2.4.5 WP (8/9/12, 8/10/14).
+  - Both need Reloaded's hooks and sigscan libraries (now listed as dependencies).
+  - With Combat pacing = Vanilla, guns get vanilla WP (6/8/16) under the level formula, so they're strong.
 - **RegabondPlusScaling** (2.4.6, test): Regabond's text, plus a line on every weapon (items 1–127) and every ability
   with a stat-based formula. The line names the stats that matter, not the formula:
   - weapons: "Scaling: PA and Speed  On hit: 19% Blind  Range: 4", "Scaling: weapon only (no stats)" for guns;

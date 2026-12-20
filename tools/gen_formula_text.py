@@ -60,9 +60,9 @@ TYPE_SCALING = {
     'Knife': 'PA and Speed', 'NinjaBlade': 'PA and Speed', 'Bow': 'PA and Speed',
     'Sword': 'PA', 'Polearm': 'PA', 'Crossbow': 'PA', 'Rod': 'PA', 'Cloth': 'PA',
     'KnightSword': 'PA and Brave', 'Katana': 'PA and Brave',
-    'Axe': 'PA (random)', 'Flail': 'PA (random)', 'Bag': 'PA (random)',
+    'Axe': 'PA (75-100%)', 'Flail': 'PA (50-100%)', 'Bag': 'PA (random)',
     'Staff': 'MA', 'Pole': 'MA', 'Book': 'PA and MA', 'Instrument': 'PA and MA',
-    'Gun': 'weapon only (no stats)', 'Throwing': 'Speed', 'Bomb': 'Speed',
+    'Gun': 'level (no stats)', 'Throwing': 'Speed', 'Bomb': 'Speed',
 }
 OLD_CLAUSE = re.compile(r'(When attacking, [^.]*\.\s*|The damage dealt varies greatly\.\s*)')
 
@@ -77,7 +77,7 @@ def weapon_text(old, cat, w, opts, ability_names):
     f = int(w['Formula'])
     oid = int(w.get('OptionsAbilityId', 0) or 0)
     if f == 3:
-        dmg = 'weapon only (no stats)'
+        dmg = 'level (no stats)'
     elif f == 4:
         dmg = 'MA and Faith (casts magick)'
     elif f == 7:

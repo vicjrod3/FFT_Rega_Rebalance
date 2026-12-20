@@ -65,7 +65,9 @@
   },
   "IsUniversalMod": false,
   "ModDependencies": [
-    "fftivc.utility.modloader"
+    "fftivc.utility.modloader",
+    "reloaded.sharedlib.hooks",
+    "Reloaded.Memory.SigScan.ReloadedII"
   ],
   "OptionalDependencies": [],
   "SupportedAppId": [
