@@ -59,6 +59,12 @@ public static class OptionFiles
         string spellChoice = (config.SpellPower == SpellPower.Times1_3 ? "x1.3" : "x1.0") + "_" + config.SpellEconomy;
         CopyIfDifferent(Path.Combine(modDir, "Options", "Spells", spellChoice, SpellFile), Path.Combine(modDir, SpellFile), changed);
 
+        string wotlShopFile = Path.Combine(Tables, "WotLItemData.xml");
+        if (config.WotlShops == WotlShops.Never)
+            DeleteIfPresent(Path.Combine(modDir, wotlShopFile), changed);
+        else
+            CopyIfDifferent(Path.Combine(modDir, "Options", "WotLShops", config.WotlShops.ToString(), wotlShopFile), Path.Combine(modDir, wotlShopFile), changed);
+
         SwapFile(modDir, Path.Combine(Nxd, "difficultylevel.nxd"), "Difficulty", config.Difficulty == RegabondOrVanilla.Regabond, changed);
         SwapFile(modDir, Path.Combine(Tables, "MonsterJobCommandData.xml"), "Monsters", config.MonsterToughness == RegabondOrVanilla.Regabond, changed);
 

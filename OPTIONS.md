@@ -25,6 +25,7 @@ At a glance (default first):
 | Generic job innate abilities | On / Off | JobData rows 74-93 |
 | Squire Reequip | On / Off | JobData |
 | Mythril magic bonus | On / Off | ItemData |
+| WotL legendary items in shops (experimental) | Never / LateGame / Always | WotLItemData (read by WotL Restoration) |
 | Evasive Stance / Aim +20 JP cost | Regabond / OtherMods | AbilityData |
 | Text | Regabond / Vanilla | ability.en, item.en, jobcommand.en |
 
@@ -983,6 +984,68 @@ Damage is roughly power × MA, so Times1_3 is about +30% magic damage.
 - **Off**: no bonus (vanilla; no Mythril item has a bonus there).
 - Table: `ItemData` (EquipBonusId of items 22, 72, 88, 190).
 
+### WotL legendary items in shops (Jobs and items, experimental)
+- **Never** (default): WotL Restoration's 40 items stay out of shops, as WotL ships them.
+- **LateGame**: sold from Chapter 4 (`Chapter4_Start`).
+- **Always**: sold from the first shop stage that sells that kind of item (the last column).
+- File: `WotLItemData.xml`. WotL Restoration reads this patch file from other mods; without WotL Restoration it does
+  nothing.
+- **Untested:** the console prints a yellow reminder while this is on. Check in-game whether a shop lists one of these
+  items. If none appear, the game can't sell items above id 260; set this back to Never.
+
+**Prices: PROPOSED, not decided.**
+- The rule: 1.5× the most expensive item of the same kind that shops sell with Regabond; Onion gear 2×.
+- Rounded to the nearest 500, and capped at 65,000 (the price field's limit is 65,535).
+- Knight swords, fell swords and perfume aren't sold in shops, so they use swords (Runeblade) and rings (Angel Ring).
+- WotL's own prices are shown for comparison; most are a placeholder of 10.
+
+<details><summary>All 40 proposed prices</summary>
+
+| Item | Kind | Priced from | Factor | Proposed price | WotL's price | "Always" from |
+|---|---|---|---|---|---|---|
+| Moonblade | Sword | Runeblade 20,000 | ×1.5 | **30,000** | 10 | Chapter1_Start |
+| Onion Sword | Sword | Runeblade 20,000 | ×2 | **40,000** | 10 | Chapter1_Start |
+| Ras Algethi | Gun | Mythril Gun 15,000 | ×1.5 | **22,500** | 28,000 | Chapter2_MeetDraclau |
+| Fomalhaut | Gun | Mythril Gun 15,000 | ×1.5 | **22,500** | 10 | Chapter2_MeetDraclau |
+| Francisca | Axe | Slasher 12,000 | ×1.5 | **18,000** | 10 | Chapter1_KillMiluda |
+| Golden Axe | Axe | Slasher 12,000 | ×1.5 | **18,000** | 50,000 | Chapter1_KillMiluda |
+| Orochi | NinjaBlade | Spellbinder 16,000 | ×1.5 | **24,000** | 10 | Chapter3_Start |
+| Moonsilk Blade | NinjaBlade | Spellbinder 16,000 | ×1.5 | **24,000** | 10 | Chapter3_Start |
+| Nirvana | Staff | Golden Staff 7,000 | ×1.5 | **10,500** | 10 | Chapter1_Start |
+| Dreamwaker | Staff | Golden Staff 7,000 | ×1.5 | **10,500** | 10 | Chapter1_Start |
+| Stardust Rod | Rod | Wizard's Rod 8,000 | ×1.5 | **12,000** | 10 | Chapter1_Start |
+| Crown Scepter | Rod | Wizard's Rod 8,000 | ×1.5 | **12,000** | 10 | Chapter1_Start |
+| Vesper | Flail | Morning Star 9,000 | ×1.5 | **13,500** | 10 | Chapter2_SaveAgrias |
+| Sagittarius Bow | Bow | Artemis Bow 22,000 | ×1.5 | **33,000** | 10 | Chapter1_SaveElmdor |
+| Durandal | KnightSword | Runeblade 20,000 | ×1.5 | **30,000** | 10 | Chapter1_Start |
+| Gae Bolg | Polearm | Obelisk 10,000 | ×1.5 | **15,000** | 10 | Chapter2_Start |
+| Gungnir | Polearm | Obelisk 10,000 | ×1.5 | **15,000** | 10 | Chapter2_Start |
+| Chaosbringer | FellSword | Runeblade 20,000 | ×1.5 | **30,000** | 15,000 | Chapter1_Start |
+| Deathbringer | FellSword | Runeblade 20,000 | ×1.5 | **30,000** | 10 | Chapter1_Start |
+| Arondight | FellSword | Runeblade 20,000 | ×1.5 | **30,000** | 10 | Chapter1_Start |
+| Balmung | FellSword | Runeblade 20,000 | ×1.5 | **30,000** | 10 | Chapter1_Start |
+| Valhalla | FellSword | Runeblade 20,000 | ×1.5 | **30,000** | 10 | Chapter1_Start |
+| Onion Shield | Shield | Genji Shield 60,000 | ×2 | **65,000** (capped) | 10 | Chapter1_Start |
+| Reverie Shield | Shield | Genji Shield 60,000 | ×1.5 | **65,000** (capped) | 60,000 | Chapter1_Start |
+| Vanguard Helm | Helmet | Genji Helm 20,000 | ×1.5 | **30,000** | 10 | Chapter1_Start |
+| Onion Helm | Helmet | Genji Helm 20,000 | ×2 | **40,000** | 10 | Chapter1_Start |
+| Acacia Hat | Hat | Thief's Cap 12,000 | ×1.5 | **18,000** | 10 | Chapter1_Start |
+| Brass Coronet | Hat | Thief's Cap 12,000 | ×1.5 | **18,000** | 10 | Chapter1_Start |
+| Grand Armor | Armor | Genji Armor 40,000 | ×1.5 | **60,000** | 10 | Chapter1_Start |
+| Onion Armor | Armor | Genji Armor 40,000 | ×2 | **65,000** (capped) | 10 | Chapter1_Start |
+| Minerva Bustier | Clothing | Black Garb 20,000 | ×1.5 | **30,000** | 10 | Chapter1_Start |
+| Mirage Vest | Clothing | Black Garb 20,000 | ×1.5 | **30,000** | 10 | Chapter1_Start |
+| Brave Suit | Clothing | Black Garb 20,000 | ×1.5 | **30,000** | 10 | Chapter1_Start |
+| Sage's Robe | Robe | Luminous Robe 30,000 | ×1.5 | **45,000** | 10 | Chapter1_SaveElmdor |
+| Gaius Caligae | Shoes | Red Shoes 10,000 | ×1.5 | **15,000** | 10 | Chapter1_EnterIgros |
+| Brigand's Gloves | Armguard | Genji Gloves 60,000 | ×1.5 | **65,000** (capped) | 30,000 | Chapter2_SaveOvelia |
+| Onion Gloves | Armguard | Genji Gloves 60,000 | ×2 | **65,000** (capped) | 10 | Chapter2_SaveOvelia |
+| Empyreal Armband | Armlet | Japa Mala 15,000 | ×1.5 | **22,500** | 10 | Chapter2_MeetDraclau |
+| Tynar Rouge | Perfume | Angel Ring 20,000 | ×1.5 | **30,000** | 10 | Chapter1_Start |
+| Sage's Ring | Ring | Angel Ring 20,000 | ×1.5 | **30,000** | 10 | Chapter1_Start |
+
+</details>
+
 ### Evasive Stance / Aim +20 JP cost (Compatibility)
 
 | Setting | Evasive Stance | Aim +20 |
@@ -1037,18 +1100,10 @@ Vanilla numbers here use vanilla job multipliers; the other two columns use Rega
 | Enemy skills and gear | encounter work | vanilla / random level-appropriate / hand-built elites |
 | Random encounter variety | encounter work | vanilla / wider job pool |
 | Item tiers | item-tier pass | Regabond Early / Normal / Legendary pricing / vanilla shop timing |
-| WotL legendary items in shops | prices + an in-game check | never / late game / always (see below) |
 | Recruit starting JP and level | code | vanilla / scaled by chapter |
 | Crystal reward | code | vanilla / bulk JP to the job pool |
 | Fallen units | code | permadeath / revive after battle / leave a bonus to the next recruit |
 | XP / JP rate | code, or recommend XP Multiplier | ×0.5 – ×2 |
-
-**Why WotL legendary items in shops isn't built yet:**
-- WotL Restoration's 40 items (ids 261-315, Moonblade through Sage's Ring) are all set to "never in shops".
-- 34 of them have a placeholder price of 10 gil, so selling them as they are would make them nearly free. They need
-  real prices first; that's a design call.
-- WotL Restoration reads a `WotLItemData.xml` from other mods, so the data side is easy. But whether the game's shops
-  list items above id 260 at all has to be tested in-game first.
 
 ## Not offered (decided)
 
