@@ -22,14 +22,15 @@ wear off and need re-applying, and many viable gear combinations rather than one
 
 ## Options (Reloaded-II > right-click the mod > Configure Mod)
 
-The mod ships a small DLL (`src/RegabondMod`) that reads its settings at game start and registers the chosen
-folders under `FFT.Regabonds.Rebalance/Options/` with the FFTIVC mod loader (`IFFTOModPackManager.RegisterModDirectory`).
-The loader merges them like the mod's own `FFTIVC` folder. Defaults reproduce the mod as designed.
+The mod ships a small DLL (`src/RegabondMod`). When you save settings on the Configure Mod page, it copies the files
+for your choices from `FFT.Regabonds.Rebalance/Options/` into the mod's own `FFTIVC` folder (or removes them), so the
+FFTIVC mod loader reads them like any other mod file. At game start it checks the files again (an update can reset
+them) and logs `[Regabond] ... OK`. The `FFTIVC` folder ships with the defaults, so the mod works as designed without the DLL.
 
-| Setting | Choices | Folder |
+| Setting | Choices | Files |
 |---|---|---|
-| Status durations | Regabond (default) / Vanilla | `Options/StatusDurations/Regabond` (Vanilla registers nothing) |
-| Spell power | Times1_3 (default) / Times1_0 | `Options/SpellPower/x1.3` or `x1.0` |
+| Status durations | Regabond (default) / Vanilla | `Options/StatusDurations/Regabond/.../StatusEffectData.xml` (Vanilla removes it) |
+| Spell power | Times1_3 (default) / Times1_0 | `Options/SpellPower/x1.3` or `x1.0` `.../overrideabilityactiondata.nxd` |
 
-Adding an option: put the changed table(s) in a new `Options/<Setting>/<Choice>/FFTIVC/...` folder, add a property to
-`Config.cs` and register the folder in `Mod.cs`. Build with `dotnet build src/RegabondMod -c Release` (outputs into the mod folder).
+Adding an option: put the alternative file(s) under `Options/<Setting>/<Choice>/FFTIVC/...`, add a property to
+`Config.cs` and a line to `OptionFiles.cs`. Build with `dotnet build src/RegabondMod -c Release` (outputs into the mod folder).

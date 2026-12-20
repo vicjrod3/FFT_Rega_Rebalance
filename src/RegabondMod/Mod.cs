@@ -1,13 +1,11 @@
-using fftivc.utility.modloader.Interfaces;
 using Reloaded.Mod.Interfaces;
 using Reloaded.Mod.Interfaces.Internal;
 
 namespace FFT.Regabonds.Rebalance;
 
 /// <summary>
-/// Reads the Configure Mod settings and registers the chosen Options\ folders with the FFTIVC mod loader.
-/// The loader merges registered folders together with every mod's own FFTIVC folder once all mods have loaded,
-/// so they behave exactly like files placed in the mod's FFTIVC folder.
+/// At game start, checks that the mod's FFTIVC files match the Configure Mod settings (an update can reset them to the
+/// defaults) and fixes them if not. Normally the Configure Mod page already did this when the settings were saved.
 /// </summary>
 public class Mod : IMod
 {
@@ -17,36 +15,24 @@ public class Mod : IMod
     {
         var loader = (IModLoader)loaderApi;
         var logger = (ILogger)loader.GetLogger();
-        string modId = modConfig.ModId;
-        string modDir = loader.GetDirectoryForModId(modId);
-        var config = Config.FromFile(Path.Combine(loader.GetModConfigDirectory(modId), "Config.json"), "Regabond's Rebalance");
+        string modDir = loader.GetDirectoryForModId(modConfig.ModId);
+        var config = Config.FromFile(Path.Combine(loader.GetModConfigDirectory(modConfig.ModId), "Config.json"), "Regabond's Rebalance");
+        string summary = $"status durations {config.StatusDurations}, spell power {(config.SpellPower == SpellPower.Times1_3 ? "x1.3" : "x1.0")}";
 
-        if (!loader.GetController<IFFTOModPackManager>().TryGetTarget(out var packManager))
+        try
         {
-            logger.WriteLine(Tag + "ERROR - the FFTIVC mod loader's API is not available; optional settings are NOT applied " +
-                             "(status durations and spell power fall back to the game's own values).");
-            return;
+            var changed = OptionFiles.Apply(modDir, config);
+            if (changed.Count == 0)
+                logger.WriteLine(Tag + $"{modConfig.ModVersion} OK - {summary}.");
+            else
+                logger.WriteLine(Tag + $"{modConfig.ModVersion} - files updated to match the settings ({summary}): " +
+                                 string.Join(", ", changed.Select(p => Path.GetRelativePath(modDir, p))) +
+                                 ". If the game was already reading them, restart the game once.", logger.ColorYellow);
         }
-
-        var chosen = new List<string>();
-        if (config.StatusDurations == StatusDurations.Regabond)
-            chosen.Add(Path.Combine("Options", "StatusDurations", "Regabond"));
-        chosen.Add(Path.Combine("Options", "SpellPower", config.SpellPower == SpellPower.Times1_3 ? "x1.3" : "x1.0"));
-
-        foreach (string rel in chosen)
+        catch (Exception ex)
         {
-            string dir = Path.Combine(modDir, rel);
-            if (!Directory.Exists(dir))
-            {
-                logger.WriteLine(Tag + $"WARN - option folder missing: {rel}");
-                continue;
-            }
-            packManager.RegisterModDirectory(modId, dir);
-            logger.WriteLine(Tag + $"registered {rel}");
+            logger.WriteLine(Tag + $"ERROR - could not apply the settings ({summary}): {ex.Message}", logger.ColorRed);
         }
-
-        logger.WriteLine(Tag + $"{modConfig.ModVersion} OK - status durations {config.StatusDurations}, spell power " +
-                         (config.SpellPower == SpellPower.Times1_3 ? "x1.3" : "x1.0") + ".");
     }
 
     public void Suspend() { }
