@@ -1,7 +1,7 @@
-"""Level comparison model for balance/level_comparison.xlsx: vanilla vs 2.4.2 vs 2.4.3, with on-level gear.
+"""Level comparison model for balance/level_comparison.xlsx: vanilla vs 2.4.2 vs 2.4.3 vs current, with on-level gear.
 
 Writes one CSV per sheet into <out dir>; tools/level_comparison_xlsx.ps1 assembles them in Excel.
-Usage: python -I tools/level_comparison.py <vanilla TableData dir> <2.4.2 tables dir> <out dir>
+Usage: python -I tools/level_comparison.py <vanilla TableData dir> <2.4.2 tables dir> <2.4.3 tables dir> <out dir>
 
 Model (FFT formulas):
 - Stats: raw = base*16384, each level-up adds raw // (growth + level); shown = raw*mult // 1638400.
@@ -21,7 +21,7 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 
-VAN, V242, OUT = sys.argv[1:4]
+VAN, V242, V243, OUT = sys.argv[1:5]
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = os.path.join(REPO, 'FFT.Regabonds.Rebalance', 'Options', 'Base', 'FFTIVC', 'tables', 'enhanced')
 LIVE = os.path.join(REPO, 'FFT.Regabonds.Rebalance', 'FFTIVC', 'tables', 'enhanced')
@@ -56,8 +56,10 @@ ITEMNAME = names(os.path.join(VAN, 'ItemData.xml'))
 VERSIONS = {
     'vanilla': [],
     '2.4.2': [V242],
-    '2.4.3': [LIVE, BASE],
+    '2.4.3': [V243],
+    '2.4.4': [LIVE, BASE],
 }
+CUR = '2.4.4'
 SPELL_Q = {'vanilla': {'Fire': 14, 'Fira': 18, 'Firaga': 24}, 'regabond': {'Fire': 18, 'Fira': 23, 'Firaga': 31}}
 
 
@@ -251,7 +253,7 @@ def main():
                 ds.append(r1(d)); ws.append(wname)
                 h = None if not d else hp / (d * (100 - ev) / 100)
                 hs.append(r1(h))
-                if k == '2.4.3':
+                if k == CUR:
                     chart_data.setdefault(l, {})[label] = r1(h)
             dmg_rows.append([label, JOBNAME.get(j, '-'), k] + ds)
             wpn_rows.append([label, k] + ws)
@@ -262,7 +264,7 @@ def main():
             dmg_rows.append([name, 'Black Mage', k] + ds)
             hs = [r1(avg_enemy(v, l)[0] / spell(v, name, l)) for l in LEVELS]
             htk_rows.append([f'{name} (Black Mage)', k] + hs)
-            if k == '2.4.3':
+            if k == CUR:
                 for l, h in zip(LEVELS, hs):
                     chart_data[l][name] = h
     dmg_rows.append([])
@@ -292,11 +294,11 @@ def main():
     write('7_Monster_attacks', rows)
 
     # 5. Hits-to-kill matrix (2.4.3), attackers x targets, at Lv10 / 25 / 45
-    v = vs['2.4.3']
+    v = vs[CUR]
     targets = [('Avg human', None)] + [(JOBNAME[j], j) for j in (76, 80, 78)] + [(n, i) for n, i in MONSTERS]
     rows = []
     for l in (10, 25, 45):
-        rows.append([f'Level {l} (2.4.3): normal hits to kill, rows = attacker, columns = target'])
+        rows.append([f'Level {l} ({CUR}): normal hits to kill, rows = attacker, columns = target'])
         rows.append(['Attacker'] + [t[0] for t in targets])
         attackers = []
         for label, cat, prefs in FAMILIES:
@@ -319,7 +321,7 @@ def main():
                 row.append(r1(hp / (d * ((100 - ev) / 100 if physical else 1))) if d else '')
             rows.append(row)
         rows.append([])
-    write('8_Matrix_2.4.3', rows)
+    write('8_Matrix_' + CUR, rows)
 
     # Calibration
     v2 = vs['2.4.2']
@@ -335,10 +337,10 @@ def main():
             ['Bomb fire skill', 'about 18', '', 'MA-based; not modelled, unchanged in 2.4.3'],
             ['Archer bow', 'about right', round(bow[0]), bow[1]],
             [],
-            ['2.4.3 versus the same fight'],
-            ['Mediator + Knightslayer', '', int(vs['2.4.3'].unit(84, 11)['PA']) * int(vs['2.4.3'].wpn[78]['Power']), 'WP 5'],
-            ['Bomb normal attack', '', round(mon_attack(vs['2.4.3'], 100, 11)), 'PA multiplier 94'],
-            ['Skeleton normal attack', '', round(mon_attack(vs['2.4.3'], 109, 11)), 'PA multiplier 88']]
+            [CUR + ' versus the same fight'],
+            ['Mediator + Knightslayer', '', int(vs[CUR].unit(84, 11)['PA']) * int(vs[CUR].wpn[78]['Power']), f'WP {vs[CUR].wpn[78]["Power"]}'],
+            ['Bomb normal attack', '', round(mon_attack(vs[CUR], 100, 11)), f'PA multiplier {vs[CUR].jv(100, "PAMultiplier")}'],
+            ['Skeleton normal attack', '', round(mon_attack(vs[CUR], 109, 11)), f'PA multiplier {vs[CUR].jv(109, "PAMultiplier")}']]
     write('1_Calibration', rows)
     print('written to', OUT)
 

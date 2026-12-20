@@ -338,7 +338,7 @@ Summary:
   - MP multipliers of 100+ (vanilla as low as 1).
   - Reworked PA/MA growth.
   - PA multipliers tuned so a monster's normal attack needs about 6 hits to KO an on-level geared party unit (2.4.3,
-    from play-testing; e.g. Bomb 94 (100), Skeleton 88 (108), Behemoth 79 (134), Tiamat 81 (175)). Tool:
+    from play-testing; early families +5% in 2.4.4; e.g. Bomb 99 (100), Skeleton 92 (108), Behemoth 79 (134), Tiamat 81 (175)). Tool:
     `tools/tune_monster_pa.py`.
   - An element each family resists.
   - A family reaction in place of Counter (innate slot 3).
@@ -348,38 +348,38 @@ Summary:
 
 | Monster | HP mult | MP mult | PA mult | MA mult | other changes |
 |---|---|---|---|---|---|
-| Chocobo | 110 (108) | — | 82 (98) | — | MPGrowth, SpeedMultiplier, MAGrowth, CharacterEvasion, HalveElements |
-| Black Chocobo | 95 (80) | — | 96 (150) | — | MPGrowth, SpeedMultiplier, PAGrowth, MAGrowth, CharacterEvasion, HalveElements |
+| Chocobo | 110 (108) | — | 86 (98) | — | MPGrowth, SpeedMultiplier, MAGrowth, CharacterEvasion, HalveElements |
+| Black Chocobo | 95 (80) | — | 101 (150) | — | MPGrowth, SpeedMultiplier, PAGrowth, MAGrowth, CharacterEvasion, HalveElements |
 | Red Chocobo | 100 (91) | 100 (90) | 90 (130) | — | HPGrowth, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion, HalveElements |
-| Goblin | 120 (117) | 100 (40) | 88 (98) | — | InnateAbilityId3, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion, HalveElements |
-| Black Goblin | 100 (86) | 100 (35) | 93 (103) | — | InnateAbilityId1, InnateAbilityId3, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion, HalveElements |
+| Goblin | 120 (117) | 100 (40) | 92 (98) | — | InnateAbilityId3, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion, HalveElements |
+| Black Goblin | 100 (86) | 100 (35) | 98 (103) | — | InnateAbilityId1, InnateAbilityId3, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion, HalveElements |
 | Gobbledyguck | 110 (98) | 100 (75) | 93 (115) | — | InnateAbilityId3, HPGrowth, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion, HalveElements |
-| Bomb | 100 (85) | 100 (20) | 94 (100) | — | HPGrowth, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion |
-| Grenade | 100 (87) | 100 (30) | 90 (85) | — | MPGrowth, PAGrowth, CharacterEvasion |
+| Bomb | 100 (85) | 100 (20) | 99 (100) | — | HPGrowth, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion |
+| Grenade | 100 (87) | 100 (30) | 94 (85) | — | MPGrowth, PAGrowth, CharacterEvasion |
 | Exploder | 130 (124) | 100 (40) | 89 (116) | — | HPGrowth, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion |
-| Red Panther | 100 (116) | 100 (50) | 85 (98) | — | InnateAbilityId3, HPGrowth, MPGrowth, MAGrowth, CharacterEvasion, HalveElements |
-| Coeurl | 120 (91) | 100 (60) | 91 (116) | — | InnateAbilityId3, MPGrowth, MAGrowth, CharacterEvasion, HalveElements |
+| Red Panther | 100 (116) | 100 (50) | 89 (98) | — | InnateAbilityId3, HPGrowth, MPGrowth, MAGrowth, CharacterEvasion, HalveElements |
+| Coeurl | 120 (91) | 100 (60) | 96 (116) | — | InnateAbilityId3, MPGrowth, MAGrowth, CharacterEvasion, HalveElements |
 | Vampire Cat | 120 (99) | 100 (70) | 94 (132) | — | InnateAbilityId3, HPGrowth, MPGrowth, MAGrowth, CharacterEvasion, HalveElements |
-| Piscodaemon | 110 (108) | — | 86 (90) | — | InnateAbilityId3, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion |
-| Squidraken | 120 (115) | — | 88 (101) | — | InnateAbilityId1, InnateAbilityId3, HPGrowth, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion |
+| Piscodaemon | 110 (108) | — | — | — | InnateAbilityId3, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion |
+| Squidraken | 120 (115) | — | 92 (101) | — | InnateAbilityId1, InnateAbilityId3, HPGrowth, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion |
 | Mindflayer | 100 (92) | — | 93 (127) | — | InnateAbilityId1, InnateAbilityId3, HPGrowth, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion |
-| Skeleton | 120 (115) | 100 (5) | 88 (108) | 90 (85) | HPGrowth, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion |
-| Bonesnatch | 95 (90) | 100 (4) | 89 (123) | 110 (87) | HPGrowth, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion |
+| Skeleton | 120 (115) | 100 (5) | 92 (108) | 90 (85) | HPGrowth, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion |
+| Bonesnatch | 95 (90) | 100 (4) | 93 (123) | 110 (87) | HPGrowth, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion |
 | Skeletal Fiend | 105 (101) | 100 (3) | 87 (125) | 100 (88) | MPGrowth, PAGrowth, MAGrowth, CharacterEvasion |
-| Ghoul | 95 (83) | — | — | — | InnateAbilityId3, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion, WeakElements |
-| Ghast | 95 (82) | 100 (96) | 92 (93) | — | InnateAbilityId3, HPGrowth, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion, WeakElements |
+| Ghoul | 95 (83) | — | 94 (90) | — | InnateAbilityId3, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion, WeakElements |
+| Ghast | 95 (82) | 100 (96) | 97 (93) | — | InnateAbilityId3, HPGrowth, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion, WeakElements |
 | Revenant | 100 (93) | 100 (64) | 88 (97) | — | InnateAbilityId3, HPGrowth, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion, WeakElements |
-| Floating Eye | 100 (80) | 100 (80) | 89 (90) | — | InnateAbilityId3, HPGrowth, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion |
-| Ahriman | 90 (75) | 100 (95) | 98 (140) | — | InnateAbilityId3, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion |
+| Floating Eye | 100 (80) | 100 (80) | 93 (90) | — | InnateAbilityId3, HPGrowth, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion |
+| Ahriman | 90 (75) | 100 (95) | 103 (140) | — | InnateAbilityId3, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion |
 | Plague Horror | 90 (77) | — | 89 (127) | — | InnateAbilityId3, HPGrowth, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion |
-| Jura Aevis | 95 (90) | 100 (40) | 87 (105) | — | InnateAbilityId3, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion |
-| Steelhawk | 95 (85) | 100 (60) | 87 (108) | — | InnateAbilityId3, HPGrowth, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion |
+| Jura Aevis | 95 (90) | 100 (40) | 91 (105) | — | InnateAbilityId3, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion |
+| Steelhawk | 95 (85) | 100 (60) | 91 (108) | — | InnateAbilityId3, HPGrowth, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion |
 | Cockatrice | 105 (101) | 100 (10) | 91 (152) | — | InnateAbilityId3, HPGrowth, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion |
 | Pig | 90 (69) | 100 (1) | None (70) | — | InnateAbilityId2, InnateAbilityId3, HPGrowth, MPGrowth, MAGrowth, Move |
 | Swine | 105 (83) | 100 (1) | None (80) | — | InnateAbilityId2, InnateAbilityId3, HPGrowth, MPGrowth, MAGrowth, Move |
 | Wild Boar | 100 (77) | 100 (1) | 114 (160) | — | InnateAbilityId2, InnateAbilityId3, HPGrowth, MPGrowth, MAGrowth, Move |
-| Dryad | 160 (150) | — | 99 (102) | — | InnateAbilityId3, MPGrowth, PAGrowth, MAGrowth |
-| Treant | 135 (130) | — | 85 (89) | — | InnateAbilityId3, HPGrowth, MPGrowth, PAGrowth, MAGrowth |
+| Dryad | 160 (150) | — | 104 (102) | — | InnateAbilityId3, MPGrowth, PAGrowth, MAGrowth |
+| Treant | 135 (130) | — | — | — | InnateAbilityId3, HPGrowth, MPGrowth, PAGrowth, MAGrowth |
 | Elder Treant | 170 (175) | — | 87 (97) | — | InnateAbilityId2, InnateAbilityId3, HPGrowth, MPGrowth, PAGrowth, MAGrowth |
 | Wisenkin | 150 (135) | 100 (5) | 81 (120) | — | HPGrowth, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion, HalveElements |
 | Minotaur | 185 (160) | 130 (8) | 85 (152) | — | HPGrowth, MPGrowth, PAGrowth, MAGrowth, CharacterEvasion, HalveElements |
@@ -402,11 +402,11 @@ Summary:
 | Keeper of Darkness | 110 (100) | — | — | — | InnateAbilityId4, HPGrowth, CharacterEvasion |
 | Archaeodaemon | 145 (140) | — | 135 (130) | 150 (145) | InnateAbilityId4, HPGrowth, PAGrowth, MAGrowth, CharacterEvasion, WeakElements |
 | Ultima Demon | — | — | 140 (135) | 133 (128) | HPGrowth, PAGrowth, CharacterEvasion |
-| Red Panther | 120 (116) | 100 (50) | 85 (98) | — | InnateAbilityId3, MPGrowth, MAGrowth |
-| Goblin | 120 (117) | 100 (40) | 88 (98) | — | InnateAbilityId3, HPGrowth, MPGrowth, MAGrowth |
-| Black Goblin | 100 (86) | 100 (35) | 93 (103) | — | InnateAbilityId3, MPGrowth, MAGrowth |
-| Bomb | 100 (85) | 100 (20) | 94 (100) | — | InnateAbilityId3, MPGrowth, MAGrowth |
-| Chocobo | 120 (108) | — | 82 (98) | — | InnateAbilityId3, HPGrowth, MPGrowth, MAGrowth |
+| Red Panther | 120 (116) | 100 (50) | 89 (98) | — | InnateAbilityId3, MPGrowth, MAGrowth |
+| Goblin | 120 (117) | 100 (40) | 92 (98) | — | InnateAbilityId3, HPGrowth, MPGrowth, MAGrowth |
+| Black Goblin | 100 (86) | 100 (35) | 98 (103) | — | InnateAbilityId3, MPGrowth, MAGrowth |
+| Bomb | 100 (85) | 100 (20) | 99 (100) | — | InnateAbilityId3, MPGrowth, MAGrowth |
+| Chocobo | 120 (108) | — | 86 (98) | — | InnateAbilityId3, HPGrowth, MPGrowth, MAGrowth |
 
 </details>
 
