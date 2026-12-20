@@ -666,7 +666,7 @@
       <HPMultiplier>110</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <SpeedMultiplier>120</SpeedMultiplier>
-      <PAMultiplier>100</PAMultiplier>
+      <PAMultiplier>82</PAMultiplier>
       <MAGrowth>25</MAGrowth>
       <CharacterEvasion>25</CharacterEvasion>
       <HalveElements>Wind</HalveElements>
@@ -677,7 +677,7 @@
       <MPGrowth>12</MPGrowth>
       <SpeedMultiplier>100</SpeedMultiplier>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>145</PAMultiplier>
+      <PAMultiplier>96</PAMultiplier>
       <MAGrowth>25</MAGrowth>
       <CharacterEvasion>35</CharacterEvasion>
       <HalveElements>Wind</HalveElements>
@@ -689,7 +689,7 @@
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>135</PAMultiplier>
+      <PAMultiplier>90</PAMultiplier>
       <MAGrowth>25</MAGrowth>
       <CharacterEvasion>25</CharacterEvasion>
       <HalveElements>Wind</HalveElements>
@@ -701,7 +701,7 @@
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>100</PAMultiplier>
+      <PAMultiplier>88</PAMultiplier>
       <MAGrowth>25</MAGrowth>
       <CharacterEvasion>30</CharacterEvasion>
       <HalveElements>Fire</HalveElements>
@@ -714,7 +714,7 @@
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>110</PAMultiplier>
+      <PAMultiplier>93</PAMultiplier>
       <MAGrowth>25</MAGrowth>
       <CharacterEvasion>30</CharacterEvasion>
       <HalveElements>Fire</HalveElements>
@@ -727,7 +727,7 @@
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>120</PAMultiplier>
+      <PAMultiplier>93</PAMultiplier>
       <MAGrowth>25</MAGrowth>
       <CharacterEvasion>35</CharacterEvasion>
       <HalveElements>Fire</HalveElements>
@@ -739,7 +739,7 @@
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>120</PAMultiplier>
+      <PAMultiplier>94</PAMultiplier>
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>15</CharacterEvasion>
     </Job>
@@ -749,7 +749,7 @@
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>110</PAMultiplier>
+      <PAMultiplier>90</PAMultiplier>
       <CharacterEvasion>15</CharacterEvasion>
     </Job>
     <Job>
@@ -759,7 +759,7 @@
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>120</PAMultiplier>
+      <PAMultiplier>89</PAMultiplier>
       <MAGrowth>34</MAGrowth>
       <CharacterEvasion>15</CharacterEvasion>
     </Job>
@@ -770,7 +770,7 @@
       <HPMultiplier>100</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
-      <PAMultiplier>110</PAMultiplier>
+      <PAMultiplier>85</PAMultiplier>
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>30</CharacterEvasion>
       <HalveElements>Lightning</HalveElements>
@@ -781,7 +781,7 @@
       <HPMultiplier>120</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
-      <PAMultiplier>120</PAMultiplier>
+      <PAMultiplier>91</PAMultiplier>
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>35</CharacterEvasion>
       <HalveElements>Lightning</HalveElements>
@@ -793,7 +793,7 @@
       <HPMultiplier>120</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
-      <PAMultiplier>140</PAMultiplier>
+      <PAMultiplier>94</PAMultiplier>
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>30</CharacterEvasion>
       <HalveElements>Lightning</HalveElements>
@@ -804,7 +804,7 @@
       <HPMultiplier>110</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <PAGrowth>38</PAGrowth>
-      <PAMultiplier>100</PAMultiplier>
+      <PAMultiplier>86</PAMultiplier>
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>15</CharacterEvasion>
     </Job>
@@ -818,6 +818,7 @@
       <PAGrowth>37</PAGrowth>
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>15</CharacterEvasion>
+      <PAMultiplier>88</PAMultiplier>
     </Job>
     <Job>
       <Id>108</Id> <!-- Mindflayer -->
@@ -827,7 +828,7 @@
       <HPMultiplier>100</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>130</PAMultiplier>
+      <PAMultiplier>93</PAMultiplier>
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>15</CharacterEvasion>
     </Job>
@@ -838,7 +839,7 @@
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>36</PAGrowth>
-      <PAMultiplier>110</PAMultiplier>
+      <PAMultiplier>88</PAMultiplier>
       <MAGrowth>25</MAGrowth>
       <MAMultiplier>90</MAMultiplier>
       <CharacterEvasion>20</CharacterEvasion>
@@ -850,7 +851,7 @@
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>36</PAGrowth>
-      <PAMultiplier>115</PAMultiplier>
+      <PAMultiplier>89</PAMultiplier>
       <MAGrowth>25</MAGrowth>
       <MAMultiplier>110</MAMultiplier>
       <CharacterEvasion>20</CharacterEvasion>
@@ -861,7 +862,7 @@
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>36</PAGrowth>
-      <PAMultiplier>120</PAMultiplier>
+      <PAMultiplier>87</PAMultiplier>
       <MAGrowth>37</MAGrowth>
       <MAMultiplier>100</MAMultiplier>
       <CharacterEvasion>20</CharacterEvasion>
@@ -872,7 +873,7 @@
       <HPMultiplier>95</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>95</PAMultiplier>
+      <PAMultiplier>90</PAMultiplier>
       <MAGrowth>25</MAGrowth>
       <CharacterEvasion>40</CharacterEvasion>
       <WeakElements>Holy</WeakElements>
@@ -885,7 +886,7 @@
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>100</PAMultiplier>
+      <PAMultiplier>92</PAMultiplier>
       <MAGrowth>25</MAGrowth>
       <CharacterEvasion>40</CharacterEvasion>
       <WeakElements>Holy</WeakElements>
@@ -898,7 +899,7 @@
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>105</PAMultiplier>
+      <PAMultiplier>88</PAMultiplier>
       <MAGrowth>25</MAGrowth>
       <CharacterEvasion>40</CharacterEvasion>
       <WeakElements>Holy</WeakElements>
@@ -911,7 +912,7 @@
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>38</PAGrowth>
-      <PAMultiplier>95</PAMultiplier>
+      <PAMultiplier>89</PAMultiplier>
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>25</CharacterEvasion>
     </Job>
@@ -922,7 +923,7 @@
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>38</PAGrowth>
-      <PAMultiplier>120</PAMultiplier>
+      <PAMultiplier>98</PAMultiplier>
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>25</CharacterEvasion>
     </Job>
@@ -933,7 +934,7 @@
       <HPMultiplier>90</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <PAGrowth>38</PAGrowth>
-      <PAMultiplier>110</PAMultiplier>
+      <PAMultiplier>89</PAMultiplier>
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>25</CharacterEvasion>
     </Job>
@@ -944,7 +945,7 @@
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>110</PAMultiplier>
+      <PAMultiplier>87</PAMultiplier>
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>50</CharacterEvasion>
     </Job>
@@ -956,7 +957,7 @@
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>111</PAMultiplier>
+      <PAMultiplier>87</PAMultiplier>
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>50</CharacterEvasion>
     </Job>
@@ -968,7 +969,7 @@
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>135</PAMultiplier>
+      <PAMultiplier>91</PAMultiplier>
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>50</CharacterEvasion>
     </Job>
@@ -1004,6 +1005,7 @@
       <MPMultiplier>100</MPMultiplier>
       <MAGrowth>25</MAGrowth>
       <Move>4</Move>
+      <PAMultiplier>114</PAMultiplier>
     </Job>
     <Job>
       <Id>124</Id> <!-- Dryad -->
@@ -1011,7 +1013,7 @@
       <HPMultiplier>160</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <PAGrowth>38</PAGrowth>
-      <PAMultiplier>107</PAMultiplier>
+      <PAMultiplier>99</PAMultiplier>
       <MAGrowth>27</MAGrowth>
     </Job>
     <Job>
@@ -1032,7 +1034,7 @@
       <HPMultiplier>170</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>101</PAMultiplier>
+      <PAMultiplier>87</PAMultiplier>
       <MAGrowth>27</MAGrowth>
     </Job>
     <Job>
@@ -1045,6 +1047,7 @@
       <MAGrowth>27</MAGrowth>
       <CharacterEvasion>20</CharacterEvasion>
       <HalveElements>Ice</HalveElements>
+      <PAMultiplier>81</PAMultiplier>
     </Job>
     <Job>
       <Id>128</Id> <!-- Minotaur -->
@@ -1053,7 +1056,7 @@
       <MPGrowth>10</MPGrowth>
       <MPMultiplier>130</MPMultiplier>
       <PAGrowth>35</PAGrowth>
-      <PAMultiplier>145</PAMultiplier>
+      <PAMultiplier>85</PAMultiplier>
       <MAGrowth>27</MAGrowth>
       <CharacterEvasion>20</CharacterEvasion>
       <HalveElements>Ice</HalveElements>
@@ -1065,7 +1068,7 @@
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>35</PAGrowth>
-      <PAMultiplier>165</PAMultiplier>
+      <PAMultiplier>87</PAMultiplier>
       <MAGrowth>27</MAGrowth>
       <CharacterEvasion>20</CharacterEvasion>
       <HalveElements>Ice</HalveElements>
@@ -1077,6 +1080,7 @@
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>37</PAGrowth>
+      <PAMultiplier>92</PAMultiplier>
     </Job>
     <Job>
       <Id>131</Id> <!-- Ochu -->
@@ -1085,6 +1089,7 @@
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>37</PAGrowth>
+      <PAMultiplier>87</PAMultiplier>
     </Job>
     <Job>
       <Id>132</Id> <!-- Greater Malboro -->
@@ -1093,6 +1098,7 @@
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>37</PAGrowth>
+      <PAMultiplier>80</PAMultiplier>
     </Job>
     <Job>
       <Id>133</Id> <!-- Behemoth -->
@@ -1101,6 +1107,7 @@
       <PAGrowth>35</PAGrowth>
       <MAGrowth>27</MAGrowth>
       <CharacterEvasion>20</CharacterEvasion>
+      <PAMultiplier>79</PAMultiplier>
     </Job>
     <Job>
       <Id>134</Id> <!-- Behemoth King -->
@@ -1110,6 +1117,7 @@
       <MPGrowth>12</MPGrowth>
       <MAGrowth>27</MAGrowth>
       <CharacterEvasion>20</CharacterEvasion>
+      <PAMultiplier>80</PAMultiplier>
     </Job>
     <Job>
       <Id>135</Id> <!-- Dark Behemoth -->
@@ -1117,7 +1125,7 @@
       <HPMultiplier>175</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <PAGrowth>35</PAGrowth>
-      <PAMultiplier>160</PAMultiplier>
+      <PAMultiplier>80</PAMultiplier>
       <MAGrowth>26</MAGrowth>
       <MAMultiplier>90</MAMultiplier>
       <CharacterEvasion>25</CharacterEvasion>
@@ -1132,6 +1140,7 @@
       <PAGrowth>35</PAGrowth>
       <MAGrowth>27</MAGrowth>
       <CharacterEvasion>15</CharacterEvasion>
+      <PAMultiplier>86</PAMultiplier>
     </Job>
     <Job>
       <Id>137</Id> <!-- Blue Dragon -->
@@ -1142,6 +1151,7 @@
       <PAGrowth>35</PAGrowth>
       <MAGrowth>27</MAGrowth>
       <CharacterEvasion>15</CharacterEvasion>
+      <PAMultiplier>81</PAMultiplier>
     </Job>
     <Job>
       <Id>138</Id> <!-- Red Dragon -->
@@ -1152,6 +1162,7 @@
       <PAGrowth>35</PAGrowth>
       <MAGrowth>26</MAGrowth>
       <CharacterEvasion>15</CharacterEvasion>
+      <PAMultiplier>82</PAMultiplier>
     </Job>
     <Job>
       <Id>139</Id> <!-- Hydra -->
@@ -1161,6 +1172,7 @@
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>35</PAGrowth>
       <InnateStatus>Regen</InnateStatus>
+      <PAMultiplier>75</PAMultiplier>
     </Job>
     <Job>
       <Id>140</Id> <!-- Greater Hydra -->
@@ -1169,6 +1181,7 @@
       <MPGrowth>12</MPGrowth>
       <PAGrowth>35</PAGrowth>
       <InnateStatus>Regen</InnateStatus>
+      <PAMultiplier>77</PAMultiplier>
     </Job>
     <Job>
       <Id>141</Id> <!-- Tiamat -->
@@ -1177,6 +1190,7 @@
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>120</MPMultiplier>
       <InnateStatus>Regen</InnateStatus>
+      <PAMultiplier>81</PAMultiplier>
     </Job>
     <Job>
       <Id>144</Id> <!-- Byblos -->
@@ -1271,6 +1285,7 @@
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <MAGrowth>27</MAGrowth>
+      <PAMultiplier>85</PAMultiplier>
     </Job>
     <Job>
       <Id>170</Id> <!-- Goblin -->
@@ -1280,6 +1295,7 @@
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <MAGrowth>27</MAGrowth>
+      <PAMultiplier>88</PAMultiplier>
     </Job>
     <Job>
       <Id>171</Id> <!-- Black Goblin -->
@@ -1288,6 +1304,7 @@
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <MAGrowth>27</MAGrowth>
+      <PAMultiplier>93</PAMultiplier>
     </Job>
     <Job>
       <Id>172</Id> <!-- Bomb -->
@@ -1296,6 +1313,7 @@
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <MAGrowth>27</MAGrowth>
+      <PAMultiplier>94</PAMultiplier>
     </Job>
     <Job>
       <Id>173</Id> <!-- Chocobo -->
@@ -1304,6 +1322,7 @@
       <HPMultiplier>120</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MAGrowth>27</MAGrowth>
+      <PAMultiplier>82</PAMultiplier>
     </Job>
   </Entries>
 </JobTable>

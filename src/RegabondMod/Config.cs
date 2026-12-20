@@ -59,7 +59,8 @@ public class Config : Configurable<Config>
     [Category("Battle pacing")]
     [DisplayName("Monster toughness")]
     [Description("Regabond: monsters get more HP (HP multiplier typically +5 to +25, e.g. Behemoth 155 (vanilla 140), " +
-                 "Automaton 190 (115)), MP multiplier 100 or more (vanilla as low as 1), reworked PA/MA growth, an element each family " +
+                 "Automaton 190 (115)), MP multiplier 100 or more (vanilla as low as 1), reworked PA/MA growth, PA multipliers tuned so a monster's attack needs about 6 hits to KO an " +
+                 "on-level geared unit (e.g. Bomb 94 (100), Behemoth 79 (134)), an element each family " +
                  "resists, a family reaction instead of Counter, extra skills, and starting MP base 20 (8). Vanilla: the game's " +
                  "monsters. Tables: JobData (monster rows), MonsterJobCommandData, SpawnData row 3.")]
     [DefaultValue(RegabondOrVanilla.Regabond)]
