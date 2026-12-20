@@ -1078,6 +1078,20 @@ Damage is roughly power × MA, so Times1_3 is about +30% magic damage.
   Geomancer and the monster families Regabond changed. They follow the Generic innates and Monster toughness settings.
 - Files: `ability.en`, `item.en`, `jobcommand.en`, `job.en`.
 
+### Enemy levels (Encounters, 2.4.5, experimental)
+- **Story enemy level**: Vanilla (default) / Plus2 / Plus4 / Plus6. Every enemy unit in story, side and WotL battles
+  (encounters 253 and up) gains N levels.
+  - Fixed levels +N, max 99; for example, Lenalian Plateau 5–8 → 9–12 at Plus4.
+  - Party-relative levels become party + N.
+- **Random battle enemy level**: Vanilla (party level) / Plus2 / Plus4 / Plus6 (party + N), for encounters 1–252,
+  including Deep Dungeon floors.
+- **Boss level bonus**: Plus0 (default) / Plus3 / Plus6, extra levels for named enemies.
+- Guests and your own units never change; gear and abilities are untouched.
+- Files: `fftpack/battle_entd1-4_ent.bin` and `event_btlevt_bin_entrydata_add_ent.bin`, written at start-up from the
+  vanilla copies in `Options/Encounters/Vanilla`. At Vanilla they're removed.
+- Conflicts with mods that replace the same files (Ivalice ReMixed, Antidote).
+- Not yet tested in game. Details: `research/encounters.md`.
+
 ## Already the case, so no option
 
 - **Equalized genders**: Regabond already gives men and women the same base stats.

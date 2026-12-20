@@ -21,6 +21,10 @@ public enum RegabondOrVanilla { Regabond, Vanilla }
 
 public enum WotlShops { Never, LateGame, Always }
 
+public enum EnemyLevel { Vanilla, Plus2, Plus4, Plus6 }
+
+public enum BossBonus { Plus0, Plus3, Plus6 }
+
 /// <summary>
 /// Settings shown on Reloaded-II's Configure Mod page. Saving writes the matching files into the mod's FFTIVC folder
 /// (see OptionFiles); the game reads them at its next start. The defaults reproduce the mod as designed.
@@ -133,6 +137,29 @@ public class Config : Configurable<Config>
                  "shops, the game can't list them - set this back to Never. File: WotLItemData (read by WotL Restoration).")]
     [DefaultValue(WotlShops.Never)]
     public WotlShops WotlShops { get; set; } = WotlShops.Never;
+
+    [Category("Encounters")]
+    [DisplayName("Story enemy level (experimental)")]
+    [Description("Vanilla (default): story and side battle enemies keep the game's levels. Plus2/4/6: every enemy unit is " +
+                 "2/4/6 levels higher - fixed levels (most story battles, e.g. Lenalian Plateau 5-8, Fort Besselat 35-39) and " +
+                 "party-relative ones alike (max 99). Guests and your own units are never touched. Includes WotL's added " +
+                 "battles. Untested in game. Files: battle_entd1-4, entrydata_add_ent.")]
+    [DefaultValue(EnemyLevel.Vanilla)]
+    public EnemyLevel StoryEnemyLevel { get; set; } = EnemyLevel.Vanilla;
+
+    [Category("Encounters")]
+    [DisplayName("Random battle enemy level (experimental)")]
+    [Description("Vanilla (default): random battle enemies (and Deep Dungeon floors) are at the party's level. " +
+                 "Plus2/4/6: party level + 2/4/6. Untested in game. Files: battle_entd1-2.")]
+    [DefaultValue(EnemyLevel.Vanilla)]
+    public EnemyLevel RandomEnemyLevel { get; set; } = EnemyLevel.Vanilla;
+
+    [Category("Encounters")]
+    [DisplayName("Boss level bonus (experimental)")]
+    [Description("Plus0 (default): no change. Plus3/Plus6: named enemies (story bosses and named enemy units) get +3/+6 " +
+                 "levels on top of the settings above (max 99). Untested in game.")]
+    [DefaultValue(BossBonus.Plus0)]
+    public BossBonus BossBonus { get; set; } = BossBonus.Plus0;
 
     [Category("Compatibility")]
     [DisplayName("Evasive Stance / Aim +20 JP cost")]
