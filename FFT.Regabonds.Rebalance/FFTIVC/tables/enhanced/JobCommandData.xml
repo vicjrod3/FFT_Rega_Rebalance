@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+This table file is used to overwrite the game's hardcoded job command table.
+
+Refer to: https://ffhacktics.com/wiki/Skillsets
+This table links to nex table 'JobCommand'. Some properties edited here may be overriden by the nex table.
+
+You can use this file as a base to edit Item data in your mod.
+Simply copy this file to your mod's folder under FFTIVC/tables/<enhanced/classic/combined>/JobCommandData.xml.
+
+IMPORTANT: You are free to remove everything and **SHOULD ONLY LEAVE ELEMENTS THAT YOU HAVE EDITED** to avoid conflicts between mods.
+Only properties that are actually included in this file will be tracked as edited. Properties not edited will inherit their
+value from the original table or, from other mods making changes depending on mod order.
+
+IMPORTANT 2: The Id property must NOT be removed for nodes that you're leaving here!
+
+IMPORTANT 3: Id cannot be more than 175 (hardcoded table size is 176).
+
+IMPORTANT 4: You do not need to worry about setting ExtendAbilityIdFlagBits or ExtendReactionSupportMovementIdFlagBits.
+The loader will fill these according to ids. You're free to use ids 0-512 directly.
+
+For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader/blob/master/fftivc.utility.modloader.Interfaces/Tables/Structures/JOB_COMMAND_DATA.cs
+-->
+
+<JobCommandTable>
+  <Version>1</Version>
+  <Entries>
+    <JobCommand>
+      <Id>8</Id> <!-- Aim -->
+      <ExtendAbilityIdFlagBits>ExtendedAbility5, ExtendedAbility4, ExtendedAbility3, ExtendedAbility2, ExtendedAbility1</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <AbilityId1>407</AbilityId1>
+      <AbilityId2>409</AbilityId2>
+      <AbilityId3>411</AbilityId3>
+      <AbilityId4>412</AbilityId4>
+      <AbilityId5>413</AbilityId5>
+      <AbilityId6>0</AbilityId6>
+      <AbilityId7>0</AbilityId7>
+      <AbilityId8>0</AbilityId8>
+    </JobCommand>
+    <JobCommand>
+      <Id>14</Id> <!-- Steal -->
+      <ExtendAbilityIdFlagBits>ExtendedAbility8, ExtendedAbility7, ExtendedAbility6, ExtendedAbility5, ExtendedAbility4, ExtendedAbility3, ExtendedAbility2, ExtendedAbility1, ExtendedAbility9</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <AbilityId9>299</AbilityId9>
+    </JobCommand>
+    <JobCommand>
+      <Id>16</Id> <!-- Mystic Arts -->
+      <ExtendAbilityIdFlagBits>ExtendedAbility8, ExtendedAbility7, ExtendedAbility6, ExtendedAbility5, ExtendedAbility4, ExtendedAbility3, ExtendedAbility2, ExtendedAbility1, ExtendedAbility15, ExtendedAbility14, ExtendedAbility13, ExtendedAbility12, ExtendedAbility11, ExtendedAbility10, ExtendedAbility9</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <AbilityId15>166</AbilityId15>
+    </JobCommand>
+    <JobCommand>
+      <Id>17</Id> <!-- Geomancy / 風水術 / Géomancie / Feng Shui -->
+      <ExtendAbilityIdFlagBits>0</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <ReactionSupportMovementId5>460</ReactionSupportMovementId5>
+    </JobCommand>
+    <JobCommand>
+      <Id>18</Id> <!-- Jump -->
+      <ExtendAbilityIdFlagBits>ExtendedAbility6, ExtendedAbility5, ExtendedAbility4, ExtendedAbility3, ExtendedAbility2, ExtendedAbility1</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <AbilityId1>396</AbilityId1>
+      <AbilityId2>397</AbilityId2>
+      <AbilityId3>398</AbilityId3>
+      <AbilityId4>400</AbilityId4>
+      <AbilityId5>403</AbilityId5>
+      <AbilityId6>405</AbilityId6>
+      <AbilityId7>0</AbilityId7>
+      <AbilityId8>0</AbilityId8>
+      <AbilityId9>0</AbilityId9>
+      <AbilityId10>0</AbilityId10>
+      <AbilityId11>0</AbilityId11>
+      <AbilityId12>0</AbilityId12>
+    </JobCommand>
+    <JobCommand>
+      <Id>20</Id> <!-- Throw -->
+      <ExtendAbilityIdFlagBits>ExtendedAbility4, ExtendedAbility3, ExtendedAbility2, ExtendedAbility1</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <AbilityId4>387</AbilityId4>
+      <AbilityId5>0</AbilityId5>
+      <AbilityId6>0</AbilityId6>
+      <AbilityId7>0</AbilityId7>
+      <AbilityId8>0</AbilityId8>
+      <AbilityId9>0</AbilityId9>
+      <AbilityId10>0</AbilityId10>
+      <AbilityId11>0</AbilityId11>
+      <AbilityId12>0</AbilityId12>
+    </JobCommand>
+    <JobCommand>
+      <Id>25</Id> <!-- Mettle / ガッツ / Vaillance / Einsatz -->
+      <ExtendAbilityIdFlagBits>0</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <ReactionSupportMovementId2>456</ReactionSupportMovementId2>
+    </JobCommand>
+    <JobCommand>
+      <Id>26</Id> <!-- Mettle / ガッツ / Vaillance / Einsatz -->
+      <ExtendAbilityIdFlagBits>0</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <ReactionSupportMovementId2>456</ReactionSupportMovementId2>
+    </JobCommand>
+    <JobCommand>
+      <Id>27</Id> <!-- Mettle / ガッツ / Vaillance / Einsatz -->
+      <ExtendAbilityIdFlagBits>ExtendedAbility8, ExtendedAbility7, ExtendedAbility6, ExtendedAbility5, ExtendedAbility4, ExtendedAbility3, ExtendedAbility2, ExtendedAbility1, ExtendedAbility11, ExtendedAbility10, ExtendedAbility9</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <AbilityId10>165</AbilityId10>
+      <AbilityId11>166</AbilityId11>
+      <ReactionSupportMovementId2>456</ReactionSupportMovementId2>
+    </JobCommand>
+    <JobCommand>
+      <Id>32</Id> <!-- Fell Sword / 暗黒剣 / Lames ténébreuses / Schwarzschwert -->
+      <ExtendAbilityIdFlagBits>0</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <ReactionSupportMovementId2>456</ReactionSupportMovementId2>
+    </JobCommand>
+    <JobCommand>
+      <Id>33</Id> <!-- Holy Sword -->
+      <ExtendAbilityIdFlagBits>ExtendedAbility8, ExtendedAbility7, ExtendedAbility6, ExtendedAbility5, ExtendedAbility4, ExtendedAbility3, ExtendedAbility2, ExtendedAbility1</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <AbilityId6>146</AbilityId6>
+      <AbilityId7>149</AbilityId7>
+      <AbilityId8>152</AbilityId8>
+      <ReactionSupportMovementId2>456</ReactionSupportMovementId2>
+    </JobCommand>
+    <JobCommand>
+      <Id>34</Id> <!-- Holy Sword -->
+      <ExtendAbilityIdFlagBits>ExtendedAbility6, ExtendedAbility5, ExtendedAbility4, ExtendedAbility3, ExtendedAbility2, ExtendedAbility1</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <AbilityId4>146</AbilityId4>
+      <AbilityId5>149</AbilityId5>
+      <AbilityId6>152</AbilityId6>
+      <ReactionSupportMovementId2>456</ReactionSupportMovementId2>
+    </JobCommand>
+    <JobCommand>
+      <Id>37</Id> <!-- Aimed Shot -->
+      <ExtendAbilityIdFlagBits>ExtendedAbility5, ExtendedAbility4, ExtendedAbility3, ExtendedAbility2, ExtendedAbility1</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <AbilityId4>149</AbilityId4>
+      <AbilityId5>150</AbilityId5>
+      <ReactionSupportMovementId2>461</ReactionSupportMovementId2>
+    </JobCommand>
+    <JobCommand>
+      <Id>38</Id> <!-- Aimed Shot -->
+      <ExtendAbilityIdFlagBits>ExtendedAbility5, ExtendedAbility4, ExtendedAbility3, ExtendedAbility2, ExtendedAbility1</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <AbilityId4>149</AbilityId4>
+      <AbilityId5>150</AbilityId5>
+      <ReactionSupportMovementId2>461</ReactionSupportMovementId2>
+    </JobCommand>
+    <JobCommand>
+      <Id>39</Id> <!-- Fell Sword / 暗黒剣 / Lames ténébreuses / Schwarzschwert -->
+      <ExtendAbilityIdFlagBits>0</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <ReactionSupportMovementId2>456</ReactionSupportMovementId2>
+    </JobCommand>
+    <JobCommand>
+      <Id>40</Id> <!-- Holy Sword -->
+      <ExtendAbilityIdFlagBits>ExtendedAbility8, ExtendedAbility7, ExtendedAbility6, ExtendedAbility5, ExtendedAbility4, ExtendedAbility3, ExtendedAbility2, ExtendedAbility1</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <AbilityId6>146</AbilityId6>
+      <AbilityId7>149</AbilityId7>
+      <AbilityId8>152</AbilityId8>
+      <ReactionSupportMovementId2>456</ReactionSupportMovementId2>
+    </JobCommand>
+    <JobCommand>
+      <Id>41</Id> <!-- Limit -->
+      <ExtendAbilityIdFlagBits>ExtendedAbility8, ExtendedAbility7, ExtendedAbility6, ExtendedAbility5, ExtendedAbility4, ExtendedAbility3, ExtendedAbility2, ExtendedAbility1, ExtendedAbility9</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <AbilityId9>146</AbilityId9>
+      <ReactionSupportMovementId2>456</ReactionSupportMovementId2>
+    </JobCommand>
+    <JobCommand>
+      <Id>48</Id> <!-- Holy Sword / 聖剣技 / Lames sacrées / Heilige Klinge -->
+      <ExtendAbilityIdFlagBits>0</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <ReactionSupportMovementId2>456</ReactionSupportMovementId2>
+    </JobCommand>
+    <JobCommand>
+      <Id>58</Id> <!-- Holy Sword / 聖剣技 / Lames sacrées / Heilige Klinge -->
+      <ExtendAbilityIdFlagBits>0</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <ReactionSupportMovementId2>456</ReactionSupportMovementId2>
+    </JobCommand>
+    <JobCommand>
+      <Id>59</Id> <!-- Sword Spirit / 刀魂放気 / Esprit des lames / Schwertseele -->
+      <ExtendAbilityIdFlagBits>0</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <ReactionSupportMovementId2>456</ReactionSupportMovementId2>
+    </JobCommand>
+    <JobCommand>
+      <Id>60</Id> <!-- Unyielding Blade / 剛剣 / Lames inflexibles / Eiserne Klinge -->
+      <ExtendAbilityIdFlagBits>0</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <ReactionSupportMovementId2>456</ReactionSupportMovementId2>
+    </JobCommand>
+    <JobCommand>
+      <Id>62</Id> <!-- Sword Spirit / 刀魂放気 / Esprit des lames / Schwertseele -->
+      <ExtendAbilityIdFlagBits>0</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <ReactionSupportMovementId2>456</ReactionSupportMovementId2>
+    </JobCommand>
+    <JobCommand>
+      <Id>64</Id> <!-- Unyielding Blade / 剛剣 / Lames inflexibles / Eiserne Klinge -->
+      <ExtendAbilityIdFlagBits>0</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <ReactionSupportMovementId2>456</ReactionSupportMovementId2>
+    </JobCommand>
+    <JobCommand>
+      <Id>66</Id> <!-- Unyielding Blade / 剛剣 / Lames inflexibles / Eiserne Klinge -->
+      <ExtendAbilityIdFlagBits>0</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <ReactionSupportMovementId2>456</ReactionSupportMovementId2>
+    </JobCommand>
+    <JobCommand>
+      <Id>67</Id> <!-- Unyielding Blade / 剛剣 / Lames inflexibles / Eiserne Klinge -->
+      <ExtendAbilityIdFlagBits>0</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <ReactionSupportMovementId2>456</ReactionSupportMovementId2>
+    </JobCommand>
+    <JobCommand>
+      <Id>68</Id> <!-- Aimed Shot -->
+      <ExtendAbilityIdFlagBits>ExtendedAbility5, ExtendedAbility4, ExtendedAbility3, ExtendedAbility2, ExtendedAbility1</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <AbilityId4>149</AbilityId4>
+      <AbilityId5>150</AbilityId5>
+      <ReactionSupportMovementId2>461</ReactionSupportMovementId2>
+    </JobCommand>
+    <JobCommand>
+      <Id>69</Id> <!-- Spellblade / 魔法剣 / Magilame / Magieklinge -->
+      <ExtendAbilityIdFlagBits>ExtendedAbility15</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <ReactionSupportMovementId2>456</ReactionSupportMovementId2>
+    </JobCommand>
+    <JobCommand>
+      <Id>70</Id> <!-- Swordsmanship / 剣技 / Arts de l'épée / Schwertkunst -->
+      <ExtendAbilityIdFlagBits>0</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <ReactionSupportMovementId2>456</ReactionSupportMovementId2>
+    </JobCommand>
+    <JobCommand>
+      <Id>74</Id> <!-- Swordplay / 全剣技 / Épée universelle / Schwertmeister -->
+      <ExtendAbilityIdFlagBits>0</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <ReactionSupportMovementId2>456</ReactionSupportMovementId2>
+    </JobCommand>
+  </Entries>
+</JobCommandTable>

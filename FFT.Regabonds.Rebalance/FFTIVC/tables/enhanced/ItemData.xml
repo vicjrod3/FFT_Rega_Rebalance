@@ -1,0 +1,807 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+This table file is used to overwrite the game's hardcoded item table.
+
+Refer to: https://ffhacktics.com/wiki/Item_Data
+This table links to nex table 'Item'. Some properties edited here may be overriden by the nex table.
+
+You can use this file as a base to edit Item data in your mod.
+Simply copy this file to your mod's folder under FFTIVC/tables/<enhanced/classic/combined>/ItemData.xml.
+
+IMPORTANT: You are free to remove everything and **SHOULD ONLY LEAVE ELEMENTS THAT YOU HAVE EDITED** to avoid conflicts between mods.
+Only properties that are actually included in this file will be tracked as edited. Properties not edited will inherit their
+value from the original table or, from other mods making changes depending on mod order.
+
+IMPORTANT 2: The Id property must NOT be removed for nodes that you're leaving here!
+
+IMPORTANT 3: Id cannot be more than 260 (hardcoded table size is 261 across two tables - 256 + 5 (extended)).
+
+For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader/blob/master/fftivc.utility.modloader.Interfaces/Tables/Structures/ITEM_COMMON_DATA.cs
+-->
+
+<ItemTable>
+  <Version>1</Version>
+  <Entries>
+    <Item>
+      <Id>9</Id> <!-- Air Knife -->
+      <EquipBonusId>33</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>10</Id> <!-- Zwill Straightblade -->
+      <RequiredLevel>50</RequiredLevel>
+    </Item>
+    <Item>
+      <Id>16</Id> <!-- Sasuke's Blade -->
+      <RequiredLevel>50</RequiredLevel>
+    </Item>
+    <Item>
+      <Id>17</Id> <!-- Iga Blade -->
+      <RequiredLevel>50</RequiredLevel>
+      <EquipBonusId>6</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>18</Id> <!-- Koga Blade -->
+      <RequiredLevel>50</RequiredLevel>
+    </Item>
+    <Item>
+      <Id>22</Id> <!-- Mythril Sword -->
+      <EquipBonusId>1</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>24</Id> <!-- Coral Sword / さんこのつるき / epee de corail / korallschwert -->
+      <EquipBonusId>32</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>26</Id> <!-- Sleep Blade / ねむりのつるき / sabre des soupirs / schlummerklinge -->
+      <EquipBonusId>61</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>29</Id> <!-- Icebrand / あいすふらんと / epee de glace / eisbrand -->
+      <EquipBonusId>29</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>30</Id> <!-- Runeblade / るーんふれいと / lame runique / runenklinge -->
+      <EquipBonusId>14</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>31</Id> <!-- Nagnarok / なくらろく / nagrarok / nagrarok -->
+      <RequiredLevel>50</RequiredLevel>
+    </Item>
+    <Item>
+      <Id>32</Id> <!-- Materia Blade / まてりあふれいと / lame materia / materia-klinge -->
+      <RequiredLevel>50</RequiredLevel>
+    </Item>
+    <Item>
+      <Id>33</Id> <!-- Defender / てぃふぇんたー / defenderesse / verteidiger -->
+      <RequiredLevel>50</RequiredLevel>
+      <EquipBonusId>43</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>34</Id> <!-- Save the Queen / せいふさくぃーん / garde la reine / koniginnenwache -->
+      <RequiredLevel>50</RequiredLevel>
+      <EquipBonusId>40</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>35</Id> <!-- Excalibur / えくすかりはー / excalibur / excalibur -->
+      <RequiredLevel>50</RequiredLevel>
+      <EquipBonusId>37</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>36</Id> <!-- Ragnarok / らくなろく / ragnarok / ragnarok -->
+      <RequiredLevel>50</RequiredLevel>
+      <EquipBonusId>46</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>37</Id> <!-- Chaos Blade / かおすふれいと / lame du chaos / fatalis -->
+      <RequiredLevel>50</RequiredLevel>
+      <EquipBonusId>22</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>46</Id> <!-- Masamune / まさむね / masamune / masamune -->
+      <RequiredLevel>50</RequiredLevel>
+      <TypeFlags>Weapon</TypeFlags>
+      <Price>40000</Price>
+    </Item>
+    <Item>
+      <Id>47</Id> <!-- Chirijiraden / ちりしらてんかさりつるき / chirijiraden kazari / chirijiraden -->
+      <RequiredLevel>50</RequiredLevel>
+      <TypeFlags>Weapon</TypeFlags>
+      <Price>40000</Price>
+    </Item>
+    <Item>
+      <Id>48</Id> <!-- Battle Axe / はとるあっくす / hache de guerre / kampfaxt -->
+      <EquipBonusId>9</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>49</Id> <!-- Giant's Axe / きょしんのおの / hache de geant / riesenaxt -->
+      <EquipBonusId>15</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>50</Id> <!-- Slasher / すらっしゃー / fendeuse / schlitzer -->
+      <EquipBonusId>15</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>52</Id> <!-- Thunder Rod / さんたーろっと / sceptre de foudre / blitzrute -->
+      <EquipBonusId>31</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>53</Id> <!-- Flame Rod / ふれいむろっと / sceptre de flamme / flammenzepter -->
+      <EquipBonusId>27</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>54</Id> <!-- Ice Rod / あいすろっと / sceptre de glace / frostrute -->
+      <EquipBonusId>30</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>55</Id> <!-- Poison Rod / ほいすんろっと / sceptre toxique / giftrute -->
+      <EquipBonusId>58</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>56</Id> <!-- Wizard's Rod / うぃさーとろっと / sceptre de sorcier / magierrute -->
+      <EquipBonusId>14</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>57</Id> <!-- Dragon Rod / とらこんろっと / sceptre de dragon / drachenstab -->
+      <RequiredLevel>50</RequiredLevel>
+      <EquipBonusId>44</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>58</Id> <!-- Rod of Faith / ふぇいすろっと / sceptre de la foi / ener-rute -->
+      <RequiredLevel>50</RequiredLevel>
+      <EquipBonusId>35</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>60</Id> <!-- White Staff / ほわいとすたっふ / crosse blanche / weisser stab -->
+      <EquipBonusId>54</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>61</Id> <!-- Healing Staff / いやしのつえ / baton guerisseur / heilerstab -->
+      <TypeFlags>Weapon</TypeFlags>
+      <EquipBonusId>43</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>62</Id> <!-- Serpent Staff / へひのつえ / baton ophidien / schlangenstab -->
+      <EquipBonusId>58</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>63</Id> <!-- Mage's Staff / ましゅつしのつえ / baton de mage / zauberstab -->
+      <EquipBonusId>14</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>64</Id> <!-- Golden Staff / こーるとすたっふ / crosse dor / goldstock -->
+      <EquipBonusId>28</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>65</Id> <!-- Zeus Mace / めいすおふせうす / masse de zeus / zeus kolben -->
+      <RequiredLevel>50</RequiredLevel>
+      <EquipBonusId>16</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>66</Id> <!-- Staff of the Magi / けんしゃのつえ / baton de sage / weisenstock -->
+      <RequiredLevel>50</RequiredLevel>
+      <EquipBonusId>21</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>70</Id> <!-- Scorpion Tail / さそりのしっほ / queue de scorpion / skorpion -->
+      <RequiredLevel>50</RequiredLevel>
+    </Item>
+    <Item>
+      <Id>71</Id> <!-- Romandan Pistol / ろまんたしゅう / fusil romandien / romanda-flinte -->
+      <TypeFlags>Weapon</TypeFlags>
+    </Item>
+    <Item>
+      <Id>72</Id> <!-- Mythril Gun / みすりるしゅう / fusil de mithril / mithril-flinte -->
+      <TypeFlags>Weapon</TypeFlags>
+      <EquipBonusId>1</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>73</Id> <!-- Stoneshooter / せきかしゅう / fusil petrifiant / steinflinte -->
+      <RequiredLevel>50</RequiredLevel>
+      <EquipBonusId>47</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>74</Id> <!-- Glacial Gun / くれいしゃるかん / cryopistolet / frostflinte -->
+      <RequiredLevel>50</RequiredLevel>
+    </Item>
+    <Item>
+      <Id>75</Id> <!-- Blaze Gun / ふれいすかん / pyropistolet / feuertrommel -->
+      <RequiredLevel>50</RequiredLevel>
+    </Item>
+    <Item>
+      <Id>76</Id> <!-- Blaster / ふらすとかん / foudropistolet / strahlenkanone -->
+      <RequiredLevel>50</RequiredLevel>
+    </Item>
+    <Item>
+      <Id>78</Id> <!-- Knightslayer / ないときらー / galanticide / ritterschreck -->
+      <TypeFlags>Weapon</TypeFlags>
+    </Item>
+    <Item>
+      <Id>82</Id> <!-- Gastrophetes / かすとらふぇてす / gastraphete / gastraphetes -->
+      <TypeFlags>Weapon</TypeFlags>
+    </Item>
+    <Item>
+      <Id>88</Id> <!-- Mythril Bow / みすりるのゆみ / arc de mithril / mithril-bogen -->
+      <EquipBonusId>1</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>90</Id> <!-- Yoichi Bow / よいちのゆみ / arc de yoichi / yoichi-bogen -->
+      <RequiredLevel>50</RequiredLevel>
+    </Item>
+    <Item>
+      <Id>91</Id> <!-- Perseus Bow / へるせうすのゆみ / arc de persee / perseus' bogen -->
+      <RequiredLevel>50</RequiredLevel>
+    </Item>
+    <Item>
+      <Id>92</Id> <!-- Lamia's Harp / らみあのたてこと / lyre de lamia / lamia-harfe -->
+      <EquipBonusId>50</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>98</Id> <!-- Omnilex / またれむしえん / omnilex / omnilex -->
+      <RequiredLevel>50</RequiredLevel>
+    </Item>
+    <Item>
+      <Id>101</Id> <!-- Mythril Spear / みすりるすひあ / hast de mithril / mithril-speer -->
+      <EquipBonusId>0</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>104</Id> <!-- Holy Lance / ほーりーらんす / lance sacree / heilige lanze -->
+      <RequiredLevel>50</RequiredLevel>
+    </Item>
+    <Item>
+      <Id>105</Id> <!-- Dragon Whisker / りゅうのひけ / barbe de dragon / drachenbart -->
+      <RequiredLevel>50</RequiredLevel>
+    </Item>
+    <Item>
+      <Id>106</Id> <!-- Javelin / しゃへりん / javelot / wurfspeer -->
+      <RequiredLevel>50</RequiredLevel>
+    </Item>
+    <Item>
+      <Id>112</Id> <!-- Ivory Pole / そうけのほう / baton divoire / elfenbeinstab -->
+      <RequiredLevel>50</RequiredLevel>
+      <EquipBonusId>34</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>114</Id> <!-- Whale Whisker / くしらのひけ / barbe de cachalot / walbart -->
+      <RequiredLevel>50</RequiredLevel>
+    </Item>
+    <Item>
+      <Id>115</Id> <!-- Catskin Bag / ちゃこるのはっく / sac de marque c. / chagaulle-tasche -->
+      <RequiredLevel>50</RequiredLevel>
+      <EquipBonusId>1</EquipBonusId>
+      <Price>10000</Price>
+    </Item>
+    <Item>
+      <Id>116</Id> <!-- Fallingstar Bag / ふぁすてのはっく / sac de marque f.s. / fastait-tasche -->
+      <RequiredLevel>50</RequiredLevel>
+      <Price>20000</Price>
+    </Item>
+    <Item>
+      <Id>117</Id> <!-- Proudhide Bag / はとらのはっく / sac de marque p. / patora-tasche -->
+      <RequiredLevel>50</RequiredLevel>
+      <EquipBonusId>43</EquipBonusId>
+      <Price>30000</Price>
+    </Item>
+    <Item>
+      <Id>118</Id> <!-- Hardscale Bag / へりおねのはっく / sac de marque h. / helione-tasche -->
+      <RequiredLevel>50</RequiredLevel>
+      <EquipBonusId>11</EquipBonusId>
+      <Price>40000</Price>
+    </Item>
+    <Item>
+      <Id>121</Id> <!-- Wyrmweave Silk / りょうさんけん / etoffe de brocart / seidentuch -->
+      <RequiredLevel>50</RequiredLevel>
+    </Item>
+    <Item>
+      <Id>132</Id> <!-- Mythril Shield / みすりるしーると / bouclier de mithril / mithril-schild -->
+      <EquipBonusId>0</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>133</Id> <!-- Golden Shield / こーるとしーると / bouclier dor / goldschild -->
+      <EquipBonusId>72</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>134</Id> <!-- Ice Shield / あいすしーると / bouclier de glace / eisschild -->
+      <EquipBonusId>25</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>135</Id> <!-- Flame Shield / ふれいむしーると / bouclier de feu / flammenschild -->
+      <EquipBonusId>24</EquipBonusId>
+      <Price>6000</Price>
+    </Item>
+    <Item>
+      <Id>136</Id> <!-- Aegis Shield / いーしすのたて / aegis / aegis-schild -->
+      <EquipBonusId>46</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>137</Id> <!-- Diamond Shield / たいあしーると / bouclier de diamant / diamantschild -->
+      <EquipBonusId>40</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>140</Id> <!-- Genji Shield / けんしのたて / bouclier genji / genji-schild -->
+      <RequiredLevel>50</RequiredLevel>
+      <TypeFlags>Shield</TypeFlags>
+      <Price>60000</Price>
+      <ShopAvailability>Chapter4_KillElmdor</ShopAvailability>
+    </Item>
+    <Item>
+      <Id>141</Id> <!-- Kaiser Shield / かえさるふれーと / bouclier de cesar / kaiserschild -->
+      <EquipBonusId>26</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>142</Id> <!-- Venetian Shield / へねちあふれーと / bouclier venitien / venetia-schild -->
+      <EquipBonusId>71</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>144</Id> <!-- Leather Helm / れさーへるむ / casque de cuir / lederhelm -->
+      <Price>150</Price>
+    </Item>
+    <Item>
+      <Id>145</Id> <!-- Bronze Helm / ふろんすへるむ / casque de bronze / bronzehelm -->
+      <Price>300</Price>
+    </Item>
+    <Item>
+      <Id>146</Id> <!-- Iron Helm / あいあんへるむ / armet de fer / eisenhelm -->
+      <Price>600</Price>
+    </Item>
+    <Item>
+      <Id>147</Id> <!-- Barbut / はるひゅーた / barbute / barbuta -->
+      <Price>900</Price>
+    </Item>
+    <Item>
+      <Id>148</Id> <!-- Mythril Helm / みすりるへるむ / armet de mithril / mithril-helm -->
+      <EquipBonusId>0</EquipBonusId>
+      <Price>1200</Price>
+    </Item>
+    <Item>
+      <Id>149</Id> <!-- Golden Helm / こーるとへるむ / casque dor / goldhelm -->
+      <EquipBonusId>72</EquipBonusId>
+      <Price>1500</Price>
+    </Item>
+    <Item>
+      <Id>150</Id> <!-- Close Helmet / くろすへるむ / bascinet / kreuzhelm -->
+      <Price>2000</Price>
+    </Item>
+    <Item>
+      <Id>151</Id> <!-- Diamond Helm / たいあへるむ / armet de diamant / diamanthelm -->
+      <RequiredLevel>25</RequiredLevel>
+      <EquipBonusId>40</EquipBonusId>
+      <Price>5000</Price>
+    </Item>
+    <Item>
+      <Id>152</Id> <!-- Platinum Helm / ふらちなへるむ / casque de platine / platinhelm -->
+      <Price>4000</Price>
+    </Item>
+    <Item>
+      <Id>153</Id> <!-- Circlet / さーくれっと / diademe / stirnreif -->
+      <EquipBonusId>9</EquipBonusId>
+      <Price>5000</Price>
+    </Item>
+    <Item>
+      <Id>154</Id> <!-- Crystal Helm / くりすたるへるむ / casque de cristal / kristallhelm -->
+      <EquipBonusId>63</EquipBonusId>
+      <Price>7000</Price>
+    </Item>
+    <Item>
+      <Id>155</Id> <!-- Genji Helm / けんしのかふと / casque genji / genji-helm -->
+      <RequiredLevel>50</RequiredLevel>
+      <TypeFlags>Headgear</TypeFlags>
+      <Price>20000</Price>
+      <ShopAvailability>Chapter4_KillElmdor</ShopAvailability>
+    </Item>
+    <Item>
+      <Id>156</Id> <!-- Grand Helm / くらんとへるむ / casque de maitre / stechhelm -->
+      <EquipBonusId>48</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>157</Id> <!-- Leather Cap / かわのほうし / chapeau de cuir / lederhut -->
+      <Price>100</Price>
+    </Item>
+    <Item>
+      <Id>158</Id> <!-- Plumed Hat / はねつきほうし / chapeau a plume / federhut -->
+      <EquipBonusId>49</EquipBonusId>
+      <Price>200</Price>
+    </Item>
+    <Item>
+      <Id>159</Id> <!-- Red Hood / あかすきん / chaperon rouge / rote kappe -->
+      <EquipBonusId>67</EquipBonusId>
+      <Price>400</Price>
+    </Item>
+    <Item>
+      <Id>160</Id> <!-- Headgear / へっときあ / protege tete / kopfschutz -->
+      <EquipBonusId>9</EquipBonusId>
+      <Price>600</Price>
+    </Item>
+    <Item>
+      <Id>161</Id> <!-- Wizard's Hat / さんかくほうし / chapeau pointu / spitzhut -->
+      <EquipBonusId>1</EquipBonusId>
+      <Price>1000</Price>
+    </Item>
+    <Item>
+      <Id>162</Id> <!-- Green Beret / くりーんへれー / beret vert / grunes barett -->
+      <EquipBonusId>11</EquipBonusId>
+      <Price>1500</Price>
+    </Item>
+    <Item>
+      <Id>163</Id> <!-- Headband / ねしりはちまき / bandeau torsade / stirnband -->
+      <EquipBonusId>15</EquipBonusId>
+      <Price>2500</Price>
+    </Item>
+    <Item>
+      <Id>164</Id> <!-- Celebrant's Miter / しさいのほうし / coiffe de pretre / mitra -->
+      <EquipBonusId>14</EquipBonusId>
+      <Price>3000</Price>
+    </Item>
+    <Item>
+      <Id>165</Id> <!-- Black Cowl / くろすきん / capuchon noir / schwarze kappe -->
+      <EquipBonusId>53</EquipBonusId>
+      <Price>3500</Price>
+    </Item>
+    <Item>
+      <Id>166</Id> <!-- Gold Hairpin / きんのかみかさり / barrette dor / goldspange -->
+      <EquipBonusId>59</EquipBonusId>
+      <Price>6000</Price>
+    </Item>
+    <Item>
+      <Id>167</Id> <!-- Lambent Hat / せんこうまほう / chapeau vif eclair / lichthut -->
+      <EquipBonusId>11</EquipBonusId>
+      <Price>8000</Price>
+    </Item>
+    <Item>
+      <Id>168</Id> <!-- Thief's Cap / しーふのほうし / chapeau de voleur / diebesmutze -->
+      <EquipBonusId>20</EquipBonusId>
+      <Price>12000</Price>
+    </Item>
+    <Item>
+      <Id>169</Id> <!-- Hairband / かちゅーしゃ / serre tete / haarreif -->
+      <EquipBonusId>68</EquipBonusId>
+      <Price>15000</Price>
+      <ShopAvailability>Chapter4_KillElmdor</ShopAvailability>
+    </Item>
+    <Item>
+      <Id>170</Id> <!-- Barrette / はれった / barrette / haarspange -->
+      <RequiredLevel>50</RequiredLevel>
+      <Price>15000</Price>
+      <ShopAvailability>Chapter4_KillElmdor</ShopAvailability>
+    </Item>
+    <Item>
+      <Id>171</Id> <!-- Ribbon / りほん / ruban / schleife -->
+      <RequiredLevel>50</RequiredLevel>
+      <EquipBonusId>69</EquipBonusId>
+      <Price>35000</Price>
+      <ShopAvailability>Chapter4_KillElmdor</ShopAvailability>
+    </Item>
+    <Item>
+      <Id>172</Id> <!-- Leather Armor / かわのよろい / armure de cuir / lederrustung -->
+      <Price>300</Price>
+    </Item>
+    <Item>
+      <Id>173</Id> <!-- Linen Cuirass / りねんきゅらっさ / cuirasse de lin / leinenkurass -->
+      <Price>800</Price>
+    </Item>
+    <Item>
+      <Id>174</Id> <!-- Bronze Armor / ふろんすあーまー / armure de bronze / bronzerustung -->
+      <Price>1200</Price>
+    </Item>
+    <Item>
+      <Id>175</Id> <!-- Chainmail / ちぇいんめいる / cotte de mailles / kettenhemd -->
+      <Price>2000</Price>
+    </Item>
+    <Item>
+      <Id>176</Id> <!-- Mythril Armor / みすりるあーまー / armure de mithril / mithril-rustung -->
+      <EquipBonusId>0</EquipBonusId>
+      <Price>3200</Price>
+    </Item>
+    <Item>
+      <Id>177</Id> <!-- Plate Mail / ふれいとめいる / cotte de plates / plattenpanzer -->
+      <Price>4200</Price>
+    </Item>
+    <Item>
+      <Id>178</Id> <!-- Golden Armor / こーるとあーまー / armure dor / goldrustung -->
+      <EquipBonusId>72</EquipBonusId>
+      <Price>7000</Price>
+    </Item>
+    <Item>
+      <Id>179</Id> <!-- Diamond Armor / たいああーまー / armure de diamant / diamantrustung -->
+      <EquipBonusId>40</EquipBonusId>
+      <Price>10000</Price>
+    </Item>
+    <Item>
+      <Id>180</Id> <!-- Platinum Armor / ふらちなあーまー / armure de platine / platinrustung -->
+      <Price>13000</Price>
+    </Item>
+    <Item>
+      <Id>181</Id> <!-- Carabineer Mail / きゃらひにえーる / carabiniere / karabinierrustung -->
+      <Price>18000</Price>
+    </Item>
+    <Item>
+      <Id>182</Id> <!-- Crystal Mail / くりすたるめいる / cotte de cristal / kristallrustung -->
+      <Price>26000</Price>
+    </Item>
+    <Item>
+      <Id>183</Id> <!-- Genji Armor / けんしのよろい / armure genji / genji-rustung -->
+      <RequiredLevel>50</RequiredLevel>
+      <Price>40000</Price>
+      <ShopAvailability>Chapter4_KillElmdor</ShopAvailability>
+    </Item>
+    <Item>
+      <Id>184</Id> <!-- Mirror Mail / りふれくとめいる / cotte reflectrice / reflek-rustung -->
+      <EquipBonusId>42</EquipBonusId>
+      <Price>32000</Price>
+    </Item>
+    <Item>
+      <Id>186</Id> <!-- Clothing / ふく / habit / gewand -->
+      <Price>250</Price>
+    </Item>
+    <Item>
+      <Id>187</Id> <!-- Leather Clothing / かわのふく / habit de cuir / lederhemd -->
+      <Price>500</Price>
+    </Item>
+    <Item>
+      <Id>188</Id> <!-- Leather Plate / れさーふれいと / plastron de cuir / lederpanzer -->
+      <Price>1000</Price>
+    </Item>
+    <Item>
+      <Id>189</Id> <!-- Ringmail / ちぇいんふれいと / plastron de mailles / ringpanzer -->
+      <EquipBonusId>57</EquipBonusId>
+      <Price>1500</Price>
+    </Item>
+    <Item>
+      <Id>190</Id> <!-- Mythril Vest / みすりるへすと / veston de mithril / mithril-weste -->
+      <EquipBonusId>1</EquipBonusId>
+      <Price>2500</Price>
+    </Item>
+    <Item>
+      <Id>191</Id> <!-- Adamant Vest / あたまんへすと / veston dadamantium / adamant-weste -->
+      <Price>3500</Price>
+    </Item>
+    <Item>
+      <Id>192</Id> <!-- Wizard Clothing / ましゅつしのふく / tunique de sorcier / zaubergewand -->
+      <EquipBonusId>1</EquipBonusId>
+      <Price>3500</Price>
+    </Item>
+    <Item>
+      <Id>193</Id> <!-- Brigandine / ふりかんたいん / brigandine / brigantine -->
+      <EquipBonusId>52</EquipBonusId>
+      <Price>5000</Price>
+    </Item>
+    <Item>
+      <Id>194</Id> <!-- Jujitsu Gi / しゅうしゅつとうき / tenue de jujutsu / judoanzug -->
+      <EquipBonusId>9</EquipBonusId>
+      <Price>7000</Price>
+    </Item>
+    <Item>
+      <Id>195</Id> <!-- Power Garb / ちからたすき / sangle de force / energiescharpe -->
+      <EquipBonusId>15</EquipBonusId>
+      <Price>11000</Price>
+    </Item>
+    <Item>
+      <Id>196</Id> <!-- Gaia Gear / たいちのころも / tunique de gaia / gaia-anzug -->
+      <EquipBonusId>23</EquipBonusId>
+      <Price>16000</Price>
+    </Item>
+    <Item>
+      <Id>197</Id> <!-- Ninja Gear / しのひのころも / tenue de shinobi / ninja-anzug -->
+      <EquipBonusId>19</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>198</Id> <!-- Black Garb / くろしょうそく / tenue noire / dunkelanzug -->
+      <EquipBonusId>65</EquipBonusId>
+      <Price>20000</Price>
+    </Item>
+    <Item>
+      <Id>199</Id> <!-- Rubber Suit / らはーこんしゃす / tunique de latex / gummianzug -->
+      <EquipBonusId>73</EquipBonusId>
+      <Price>40000</Price>
+    </Item>
+    <Item>
+      <Id>200</Id> <!-- Hempen Robe / あさのろーふ / robe de lin / hanfrobe -->
+      <EquipBonusId>1</EquipBonusId>
+      <Price>2000</Price>
+    </Item>
+    <Item>
+      <Id>201</Id> <!-- Silken Robe / しるくのろーふ / robe de soie / seidenrobe -->
+      <EquipBonusId>1</EquipBonusId>
+      <Price>3500</Price>
+    </Item>
+    <Item>
+      <Id>202</Id> <!-- Wizard's Robe / ましゅつしのろーふ / robe denchanteur / zauberumhang -->
+      <EquipBonusId>14</EquipBonusId>
+      <Price>6000</Price>
+    </Item>
+    <Item>
+      <Id>203</Id> <!-- Chameleon Robe / かめれおんろーふ / robe cameleon / mistelrobe -->
+      <EquipBonusId>38</EquipBonusId>
+      <Price>8000</Price>
+    </Item>
+    <Item>
+      <Id>204</Id> <!-- White Robe / しろのろーふ / robe blanche / weisse robe -->
+      <EquipBonusId>5</EquipBonusId>
+      <Price>14000</Price>
+    </Item>
+    <Item>
+      <Id>205</Id> <!-- Black Robe / くろのろーふ / robe noire / schwarze robe -->
+      <EquipBonusId>3</EquipBonusId>
+      <Price>20000</Price>
+    </Item>
+    <Item>
+      <Id>206</Id> <!-- Luminous Robe / ひかりのろーふ / robe de lumiere / lichtrobe -->
+      <EquipBonusId>1</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>207</Id> <!-- Lordly Robe / ろーふおふろーと / robe de monarque / furstenmantel -->
+      <EquipBonusId>17</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>208</Id> <!-- Battle Boots / はとるふーつ / bottes de combat / kampfstiefel -->
+      <EquipBonusId>6</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>209</Id> <!-- Spiked Boots / すはいくしゅーす / souliers cloutes / kletterstiefel -->
+      <EquipBonusId>13</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>210</Id> <!-- Germinas Boots / けるみなすふーつ / bottes de germinas / germinas-stiefel -->
+      <EquipBonusId>7</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>211</Id> <!-- Rubber Boots / らはーしゅーす / bottes en latex / gummischuhe -->
+      <EquipBonusId>56</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>212</Id> <!-- Winged Boots / ふぇさーふーつ / bottes ailees / federstiefel -->
+      <TypeFlags>Accessory</TypeFlags>
+      <EquipBonusId>74</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>213</Id> <!-- Hermes Shoes / えるめすのくつ / sandales dhermes / hermes-stiefel -->
+      <TypeFlags>Accessory</TypeFlags>
+      <EquipBonusId>12</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>214</Id> <!-- Red Shoes / あかいくつ / souliers rouges / rote stiefel -->
+      <TypeFlags>Accessory</TypeFlags>
+      <EquipBonusId>8</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>215</Id> <!-- Power Gauntlets / はわーりすと / poignets de force / kraftreif -->
+      <EquipBonusId>9</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>216</Id> <!-- Genji Gloves / けんしのこて / gants genji / genji-handschuhe -->
+      <TypeFlags>Accessory</TypeFlags>
+      <EquipBonusId>18</EquipBonusId>
+      <Price>60000</Price>
+      <ShopAvailability>Chapter4_KillElmdor</ShopAvailability>
+    </Item>
+    <Item>
+      <Id>217</Id> <!-- Magepower Gloves / まりょくのこて / gants mystiques / magus-handschuh -->
+      <EquipBonusId>14</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>218</Id> <!-- Bracers / ふれいさー / brassards / lederhandschuhe -->
+      <RequiredLevel>50</RequiredLevel>
+      <EquipBonusId>15</EquipBonusId>
+      <Price>30000</Price>
+    </Item>
+    <Item>
+      <Id>219</Id> <!-- Reflect Ring / りふれくとりんく / bague reflectrice / spiegelring -->
+      <RequiredLevel>30</RequiredLevel>
+      <TypeFlags>Accessory</TypeFlags>
+      <EquipBonusId>75</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>220</Id> <!-- Protect Ring / まもりのゆひわ / anneau protecteur / schutzring -->
+      <EquipBonusId>62</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>221</Id> <!-- Magick Ring / まほうのりんく / bague de mage / magiering -->
+      <EquipBonusId>60</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>222</Id> <!-- Cursed Ring / のろいのゆひわ / bague maudite / fluchring -->
+      <EquipBonusId>76</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>223</Id> <!-- Angel Ring / てんしのゆひわ / bague dange / engelsring -->
+      <TypeFlags>Accessory</TypeFlags>
+      <EquipBonusId>45</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>224</Id> <!-- Diamond Bracelet / たいあのうてわ / bracelet de diamant / diamant-armreif -->
+      <EquipBonusId>10</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>225</Id> <!-- Jade Armlet / ひすいのうてわ / bracelet de jade / jadereif -->
+      <EquipBonusId>64</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>226</Id> <!-- Japa Mala / ひゃくはちのしゅす / mala / mala -->
+      <EquipBonusId>66</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>227</Id> <!-- Nu Khai Armband / んかいのうてわ / bracelet de nkai / nkai-armreif -->
+      <EquipBonusId>51</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>228</Id> <!-- Guardian Bracelet / まもりのうてわ / bracelet protecteur / schutzreif -->
+      <EquipBonusId>55</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>231</Id> <!-- Mage's Cloak / まとうしのまんと / cape de mage / zaubermantel -->
+      <EquipBonusId>1</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>233</Id> <!-- Vampire Cape / とらきゅらまんと / cape de dracula / vampirmantel -->
+      <EquipBonusId>67</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>235</Id> <!-- Invisibility Cloak / きえるまんと / cape invisible / tarnmantel -->
+      <EquipBonusId>38</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>236</Id> <!-- Chantage / しゃんたーしゅ / chantage / chantage -->
+      <EquipBonusId>44</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>237</Id> <!-- Envoûtement / しぇるしぇ / envoutement / envoutement -->
+      <EquipBonusId>36</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>238</Id> <!-- Septième Sens / せってぃえむそん / septieme sens / septieme sens -->
+      <EquipBonusId>4</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>239</Id> <!-- Sortilège / そるてぃれーしゅ / sortilege / sortilege -->
+      <EquipBonusId>41</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>241</Id> <!-- High Potion / はいほーしょん / super potion / supertrank -->
+      <RequiredLevel>10</RequiredLevel>
+      <ShopAvailability>Chapter2_Start</ShopAvailability>
+    </Item>
+    <Item>
+      <Id>242</Id> <!-- X-Potion / えくすほーしょん / maxi potion / ubertrank -->
+      <RequiredLevel>20</RequiredLevel>
+    </Item>
+    <Item>
+      <Id>243</Id> <!-- Ether / えーてる / ether / ather -->
+      <RequiredLevel>3</RequiredLevel>
+      <Price>150</Price>
+      <ShopAvailability>Chapter1_Start</ShopAvailability>
+    </Item>
+    <Item>
+      <Id>244</Id> <!-- High Ether / はいえーてる / super ether / super-ather -->
+      <RequiredLevel>20</RequiredLevel>
+      <Price>400</Price>
+    </Item>
+    <Item>
+      <Id>245</Id> <!-- Elixir / えりくさー / elixir / elixier -->
+      <RequiredLevel>40</RequiredLevel>
+      <Price>5000</Price>
+      <ShopAvailability>Chapter4_Start</ShopAvailability>
+    </Item>
+    <Item>
+      <Id>256</Id> <!-- Materia Blade Plus / まてりあふれいとかい / lame materia ii / materia-klinge plus -->
+      <RequiredLevel>50</RequiredLevel>
+      <EquipBonusId>21</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>257</Id> <!-- Akademy Blade / あかてみーふれいと / lame de lacademie / akademieklinge -->
+      <EquipBonusId>11</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>258</Id> <!-- Akademy Beret / あかてみーへれー / beret de lacademie / akademiebarett -->
+      <EquipBonusId>49</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>259</Id> <!-- Akademy Tunic / あかてみーこーと / manteau de lacademie / akademiejacke -->
+      <EquipBonusId>46</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>260</Id> <!-- Ring of Aptitude / しょふりんく / anneau des vocations / job-ring -->
+      <RequiredLevel>50</RequiredLevel>
+      <EquipBonusId>39</EquipBonusId>
+    </Item>
+  </Entries>
+</ItemTable>

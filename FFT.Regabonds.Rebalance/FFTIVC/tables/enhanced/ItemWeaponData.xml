@@ -1,0 +1,667 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+This table file is used to overwrite the game's hardcoded item weapon table.
+
+Refer to: https://ffhacktics.com/wiki/Weapon_Secondary_Data
+It is referenced from the ItemData table, with category ranges defined by ItemCategoryRanges.
+
+You can use this file as a base to edit Weapon data in your mod.
+Simply copy this file to your mod's folder under FFTIVC/tables/<enhanced/classic/combined>/ItemWeaponData.xml.
+
+IMPORTANT: You are free to remove everything and **SHOULD ONLY LEAVE ELEMENTS THAT YOU HAVE EDITED** to avoid conflicts between mods.
+Only properties that are actually included in this file will be tracked as edited. Properties not edited will inherit their
+value from the original table or, from other mods making changes depending on mod order.
+
+IMPORTANT 2: The Id property must NOT be removed for nodes that you're leaving here!
+
+IMPORTANT 3: Id cannot be more than 127 (hardcoded table size is 128).
+
+IMPORTANT 4: If using Formula 02, <OptionsAbilityId> should be set to an ability id; otherwise, <OptionsAbilityId> should be set to an "item options" id or 0.
+
+For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader/blob/master/fftivc.utility.modloader.Interfaces/Tables/Structures/ITEM_WEAPON_DATA.cs
+
+-->
+
+<ItemWeaponTable>
+  <Version>1</Version>
+  <Entries>
+    <ItemWeapon>
+      <Id>1</Id> <!-- Dagger -->
+      <Power>3</Power>
+      <Evasion>15</Evasion>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>2</Id> <!-- Mythril Knife -->
+      <Power>3</Power>
+      <Evasion>15</Evasion>
+      <OptionsAbilityId>22</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>3</Id> <!-- Blind Knife -->
+      <Power>4</Power>
+      <Evasion>15</Evasion>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>4</Id> <!-- Mage Masher -->
+      <Formula>47</Formula>
+      <Evasion>15</Evasion>
+      <OptionsAbilityId>0</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>5</Id> <!-- Platinum Dagger -->
+      <Power>5</Power>
+      <Evasion>15</Evasion>
+      <OptionsAbilityId>101</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>6</Id> <!-- Main Gauche -->
+      <Power>5</Power>
+      <OptionsAbilityId>22</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>7</Id> <!-- Orichalcum Dirk -->
+      <Power>7</Power>
+      <Evasion>15</Evasion>
+      <OptionsAbilityId>14</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>8</Id> <!-- Assassin's Dagger -->
+      <Power>7</Power>
+      <Evasion>15</Evasion>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>9</Id> <!-- Air Knife -->
+      <Power>8</Power>
+      <Evasion>15</Evasion>
+      <OptionsAbilityId>18</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>10</Id> <!-- Zwill Straightblade -->
+      <Power>8</Power>
+      <Evasion>15</Evasion>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>11</Id> <!-- Ninja Blade -->
+      <Power>6</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>12</Id> <!-- Kunai -->
+      <Power>6</Power>
+      <Evasion>10</Evasion>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>13</Id> <!-- Kodachi -->
+      <Power>7</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>14</Id> <!-- Ninja Longblade -->
+      <Power>8</Power>
+      <Evasion>10</Evasion>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>15</Id> <!-- Spellbinder -->
+      <Power>8</Power>
+      <OptionsAbilityId>10</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>16</Id> <!-- Sasuke's Blade -->
+      <Power>9</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>17</Id> <!-- Iga Blade -->
+      <Power>10</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>18</Id> <!-- Koga Blade -->
+      <Power>10</Power>
+      <OptionsAbilityId>51</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>19</Id> <!-- Broadsword -->
+      <Power>3</Power>
+      <Evasion>15</Evasion>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>20</Id> <!-- Longsword -->
+      <Power>4</Power>
+      <Evasion>15</Evasion>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>21</Id> <!-- Iron Sword -->
+      <Power>5</Power>
+      <Evasion>15</Evasion>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>22</Id> <!-- Mythril Sword -->
+      <Power>4</Power>
+      <Evasion>15</Evasion>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>23</Id> <!-- Blood Sword -->
+      <Power>6</Power>
+      <Evasion>15</Evasion>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>24</Id> <!-- Coral Sword -->
+      <Formula>2</Formula>
+      <Power>6</Power>
+      <Evasion>15</Evasion>
+      <OptionsAbilityId>20</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>25</Id> <!-- Ancient Sword -->
+      <Power>7</Power>
+      <Evasion>15</Evasion>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>26</Id> <!-- Sleep Blade -->
+      <Power>7</Power>
+      <Evasion>15</Evasion>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>27</Id> <!-- Platinum Sword -->
+      <Power>8</Power>
+      <Evasion>15</Evasion>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>28</Id> <!-- Diamond Sword -->
+      <Power>9</Power>
+      <Evasion>15</Evasion>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>29</Id> <!-- Icebrand -->
+      <Power>9</Power>
+      <Evasion>15</Evasion>
+      <OptionsAbilityId>24</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>30</Id> <!-- Runeblade -->
+      <Power>9</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>31</Id> <!-- Nagnarok -->
+      <Power>4</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>32</Id> <!-- Materia Blade -->
+      <Power>8</Power>
+      <Evasion>30</Evasion>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>33</Id> <!-- Defender -->
+      <Power>11</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>34</Id> <!-- Save the Queen -->
+      <Power>12</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>35</Id> <!-- Excalibur -->
+      <Power>14</Power>
+      <Elements>Holy</Elements>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>36</Id> <!-- Ragnarok -->
+      <Power>16</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>37</Id> <!-- Chaos Blade -->
+      <Power>27</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>38</Id> <!-- Ashura -->
+      <Power>8</Power>
+      <Evasion>5</Evasion>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>39</Id> <!-- Kotetsu -->
+      <Power>8</Power>
+      <Evasion>5</Evasion>
+      <Elements>Dark</Elements>
+      <OptionsAbilityId>9</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>40</Id> <!-- Bizen Osafune -->
+      <Formula>2</Formula>
+      <Power>9</Power>
+      <Evasion>5</Evasion>
+      <OptionsAbilityId>47</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>41</Id> <!-- Murasame -->
+      <Formula>6</Formula>
+      <Power>11</Power>
+      <Evasion>5</Evasion>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>42</Id> <!-- Ame-no-Murakumo -->
+      <Power>11</Power>
+      <Evasion>5</Evasion>
+      <OptionsAbilityId>18</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>43</Id> <!-- Kiyomori -->
+      <Power>12</Power>
+      <Evasion>5</Evasion>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>44</Id> <!-- Muramasa -->
+      <Power>14</Power>
+      <Evasion>5</Evasion>
+      <OptionsAbilityId>23</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>45</Id> <!-- Kiku-ichimonji -->
+      <Power>15</Power>
+      <Evasion>5</Evasion>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>46</Id> <!-- Masamune -->
+      <Power>18</Power>
+      <Evasion>5</Evasion>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>47</Id> <!-- Chirijiraden -->
+      <Formula>2</Formula>
+      <Power>22</Power>
+      <Evasion>5</Evasion>
+      <Elements>Fire</Elements>
+      <OptionsAbilityId>17</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>48</Id> <!-- Battle Axe -->
+      <Formula>2</Formula>
+      <Power>8</Power>
+      <OptionsAbilityId>76</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>49</Id> <!-- Giant's Axe -->
+      <Formula>2</Formula>
+      <Power>9</Power>
+      <OptionsAbilityId>76</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>50</Id> <!-- Slasher -->
+      <Formula>2</Formula>
+      <Power>12</Power>
+      <OptionsAbilityId>76</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>51</Id> <!-- Rod -->
+      <Power>2</Power>
+      <Evasion>5</Evasion>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>52</Id> <!-- Thunder Rod -->
+      <Power>2</Power>
+      <Evasion>5</Evasion>
+      <OptionsAbilityId>20</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>53</Id> <!-- Flame Rod -->
+      <Power>2</Power>
+      <Evasion>5</Evasion>
+      <OptionsAbilityId>16</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>54</Id> <!-- Ice Rod -->
+      <Power>2</Power>
+      <Evasion>5</Evasion>
+      <OptionsAbilityId>24</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>55</Id> <!-- Poison Rod -->
+      <Formula>2</Formula>
+      <Evasion>5</Evasion>
+      <OptionsAbilityId>28</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>56</Id> <!-- Wizard's Rod -->
+      <Power>2</Power>
+      <Evasion>5</Evasion>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>57</Id> <!-- Dragon Rod -->
+      <Power>4</Power>
+      <Evasion>5</Evasion>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>58</Id> <!-- Rod of Faith -->
+      <Power>4</Power>
+      <Evasion>5</Evasion>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>59</Id> <!-- Oak Staff -->
+      <Power>2</Power>
+      <Evasion>20</Evasion>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>60</Id> <!-- White Staff -->
+      <Power>2</Power>
+      <Evasion>20</Evasion>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>61</Id> <!-- Healing Staff -->
+      <Evasion>20</Evasion>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>62</Id> <!-- Serpent Staff -->
+      <Power>4</Power>
+      <Evasion>20</Evasion>
+      <OptionsAbilityId>22</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>63</Id> <!-- Mage's Staff -->
+      <Power>3</Power>
+      <Evasion>20</Evasion>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>64</Id> <!-- Golden Staff -->
+      <Formula>2</Formula>
+      <Power>4</Power>
+      <Evasion>20</Evasion>
+      <Elements>Holy</Elements>
+      <OptionsAbilityId>15</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>65</Id> <!-- Zeus Mace -->
+      <Formula>2</Formula>
+      <Power>4</Power>
+      <Elements>Lightning</Elements>
+      <OptionsAbilityId>21</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>66</Id> <!-- Staff of the Magi -->
+      <Power>4</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>67</Id> <!-- Iron Flail -->
+      <Formula>2</Formula>
+      <Power>8</Power>
+      <OptionsAbilityId>147</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>68</Id> <!-- Flail of Flame -->
+      <Power>10</Power>
+      <OptionsAbilityId>147</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>69</Id> <!-- Morning Star -->
+      <Formula>2</Formula>
+      <Power>14</Power>
+      <OptionsAbilityId>147</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>70</Id> <!-- Scorpion Tail -->
+      <Formula>2</Formula>
+      <Power>8</Power>
+      <OptionsAbilityId>147</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>71</Id> <!-- Romandan Pistol -->
+      <Range>6</Range>
+      <Power>5</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>72</Id> <!-- Mythril Gun -->
+      <Range>6</Range>
+      <Power>5</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>73</Id> <!-- Stoneshooter -->
+      <Range>6</Range>
+      <Power>12</Power>
+      <Elements>Earth</Elements>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>74</Id> <!-- Glacial Gun -->
+      <Range>6</Range>
+      <Power>15</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>75</Id> <!-- Blaze Gun -->
+      <Range>6</Range>
+      <Power>15</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>76</Id> <!-- Blaster -->
+      <Range>6</Range>
+      <Power>15</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>77</Id> <!-- Bowgun -->
+      <Power>2</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>78</Id> <!-- Knightslayer -->
+      <Power>4</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>79</Id> <!-- Crossbow -->
+      <Power>5</Power>
+      <OptionsAbilityId>101</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>80</Id> <!-- Poison Crossbow -->
+      <Power>5</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>81</Id> <!-- Hunting Crossbow -->
+      <Power>6</Power>
+      <OptionsAbilityId>101</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>82</Id> <!-- Gastrophetes -->
+      <Power>8</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>83</Id> <!-- Longbow -->
+      <Power>3</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>84</Id> <!-- Silver Bow -->
+      <Power>4</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>85</Id> <!-- Ice Bow -->
+      <Formula>2</Formula>
+      <Power>5</Power>
+      <OptionsAbilityId>24</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>86</Id> <!-- Lightning Bow -->
+      <OptionsAbilityId>20</OptionsAbilityId>
+      <Power>5</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>87</Id> <!-- Windslash Bow -->
+      <Power>7</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>88</Id> <!-- Mythril Bow -->
+      <Power>6</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>89</Id> <!-- Artemis Bow -->
+      <Power>8</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>90</Id> <!-- Yoichi Bow -->
+      <Range>6</Range>
+      <Power>8</Power>
+      <OptionsAbilityId>14</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>91</Id> <!-- Perseus Bow -->
+      <Range>6</Range>
+      <Power>11</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>92</Id> <!-- Lamia's Harp -->
+      <Power>7</Power>
+      <Elements>Wind</Elements>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>93</Id> <!-- Bloodstring Harp -->
+      <Power>8</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>94</Id> <!-- Faerie Harp -->
+      <Formula>7</Formula>
+      <Power>7</Power>
+      <OptionsAbilityId>0</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>95</Id> <!-- Battle Folio -->
+      <Formula>2</Formula>
+      <Power>5</Power>
+      <OptionsAbilityId>54</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>96</Id> <!-- Bestiary -->
+      <Formula>2</Formula>
+      <Power>5</Power>
+      <OptionsAbilityId>53</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>97</Id> <!-- Papyrus Codex -->
+      <Formula>2</Formula>
+      <Power>6</Power>
+      <OptionsAbilityId>59</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>98</Id> <!-- Omnilex -->
+      <Formula>2</Formula>
+      <Power>8</Power>
+      <OptionsAbilityId>56</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>99</Id> <!-- Javelin -->
+      <Power>6</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>100</Id> <!-- Spear -->
+      <Power>6</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>101</Id> <!-- Mythril Spear -->
+      <Power>7</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>102</Id> <!-- Partisan -->
+      <Power>8</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>103</Id> <!-- Obelisk -->
+      <Power>8</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>104</Id> <!-- Holy Lance -->
+      <Power>9</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>105</Id> <!-- Dragon Whisker -->
+      <Power>12</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>106</Id> <!-- Javelin -->
+      <Power>16</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>107</Id> <!-- Cypress Pole -->
+      <Power>4</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>108</Id> <!-- Battle Bamboo -->
+      <Formula>2</Formula>
+      <Power>4</Power>
+      <OptionsAbilityId>119</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>109</Id> <!-- Musk Pole -->
+      <Power>6</Power>
+      <OptionsAbilityId>101</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>110</Id> <!-- Iron Fan -->
+      <Formula>2</Formula>
+      <Power>6</Power>
+      <Elements>Wind</Elements>
+      <OptionsAbilityId>131</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>111</Id> <!-- Gokuu's Pole -->
+      <Range>3</Range>
+      <Power>7</Power>
+      <OptionsAbilityId>0</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>112</Id> <!-- Ivory Pole -->
+      <Power>8</Power>
+      <OptionsAbilityId>25</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>113</Id> <!-- Eight-fluted Pole -->
+      <Power>8</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>114</Id> <!-- Whale Whisker -->
+      <Power>12</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>115</Id> <!-- Catskin Bag -->
+      <Power>7</Power>
+      <Elements>Earth</Elements>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>116</Id> <!-- Fallingstar Bag -->
+      <Power>14</Power>
+      <Elements>Earth</Elements>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>117</Id> <!-- Proudhide Bag -->
+      <Power>8</Power>
+      <Elements>Earth</Elements>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>118</Id> <!-- Hardscale Bag -->
+      <Power>9</Power>
+      <Elements>Earth</Elements>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>119</Id> <!-- Damask Cloth -->
+      <Power>6</Power>
+      <OptionsAbilityId>101</OptionsAbilityId>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>120</Id> <!-- Cashmere -->
+      <Power>7</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>121</Id> <!-- Wyrmweave Silk -->
+      <Power>10</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>123</Id> <!-- Fuma Shuriken -->
+      <Power>6</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>124</Id> <!-- Yagyu Darkrood -->
+      <Power>8</Power>
+      <Elements>Dark</Elements>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>125</Id> <!-- Flameburst Bomb -->
+      <Power>6</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>126</Id> <!-- Snowmelt Bomb -->
+      <Power>6</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>127</Id> <!-- Spark Bomb -->
+      <Power>6</Power>
+    </ItemWeapon>
+  </Entries>
+</ItemWeaponTable>
