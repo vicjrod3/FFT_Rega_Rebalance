@@ -195,6 +195,7 @@ Written down from Victor's description on 2026-12-19, so every later change can 
 - **2.4.6 low Brave** (Victor):
   - Berserk, Charm and Traitor land less on low-Brave targets.
   - Sleep, Confuse and Doom land less on high-Brave ones.
+  - Neutral at Brave 50 ("not nerf anyone on average"): ×90–123% and ×105–89% over Brave 30–97.
   - Numbers are in OPTIONS.md (Battle code changes).
   - Not built: defensive reactions on low Brave, dirty fighting.
 - **Next for Victor:** the status-scaling draft (balance/status_scaling_draft.md) and the low-Brave ideas
