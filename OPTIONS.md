@@ -1080,7 +1080,7 @@ Damage is roughly power × MA, so Times1_3 is about +30% magic damage.
     Vanilla: MA + X. X is now Insult 33 (was 40), Condemn 23 (30), Entice 20.
   - The target's Brave, neutral at Brave 70, a typical unit (Victor: the first pass shifted up about 20 points):
     - Berserk, Charm and Traitor land × (100 − (70 − Brave)/2)%: ×80% at Brave 30, ×90% at 50, ×100% at 70,
-      ×114% at 97.
+      ×113% at 97.
     - Sleep, Confuse and Doom land × (100 + (70 − Brave)/4)%: ×110% at Brave 30, ×105% at 50, ×100% at 70,
       ×94% at 97.
     - Capped at 100%.
