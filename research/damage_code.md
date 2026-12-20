@@ -60,6 +60,14 @@
 - **Neither adds a random draw**, so battles stay in step for mods that replay them (Multiplayer).
 - Signatures are in `WeaponHooks.cs`. All globals are read from the instructions themselves.
 
+**Status procs (0x306C10):**
+- Every "damage + status" proc goes through this routine: weapon status procs, Geomancy, Bio, holy-sword skills.
+- It calls the chance roll 0x278E68(100, 19). The roll returns 0 on success. Crushing Blow (0xDB) uses
+  MA − MA + 45 instead.
+- Regabond's hook replicates it step for step, but takes the chance from the ability's X for formula 36 (Geomancy;
+  X is unused there). The ability id is at 0x7B0778, the formula id at 0x7B0788, and the ability record is copied to
+  0x7B0794 (X at 0x7B079D, Y at 0x7B079E).
+
 **Not yet used, but now reachable:**
 - weapon on-hit status chances (the 19%);
 - Brave- or level-based scaling for any weapon type;

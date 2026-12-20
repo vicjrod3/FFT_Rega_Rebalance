@@ -139,7 +139,7 @@ public static class OptionFiles
             }
         });
 
-        bool gunOff = config.GunDamage == OnOff.Off, axeFlailOff = config.AxeFlailRange == OnOff.Off;
+        bool gunOff = config.BattleCode == OnOff.Off, axeFlailOff = gunOff;
         PatchTable(modDir, "ItemWeaponData.xml", "ItemWeapon", changed, !vanillaPacing && !gunOff && !axeFlailOff ? null : t =>
         {
             // The WP of guns, axes and flails is tuned for the weapon hooks (WeaponHooks); with a hook off, the 2.4.5 WP.
