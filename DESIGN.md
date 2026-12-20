@@ -54,7 +54,7 @@ Written down from Victor's description on 2026-12-19, so every later change can 
 
 - **Test: can item/spell descriptions show formulas and numbers?** (asked 2026-12-20) **Built in 2.4.5; the in-game box-fit check is still open.**
   - **Found:** the game text has no placeholders (only `<br>`, `<color=151>`, line breaks) and never uses "×".
-  - **Built:** `tools/gen_formula_text.py`, used by the Text option RegabondPlusFormulas, with 2 weapon sets and 4 spell sets.
+  - **Built:** `tools/gen_formula_text.py`, used by the Text option RegabondPlusScaling (formula lines replaced by stat names in 2.4.6, at Victor's request), with 2 weapon sets and 4 spell sets.
   - Example: "Damage: PA × WP (3)" for Broadsword; "MA × 23 × Faith, 16 MP, range 2, charge 5" for Fira.
   - Step 1: write one weapon and one spell description by hand in item.en / ability.en and check in-game how much
     text fits before the box cuts it off.
@@ -179,6 +179,8 @@ Written down from Victor's description on 2026-12-19, so every later change can 
   - Modelled Lv10–45: a Thief takes 5.4–6.7 hits (6.3–7.9 with a Platinum Dagger at 4, so it stays at 5). Without
     Attack Boost it's 7.1–8.9, against a sword's 5.6–7.2.
   - Dagger: +1 Speed (equip bonus row 79), and its text no longer claims Poison.
+- **2.4.6 Ashura area 2 → 1** (Victor): it now hits the 4 tiles around the user, like a spin. This applies to the axe
+  proc and the Samurai's Draw Out alike. Victor wants spare ability slots kept for new things.
 - **Save-friendly variant dropped** (analysis in balance/save_friendly.md). Saves store each unit's base stats and
   past growth, so old units drift no matter what. Regabond targets new games, and **base stats and growth must be
   settled as early as possible**: every change after release leaves earlier saves out of step.
@@ -223,7 +225,7 @@ the mod's own FFTIVC folder; the game reads them at its next start, and the DLL 
   - balance/weapons_2.4.4.md: axe/flail/gun formula options, knife WP and utilities (proposal).
   - research/proc_chances.md, research/encounters.md, research/code_features.md.
   - 2.4.5 candidate (option tests pass; nothing changes at defaults):
-    - the Text option gets RegabondPlusFormulas;
+    - the Text option gets RegabondPlusScaling;
     - new options Story / Random enemy level (Vanilla/Plus2/4/6) and Boss level bonus (Plus0/3/6).
   - proposals/wotl_legendary/: WotL items at Legendary tier (not installed).
 
@@ -235,7 +237,7 @@ the mod's own FFTIVC folder; the game reads them at its next start, and the DLL 
   are in balance/weapons_2.4.4.md.
 - **Guns:** keep WP² and retune Romandan 6 / Mythril 7 / Stoneshooter 9 (sold in Ch4)?
 - **Status hit chances:** tune any ability's X, behind an option?
-- **Formula text:** check that the formula lines fit the help box (Text = RegabondPlusFormulas).
+- **Scaling text:** check that the lines read well in game (Text = RegabondPlusScaling).
 - **Enemy level options:**
   - test one random battle on Plus2, to confirm 254 = party level;
   - accept that fixed-level story enemies get +N rather than tracking the party;

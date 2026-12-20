@@ -15,7 +15,7 @@ public enum OnOff { On, Off }
 
 public enum JpCostOwner { Regabond, OtherMods }
 
-public enum TextChoice { Regabond, Vanilla, RegabondPlusFormulas }
+public enum TextChoice { Regabond, Vanilla, RegabondPlusScaling }
 
 public enum RegabondOrVanilla { Regabond, Vanilla }
 
@@ -177,9 +177,8 @@ public class Config : Configurable<Config>
     [Description("Regabond: names and descriptions match this mod's changes (English). Vanilla: Regabond's text files " +
                  "are left out, so the game's (or WotL Restoration's) text shows; descriptions may then not match the numbers. " +
                  "Job descriptions also list each generic job's innate abilities and correct element resistances. " +
-                 "RegabondPlusFormulas (test): as Regabond, plus a line on each weapon and spell with its formula and current numbers, " +
-                 "e.g. 'Damage: PA x 5  On hit: 19% Blind' or 'Damage: MA x 18 x Faith  MP: 8  CT: 4  Range: 2' (Faith = caster's x " +
-                 "target's Faith %); follows Combat pacing, Spell power and Spell economy. Files: ability.en, item.en, jobcommand.en, job.en.")]
+                 "RegabondPlusScaling (test): as Regabond, plus a line on each weapon and ability naming the stats it scales with, " +
+                 "e.g. 'Scaling: PA and Speed  On hit: 19% Blind' or 'Scaling: MA and Faith', 'Hit: Speed'. Files: ability.en, item.en, jobcommand.en, job.en.")]
     [DefaultValue(TextChoice.Regabond)]
     public TextChoice Text { get; set; } = TextChoice.Regabond;
 }
