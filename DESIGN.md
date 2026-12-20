@@ -232,10 +232,10 @@ the mod's own FFTIVC folder; the game reads them at its next start, and the DLL 
 
 ## Release status
 
-- 2.4.0 is a GitHub pre-release (untested test build).
-- 2.4.4 is installed in Reloaded-II (backup of 2.4.3 in E:\Dev\FFT\backup-installed-2.4.3-2026-12-20). The 2.4.5 candidate is pushed, not installed.
-- 2.4.1 (all options above) is built, installed and pushed. It is waiting on a fresh Reloaded-II Publish, then the GitHub
-  release.
+- 2.4.0 and 2.4.1 are GitHub pre-releases (untested test builds).
+- 2.4.2, 2.4.3, 2.4.4 and the 2.4.5 candidate are pushed to main but **not published**.
+- The 2.4.5 candidate is installed in Reloaded-II. Backups of the earlier installs are in
+  E:\Dev\FFT\backup-installed-2.4.2-2026-12-20, -2.4.3- and -2.4.4-.
 - In-game checks still open:
   - Fire damage with spell power x1.3 vs x1.0.
   - A WotL item in a shop (WotL shop option on Always).
@@ -246,6 +246,4 @@ the mod's own FFTIVC folder; the game reads them at its next start, and the DLL 
 
 - Partisan / Obelisk (and the rare Javelin) on-hit Immobilize?
 - WotL shop prices: keep the proposed list or set others?
-- Combat pacing, monster toughness, difficulty, spell economy, JP costs and innates were added as options on the project
-  assistant's word: keep all of them?
 - Keep the four extra options (Squire Reequip, Mythril bonus, JP-cost owner, text)?
