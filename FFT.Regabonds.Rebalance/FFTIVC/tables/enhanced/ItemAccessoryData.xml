@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+This table file is used to overwrite the game's hardcoded item accessory table.
+
+Refer to: https://ffhacktics.com/wiki/Accessory_Secondary_Data
+It is referenced from the ItemData table, with category ranges defined by ItemCategoryRanges.
+
+You can use this file as a base to edit Accessory data in your mod.
+Simply copy this file to your mod's folder under FFTIVC/tables/<enhanced/classic/combined>/ItemAccessoryData.xml.
+
+IMPORTANT: You are free to remove everything and **SHOULD ONLY LEAVE ELEMENTS THAT YOU HAVE EDITED** to avoid conflicts between mods.
+Only properties that are actually included in this file will be tracked as edited. Properties not edited will inherit their
+value from the original table or, from other mods making changes depending on mod order.
+
+IMPORTANT 2: The Id property must NOT be removed for nodes that you're leaving here!
+
+IMPORTANT 3: Id cannot be more than 31 (hardcoded table size is 32).
+
+For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader/blob/master/fftivc.utility.modloader.Interfaces/Tables/Structures/ITEM_ACCESSORY_DATA.cs
+
+-->
+
+<ItemAccessoryTable>
+  <Version>1</Version>
+  <Entries>
+    <ItemAccessory>
+      <Id>3</Id> <!-- Rubber Boots / らはーしゅーす / bottes en latex / gummischuhe -->
+      <PhysicalEvasion>5</PhysicalEvasion>
+      <MagicalEvasion>5</MagicalEvasion>
+    </ItemAccessory>
+    <ItemAccessory>
+      <Id>4</Id> <!-- Winged Boots / ふぇさーふーつ / bottes ailees / federstiefel -->
+      <PhysicalEvasion>10</PhysicalEvasion>
+      <MagicalEvasion>5</MagicalEvasion>
+    </ItemAccessory>
+    <ItemAccessory>
+      <Id>5</Id> <!-- Hermes Shoes / えるめすのくつ / sandales dhermes / hermes-stiefel -->
+      <PhysicalEvasion>5</PhysicalEvasion>
+      <MagicalEvasion>5</MagicalEvasion>
+    </ItemAccessory>
+    <ItemAccessory>
+      <Id>12</Id> <!-- Protect Ring / まもりのゆひわ / anneau protecteur / schutzring -->
+      <PhysicalEvasion>15</PhysicalEvasion>
+    </ItemAccessory>
+    <ItemAccessory>
+      <Id>13</Id> <!-- Magick Ring / まほうのりんく / bague de mage / magiering -->
+      <MagicalEvasion>15</MagicalEvasion>
+    </ItemAccessory>
+    <ItemAccessory>
+      <Id>17</Id> <!-- Jade Armlet / ひすいのうてわ / bracelet de jade / jadereif -->
+      <PhysicalEvasion>10</PhysicalEvasion>
+    </ItemAccessory>
+    <ItemAccessory>
+      <Id>23</Id> <!-- Mage's Cloak / まとうしのまんと / cape de mage / zaubermantel -->
+      <PhysicalEvasion>15</PhysicalEvasion>
+      <MagicalEvasion>15</MagicalEvasion>
+    </ItemAccessory>
+    <ItemAccessory>
+      <Id>25</Id> <!-- Vampire Cape / とらきゅらまんと / cape de dracula / vampirmantel -->
+      <PhysicalEvasion>30</PhysicalEvasion>
+      <MagicalEvasion>30</MagicalEvasion>
+    </ItemAccessory>
+    <ItemAccessory>
+      <Id>27</Id> <!-- Invisibility Cloak / きえるまんと / cape invisible / tarnmantel -->
+      <MagicalEvasion>10</MagicalEvasion>
+    </ItemAccessory>
+  </Entries>
+</ItemAccessoryTable>

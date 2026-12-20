@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+This table file is used to overwrite the game's hardcoded monster job command table.
+
+Refer to: https://ffhacktics.com/wiki/Monster_Skills
+This table represents jobs for monsters, thus the id continues on top of JobData. The data is however different.
+
+You can use this file as a base to edit Monster Job Command data in your mod.
+Simply copy this file to your mod's folder under FFTIVC/tables/<enhanced/classic/combined>/MonsterJobCommandData.xml.
+
+IMPORTANT: You are free to remove everything and **SHOULD ONLY LEAVE ELEMENTS THAT YOU HAVE EDITED** to avoid conflicts between mods.
+Only properties that are actually included in this file will be tracked as edited. Properties not edited will inherit their
+value from the original table or, from other mods making changes depending on mod order.
+
+IMPORTANT 2: The Id property must NOT be removed for nodes that you're leaving here!
+
+IMPORTANT 3: Id cannot be more than 223 (hardcoded table size is 48, 176 + 48).
+
+For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader/blob/master/fftivc.utility.modloader.Interfaces/Tables/Structures/MONSTER_JOB_COMMAND_DATA.cs
+
+NOTE: Innate abilities for monsters may be set with their Job Data
+-->
+
+<MonsterJobCommandTable>
+  <Version>1</Version>
+  <Entries>
+    <MonsterJobCommand>
+      <Id>176</Id> <!-- Chocobo -->
+      <AbilityId3>146</AbilityId3>
+    </MonsterJobCommand>
+    <MonsterJobCommand>
+      <Id>179</Id> <!-- Goblin -->
+      <AbilityId3>148</AbilityId3>
+    </MonsterJobCommand>
+    <MonsterJobCommand>
+      <Id>180</Id> <!-- Black Goblin -->
+      <AbilityId3>299</AbilityId3>
+    </MonsterJobCommand>
+    <MonsterJobCommand>
+      <Id>181</Id> <!-- Gobbledyguck -->
+      <AbilityId1>271</AbilityId1>
+      <AbilityId3>274</AbilityId3>
+      <AbilityId4>323</AbilityId4>
+    </MonsterJobCommand>
+    <MonsterJobCommand>
+      <Id>182</Id> <!-- Bomb -->
+      <AbilityId3>276</AbilityId3>
+      <AbilityId4>278</AbilityId4>
+    </MonsterJobCommand>
+    <MonsterJobCommand>
+      <Id>183</Id> <!-- Grenade -->
+      <AbilityId4>17</AbilityId4>
+    </MonsterJobCommand>
+    <MonsterJobCommand>
+      <Id>185</Id> <!-- Red Panther -->
+      <AbilityId3>149</AbilityId3>
+    </MonsterJobCommand>
+    <MonsterJobCommand>
+      <Id>188</Id> <!-- Pisco Demon (Piscodaemon) -->
+      <AbilityId2>286</AbilityId2>
+      <AbilityId3>14</AbilityId3>
+      <AbilityId4>287</AbilityId4>
+    </MonsterJobCommand>
+    <MonsterJobCommand>
+      <Id>191</Id> <!-- Skeleton -->
+      <AbilityId3>152</AbilityId3>
+    </MonsterJobCommand>
+    <MonsterJobCommand>
+      <Id>192</Id> <!-- Bone Snatch (Bonesnatch) -->
+      <AbilityId3>149</AbilityId3>
+    </MonsterJobCommand>
+    <MonsterJobCommand>
+      <Id>193</Id> <!-- Living Bone (Skeletal Fiend) -->
+      <AbilityId3>294</AbilityId3>
+      <AbilityId4>239</AbilityId4>
+    </MonsterJobCommand>
+    <MonsterJobCommand>
+      <Id>194</Id> <!-- Ghoul -->
+      <AbilityId3>186</AbilityId3>
+    </MonsterJobCommand>
+    <MonsterJobCommand>
+      <Id>195</Id> <!-- Gust (Ghast) -->
+      <AbilityId3>36</AbilityId3>
+    </MonsterJobCommand>
+    <MonsterJobCommand>
+      <Id>196</Id> <!-- Revnant (Revenant) -->
+      <AbilityId3>51</AbilityId3>
+    </MonsterJobCommand>
+    <MonsterJobCommand>
+      <Id>197</Id> <!-- Flotiball (Floating Eye) -->
+      <AbilityId2>41</AbilityId2>
+      <AbilityId3>54</AbilityId3>
+    </MonsterJobCommand>
+    <MonsterJobCommand>
+      <Id>198</Id> <!-- Ahriman -->
+      <AbilityId4>176</AbilityId4>
+    </MonsterJobCommand>
+    <MonsterJobCommand>
+      <Id>200</Id> <!-- Juravis (Jura Aevis) -->
+      <AbilityId2>127</AbilityId2>
+      <AbilityId3>136</AbilityId3>
+    </MonsterJobCommand>
+    <MonsterJobCommand>
+      <Id>201</Id> <!-- Steel Hawk (Steelhawk) -->
+      <AbilityId3>110</AbilityId3>
+    </MonsterJobCommand>
+    <MonsterJobCommand>
+      <Id>206</Id> <!-- Woodman (Dryad) -->
+      <AbilityId2>149</AbilityId2>
+      <AbilityId3>128</AbilityId3>
+    </MonsterJobCommand>
+    <MonsterJobCommand>
+      <Id>207</Id> <!-- Trent -->
+      <AbilityId3>149</AbilityId3>
+    </MonsterJobCommand>
+    <MonsterJobCommand>
+      <Id>209</Id> <!-- Bull Demon (Wisenkin) -->
+      <AbilityId2>139</AbilityId2>
+      <AbilityId3>302</AbilityId3>
+    </MonsterJobCommand>
+    <MonsterJobCommand>
+      <Id>210</Id> <!-- Minitaurus (Minotaur) -->
+      <AbilityId3>64</AbilityId3>
+    </MonsterJobCommand>
+    <MonsterJobCommand>
+      <Id>212</Id> <!-- Morbol (Malboro) -->
+      <AbilityId3>101</AbilityId3>
+    </MonsterJobCommand>
+    <MonsterJobCommand>
+      <Id>213</Id> <!-- Ochu -->
+      <AbilityId3>56</AbilityId3>
+    </MonsterJobCommand>
+    <MonsterJobCommand>
+      <Id>214</Id> <!-- Great Morbol (Greater Malboro) -->
+      <AbilityId3>71</AbilityId3>
+    </MonsterJobCommand>
+    <MonsterJobCommand>
+      <Id>215</Id> <!-- Behemoth -->
+      <AbilityId3>9</AbilityId3>
+    </MonsterJobCommand>
+    <MonsterJobCommand>
+      <Id>216</Id> <!-- King Behemoth (Behemoth King) -->
+      <AbilityId3>32</AbilityId3>
+    </MonsterJobCommand>
+    <MonsterJobCommand>
+      <Id>217</Id> <!-- Dark Behemoth -->
+      <AbilityId3>78</AbilityId3>
+    </MonsterJobCommand>
+    <MonsterJobCommand>
+      <Id>218</Id> <!-- Dragon -->
+      <AbilityId2>107</AbilityId2>
+      <AbilityId3>153</AbilityId3>
+    </MonsterJobCommand>
+    <MonsterJobCommand>
+      <Id>219</Id> <!-- Blue Dragon -->
+      <AbilityId3>107</AbilityId3>
+    </MonsterJobCommand>
+    <MonsterJobCommand>
+      <Id>220</Id> <!-- Red Dragon -->
+      <AbilityId3>107</AbilityId3>
+    </MonsterJobCommand>
+    <MonsterJobCommand>
+      <Id>221</Id> <!-- Hyudra (Hydra) -->
+      <AbilityId2>8</AbilityId2>
+      <AbilityId3>106</AbilityId3>
+    </MonsterJobCommand>
+    <MonsterJobCommand>
+      <Id>222</Id> <!-- Hydra (Greater Hydra) -->
+      <AbilityId3>67</AbilityId3>
+    </MonsterJobCommand>
+  </Entries>
+</MonsterJobCommandTable>

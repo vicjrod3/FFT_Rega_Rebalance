@@ -1,0 +1,1309 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Squire Ramza -->
+
+<JobTable>
+  <Version>1</Version>
+  <Entries>
+    <Job>
+      <Id>1</Id> <!-- Squire Ramza -->
+      <InnateAbilityId1>480</InnateAbilityId1>
+      <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Clothing, HairAdornment, Hat, Bag, Flail, Sword, Knife, Unarmed</EquippableItems>
+      <SpeedGrowth>100</SpeedGrowth>
+      <MAGrowth>50</MAGrowth>
+      <MAMultiplier>110</MAMultiplier>
+      <CharacterEvasion>25</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>2</Id> <!-- Squire Ramza -->
+      <InnateAbilityId1>480</InnateAbilityId1>
+      <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Clothing, Armor, HairAdornment, Hat, Bag, Helmet, Shield, Flail, Sword, Knife, Unarmed</EquippableItems>
+      <SpeedGrowth>100</SpeedGrowth>
+      <MAGrowth>50</MAGrowth>
+      <MAMultiplier>110</MAMultiplier>
+      <CharacterEvasion>25</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>3</Id> <!-- Gallant Knight Ramza -->
+      <InnateAbilityId1>480</InnateAbilityId1>
+      <InnateAbilityId2>466</InnateAbilityId2>
+      <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Clothing, Armor, HairAdornment, Hat, Bag, Helmet, Shield, Flail, KnightSword, Sword, Knife, Unarmed</EquippableItems>
+      <SpeedGrowth>100</SpeedGrowth>
+      <PAMultiplier>120</PAMultiplier>
+      <MAGrowth>50</MAGrowth>
+      <MAMultiplier>120</MAMultiplier>
+      <CharacterEvasion>30</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>4</Id> <!-- Squire Delita -->
+      <InnateAbilityId1>480</InnateAbilityId1>
+      <HPGrowth>11</HPGrowth>
+      <PAMultiplier>115</PAMultiplier>
+      <MAMultiplier>110</MAMultiplier>
+      <CharacterEvasion>25</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>5</Id> <!-- Holy Knight Delita -->
+      <InnateAbilityId1>466</InnateAbilityId1>
+      <HPGrowth>11</HPGrowth>
+      <CharacterEvasion>30</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>6</Id>
+      <CharacterEvasion>35</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>7</Id> <!-- Squire Argath -->
+      <InnateAbilityId1>480</InnateAbilityId1>
+      <HPGrowth>11</HPGrowth>
+      <CharacterEvasion>25</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>8</Id> <!-- Ark Knight (Zalbag) -->
+      <InnateAbilityId1>466</InnateAbilityId1>
+      <HPMultiplier>170</HPMultiplier>
+      <CharacterEvasion>40</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>9</Id> <!-- Rune Knight (Dycedarg) -->
+      <CharacterEvasion>30</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>10</Id>
+      <CharacterEvasion>30</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>11</Id>
+      <CharacterEvasion>30</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>12</Id> <!-- Princess (Ovelia) -->
+      <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Clothing, HairAdornment, Hat, Bag, Staff, Unarmed</EquippableItems>
+    </Job>
+    <Job>
+      <Id>13</Id> <!-- Sword Saint (Cid) -->
+      <InnateAbilityId1>466</InnateAbilityId1>
+      <HPGrowth>11</HPGrowth>
+      <MPGrowth>12</MPGrowth>
+      <SpeedGrowth>100</SpeedGrowth>
+      <PAGrowth>55</PAGrowth>
+      <PAMultiplier>120</PAMultiplier>
+      <MAGrowth>55</MAGrowth>
+      <MAMultiplier>120</MAMultiplier>
+      <CharacterEvasion>35</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>14</Id>
+      <CharacterEvasion>30</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>15</Id> <!-- Dragonkin (Reis) -->
+      <InnateAbilityId4>0</InnateAbilityId4>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>120</MPMultiplier>
+      <SpeedGrowth>100</SpeedGrowth>
+      <PAGrowth>50</PAGrowth>
+      <MAGrowth>50</MAGrowth>
+      <MAMultiplier>120</MAMultiplier>
+      <CharacterEvasion>25</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>16</Id> <!-- Celebrant (Zalmo) -->
+      <InnateAbilityId1>468</InnateAbilityId1>
+      <CharacterEvasion>30</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>17</Id> <!-- Fell Knight (Gafgarion) -->
+      <InnateAbilityId1>466</InnateAbilityId1>
+      <CharacterEvasion>35</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>18</Id> <!-- Netherseer -->
+      <CharacterEvasion>30</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>19</Id>
+      <CharacterEvasion>30</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>20</Id> <!-- Cleric -->
+      <CharacterEvasion>45</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>21</Id> <!-- Astrologer (Orrin) -->
+      <HPMultiplier>110</HPMultiplier>
+      <CharacterEvasion>35</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>22</Id> <!-- Machinist (Mustadio) -->
+      <InnateAbilityId1>475</InnateAbilityId1>
+      <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Clothing, HairAdornment, Hat, Crossbow, Gun, Unarmed</EquippableItems>
+      <MPGrowth>12</MPGrowth>
+      <PAMultiplier>100</PAMultiplier>
+      <CharacterEvasion>35</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>23</Id> <!-- Fell Knight (Gafgarion) -->
+      <InnateAbilityId1>466</InnateAbilityId1>
+      <CharacterEvasion>35</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>24</Id>
+      <CharacterEvasion>30</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>25</Id> <!-- Skyseer (Rafa) -->
+      <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Clothing, HairAdornment, Hat, Bag, Pole, Rod, Unarmed</EquippableItems>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>110</MPMultiplier>
+      <PAMultiplier>100</PAMultiplier>
+      <MAMultiplier>110</MAMultiplier>
+      <CharacterEvasion>20</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>26</Id> <!-- Netherseer (Malak) -->
+      <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Clothing, HairAdornment, Hat, Bag, Pole, Rod, Unarmed</EquippableItems>
+      <HPGrowth>11</HPGrowth>
+      <MPGrowth>12</MPGrowth>
+      <PAMultiplier>110</PAMultiplier>
+      <MAMultiplier>110</MAMultiplier>
+      <CharacterEvasion>20</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>27</Id> <!-- Ark Knight -->
+      <InnateAbilityId1>466</InnateAbilityId1>
+      <CharacterEvasion>40</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>29</Id>
+      <CharacterEvasion>30</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>30</Id> <!-- Holy Knight (Agrias) -->
+      <InnateAbilityId1>466</InnateAbilityId1>
+      <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Armor, HairAdornment, Helmet, Shield, Bag, KnightSword, Sword, Unarmed</EquippableItems>
+      <HPGrowth>11</HPGrowth>
+      <MPGrowth>12</MPGrowth>
+      <PAMultiplier>120</PAMultiplier>
+      <MAMultiplier>110</MAMultiplier>
+      <CharacterEvasion>35</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>31</Id> <!-- Templar (Beowulf) -->
+      <InnateAbilityId1>466</InnateAbilityId1>
+      <HPGrowth>11</HPGrowth>
+      <HPMultiplier>120</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>150</MPMultiplier>
+      <PAGrowth>50</PAGrowth>
+      <PAMultiplier>110</PAMultiplier>
+      <MAGrowth>50</MAGrowth>
+      <MAMultiplier>110</MAMultiplier>
+      <CharacterEvasion>25</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>32</Id> <!-- White Knight -->
+      <InnateAbilityId1>466</InnateAbilityId1>
+      <CharacterEvasion>20</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>33</Id>
+      <CharacterEvasion>30</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>34</Id> <!-- Machinist (Mustadio) -->
+      <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Clothing, HairAdornment, Hat, Crossbow, Gun, Unarmed</EquippableItems>
+      <MPGrowth>12</MPGrowth>
+      <PAMultiplier>100</PAMultiplier>
+      <CharacterEvasion>35</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>35</Id>
+      <CharacterEvasion>30</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>36</Id> <!-- Divine Knight -->
+      <InnateAbilityId1>466</InnateAbilityId1>
+      <CharacterEvasion>45</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>37</Id> <!-- Divine Knight -->
+      <InnateAbilityId1>466</InnateAbilityId1>
+      <CharacterEvasion>40</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>38</Id> <!-- Nightblade (Izlude) -->
+      <CharacterEvasion>30</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>39</Id> <!-- Sorcerer (Kletian) -->
+      <CharacterEvasion>35</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>40</Id> <!-- White Knight -->
+      <InnateAbilityId1>466</InnateAbilityId1>
+      <CharacterEvasion>35</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>41</Id> <!-- Skyseer (Rafa) -->
+      <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Clothing, HairAdornment, Hat, Pole, Staff, Bag, Unarmed</EquippableItems>
+      <MPGrowth>12</MPGrowth>
+      <MAMultiplier>110</MAMultiplier>
+      <CharacterEvasion>30</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>42</Id> <!-- Divine Knight -->
+      <InnateAbilityId1>466</InnateAbilityId1>
+      <HPGrowth>11</HPGrowth>
+      <MPGrowth>12</MPGrowth>
+      <PAGrowth>50</PAGrowth>
+      <PAMultiplier>130</PAMultiplier>
+      <MAMultiplier>100</MAMultiplier>
+      <CharacterEvasion>30</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>43</Id> <!-- Machinist -->
+      <CharacterEvasion>35</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>44</Id> <!-- Cleric -->
+      <InnateAbilityId1>468</InnateAbilityId1>
+      <CharacterEvasion>35</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>45</Id> <!-- Assassin -->
+      <CharacterEvasion>50</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>46</Id> <!-- Assassin -->
+      <CharacterEvasion>45</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>47</Id> <!-- Divine Knight -->
+      <InnateAbilityId1>466</InnateAbilityId1>
+      <CharacterEvasion>30</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>48</Id> <!-- Cleric (Alma) -->
+      <InnateAbilityId1>468</InnateAbilityId1>
+      <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Clothing, HairAdornment, Hat, Bag, Staff, Unarmed</EquippableItems>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>110</MPMultiplier>
+      <CharacterEvasion>35</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>49</Id>
+      <CharacterEvasion>30</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>50</Id> <!-- Solider (Cloud) -->
+      <InnateAbilityId1>476</InnateAbilityId1>
+      <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Clothing, HairAdornment, Hat, Sword, KnightSword, Unarmed</EquippableItems>
+      <HPMultiplier>120</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>120</MPMultiplier>
+      <SpeedMultiplier>110</SpeedMultiplier>
+      <PAMultiplier>115</PAMultiplier>
+      <MAMultiplier>115</MAMultiplier>
+      <CharacterEvasion>40</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>51</Id> <!-- Ark Knight (Elmdor) -->
+      <InnateAbilityId1>466</InnateAbilityId1>
+      <HPGrowth>11</HPGrowth>
+      <MPGrowth>12</MPGrowth>
+      <SpeedGrowth>100</SpeedGrowth>
+      <PAGrowth>50</PAGrowth>
+      <PAMultiplier>135</PAMultiplier>
+      <MAGrowth>50</MAGrowth>
+      <MAMultiplier>115</MAMultiplier>
+      <CharacterEvasion>40</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>52</Id> <!-- Holy Knight -->
+      <InnateAbilityId1>466</InnateAbilityId1>
+      <MPGrowth>12</MPGrowth>
+      <MAGrowth>50</MAGrowth>
+      <MAMultiplier>110</MAMultiplier>
+      <CharacterEvasion>45</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>53</Id>
+      <HPMultiplier>85</HPMultiplier>
+    </Job>
+    <Job>
+      <Id>54</Id>
+      <HPMultiplier>90</HPMultiplier>
+    </Job>
+    <Job>
+      <Id>55</Id>
+      <HPMultiplier>85</HPMultiplier>
+      <PAGrowth>50</PAGrowth>
+    </Job>
+    <Job>
+      <Id>56</Id>
+      <HPMultiplier>85</HPMultiplier>
+      <PAGrowth>50</PAGrowth>
+    </Job>
+    <Job>
+      <Id>58</Id>
+      <CharacterEvasion>30</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>59</Id>
+      <CharacterEvasion>30</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>60</Id> <!-- Gigas -->
+      <CharacterEvasion>35</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>61</Id> <!-- Knight -->
+      <InnateAbilityId2>466</InnateAbilityId2>
+      <CharacterEvasion>30</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>62</Id> <!-- Death Seraph -->
+      <HPMultiplier>90</HPMultiplier>
+      <CharacterEvasion>45</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>63</Id> <!-- Archer -->
+      <InnateAbilityId2>469</InnateAbilityId2>
+      <CharacterEvasion>30</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>64</Id> <!-- Bringer of Order -->
+      <HPMultiplier>90</HPMultiplier>
+      <CharacterEvasion>30</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>65</Id> <!-- High Seraph -->
+      <HPMultiplier>80</HPMultiplier>
+      <CharacterEvasion>30</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>66</Id> <!-- Black Mage -->
+      <InnateAbilityId2>467</InnateAbilityId2>
+      <HPMultiplier>110</HPMultiplier>
+      <CharacterEvasion>20</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>67</Id> <!-- The Impure -->
+      <HPMultiplier>80</HPMultiplier>
+      <CharacterEvasion>30</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>68</Id> <!-- Time Mage -->
+      <InnateAbilityId2>482</InnateAbilityId2>
+      <CharacterEvasion>20</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>69</Id> <!-- The Wroth -->
+      <CharacterEvasion>35</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>70</Id> <!-- Mystic -->
+      <InnateAbilityId2>478</InnateAbilityId2>
+      <CharacterEvasion>20</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>71</Id> <!-- Summoner -->
+      <InnateAbilityId2>462</InnateAbilityId2>
+      <HPMultiplier>90</HPMultiplier>
+      <CharacterEvasion>20</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>72</Id> <!-- Holy Dragon (Reis) -->
+      <HPGrowth>5</HPGrowth>
+      <HPMultiplier>150</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <SpeedGrowth>100</SpeedGrowth>
+      <PAGrowth>50</PAGrowth>
+      <PAMultiplier>140</PAMultiplier>
+      <MAGrowth>50</MAGrowth>
+      <MAMultiplier>140</MAMultiplier>
+      <Jump>20</Jump>
+      <CharacterEvasion>20</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>73</Id> <!-- Arch Seraph -->
+      <CharacterEvasion>30</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>74</Id> <!-- Squire -->
+      <InnateAbilityId2>480</InnateAbilityId2> <!-- Reequip; slot 1 left free for Pincer -->
+      <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Clothing, HairAdornment, Hat, Bag, Flail, Axe, Sword, Knife, Crossbow, Unarmed</EquippableItems>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>80</MPMultiplier>
+      <PAGrowth>50</PAGrowth>
+      <CharacterEvasion>25</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>75</Id> <!-- Chemist -->
+      <InnateAbilityId2>471</InnateAbilityId2>
+      <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Clothing, HairAdornment, Hat, Bag, Gun, Knife, Unarmed</EquippableItems>
+      <HPGrowth>11</HPGrowth>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>80</MPMultiplier>
+      <PAGrowth>50</PAGrowth>
+      <PAMultiplier>70</PAMultiplier>
+      <MAMultiplier>100</MAMultiplier>
+      <CharacterEvasion>20</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>76</Id> <!-- Knight -->
+      <InnateAbilityId2>447</InnateAbilityId2> <!-- Parry; slot 1 left free for Rampart -->
+      <HPGrowth>11</HPGrowth>
+      <HPMultiplier>110</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <SpeedMultiplier>95</SpeedMultiplier>
+      <PAGrowth>50</PAGrowth>
+      <PAMultiplier>115</PAMultiplier>
+      <MAMultiplier>75</MAMultiplier>
+      <CharacterEvasion>30</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>77</Id> <!-- Archer -->
+      <InnateAbilityId1>469</InnateAbilityId1>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>80</MPMultiplier>
+      <PAGrowth>50</PAGrowth>
+      <CharacterEvasion>30</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>78</Id> <!-- Monk -->
+      <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Clothing, HairAdornment, Hat, Unarmed</EquippableItems>
+      <HPGrowth>11</HPGrowth>
+      <HPMultiplier>125</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <PAGrowth>50</PAGrowth>
+      <PAMultiplier>130</PAMultiplier>
+      <Move>4</Move>
+      <CharacterEvasion>40</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>79</Id> <!-- White Mage -->
+      <InnateAbilityId1>468</InnateAbilityId1>
+      <HPGrowth>11</HPGrowth>
+      <HPMultiplier>85</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>140</MPMultiplier>
+      <PAMultiplier>80</PAMultiplier>
+      <MAMultiplier>120</MAMultiplier>
+      <CharacterEvasion>20</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>80</Id> <!-- Black Mage -->
+      <InnateAbilityId1>467</InnateAbilityId1>
+      <HPGrowth>11</HPGrowth>
+      <HPMultiplier>80</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <PAGrowth>50</PAGrowth>
+      <PAMultiplier>70</PAMultiplier>
+      <MAMultiplier>125</MAMultiplier>
+      <CharacterEvasion>20</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>81</Id> <!-- Time Mage -->
+      <InnateAbilityId1>482</InnateAbilityId1>
+      <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Clothing, HairAdornment, Hat, Staff, Book, Unarmed</EquippableItems>
+      <HPGrowth>11</HPGrowth>
+      <HPMultiplier>80</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <SpeedMultiplier>110</SpeedMultiplier>
+      <PAGrowth>50</PAGrowth>
+      <PAMultiplier>70</PAMultiplier>
+      <MAMultiplier>120</MAMultiplier>
+      <CharacterEvasion>20</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>82</Id> <!-- Summoner -->
+      <InnateAbilityId1>462</InnateAbilityId1>
+      <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Clothing, HairAdornment, Hat, Rod, Instrument, Unarmed</EquippableItems>
+      <HPGrowth>11</HPGrowth>
+      <HPMultiplier>100</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>130</MPMultiplier>
+      <PAGrowth>50</PAGrowth>
+      <PAMultiplier>80</PAMultiplier>
+      <MAMultiplier>120</MAMultiplier>
+      <CharacterEvasion>20</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>83</Id> <!-- Thief -->
+      <InnateAbilityId1>465</InnateAbilityId1>
+      <InnateAbilityId2>475</InnateAbilityId2>
+      <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Clothing, HairAdornment, Hat, Bag, Knife, Crossbow, Unarmed</EquippableItems>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>80</MPMultiplier>
+      <SpeedGrowth>100</SpeedGrowth>
+      <SpeedMultiplier>120</SpeedMultiplier>
+      <MAMultiplier>80</MAMultiplier>
+      <CharacterEvasion>45</CharacterEvasion>
+      <StartingStatus>Invisible</StartingStatus>
+    </Job>
+    <Job>
+      <Id>84</Id> <!-- Orator -->
+      <InnateAbilityId2>470</InnateAbilityId2>
+      <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Clothing, HairAdornment, Hat, Gun, Book, Bag, Knife, Unarmed</EquippableItems>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>80</MPMultiplier>
+      <SpeedMultiplier>110</SpeedMultiplier>
+      <PAGrowth>50</PAGrowth>
+      <MAMultiplier>80</MAMultiplier>
+      <CharacterEvasion>25</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>85</Id> <!-- Mystic -->
+      <InnateAbilityId1>478</InnateAbilityId1>
+      <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Clothing, HairAdornment, Hat, Pole, Book, Bag, Staff, Rod, Unarmed</EquippableItems>
+      <HPGrowth>11</HPGrowth>
+      <HPMultiplier>90</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <PAGrowth>50</PAGrowth>
+      <PAMultiplier>80</PAMultiplier>
+      <MAMultiplier>110</MAMultiplier>
+      <CharacterEvasion>25</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>86</Id> <!-- Geomancer -->
+      <InnateAbilityId1>501</InnateAbilityId1>
+      <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Clothing, HairAdornment, Hat, Shield, Rod, Axe, Flail, Sword, Knife, Unarmed</EquippableItems>
+      <HPGrowth>11</HPGrowth>
+      <MPGrowth>12</MPGrowth>
+      <PAGrowth>50</PAGrowth>
+      <PAMultiplier>115</PAMultiplier>
+      <MAMultiplier>115</MAMultiplier>
+      <CharacterEvasion>30</CharacterEvasion>
+      <HalveElements>Ice, Water, Earth, Lightning, Fire, Wind</HalveElements>
+    </Job>
+    <Job>
+      <Id>87</Id> <!-- Dragoon -->
+      <InnateAbilityId1>492</InnateAbilityId1>
+      <HPGrowth>11</HPGrowth>
+      <HPMultiplier>110</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>80</MPMultiplier>
+      <SpeedMultiplier>95</SpeedMultiplier>
+      <PAGrowth>50</PAGrowth>
+      <MAMultiplier>75</MAMultiplier>
+      <CharacterEvasion>35</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>88</Id> <!-- Samurai -->
+      <InnateAbilityId1>476</InnateAbilityId1>
+      <HPGrowth>11</HPGrowth>
+      <HPMultiplier>100</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <SpeedMultiplier>105</SpeedMultiplier>
+      <PAGrowth>50</PAGrowth>
+      <PAMultiplier>110</PAMultiplier>
+      <CharacterEvasion>40</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>89</Id> <!-- Ninja -->
+      <HPGrowth>11</HPGrowth>
+      <HPMultiplier>80</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>80</MPMultiplier>
+      <SpeedGrowth>100</SpeedGrowth>
+      <PAGrowth>50</PAGrowth>
+      <PAMultiplier>110</PAMultiplier>
+      <MAMultiplier>80</MAMultiplier>
+      <CharacterEvasion>50</CharacterEvasion>
+      <StartingStatus>Invisible</StartingStatus>
+    </Job>
+    <Job>
+      <Id>90</Id> <!-- Arithmetician -->
+      <InnateAbilityId1>463</InnateAbilityId1>
+      <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Clothing, HairAdornment, Hat, Bag, Pole, Book, Unarmed</EquippableItems>
+      <HPGrowth>11</HPGrowth>
+      <HPMultiplier>80</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <SpeedMultiplier>75</SpeedMultiplier>
+      <PAGrowth>50</PAGrowth>
+      <PAMultiplier>70</PAMultiplier>
+      <CharacterEvasion>20</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>91</Id> <!-- Bard -->
+      <InnateAbilityId1>468</InnateAbilityId1>
+      <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Clothing, HairAdornment, Hat, Bag, Cloth, Instrument, Book, Knife, Unarmed</EquippableItems>
+      <HPGrowth>11</HPGrowth>
+      <HPMultiplier>80</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>80</MPMultiplier>
+      <PAGrowth>50</PAGrowth>
+      <PAMultiplier>95</PAMultiplier>
+      <MAMultiplier>95</MAMultiplier>
+      <CharacterEvasion>20</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>92</Id> <!-- Dancer -->
+      <InnateAbilityId1>466</InnateAbilityId1>
+      <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Clothing, HairAdornment, Hat, Cloth, Instrument, Bag, Knife, Unarmed</EquippableItems>
+      <HPGrowth>11</HPGrowth>
+      <HPMultiplier>80</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>80</MPMultiplier>
+      <PAMultiplier>95</PAMultiplier>
+      <CharacterEvasion>20</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>93</Id> <!-- Mime -->
+      <HPGrowth>8</HPGrowth>
+      <MPGrowth>12</MPGrowth>
+      <SpeedMultiplier>110</SpeedMultiplier>
+      <PAGrowth>50</PAGrowth>
+      <PAMultiplier>110</PAMultiplier>
+      <MAGrowth>50</MAGrowth>
+      <MAMultiplier>110</MAMultiplier>
+      <CharacterEvasion>20</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>94</Id> <!-- Chocobo -->
+      <HPMultiplier>110</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <SpeedMultiplier>120</SpeedMultiplier>
+      <PAMultiplier>100</PAMultiplier>
+      <MAGrowth>25</MAGrowth>
+      <CharacterEvasion>25</CharacterEvasion>
+      <HalveElements>Wind</HalveElements>
+    </Job>
+    <Job>
+      <Id>95</Id> <!-- Black Chocobo -->
+      <HPMultiplier>95</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <SpeedMultiplier>100</SpeedMultiplier>
+      <PAGrowth>37</PAGrowth>
+      <PAMultiplier>145</PAMultiplier>
+      <MAGrowth>25</MAGrowth>
+      <CharacterEvasion>35</CharacterEvasion>
+      <HalveElements>Wind</HalveElements>
+    </Job>
+    <Job>
+      <Id>96</Id> <!-- Red Chocobo -->
+      <HPGrowth>6</HPGrowth>
+      <HPMultiplier>100</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>100</MPMultiplier>
+      <PAGrowth>37</PAGrowth>
+      <PAMultiplier>135</PAMultiplier>
+      <MAGrowth>25</MAGrowth>
+      <CharacterEvasion>25</CharacterEvasion>
+      <HalveElements>Wind</HalveElements>
+    </Job>
+    <Job>
+      <Id>97</Id> <!-- Goblin -->
+      <InnateAbilityId3>436</InnateAbilityId3>
+      <HPMultiplier>120</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>100</MPMultiplier>
+      <PAGrowth>37</PAGrowth>
+      <PAMultiplier>100</PAMultiplier>
+      <MAGrowth>25</MAGrowth>
+      <CharacterEvasion>30</CharacterEvasion>
+      <HalveElements>Fire</HalveElements>
+    </Job>
+    <Job>
+      <Id>98</Id> <!-- Black Goblin -->
+      <InnateAbilityId1>478</InnateAbilityId1>
+      <InnateAbilityId3>436</InnateAbilityId3>
+      <HPMultiplier>100</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>100</MPMultiplier>
+      <PAGrowth>37</PAGrowth>
+      <PAMultiplier>110</PAMultiplier>
+      <MAGrowth>25</MAGrowth>
+      <CharacterEvasion>30</CharacterEvasion>
+      <HalveElements>Fire</HalveElements>
+    </Job>
+    <Job>
+      <Id>99</Id> <!-- Gobbledyguck -->
+      <InnateAbilityId3>436</InnateAbilityId3>
+      <HPGrowth>5</HPGrowth>
+      <HPMultiplier>110</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>100</MPMultiplier>
+      <PAGrowth>37</PAGrowth>
+      <PAMultiplier>120</PAMultiplier>
+      <MAGrowth>25</MAGrowth>
+      <CharacterEvasion>35</CharacterEvasion>
+      <HalveElements>Fire</HalveElements>
+    </Job>
+    <Job>
+      <Id>100</Id> <!-- Bomb -->
+      <HPGrowth>8</HPGrowth>
+      <HPMultiplier>100</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>100</MPMultiplier>
+      <PAGrowth>37</PAGrowth>
+      <PAMultiplier>120</PAMultiplier>
+      <MAGrowth>37</MAGrowth>
+      <CharacterEvasion>15</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>101</Id> <!-- Grenade -->
+      <HPMultiplier>100</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>100</MPMultiplier>
+      <PAGrowth>37</PAGrowth>
+      <PAMultiplier>110</PAMultiplier>
+      <CharacterEvasion>15</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>102</Id> <!-- Exploder -->
+      <HPGrowth>6</HPGrowth>
+      <HPMultiplier>130</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>100</MPMultiplier>
+      <PAGrowth>37</PAGrowth>
+      <PAMultiplier>120</PAMultiplier>
+      <MAGrowth>34</MAGrowth>
+      <CharacterEvasion>15</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>103</Id> <!-- Red Panther -->
+      <InnateAbilityId3>426</InnateAbilityId3>
+      <HPGrowth>7</HPGrowth>
+      <HPMultiplier>100</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>100</MPMultiplier>
+      <PAMultiplier>110</PAMultiplier>
+      <MAGrowth>37</MAGrowth>
+      <CharacterEvasion>30</CharacterEvasion>
+      <HalveElements>Lightning</HalveElements>
+    </Job>
+    <Job>
+      <Id>104</Id> <!-- Coeurl -->
+      <InnateAbilityId3>426</InnateAbilityId3>
+      <HPMultiplier>120</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>100</MPMultiplier>
+      <PAMultiplier>120</PAMultiplier>
+      <MAGrowth>37</MAGrowth>
+      <CharacterEvasion>35</CharacterEvasion>
+      <HalveElements>Lightning</HalveElements>
+    </Job>
+    <Job>
+      <Id>105</Id> <!-- Vampire Cat -->
+      <InnateAbilityId3>426</InnateAbilityId3>
+      <HPGrowth>5</HPGrowth>
+      <HPMultiplier>120</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>100</MPMultiplier>
+      <PAMultiplier>140</PAMultiplier>
+      <MAGrowth>37</MAGrowth>
+      <CharacterEvasion>30</CharacterEvasion>
+      <HalveElements>Lightning</HalveElements>
+    </Job>
+    <Job>
+      <Id>106</Id> <!-- Piscodaemon -->
+      <InnateAbilityId3>435</InnateAbilityId3>
+      <HPMultiplier>110</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <PAGrowth>38</PAGrowth>
+      <PAMultiplier>100</PAMultiplier>
+      <MAGrowth>37</MAGrowth>
+      <CharacterEvasion>15</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>107</Id> <!-- Squidraken -->
+      <InnateAbilityId1>478</InnateAbilityId1>
+      <InnateAbilityId3>435</InnateAbilityId3>
+      <HPGrowth>6</HPGrowth>
+      <HPMultiplier>120</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <PAGrowth>37</PAGrowth>
+      <MAGrowth>37</MAGrowth>
+      <CharacterEvasion>15</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>108</Id> <!-- Mindflayer -->
+      <InnateAbilityId1>478</InnateAbilityId1>
+      <InnateAbilityId3>435</InnateAbilityId3>
+      <HPGrowth>5</HPGrowth>
+      <HPMultiplier>100</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <PAGrowth>37</PAGrowth>
+      <PAMultiplier>130</PAMultiplier>
+      <MAGrowth>37</MAGrowth>
+      <CharacterEvasion>15</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>109</Id> <!-- Skeleton -->
+      <HPGrowth>7</HPGrowth>
+      <HPMultiplier>120</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>100</MPMultiplier>
+      <PAGrowth>36</PAGrowth>
+      <PAMultiplier>110</PAMultiplier>
+      <MAGrowth>25</MAGrowth>
+      <MAMultiplier>90</MAMultiplier>
+      <CharacterEvasion>20</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>110</Id> <!-- Bonesnatch -->
+      <HPGrowth>6</HPGrowth>
+      <HPMultiplier>95</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>100</MPMultiplier>
+      <PAGrowth>36</PAGrowth>
+      <PAMultiplier>115</PAMultiplier>
+      <MAGrowth>25</MAGrowth>
+      <MAMultiplier>110</MAMultiplier>
+      <CharacterEvasion>20</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>111</Id> <!-- Skeletal Fiend -->
+      <HPMultiplier>105</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>100</MPMultiplier>
+      <PAGrowth>36</PAGrowth>
+      <PAMultiplier>120</PAMultiplier>
+      <MAGrowth>37</MAGrowth>
+      <MAMultiplier>100</MAMultiplier>
+      <CharacterEvasion>20</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>112</Id> <!-- Ghoul -->
+      <InnateAbilityId3>425</InnateAbilityId3>
+      <HPMultiplier>95</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <PAGrowth>37</PAGrowth>
+      <PAMultiplier>95</PAMultiplier>
+      <MAGrowth>25</MAGrowth>
+      <CharacterEvasion>40</CharacterEvasion>
+      <WeakElements>Holy</WeakElements>
+    </Job>
+    <Job>
+      <Id>113</Id> <!-- Ghast -->
+      <InnateAbilityId3>425</InnateAbilityId3>
+      <HPGrowth>6</HPGrowth>
+      <HPMultiplier>95</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>100</MPMultiplier>
+      <PAGrowth>37</PAGrowth>
+      <PAMultiplier>100</PAMultiplier>
+      <MAGrowth>25</MAGrowth>
+      <CharacterEvasion>40</CharacterEvasion>
+      <WeakElements>Holy</WeakElements>
+    </Job>
+    <Job>
+      <Id>114</Id> <!-- Revenant -->
+      <InnateAbilityId3>425</InnateAbilityId3>
+      <HPGrowth>5</HPGrowth>
+      <HPMultiplier>100</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>100</MPMultiplier>
+      <PAGrowth>37</PAGrowth>
+      <PAMultiplier>105</PAMultiplier>
+      <MAGrowth>25</MAGrowth>
+      <CharacterEvasion>40</CharacterEvasion>
+      <WeakElements>Holy</WeakElements>
+    </Job>
+    <Job>
+      <Id>115</Id> <!-- Floating Eye -->
+      <InnateAbilityId3>433</InnateAbilityId3>
+      <HPGrowth>7</HPGrowth>
+      <HPMultiplier>100</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>100</MPMultiplier>
+      <PAGrowth>38</PAGrowth>
+      <PAMultiplier>95</PAMultiplier>
+      <MAGrowth>37</MAGrowth>
+      <CharacterEvasion>25</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>116</Id> <!-- Ahriman -->
+      <InnateAbilityId3>433</InnateAbilityId3>
+      <HPMultiplier>90</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>100</MPMultiplier>
+      <PAGrowth>38</PAGrowth>
+      <PAMultiplier>120</PAMultiplier>
+      <MAGrowth>37</MAGrowth>
+      <CharacterEvasion>25</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>117</Id> <!-- Plague Horror -->
+      <InnateAbilityId3>433</InnateAbilityId3>
+      <HPGrowth>5</HPGrowth>
+      <HPMultiplier>90</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <PAGrowth>38</PAGrowth>
+      <PAMultiplier>110</PAMultiplier>
+      <MAGrowth>37</MAGrowth>
+      <CharacterEvasion>25</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>118</Id> <!-- Jura Aevis -->
+      <InnateAbilityId3>433</InnateAbilityId3>
+      <HPMultiplier>95</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>100</MPMultiplier>
+      <PAGrowth>37</PAGrowth>
+      <PAMultiplier>110</PAMultiplier>
+      <MAGrowth>37</MAGrowth>
+      <CharacterEvasion>50</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>119</Id> <!-- Steelhawk -->
+      <InnateAbilityId3>433</InnateAbilityId3>
+      <HPGrowth>6</HPGrowth>
+      <HPMultiplier>95</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>100</MPMultiplier>
+      <PAGrowth>37</PAGrowth>
+      <PAMultiplier>111</PAMultiplier>
+      <MAGrowth>37</MAGrowth>
+      <CharacterEvasion>50</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>120</Id> <!-- Cockatrice -->
+      <InnateAbilityId3>433</InnateAbilityId3>
+      <HPGrowth>5</HPGrowth>
+      <HPMultiplier>105</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>100</MPMultiplier>
+      <PAGrowth>37</PAGrowth>
+      <PAMultiplier>135</PAMultiplier>
+      <MAGrowth>37</MAGrowth>
+      <CharacterEvasion>50</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>121</Id> <!-- Pig -->
+      <InnateAbilityId2>509</InnateAbilityId2>
+      <InnateAbilityId3>437</InnateAbilityId3>
+      <HPGrowth>7</HPGrowth>
+      <HPMultiplier>90</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>100</MPMultiplier>
+      <MAGrowth>25</MAGrowth>
+      <Move>4</Move>
+    </Job>
+    <Job>
+      <Id>122</Id> <!-- Swine -->
+      <InnateAbilityId2>509</InnateAbilityId2>
+      <InnateAbilityId3>437</InnateAbilityId3>
+      <HPGrowth>7</HPGrowth>
+      <HPMultiplier>105</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>100</MPMultiplier>
+      <MAGrowth>25</MAGrowth>
+      <Move>4</Move>
+    </Job>
+    <Job>
+      <Id>123</Id> <!-- Wild Boar -->
+      <InnateAbilityId2>509</InnateAbilityId2>
+      <InnateAbilityId3>437</InnateAbilityId3>
+      <HPGrowth>6</HPGrowth>
+      <HPMultiplier>100</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>100</MPMultiplier>
+      <MAGrowth>25</MAGrowth>
+      <Move>4</Move>
+    </Job>
+    <Job>
+      <Id>124</Id> <!-- Dryad -->
+      <InnateAbilityId3>437</InnateAbilityId3>
+      <HPMultiplier>160</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <PAGrowth>38</PAGrowth>
+      <PAMultiplier>107</PAMultiplier>
+      <MAGrowth>27</MAGrowth>
+    </Job>
+    <Job>
+      <Id>125</Id> <!-- Treant -->
+      <InnateAbilityId3>437</InnateAbilityId3>
+      <HPGrowth>6</HPGrowth>
+      <HPMultiplier>135</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <PAGrowth>37</PAGrowth>
+      <PAMultiplier>85</PAMultiplier>
+      <MAGrowth>27</MAGrowth>
+    </Job>
+    <Job>
+      <Id>126</Id> <!-- Elder Treant -->
+      <InnateAbilityId2>478</InnateAbilityId2>
+      <InnateAbilityId3>437</InnateAbilityId3>
+      <HPGrowth>5</HPGrowth>
+      <HPMultiplier>170</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <PAGrowth>37</PAGrowth>
+      <PAMultiplier>101</PAMultiplier>
+      <MAGrowth>27</MAGrowth>
+    </Job>
+    <Job>
+      <Id>127</Id> <!-- Wisenkin -->
+      <HPGrowth>5</HPGrowth>
+      <HPMultiplier>150</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>100</MPMultiplier>
+      <PAGrowth>35</PAGrowth>
+      <MAGrowth>27</MAGrowth>
+      <CharacterEvasion>20</CharacterEvasion>
+      <HalveElements>Ice</HalveElements>
+    </Job>
+    <Job>
+      <Id>128</Id> <!-- Minotaur -->
+      <HPGrowth>4</HPGrowth>
+      <HPMultiplier>185</HPMultiplier>
+      <MPGrowth>10</MPGrowth>
+      <MPMultiplier>130</MPMultiplier>
+      <PAGrowth>35</PAGrowth>
+      <PAMultiplier>145</PAMultiplier>
+      <MAGrowth>27</MAGrowth>
+      <CharacterEvasion>20</CharacterEvasion>
+      <HalveElements>Ice</HalveElements>
+    </Job>
+    <Job>
+      <Id>129</Id> <!-- Sekhret -->
+      <HPGrowth>4</HPGrowth>
+      <HPMultiplier>175</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>100</MPMultiplier>
+      <PAGrowth>35</PAGrowth>
+      <PAMultiplier>165</PAMultiplier>
+      <MAGrowth>27</MAGrowth>
+      <CharacterEvasion>20</CharacterEvasion>
+      <HalveElements>Ice</HalveElements>
+    </Job>
+    <Job>
+      <Id>130</Id> <!-- Malboro -->
+      <InnateAbilityId3>428</InnateAbilityId3>
+      <HPGrowth>7</HPGrowth>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>100</MPMultiplier>
+      <PAGrowth>37</PAGrowth>
+    </Job>
+    <Job>
+      <Id>131</Id> <!-- Ochu -->
+      <InnateAbilityId3>428</InnateAbilityId3>
+      <HPGrowth>6</HPGrowth>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>100</MPMultiplier>
+      <PAGrowth>37</PAGrowth>
+    </Job>
+    <Job>
+      <Id>132</Id> <!-- Greater Malboro -->
+      <InnateAbilityId3>428</InnateAbilityId3>
+      <HPGrowth>5</HPGrowth>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>100</MPMultiplier>
+      <PAGrowth>37</PAGrowth>
+    </Job>
+    <Job>
+      <Id>133</Id> <!-- Behemoth -->
+      <HPMultiplier>155</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <PAGrowth>35</PAGrowth>
+      <MAGrowth>27</MAGrowth>
+      <CharacterEvasion>20</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>134</Id> <!-- Behemoth King -->
+      <InnateAbilityId2>478</InnateAbilityId2>
+      <HPGrowth>4</HPGrowth>
+      <HPMultiplier>165</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MAGrowth>27</MAGrowth>
+      <CharacterEvasion>20</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>135</Id> <!-- Dark Behemoth -->
+      <HPGrowth>4</HPGrowth>
+      <HPMultiplier>175</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <PAGrowth>35</PAGrowth>
+      <PAMultiplier>160</PAMultiplier>
+      <MAGrowth>26</MAGrowth>
+      <MAMultiplier>90</MAMultiplier>
+      <CharacterEvasion>25</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>136</Id> <!-- Dragon -->
+      <InnateAbilityId3>427</InnateAbilityId3>
+      <HPGrowth>5</HPGrowth>
+      <HPMultiplier>145</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>100</MPMultiplier>
+      <PAGrowth>35</PAGrowth>
+      <MAGrowth>27</MAGrowth>
+      <CharacterEvasion>15</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>137</Id> <!-- Blue Dragon -->
+      <InnateAbilityId3>427</InnateAbilityId3>
+      <HPGrowth>5</HPGrowth>
+      <HPMultiplier>145</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <PAGrowth>35</PAGrowth>
+      <MAGrowth>27</MAGrowth>
+      <CharacterEvasion>15</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>138</Id> <!-- Red Dragon -->
+      <InnateAbilityId3>427</InnateAbilityId3>
+      <HPGrowth>5</HPGrowth>
+      <HPMultiplier>165</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <PAGrowth>35</PAGrowth>
+      <MAGrowth>26</MAGrowth>
+      <CharacterEvasion>15</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>139</Id> <!-- Hydra -->
+      <InnateAbilityId3>431</InnateAbilityId3>
+      <HPMultiplier>90</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>100</MPMultiplier>
+      <PAGrowth>35</PAGrowth>
+      <InnateStatus>Regen</InnateStatus>
+    </Job>
+    <Job>
+      <Id>140</Id> <!-- Greater Hydra -->
+      <InnateAbilityId3>431</InnateAbilityId3>
+      <HPMultiplier>110</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <PAGrowth>35</PAGrowth>
+      <InnateStatus>Regen</InnateStatus>
+    </Job>
+    <Job>
+      <Id>141</Id> <!-- Tiamat -->
+      <InnateAbilityId3>431</InnateAbilityId3>
+      <HPMultiplier>120</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>120</MPMultiplier>
+      <InnateStatus>Regen</InnateStatus>
+    </Job>
+    <Job>
+      <Id>144</Id> <!-- Byblos -->
+      <HPGrowth>5</HPGrowth>
+    </Job>
+    <Job>
+      <Id>145</Id> <!-- Automaton -->
+      <HPGrowth>3</HPGrowth>
+      <HPMultiplier>190</HPMultiplier>
+      <PAMultiplier>145</PAMultiplier>
+      <NullifyElements>None</NullifyElements>
+      <HalveElements>Ice, Fire</HalveElements>
+    </Job>
+    <Job>
+      <Id>150</Id> <!-- Reaver -->
+      <HPGrowth>3</HPGrowth>
+      <PAGrowth>35</PAGrowth>
+      <CharacterEvasion>25</CharacterEvasion>
+      <HalveElements>Dark</HalveElements>
+      <WeakElements>Holy</WeakElements>
+    </Job>
+    <Job>
+      <Id>151</Id> <!-- Keeper of Darkness -->
+      <InnateAbilityId4>435</InnateAbilityId4>
+      <HPGrowth>7</HPGrowth>
+      <HPMultiplier>110</HPMultiplier>
+      <CharacterEvasion>10</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>153</Id> <!-- Archaeodaemon -->
+      <InnateAbilityId4>435</InnateAbilityId4>
+      <HPGrowth>6</HPGrowth>
+      <HPMultiplier>145</HPMultiplier>
+      <PAGrowth>37</PAGrowth>
+      <PAMultiplier>135</PAMultiplier>
+      <MAGrowth>42</MAGrowth>
+      <MAMultiplier>150</MAMultiplier>
+      <CharacterEvasion>15</CharacterEvasion>
+      <WeakElements>Dark</WeakElements>
+    </Job>
+    <Job>
+      <Id>154</Id> <!-- Ultima Demon -->
+      <HPGrowth>7</HPGrowth>
+      <PAGrowth>37</PAGrowth>
+      <PAMultiplier>140</PAMultiplier>
+      <MAMultiplier>133</MAMultiplier>
+      <CharacterEvasion>20</CharacterEvasion>
+    </Job>
+    <Job>
+      <Id>160</Id>
+      <HPMultiplier>110</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+    </Job>
+    <Job>
+      <Id>161</Id>
+      <HPMultiplier>80</HPMultiplier>
+      <MPMultiplier>80</MPMultiplier>
+    </Job>
+    <Job>
+      <Id>162</Id>
+      <HPMultiplier>140</HPMultiplier>
+    </Job>
+    <Job>
+      <Id>163</Id>
+      <HPMultiplier>150</HPMultiplier>
+    </Job>
+    <Job>
+      <Id>164</Id>
+      <HPMultiplier>180</HPMultiplier>
+    </Job>
+    <Job>
+      <Id>165</Id>
+      <HPMultiplier>180</HPMultiplier>
+    </Job>
+    <Job>
+      <Id>166</Id>
+      <HPMultiplier>150</HPMultiplier>
+    </Job>
+    <Job>
+      <Id>167</Id>
+      <HPMultiplier>190</HPMultiplier>
+    </Job>
+    <Job>
+      <Id>168</Id>
+      <HPMultiplier>160</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+    </Job>
+    <Job>
+      <Id>169</Id> <!-- Red Panther -->
+      <InnateAbilityId3>442</InnateAbilityId3>
+      <HPMultiplier>120</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>100</MPMultiplier>
+      <MAGrowth>27</MAGrowth>
+    </Job>
+    <Job>
+      <Id>170</Id> <!-- Goblin -->
+      <InnateAbilityId3>436</InnateAbilityId3>
+      <HPGrowth>6</HPGrowth>
+      <HPMultiplier>120</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>100</MPMultiplier>
+      <MAGrowth>27</MAGrowth>
+    </Job>
+    <Job>
+      <Id>171</Id> <!-- Black Goblin -->
+      <InnateAbilityId3>436</InnateAbilityId3>
+      <HPMultiplier>100</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>100</MPMultiplier>
+      <MAGrowth>27</MAGrowth>
+    </Job>
+    <Job>
+      <Id>172</Id> <!-- Bomb -->
+      <InnateAbilityId3>422</InnateAbilityId3>
+      <HPMultiplier>100</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MPMultiplier>100</MPMultiplier>
+      <MAGrowth>27</MAGrowth>
+    </Job>
+    <Job>
+      <Id>173</Id> <!-- Chocobo -->
+      <InnateAbilityId3>442</InnateAbilityId3>
+      <HPGrowth>7</HPGrowth>
+      <HPMultiplier>120</HPMultiplier>
+      <MPGrowth>12</MPGrowth>
+      <MAGrowth>27</MAGrowth>
+    </Job>
+  </Entries>
+</JobTable>

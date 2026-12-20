@@ -1,0 +1,451 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+This table file is used to overwrite the game's hardcoded item equip bonus table.
+It is referenced from the ItemData table, EquipBonusId.
+
+Refer to: https://ffhacktics.com/wiki/Item_Attribute
+
+You can use this file as a base to edit Equip Bonus data in your mod.
+Simply copy this file to your mod's folder under FFTIVC/tables/<enhanced/classic/combined>/ItemEquipBonusData.xml.
+
+IMPORTANT: You are free to remove everything and **SHOULD ONLY LEAVE ELEMENTS THAT YOU HAVE EDITED** to avoid conflicts between mods.
+Only properties that are actually included in this file will be tracked as edited. Properties not edited will inherit their
+value from the original table or, from other mods making changes depending on mod order.
+
+IMPORTANT 2: The Id property must NOT be removed for nodes that you're leaving here!
+
+IMPORTANT 3: Id cannot be more than 84 (hardcoded table size is 85).
+
+For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader/blob/master/fftivc.utility.modloader.Interfaces/Tables/Structures/ITEM_EQUIP_BONUS_DATA.cs
+-->
+
+<ItemEquipBonusTable>
+  <Version>1</Version>
+  <Entries>
+    <ItemEquipBonus>
+      <Id>1</Id>
+      <MABonus>1</MABonus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>2</Id>
+      <MABonus>1</MABonus>
+      <SpeedBonus>1</SpeedBonus>
+      <InnateStatus>None</InnateStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>3</Id>
+      <MABonus>1</MABonus>
+      <InnateStatus>None</InnateStatus>
+      <AbsorbElements>None</AbsorbElements>
+      <StrongElements>Fire, Ice, Lightning</StrongElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>4</Id>
+      <MABonus>1</MABonus>
+      <InnateStatus>Haste</InnateStatus>
+      <StartingStatus>Invisible</StartingStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>5</Id>
+      <MABonus>1</MABonus>
+      <InnateStatus>None</InnateStatus>
+      <HalveElements>Fire, Ice, Lightning</HalveElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>6</Id>
+      <MoveBonus>1</MoveBonus>
+      <StrongElements>None</StrongElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>7</Id>
+      <MoveBonus>1</MoveBonus>
+      <JumpBonus>1</JumpBonus>
+      <StrongElements>None</StrongElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>8</Id>
+      <MABonus>1</MABonus>
+      <MoveBonus>1</MoveBonus>
+      <StrongElements>None</StrongElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>9</Id>
+      <PABonus>1</PABonus>
+      <MABonus>0</MABonus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>10</Id>
+      <PABonus>1</PABonus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>11</Id>
+      <PABonus>0</PABonus>
+      <MABonus>0</MABonus>
+      <SpeedBonus>1</SpeedBonus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>12</Id>
+      <MABonus>0</MABonus>
+      <SpeedBonus>1</SpeedBonus>
+      <ImmuneStatus>Slow</ImmuneStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>13</Id>
+      <JumpBonus>2</JumpBonus>
+      <InnateStatus>None</InnateStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>14</Id>
+      <MABonus>2</MABonus>
+      <SpeedBonus>0</SpeedBonus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>15</Id>
+      <PABonus>2</PABonus>
+      <AbsorbElements>None</AbsorbElements>
+      <HalveElements>None</HalveElements>
+      <WeakElements>None</WeakElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>16</Id>
+      <PABonus>2</PABonus>
+      <AbsorbElements>None</AbsorbElements>
+      <HalveElements>Lightning</HalveElements>
+      <WeakElements>None</WeakElements>
+      <StrongElements>Lightning</StrongElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>17</Id>
+      <PABonus>2</PABonus>
+      <InnateStatus>Protect, Shell</InnateStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>18</Id>
+      <PABonus>2</PABonus>
+      <MABonus>2</MABonus>
+      <StrongElements>None</StrongElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>19</Id>
+      <SpeedBonus>2</SpeedBonus>
+      <StartingStatus>Invisible</StartingStatus>
+      <HalveElements>None</HalveElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>20</Id>
+      <SpeedBonus>2</SpeedBonus>
+      <ImmuneStatus>Disable, Immobilize</ImmuneStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>21</Id>
+      <PABonus>0</PABonus>
+      <MABonus>3</MABonus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>22</Id>
+      <MABonus>0</MABonus>
+      <AbsorbElements>Dark</AbsorbElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>23</Id>
+      <SpeedBonus>0</SpeedBonus>
+      <AbsorbElements>Earth</AbsorbElements>
+      <StrongElements>Earth</StrongElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>24</Id>
+      <PABonus>0</PABonus>
+      <AbsorbElements>Fire</AbsorbElements>
+      <WeakElements>Ice, Water</WeakElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>25</Id>
+      <MABonus>0</MABonus>
+      <AbsorbElements>Ice</AbsorbElements>
+      <WeakElements>Earth, Lightning</WeakElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>26</Id>
+      <ImmuneStatus>None</ImmuneStatus>
+      <StrongElements>Fire, Ice, Lightning</StrongElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>27</Id>
+      <MABonus>0</MABonus>
+      <SpeedBonus>0</SpeedBonus>
+      <HalveElements>Fire</HalveElements>
+      <StrongElements>Fire</StrongElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>28</Id>
+      <SpeedBonus>0</SpeedBonus>
+      <ImmuneStatus>None</ImmuneStatus>
+      <HalveElements>Holy</HalveElements>
+      <StrongElements>Holy</StrongElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>29</Id>
+      <InnateStatus>None</InnateStatus>
+      <StrongElements>Ice</StrongElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>30</Id>
+      <PABonus>0</PABonus>
+      <ImmuneStatus>None</ImmuneStatus>
+      <HalveElements>Ice</HalveElements>
+      <StrongElements>Ice</StrongElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>31</Id>
+      <PABonus>0</PABonus>
+      <HalveElements>Lightning</HalveElements>
+      <StrongElements>Lightning</StrongElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>32</Id>
+      <AbsorbElements>None</AbsorbElements>
+      <StrongElements>None</StrongElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>33</Id>
+      <SpeedBonus>0</SpeedBonus>
+      <StartingStatus>None</StartingStatus>
+      <StrongElements>Wind</StrongElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>34</Id>
+      <InnateStatus>Atheist</InnateStatus>
+      <ImmuneStatus>None</ImmuneStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>35</Id>
+      <InnateStatus>Faith</InnateStatus>
+      <NullifyElements>None</NullifyElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>36</Id>
+      <MABonus>0</MABonus>
+      <InnateStatus>Float, Reflect</InnateStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>37</Id>
+      <InnateStatus>Haste</InnateStatus>
+      <ImmuneStatus>None</ImmuneStatus>
+      <StrongElements>Holy</StrongElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>38</Id>
+      <StartingStatus>Invisible</StartingStatus>
+      <HalveElements>None</HalveElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>39</Id>
+      <StrongElements>None</StrongElements>
+      <BoostJP>true</BoostJP>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>40</Id>
+      <InnateStatus>Protect</InnateStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>41</Id>
+      <PABonus>0</PABonus>
+      <MABonus>0</MABonus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>42</Id>
+      <MoveBonus>0</MoveBonus>
+      <InnateStatus>Reflect</InnateStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>43</Id>
+      <JumpBonus>0</JumpBonus>
+      <InnateStatus>Regen</InnateStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>44</Id>
+      <MoveBonus>0</MoveBonus>
+      <JumpBonus>0</JumpBonus>
+      <InnateStatus>Regen</InnateStatus>
+      <StartingStatus>Reraise</StartingStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>45</Id>
+      <ImmuneStatus>Blind, KO</ImmuneStatus>
+      <StartingStatus>Reraise</StartingStatus>
+      <NullifyElements>None</NullifyElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>46</Id>
+      <InnateStatus>Shell</InnateStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>47</Id>
+      <SpeedBonus>0</SpeedBonus>
+      <StartingStatus>Stone</StartingStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>48</Id>
+      <MABonus>0</MABonus>
+      <MoveBonus>0</MoveBonus>
+      <ImmuneStatus>Blind, Sleep</ImmuneStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>49</Id>
+      <PABonus>0</PABonus>
+      <ImmuneStatus>Charm</ImmuneStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>50</Id>
+      <PABonus>0</PABonus>
+      <MABonus>0</MABonus>
+      <ImmuneStatus>Confuse</ImmuneStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>51</Id>
+      <MABonus>0</MABonus>
+      <ImmuneStatus>Confuse, Charm</ImmuneStatus>
+      <HalveElements>Dark, Holy</HalveElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>52</Id>
+      <PABonus>0</PABonus>
+      <ImmuneStatus>Disable</ImmuneStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>53</Id>
+      <InnateStatus>None</InnateStatus>
+      <ImmuneStatus>Doom</ImmuneStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>55</Id>
+      <ImmuneStatus>Disable, Immobilize</ImmuneStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>56</Id>
+      <PABonus>0</PABonus>
+      <MABonus>0</MABonus>
+      <SpeedBonus>0</SpeedBonus>
+      <InnateStatus>None</InnateStatus>
+      <ImmuneStatus>Immobilize</ImmuneStatus>
+      <NullifyElements>Lightning</NullifyElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>57</Id>
+      <ImmuneStatus>Oil</ImmuneStatus>
+      <StartingStatus>None</StartingStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>58</Id>
+      <PABonus>0</PABonus>
+      <MABonus>0</MABonus>
+      <ImmuneStatus>Poison</ImmuneStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>59</Id>
+      <ImmuneStatus>Silence</ImmuneStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>60</Id>
+      <InnateStatus>Shell</InnateStatus>
+      <ImmuneStatus>Silence, Berserk</ImmuneStatus>
+      <StrongElements>None</StrongElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>61</Id>
+      <ImmuneStatus>Sleep</ImmuneStatus>
+      <HalveElements>None</HalveElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>62</Id>
+      <ImmuneStatus>Sleep, Doom</ImmuneStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>63</Id>
+      <MABonus>0</MABonus>
+      <ImmuneStatus>Stone</ImmuneStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>64</Id>
+      <InnateStatus>Protect</InnateStatus>
+      <ImmuneStatus>Stone, Stop</ImmuneStatus>
+      <StartingStatus>None</StartingStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>65</Id>
+      <InnateStatus>None</InnateStatus>
+      <ImmuneStatus>Stop</ImmuneStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>66</Id>
+      <InnateStatus>None</InnateStatus>
+      <ImmuneStatus>Undead, Vampire, Toad, Poison</ImmuneStatus>
+      <StrongElements>Dark, Holy, Water, Earth, Wind, Ice, Lightning, Fire</StrongElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>67</Id>
+      <MABonus>0</MABonus>
+      <InnateStatus>None</InnateStatus>
+      <ImmuneStatus>Vampire</ImmuneStatus>
+      <StartingStatus>None</StartingStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>68</Id>
+      <InnateStatus>None</InnateStatus>
+      <ImmuneStatus>Doom, Undead, Blind, Silence, Toad, Poison, Slow, Immobilize, Disable</ImmuneStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>69</Id>
+      <ImmuneStatus>KO, Undead, Stone, Traitor, Blind, Confuse, Silence, Vampire, Berserk, Toad, Poison, Slow, Stop, Charm, Sleep, Immobilize, Doom, Disable</ImmuneStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>71</Id>
+      <ImmuneStatus>None</ImmuneStatus>
+      <HalveElements>Fire, Ice, Lightning</HalveElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>72</Id>
+      <StartingStatus>None</StartingStatus>
+      <HalveElements>Dark</HalveElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>73</Id>
+      <InnateStatus>None</InnateStatus>
+      <NullifyElements>Lightning</NullifyElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>74</Id>
+      <InnateStatus>Float</InnateStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>75</Id>
+      <InnateStatus>Reflect</InnateStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>76</Id>
+      <InnateStatus>Undead</InnateStatus>
+      <ImmuneStatus>Traitor</ImmuneStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>80</Id>
+      <BoostJP>false</BoostJP>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>81</Id>
+      <SpeedBonus>0</SpeedBonus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>82</Id>
+      <ImmuneStatus>None</ImmuneStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>83</Id>
+      <InnateStatus>None</InnateStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>84</Id>
+      <MABonus>0</MABonus>
+    </ItemEquipBonus>
+  </Entries>
+</ItemEquipBonusTable>

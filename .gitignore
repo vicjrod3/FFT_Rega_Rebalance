@@ -1,0 +1,9 @@
+# local backups and reference copies (kept on disk, not in the repo)
+backup-*/
+legacy/
+original-v2.3/
+# Reloaded-II publish output
+Publish/
+*.ReleaseMetadata.json
+# Office lock files
+~$*

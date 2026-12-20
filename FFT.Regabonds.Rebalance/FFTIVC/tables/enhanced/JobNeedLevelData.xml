@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+This table file is used to overwrite the game's hardcoded job need level table.
+
+This table works in conjunction with the nex table 'GeneralJob'.
+
+You can use this file as a base to edit Job Need Level data in your mod.
+Simply copy this file to your mod's folder under FFTIVC/tables/<enhanced/classic/combined>/JobNeedLevelData.xml.
+
+IMPORTANT: You are free to remove everything and **SHOULD ONLY LEAVE ELEMENTS THAT YOU HAVE EDITED** to avoid conflicts between mods.
+Only properties that are actually included in this file will be tracked as edited. Properties not edited will inherit their
+value from the original table or, from other mods making changes depending on mod order.
+
+IMPORTANT 2: The Id property must NOT be removed for nodes that you're leaving here!
+
+IMPORTANT 3: Id cannot be more than 21 (hardcoded table size is 22).
+-->
+
+<JobNeedLevelTable>
+  <Version>1</Version>
+  <Entries>
+    <JobNeedLevel>
+      <Id>3</Id> <!-- Monk / モンク / Moine / Mönch -->
+      <Squire>0</Squire>
+      <Knight>2</Knight>
+    </JobNeedLevel>
+    <JobNeedLevel>
+      <Id>6</Id> <!-- Time Mage / 時魔道士 / Chronomancien / Zeitmagier -->
+      <Chemist>0</Chemist>
+      <BlackMage>2</BlackMage>
+    </JobNeedLevel>
+    <JobNeedLevel>
+      <Id>7</Id> <!-- Summoner / 召喚士 / Invocateur / Beschwörer -->
+      <Chemist>0</Chemist>
+      <BlackMage>2</BlackMage>
+      <TimeMage>2</TimeMage>
+    </JobNeedLevel>
+    <JobNeedLevel>
+      <Id>8</Id> <!-- Thief / シーフ / Voleur / Dieb -->
+      <Squire>0</Squire>
+      <Archer>2</Archer>
+    </JobNeedLevel>
+    <JobNeedLevel>
+      <Id>9</Id> <!-- Orator / 話術士 / Médiateur / Orator -->
+      <Chemist>0</Chemist>
+      <WhiteMage>2</WhiteMage>
+      <Mystic>2</Mystic>
+    </JobNeedLevel>
+    <JobNeedLevel>
+      <Id>10</Id> <!-- Mystic / 陰陽士 / Maître yin-yang / Mystiker -->
+      <Chemist>0</Chemist>
+      <WhiteMage>2</WhiteMage>
+    </JobNeedLevel>
+    <JobNeedLevel>
+      <Id>11</Id> <!-- Geomancer / 風水士 / Géomancien / Geomant -->
+      <Squire>0</Squire>
+      <Knight>0</Knight>
+      <Monk>3</Monk>
+    </JobNeedLevel>
+    <JobNeedLevel>
+      <Id>12</Id> <!-- Dragoon / 竜騎士 / Chevalier dragon / Dragoon -->
+      <Squire>0</Squire>
+      <Knight>2</Knight>
+      <Archer>0</Archer>
+      <Thief>2</Thief>
+    </JobNeedLevel>
+    <JobNeedLevel>
+      <Id>13</Id> <!-- Samurai / 侍 / Samouraï / Samurai -->
+      <Squire>0</Squire>
+      <Knight>2</Knight>
+      <Archer>2</Archer>
+      <Monk>2</Monk>
+      <Thief>0</Thief>
+      <Dragoon>0</Dragoon>
+    </JobNeedLevel>
+    <JobNeedLevel>
+      <Id>14</Id> <!-- Ninja / 忍者 / Ninja / Ninja -->
+      <Squire>0</Squire>
+      <Knight>0</Knight>
+      <Archer>2</Archer>
+      <Monk>2</Monk>
+      <Thief>2</Thief>
+    </JobNeedLevel>
+    <JobNeedLevel>
+      <Id>15</Id> <!-- Arithmetician / 算術士 / Arithméticien / Arithmetiker -->
+      <Chemist>0</Chemist>
+      <WhiteMage>4</WhiteMage>
+      <BlackMage>4</BlackMage>
+      <Summoner>3</Summoner>
+      <Mystic>3</Mystic>
+    </JobNeedLevel>
+    <JobNeedLevel>
+      <Id>16</Id> <!-- Bard / 吟遊詩人 / Barde / Barde -->
+      <Chemist>0</Chemist>
+      <WhiteMage>0</WhiteMage>
+      <BlackMage>0</BlackMage>
+      <TimeMage>0</TimeMage>
+      <Summoner>3</Summoner>
+      <Orator>3</Orator>
+      <Mystic>0</Mystic>
+    </JobNeedLevel>
+    <JobNeedLevel>
+      <Id>17</Id> <!-- Dancer / 踊り子 / Danseuse / Tänzerin -->
+      <Squire>0</Squire>
+      <Knight>0</Knight>
+      <Archer>0</Archer>
+      <Monk>0</Monk>
+      <Thief>0</Thief>
+      <Geomancer>3</Geomancer>
+      <Dragoon>3</Dragoon>
+    </JobNeedLevel>
+    <JobNeedLevel>
+      <Id>18</Id> <!-- Mime / ものまね士 / Mime / Pantomime -->
+      <Squire>5</Squire>
+      <Chemist>5</Chemist>
+      <Knight>0</Knight>
+      <Archer>0</Archer>
+      <Monk>0</Monk>
+      <WhiteMage>0</WhiteMage>
+      <BlackMage>0</BlackMage>
+      <TimeMage>0</TimeMage>
+      <Summoner>4</Summoner>
+      <Thief>0</Thief>
+      <Orator>4</Orator>
+      <Mystic>0</Mystic>
+      <Geomancer>4</Geomancer>
+      <Dragoon>4</Dragoon>
+    </JobNeedLevel>
+  </Entries>
+</JobNeedLevelTable>
