@@ -145,7 +145,8 @@ public class Config : Configurable<Config>
     [DisplayName("Ability, item and command text")]
     [Description("Regabond: names and descriptions match this mod's changes (English). Vanilla: Regabond's text files " +
                  "are left out, so the game's (or WotL Restoration's) text shows; descriptions may then not match the numbers. " +
-                 "Files: ability.en, item.en, jobcommand.en.")]
+                 "Job descriptions also list each generic job's innate abilities and correct element resistances. Files: ability.en, " +
+                 "item.en, jobcommand.en, job.en.")]
     [DefaultValue(TextChoice.Regabond)]
     public TextChoice Text { get; set; } = TextChoice.Regabond;
 }

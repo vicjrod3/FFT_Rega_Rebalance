@@ -77,6 +77,16 @@ public static class OptionFiles
                 DeleteIfPresent(dst, changed);
         }
 
+        // Job descriptions (innate line, element sentences) follow Generic innates and Monster toughness.
+        string jobText = Path.Combine(modDir, Nxd, "job.en.nxd");
+        if (config.Text == TextChoice.Regabond)
+        {
+            string variant = (config.GenericInnates == OnOff.On ? "On" : "Off") + "_" + config.MonsterToughness;
+            CopyIfDifferent(Path.Combine(modDir, "Options", "JobText", variant, Nxd, "job.en.nxd"), jobText, changed);
+        }
+        else
+            DeleteIfPresent(jobText, changed);
+
         bool vanillaMonsters = config.MonsterToughness == RegabondOrVanilla.Vanilla;
         bool vanillaPacing = config.CombatPacing == RegabondOrVanilla.Vanilla;
 

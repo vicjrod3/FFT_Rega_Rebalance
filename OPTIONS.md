@@ -1061,7 +1061,9 @@ Damage is roughly power × MA, so Times1_3 is about +30% magic damage.
 - **Regabond** (default): English names and descriptions match this mod.
 - **Vanilla**: Regabond's text files are left out, so the game's (or WotL Restoration's) text shows. Descriptions may
   then not match the numbers.
-- Files: `ability.en`, `item.en`, `jobcommand.en`.
+- Job descriptions add a short "Innate: …" sentence to each generic job, and correct the element sentence for the
+  Geomancer and the monster families Regabond changed. They follow the Generic innates and Monster toughness settings.
+- Files: `ability.en`, `item.en`, `jobcommand.en`, `job.en`.
 
 ## Already the case, so no option
 
