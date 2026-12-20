@@ -135,6 +135,9 @@ Written down from Victor's description on 2026-12-19, so every later change can 
   **Knight: Parry instead of Defense Boost** (tanky but killable; Parry ≈ 9 hits to kill vs 12 with Defense Boost).
 - Early spears stay plain; later spears (Partisan, Obelisk) may get on-hit Immobilize. **Not applied yet.**
 - Platinum Armor with Shell and Crystal Mail with Protect are approved in principle. **Not applied yet.**
+- **Save-friendly variant dropped** (analysis in balance/save_friendly.md). Saves store each unit's base stats and
+  past growth, so old units drift no matter what. Regabond targets new games, and **base stats and growth must be
+  settled as early as possible**: every change after release leaves earlier saves out of step.
 - Rampart adopted. Pincer Attack on hold (incompatible with WotL Restoration; see above).
 - Configure Mod options (below): rejected toggles are Knight innate swap, katana buff (Katana Reforged only re-sells
   broken katanas) and Monk PA.
