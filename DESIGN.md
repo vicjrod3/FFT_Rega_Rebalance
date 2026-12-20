@@ -152,7 +152,7 @@ Written down from Victor's description on 2026-12-19, so every later change can 
 - Parry stays a normal reaction (all jobs already have extra evasion); jobs get it innately only where it suits them.
   **Knight: Parry instead of Defense Boost** (tanky but killable; Parry ≈ 9 hits to kill vs 12 with Defense Boost).
 - Early spears stay plain; later spears (Partisan, Obelisk) may get on-hit Immobilize. **Not applied yet.**
-- Platinum Armor with Shell and Crystal Mail with Protect are approved in principle. **Not applied yet.**
+- Platinum Armor with Shell and Crystal Mail with Protect are approved in principle. **Applied in 2.4.5:** equip bonus rows 77 and 78 (unused in vanilla), plus the item text.
 - **Play-test 1 (2.4.3):** crossbows +1 WP (Knightslayer 12 → 15 damage for a Lv11 Mediator). Bows, human HP and
   monster HP unchanged (with on-level gear, humans already take 5–9 hits). Monster job PA multipliers retuned so a
   monster's normal attack needs about 6 hits to KO an on-level geared unit (`tools/tune_monster_pa.py`,

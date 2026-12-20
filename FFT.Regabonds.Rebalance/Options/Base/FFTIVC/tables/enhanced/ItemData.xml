@@ -509,6 +509,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <Item>
       <Id>180</Id> <!-- Platinum Armor / ふらちなあーまー / armure de platine / platinrustung -->
       <Price>13000</Price>
+      <EquipBonusId>77</EquipBonusId>
     </Item>
     <Item>
       <Id>181</Id> <!-- Carabineer Mail / きゃらひにえーる / carabiniere / karabinierrustung -->
@@ -517,6 +518,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <Item>
       <Id>182</Id> <!-- Crystal Mail / くりすたるめいる / cotte de cristal / kristallrustung -->
       <Price>26000</Price>
+      <EquipBonusId>78</EquipBonusId>
     </Item>
     <Item>
       <Id>183</Id> <!-- Genji Armor / けんしのよろい / armure genji / genji-rustung -->

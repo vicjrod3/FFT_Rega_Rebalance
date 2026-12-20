@@ -428,6 +428,14 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <ImmuneStatus>Traitor</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
+      <Id>77</Id> <!-- Platinum Armor: Shell (Regabond 2.4.5) -->
+      <InnateStatus>Shell</InnateStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>78</Id> <!-- Crystal Mail: Protect (Regabond 2.4.5) -->
+      <InnateStatus>Protect</InnateStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
       <Id>80</Id>
       <BoostJP>false</BoostJP>
     </ItemEquipBonus>
