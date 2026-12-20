@@ -151,10 +151,14 @@ def spell_line(a):
     if eff:
         bits.append(label('Scaling') + ' and '.join(eff))
     hs = stats_in(hit)
+    talk = {'122': ['Brave'], '124': ['Brave'], '116': ['low Brave']}.get(str(a.get('id', '')))
+    if talk and f == 42:  # the battle-code hook replaces MA with the caster's Brave
+        hs = talk
     if hs:
         bits.append(label('Hit') + ' and '.join(hs))
-    if f == 36:  # Geomancy: the battle-code hook uses X as the status chance (vanilla 19%)
-        bits.append(label('Status') + f"{int(a['X']) if int(a['X']) > 0 else 19}%")
+    if f == 36:  # Geomancy: the battle-code hook gives min(80, X + 5 x PA) (vanilla 19%)
+        x = int(a['X'])
+        bits.append(label('Status') + (f"{x}% + 5 x PA (max 80%)" if x > 0 else "19%"))
     return '  '.join(bits) or None
 
 

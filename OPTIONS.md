@@ -1071,9 +1071,20 @@ Damage is roughly power × MA, so Times1_3 is about +30% magic damage.
   toggles; they're balanced as a set). Details are in research/damage_code.md.
   - Guns deal WP × (3 + level/5): Romandan Pistol 5, Mythril Gun 6, Stoneshooter 7, about 6 hits at every level.
   - Axes roll 75–100% of PA, flails 50–100%. Axes 6/8/11, flails 9/11/15.
-  - Geomancy status chance comes from the ability's X: 30% for Sinkhole, Torrent, Tremor, Wind Slash,
-    Will-o'-the-Wisp, Sandstorm, Snowstorm and Wind Blast. Stop, Stone, Doom and KO stay at 19%.
-  - Off: the game's rules, with the 2.4.5 WP (guns 5/5/12, axes 8/9/12, flails 8/10/14).
+  - Geomancy status chance = min(80%, X + 5 × PA).
+    - X = 40 for Sinkhole, Torrent, Tremor, Wind Slash, Will-o'-the-Wisp, Sandstorm, Snowstorm and Wind Blast:
+      60/65/70% at PA 4/5/6 (a Geomancer at level 10/25/45).
+    - X = 12 for Tanglevine (Stop), Contortion (Stone), Quicksand (Doom) and Magma Surge (KO): 32/37/42%.
+    - Vanilla: 19% for all.
+  - Talk skills: Insult and Condemn hit (Brave / 5 + X)%, Entice ((100 − Brave) / 5 + X)%, using the caster's Brave.
+    Vanilla: MA + X. X is now Insult 33 (was 40), Condemn 23 (30), Entice 20.
+  - The target's Brave:
+    - Berserk, Charm and Traitor land × (50 + Brave/2)%: ×65% at Brave 30, ×85% at 70.
+    - Sleep, Confuse and Doom land × (100 − Brave/4)%: ×92% at Brave 30, ×82% at 70.
+    - Applies to every single-status ability of those kinds (Fervor, Steal Heart, Entice, Insult, Charm, Berserk, ...;
+      Delirium, Repose, Confuse, Sleep, Doom, Condemn, Doom Fist, Tremor, ...) and to their procs. Mixed-status
+      abilities are unchanged.
+  - Off: the game's rules, with the 2.4.5 WP (the table changes below stay) (guns 5/5/12, axes 8/9/12, flails 8/10/14).
   - Needs Reloaded's hooks and sigscan libraries (listed as dependencies).
   - With Combat pacing = Vanilla, guns get vanilla WP (6/8/16) under the level formula, so they're strong.
 - **RegabondPlusScaling** (2.4.6, test): Regabond's text, plus a line on every weapon (items 1–127) and every ability

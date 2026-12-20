@@ -182,8 +182,21 @@ Written down from Victor's description on 2026-12-19, so every later change can 
 - **2.4.6 weapon hooks** (Victor): guns deal WP × (3 + level/5); axes roll 75–100% of PA, flails 50–100%. One Configure Mod switch,
   "Battle code changes", on by default; Victor wants toggles only for significant choices, not each change. New WP: axes 6/8/11, flails 9/11/15, guns 5/6/7. Code and addresses are in
   research/damage_code.md. **Untested in game.**
-- **2.4.6 Geomancy procs** (Victor): instead of multi-hits, the proc chance comes from the ability's X (hook). 30% for
-  the 8 milder statuses; Stop, Stone, Doom and KO stay at 19%.
+- **2.4.6 Geomancy procs** (Victor): instead of multi-hits, the proc chance is min(80%, X + 5 × PA) (hook).
+  - X 40 for the 8 milder statuses: 60–70% for a Geomancer.
+  - X 12 for Stop, Stone, Doom and KO: 32–42%.
+- **2.4.6 status stats** (Victor):
+  - Doom Fist and the monster bite/claw status attacks (Venom Fang, Eye Gouge, Beak, Sleep/Zombie/Oily Touch, Ink)
+    moved from MA (formula 80) to PA (51).
+    - 51 can't be evaded, so X dropped by 15: Venom Fang 25, Eye Gouge 30, Beak 22, Sleep Touch 25, Zombie Touch
+      30, Oily Touch 35, Ink 35.
+    - Doom Fist X 30.
+  - Insult and Condemn hit on the caster's Brave, Entice on low Brave (hook).
+- **2.4.6 low Brave** (Victor):
+  - Berserk, Charm and Traitor land less on low-Brave targets.
+  - Sleep, Confuse and Doom land less on high-Brave ones.
+  - Numbers are in OPTIONS.md (Battle code changes).
+  - Not built: defensive reactions on low Brave, dirty fighting.
 - **Next for Victor:** the status-scaling draft (balance/status_scaling_draft.md) and the low-Brave ideas
   (research/low_brave.md).
 - **Testing:** Victor tests in big batches; it's fine to stack many changes before a test.
