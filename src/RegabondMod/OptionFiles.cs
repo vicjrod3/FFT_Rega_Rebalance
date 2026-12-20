@@ -71,15 +71,19 @@ public static class OptionFiles
         foreach (string name in TextFiles)
         {
             string dst = Path.Combine(modDir, Nxd, name);
-            if (config.Text == TextChoice.Regabond)
-                CopyIfDifferent(Path.Combine(modDir, "Options", "Text", "Regabond", Nxd, name), dst, changed);
-            else
+            if (config.Text == TextChoice.Vanilla)
                 DeleteIfPresent(dst, changed);
+            else if (config.Text == TextChoice.RegabondPlusFormulas && name == "item.en.nxd")
+                CopyIfDifferent(Path.Combine(modDir, "Options", "FormulaText", "Items", config.CombatPacing.ToString(), Nxd, name), dst, changed);
+            else if (config.Text == TextChoice.RegabondPlusFormulas && name == "ability.en.nxd")
+                CopyIfDifferent(Path.Combine(modDir, "Options", "FormulaText", "Abilities", spellChoice, Nxd, name), dst, changed);
+            else
+                CopyIfDifferent(Path.Combine(modDir, "Options", "Text", "Regabond", Nxd, name), dst, changed);
         }
 
         // Job descriptions (innate line, element sentences) follow Generic innates and Monster toughness.
         string jobText = Path.Combine(modDir, Nxd, "job.en.nxd");
-        if (config.Text == TextChoice.Regabond)
+        if (config.Text != TextChoice.Vanilla)
         {
             string variant = (config.GenericInnates == OnOff.On ? "On" : "Off") + "_" + config.MonsterToughness;
             CopyIfDifferent(Path.Combine(modDir, "Options", "JobText", variant, Nxd, "job.en.nxd"), jobText, changed);
