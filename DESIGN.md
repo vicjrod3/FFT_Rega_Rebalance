@@ -229,6 +229,17 @@ the mod's own FFTIVC folder; the game reads them at its next start, and the DLL 
     - new options Story / Random enemy level (Vanilla/Plus2/4/6) and Boss level bonus (Plus0/3/6).
   - proposals/wotl_legendary/: WotL items at Legendary tier (not installed).
 
+## Free slots (for new content)
+
+Counts are in research/free_slots.md:
+- abilities: 6;
+- items: 17;
+- skillsets: 141;
+- equip-bonus rows: 2;
+- inflict-status rows: 9 (+13 reusable);
+- statuses: 0 (fixed by the game; a new one needs code);
+- jobs: about 31 blank rows, mostly story variants.
+
 ## Waiting on Victor
 
 - **Early monster PA:** 2.4.4 used +5%, not the +10% that was agreed. A Lv11 Bomb's hit jumps 22 → 35, so +10% put
