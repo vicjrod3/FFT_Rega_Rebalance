@@ -52,7 +52,9 @@ Written down from Victor's description on 2026-12-19, so every later change can 
 
 ## To-do
 
-- **Test: can item/spell descriptions show formulas and numbers?** (asked 2026-12-20)
+- **Test: can item/spell descriptions show formulas and numbers?** (asked 2026-12-20) **Built in 2.4.5; the in-game box-fit check is still open.**
+  - **Found:** the game text has no placeholders (only `<br>`, `<color=151>`, line breaks) and never uses "×".
+  - **Built:** `tools/gen_formula_text.py`, used by the Text option RegabondPlusFormulas, with 2 weapon sets and 4 spell sets.
   - Example: "Damage: PA × WP (3)" for Broadsword; "MA × 23 × Faith, 16 MP, range 2, charge 5" for Fira.
   - Step 1: write one weapon and one spell description by hand in item.en / ability.en and check in-game how much
     text fits before the box cuts it off.
@@ -63,7 +65,9 @@ Written down from Victor's description on 2026-12-19, so every later change can 
   - Not feasible: numbers computed for the selected unit (would need menu-code hooks). The game already shows predicted
     damage and hit % when targeting.
 
-- **Investigate: can the % chance of procs and hits be changed?** (asked 2026-12-20)
+- **Investigate: can the % chance of procs and hits be changed?** (asked 2026-12-20) **Done:** research/proc_chances.md.
+  - Ability status chances can be changed (X in overrideabilityactiondata).
+  - Weapon procs (19%) and reactions (Brave %) are fixed in code.
   - Weapon on-hit statuses (e.g. Orichalcum Dirk's Immobilize) and weapons/rods that cast a spell on hit (Flame Rod
     etc.; roughly 19-25% in classic FFT, likely fixed in game code). Check the table fields we have (ItemWeaponData,
     ItemOptions) for any chance column.
@@ -198,9 +202,38 @@ the mod's own FFTIVC folder; the game reads them at its next start, and the DLL 
 - Exact numbers for every option: OPTIONS.md.
 - Already true in Regabond, so not offered as options: equal stats for both genders, and no stat variance.
 
+- **2026-12-20 autonomous pass (Victor away), all pushed, defaults unchanged:**
+  - balance/weapons_2.4.4.md: axe/flail/gun formula options, knife WP and utilities (proposal).
+  - research/proc_chances.md, research/encounters.md, research/code_features.md.
+  - 2.4.5 candidate (option tests pass; nothing changes at defaults):
+    - the Text option gets RegabondPlusFormulas;
+    - new options Story / Random enemy level (Vanilla/Plus2/4/6) and Boss level bonus (Plus0/3/6).
+  - proposals/wotl_legendary/: WotL items at Legendary tier (not installed).
+
+## Waiting on Victor
+
+- **Early monster PA:** 2.4.4 used +5%, not the +10% that was agreed. A Lv11 Bomb's hit jumps 22 → 35, so +10% put
+  early Bombs back at 30–40. Play it and say whether to go further.
+- **Axes/flails:** switch to formula 45 (PA × WP, no random) and 48 (drain), losing the Ashura/Rush procs? WP numbers
+  are in balance/weapons_2.4.4.md.
+- **Guns:** keep WP² and retune Romandan 6 / Mythril 7 / Stoneshooter 9 (sold in Ch4)?
+- **Knives:** cut WP (Dagger 2 … Zwill 5) so a Thief does 1–2 hits less than a Knight's sword, or change the Thief's
+  Attack Boost innate instead? Dagger utility: +1 Speed?
+- **Status hit chances:** tune any ability's X, behind an option?
+- **Formula text:** check that the formula lines fit the help box (Text = RegabondPlusFormulas).
+- **Enemy level options:**
+  - test one random battle on Plus2, to confirm 254 = party level;
+  - accept that fixed-level story enemies get +N rather than tracking the party;
+  - accept that they override other mods' ENTD changes.
+- **Fallen units:** which choices (Permanent / Revive after battle / Legacy, and its penalty).
+- **Recruit JP:** what new recruits start with. Also whether we start hooking game code at all.
+- **WotL Legendary numbers and effect trims** (proposals/wotl_legendary/README.md).
+- **Katana/Doublehand trim:** still open.
+
 ## Release status
 
 - 2.4.0 is a GitHub pre-release (untested test build).
+- 2.4.4 is installed in Reloaded-II (backup of 2.4.3 in E:\Dev\FFT\backup-installed-2.4.3-2026-12-20). The 2.4.5 candidate is pushed, not installed.
 - 2.4.1 (all options above) is built, installed and pushed. It is waiting on a fresh Reloaded-II Publish, then the GitHub
   release.
 - In-game checks still open:
