@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PROPOSAL, not installed: Regabond Legendary-tier values for WotL Restoration's items. See README.md here.
+     Read by WotL Restoration from FFTIVC/tables/enhanced/ in a mod folder. -->
+<ItemWeaponTable>
+  <Version>1</Version>
+  <Entries>
+    <ItemWeapon>
+      <Id>261</Id> <!-- Moonblade: Sword; Regabond best Diamond Sword 9 -->
+      <Power>10</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>262</Id> <!-- Onion Sword: Onion Knight only; Chaos Blade 27 -->
+      <Power>30</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>263</Id> <!-- Ras Algethi: Gun WP x WP = 100; proposed Stoneshooter 9 (81) -->
+      <Power>10</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>264</Id> <!-- Fomalhaut: Gun 121 -->
+      <Power>11</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>265</Id> <!-- Francisca: Axe; Slasher 12 -->
+      <Power>13</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>266</Id> <!-- Golden Axe: Axe -->
+      <Power>14</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>267</Id> <!-- Orochi: Ninja blade (absorbs HP); Iga Blade 10 -->
+      <Power>10</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>268</Id> <!-- Moonsilk Blade: Ninja blade -->
+      <Power>11</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>269</Id> <!-- Nirvana: Staff; Healing Staff 4 -->
+      <Power>5</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>270</Id> <!-- Dreamwaker: Staff -->
+      <Power>5</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>271</Id> <!-- Stardust Rod: Rod; Dragon Rod 4 -->
+      <Power>5</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>272</Id> <!-- Crown Scepter: Rod -->
+      <Power>5</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>273</Id> <!-- Vesper: Flail; Morning Star 14 -->
+      <Power>15</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>274</Id> <!-- Sagittarius Bow: Bow; Perseus Bow 11 -->
+      <Power>12</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>275</Id> <!-- Durandal: Knight sword; Chaos Blade 27 -->
+      <Power>28</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>276</Id> <!-- Gae Bolg: Polearm; best 16 -->
+      <Power>17</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>277</Id> <!-- Gungnir: Polearm -->
+      <Power>18</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>278</Id> <!-- Chaosbringer: Fell sword (Dark Knight); vanilla 16 x 0.68, the knight-sword ratio -->
+      <Power>11</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>279</Id> <!-- Deathbringer: Fell sword -->
+      <Power>14</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>280</Id> <!-- Arondight: Fell sword -->
+      <Power>16</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>281</Id> <!-- Balmung: Fell sword -->
+      <Power>22</Power>
+    </ItemWeapon>
+    <ItemWeapon>
+      <Id>282</Id> <!-- Valhalla: Fell sword -->
+      <Power>27</Power>
+    </ItemWeapon>
+  </Entries>
+</ItemWeaponTable>
