@@ -36,8 +36,9 @@ Written down from Victor's description on 2026-12-19, so every later change can 
 
 ## Known issues to fix
 
-- **SpawnData shipped wrong in v2.3**: the patch notes say HP 25 / MP 16 / PA 3 / MA 3 for male, female and Ramza, and
-  monsters HP 32 / MP 25. The file has 30/16/4/3 and 35/20.
+- ~~SpawnData shipped wrong in v2.3~~ **Decided 2026-12-20: keep 30/16/4/3 (monsters 35/20).** The patch notes said
+  25/16/3/3. Measured: 25/3/3 would mean 17% less HP and about 25% less physical damage for the whole game, with magic
+  unchanged (growth is proportional, so the gap never closes). It isn't a Configure Mod option because it overlaps HP scale.
 - The patch notes stopped being kept up to date near the end of v2.
 
 ## Pending ideas (from Pending Changes.docx)
@@ -112,4 +113,69 @@ Written down from Victor's description on 2026-12-19, so every later change can 
   Dagger), flails, crossbows and four bows +1/+2, katanas ×1.35. Rods and Ice/Lightning Bow cast tier-1 spells.
 - Late shields −5/−10 physical evasion. Mythril MA+1 kept only on Sword, Vest, Bow. Diamond Helm 5000 / Lv 25.
   Golden Shield, Helm and Armor halve Dark (row 72).
-- Backups of every step: backup-nxd-2026-12-20, backup-tables-2026-12-20, -20b, -20c, -20d, -20e.
+  (Mythril Gun also has MA+1, bonus row 1.)
+- Backups of every step: backup-nxd-2026-12-20, backup-tables-2026-12-20, -20b … -20f.
+
+## Decisions log (2026-12-20)
+
+- Starting stats stay 30/4/3; knight swords can be Doublehanded; healing unchanged; Mage Masher, magic guns as late picks
+  and the pricier Diamond Helm all stay.
+- Parry stays a normal reaction (all jobs already have extra evasion); jobs get it innately only where it suits them.
+  **Knight: Parry instead of Defense Boost** (tanky but killable; Parry ≈ 9 hits to kill vs 12 with Defense Boost).
+- Early spears stay plain; later spears (Partisan, Obelisk) may get on-hit Immobilize. **Not applied yet.**
+- Platinum Armor with Shell and Crystal Mail with Protect are approved in principle. **Not applied yet.**
+- Rampart adopted. Pincer Attack on hold (incompatible with WotL Restoration; see above).
+- Configure Mod options (below): rejected toggles are Knight innate swap, katana buff (Katana Reforged only re-sells
+  broken katanas) and Monk PA.
+
+## Configure Mod options (2.4.1)
+
+The mod ships a small DLL (`src/RegabondMod`). Saving on Reloaded-II's Configure Mod page writes the matching files into
+the mod's own FFTIVC folder; the game reads them at its next start, and the DLL re-checks them at game start (console:
+`[Regabond] <version> OK - …`). Defaults reproduce the mod as designed, byte for byte.
+
+- **Whole-file swaps:** status durations, difficulty levels, monster skills, text, WotL shop file, and the spell table
+  (4 prepared variants: spell power x1.3/x1.0 × spell economy Regabond/vanilla).
+- **Row patches:** JobData, ItemData, ItemWeaponData, AbilityData and SpawnData are generated from `Options/Base/`
+  copies, so several options can share one table.
+  - **When editing those tables, edit `Options/Base/…` and copy the file to `FFTIVC/…`.** Otherwise the DLL restores
+    the old base.
+
+| Option | Choices (default first) |
+|---|---|
+| Status durations | Regabond / Vanilla |
+| HP scale | x1.0 / 1.3 / 1.5 / 2.0. Scales starting HP; enemies at once, existing party not |
+| Combat pacing | Regabond / Vanilla: human job HP multiplier, HP growth, evasion; weapon power and evasion |
+| Monster toughness | Regabond / Vanilla: monster job rows, monster skills, monster MP base |
+| Difficulty levels | Regabond / Vanilla |
+| Spell power | x1.3 / x1.0 |
+| Spell economy | Regabond / Vanilla: MP, range, area, vertical, charge time |
+| Ability JP costs | Regabond / Vanilla |
+| Generic job innates | On / Off |
+| Squire Reequip | On / Off |
+| Mythril magic bonus | On / Off |
+| WotL legendary items in shops | Never / LateGame / Always. Experimental; prices are a proposal (1.5× dearest item of the kind, Onion 2×) |
+| Evasive Stance / Aim +20 JP cost | Regabond / OtherMods |
+| Text | Regabond / Vanilla |
+
+- Exact numbers for every option: OPTIONS.md.
+- Already true in Regabond, so not offered as options: equal stats for both genders, and no stat variance.
+
+## Release status
+
+- 2.4.0 is a GitHub pre-release (untested test build).
+- 2.4.1 (all options above) is built, installed and pushed. It is waiting on a fresh Reloaded-II Publish, then the GitHub
+  release.
+- In-game checks still open:
+  - Fire damage with spell power x1.3 vs x1.0.
+  - A WotL item in a shop (WotL shop option on Always).
+  - Haste/Poison durations.
+  - Knight with Parry and Rampart; Squire Reequip.
+
+## Open questions for Victor
+
+- Partisan / Obelisk (and the rare Javelin) on-hit Immobilize?
+- WotL shop prices: keep the proposed list or set others?
+- Combat pacing, monster toughness, difficulty, spell economy, JP costs and innates were added as options on the project
+  assistant's word: keep all of them?
+- Keep the four extra options (Squire Reequip, Mythril bonus, JP-cost owner, text)?
