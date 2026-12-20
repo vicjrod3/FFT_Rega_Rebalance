@@ -91,3 +91,56 @@ over = [(i, jv(i, 'HPMultiplier'), round(jv(i, 'HPMultiplier') * 1.6)) for i in 
 print('Human/unique job rows:', len(rows), '| over 255 at x1.6 (clamped):', len(over))
 for i, a, b in over:
     print(f'  row {i}: {a} -> {b}, clamped to 255 ({255 / a:.2f}x)')
+
+
+# ---- With gear: best helmet/hat + armor/clothing by RequiredLevel (enemies auto-equip; party limited to shop items) ----
+va, ra = load(VAN + '/ItemArmorData.xml'), load('FFT.Regabonds.Rebalance/FFTIVC/tables/enhanced/ItemArmorData.xml')
+vi = load(VAN + '/ItemData.xml')
+ri = load('FFT.Regabonds.Rebalance/FFTIVC/tables/enhanced/ItemData.xml')
+ARMOR_OFFSET = 144
+
+
+def gear_hp(level, cats, shop_only):
+    total = 0
+    for cat in cats:
+        best = 0
+        for i, a in va.items():
+            it = dict(vi[i + ARMOR_OFFSET]); it.update(ri.get(i + ARMOR_OFFSET, {}))
+            if it.get('ItemCategory') != cat or int(it.get('RequiredLevel', 99)) > level:
+                continue
+            if shop_only and it.get('ShopAvailability') in ('Unknown20', 'Blank'):
+                continue
+            best = max(best, int(ra.get(i, {}).get('HPBonus', a['HPBonus'])))
+        total += best
+    return total
+
+
+def gear_scenario(name, mon_hp, wp_bonus, mon_pa):
+    global HP_SCALE
+    HP_SCALE['human'] = 1.0
+    human, monster = {'HP': 30, 'PA': 4, 'SP': 6}, {'HP': mon_hp, 'PA': 5, 'SP': 5}
+    print(f'### {name}')
+    print('| Lv | Avg hit | Enemy Knight HP (job+helm+armor) | Enemy Mediator HP (job+hat+clothes) | Skeleton / Bomb HP | '
+          'Hits to kill: Knight / Mediator / Skeleton / Bomb | Skeleton / Bomb hit | Party Knight / Mediator HP (shop gear) | '
+          'Monster hits to KO party Knight / Mediator |')
+    print('|---|---|---|---|---|---|---|---|---|')
+    for lv, (sw, bow, xb) in WEAPONS.items():
+        k, a, o, m = (unit(j, lv, human) for j in (KNIGHT, ARCHER, ORATOR, MONK))
+        sk, bo = unit(SKELETON, lv, monster, mon_pa), unit(BOMB, lv, monster, mon_pa)
+        dmg = [k['PA'] * (sw + wp_bonus[0]), (a['PA'] + a['SP']) // 2 * (bow + wp_bonus[1]),
+               o['PA'] * (xb + wp_bonus[2]), m['PA'] * (m['PA'] * BRAVE // 100)]
+        avg = sum(dmg) / 4
+        hk, ho = gear_hp(lv, ('Helmet', 'Armor'), False), gear_hp(lv, ('Hat', 'Clothing'), False)
+        pk, po = gear_hp(lv, ('Helmet', 'Armor'), True), gear_hp(lv, ('Hat', 'Clothing'), True)
+        ek, eo = k['HP'] + hk, o['HP'] + ho
+        mon = [x['PA'] * (x['PA'] * BRAVE // 100) for x in (sk, bo)]
+        hm = sum(mon) / 2
+        print(f'| {lv} | {avg:.0f} | {ek} ({k["HP"]}+{hk}) | {eo} ({o["HP"]}+{ho}) | {sk["HP"]} / {bo["HP"]} | '
+              f'{ek / avg:.1f} / {eo / avg:.1f} / {sk["HP"] / avg:.1f} / {bo["HP"] / avg:.1f} | {mon[0]} / {mon[1]} | '
+              f'{k["HP"] + pk} / {o["HP"] + po} | {(k["HP"] + pk) / hm:.1f} / {(o["HP"] + po) / hm:.1f} |')
+    print()
+
+
+gear_scenario('WITH GEAR - current 2.4.2', 35, (0, 0, 0), 1.0)
+for pa in (0.9, 0.8):
+    gear_scenario(f'WITH GEAR - human HP unchanged, monster HP 35->45, bows/crossbows +1, monster PA x{pa}', 45, (0, 1, 1), pa)
