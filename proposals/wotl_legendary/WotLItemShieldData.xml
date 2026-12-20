@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PROPOSAL, not installed: Regabond Legendary-tier values for WotL Restoration's items. See README.md here.
+     Read by WotL Restoration from FFTIVC/tables/enhanced/ in a mod folder. -->
+<ItemShieldTable>
+  <Version>1</Version>
+  <Entries>
+    <ItemShield>
+      <Id>288</Id> <!-- Onion Shield: Regabond best 65/50 -->
+      <PhysicalEvasion>70</PhysicalEvasion>
+      <MagicalEvasion>55</MagicalEvasion>
+    </ItemShield>
+    <ItemShield>
+      <Id>289</Id> <!-- Reverie Shield: keeps halving all elements -->
+      <PhysicalEvasion>45</PhysicalEvasion>
+      <MagicalEvasion>35</MagicalEvasion>
+    </ItemShield>
+  </Entries>
+</ItemShieldTable>

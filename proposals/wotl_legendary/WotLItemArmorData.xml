@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PROPOSAL, not installed: Regabond Legendary-tier values for WotL Restoration's items. See README.md here.
+     Read by WotL Restoration from FFTIVC/tables/enhanced/ in a mod folder. -->
+<ItemArmorTable>
+  <Version>1</Version>
+  <Entries>
+    <ItemArmor>
+      <Id>292</Id> <!-- Vanguard Helm: Grand Helm 100/20 -->
+      <HPBonus>110</HPBonus>
+      <MPBonus>20</MPBonus>
+    </ItemArmor>
+    <ItemArmor>
+      <Id>293</Id> <!-- Onion Helm: Onion only -->
+      <HPBonus>120</HPBonus>
+      <MPBonus>0</MPBonus>
+    </ItemArmor>
+    <ItemArmor>
+      <Id>294</Id> <!-- Acacia Hat: Lambent Hat 50/10 -->
+      <HPBonus>60</HPBonus>
+      <MPBonus>15</MPBonus>
+    </ItemArmor>
+    <ItemArmor>
+      <Id>295</Id> <!-- Brass Coronet: mage hat -->
+      <HPBonus>40</HPBonus>
+      <MPBonus>60</MPBonus>
+    </ItemArmor>
+    <ItemArmor>
+      <Id>300</Id> <!-- Grand Armor: Maximillian 220/30 -->
+      <HPBonus>240</HPBonus>
+      <MPBonus>0</MPBonus>
+    </ItemArmor>
+    <ItemArmor>
+      <Id>301</Id> <!-- Onion Armor: Onion only -->
+      <HPBonus>260</HPBonus>
+      <MPBonus>0</MPBonus>
+    </ItemArmor>
+    <ItemArmor>
+      <Id>302</Id> <!-- Minerva Bustier: Rubber Suit 130/30 -->
+      <HPBonus>140</HPBonus>
+      <MPBonus>20</MPBonus>
+    </ItemArmor>
+    <ItemArmor>
+      <Id>303</Id> <!-- Mirage Vest: clothing -->
+      <HPBonus>140</HPBonus>
+      <MPBonus>0</MPBonus>
+    </ItemArmor>
+    <ItemArmor>
+      <Id>304</Id> <!-- Brave Suit: clothing -->
+      <HPBonus>150</HPBonus>
+      <MPBonus>30</MPBonus>
+    </ItemArmor>
+    <ItemArmor>
+      <Id>305</Id> <!-- Sage's Robe: Lordly Robe 64/84 -->
+      <HPBonus>75</HPBonus>
+      <MPBonus>95</MPBonus>
+    </ItemArmor>
+  </Entries>
+</ItemArmorTable>
