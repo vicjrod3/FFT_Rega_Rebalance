@@ -272,19 +272,19 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <ItemWeapon>
       <Id>48</Id> <!-- Battle Axe -->
       <Formula>2</Formula>
-      <Power>8</Power>
+      <Power>6</Power>
       <OptionsAbilityId>76</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>49</Id> <!-- Giant's Axe -->
       <Formula>2</Formula>
-      <Power>9</Power>
+      <Power>8</Power>
       <OptionsAbilityId>76</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>50</Id> <!-- Slasher -->
       <Formula>2</Formula>
-      <Power>12</Power>
+      <Power>11</Power>
       <OptionsAbilityId>76</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
@@ -378,18 +378,18 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <ItemWeapon>
       <Id>67</Id> <!-- Iron Flail -->
       <Formula>2</Formula>
-      <Power>8</Power>
+      <Power>9</Power>
       <OptionsAbilityId>147</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>68</Id> <!-- Flail of Flame -->
-      <Power>10</Power>
+      <Power>11</Power>
       <OptionsAbilityId>147</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>69</Id> <!-- Morning Star -->
       <Formula>2</Formula>
-      <Power>14</Power>
+      <Power>15</Power>
       <OptionsAbilityId>147</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
@@ -406,12 +406,12 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <ItemWeapon>
       <Id>72</Id> <!-- Mythril Gun -->
       <Range>6</Range>
-      <Power>5</Power>
+      <Power>6</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>73</Id> <!-- Stoneshooter -->
       <Range>6</Range>
-      <Power>12</Power>
+      <Power>7</Power>
       <Elements>Earth</Elements>
     </ItemWeapon>
     <ItemWeapon>

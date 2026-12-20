@@ -1,3 +1,6 @@
+using System.Diagnostics;
+using Reloaded.Hooks.ReloadedII.Interfaces;
+using Reloaded.Memory.SigScan.ReloadedII.Interfaces;
 using Reloaded.Mod.Interfaces;
 using Reloaded.Mod.Interfaces.Internal;
 
@@ -10,6 +13,7 @@ namespace FFT.Regabonds.Rebalance;
 public class Mod : IMod
 {
     private const string Tag = "[Regabond] ";
+    private WeaponHooks? _weaponHooks; // kept alive: the hooks call into it
 
     public void StartEx(IModLoaderV1 loaderApi, IModConfigV1 modConfig)
     {
@@ -41,6 +45,17 @@ public class Mod : IMod
         {
             logger.WriteLine(Tag + $"ERROR - could not apply the settings ({summary}): {ex.Message}", logger.ColorRed);
         }
+
+        bool gun = config.GunDamage == OnOff.On, axeFlail = config.AxeFlailRange == OnOff.On;
+        if (!gun && !axeFlail) return;
+        if (!loader.GetController<IStartupScanner>().TryGetTarget(out var scanner) ||
+            !loader.GetController<IReloadedHooks>().TryGetTarget(out var hooks))
+        {
+            logger.WriteLine(Tag + "the Reloaded hooks or sigscan library isn't loaded - guns, axes and flails keep the game's damage.", logger.ColorYellow);
+            return;
+        }
+        _weaponHooks = new WeaponHooks(scanner, hooks, Process.GetCurrentProcess().MainModule!.BaseAddress, gun, axeFlail,
+            (m, warn) => logger.WriteLine(Tag + m, warn ? logger.ColorYellow : logger.TextColor));
     }
 
     public void Suspend() { }

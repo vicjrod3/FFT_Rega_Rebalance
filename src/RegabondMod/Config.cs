@@ -164,6 +164,22 @@ public class Config : Configurable<Config>
     [DefaultValue(BossBonus.Plus0)]
     public BossBonus BossBonus { get; set; } = BossBonus.Plus0;
 
+    [Category("Weapons (code hooks)")]
+    [DisplayName("Gun damage")]
+    [Description("On (default): guns deal WP x (3 + level/5) - e.g. Mythril Gun (WP 6) 36 at level 15, 72 at level 45 - " +
+                 "so they keep up with levels while ignoring stats. Off: the game's WP x WP. Magic guns (Glacial, Blaze, " +
+                 "Blaster) aren't affected. This changes the game's code; if battles crash with guns, turn it off and tell Regabond.")]
+    [DefaultValue(OnOff.On)]
+    public OnOff GunDamage { get; set; } = OnOff.On;
+
+    [Category("Weapons (code hooks)")]
+    [DisplayName("Axe and flail damage range")]
+    [Description("On (default): axes hit for 75-100% of PA x WP and flails for 50-100% (vanilla: anywhere from 1 to PA x WP). " +
+                 "Their WP is set for this. Off: the game's 1..PA roll. Bags keep 1..PA. This changes the game's code; if " +
+                 "battles crash with axes or flails, turn it off and tell Regabond.")]
+    [DefaultValue(OnOff.On)]
+    public OnOff AxeFlailRange { get; set; } = OnOff.On;
+
     [Category("Compatibility")]
     [DisplayName("Evasive Stance / Aim +20 JP cost")]
     [Description("Regabond: Evasive Stance 20 JP (vanilla 50), Aim +20 480 JP (vanilla 1200). OtherMods: Regabond leaves " +

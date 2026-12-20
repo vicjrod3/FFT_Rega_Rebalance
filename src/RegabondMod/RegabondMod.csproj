@@ -14,11 +14,21 @@
     <!-- Build straight into the mod folder, next to ModConfig.json. -->
     <OutputPath>..\..\FFT.Regabonds.Rebalance\</OutputPath>
     <DebugType>embedded</DebugType>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- The hook and sigscan shared libraries are Reloaded-II mods; compile against the installed copies. -->
+    <ReloadedDir Condition="'$(ReloadedDir)' == ''">C:\Reloaded-II</ReloadedDir>
   </PropertyGroup>
 
   <ItemGroup>
     <!-- Provided at runtime by Reloaded-II: compile against it only. -->
     <PackageReference Include="Reloaded.Mod.Interfaces" Version="2.4.0" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Reloaded.Hooks.Definitions"><HintPath>$(ReloadedDir)\Mods\reloaded.sharedlib.hooks\x64\Reloaded.Hooks.Definitions.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Reloaded.Hooks.ReloadedII.Interfaces"><HintPath>$(ReloadedDir)\Mods\reloaded.sharedlib.hooks\x64\Reloaded.Hooks.ReloadedII.Interfaces.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Reloaded.Memory.Sigscan.Definitions"><HintPath>$(ReloadedDir)\Mods\Reloaded.Memory.SigScan.ReloadedII\Reloaded.Memory.Sigscan.Definitions.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Reloaded.Memory.SigScan.ReloadedII.Interfaces"><HintPath>$(ReloadedDir)\Mods\Reloaded.Memory.SigScan.ReloadedII\Reloaded.Memory.SigScan.ReloadedII.Interfaces.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
 
 </Project>
