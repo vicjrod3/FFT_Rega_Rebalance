@@ -1079,10 +1079,11 @@ Damage is roughly power × MA, so Times1_3 is about +30% magic damage.
   - Talk skills: Insult and Condemn hit (Brave / 5 + X)%, Entice ((100 − Brave) / 5 + X)%, using the caster's Brave.
     Vanilla: MA + X. X is now Insult 33 (was 40), Condemn 23 (30), Entice 20.
   - The target's Brave (Victor): ×80% at Brave 70, ×60% and ×100% at Brave 0 and 100, linear on each side of 70.
-    - Berserk, Charm and Traitor rise with Brave, so low Brave resists them.
-    - Sleep, Confuse and Doom fall with Brave, so high Brave resists them.
+    - Berserk, Doom and Confuse rise with Brave: reckless units walk into them.
+    - Charm, Traitor and Sleep fall with Brave: brave units shrug them off.
+    - Abilities mixing the two groups (Nightmare, Toot) are unchanged.
 
-      | Brave | Sleep/Confuse/Doom | Berserk/Charm/Traitor |
+      | Brave | Charm/Traitor/Sleep | Berserk/Doom/Confuse |
       |---|---|---|
       | 0 | ×100% | ×60% |
       | 10 | ×98% | ×62% |

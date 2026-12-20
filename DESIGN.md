@@ -193,9 +193,9 @@ Written down from Victor's description on 2026-12-19, so every later change can 
     - Doom Fist X 30.
   - Insult and Condemn hit on the caster's Brave, Entice on low Brave (hook).
 - **2.4.6 low Brave** (Victor):
-  - Berserk, Charm and Traitor land less on low-Brave targets.
-  - Sleep, Confuse and Doom land less on high-Brave ones.
-  - Victor: ×80% at Brave 70, ×60%/×100% at Brave 0 and 100, linear on each side (Berserk/Charm/Traitor up with Brave, Sleep/Confuse/Doom down).
+  - Berserk, Doom and Confuse land less on low-Brave targets.
+  - Charm, Traitor and Sleep land less on high-Brave ones.
+  - Victor: ×80% at Brave 70, ×60%/×100% at Brave 0 and 100, linear on each side (Berserk/Doom/Confuse up with Brave, Charm/Traitor/Sleep down).
   - Numbers are in OPTIONS.md (Battle code changes).
   - Not built: defensive reactions on low Brave, dirty fighting.
 - **Next for Victor:** the status-scaling draft (balance/status_scaling_draft.md) and the low-Brave ideas

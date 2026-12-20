@@ -13,8 +13,8 @@ namespace FFT.Regabonds.Rebalance;
 /// <item>Status procs on damaging abilities (the game's fixed 19%): an ability with formula 36 (Geomancy) and a
 /// non-zero X gets min(80, X + 5 x PA) as its proc chance. X is otherwise unused by that formula.</item>
 /// <item>Talk skills: Insult and Condemn use the caster's Brave / 5 in place of MA; Entice uses (100 - Brave) / 5.</item>
-/// <item>The target's Brave: x80% at Brave 70, x60%..x100% at Brave 0 and 100, linear on each side. Berserk, Charm
-/// and Traitor rise with Brave; Sleep, Confuse and Doom fall. Applies to hit-chance rolls and procs.</item>
+/// <item>The target's Brave: x80% at Brave 70, x60%..x100% at Brave 0 and 100, linear on each side. Berserk, Doom
+/// and Confuse rise with Brave; Charm, Traitor and Sleep fall. Applies to hit-chance rolls and procs.</item>
 /// </list>
 /// Every address comes from a byte signature and the functions' own instructions, so nothing is hard-coded. A signature
 /// that isn't found leaves that part of the game unchanged and logs it.
@@ -49,10 +49,11 @@ internal sealed unsafe class WeaponHooks
     public const int AverageBrave = 70;
     private const ushort Entice = 116;
     private static readonly HashSet<ushort> TalkOnBrave = new() { 122, 124 }; // Condemn, Insult
-    // Abilities whose statuses are only Berserk / Charm / Traitor, and only Sleep / Confuse / Doom (from the tables).
-    private static readonly HashSet<ushort> Bravado = new() { 53, 109, 116, 124, 201, 241, 251, 311, 360 };
-    private static readonly HashSet<ushort> Fear = new() { 55, 58, 82, 104, 122, 125, 130, 132, 133, 156, 159, 192, 194,
-                                                           227, 228, 243, 246, 297, 304, 310, 313 };
+    // Victor's groups, by the target's Brave (abilities whose statuses all fall in one group, from the tables):
+    // RisesWithBrave - Berserk, Doom, Confuse land more on brave units; FallsWithBrave - Charm, Traitor, Sleep land less.
+    private static readonly HashSet<ushort> RisesWithBrave = new() { 53, 55, 82, 104, 122, 124, 130, 133, 156, 159, 192,
+                                                                     227, 241, 243, 288, 304, 310 };
+    private static readonly HashSet<ushort> FallsWithBrave = new() { 58, 109, 116, 125, 132, 201, 228, 246, 251, 297, 311, 360 };
     private static readonly HashSet<byte> ProcFromX = new() { 36 };
 
     [Function(CallingConventions.Microsoft)] public delegate void VoidFn();
@@ -192,11 +193,11 @@ internal sealed unsafe class WeaponHooks
         _hitHook!.OriginalFunction();
     }
 
-    /// <summary>Bravado statuses land less on low Brave, fear statuses less on high Brave (by the target's Brave).</summary>
+    /// <summary>Berserk/Doom/Confuse land more on brave targets, Charm/Traitor/Sleep less (by the target's Brave).</summary>
     private int ScaleByTargetBrave(int chance)
     {
         ushort id = *(ushort*)_abilityId;
-        bool bravado = Bravado.Contains(id), fear = Fear.Contains(id);
+        bool bravado = RisesWithBrave.Contains(id), fear = FallsWithBrave.Contains(id);
         if (!bravado && !fear) return chance;
         byte* def = *(byte**)_defender;
         if (def == null) return chance;
