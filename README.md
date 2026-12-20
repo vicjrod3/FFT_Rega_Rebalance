@@ -27,10 +27,25 @@ for your choices from `FFT.Regabonds.Rebalance/Options/` into the mod's own `FFT
 FFTIVC mod loader reads them like any other mod file. At game start it checks the files again (an update can reset
 them) and logs `[Regabond] ... OK`. The `FFTIVC` folder ships with the defaults, so the mod works as designed without the DLL.
 
+What each option changes, with the exact numbers, is in [OPTIONS.md](OPTIONS.md).
+
 | Setting | Choices | Files |
 |---|---|---|
 | Status durations | Regabond (default) / Vanilla | `Options/StatusDurations/Regabond/.../StatusEffectData.xml` (Vanilla removes it) |
+| HP scale | Times1_0 (default) / 1_3 / 1_5 / 2_0 | `SpawnData.xml`, patched from `Options/Base` |
 | Spell power | Times1_3 (default) / Times1_0 | `Options/SpellPower/x1.3` or `x1.0` `.../overrideabilityactiondata.nxd` |
+| Squire Reequip | On (default) / Off | `JobData.xml`, patched from `Options/Base` |
+| Mythril magic bonus | On (default) / Off | `ItemData.xml`, patched from `Options/Base` |
+| Evasive Stance / Aim +20 JP cost | Regabond (default) / OtherMods | `AbilityData.xml`, patched from `Options/Base` |
+| Text | Regabond (default) / Vanilla | `Options/Text/Regabond/.../*.en.nxd` (Vanilla removes them) |
 
-Adding an option: put the alternative file(s) under `Options/<Setting>/<Choice>/FFTIVC/...`, add a property to
-`Config.cs` and a line to `OptionFiles.cs`. Build with `dotnet build src/RegabondMod -c Release` (outputs into the mod folder).
+Adding an option:
+- **Whole-file swap:** put the alternative file(s) under `Options/<Setting>/<Choice>/FFTIVC/...`.
+- **Table option:** edit rows of the table's copy in `Options/Base/FFTIVC/tables/enhanced/` through `PatchTable` in
+  `OptionFiles.cs`. Several options can share one table, and with all of them at their defaults the base file is copied
+  unchanged.
+- **Important:** when you edit a table that has a base copy, edit `Options/Base/...` and copy it to `FFTIVC/...`.
+  Otherwise the DLL puts the old one back.
+
+Then add a property to `Config.cs`, and build with `dotnet build src/RegabondMod -c Release`, which outputs into the
+mod folder.
