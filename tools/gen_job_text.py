@@ -111,8 +111,9 @@ def main():
                 if i == 86 or any(jobs[i].get(f) != van[i].get(f) for f in ELEMENT_FIELDS):
                     s = element_sentence(jobs[i])
                     if s: desc = desc.rstrip() + ' ' + s
-                innate = [names.get(int(jobs[i][f'InnateAbilityId{k}']), '?') for k in range(1, 5)
-                          if jobs[i].get(f'InnateAbilityId{k}') not in (None, '0')]
+                src_row = jobs[i] if innates == 'On' else van[i]  # innates Off: the DLL restores vanilla innates
+                innate = [names.get(int(src_row[f'InnateAbilityId{k}']), '?') for k in range(1, 5)
+                          if src_row.get(f'InnateAbilityId{k}') not in (None, '0')]
                 if innate:
                     desc = desc.rstrip() + ' Innate: ' + ', '.join(innate) + '.'
                 new[i] = desc
