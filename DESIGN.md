@@ -65,7 +65,7 @@ Written down from Victor's description on 2026-12-19, so every later change can 
 5. **Regabond**
 6. Shared JP
 7. Rampart
-8. Pincer Attack
+8. ~~Pincer Attack~~ (on hold: not compatible with WotL Restoration as of Pincer 1.0.0)
 9. Overwatch
 10. Monster Equipment
 11. QoL: Treasure Master, Reset Any Move, Katana Reforged, Generics Chant Again
@@ -75,9 +75,14 @@ Written down from Victor's description on 2026-12-19, so every later change can 
 - **Shared JP**: the "general JP" pool; recruits' starting JP becomes their pool.
 - **Rampart**: Knight zone of control. It writes Knight's InnateAbilityId1 (481), so Regabond keeps Knight's Parry in
   InnateAbilityId2 and leaves slot 1 unset. Load below Regabond.
-- **Pincer Attack**: writes Squire's InnateAbilityId1 (479), so Regabond keeps Squire's Reequip in InnateAbilityId2.
+- **Pincer Attack** (on hold): tested 2026-12-20, it works alone but logs "DISABLED (code mismatch)" when a mod loading
+  before it patches the battle code - almost certainly WotL Restoration (Shared JP ruled out). While disabled it still
+  renames Evasive Stance, so leave it unticked. If its author adds WotL support: it writes Squire's InnateAbilityId1 (479),
+  so Regabond keeps Squire's Reequip in InnateAbilityId2.
 - **Overwatch**: replaces Aim +20 (413) with a readied attack; its JP cost 900 overrides Regabond's 480 when loaded below.
-- **Monster Equipment**: built to load after Regabond (lists it as an optional dependency).
+- **Monster Equipment**: built to load after Regabond (lists it as an optional dependency). With WotL Restoration its
+  steal/break part is skipped (WotL's item expansion changes that code), so monster equipment can't be stolen or broken;
+  the rest works.
 - **Later / reference only:** Harder Story Battles (numbers for our own scaling table), XP Multiplier (level cap),
   Enhanced Encounters Ch4 (boss/elite builds), Multiplayer source (revive-after-battle blueprint).
 - **Don't combine with:** the separate DK&OK mod (same job slots as WotL), Ivalice ReMixed (clashes with WotL),
