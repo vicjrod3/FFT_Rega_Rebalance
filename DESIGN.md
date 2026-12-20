@@ -63,6 +63,17 @@ Written down from Victor's description on 2026-12-19, so every later change can 
   - Not feasible: numbers computed for the selected unit (would need menu-code hooks). The game already shows predicted
     damage and hit % when targeting.
 
+- **Investigate: can the % chance of procs and hits be changed?** (asked 2026-12-20)
+  - Weapon on-hit statuses (e.g. Orichalcum Dirk's Immobilize) and weapons/rods that cast a spell on hit (Flame Rod
+    etc.; roughly 19-25% in classic FFT, likely fixed in game code). Check the table fields we have (ItemWeaponData,
+    ItemOptions) for any chance column.
+  - Status abilities' hit % comes from each ability's formula X/Y in overrideabilityactiondata, so it is already
+    editable; list which abilities use it.
+  - Reaction abilities trigger on Brave %; a flat chance would need code.
+  - Look at other mods' docs for prior art (not source code that carries a no-AI notice).
+  - Outcome: a list of what is table-editable now vs what needs a code hook, then decide which chances to tune (ties
+    in with the spear Immobilize question).
+
 ## Tools available
 
 - **Mod Studio 0.13.1** (`E:\Dev\FFT\Tools`): every table, Encounters (enemy levels can be "Party level + N"), Poaching,
