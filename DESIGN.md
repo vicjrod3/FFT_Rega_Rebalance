@@ -254,7 +254,9 @@ Counts are in research/free_slots.md:
   - accept that fixed-level story enemies get +N rather than tracking the party;
   - accept that they override other mods' ENTD changes.
 - **Fallen units:** which choices (Permanent / Revive after battle / Legacy, and its penalty).
-- **Recruit JP:** what new recruits start with. Also whether we start hooking game code at all.
+- **Recruits (decided 2026-12-20):** cost, EXP and JP scale with the average level of the party's top 5 units; no
+  pre-learned abilities. Hooks are approved; the disassembler is installed (capstone in E:\Dev\FFT\.re-venv).
+- **Status scaling per ability, and low-Brave rewards:** ideas in research/brave_and_status_scaling.md.
 - **WotL Legendary numbers and effect trims** (proposals/wotl_legendary/README.md).
 - **Katana/Doublehand trim:** still open.
 
