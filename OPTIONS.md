@@ -1078,11 +1078,21 @@ Damage is roughly power × MA, so Times1_3 is about +30% magic damage.
     - Vanilla: 19% for all.
   - Talk skills: Insult and Condemn hit (Brave / 5 + X)%, Entice ((100 − Brave) / 5 + X)%, using the caster's Brave.
     Vanilla: MA + X. X is now Insult 33 (was 40), Condemn 23 (30), Entice 20.
-  - The target's Brave, neutral at Brave 70, a typical unit (Victor: the first pass shifted up about 20 points):
-    - Berserk, Charm and Traitor land × (100 − (70 − Brave)/2)%: ×80% at Brave 30, ×90% at 50, ×100% at 70,
-      ×113% at 97.
-    - Sleep, Confuse and Doom land × (100 + (70 − Brave)/4)%: ×110% at Brave 30, ×105% at 50, ×100% at 70,
-      ×94% at 97.
+  - The target's Brave (Victor): ×80% at Brave 70, moving ⅔ of a point per Brave point, kept within ×60–100%.
+    - Berserk, Charm and Traitor: × (80 + (Brave − 70) × ⅔)%. Low Brave resists.
+    - Sleep, Confuse and Doom: × (80 − (Brave − 70) × ⅔)%. High Brave resists.
+
+      | Brave | Sleep/Confuse/Doom | Berserk/Charm/Traitor |
+      |---|---|---|
+      | 30 | ×100% | ×60% |
+      | 40 | ×100% | ×60% |
+      | 50 | ×93% | ×67% |
+      | 60 | ×86% | ×74% |
+      | 70 | ×80% | ×80% |
+      | 80 | ×74% | ×86% |
+      | 90 | ×67% | ×93% |
+      | 97 | ×62% | ×98% |
+      | 100 | ×60% | ×100% |
     - Capped at 100%.
     - Applies to every single-status ability of those kinds (Fervor, Steal Heart, Entice, Insult, Charm, Berserk, ...;
       Delirium, Repose, Confuse, Sleep, Doom, Condemn, Doom Fist, Tremor, ...) and to their procs. Mixed-status

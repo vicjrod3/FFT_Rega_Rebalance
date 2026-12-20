@@ -13,8 +13,8 @@ namespace FFT.Regabonds.Rebalance;
 /// <item>Status procs on damaging abilities (the game's fixed 19%): an ability with formula 36 (Geomancy) and a
 /// non-zero X gets min(80, X + 5 x PA) as its proc chance. X is otherwise unused by that formula.</item>
 /// <item>Talk skills: Insult and Condemn use the caster's Brave / 5 in place of MA; Entice uses (100 - Brave) / 5.</item>
-/// <item>The target's Brave, neutral at Brave 70: Berserk, Charm and Traitor land x (100 - (70 - Brave)/2)%; Sleep,
-/// Confuse and Doom land x (100 + (70 - Brave)/4)%. Applies to hit-chance rolls and procs.</item>
+/// <item>The target's Brave: Berserk, Charm and Traitor land x (80 + (Brave - 70) x 2/3)%, Sleep, Confuse and Doom
+/// x (80 - (Brave - 70) x 2/3)%, each kept within 60-100%. Applies to hit-chance rolls and procs.</item>
 /// </list>
 /// Every address comes from a byte signature and the functions' own instructions, so nothing is hard-coded. A signature
 /// that isn't found leaves that part of the game unchanged and logs it.
@@ -201,8 +201,9 @@ internal sealed unsafe class WeaponHooks
         byte* def = *(byte**)_defender;
         if (def == null) return chance;
         int brave = Math.Clamp((int)def[0x2B], 0, 100);
-        // Neutral at Brave 70 (Victor): no unit is weaker on average, only shifted by Brave.
-        int pct = bravado ? 100 - (AverageBrave - brave) / 2 : 100 + (AverageBrave - brave) / 4;
+        // Victor: x80% at Brave 70, moving 2/3 of a point per Brave point, between x60% and x100%.
+        int shift = (brave - AverageBrave) * 2 / 3;
+        int pct = Math.Clamp(80 + (bravado ? shift : -shift), 60, 100);
         return Math.Clamp(chance * pct / 100, 1, 100);
     }
 
