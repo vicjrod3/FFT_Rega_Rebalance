@@ -19,6 +19,8 @@ public enum TextChoice { Regabond, Vanilla }
 
 public enum RegabondOrVanilla { Regabond, Vanilla }
 
+public enum WotlShops { Never, LateGame, Always }
+
 /// <summary>
 /// Settings shown on Reloaded-II's Configure Mod page. Saving writes the matching files into the mod's FFTIVC folder
 /// (see OptionFiles); the game reads them at its next start. The defaults reproduce the mod as designed.
@@ -120,6 +122,16 @@ public class Config : Configurable<Config>
                  "Off: no bonus (vanilla). Table: ItemData.")]
     [DefaultValue(OnOff.On)]
     public OnOff MythrilMagic { get; set; } = OnOff.On;
+
+    [Category("Jobs and items")]
+    [DisplayName("WotL legendary items in shops (experimental)")]
+    [Description("Never (default): WotL Restoration's 40 items stay out of shops. LateGame: sold from Chapter 4. Always: sold " +
+                 "from the first shop that sells that kind of item. Proposed prices: 1.5x the dearest shop item of the same kind " +
+                 "(Onion gear 2x), rounded to 500, max 65,000 - e.g. Moonblade 30,000, Durandal 30,000, Grand Armor 60,000, " +
+                 "Onion Sword 40,000, Sage's Robe 45,000. Needs WotL Restoration. Untested: if the items don't show up in " +
+                 "shops, the game can't list them - set this back to Never. File: WotLItemData (read by WotL Restoration).")]
+    [DefaultValue(WotlShops.Never)]
+    public WotlShops WotlShops { get; set; } = WotlShops.Never;
 
     [Category("Compatibility")]
     [DisplayName("Evasive Stance / Aim +20 JP cost")]

@@ -21,7 +21,11 @@ public class Mod : IMod
                          $"Squire Reequip {config.SquireReequip}, Mythril magic {config.MythrilMagic}, " +
                          $"Evasive Stance/Aim +20 JP {config.ReplacedAbilityJp}, text {config.Text}, combat pacing {config.CombatPacing}, " +
                          $"monsters {config.MonsterToughness}, difficulty {config.Difficulty}, spell economy {config.SpellEconomy}, " +
-                         $"JP costs {config.JpCosts}, generic innates {config.GenericInnates}";
+                         $"JP costs {config.JpCosts}, generic innates {config.GenericInnates}, WotL items in shops {config.WotlShops}";
+
+        if (config.WotlShops != WotlShops.Never)
+            logger.WriteLine(Tag + $"WotL items in shops is set to {config.WotlShops} (experimental, needs WotL Restoration). " +
+                             "If they don't appear in shops, the game can't list items above id 260 - set it back to Never.", logger.ColorYellow);
 
         try
         {

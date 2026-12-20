@@ -39,6 +39,7 @@ What each option changes, with the exact numbers, is in [OPTIONS.md](OPTIONS.md)
 | Spell power + Spell economy | Times1_3 / Times1_0, Regabond / Vanilla | `Options/Spells/<power>_<economy>/.../overrideabilityactiondata.nxd` |
 | Ability JP costs | Regabond (default) / Vanilla | `AbilityData.xml`, patched from `Options/Base` |
 | Generic job innates | On (default) / Off | `JobData.xml`, patched from `Options/Base` |
+| WotL items in shops | Never (default) / LateGame / Always | `Options/WotLShops/<choice>/.../WotLItemData.xml` (Never removes it) |
 | Squire Reequip | On (default) / Off | `JobData.xml`, patched from `Options/Base` |
 | Mythril magic bonus | On (default) / Off | `ItemData.xml`, patched from `Options/Base` |
 | Evasive Stance / Aim +20 JP cost | Regabond (default) / OtherMods | `AbilityData.xml`, patched from `Options/Base` |
