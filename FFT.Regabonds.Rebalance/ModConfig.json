@@ -1,6 +1,6 @@
 {
   "ModId": "FFT.Regabonds.Rebalance",
-  "ModName": "FFT Regabonds Rebalance v2",
+  "ModName": "FFT RegaBalance",
   "ModAuthor": "Regabond",
   "ModVersion": "2.4.0",
   "ModDescription": "Rebalances weapons, armors, jobs, and monsters for longer, more tactical fights. Built on WotL Restoration. Right-click > Configure Mod for options (status durations, spell power).",
@@ -58,7 +58,7 @@
     },
     "GitHubRelease": {
       "UserName": "vicjrod3",
-      "RepositoryName": "FFT_Rega_Reblance",
+      "RepositoryName": "FFT_Rega_Rebalance",
       "UseReleaseTag": true,
       "AssetFileName": "Mod.zip"
     }
@@ -71,5 +71,5 @@
   "SupportedAppId": [
     "fft_enhanced.exe"
   ],
-  "ProjectUrl": "https://github.com/vicjrod3/FFT_Rega_Reblance"
+  "ProjectUrl": "https://github.com/vicjrod3/FFT_Rega_Rebalance"
 }
