@@ -153,6 +153,11 @@ Written down from Victor's description on 2026-12-19, so every later change can 
   monster HP unchanged (with on-level gear, humans already take 5–9 hits). Monster job PA multipliers retuned so a
   monster's normal attack needs about 6 hits to KO an on-level geared unit (`tools/tune_monster_pa.py`,
   balance/playtest_1.md). Monster MA left alone (Bomb fire skill hit about 18, which is fine).
+- **2.4.4:** early and mid monster families (first two members of chocobo, goblin, bomb, panther, piscodaemon,
+  skeleton, ghoul, floating eye, jura aevis and dryad families, plus the story copies) PA multipliers +5%: early
+  monsters had swung to 7–9 hits to KO a geared, evasive unit. Only +5%, not +10%: the unarmed formula moves in big
+  steps at low PA (a Lv11 Bomb hits 22 or 35, nothing between), and +10% put early Bombs back near the 30–40 that
+  play-test 1 found too hard.
 - **Save-friendly variant dropped** (analysis in balance/save_friendly.md). Saves store each unit's base stats and
   past growth, so old units drift no matter what. Regabond targets new games, and **base stats and growth must be
   settled as early as possible**: every change after release leaves earlier saves out of step.

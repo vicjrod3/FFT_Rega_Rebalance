@@ -39,7 +39,7 @@ try {
     for ($s = 1; $s -le $ch.SeriesCollection().Count; $s++) {
         $ch.SeriesCollection($s).XValues = $cs.Range($cs.Cells.Item(2, 1), $cs.Cells.Item($rows, 1))
     }
-    $ch.HasTitle = $true; $ch.ChartTitle.Text = '2.4.3: normal hits to kill an average enemy of the same level'
+    $ch.HasTitle = $true; $ch.ChartTitle.Text = 'Current (2.4.4): normal hits to kill an average enemy of the same level'
     $ch.Axes(1).HasTitle = $true; $ch.Axes(1).AxisTitle.Text = 'Level'
     $ch.Axes(2).HasTitle = $true; $ch.Axes(2).AxisTitle.Text = 'Hits to kill'
     $ch.Axes(2).MaximumScale = 20
