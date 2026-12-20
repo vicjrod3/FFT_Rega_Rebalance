@@ -156,6 +156,14 @@ public static class OptionFiles
                 t.Remove(id, "JPCost");
         });
 
+        foreach (var (file, bytes) in EnemyLevels.Build(modDir, config))
+        {
+            if (bytes == null)
+                DeleteIfPresent(Path.Combine(modDir, file), changed);
+            else
+                WriteIfDifferent(Path.Combine(modDir, file), bytes, changed);
+        }
+
         return changed;
     }
 
