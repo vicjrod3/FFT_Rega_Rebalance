@@ -33,7 +33,12 @@ What each option changes, with the exact numbers, is in [OPTIONS.md](OPTIONS.md)
 |---|---|---|
 | Status durations | Regabond (default) / Vanilla | `Options/StatusDurations/Regabond/.../StatusEffectData.xml` (Vanilla removes it) |
 | HP scale | Times1_0 (default) / 1_3 / 1_5 / 2_0 | `SpawnData.xml`, patched from `Options/Base` |
-| Spell power | Times1_3 (default) / Times1_0 | `Options/SpellPower/x1.3` or `x1.0` `.../overrideabilityactiondata.nxd` |
+| Combat pacing | Regabond (default) / Vanilla | `JobData.xml`, `ItemWeaponData.xml`, patched from `Options/Base` |
+| Monster toughness | Regabond (default) / Vanilla | `JobData.xml`, `SpawnData.xml` patched; `Options/Monsters/Regabond/.../MonsterJobCommandData.xml` |
+| Difficulty levels | Regabond (default) / Vanilla | `Options/Difficulty/Regabond/.../difficultylevel.nxd` (Vanilla removes it) |
+| Spell power + Spell economy | Times1_3 / Times1_0, Regabond / Vanilla | `Options/Spells/<power>_<economy>/.../overrideabilityactiondata.nxd` |
+| Ability JP costs | Regabond (default) / Vanilla | `AbilityData.xml`, patched from `Options/Base` |
+| Generic job innates | On (default) / Off | `JobData.xml`, patched from `Options/Base` |
 | Squire Reequip | On (default) / Off | `JobData.xml`, patched from `Options/Base` |
 | Mythril magic bonus | On (default) / Off | `ItemData.xml`, patched from `Options/Base` |
 | Evasive Stance / Aim +20 JP cost | Regabond (default) / OtherMods | `AbilityData.xml`, patched from `Options/Base` |

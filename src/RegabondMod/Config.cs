@@ -17,6 +17,8 @@ public enum JpCostOwner { Regabond, OtherMods }
 
 public enum TextChoice { Regabond, Vanilla }
 
+public enum RegabondOrVanilla { Regabond, Vanilla }
+
 /// <summary>
 /// Settings shown on Reloaded-II's Configure Mod page. Saving writes the matching files into the mod's FFTIVC folder
 /// (see OptionFiles); the game reads them at its next start. The defaults reproduce the mod as designed.
@@ -41,6 +43,34 @@ public class Config : Configurable<Config>
     [DefaultValue(HpScale.Times1_0)]
     public HpScale HpScale { get; set; } = HpScale.Times1_0;
 
+    [Category("Battle pacing")]
+    [DisplayName("Combat pacing (job HP, evasion, weapon power)")]
+    [Description("Regabond: longer fights. Human jobs' HP multipliers and growth reworked (e.g. Knight 110 (vanilla 120), " +
+                 "Monk 125 (135), Samurai 100 (75), Summoner 100 (70), Bard/Dancer 80 (55/60)); every job's evasion +15 to +20 " +
+                 "(Squire 25 (5), Knight 30 (10), Thief 45 (25), Ninja 50 (30), mages 20 (5)); weapon power lowered on 103 of 109 " +
+                 "changed weapons, typically to about 70% (Broadsword 3 (vanilla 4), Mythril Sword 4 (7)), and weapon evasion " +
+                 "raised (Broadsword 15 (5), Oak Staff 20 (15)). Vanilla: the game's values for all of these. " +
+                 "Combines with HP scale: both multiply. Monsters are under Monster toughness. Tables: JobData, ItemWeaponData.")]
+    [DefaultValue(RegabondOrVanilla.Regabond)]
+    public RegabondOrVanilla CombatPacing { get; set; } = RegabondOrVanilla.Regabond;
+
+    [Category("Battle pacing")]
+    [DisplayName("Monster toughness")]
+    [Description("Regabond: monsters get more HP (HP multiplier typically +5 to +25, e.g. Behemoth 155 (vanilla 140), " +
+                 "Automaton 190 (115)), MP multiplier 100 or more (vanilla as low as 1), reworked PA/MA growth, an element each family " +
+                 "resists, a family reaction instead of Counter, extra skills, and starting MP base 20 (8). Vanilla: the game's " +
+                 "monsters. Tables: JobData (monster rows), MonsterJobCommandData, SpawnData row 3.")]
+    [DefaultValue(RegabondOrVanilla.Regabond)]
+    public RegabondOrVanilla MonsterToughness { get; set; } = RegabondOrVanilla.Regabond;
+
+    [Category("Battle pacing")]
+    [DisplayName("Difficulty levels")]
+    [Description("The four percentage modifiers of the game's difficulty levels (Normal is 100/100/100/100 either way). " +
+                 "Regabond: Easy 110/70/110/70, Tactician 90/110/80/100. Vanilla: Easy 110/50/110/50, Tactician 70/120/35/120. " +
+                 "File: difficultylevel.")]
+    [DefaultValue(RegabondOrVanilla.Regabond)]
+    public RegabondOrVanilla Difficulty { get; set; } = RegabondOrVanilla.Regabond;
+
     [Category("Magic")]
     [DisplayName("Spell power")]
     [Description("Power of damage spells. Times1_3 -> Times1_0 (vanilla): Fire/Thunder/Blizzard 18 (14), -ra 23 (18), " +
@@ -49,6 +79,33 @@ public class Config : Configurable<Config>
                  "Regabond's MP costs, ranges and charge times are kept either way. Table: overrideabilityactiondata.")]
     [DefaultValue(SpellPower.Times1_3)]
     public SpellPower SpellPower { get; set; } = SpellPower.Times1_3;
+
+    [Category("Magic")]
+    [DisplayName("Spell economy (MP, range, area, charge time)")]
+    [Description("Regabond: 115 abilities reworked - mostly shorter range (Cura/Curaga/Arise range 3 (vanilla 4), " +
+                 "Shiva range 2 (4)), Cure single-target (area 0 (1)) but faster (charge 3 (4)), higher MP for big spells (Curaga 24 (vanilla 16), Arise 50 (20)), summons cost much more MP " +
+                 "(Shiva/Ramuh/Ifrit 60 (24), Bahamut 80 (60)) and some charge times changed. Vanilla: the game's MP costs, " +
+                 "ranges, areas and charge times. Independent of Spell power. Table: overrideabilityactiondata.")]
+    [DefaultValue(RegabondOrVanilla.Regabond)]
+    public RegabondOrVanilla SpellEconomy { get; set; } = RegabondOrVanilla.Regabond;
+
+    [Category("Jobs and items")]
+    [DisplayName("Ability JP costs")]
+    [Description("Regabond: 356 of 361 abilities are cheaper, typically 40% of vanilla (Cure 20 (vanilla 50), Curaga 180 (450), " +
+                 "Aim +20 480 (1200)); 5 cost more (e.g. JP Boost 1000 (250)). Vanilla: the game's JP costs (this also covers " +
+                 "the Evasive Stance / Aim +20 setting). Table: AbilityData.")]
+    [DefaultValue(RegabondOrVanilla.Regabond)]
+    public RegabondOrVanilla JpCosts { get; set; } = RegabondOrVanilla.Regabond;
+
+    [Category("Jobs and items")]
+    [DisplayName("Generic job innate abilities")]
+    [Description("On: the generic jobs have built-in abilities - Squire Reequip, Chemist Throw Items + Poach, Knight Parry, " +
+                 "Archer Concentration, Monk Brawler, White Mage Magick Defense Boost, Black Mage Magick Boost, Time Mage " +
+                 "Swiftspell, Summoner Halve MP, Thief Attack Boost + Safeguard, Orator Beast Tongue + Tame, Mystic Beastmaster, " +
+                 "Geomancer Ignore Terrain, Dragoon Ignore Elevation, Samurai Doublehand, Ninja Dual Wield, Arithmetician JP " +
+                 "Boost, Bard Magick Defense Boost, Dancer Defense Boost. Off: none (vanilla). Table: JobData rows 74-93.")]
+    [DefaultValue(OnOff.On)]
+    public OnOff GenericInnates { get; set; } = OnOff.On;
 
     [Category("Jobs and items")]
     [DisplayName("Squire Reequip")]

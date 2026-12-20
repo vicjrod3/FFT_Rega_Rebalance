@@ -19,7 +19,9 @@ public class Mod : IMod
         var config = Config.FromFile(Path.Combine(loader.GetModConfigDirectory(modConfig.ModId), "Config.json"), "Regabond's Rebalance");
         string summary = $"status durations {config.StatusDurations}, HP scale {config.HpScale}, spell power {config.SpellPower}, " +
                          $"Squire Reequip {config.SquireReequip}, Mythril magic {config.MythrilMagic}, " +
-                         $"Evasive Stance/Aim +20 JP {config.ReplacedAbilityJp}, text {config.Text}";
+                         $"Evasive Stance/Aim +20 JP {config.ReplacedAbilityJp}, text {config.Text}, combat pacing {config.CombatPacing}, " +
+                         $"monsters {config.MonsterToughness}, difficulty {config.Difficulty}, spell economy {config.SpellEconomy}, " +
+                         $"JP costs {config.JpCosts}, generic innates {config.GenericInnates}";
 
         try
         {
