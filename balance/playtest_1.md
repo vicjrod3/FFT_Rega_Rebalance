@@ -1,5 +1,9 @@
 # Playtest 1: Siedge Weald, about Lv11 (2026-12-20)
 
+> **Correction (same day):** the first two proposals below left out armor HP. With on-level helmet and armor, humans
+> already have about 6–9 hits' worth of HP. **Raising human HP (base 50, or job HP ×1.6) is withdrawn.** The current
+> recommendation is in [With gear](#with-gear-current-recommendation) at the end.
+
 ## What Victor saw
 
 - Mediator with Knightslayer: exactly **12** damage per hit on a Skeleton.
@@ -87,3 +91,36 @@ are unaffected.
   growth can be lowered to compensate (growth is also live).
 - **HP scale option:** with variant B, it moves to the job multipliers for humans too. ×1.3 on top of ×1.6 = ×2.08,
   which clamps many more rows. Practical limit: offer ×1.0/×1.2/×1.3, or keep the option's extra on base HP.
+
+## With gear (current recommendation)
+
+- The model now adds the best helmet/hat and armor/clothing a unit can wear at its level.
+- **Enemies** auto-equip by RequiredLevel.
+- **The party** is limited to items sold in shops.
+- Monsters wear no gear. That's the real asymmetry, together with their quadratic attack.
+
+| Lv | Avg hit | Enemy Knight HP (job + helm + armor) | Enemy Mediator HP (job + hat + clothes) | Skeleton / Bomb HP | Hits to kill: Knight / Mediator / Skeleton / Bomb | Skeleton / Bomb hit | Party Knight / Mediator HP | Monster hits to KO: Knight / Mediator |
+|---|---|---|---|---|---|---|---|---|
+| **Current 2.4.2** | | | | | | | | |
+| 10 | 20 | 153 (57+96) | 112 (42+70) | 89 / 69 | 7.6 / 5.5 / 4.4 / 3.4 | 24 / 28 | 153 / 112 | 5.9 / 4.3 |
+| 25 | 32 | 291 (99+192) | 202 (72+130) | 168 / 128 | 9.2 / 6.4 / 5.3 / 4.1 | 54 / 54 | 291 / 202 | 5.4 / 3.7 |
+| 45 | 58 | 474 (154+320) | 282 (112+170) | 273 / 206 | 8.2 / 4.9 / 4.7 / 3.6 | 96 / 96 | 410 / 282 | 4.3 / 2.9 |
+| **Monster HP 35→45, bows/crossbows +1, monster PA ×0.9** | | | | | | | | |
+| 10 | 22 | 153 | 112 | 114 / 90 | 6.9 / 5.0 / 5.1 / 4.0 | 24 / 24 | 153 / 112 | 6.4 / 4.7 |
+| 25 | 34 | 291 | 202 | 216 / 165 | 8.6 / 5.9 / 6.4 / 4.9 | 40 / 40 | 291 / 202 | 7.3 / 5.0 |
+| 45 | 61 | 474 | 282 | 351 / 265 | 7.8 / 4.6 / 5.8 / 4.4 | 70 / 77 | 410 / 282 | 5.6 / 3.8 |
+| **Same, monster PA ×0.8** | | | | | | | | |
+| 10 | 22 | 153 | 112 | 114 / 90 | 6.9 / 5.0 / 5.1 / 4.0 | 15 / 15 | 153 / 112 | 10.2 / 7.5 |
+| 25 | 34 | 291 | 202 | 216 / 165 | 8.6 / 5.9 / 6.4 / 4.9 | 28 / 28 | 291 / 202 | 10.4 / 7.2 |
+| 45 | 61 | 474 | 282 | 351 / 265 | 7.8 / 4.6 / 5.8 / 4.4 | 54 / 70 | 410 / 282 | 6.6 / 4.5 |
+
+**Recommendation:**
+- **Human HP:** leave it alone.
+- **Monster base HP:** 35 → 45.
+- **Bows and crossbows:** +1 WP.
+- **Monster PA multipliers:** ×0.85 overall, between the two rows above.
+  - In the model, ×0.9 gives about 6 hits for the party.
+  - Play showed 30–40 per hit where the model says 24–28, so the model runs about 30% low. ×0.8 to ×0.85 lands nearer
+    6 in practice.
+- **Armor HP is now the dominant HP source for humans** (about 60% at Lv25+). That makes armor tiers a strong lever later:
+  heavy armor makes a unit much tankier than clothes do.
