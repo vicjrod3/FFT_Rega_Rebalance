@@ -87,8 +87,18 @@ Written down from Victor's description on 2026-12-19, so every later change can 
     - There are 4 variants (Generic innates × Monster toughness), and the DLL picks one.
     - Every line is at most 220 characters; the longest vanilla line is 261.
     - Rerun the script whenever innates or elements change.
-  - Still to do: items and abilities. Their descriptions must match Regabond's numbers and effects (ties in with the formula/number test
-    above).
+  - **Items done (2.4.5):** `tools/audit_item_text.py` lists every item whose equip bonus differs from vanilla. I fixed
+    15 descriptions that no longer matched, e.g.:
+    - Iga Blade: Move +1;
+    - Golden Shield, Helm and Armor: resist Dark;
+    - Diamond Helm and Armor: Protect;
+    - Mythril Vest: MA +1;
+    - Jujitsu Gi: no longer KO immunity;
+    - Cursed Ring: no stat bonuses;
+    - Lambent Hat: Speed only.
+    - With Mythril bonus = Off, the four mythril items still say "raises magick attack power" (minor).
+  - **Abilities:** Regabond's range and area changes are shown by the targeting display, and the flavour text still fits.
+    Not yet described in the text: Shiva, Bomblet and Reckless Charge got an added status (InflictStatus 18 / 101 / 23).
   - Job text means shipping a job.en built on WotL Restoration's copy, like our other text files. Text that depends on
     options needs variants.
 
