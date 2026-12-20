@@ -195,7 +195,7 @@ Written down from Regabond's description on 2026-12-19, so every later change ca
 - **2.4.6 low Brave** (Regabond):
   - Berserk, Charm and Traitor land less on low-Brave targets.
   - Sleep, Confuse and Doom land less on high-Brave ones.
-  - Regabond: ×80% at Brave 70, within ×60–100% (Berserk/Charm/Traitor up with Brave, Sleep/Confuse/Doom down).
+  - Regabond: ×80% at Brave 70, ×60%/×100% at Brave 0 and 100, linear on each side (Berserk/Charm/Traitor up with Brave, Sleep/Confuse/Doom down).
   - Numbers are in OPTIONS.md (Battle code changes).
   - Not built: defensive reactions on low Brave, dirty fighting.
 - **Next for Regabond:** the status-scaling draft (balance/status_scaling_draft.md) and the low-Brave ideas
