@@ -153,6 +153,8 @@ def spell_line(a):
     hs = stats_in(hit)
     if hs:
         bits.append(label('Hit') + ' and '.join(hs))
+    if f == 36:  # Geomancy: the battle-code hook uses X as the status chance (vanilla 19%)
+        bits.append(label('Status') + f"{int(a['X']) if int(a['X']) > 0 else 19}%")
     return '  '.join(bits) or None
 
 

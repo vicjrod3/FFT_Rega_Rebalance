@@ -6,10 +6,12 @@ using Reloaded.Memory.SigScan.ReloadedII.Interfaces;
 namespace FFT.Regabonds.Rebalance;
 
 /// <summary>
-/// Two battle-code hooks in fft_enhanced.exe (found with capstone; notes in research/damage_code.md):
+/// Battle-code hooks in fft_enhanced.exe (found with capstone; notes in research/damage_code.md):
 /// <list type="bullet">
 /// <item>Guns (weapon formula 3): damage = WP x (GunBase + attacker level / GunLevelDivisor) instead of WP x WP.</item>
 /// <item>Axes and flails: the game's random 1..PA roll is narrowed to 75-100% (axes) or 50-100% (flails) of PA.</item>
+/// <item>Status procs on damaging abilities (the game's fixed 19%): an ability with formula 36 (Geomancy) and a
+/// non-zero X uses X as its proc chance. X is otherwise unused by that formula.</item>
 /// </list>
 /// Every address comes from a byte signature and the functions' own instructions, so nothing is hard-coded. A signature
 /// that isn't found leaves that part of the game unchanged and logs it.
@@ -30,33 +32,44 @@ internal sealed unsafe class WeaponHooks
     // Item id -> item data record (weapon type at +5).
     private const string ItemDataSig = "0F B7 C1 BA 00 01 00 00 66 3B CA 48 8D 0D ?? ?? ?? ?? 48 8D 04 40 73 0A";
 
+    // The proc check after a damaging hit: rolls 19% (Crushing Blow: MA difference + 45), returns 1 if the status lands.
+    private const string ProcSig = "40 53 48 83 EC 20 83 3D ?? ?? ?? ?? 00 BB 00 02 00 00 4C 8B 1D ?? ?? ?? ?? 75 45 " +
+                                   "B8 DB 00 00 00 66 39 05 ?? ?? ?? ?? 75 1F 48 8B 05 ?? ?? ?? ?? 0F B6 48 3F 48 8B 05 ?? ?? ?? ?? " +
+                                   "0F B6 50 3F 2B D1 83 C2 2D 78 23 EB 05 BA 13 00 00 00 B9 64 00 00 00 E8";
+    private const int DefaultProc = 19;
+    private static readonly HashSet<byte> ProcFromX = new() { 36 };
+
     [Function(CallingConventions.Microsoft)] public delegate void VoidFn();
+    [Function(CallingConventions.Microsoft)] public delegate int IntFn();
+    [Function(CallingConventions.Microsoft)] public delegate int RollFn(int range, int chance);
     [Function(CallingConventions.Microsoft)] public delegate nint ItemDataFn(ushort itemId);
 
     private readonly IReloadedHooks _hooks;
     private readonly nint _base;
     private readonly Action<string, bool> _log;
-    private readonly bool _gunOn, _axeFlailOn;
 
     private IHook<VoidFn>? _gunHook, _xaHook;
     private VoidFn? _gunFn, _xaFn, _modifiers, _critical, _damage;
     private ItemDataFn? _itemData;
     private nint _wp, _bonus, _xa, _ya, _attacker, _weaponId;
+    private IHook<IntFn>? _procHook;
+    private IntFn? _procFn;
+    private RollFn? _roll;
+    private nint _bypass, _result, _abilityId, _defender, _formula, _x;
 
-    public WeaponHooks(IStartupScanner scanner, IReloadedHooks hooks, nint baseAddress, bool gun, bool axeFlail,
-                       Action<string, bool> log)
+    public WeaponHooks(IStartupScanner scanner, IReloadedHooks hooks, nint baseAddress, Action<string, bool> log)
     {
-        _hooks = hooks; _base = baseAddress; _log = log; _gunOn = gun; _axeFlailOn = axeFlail;
-        if (!gun && !axeFlail) return;
+        _hooks = hooks; _base = baseAddress; _log = log;
         scanner.AddMainModuleScan(WeaponXaSig, r =>
         {
-            if (!r.Found) { _log("weapon damage routine not found - guns, axes and flails keep the game's damage.", true); return; }
+            if (!r.Found) { _log("weapon damage routine not found - guns, axes, flails and procs keep the game's rules.", true); return; }
             nint w = _base + r.Offset;
             _attacker = Rel(w + 13, w + 9);
             _weaponId = Rel(w + 20, w + 16);
             _xa = Rel(w + 0x3A, w + 0x36);
-            if (gun) scanner.AddMainModuleScan(GunSig, g => { if (g.Found) InstallGun(_base + g.Offset); else _log("gun routine not found - guns keep WP x WP.", true); });
-            if (axeFlail) scanner.AddMainModuleScan(ItemDataSig, i => { if (i.Found) InstallAxeFlail(w, _base + i.Offset); else _log("item lookup not found - axes and flails keep 1..PA.", true); });
+            scanner.AddMainModuleScan(GunSig, g => { if (g.Found) InstallGun(_base + g.Offset); else _log("gun routine not found - guns keep WP x WP.", true); });
+            scanner.AddMainModuleScan(ProcSig, p => { if (p.Found) InstallProc(_base + p.Offset); else _log("proc check not found - status procs stay 19%.", true); });
+            scanner.AddMainModuleScan(ItemDataSig, i => { if (i.Found) InstallAxeFlail(w, _base + i.Offset); else _log("item lookup not found - axes and flails keep 1..PA.", true); });
         });
     }
 
@@ -88,6 +101,50 @@ internal sealed unsafe class WeaponHooks
             _log($"axes 75-100% of PA, flails 50-100% (hook at 0x{w - _base:X}).", false);
         }
         catch (Exception e) { _log($"axe/flail hook failed ({e.Message}) - they keep 1..PA.", true); }
+    }
+
+    private void InstallProc(nint p)
+    {
+        try
+        {
+            _bypass = Rel(p + 13, p + 8);
+            _result = Rel(p + 25, p + 21);
+            _abilityId = Rel(p + 39, p + 35);
+            _defender = Rel(p + 48, p + 44);
+            if (Rel(p + 0x3B, p + 0x37) != _attacker) { _log("proc check doesn't match the weapon routine - status procs stay 19%.", true); return; }
+            _formula = _xa + 0x18; // the calc block: formula id at XA + 0x18, the ability's X at XA + 0x2D
+            _x = _xa + 0x2D;
+            _roll = _hooks.CreateWrapper<RollFn>((long)Rel(p + 0x57, p + 0x53), out _);
+            _procHook = _hooks.CreateHook<IntFn>(_procFn = OnProc, (long)p).Activate();
+            _log($"Geomancy procs use the ability's X (hook at 0x{p - _base:X}).", false);
+        }
+        catch (Exception e) { _log($"proc hook failed ({e.Message}) - status procs stay 19%.", true); }
+    }
+
+    /// <summary>The game's proc check, step for step; only the chance differs.</summary>
+    private int OnProc()
+    {
+        ushort* flags = (ushort*)(*(byte**)_result + 0x12);
+        int bypass = *(int*)_bypass;
+        if (bypass == 0)
+        {
+            int chance;
+            if (*(ushort*)_abilityId == 0xDB) // Crushing Blow: attacker MA - defender MA + 45; below 0 skips the roll
+            {
+                chance = (*(byte**)_attacker)[0x3F] - (*(byte**)_defender)[0x3F] + 45;
+                if (chance < 0) return (*flags & 0x200) != 0 ? 0 : 1;
+            }
+            else chance = ProcChance();
+            if (_roll!(100, chance) == 0) *flags |= 0x200;
+        }
+        if (bypass == 2) return 0;
+        return (*flags & 0x200) != 0 ? 0 : 1;
+    }
+
+    private int ProcChance()
+    {
+        byte x = *(byte*)_x;
+        return x != 0 && ProcFromX.Contains(*(byte*)_formula) ? x : DefaultProc;
     }
 
     /// <summary>Replaces formula 3's routine: the same steps, with XA = base + level/divisor (+ the game's bonus).</summary>

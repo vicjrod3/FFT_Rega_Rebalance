@@ -179,9 +179,14 @@ Written down from Victor's description on 2026-12-19, so every later change can 
   - Modelled Lv10–45: a Thief takes 5.4–6.7 hits (6.3–7.9 with a Platinum Dagger at 4, so it stays at 5). Without
     Attack Boost it's 7.1–8.9, against a sword's 5.6–7.2.
   - Dagger: +1 Speed (equip bonus row 79), and its text no longer claims Poison.
-- **2.4.6 weapon hooks** (Victor): guns deal WP × (3 + level/5); axes roll 75–100% of PA, flails 50–100%. Both are
-  Configure Mod options, on by default. New WP: axes 6/8/11, flails 9/11/15, guns 5/6/7. Code and addresses are in
+- **2.4.6 weapon hooks** (Victor): guns deal WP × (3 + level/5); axes roll 75–100% of PA, flails 50–100%. One Configure Mod switch,
+  "Battle code changes", on by default; Victor wants toggles only for significant choices, not each change. New WP: axes 6/8/11, flails 9/11/15, guns 5/6/7. Code and addresses are in
   research/damage_code.md. **Untested in game.**
+- **2.4.6 Geomancy procs** (Victor): instead of multi-hits, the proc chance comes from the ability's X (hook). 30% for
+  the 8 milder statuses; Stop, Stone, Doom and KO stay at 19%.
+- **Next for Victor:** the status-scaling draft (balance/status_scaling_draft.md) and the low-Brave ideas
+  (research/low_brave.md).
+- **Testing:** Victor tests in big batches; it's fine to stack many changes before a test.
 - **2.4.6 Ashura area 2 → 1** (Victor): it now hits the 4 tiles around the user, like a spin. This applies to the axe
   proc and the Samurai's Draw Out alike. Victor wants spare ability slots kept for new things.
 - **Save-friendly variant dropped** (analysis in balance/save_friendly.md). Saves store each unit's base stats and

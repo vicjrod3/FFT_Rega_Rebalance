@@ -27,8 +27,7 @@ At a glance (default first):
 | Mythril magic bonus | On / Off | ItemData |
 | WotL legendary items in shops (experimental) | Never / LateGame / Always | WotLItemData (read by WotL Restoration) |
 | Evasive Stance / Aim +20 JP cost | Regabond / OtherMods | AbilityData |
-| Gun damage | On / Off | DLL hook (formula 3); Off also restores gun WP 5/5/12 |
-| Axe and flail damage range | On / Off | DLL hook (weapon XA); Off also restores axe/flail WP |
+| Battle code changes | On / Off | DLL hooks (guns, axes/flails, Geomancy procs); Off also restores the 2.4.5 gun/axe/flail WP |
 | Text | Regabond / Vanilla / RegabondPlusScaling | ability.en, item.en, jobcommand.en, job.en |
 
 **How options overlap:**
@@ -1067,13 +1066,15 @@ Damage is roughly power × MA, so Times1_3 is about +30% magic damage.
 - **Regabond** (default): English names and descriptions match this mod.
 - **Vanilla**: Regabond's text files are left out, so the game's (or WotL Restoration's) text shows. Descriptions may
   then not match the numbers.
-- **Weapon hooks** (2.4.6, on by default): the first options that change the game's code instead of a table. Details
-  are in research/damage_code.md.
-  - **Gun damage:** guns deal WP × (3 + level/5): Romandan Pistol 5, Mythril Gun 6, Stoneshooter 7, about 6 hits at
-    every level. Off: WP × WP, with WP 5/5/12.
-  - **Axe and flail damage range:** axes roll 75–100% of PA, flails 50–100%. Axes 6/8/11, flails 9/11/15. Off: 1..PA
-    with the 2.4.5 WP (8/9/12, 8/10/14).
-  - Both need Reloaded's hooks and sigscan libraries (now listed as dependencies).
+- **Battle code changes** (2.4.6, on by default): one switch for every change Regabond makes in the game's code
+  instead of a table. It's there for troubleshooting, not for picking pieces (Victor: individual changes don't need
+  toggles; they're balanced as a set). Details are in research/damage_code.md.
+  - Guns deal WP × (3 + level/5): Romandan Pistol 5, Mythril Gun 6, Stoneshooter 7, about 6 hits at every level.
+  - Axes roll 75–100% of PA, flails 50–100%. Axes 6/8/11, flails 9/11/15.
+  - Geomancy status chance comes from the ability's X: 30% for Sinkhole, Torrent, Tremor, Wind Slash,
+    Will-o'-the-Wisp, Sandstorm, Snowstorm and Wind Blast. Stop, Stone, Doom and KO stay at 19%.
+  - Off: the game's rules, with the 2.4.5 WP (guns 5/5/12, axes 8/9/12, flails 8/10/14).
+  - Needs Reloaded's hooks and sigscan libraries (listed as dependencies).
   - With Combat pacing = Vanilla, guns get vanilla WP (6/8/16) under the level formula, so they're strong.
 - **RegabondPlusScaling** (2.4.6, test): Regabond's text, plus a line on every weapon (items 1–127) and every ability
   with a stat-based formula. The line names the stats that matter, not the formula:

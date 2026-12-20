@@ -164,21 +164,14 @@ public class Config : Configurable<Config>
     [DefaultValue(BossBonus.Plus0)]
     public BossBonus BossBonus { get; set; } = BossBonus.Plus0;
 
-    [Category("Weapons (code hooks)")]
-    [DisplayName("Gun damage")]
-    [Description("On (default): guns deal WP x (3 + level/5) - e.g. Mythril Gun (WP 6) 36 at level 15, 72 at level 45 - " +
-                 "so they keep up with levels while ignoring stats. Off: the game's WP x WP. Magic guns (Glacial, Blaze, " +
-                 "Blaster) aren't affected. This changes the game's code; if battles crash with guns, turn it off and tell Regabond.")]
+    [Category("Compatibility")]
+    [DisplayName("Battle code changes")]
+    [Description("On (default): Regabond also changes a few battle rules in the game's code: guns deal WP x (3 + level/5); " +
+                 "axes hit for 75-100% of PA x WP and flails 50-100% (vanilla 1..PA); Geomancy's status chance is set per " +
+                 "ability (30% for the milder statuses, vanilla 19%). Weapon power is tuned for this. Off: the game's own " +
+                 "rules, with the 2.4.5 weapon power - only for troubleshooting crashes or conflicts with code mods.")]
     [DefaultValue(OnOff.On)]
-    public OnOff GunDamage { get; set; } = OnOff.On;
-
-    [Category("Weapons (code hooks)")]
-    [DisplayName("Axe and flail damage range")]
-    [Description("On (default): axes hit for 75-100% of PA x WP and flails for 50-100% (vanilla: anywhere from 1 to PA x WP). " +
-                 "Their WP is set for this. Off: the game's 1..PA roll. Bags keep 1..PA. This changes the game's code; if " +
-                 "battles crash with axes or flails, turn it off and tell Regabond.")]
-    [DefaultValue(OnOff.On)]
-    public OnOff AxeFlailRange { get; set; } = OnOff.On;
+    public OnOff BattleCode { get; set; } = OnOff.On;
 
     [Category("Compatibility")]
     [DisplayName("Evasive Stance / Aim +20 JP cost")]
