@@ -12,9 +12,9 @@ lower mods win conflicts).
 | 5 | **Regabond's Rebalance v2.4** | `FFT.Regabonds.Rebalance` | 2.3 → 2.4 (working copy) | **Required** | Regabond | Not published yet (working copy in this folder) | **No** |
 | 6 | Shared JP | `fftivc.mechanics.sharedjp` | 0.1.14 | **Required** (general JP pool) | masklovesmirror | Nexus mod 197 | No |
 | 7 | Rampart | `fftivc.ability.rampart` | 2.1.1 | Recommended | yuz | Nexus mod 193 | No |
-| 8 | Pincer Attack | `fftivc.ability.pincerattack` | 1.0.0 | Recommended | yuz | Nexus mod 196 | No |
+| 8 | ~~Pincer Attack~~ | `fftivc.ability.pincerattack` | 1.0.0 | **On hold: not compatible with WotL Restoration** (switches itself off; leave unticked) | yuz | Nexus mod 196 | No |
 | 9 | Overwatch | `fftivc.ability.overwatch` | 1.0.0 | Recommended | yuz | Nexus mod 205 | No |
-| 10 | Monster Equipment | `fftivc.equipment.monsterequip` | 1.0.1 | Recommended | yuz | Nexus mod 198 | No |
+| 10 | Monster Equipment | `fftivc.equipment.monsterequip` | 1.0.1 | Recommended (steal/break part inactive with WotL) | yuz | Nexus mod 198 | No |
 | 11 | FFT Treasure Master | `prawl.fft.treasuremaster` | 1.8.1 | Optional QoL | prawl | Nexus mod 92 | No |
 | 12 | Reset Any Move | `fftivc.qol.moveundo` | 0.2.0 | Optional QoL | masklovesmirror | Nexus mod 194 | No |
 | 13 | Katana Reforged | `ffttic.katanareforged` | 1.0.1 | Optional QoL | Pélos | Nexus mod 106; github.com/mpelos/FFTKatanaReforged | Yes (GitHub release) |
