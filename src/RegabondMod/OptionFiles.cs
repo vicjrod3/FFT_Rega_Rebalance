@@ -73,9 +73,9 @@ public static class OptionFiles
             string dst = Path.Combine(modDir, Nxd, name);
             if (config.Text == TextChoice.Vanilla)
                 DeleteIfPresent(dst, changed);
-            else if (config.Text == TextChoice.RegabondPlusFormulas && name == "item.en.nxd")
+            else if (config.Text == TextChoice.RegabondPlusScaling && name == "item.en.nxd")
                 CopyIfDifferent(Path.Combine(modDir, "Options", "FormulaText", "Items", config.CombatPacing.ToString(), Nxd, name), dst, changed);
-            else if (config.Text == TextChoice.RegabondPlusFormulas && name == "ability.en.nxd")
+            else if (config.Text == TextChoice.RegabondPlusScaling && name == "ability.en.nxd")
                 CopyIfDifferent(Path.Combine(modDir, "Options", "FormulaText", "Abilities", spellChoice, Nxd, name), dst, changed);
             else
                 CopyIfDifferent(Path.Combine(modDir, "Options", "Text", "Regabond", Nxd, name), dst, changed);

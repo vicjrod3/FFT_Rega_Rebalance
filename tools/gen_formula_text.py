@@ -1,5 +1,5 @@
-"""Generates the "Regabond + formulas" text: weapon and spell descriptions that state the damage formula and the
-current numbers, for the Text option's third choice.
+"""Generates the "Regabond + scaling" text: weapon and ability descriptions that name the stats each one scales with
+(e.g. "Scaling: PA and Speed", "Scaling: MA and Faith"), for the Text option's third choice.
 
 Weapons (item.en, ids 1-127): the flavour text is kept; old "When attacking ..." clauses and <color> number lines are
 replaced by lines built from ItemWeaponData (formula, power, on-hit effect, element, range).
@@ -56,13 +56,13 @@ def label(name):
 
 
 # ---------------- weapons ----------------
-TYPE_FORMULA = {
-    'Knife': '(PA+Speed)/2 x {wp}', 'NinjaBlade': '(PA+Speed)/2 x {wp}', 'Bow': '(PA+Speed)/2 x {wp}',
-    'Sword': 'PA x {wp}', 'Polearm': 'PA x {wp}', 'Crossbow': 'PA x {wp}', 'Rod': 'PA x {wp}', 'Cloth': 'PA x {wp}',
-    'KnightSword': 'PA x Brave% x {wp}', 'Katana': 'PA x Brave% x {wp}',
-    'Axe': 'random 1-PA x {wp}', 'Flail': 'random 1-PA x {wp}', 'Bag': 'random 1-PA x {wp}',
-    'Staff': 'MA x {wp}', 'Pole': 'MA x {wp}', 'Book': '(PA+MA)/2 x {wp}', 'Instrument': '(PA+MA)/2 x {wp}',
-    'Gun': '{wp} x {wp}', 'Throwing': 'Speed x {wp}', 'Bomb': 'Speed x {wp}',
+TYPE_SCALING = {
+    'Knife': 'PA and Speed', 'NinjaBlade': 'PA and Speed', 'Bow': 'PA and Speed',
+    'Sword': 'PA', 'Polearm': 'PA', 'Crossbow': 'PA', 'Rod': 'PA', 'Cloth': 'PA',
+    'KnightSword': 'PA and Brave', 'Katana': 'PA and Brave',
+    'Axe': 'PA (random)', 'Flail': 'PA (random)', 'Bag': 'PA (random)',
+    'Staff': 'MA', 'Pole': 'MA', 'Book': 'PA and MA', 'Instrument': 'PA and MA',
+    'Gun': 'weapon only (no stats)', 'Throwing': 'Speed', 'Bomb': 'Speed',
 }
 OLD_CLAUSE = re.compile(r'(When attacking, [^.]*\.\s*|The damage dealt varies greatly\.\s*)')
 
@@ -77,18 +77,18 @@ def weapon_text(old, cat, w, opts, ability_names):
     f = int(w['Formula'])
     oid = int(w.get('OptionsAbilityId', 0) or 0)
     if f == 3:
-        dmg = f'{wp} x {wp} = {wp * wp}'
+        dmg = 'weapon only (no stats)'
     elif f == 4:
-        dmg = f'casts {"/".join(n for b, n in ELEMENTS if n in w.get("Elements", ""))} magick (power {wp})'
+        dmg = 'MA and Faith (casts magick)'
     elif f == 7:
-        dmg = f'heals the target, MA x {wp}'
+        dmg = 'MA (heals the target)'
     elif f in (45, 47, 48):
-        dmg = f'PA x {wp}' + {47: ', absorbs MP', 48: ', absorbs HP', 45: ''}[f]
+        dmg = 'PA' + {47: ', absorbs MP', 48: ', absorbs HP', 45: ''}[f]
     else:
-        dmg = TYPE_FORMULA.get(cat, 'PA x {wp}').format(wp=wp)
+        dmg = TYPE_SCALING.get(cat, 'PA')
         if f == 6:
             dmg += ', absorbs HP'
-    parts = [label('Damage') + dmg]
+    parts = [label('Scaling') + dmg]
     if f == 2 and oid:
         parts.append(label('On hit') + f'19%: casts {ability_names.get(oid, oid)}')
     elif f in (1, 5, 6) and oid and opts.get(oid, {}).get('OptionType') not in (None, 'None', 'Cancel'):
@@ -105,6 +105,18 @@ def weapon_text(old, cat, w, opts, ability_names):
 
 
 # ---------------- spells ----------------
+def formula_names():
+    names = {}
+    for line in open(os.path.join(STUDIO, 'FormulaNames.txt'), encoding='utf-8'):
+        if '|' in line and not line.startswith('#'):
+            k, v = line.strip().split('|', 1)
+            names[int(k)] = v
+    return names
+
+
+FORMULA_NAMES = formula_names()
+
+
 def studio_defaults():
     cols, rows = None, {}
     for line in open(os.path.join(STUDIO, 'AbilityActionDefaults.txt'), encoding='utf-8'):
@@ -116,26 +128,32 @@ def studio_defaults():
     return rows
 
 
+STAT_TOKENS = [(r'\bPA\b', 'PA'), (r'\bMA\b', 'MA'), (r'\bSP\b', 'Speed'), (r'Brave', 'Brave'),
+               (r'F\(|CasF|TarF', 'Faith'), (r'LVL', 'Level'), (r'MaxHP|CurHP', 'HP'), (r'CurMP', 'MP')]
+SKIP_FORMULAS = {0, 1, 2, 5, 17, 19, 24, 25, 70}
+
+
+def stats_in(text):
+    text = re.sub(r'[+-](PA|MA|SP|Brave)[/A-Za-z]*', '', text.split('//')[0])  # stat changes, notes: not scaling
+    return [name for pat, name in STAT_TOKENS if re.search(pat, text)]
+
+
 def spell_line(a):
-    f, x, y = int(a['Formula']), int(a['X']), int(a['Y'])
-    if f in (8, 78):
-        what = f'{label("Damage")}MA x {y}' + (' x Faith' if f == 8 else '')
-    elif f in (12, 76, 35):
-        what = f'{label("Heals")}MA x {y}' + (' x Faith' if f == 12 else '')
-    elif f in (10, 11, 9, 14, 13, 21, 18):
-        what = f'{label("Hit")}(MA + {x})% x Faith'
-    elif f == 9:
-        what = f'{label("Damage")}{y}%'
-    else:
+    """'Scaling: MA and Faith' / 'Hit: MA and Faith': the stats that matter, from FFTPatcher's formula name."""
+    f = int(a['Formula'])
+    name = FORMULA_NAMES.get(f, '').split('//')[0]
+    if f in SKIP_FORMULAS or not name or 'Blank' in name:
         return None
-    mp, ct, rng, area = int(a['MPCost']), int(a['CT']), int(a['Range']), int(a['EffectArea'])
-    bits = [what, f'{label("MP")}{mp}']
-    if ct:
-        bits.append(f'{label("CT")}{ct}')
-    bits.append(f'{label("Range")}{rng}')
-    if area > 1:
-        bits.append(f'{label("Area")}{area}')
-    return '  '.join(bits)
+    i = name.find('Hit')
+    effect, hit = (name[:i], name[i:]) if i >= 0 else (name, '')
+    bits = []
+    eff = stats_in(effect)
+    if eff:
+        bits.append(label('Scaling') + ' and '.join(eff))
+    hs = stats_in(hit)
+    if hs:
+        bits.append(label('Hit') + ' and '.join(hs))
+    return '  '.join(bits) or None
 
 
 def visible(t):
@@ -215,7 +233,7 @@ def main():
                         if val != -1:
                             a[col] = str(val)
                 line = spell_line(a)
-                if not line or int(a['MPCost']) == 0:
+                if not line:
                     continue
                 desc = re.sub(r'\n<color=151>.*$', '', abilities[k][1], flags=re.S)
                 desc = re.sub(r' Trades [^.]*\.', '', desc)
