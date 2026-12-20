@@ -74,6 +74,17 @@ Written down from Victor's description on 2026-12-19, so every later change can 
   - Outcome: a list of what is table-editable now vs what needs a code hook, then decide which chances to tune (ties
     in with the spear Immobilize question).
 
+- **Description pass: keep in-game text updated, concise and clear** (Victor, 2026-12-20)
+  - The unit status screen's right-hand panel lists innate abilities and innate statuses (seen on an enemy Bomb:
+    "Cannot Enter Water", "Levitate", "Counter"). Check whether it shows human jobs' innates too (e.g. Knight's Parry).
+    If it doesn't, add "Innate: …" to job descriptions.
+  - Job descriptions state elements ("Absorbs fire, halves damage from ice, weak against water"). Regabond changes monster
+    elements, so audit every job description against the tables.
+  - Items and abilities: descriptions must match Regabond's numbers and effects (ties in with the formula/number test
+    above).
+  - Job text means shipping a job.en built on WotL Restoration's copy, like our other text files. Text that depends on
+    options needs variants.
+
 ## Tools available
 
 - **Mod Studio 0.13.1** (`E:\Dev\FFT\Tools`): every table, Encounters (enemy levels can be "Party level + N"), Poaching,
