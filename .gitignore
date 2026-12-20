@@ -7,3 +7,9 @@ Publish/
 *.ReleaseMetadata.json
 # Office lock files
 ~$*
+# build output (shipped in releases, not in the repo)
+FFT.Regabonds.Rebalance/*.dll
+FFT.Regabonds.Rebalance/*.deps.json
+FFT.Regabonds.Rebalance/*.pdb
+src/**/bin/
+src/**/obj/

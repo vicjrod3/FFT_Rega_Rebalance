@@ -19,3 +19,17 @@ wear off and need re-applying, and many viable gear combinations rather than one
 1. Install Reloaded-II and the FFTIVC mod loader.
 2. Install WotL Restoration, then this mod, then the companions listed in `MODPACK.md`, in that order.
 3. Once releases are published here, Reloaded-II can update the mod automatically (GitHub release source).
+
+## Options (Reloaded-II > right-click the mod > Configure Mod)
+
+The mod ships a small DLL (`src/RegabondMod`) that reads its settings at game start and registers the chosen
+folders under `FFT.Regabonds.Rebalance/Options/` with the FFTIVC mod loader (`IFFTOModPackManager.RegisterModDirectory`).
+The loader merges them like the mod's own `FFTIVC` folder. Defaults reproduce the mod as designed.
+
+| Setting | Choices | Folder |
+|---|---|---|
+| Status durations | Regabond (default) / Vanilla | `Options/StatusDurations/Regabond` (Vanilla registers nothing) |
+| Spell power | Times1_3 (default) / Times1_0 | `Options/SpellPower/x1.3` or `x1.0` |
+
+Adding an option: put the changed table(s) in a new `Options/<Setting>/<Choice>/FFTIVC/...` folder, add a property to
+`Config.cs` and register the folder in `Mod.cs`. Build with `dotnet build src/RegabondMod -c Release` (outputs into the mod folder).
