@@ -49,6 +49,19 @@ Written down from Victor's description on 2026-12-19, so every later change can 
 - Geomancer: add Rods; more vertical on its spells or random hits; slightly higher PA/MA multipliers.
 - Item overhaul.
 
+## To-do
+
+- **Test: can item/spell descriptions show formulas and numbers?** (asked 2026-12-20)
+  - Example: "Damage: PA × WP (3)" for Broadsword; "MA × 23 × Faith, 16 MP, range 2, charge 5" for Fira.
+  - Step 1: write one weapon and one spell description by hand in item.en / ability.en and check in-game how much
+    text fits before the box cuts it off.
+  - Step 2: check whether the text format supports any variable/placeholder codes that the game fills in. If not,
+    use fixed numbers.
+  - Step 3: generate all descriptions from the tables. Ship one text set per spell power × combat pacing combination
+    (4 sets); the DLL picks the matching one, like the spell files.
+  - Not feasible: numbers computed for the selected unit (would need menu-code hooks). The game already shows predicted
+    damage and hit % when targeting.
+
 ## Tools available
 
 - **Mod Studio 0.13.1** (`E:\Dev\FFT\Tools`): every table, Encounters (enemy levels can be "Party level + N"), Poaching,
