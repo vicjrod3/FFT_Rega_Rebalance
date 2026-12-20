@@ -11,7 +11,10 @@ namespace FFT.Regabonds.Rebalance;
 /// <item>Guns (weapon formula 3): damage = WP x (GunBase + attacker level / GunLevelDivisor) instead of WP x WP.</item>
 /// <item>Axes and flails: the game's random 1..PA roll is narrowed to 75-100% (axes) or 50-100% (flails) of PA.</item>
 /// <item>Status procs on damaging abilities (the game's fixed 19%): an ability with formula 36 (Geomancy) and a
-/// non-zero X uses X as its proc chance. X is otherwise unused by that formula.</item>
+/// non-zero X gets min(80, X + 5 x PA) as its proc chance. X is otherwise unused by that formula.</item>
+/// <item>Talk skills: Insult and Condemn use the caster's Brave / 5 in place of MA; Entice uses (100 - Brave) / 5.</item>
+/// <item>The target's Brave: Berserk, Charm and Traitor land less on low-Brave units (x (50 + Brave/2)%); Sleep,
+/// Confuse and Doom land less on high-Brave units (x (100 - Brave/4)%). Applies to hit-chance rolls and procs.</item>
 /// </list>
 /// Every address comes from a byte signature and the functions' own instructions, so nothing is hard-coded. A signature
 /// that isn't found leaves that part of the game unchanged and logs it.
@@ -36,7 +39,19 @@ internal sealed unsafe class WeaponHooks
     private const string ProcSig = "40 53 48 83 EC 20 83 3D ?? ?? ?? ?? 00 BB 00 02 00 00 4C 8B 1D ?? ?? ?? ?? 75 45 " +
                                    "B8 DB 00 00 00 66 39 05 ?? ?? ?? ?? 75 1F 48 8B 05 ?? ?? ?? ?? 0F B6 48 3F 48 8B 05 ?? ?? ?? ?? " +
                                    "0F B6 50 3F 2B D1 83 C2 2D 78 23 EB 05 BA 13 00 00 00 B9 64 00 00 00 E8";
+    // The hit-chance roll: chance in the result record at +6, rolled against 100 when below 100.
+    private const string HitRollSig = "40 53 48 83 EC 20 4C 8B 1D ?? ?? ?? ?? 33 DB 41 0F BF 43 06 44 8D 4B 64 66 41 89 5B 06 66 41 3B C1 7D 4A";
+    // Hit sum: chance = XA (the caster's stat) + YA (the ability's X, after the zodiac step). Formula 42 calls it once.
+    private const string HitSumSig = "40 53 48 83 EC 20 66 83 3D ?? ?? ?? ?? 41 0F B7 1D ?? ?? ?? ?? 74 2A 0F B7 05 ?? ?? ?? ?? " +
+                                     "66 89 05 ?? ?? ?? ?? E8";
     private const int DefaultProc = 19;
+    private const byte FormulaTalk = 42;
+    private const ushort Entice = 116;
+    private static readonly HashSet<ushort> TalkOnBrave = new() { 122, 124 }; // Condemn, Insult
+    // Abilities whose statuses are only Berserk / Charm / Traitor, and only Sleep / Confuse / Doom (from the tables).
+    private static readonly HashSet<ushort> Bravado = new() { 53, 109, 116, 124, 201, 241, 251, 311, 360 };
+    private static readonly HashSet<ushort> Fear = new() { 55, 58, 82, 104, 122, 125, 130, 132, 133, 156, 159, 192, 194,
+                                                           227, 228, 243, 246, 297, 304, 310, 313 };
     private static readonly HashSet<byte> ProcFromX = new() { 36 };
 
     [Function(CallingConventions.Microsoft)] public delegate void VoidFn();
@@ -56,6 +71,8 @@ internal sealed unsafe class WeaponHooks
     private IntFn? _procFn;
     private RollFn? _roll;
     private nint _bypass, _result, _abilityId, _defender, _formula, _x;
+    private IHook<VoidFn>? _hitHook, _zodiacHook;
+    private VoidFn? _hitFn, _zodiacFn;
 
     public WeaponHooks(IStartupScanner scanner, IReloadedHooks hooks, nint baseAddress, Action<string, bool> log)
     {
@@ -68,7 +85,14 @@ internal sealed unsafe class WeaponHooks
             _weaponId = Rel(w + 20, w + 16);
             _xa = Rel(w + 0x3A, w + 0x36);
             scanner.AddMainModuleScan(GunSig, g => { if (g.Found) InstallGun(_base + g.Offset); else _log("gun routine not found - guns keep WP x WP.", true); });
-            scanner.AddMainModuleScan(ProcSig, p => { if (p.Found) InstallProc(_base + p.Offset); else _log("proc check not found - status procs stay 19%.", true); });
+            scanner.AddMainModuleScan(ProcSig, p =>
+            {
+                if (!p.Found) { _log("proc check not found - status procs and Brave rules keep the game's.", true); return; }
+                InstallProc(_base + p.Offset);
+                if (_procHook == null) return;
+                scanner.AddMainModuleScan(HitRollSig, h => { if (h.Found) InstallHitRoll(_base + h.Offset); else _log("hit roll not found - target Brave doesn't change status chances.", true); });
+                scanner.AddMainModuleScan(HitSumSig, z => { if (z.Found) InstallHitSum(_base + z.Offset); else _log("hit sum not found - Talk skills keep MA.", true); });
+            });
             scanner.AddMainModuleScan(ItemDataSig, i => { if (i.Found) InstallAxeFlail(w, _base + i.Offset); else _log("item lookup not found - axes and flails keep 1..PA.", true); });
         });
     }
@@ -116,9 +140,68 @@ internal sealed unsafe class WeaponHooks
             _x = _xa + 0x2D;
             _roll = _hooks.CreateWrapper<RollFn>((long)Rel(p + 0x57, p + 0x53), out _);
             _procHook = _hooks.CreateHook<IntFn>(_procFn = OnProc, (long)p).Activate();
-            _log($"Geomancy procs use the ability's X (hook at 0x{p - _base:X}).", false);
+            _log($"Geomancy procs: min({ProcCap}, X + {ProcPaFactor} x PA) (hook at 0x{p - _base:X}).", false);
         }
         catch (Exception e) { _log($"proc hook failed ({e.Message}) - status procs stay 19%.", true); }
+    }
+
+    private void InstallHitRoll(nint h)
+    {
+        try
+        {
+            if (Rel(h + 13, h + 9) != _result) { _log("hit roll doesn't match - target Brave doesn't change status chances.", true); return; }
+            _hitHook = _hooks.CreateHook<VoidFn>(_hitFn = OnHitRoll, (long)h).Activate();
+            _log($"target Brave changes Berserk/Charm/Traitor and Sleep/Confuse/Doom chances (hook at 0x{h - _base:X}).", false);
+        }
+        catch (Exception e) { _log($"hit roll hook failed ({e.Message}).", true); }
+    }
+
+    private void InstallHitSum(nint z)
+    {
+        try
+        {
+            if (Rel(z + 14, z + 9) != _abilityId || Rel(z + 21, z + 17) != _xa) { _log("hit sum doesn't match - Talk skills keep MA.", true); return; }
+            _zodiacHook = _hooks.CreateHook<VoidFn>(_zodiacFn = OnHitSum, (long)z).Activate();
+            _log($"Insult/Condemn use Brave, Entice low Brave (hook at 0x{z - _base:X}).", false);
+        }
+        catch (Exception e) { _log($"hit sum hook failed ({e.Message}) - Talk skills keep MA.", true); }
+    }
+
+    /// <summary>Formula 42 has XA = MA (zodiac applied) here: for the Brave Talk skills, XA becomes a Brave value.</summary>
+    private void OnHitSum()
+    {
+        if (*(byte*)_formula == FormulaTalk)
+        {
+            ushort id = *(ushort*)_abilityId;
+            byte* atk = *(byte**)_attacker;
+            if (atk != null && (id == Entice || TalkOnBrave.Contains(id)))
+            {
+                int brave = atk[0x2B];
+                *(short*)_xa = (short)((id == Entice ? 100 - brave : brave) / 5);
+            }
+        }
+        _zodiacHook!.OriginalFunction();
+    }
+
+    private void OnHitRoll()
+    {
+        short* chance = (short*)(*(byte**)_result + 6);
+        int c = *chance;
+        if (c > 0 && c < 100) *chance = (short)ScaleByTargetBrave(c);
+        _hitHook!.OriginalFunction();
+    }
+
+    /// <summary>Bravado statuses land less on low Brave, fear statuses less on high Brave (by the target's Brave).</summary>
+    private int ScaleByTargetBrave(int chance)
+    {
+        ushort id = *(ushort*)_abilityId;
+        bool bravado = Bravado.Contains(id), fear = Fear.Contains(id);
+        if (!bravado && !fear) return chance;
+        byte* def = *(byte**)_defender;
+        if (def == null) return chance;
+        int brave = Math.Clamp((int)def[0x2B], 0, 100);
+        int pct = bravado ? 50 + brave / 2 : 100 - brave / 4;
+        return Math.Max(1, chance * pct / 100);
     }
 
     /// <summary>The game's proc check, step for step; only the chance differs.</summary>
@@ -134,17 +217,22 @@ internal sealed unsafe class WeaponHooks
                 chance = (*(byte**)_attacker)[0x3F] - (*(byte**)_defender)[0x3F] + 45;
                 if (chance < 0) return (*flags & 0x200) != 0 ? 0 : 1;
             }
-            else chance = ProcChance();
+            else chance = ScaleByTargetBrave(ProcChance());
             if (_roll!(100, chance) == 0) *flags |= 0x200;
         }
         if (bypass == 2) return 0;
         return (*flags & 0x200) != 0 ? 0 : 1;
     }
 
+    public const int ProcPaFactor = 5, ProcCap = 80;
+
+    /// <summary>Formula 36 (Geomancy) with X set: min(ProcCap, X + ProcPaFactor x PA). Otherwise the game's 19%.</summary>
     private int ProcChance()
     {
         byte x = *(byte*)_x;
-        return x != 0 && ProcFromX.Contains(*(byte*)_formula) ? x : DefaultProc;
+        if (x == 0 || !ProcFromX.Contains(*(byte*)_formula)) return DefaultProc;
+        byte* atk = *(byte**)_attacker;
+        return Math.Min(ProcCap, x + ProcPaFactor * (atk == null ? 0 : atk[0x3E]));
     }
 
     /// <summary>Replaces formula 3's routine: the same steps, with XA = base + level/divisor (+ the game's bonus).</summary>
