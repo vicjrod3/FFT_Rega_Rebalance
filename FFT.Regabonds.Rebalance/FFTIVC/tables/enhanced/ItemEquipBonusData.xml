@@ -436,6 +436,10 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <InnateStatus>Protect</InnateStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
+      <Id>79</Id> <!-- Dagger: +1 Speed (Regabond 2.4.6) -->
+      <SpeedBonus>1</SpeedBonus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
       <Id>80</Id>
       <BoostJP>false</BoostJP>
     </ItemEquipBonus>

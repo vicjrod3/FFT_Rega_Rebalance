@@ -207,10 +207,10 @@ Summary:
 | Mage Masher | — | 15 (5) |
 | Platinum Dagger | — | 15 (10) |
 | Main Gauche | 5 (6) | — |
-| Orichalcum Dirk | — | 15 (5) |
-| Assassin's Dagger | — | 15 (5) |
-| Air Knife | 8 (10) | 15 (5) |
-| Zwill Straightblade | 8 (12) | 15 (10) |
+| Orichalcum Dirk | 6 (7) | 15 (5) |
+| Assassin's Dagger | 6 (7) | 15 (5) |
+| Air Knife | 6 (10) | 15 (5) |
+| Zwill Straightblade | 7 (12) | 15 (10) |
 | Ninja Blade | 6 (8) | — |
 | Kunai | 6 (9) | 10 (5) |
 | Kodachi | 7 (10) | — |

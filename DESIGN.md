@@ -172,6 +172,13 @@ Written down from Victor's description on 2026-12-19, so every later change can 
   monsters had swung to 7–9 hits to KO a geared, evasive unit. Only +5%, not +10%: the unarmed formula moves in big
   steps at low PA (a Lv11 Bomb hits 22 or 35, nothing between), and +10% put early Bombs back near the 30–40 that
   play-test 1 found too hard.
+- **2.4.6 knives** (Victor: keep the Thief's Attack Boost; a Thief with a knife kills in 6–7 hits, others 1–2 hits
+  behind the main weapons):
+  - Orichalcum Dirk and Assassin's Dagger 7 → 6, Air Knife 8 → 6, Zwill 8 → 7. The rest are unchanged; Victor's numbers
+    were close.
+  - Modelled Lv10–45: a Thief takes 5.4–6.7 hits (6.3–7.9 with a Platinum Dagger at 4, so it stays at 5). Without
+    Attack Boost it's 7.1–8.9, against a sword's 5.6–7.2.
+  - Dagger: +1 Speed (equip bonus row 79), and its text no longer claims Poison.
 - **Save-friendly variant dropped** (analysis in balance/save_friendly.md). Saves store each unit's base stats and
   past growth, so old units drift no matter what. Regabond targets new games, and **base stats and growth must be
   settled as early as possible**: every change after release leaves earlier saves out of step.
@@ -227,8 +234,6 @@ the mod's own FFTIVC folder; the game reads them at its next start, and the DLL 
 - **Axes/flails:** switch to formula 45 (PA × WP, no random) and 48 (drain), losing the Ashura/Rush procs? WP numbers
   are in balance/weapons_2.4.4.md.
 - **Guns:** keep WP² and retune Romandan 6 / Mythril 7 / Stoneshooter 9 (sold in Ch4)?
-- **Knives:** cut WP (Dagger 2 … Zwill 5) so a Thief does 1–2 hits less than a Knight's sword, or change the Thief's
-  Attack Boost innate instead? Dagger utility: +1 Speed?
 - **Status hit chances:** tune any ability's X, behind an option?
 - **Formula text:** check that the formula lines fit the help box (Text = RegabondPlusFormulas).
 - **Enemy level options:**
