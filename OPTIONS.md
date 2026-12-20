@@ -1078,9 +1078,11 @@ Damage is roughly power × MA, so Times1_3 is about +30% magic damage.
     - Vanilla: 19% for all.
   - Talk skills: Insult and Condemn hit (Brave / 5 + X)%, Entice ((100 − Brave) / 5 + X)%, using the caster's Brave.
     Vanilla: MA + X. X is now Insult 33 (was 40), Condemn 23 (30), Entice 20.
-  - The target's Brave:
-    - Berserk, Charm and Traitor land × (50 + Brave/2)%: ×65% at Brave 30, ×85% at 70.
-    - Sleep, Confuse and Doom land × (100 − Brave/4)%: ×92% at Brave 30, ×82% at 70.
+  - The target's Brave, neutral at Brave 60 so nobody is weaker on average (Victor):
+    - Berserk, Charm and Traitor land × (100 − (60 − Brave)/2)%: ×85% at Brave 30, ×100% at 60, ×105% at 70,
+      ×118% at 97.
+    - Sleep, Confuse and Doom land × (100 + (60 − Brave)/4)%: ×107% at Brave 30, ×100% at 60, ×98% at 70,
+      ×91% at 97.
     - Applies to every single-status ability of those kinds (Fervor, Steal Heart, Entice, Insult, Charm, Berserk, ...;
       Delirium, Repose, Confuse, Sleep, Doom, Condemn, Doom Fist, Tremor, ...) and to their procs. Mixed-status
       abilities are unchanged.
