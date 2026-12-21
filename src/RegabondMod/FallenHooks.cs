@@ -215,7 +215,8 @@ internal sealed unsafe class FallenHooks
                 if (!has) { spill += share; continue; }
                 int room = JpCap - *(ushort*)(p + UJp + 2 * j);
                 int give = Math.Min(share, Math.Max(room, 0));
-                if (give > 0 && _addJp!(pi, give, team, j) != -1) moved += give; else give = 0;
+                JpPool.NoSplit = true;
+                try { if (give > 0 && _addJp!(pi, give, team, j) != -1) moved += give; else give = 0; } finally { JpPool.NoSplit = false; }
                 if (give > 0 && BattleLog.On) BattleLog.Write($"crystal JP: job slot {j}: +{give} (share {share})");
                 spill += share - give;
             }
@@ -223,7 +224,8 @@ internal sealed unsafe class FallenHooks
             {
                 int room = JpCap - *(ushort*)(p + UJp + 2 * current);
                 int give = Math.Min(spill, Math.Max(room, 0));
-                if (give > 0 && _addJp!(pi, give, team, current) != -1) moved += give;
+                JpPool.NoSplit = true;
+                try { if (give > 0 && _addJp!(pi, give, team, current) != -1) moved += give; } finally { JpPool.NoSplit = false; }
             }
             _log($"crystal: {moved} JP passed on from a fallen ally.", false);
         }
