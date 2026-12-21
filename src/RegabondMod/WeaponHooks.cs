@@ -221,7 +221,11 @@ internal sealed unsafe class WeaponHooks
                 chance = (*(byte**)_attacker)[0x3F] - (*(byte**)_defender)[0x3F] + 45;
                 if (chance < 0) return (*flags & 0x200) != 0 ? 0 : 1;
             }
-            else chance = ScaleByTargetBrave(ProcChance());
+            else
+            {
+                chance = ProcChance();
+                if (!ProcFromX.Contains(*(byte*)_formula)) chance = ScaleByTargetBrave(chance); // Geomancy is exempt (Victor)
+            }
             if (_roll!(100, chance) == 0) *flags |= 0x200;
         }
         if (bypass == 2) return 0;

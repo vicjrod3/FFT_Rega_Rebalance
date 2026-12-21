@@ -271,7 +271,7 @@ Summary:
 | Iron Flail | 9 (9) | — |
 | Flail of Flame | 11 (11) | — |
 | Morning Star | 15 (16) | — |
-| Scorpion Tail | 8 (23) | — |
+| Scorpion Tail | 7 (23) | — |
 | Romandan Pistol | 5 (6) | — |
 | Mythril Gun | 6 (8) | — |
 | Stoneshooter | 7 (16) | — |
@@ -1081,7 +1081,7 @@ Damage is roughly power × MA, so Times1_3 is about +30% magic damage.
   - The target's Brave (Victor): ×80% at Brave 70, ×60% and ×100% at Brave 0 and 100, linear on each side of 70.
     - Berserk, Doom and Confuse rise with Brave: reckless units walk into them.
     - Charm, Traitor and Sleep fall with Brave: brave units shrug them off.
-    - Abilities mixing the two groups (Nightmare, Toot) are unchanged.
+    - Abilities mixing the two groups (Nightmare, Toot) are unchanged. Geomancy procs are exempt (Victor).
 
       | Brave | Charm/Traitor/Sleep | Berserk/Doom/Confuse |
       |---|---|---|
