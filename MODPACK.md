@@ -6,8 +6,8 @@ lower mods win conflicts).
 | # | Mod | ModId | Version | Required? | Author | Download (archive / source) | Own update source? |
 |---|---|---|---|---|---|---|---|
 | 1 | FFTIVC Mod Loader | `fftivc.utility.modloader` | 1.7.5 | **Required** | Nenkai | Nexus mod 4; github.com/Nenkai/fftivc.utility.modloader | Yes (GitHub release) |
-| 2 | Sortie+ | `fftivc.formation.sortieplus` | 1.1.0 | Optional (only once story scaling accounts for 9 units) | yuz | Nexus mod 199 | No |
-| 3 | WotL Restoration | `WotLCharacters` | 3.1.0 | **Required** (base content) | Dana Crysalis | Nexus mod 33 | No |
+| 2 | WotL Restoration | `WotLCharacters` | 3.1.0 | **Required** (base content) | Dana Crysalis | Nexus mod 33 | No |
+| 3 | Sortie+ | `fftivc.formation.sortieplus` | 1.1.0 | Optional (only once story scaling accounts for more units); **below WotL Restoration** (its README) | yuz | Nexus mod 199 | No |
 | 4 | Mod Studio Framework | `fftivc.utility.modstudio.eventsetup` | 2.0.7 | Only if new Mod Studio jobs are added | Mod Studio | github.com/Zodi-ark/Mod-Studio-Event-Setup | Yes (GitHub release) |
 | 5 | **Regabond's Rebalance v2.4** | `FFT.Regabonds.Rebalance` | 2.3 → 2.4 (working copy) | **Required** | Regabond | Not published yet (working copy in this folder) | **No** |
 | 6 | Shared JP | `fftivc.mechanics.sharedjp` | 0.1.14 | **Required** (general JP pool) | masklovesmirror | Nexus mod 197 | No |
@@ -19,6 +19,8 @@ lower mods win conflicts).
 | 12 | Reset Any Move | `fftivc.qol.moveundo` | 0.2.0 | Optional QoL | masklovesmirror | Nexus mod 194 | No |
 | 13 | Katana Reforged | `ffttic.katanareforged` | 1.0.1 | Optional QoL | Pélos | Nexus mod 106; github.com/mpelos/FFTKatanaReforged | Yes (GitHub release) |
 | 14 | Generics Chant Again | `fftivc.misc.genericschant` | 1.4.0 | Optional (cosmetic) | spican | Nexus mod 28 | No |
+| 15 | Unit Control | `fftivc.unitcontrol` | 1.2.0 | Optional (testing: AI vs AI; needs ff16.utility.framework). Not with Multiplayer | Dicene | Nexus mod 132 | No |
+| 16 | Special Characters Can Go on Errands | `fftivc.gameplay.specialerrands` | 0.3.0 | Optional, **wait**: the author marks 0.3 as an untested test build | Marchand | Nexus mod 147 | No |
 
 Nexus mod numbers come from the downloaded archive names in `E:\Dev\FFT\_survey` (Nexus names downloads
 `<name>-<mod id>-<version>-<time>`); they are the mod pages on the Final Fantasy Tactics: The Ivalice Chronicles
@@ -26,7 +28,8 @@ Nexus game page.
 
 Why the order matters: Regabond's Knight Parry and Squire Reequip sit in innate slot 2 so Rampart (Knight slot 1)
 and Pincer (Squire slot 1) can be loaded below it without erasing them. Overwatch's JP cost (900) overrides
-Regabond's 480 for Aim +20 because it loads later. See DESIGN.md for the full reasoning and the "don't combine" list.
+Regabond's 480 for Aim +20 because it loads later. See DESIGN.md for the full reasoning and the "don't combine" list (Multiple Abilities stays on it), and
+research/companions.md for the 2026-12-21 check of Sortie+, Unit Control, Errands and Multiple Abilities.
 
 ## Why there is no .r2pack yet
 
