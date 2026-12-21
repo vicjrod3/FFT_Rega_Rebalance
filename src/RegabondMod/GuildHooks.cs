@@ -1,0 +1,117 @@
+using Reloaded.Hooks.Definitions;
+using Reloaded.Hooks.Definitions.X64;
+using IReloadedHooks = Reloaded.Hooks.ReloadedII.Interfaces.IReloadedHooks;
+
+namespace FFT.Regabonds.Rebalance;
+
+/// <summary>
+/// Warriors' Guild recruits scale with the party (Victor, 2026-12-20; version 2.7 work). Notes in
+/// research/guild_uniques.md.
+/// <para>The game rolls 15 candidates at level 1 when the Guild's list is made (0x2EFBE0). After it, each fresh
+/// candidate is raised to the average level of the party's five highest-level units: its stats grow level by level
+/// with the game's own rule (raw += raw / (job growth + level), the growth values the game already put on the
+/// candidate's menu unit) and its Squire JP gains <see cref="JpPerLevel"/> per level gained, unspent (no
+/// abilities are learned). The menu unit is then rebuilt with the game's routine so the list shows the new level.</para>
+/// <para>The fee is left alone for now: the menu shows its own price, which isn't drawn from the routine that
+/// charges it, so a changed fee wouldn't match what the player sees.</para>
+/// </summary>
+internal sealed unsafe class GuildHooks
+{
+    public const int JpPerLevel = 20, TopUnits = 5;
+    private const int Candidates = 15, CandidateSize = 0x234, RosterCount = 0x36, RosterSize = 0x258, JpCap = 9999;
+    // Record (roster / candidate) offsets.
+    private const int RSlot = 0x01, RFlags = 0x04, RExp = 0x1C, RLevel = 0x1D, RRaw = 0x20, RJp = 0x80;
+    private const int UGrowth = 0x8A; // menu / battle unit: growth values for HP, MP, Speed, PA, MA (one byte, every 2)
+
+    [Function(CallingConventions.Microsoft)] public delegate void BuildFn();
+    [Function(CallingConventions.Microsoft)] public delegate void MenuUnitFn(nint record, int index);
+
+    private const string BuildSig = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 54 41 55 41 56 41 57 48 83 EC 20 E8 ?? ?? ?? ?? 33 DB 44 8B F8 85 C0 0F 88 ?? ?? ?? ?? E8 ?? ?? ?? ?? 8B EB 4C 8D 2D ?? ?? ?? ?? 44 8B F3 48 8D 3D ?? ?? ?? ?? 44 8B E3 83 FD 08";
+    private const string MenuUnitSig = "48 89 5C 24 18 55 56 57 41 56 41 57 48 81 EC 30 02 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 20 02 00 00 44 8A 41 01 48 8B E9 4C 63 F2 48 8B D1 48 8D 4C 24 20 C7 05 ?? ?? ?? ?? 01 00 00 00";
+    private const string RosterSig = "32 D2 4C 8D 0D ?? ?? ?? ?? 41 BB 36 00 00 00 88 91 23 01 00 00 4C 8B D1 44 8A C2 41 8B CB 41 80 B9 DF FE FF FF FF";
+
+    private readonly Action<string, bool> _log;
+    private byte* _candidates, _roster;
+    private nint* _menuUnits;
+    private MenuUnitFn? _menuUnit;
+    private IHook<BuildFn>? _hook; private BuildFn? _fn;
+
+    public GuildHooks(ExeImage exe, IReloadedHooks hooks, nint exeBase, Action<string, bool> log)
+    {
+        _log = log;
+        nint build = exe.Find(BuildSig), menu = exe.Find(MenuUnitSig), roster = exe.Find(RosterSig);
+        if (build == 0 || menu == 0 || roster == 0) { log("Guild recruit routines not found - recruits stay level 1.", true); return; }
+        try
+        {
+            nint candLea = build + 0x35, arrayStore = menu + 0x7C;
+            if (exe.ByteAt(candLea) != 0x4C || exe.ByteAt(candLea + 1) != 0x8D || exe.ByteAt(arrayStore) != 0x4B || exe.ByteAt(arrayStore + 1) != 0x89)
+                throw new InvalidOperationException("the Guild code is not as expected");
+            _candidates = (byte*)(candLea + 7 + exe.Int32At(candLea + 3));
+            _menuUnits = (nint*)(exeBase + exe.Int32At(arrayStore + 4));
+            _roster = (byte*)(roster + 9 + exe.Int32At(roster + 5)) - 0x122;
+            _menuUnit = hooks.CreateWrapper<MenuUnitFn>((long)menu, out _);
+            _hook = hooks.CreateHook(_fn = OnBuild, (long)build).Activate();
+            log($"Guild recruits join at the party's top-{TopUnits} average level, +{JpPerLevel} Squire JP per level (hook at 0x{build - exeBase:X}).", false);
+        }
+        catch (Exception e) { log($"Guild recruit hook failed ({e.Message}) - recruits stay level 1.", true); }
+    }
+
+    /// <summary>Average level of the party's five highest-level units (roster records in use).</summary>
+    private int PartyLevel()
+    {
+        var levels = new List<int>();
+        for (int i = 0; i < RosterCount; i++)
+        {
+            byte* r = _roster + i * RosterSize;
+            if (r[RSlot] != 0xFF && r[RLevel] is > 0 and < 100) levels.Add(r[RLevel]);
+        }
+        if (levels.Count == 0) return 1;
+        levels.Sort((a, b) => b.CompareTo(a));
+        int n = Math.Min(TopUnits, levels.Count), sum = 0;
+        for (int i = 0; i < n; i++) sum += levels[i];
+        return Math.Clamp(sum / n, 1, 99);
+    }
+
+    private void OnBuild()
+    {
+        _hook!.OriginalFunction();
+        try
+        {
+            int level = PartyLevel();
+            if (level <= 1) return;
+            int raised = 0;
+            for (int i = 0; i < Candidates; i++)
+            {
+                byte* rec = _candidates + i * CandidateSize;
+                byte* unit = (byte*)_menuUnits[i];
+                if (rec[RSlot] == 0xFF || rec[RLevel] != 1 || unit == null) continue; // empty, or already raised
+                bool growthKnown = true;
+                for (int s = 0; s < 5; s++) if (unit[UGrowth + 2 * s] < 2) growthKnown = false;
+                if (!growthKnown) { _log($"Guild: candidate {i} has no growth values on its menu unit - left at level 1.", true); continue; }
+                for (int s = 0; s < 5; s++)
+                {
+                    byte* p = rec + RRaw + 3 * s;
+                    uint raw = (uint)(p[0] | p[1] << 8 | p[2] << 16);
+                    int growth = unit[UGrowth + 2 * s];
+                    for (int l = 1; l < level; l++) raw = Math.Min(0xFFFFFFu, raw + raw / (uint)(growth + l));
+                    p[0] = (byte)raw; p[1] = (byte)(raw >> 8); p[2] = (byte)(raw >> 16);
+                }
+                rec[RLevel] = (byte)level;
+                rec[RExp] = 0;
+                if ((rec[RFlags] & 0xC0) != 0) // humans (monsters have no Squire JP)
+                {
+                    ushort* jp = (ushort*)(rec + RJp);
+                    *jp = (ushort)Math.Min(JpCap, *jp + JpPerLevel * (level - 1));
+                }
+                _menuUnit!((nint)rec, i);
+                raised++;
+            }
+            if (raised > 0)
+            {
+                _log($"Guild: {raised} recruit(s) raised to level {level} (party top-{TopUnits} average).", false);
+                BattleLog.Write($"guild: {raised} recruits raised to level {level}");
+            }
+        }
+        catch (Exception e) { _log($"Guild recruits: {e.Message}", true); }
+    }
+}
