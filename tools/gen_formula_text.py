@@ -68,7 +68,7 @@ SPELLBLADES = {24, 29}  # the battle-code hook: (PA + MA) / 2 x WP
 OLD_CLAUSE = re.compile(r'(When attacking, [^.]*\.\s*|The damage dealt varies greatly\.\s*)')
 
 
-PACK_WIDTH = 46  # visible characters per mechanics line; labels share a line, two spaces apart
+PACK_WIDTH = 0  # one labeled bit per line (Victor, 2026-12-21: side-by-side bits wrapped mid-label in game)
 
 
 def pack(labeled):
@@ -206,15 +206,25 @@ def brave_pms(x, y):
 SENTENCE_LABELS = [
     (r"Uses the caster's and target's Faith\.", None),
     (r"Based on the target's max HP\.", None),
-    (r"Better with a brave caster\.", ('Caster', 'high Brave helps')),
-    (r"Better with a timid caster\.", ('Caster', 'low Brave helps')),
-    (r"More likely to land on brave targets\.", ('Target', 'high Brave more likely')),
-    (r"Less likely to land on brave targets\.", ('Target', 'high Brave resists')),
-    (r"Stronger against low-Faith targets\.", ('Target', 'low Faith takes more')),
+    (r"Better with a brave caster\.", ('Caster', 'High Brave')),
+    (r"Better with a timid caster\.", ('Caster', 'Low Brave')),
+    (r"More likely to land on brave targets\.", ('Target', 'High Brave')),
+    (r"Less likely to land on brave targets\.", ('Target', 'Low Brave')),
+    (r"Stronger against low-Faith targets\.", ('Target', 'Low Faith')),
     (r"Deals the target's missing HP\.", ('Damage', "target's missing HP")),
     (r"May cover the target in Oil\.", ('Inflicts', 'Oil')),
     (r"May inflict ([A-Za-z ]+)\.", ('Inflicts', r'\1')),
 ]
+
+
+# Earlier wordings, already in the text, and their short forms (Victor, 2026-12-21).
+SHORTER = {
+    '<color=151>Caster:</color> high Brave helps': '<color=151>Caster:</color> High Brave',
+    '<color=151>Caster:</color> low Brave helps': '<color=151>Caster:</color> Low Brave',
+    '<color=151>Target:</color> high Brave more likely': '<color=151>Target:</color> High Brave',
+    '<color=151>Target:</color> high Brave resists': '<color=151>Target:</color> Low Brave',
+    '<color=151>Target:</color> low Faith takes more': '<color=151>Target:</color> Low Faith',
+}
 
 
 # Lines for abilities with no formula of their own (the battle-code hooks).
@@ -226,7 +236,7 @@ def ability_parts(desc):
     lore, bits = [], []
     for line in (desc or '').split('\n'):
         if line.startswith('<color=151>'):
-            bits += [b.replace('<color=151>Cure:</color>', '<color=151>Cures:</color>') for b in line.split('  ')]
+            bits += [SHORTER.get(b, b).replace('<color=151>Cure:</color>', '<color=151>Cures:</color>') for b in line.split('  ')]
             continue
         rest = line
         for pat, lab_ in SENTENCE_LABELS:

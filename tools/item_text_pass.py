@@ -86,7 +86,7 @@ COLOR = '<color=151>{}:</color> '
 OURS = re.compile(r'^<color=151>(?:%s):</color>' % '|'.join(LABELS))
 
 
-PACK_WIDTH = 46  # visible characters per mechanics line; labels share a line, two spaces apart
+PACK_WIDTH = 0  # one labeled bit per line (Victor, 2026-12-21: side-by-side bits wrapped mid-label in game)
 
 
 def pack(labeled):
