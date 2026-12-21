@@ -395,7 +395,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <ItemWeapon>
       <Id>70</Id> <!-- Scorpion Tail -->
       <Formula>2</Formula>
-      <Power>11</Power>
+      <Power>10</Power>
       <OptionsAbilityId>147</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
