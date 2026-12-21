@@ -67,3 +67,4 @@
 205 0 12  # Black Robe
 206 0 12  # Luminous Robe
 207 0 12  # Lordly Robe
+27 0 10  # Platinum Sword (magic evasion: the Knight who fears mages)

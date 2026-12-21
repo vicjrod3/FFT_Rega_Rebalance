@@ -38,6 +38,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <Item>
       <Id>16</Id> <!-- Sasuke's Blade -->
       <RequiredLevel>50</RequiredLevel>
+      <EquipBonusId>19</EquipBonusId>
     </Item>
     <Item>
       <Id>17</Id> <!-- Iga Blade -->
@@ -106,6 +107,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <RequiredLevel>50</RequiredLevel>
       <TypeFlags>Weapon</TypeFlags>
       <Price>40000</Price>
+      <EquipBonusId>43</EquipBonusId>
     </Item>
     <Item>
       <Id>47</Id> <!-- Chirijiraden / ちりしらてんかさりつるき / chirijiraden kazari / chirijiraden -->
@@ -202,7 +204,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <Item>
       <Id>73</Id> <!-- Stoneshooter / せきかしゅう / fusil petrifiant / steinflinte -->
       <RequiredLevel>50</RequiredLevel>
-      <EquipBonusId>47</EquipBonusId>
+      <EquipBonusId>20</EquipBonusId>
     </Item>
     <Item>
       <Id>74</Id> <!-- Glacial Gun / くれいしゃるかん / cryopistolet / frostflinte -->
@@ -246,11 +248,12 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>101</Id> <!-- Mythril Spear / みすりるすひあ / hast de mithril / mithril-speer -->
-      <EquipBonusId>0</EquipBonusId>
+      <EquipBonusId>59</EquipBonusId>
     </Item>
     <Item>
       <Id>104</Id> <!-- Holy Lance / ほーりーらんす / lance sacree / heilige lanze -->
       <RequiredLevel>50</RequiredLevel>
+      <EquipBonusId>2</EquipBonusId>
     </Item>
     <Item>
       <Id>105</Id> <!-- Dragon Whisker / りゅうのひけ / barbe de dragon / drachenbart -->
@@ -365,11 +368,12 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <Item>
       <Id>150</Id> <!-- Close Helmet / くろすへるむ / bascinet / kreuzhelm -->
       <Price>2000</Price>
+      <EquipBonusId>76</EquipBonusId>
     </Item>
     <Item>
       <Id>151</Id> <!-- Diamond Helm / たいあへるむ / armet de diamant / diamanthelm -->
       <RequiredLevel>25</RequiredLevel>
-      <EquipBonusId>82</EquipBonusId>
+      <EquipBonusId>50</EquipBonusId>
       <Price>5000</Price>
     </Item>
     <Item>
@@ -507,7 +511,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>179</Id> <!-- Diamond Armor / たいああーまー / armure de diamant / diamantrustung -->
-      <EquipBonusId>40</EquipBonusId>
+      <EquipBonusId>82</EquipBonusId>
       <Price>10000</Price>
     </Item>
     <Item>
@@ -518,6 +522,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <Item>
       <Id>181</Id> <!-- Carabineer Mail / きゃらひにえーる / carabiniere / karabinierrustung -->
       <Price>18000</Price>
+      <EquipBonusId>78</EquipBonusId>
     </Item>
     <Item>
       <Id>182</Id> <!-- Crystal Mail / くりすたるめいる / cotte de cristal / kristallrustung -->
@@ -560,6 +565,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <Item>
       <Id>191</Id> <!-- Adamant Vest / あたまんへすと / veston dadamantium / adamant-weste -->
       <Price>3500</Price>
+      <EquipBonusId>58</EquipBonusId>
     </Item>
     <Item>
       <Id>192</Id> <!-- Wizard Clothing / ましゅつしのふく / tunique de sorcier / zaubergewand -->
@@ -706,7 +712,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>222</Id> <!-- Cursed Ring / のろいのゆひわ / bague maudite / fluchring -->
-      <EquipBonusId>76</EquipBonusId>
+      <EquipBonusId>47</EquipBonusId>
     </Item>
     <Item>
       <Id>223</Id> <!-- Angel Ring / てんしのゆひわ / bague dange / engelsring -->
@@ -808,6 +814,10 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <Id>260</Id> <!-- Ring of Aptitude / しょふりんく / anneau des vocations / job-ring -->
       <RequiredLevel>50</RequiredLevel>
       <EquipBonusId>39</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>43</Id>
+      <EquipBonusId>82</EquipBonusId>
     </Item>
   </Entries>
 </ItemTable>

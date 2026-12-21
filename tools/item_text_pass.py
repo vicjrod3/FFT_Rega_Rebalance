@@ -101,7 +101,7 @@ def equip_sentences(bonus, mp, ev=(0, 0)):
     return out
 
 
-STRIP = [r'While equipped,[^.\n]*(?:\.|$)', r'Also grants [^.]*\.', r'When (?:attacking|used to perform a standard attack), has a chance (?:of|to) (?:inflicting|inflict|casting|cast|removing|granting)[^.]*\.',
+STRIP = [r'Has high attacking power, but inflicts Stone upon the wielder at the start of battle\.\s*', r'While equipped,[^.\n]*(?:\.|$)', r'Also grants [^.]*\.', r'When (?:attacking|used to perform a standard attack), has a chance (?:of|to) (?:inflicting|inflict|casting|cast|removing|granting)[^.]*\.',
          r'Boosts (?:the )?[A-Za-z]+(?: and [A-Za-z]+)? damage\.', r'\d+% on hit:[^.]*\.', r'Equipped:[^.]*\.',
          r'Grants [^.]*\.', r'Starts battle with [^.]*\.', r'Immune to [^.]*\.', r'(?:Absorbs|Nullifies|Halves|Weak to|Boosts) (?:all elements|(?:Fire|Ice|Lightning|Wind|Earth|Water|Holy|Dark)[^.]*)\.',
          r'(?:Fire|Ice|Lightning|Wind|Earth|Water|Holy|Dark) element\.']

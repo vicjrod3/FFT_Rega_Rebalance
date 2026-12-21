@@ -195,6 +195,18 @@ Written down from Victor's description on 2026-12-19, so every later change can 
   (174 items: real equip bonuses incl. MP, on-hit procs with their %, elements); every action ability has a
   Scaling/Hit line (366 of 366; the other 137 are support/reaction/movement). Mythril: MA +1 only on Sword, Gun,
   Bow, Vest (Victor's 2026-12-20 trim); Mythril Helm/Armor/Vest MP +10; Shield and Spear have no bonus.
+- **2.4.6 item review, round 2** (Victor, 11:21 PM; research/item_review_round2.md):
+  - Spellblades: Coral Sword (WP 8) and Icebrand (WP 12) hit with (PA + MA) / 2 x WP (battle-code hook), no cast.
+    Ice/Lightning Bow: element only. Holy Lance: element + Boosts Holy, no cast.
+  - Cursed Ring PA/MA/Speed +1 back; Platinum Sword WP 9 + magic evasion 10%; Protect Ring innate Protect + immune
+    Sleep (no evasion); Jade Armlet immune Stone/Stop + physical evasion 10.
+  - Ninja blades: Kunai Immobilize, Kodachi Ev 20, Ninja Longblade Dark + Blind, Sasuke's Blade starts with Haste.
+  - Small ones: Flail of Flame Oil (50%), Hunting Crossbow Slow, Kiyomori starts with Protect, Masamune Regen,
+    Partisan/Obelisk Immobilize, Mythril Spear immune Silence, Close Helmet immune Blind, Carabineer Mail immune
+    Immobilize, Adamant Vest immune Poison, Cashmere Charm.
+  - Diamond Armor starts with Protect (was innate); Diamond Helm immune Confuse.
+  - Stoneshooter: starts with Immobilize (no self-petrify); Stone on 19% of hits through a new gun proc step
+    (guns have no proc step in the game; the hook runs formula 1's element/proc tail for it). WP 7.
 - **2.4.6 item review, round 1** (Victor, 10:51 PM; research/item_review.md):
   - Dagger: Poison proc instead of Speed +1. Thief's Cap and Ninja Gear Speed +1 (was +2).
   - Headband and Power Garb PA +1 (Monk bare hands count PA twice).

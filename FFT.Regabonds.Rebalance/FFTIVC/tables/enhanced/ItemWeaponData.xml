@@ -90,15 +90,19 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <Id>12</Id> <!-- Kunai -->
       <Power>6</Power>
       <Evasion>10</Evasion>
+      <OptionsAbilityId>14</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>13</Id> <!-- Kodachi -->
       <Power>7</Power>
+      <Evasion>20</Evasion>
     </ItemWeapon>
     <ItemWeapon>
       <Id>14</Id> <!-- Ninja Longblade -->
       <Power>8</Power>
       <Evasion>10</Evasion>
+      <Elements>Dark</Elements>
+      <OptionsAbilityId>9</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>15</Id> <!-- Spellbinder -->
@@ -145,10 +149,10 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>24</Id> <!-- Coral Sword -->
-      <Formula>2</Formula>
-      <Power>6</Power>
+      <Formula>1</Formula>
+      <Power>8</Power>
       <Evasion>15</Evasion>
-      <OptionsAbilityId>20</OptionsAbilityId>
+      <OptionsAbilityId>0</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>25</Id> <!-- Ancient Sword -->
@@ -162,7 +166,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>27</Id> <!-- Platinum Sword -->
-      <Power>8</Power>
+      <Power>9</Power>
       <Evasion>15</Evasion>
     </ItemWeapon>
     <ItemWeapon>
@@ -172,9 +176,10 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>29</Id> <!-- Icebrand -->
-      <Power>9</Power>
+      <Power>12</Power>
       <Evasion>15</Evasion>
-      <OptionsAbilityId>24</OptionsAbilityId>
+      <OptionsAbilityId>0</OptionsAbilityId>
+      <Formula>1</Formula>
     </ItemWeapon>
     <ItemWeapon>
       <Id>30</Id> <!-- Runeblade -->
@@ -385,7 +390,8 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <ItemWeapon>
       <Id>68</Id> <!-- Flail of Flame -->
       <Power>9</Power>
-      <OptionsAbilityId>147</OptionsAbilityId>
+      <OptionsAbilityId>101</OptionsAbilityId>
+      <Formula>1</Formula>
     </ItemWeapon>
     <ItemWeapon>
       <Id>69</Id> <!-- Morning Star -->
@@ -414,6 +420,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <Range>6</Range>
       <Power>7</Power>
       <Elements>Earth</Elements>
+      <OptionsAbilityId>17</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>74</Id> <!-- Glacial Gun -->
@@ -450,7 +457,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <ItemWeapon>
       <Id>81</Id> <!-- Hunting Crossbow -->
       <Power>7</Power>
-      <OptionsAbilityId>101</OptionsAbilityId>
+      <OptionsAbilityId>18</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>82</Id> <!-- Gastrophetes -->
@@ -466,14 +473,15 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>85</Id> <!-- Ice Bow -->
-      <Formula>2</Formula>
+      <Formula>1</Formula>
       <Power>5</Power>
-      <OptionsAbilityId>24</OptionsAbilityId>
+      <OptionsAbilityId>0</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>86</Id> <!-- Lightning Bow -->
-      <OptionsAbilityId>20</OptionsAbilityId>
+      <OptionsAbilityId>0</OptionsAbilityId>
       <Power>5</Power>
+      <Formula>1</Formula>
     </ItemWeapon>
     <ItemWeapon>
       <Id>87</Id> <!-- Windslash Bow -->
@@ -552,14 +560,18 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <ItemWeapon>
       <Id>102</Id> <!-- Partisan -->
       <Power>8</Power>
+      <OptionsAbilityId>14</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>103</Id> <!-- Obelisk -->
       <Power>8</Power>
+      <OptionsAbilityId>14</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>104</Id> <!-- Holy Lance -->
       <Power>9</Power>
+      <Formula>1</Formula>
+      <OptionsAbilityId>0</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>105</Id> <!-- Dragon Whisker -->
@@ -638,6 +650,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <ItemWeapon>
       <Id>120</Id> <!-- Cashmere -->
       <Power>7</Power>
+      <OptionsAbilityId>24</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>121</Id> <!-- Wyrmweave Silk -->

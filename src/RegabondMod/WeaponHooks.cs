@@ -44,6 +44,23 @@ internal sealed unsafe class WeaponHooks
     // Hit sum: chance = XA (the caster's stat) + YA (the ability's X, after the zodiac step). Formula 42 calls it once.
     private const string HitSumSig = "40 53 48 83 EC 20 66 83 3D ?? ?? ?? ?? 41 0F B7 1D ?? ?? ?? ?? 74 2A 0F B7 05 ?? ?? ?? ?? " +
                                      "66 89 05 ?? ?? ?? ?? E8";
+    // Weapon formula 1/2's damage routine: XA, modifiers, damage, element, then the proc check (tail jump).
+    private const string WeaponDamageSig = "48 83 EC 28 E8 ?? ?? ?? ?? 0F B6 05 ?? ?? ?? ?? 66 01 05 ?? ?? ?? ?? E8 ?? ?? ?? ?? E8 ?? ?? ?? ?? " +
+        "E8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 8A 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 80 38 00 75 0A B8 01 00 00 00 48 83 C4 28 C3 " +
+        "E8 ?? ?? ?? ?? 48 83 C4 28 E9";
+    // Clears a hit's status part when its proc failed (formula 1's handler calls it).
+    private const string ProcClearSig = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 40 8A 70 02 0F B7 78 2C 8A 18 E8";
+    /// <summary>Guns with an on-hit status (Victor, 2026-12-21: Stoneshooter, Stone at 19%). Guns have no proc step in the
+    /// game; for these the gun hook runs formula 1's tail: element, result, proc check, clear on a failed proc.</summary>
+    private static readonly HashSet<ushort> ProcGuns = new() { 73 };
+    /// <summary>Spellblades (Victor, 2026-12-21): Coral Sword and Icebrand hit with (PA + MA) / 2 x WP, like books.</summary>
+    private static readonly HashSet<ushort> Spellblades = new() { 24, 29 };
+    [Function(CallingConventions.Microsoft)] public delegate void ByteFn(byte b);
+    private ByteFn? _element;
+    private VoidFn? _finalize, _procClear;
+    private IntFn? _procCall;
+    private nint _elementByte;
+
     private const int DefaultProc = 19;
     private const byte FormulaTalk = 42;
     public const int AverageBrave = 70;
@@ -94,6 +111,7 @@ internal sealed unsafe class WeaponHooks
         if (_procHook == null) return;
         nint h = exe.Find(HitRollSig);
         if (h != 0) InstallHitRoll(h); else _log("hit roll not found - target Brave doesn't change status chances.", true);
+        InstallGunProc(exe, p);
         nint z = exe.Find(HitSumSig);
         if (z != 0) InstallHitSum(z); else _log("hit sum not found - Talk skills keep MA.", true);
     }
@@ -146,6 +164,23 @@ internal sealed unsafe class WeaponHooks
             _log($"Geomancy procs: min({ProcCap}, X + {ProcPaFactor} x PA) (hook at 0x{p - _base:X}).", false);
         }
         catch (Exception e) { _log($"proc hook failed ({e.Message}) - status procs stay 19%.", true); }
+    }
+
+    private void InstallGunProc(ExeImage exe, nint p)
+    {
+        try
+        {
+            nint d = exe.Find(WeaponDamageSig), c = exe.Find(ProcClearSig);
+            if (d == 0 || c == 0 || _gunHook == null || Rel(d + 0x3D, d + 0x39) != _result || Rel(d + 0x5A, d + 0x56) != p)
+            { _log("gun proc step not found - the Stoneshooter keeps no on-hit status.", true); return; }
+            _elementByte = Rel(d + 0x31, d + 0x2D);
+            _element = _hooks.CreateWrapper<ByteFn>((long)Rel(d + 0x36, d + 0x32), out _);
+            _finalize = _hooks.CreateWrapper<VoidFn>((long)Rel(d + 0x51, d + 0x4D), out _);
+            _procCall = _hooks.CreateWrapper<IntFn>((long)p, out _);
+            _procClear = _hooks.CreateWrapper<VoidFn>((long)c, out _);
+            _log($"gun procs: item(s) {string.Join(", ", ProcGuns)} get their on-hit status at {DefaultProc}%.", false);
+        }
+        catch (Exception e) { _log($"gun proc step failed ({e.Message}) - the Stoneshooter keeps no on-hit status.", true); _procCall = null; }
     }
 
     private void InstallHitRoll(nint h)
@@ -261,6 +296,15 @@ internal sealed unsafe class WeaponHooks
         _modifiers!(); // Attack Boost, Defense Boost, Protect, zodiac... as for any weapon
         _critical!();
         _damage!();    // XA x YA
+        if (_procCall != null && ProcGuns.Contains(*(ushort*)_weaponId))
+        {
+            _element!(*(byte*)_elementByte);
+            if (**(byte**)_result != 0)
+            {
+                _finalize!();
+                if (_procCall() == 0) _procClear!();
+            }
+        }
     }
 
     /// <summary>After the game's roll of 1..PA, maps it evenly onto lo..PA. Uses no extra random draw.</summary>
@@ -269,6 +313,12 @@ internal sealed unsafe class WeaponHooks
         _xaHook!.OriginalFunction();
         ushort id = *(ushort*)_weaponId;
         if (id == 0) return;
+        if (Spellblades.Contains(id))
+        {
+            byte* a = *(byte**)_attacker;
+            if (a != null) *(short*)_xa = (short)((a[0x3E] + a[0x3F]) / 2);
+            return;
+        }
         byte type = *(byte*)(_itemData!(id) + 5);
         if (type != TypeAxe && type != TypeFlail && type != TypeBag) return;
         byte* attacker = *(byte**)_attacker;
