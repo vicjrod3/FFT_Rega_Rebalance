@@ -201,53 +201,53 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemArmor>
     <ItemArmor>
       <Id>43</Id> <!-- Leather Clothing / かわのふく / habit de cuir / lederhemd -->
-      <HPBonus>20</HPBonus>
+      <HPBonus>19</HPBonus>
     </ItemArmor>
     <ItemArmor>
       <Id>44</Id> <!-- Leather Plate / れさーふれいと / plastron de cuir / lederpanzer -->
-      <HPBonus>30</HPBonus>
+      <HPBonus>29</HPBonus>
     </ItemArmor>
     <ItemArmor>
       <Id>45</Id> <!-- Ringmail / ちぇいんふれいと / plastron de mailles / ringpanzer -->
-      <HPBonus>40</HPBonus>
+      <HPBonus>38</HPBonus>
     </ItemArmor>
     <ItemArmor>
       <Id>46</Id> <!-- Mythril Vest / みすりるへすと / veston de mithril / mithril-weste -->
-      <HPBonus>50</HPBonus>
+      <HPBonus>48</HPBonus>
       <MPBonus>10</MPBonus>
     </ItemArmor>
     <ItemArmor>
       <Id>47</Id> <!-- Adamant Vest / あたまんへすと / veston dadamantium / adamant-weste -->
-      <HPBonus>60</HPBonus>
+      <HPBonus>56</HPBonus>
     </ItemArmor>
     <ItemArmor>
       <Id>48</Id> <!-- Wizard Clothing / ましゅつしのふく / tunique de sorcier / zaubergewand -->
-      <HPBonus>70</HPBonus>
+      <HPBonus>66</HPBonus>
       <MPBonus>20</MPBonus>
     </ItemArmor>
     <ItemArmor>
       <Id>49</Id> <!-- Brigandine / ふりかんたいん / brigandine / brigantine -->
-      <HPBonus>80</HPBonus>
+      <HPBonus>75</HPBonus>
     </ItemArmor>
     <ItemArmor>
       <Id>50</Id> <!-- Jujitsu Gi / しゅうしゅつとうき / tenue de jujutsu / judoanzug -->
-      <HPBonus>90</HPBonus>
+      <HPBonus>85</HPBonus>
     </ItemArmor>
     <ItemArmor>
       <Id>51</Id> <!-- Power Garb / ちからたすき / sangle de force / energiescharpe -->
-      <HPBonus>100</HPBonus>
+      <HPBonus>94</HPBonus>
     </ItemArmor>
     <ItemArmor>
       <Id>52</Id> <!-- Gaia Gear / たいちのころも / tunique de gaia / gaia-anzug -->
-      <HPBonus>110</HPBonus>
+      <HPBonus>103</HPBonus>
     </ItemArmor>
     <ItemArmor>
       <Id>54</Id> <!-- Black Garb / くろしょうそく / tenue noire / dunkelanzug -->
-      <HPBonus>120</HPBonus>
+      <HPBonus>108</HPBonus>
     </ItemArmor>
     <ItemArmor>
       <Id>55</Id> <!-- Rubber Suit / らはーこんしゃす / tunique de latex / gummianzug -->
-      <HPBonus>130</HPBonus>
+      <HPBonus>117</HPBonus>
     </ItemArmor>
     <ItemArmor>
       <Id>56</Id> <!-- Hempen Robe / あさのろーふ / robe de lin / hanfrobe -->
@@ -261,33 +261,37 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemArmor>
     <ItemArmor>
       <Id>58</Id> <!-- Wizard's Robe / ましゅつしのろーふ / robe denchanteur / zauberumhang -->
-      <HPBonus>24</HPBonus>
+      <HPBonus>23</HPBonus>
       <MPBonus>36</MPBonus>
     </ItemArmor>
     <ItemArmor>
       <Id>59</Id> <!-- Chameleon Robe / かめれおんろーふ / robe cameleon / mistelrobe -->
-      <HPBonus>32</HPBonus>
+      <HPBonus>31</HPBonus>
       <MPBonus>48</MPBonus>
     </ItemArmor>
     <ItemArmor>
       <Id>60</Id> <!-- White Robe / しろのろーふ / robe blanche / weisse robe -->
-      <HPBonus>40</HPBonus>
+      <HPBonus>38</HPBonus>
       <MPBonus>60</MPBonus>
     </ItemArmor>
     <ItemArmor>
       <Id>61</Id> <!-- Black Robe / くろのろーふ / robe noire / schwarze robe -->
-      <HPBonus>48</HPBonus>
+      <HPBonus>45</HPBonus>
       <MPBonus>60</MPBonus>
     </ItemArmor>
     <ItemArmor>
       <Id>62</Id> <!-- Luminous Robe / ひかりのろーふ / robe de lumiere / lichtrobe -->
-      <HPBonus>56</HPBonus>
+      <HPBonus>53</HPBonus>
       <MPBonus>72</MPBonus>
     </ItemArmor>
     <ItemArmor>
       <Id>63</Id> <!-- Lordly Robe / ろーふおふろーと / robe de monarque / furstenmantel -->
-      <HPBonus>64</HPBonus>
+      <HPBonus>60</HPBonus>
       <MPBonus>84</MPBonus>
+    </ItemArmor>
+    <ItemArmor>
+      <Id>53</Id>
+      <HPBonus>18</HPBonus>
     </ItemArmor>
   </Entries>
 </ItemArmorTable>

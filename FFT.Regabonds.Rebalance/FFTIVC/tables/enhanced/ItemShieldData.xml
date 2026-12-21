@@ -87,7 +87,8 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemShield>
     <ItemShield>
       <Id>15</Id> <!-- Escutcheon (item 143) -->
-      <PhysicalEvasion>65</PhysicalEvasion>
+      <PhysicalEvasion>50</PhysicalEvasion>
+      <MagicalEvasion>40</MagicalEvasion>
     </ItemShield>
   </Entries>
 </ItemShieldTable>

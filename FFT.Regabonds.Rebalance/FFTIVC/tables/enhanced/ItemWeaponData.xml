@@ -30,6 +30,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <Id>1</Id> <!-- Dagger -->
       <Power>3</Power>
       <Evasion>15</Evasion>
+      <OptionsAbilityId>22</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>2</Id> <!-- Mythril Knife -->
@@ -207,7 +208,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>37</Id> <!-- Chaos Blade -->
-      <Power>27</Power>
+      <Power>20</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>38</Id> <!-- Ashura -->

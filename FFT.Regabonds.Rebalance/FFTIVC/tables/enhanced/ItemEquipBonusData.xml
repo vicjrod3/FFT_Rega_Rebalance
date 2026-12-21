@@ -29,9 +29,10 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemEquipBonus>
     <ItemEquipBonus>
       <Id>2</Id>
-      <MABonus>1</MABonus>
-      <SpeedBonus>1</SpeedBonus>
+      <MABonus>0</MABonus>
+      <SpeedBonus>0</SpeedBonus>
       <InnateStatus>None</InnateStatus>
+      <StrongElements>Holy</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
       <Id>3</Id>
@@ -442,22 +443,28 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <ItemEquipBonus>
       <Id>80</Id>
       <BoostJP>false</BoostJP>
+      <SpeedBonus>1</SpeedBonus>
+      <ImmuneStatus>Disable, Immobilize</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
       <Id>81</Id>
-      <SpeedBonus>0</SpeedBonus>
+      <SpeedBonus>1</SpeedBonus>
+      <StartingStatus>Invisible</StartingStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
       <Id>82</Id>
       <ImmuneStatus>None</ImmuneStatus>
+      <StartingStatus>Protect</StartingStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
       <Id>83</Id>
       <InnateStatus>None</InnateStatus>
+      <HalveElements>Earth</HalveElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
       <Id>84</Id>
       <MABonus>0</MABonus>
+      <StartingStatus>Shell</StartingStatus>
     </ItemEquipBonus>
   </Entries>
 </ItemEquipBonusTable>

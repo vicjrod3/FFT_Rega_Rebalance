@@ -25,7 +25,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
   <Entries>
     <Item>
       <Id>1</Id> <!-- Dagger: +1 Speed (Regabond 2.4.6) -->
-      <EquipBonusId>79</EquipBonusId>
+      <EquipBonusId>0</EquipBonusId>
     </Item>
     <Item>
       <Id>9</Id> <!-- Air Knife -->
@@ -319,7 +319,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>137</Id> <!-- Diamond Shield / たいあしーると / bouclier de diamant / diamantschild -->
-      <EquipBonusId>40</EquipBonusId>
+      <EquipBonusId>83</EquipBonusId>
     </Item>
     <Item>
       <Id>140</Id> <!-- Genji Shield / けんしのたて / bouclier genji / genji-schild -->
@@ -359,7 +359,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>149</Id> <!-- Golden Helm / こーるとへるむ / casque dor / goldhelm -->
-      <EquipBonusId>72</EquipBonusId>
+      <EquipBonusId>53</EquipBonusId>
       <Price>1500</Price>
     </Item>
     <Item>
@@ -369,7 +369,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <Item>
       <Id>151</Id> <!-- Diamond Helm / たいあへるむ / armet de diamant / diamanthelm -->
       <RequiredLevel>25</RequiredLevel>
-      <EquipBonusId>40</EquipBonusId>
+      <EquipBonusId>82</EquipBonusId>
       <Price>5000</Price>
     </Item>
     <Item>
@@ -428,7 +428,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>163</Id> <!-- Headband / ねしりはちまき / bandeau torsade / stirnband -->
-      <EquipBonusId>15</EquipBonusId>
+      <EquipBonusId>9</EquipBonusId>
       <Price>2500</Price>
     </Item>
     <Item>
@@ -453,7 +453,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>168</Id> <!-- Thief's Cap / しーふのほうし / chapeau de voleur / diebesmutze -->
-      <EquipBonusId>20</EquipBonusId>
+      <EquipBonusId>80</EquipBonusId>
       <Price>12000</Price>
     </Item>
     <Item>
@@ -502,7 +502,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>178</Id> <!-- Golden Armor / こーるとあーまー / armure dor / goldrustung -->
-      <EquipBonusId>72</EquipBonusId>
+      <EquipBonusId>2</EquipBonusId>
       <Price>7000</Price>
     </Item>
     <Item>
@@ -522,7 +522,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <Item>
       <Id>182</Id> <!-- Crystal Mail / くりすたるめいる / cotte de cristal / kristallrustung -->
       <Price>26000</Price>
-      <EquipBonusId>78</EquipBonusId>
+      <EquipBonusId>84</EquipBonusId>
     </Item>
     <Item>
       <Id>183</Id> <!-- Genji Armor / けんしのよろい / armure genji / genji-rustung -->
@@ -578,7 +578,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>195</Id> <!-- Power Garb / ちからたすき / sangle de force / energiescharpe -->
-      <EquipBonusId>15</EquipBonusId>
+      <EquipBonusId>9</EquipBonusId>
       <Price>11000</Price>
     </Item>
     <Item>
@@ -588,7 +588,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>197</Id> <!-- Ninja Gear / しのひのころも / tenue de shinobi / ninja-anzug -->
-      <EquipBonusId>19</EquipBonusId>
+      <EquipBonusId>81</EquipBonusId>
     </Item>
     <Item>
       <Id>198</Id> <!-- Black Garb / くろしょうそく / tenue noire / dunkelanzug -->
