@@ -55,7 +55,12 @@ public class Mod : IMod
             return;
         }
         nint exeBase = Process.GetCurrentProcess().MainModule!.BaseAddress;
-        Action<string, bool> log = (m, warn) => logger.WriteLine(Tag + m, warn ? logger.ColorYellow : logger.TextColor);
+        Action<string, bool> log = (m, warn) =>
+        {
+            logger.WriteLine(Tag + m, warn ? logger.ColorYellow : logger.TextColor);
+            BattleLog.Write(m); // fallen units, crystals and warnings also go to the test log
+        };
+        try { BattleLog.Init(modDir, exeBase, log); } catch (Exception e) { log($"battle log off ({e.Message}).", true); }
         ExeImage exe;
         try { exe = new ExeImage(exeBase); }
         catch (Exception e) { log($"could not read the game's exe ({e.Message}) - battle code changes are off.", true); return; }

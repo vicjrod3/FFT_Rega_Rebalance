@@ -141,6 +141,7 @@ internal sealed unsafe class FallenHooks
                     _addItem(item, 1); returned++;
                 }
                 _log($"a fallen ally's {returned} equipped item(s) went back to the inventory.", false);
+                if (BattleLog.On) BattleLog.Write($"fallen gear: {BattleLog.Unit(u)} returned {returned} item(s)");
             }
         }
         catch (Exception e) { _log($"fallen gear: {e.Message}", true); }
@@ -168,6 +169,12 @@ internal sealed unsafe class FallenHooks
             uint h = (uint)(idx * 73 + IndexOf(p) * 151 + dead[0x29] * 31 + p[0x29] * 17 + bits.Count * 7);
             int first = (int)(h % (uint)bits.Count);
             int second = (first + 1 + (int)((h / 7) % (uint)(bits.Count - 1))) % bits.Count;
+            if (BattleLog.On)
+            {
+                string Ab((int Row, int Bit) x) => $"{_abilityOf!(_jobTable[_area[0x9E + x.Row] * 0x31], x.Bit) & 0xFFFF} (job {_area[0x9E + x.Row]})";
+                BattleLog.Write($"crystal: {BattleLog.Unit(dead)} picked up by {BattleLog.Unit(p)}: {bits.Count} abilities on offer, " +
+                                $"kept {Ab(bits[first])} and {Ab(bits[second])}");
+            }
             for (int k = 0; k < bits.Count; k++)
             {
                 if (k == first || k == second) continue;
@@ -209,6 +216,7 @@ internal sealed unsafe class FallenHooks
                 int room = JpCap - *(ushort*)(p + UJp + 2 * j);
                 int give = Math.Min(share, Math.Max(room, 0));
                 if (give > 0 && _addJp!(pi, give, team, j) != -1) moved += give; else give = 0;
+                if (give > 0 && BattleLog.On) BattleLog.Write($"crystal JP: job slot {j}: +{give} (share {share})");
                 spill += share - give;
             }
             if (spill > 0)

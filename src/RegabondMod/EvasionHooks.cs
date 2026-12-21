@@ -111,7 +111,8 @@ internal sealed unsafe class EvasionHooks
         byte* slot = (byte*)_accEv;
         int before = *slot;
         *slot = (byte)Math.Min(Cap, before + s);
-        if (_logged < LogLimit)
+        if (BattleLog.On) BattleLog.Write($"evasion: {(magic ? "magic" : "physical")} roll on {BattleLog.Unit(unit)}: items add {s}% (accessory {before}% -> {*slot}%)");
+        if (_logged < LogLimit && !BattleLog.On)
         {
             _logged++;
             var ids = new List<string>();

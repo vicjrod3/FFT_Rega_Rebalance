@@ -1,0 +1,75 @@
+using System.Text;
+
+namespace FFT.Regabonds.Rebalance;
+
+/// <summary>
+/// Test log (Victor, 2026-12-21): one line per battle event our hooks see, written to Logs/battle-YYYYMMDD-HHMM.txt
+/// in the mod folder. On while Logs/enable.txt exists (a plain file flag, not a Configure Mod option). Lines are
+/// buffered and written once a second by a background thread; a session's file stops at about 5 MB.
+/// Hooks only call <see cref="Write"/>; nothing here touches game memory.
+/// </summary>
+internal static unsafe class BattleLog
+{
+    private const long MaxBytes = 5L << 20;
+    private static readonly object Gate = new();
+    private static readonly StringBuilder Pending = new();
+    private static string? _path;
+    private static long _written;
+    private static nint _units; // the 21 battle units, 0x200 bytes each
+
+    public static bool On => _path != null;
+
+    public static void Init(string modDir, nint exeBase, Action<string, bool> log)
+    {
+        string dir = Path.Combine(modDir, "Logs");
+        if (!File.Exists(Path.Combine(dir, "enable.txt"))) return;
+        _path = Path.Combine(dir, $"battle-{DateTime.Now:yyyyMMdd-HHmm}.txt");
+        _units = exeBase + 0x1853CE0;
+        var t = new Thread(() => { while (true) { Thread.Sleep(1000); Flush(); } })
+        { IsBackground = true, Priority = ThreadPriority.BelowNormal, Name = "Regabond battle log" };
+        t.Start();
+        log($"battle log: writing {Path.GetRelativePath(modDir, _path)} (delete Logs\\enable.txt to stop).", false);
+        Write("session start");
+    }
+
+    public static void Write(string line)
+    {
+        if (_path == null) return;
+        lock (Gate)
+        {
+            if (_written + Pending.Length > MaxBytes) return;
+            Pending.Append(DateTime.Now.ToString("HH:mm:ss.fff")).Append(' ').Append(line).Append("\r\n");
+        }
+    }
+
+    /// <summary>"unit 3 (job 74 Lv43 PA7 MA12 Sp9 Br60 Fa65)" for a battle unit pointer.</summary>
+    public static string Unit(byte* u)
+    {
+        if (u == null) return "nobody";
+        long i = ((long)u - (long)_units) / 0x200;
+        string id = i >= 0 && i < 21 && ((long)u - (long)_units) % 0x200 == 0 ? $"unit {i}" : $"unit@{(long)u:X}";
+        return $"{id} (job {u[3]} Lv{u[0x29]} PA{u[0x3E]} MA{u[0x3F]} Sp{u[0x40]} Br{u[0x2B]} Fa{u[0x2D]})";
+    }
+
+    private static void Flush()
+    {
+        string text;
+        lock (Gate)
+        {
+            if (Pending.Length == 0 || _path == null) return;
+            text = Pending.ToString();
+            Pending.Clear();
+        }
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(_path)!);
+            byte[] bytes = Encoding.UTF8.GetBytes(text);
+            using (var f = new FileStream(_path, FileMode.Append, FileAccess.Write, FileShare.ReadWrite)) f.Write(bytes);
+            _written += bytes.Length;
+            if (_written >= MaxBytes)
+                using (var f = new FileStream(_path, FileMode.Append, FileAccess.Write, FileShare.ReadWrite))
+                    f.Write(Encoding.UTF8.GetBytes("--- 5 MB reached, logging stops for this session ---\r\n"));
+        }
+        catch { /* the log must never disturb the game */ }
+    }
+}

@@ -2,6 +2,20 @@
 
 Written down from Victor's description on 2026-12-19, so every later change can be checked against it.
 
+## Versions
+
+- **2.5.0** is the current build: the first battle-code hooks, the item review and the labeled descriptions.
+- Each big feature batch raises the minor number: 2.6 story/encounter scaling, 2.7 recruits and fallen uniques,
+  2.8 live description numbers. Fixes and tuning raise the patch number (2.5.1, 2.5.2, ...).
+- **3.0.0** is the full release, after the final options pass and a complete play-through test.
+- No GitHub release or pre-release until Victor asks.
+
+## Test log
+
+While `Logs/enable.txt` exists in the mod folder, each session writes `Logs/battle-YYYYMMDD-HHMM.txt`: one line per
+weapon hit, proc roll, target-Brave or Talk chance, evasion bonus, crystal and returned gear (about 5 MB at most).
+Delete `enable.txt` to turn it off.
+
 ## Pillars
 
 1. **Scaling story and random battles.** Story missions and random encounters scale with the party. They should also have
