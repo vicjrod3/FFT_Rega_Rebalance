@@ -41,20 +41,20 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </JobCommand>
     <JobCommand>
       <Id>14</Id> <!-- Steal -->
-      <ExtendAbilityIdFlagBits>ExtendedAbility8, ExtendedAbility7, ExtendedAbility6, ExtendedAbility5, ExtendedAbility4, ExtendedAbility3, ExtendedAbility2, ExtendedAbility1, ExtendedAbility9</ExtendAbilityIdFlagBits>
+      <ExtendAbilityIdFlagBits>ExtendedAbility9</ExtendAbilityIdFlagBits>
       <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
       <AbilityId9>299</AbilityId9>
     </JobCommand>
     <JobCommand>
       <Id>16</Id> <!-- Mystic Arts -->
-      <ExtendAbilityIdFlagBits>ExtendedAbility8, ExtendedAbility7, ExtendedAbility6, ExtendedAbility5, ExtendedAbility4, ExtendedAbility3, ExtendedAbility2, ExtendedAbility1, ExtendedAbility15, ExtendedAbility14, ExtendedAbility13, ExtendedAbility12, ExtendedAbility11, ExtendedAbility10, ExtendedAbility9</ExtendAbilityIdFlagBits>
+      <ExtendAbilityIdFlagBits>0</ExtendAbilityIdFlagBits>
       <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
       <AbilityId15>166</AbilityId15>
     </JobCommand>
     <JobCommand>
       <Id>17</Id> <!-- Geomancy / 風水術 / Géomancie / Feng Shui -->
       <ExtendAbilityIdFlagBits>0</ExtendAbilityIdFlagBits>
-      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
       <ReactionSupportMovementId5>460</ReactionSupportMovementId5>
     </JobCommand>
     <JobCommand>
@@ -102,7 +102,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </JobCommand>
     <JobCommand>
       <Id>27</Id> <!-- Mettle / ガッツ / Vaillance / Einsatz -->
-      <ExtendAbilityIdFlagBits>ExtendedAbility8, ExtendedAbility7, ExtendedAbility6, ExtendedAbility5, ExtendedAbility4, ExtendedAbility3, ExtendedAbility2, ExtendedAbility1, ExtendedAbility11, ExtendedAbility10, ExtendedAbility9</ExtendAbilityIdFlagBits>
+      <ExtendAbilityIdFlagBits>0</ExtendAbilityIdFlagBits>
       <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
       <AbilityId10>165</AbilityId10>
       <AbilityId11>166</AbilityId11>
@@ -116,7 +116,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </JobCommand>
     <JobCommand>
       <Id>33</Id> <!-- Holy Sword -->
-      <ExtendAbilityIdFlagBits>ExtendedAbility8, ExtendedAbility7, ExtendedAbility6, ExtendedAbility5, ExtendedAbility4, ExtendedAbility3, ExtendedAbility2, ExtendedAbility1</ExtendAbilityIdFlagBits>
+      <ExtendAbilityIdFlagBits>0</ExtendAbilityIdFlagBits>
       <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
       <AbilityId6>146</AbilityId6>
       <AbilityId7>149</AbilityId7>
@@ -125,7 +125,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </JobCommand>
     <JobCommand>
       <Id>34</Id> <!-- Holy Sword -->
-      <ExtendAbilityIdFlagBits>ExtendedAbility6, ExtendedAbility5, ExtendedAbility4, ExtendedAbility3, ExtendedAbility2, ExtendedAbility1</ExtendAbilityIdFlagBits>
+      <ExtendAbilityIdFlagBits>0</ExtendAbilityIdFlagBits>
       <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
       <AbilityId4>146</AbilityId4>
       <AbilityId5>149</AbilityId5>
@@ -134,7 +134,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </JobCommand>
     <JobCommand>
       <Id>37</Id> <!-- Aimed Shot -->
-      <ExtendAbilityIdFlagBits>ExtendedAbility5, ExtendedAbility4, ExtendedAbility3, ExtendedAbility2, ExtendedAbility1</ExtendAbilityIdFlagBits>
+      <ExtendAbilityIdFlagBits>0</ExtendAbilityIdFlagBits>
       <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
       <AbilityId4>149</AbilityId4>
       <AbilityId5>150</AbilityId5>
@@ -142,7 +142,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </JobCommand>
     <JobCommand>
       <Id>38</Id> <!-- Aimed Shot -->
-      <ExtendAbilityIdFlagBits>ExtendedAbility5, ExtendedAbility4, ExtendedAbility3, ExtendedAbility2, ExtendedAbility1</ExtendAbilityIdFlagBits>
+      <ExtendAbilityIdFlagBits>0</ExtendAbilityIdFlagBits>
       <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
       <AbilityId4>149</AbilityId4>
       <AbilityId5>150</AbilityId5>
@@ -156,7 +156,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </JobCommand>
     <JobCommand>
       <Id>40</Id> <!-- Holy Sword -->
-      <ExtendAbilityIdFlagBits>ExtendedAbility8, ExtendedAbility7, ExtendedAbility6, ExtendedAbility5, ExtendedAbility4, ExtendedAbility3, ExtendedAbility2, ExtendedAbility1</ExtendAbilityIdFlagBits>
+      <ExtendAbilityIdFlagBits>0</ExtendAbilityIdFlagBits>
       <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
       <AbilityId6>146</AbilityId6>
       <AbilityId7>149</AbilityId7>
@@ -165,7 +165,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </JobCommand>
     <JobCommand>
       <Id>41</Id> <!-- Limit -->
-      <ExtendAbilityIdFlagBits>ExtendedAbility8, ExtendedAbility7, ExtendedAbility6, ExtendedAbility5, ExtendedAbility4, ExtendedAbility3, ExtendedAbility2, ExtendedAbility1, ExtendedAbility9</ExtendAbilityIdFlagBits>
+      <ExtendAbilityIdFlagBits>ExtendedAbility8, ExtendedAbility7, ExtendedAbility6, ExtendedAbility5, ExtendedAbility4, ExtendedAbility3, ExtendedAbility2, ExtendedAbility1</ExtendAbilityIdFlagBits>
       <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
       <AbilityId9>146</AbilityId9>
       <ReactionSupportMovementId2>456</ReactionSupportMovementId2>
@@ -220,7 +220,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </JobCommand>
     <JobCommand>
       <Id>68</Id> <!-- Aimed Shot -->
-      <ExtendAbilityIdFlagBits>ExtendedAbility5, ExtendedAbility4, ExtendedAbility3, ExtendedAbility2, ExtendedAbility1</ExtendAbilityIdFlagBits>
+      <ExtendAbilityIdFlagBits>0</ExtendAbilityIdFlagBits>
       <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
       <AbilityId4>149</AbilityId4>
       <AbilityId5>150</AbilityId5>
