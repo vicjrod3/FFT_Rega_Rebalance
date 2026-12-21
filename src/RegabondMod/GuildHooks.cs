@@ -9,8 +9,7 @@ namespace FFT.Regabonds.Rebalance;
 /// research/guild_uniques.md.
 /// <para>The game rolls 15 candidates at level 1 when the Guild's list is made (0x2EFBE0). After it, each fresh
 /// candidate is raised to the average level of the party's five highest-level units: its stats grow level by level
-/// with the game's own rule (raw += raw / (job growth + level), the growth values the game already put on the
-/// candidate's menu unit) and its Squire JP gains <see cref="JpPerLevel"/> per level gained, unspent (no
+/// with the game's own rule (raw += raw / (job growth + level), the growth values from the game's job table) and its Squire JP gains <see cref="JpPerLevel"/> per level gained, unspent (no
 /// abilities are learned). The menu unit is then rebuilt with the game's routine so the list shows the new level.</para>
 /// <para>The fee is left alone for now: the menu shows its own price, which isn't drawn from the routine that
 /// charges it, so a changed fee wouldn't match what the player sees.</para>
@@ -21,17 +20,20 @@ internal sealed unsafe class GuildHooks
     private const int Candidates = 15, CandidateSize = 0x234, RosterCount = 0x36, RosterSize = 0x258, JpCap = 9999;
     // Record (roster / candidate) offsets.
     private const int RSlot = 0x01, RFlags = 0x04, RExp = 0x1C, RLevel = 0x1D, RRaw = 0x20, RJp = 0x80;
-    private const int UGrowth = 0x8A; // menu / battle unit: growth values for HP, MP, Speed, PA, MA (one byte, every 2)
+    private const int JobSize = 0x31, JGrowth = 0x0E; // job table: growth then multiplier for HP, MP, Speed, PA, MA
+    private const int RJob = 0x02;
 
     [Function(CallingConventions.Microsoft)] public delegate void BuildFn();
     [Function(CallingConventions.Microsoft)] public delegate void MenuUnitFn(nint record, int index);
 
     private const string BuildSig = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 54 41 55 41 56 41 57 48 83 EC 20 E8 ?? ?? ?? ?? 33 DB 44 8B F8 85 C0 0F 88 ?? ?? ?? ?? E8 ?? ?? ?? ?? 8B EB 4C 8D 2D ?? ?? ?? ?? 44 8B F3 48 8D 3D ?? ?? ?? ?? 44 8B E3 83 FD 08";
     private const string MenuUnitSig = "48 89 5C 24 18 55 56 57 41 56 41 57 48 81 EC 30 02 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 20 02 00 00 44 8A 41 01 48 8B E9 4C 63 F2 48 8B D1 48 8D 4C 24 20 C7 05 ?? ?? ?? ?? 01 00 00 00";
+    // Copies a job's data onto a battle unit; its first lea is the job table (0x31 bytes per job).
+    private const string JobSig = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 80 39 4A 48 8B EA 48 8D 15 ?? ?? ?? ?? 48 8B D9 73 0D 0F B6 01 4C 6B C0 31 41 8A 04 10";
     private const string RosterSig = "32 D2 4C 8D 0D ?? ?? ?? ?? 41 BB 36 00 00 00 88 91 23 01 00 00 4C 8B D1 44 8A C2 41 8B CB 41 80 B9 DF FE FF FF FF";
 
     private readonly Action<string, bool> _log;
-    private byte* _candidates, _roster;
+    private byte* _candidates, _roster, _jobs;
     private nint* _menuUnits;
     private MenuUnitFn? _menuUnit;
     private IHook<BuildFn>? _hook; private BuildFn? _fn;
@@ -39,8 +41,8 @@ internal sealed unsafe class GuildHooks
     public GuildHooks(ExeImage exe, IReloadedHooks hooks, nint exeBase, Action<string, bool> log)
     {
         _log = log;
-        nint build = exe.Find(BuildSig), menu = exe.Find(MenuUnitSig), roster = exe.Find(RosterSig);
-        if (build == 0 || menu == 0 || roster == 0) { log("Guild recruit routines not found - recruits stay level 1.", true); return; }
+        nint build = exe.Find(BuildSig), menu = exe.Find(MenuUnitSig), roster = exe.Find(RosterSig), jobs = exe.Find(JobSig);
+        if (build == 0 || menu == 0 || roster == 0 || jobs == 0) { log("Guild recruit routines not found - recruits stay level 1.", true); return; }
         try
         {
             nint candLea = build + 0x35, arrayStore = menu + 0x7C;
@@ -49,6 +51,7 @@ internal sealed unsafe class GuildHooks
             _candidates = (byte*)(candLea + 7 + exe.Int32At(candLea + 3));
             _menuUnits = (nint*)(exeBase + exe.Int32At(arrayStore + 4));
             _roster = (byte*)(roster + 9 + exe.Int32At(roster + 5)) - 0x122;
+            _jobs = (byte*)(jobs + 0x21 + exe.Int32At(jobs + 0x1D));
             _menuUnit = hooks.CreateWrapper<MenuUnitFn>((long)menu, out _);
             _hook = hooks.CreateHook(_fn = OnBuild, (long)build).Activate();
             log($"Guild recruits join at the party's top-{TopUnits} average level, +{JpPerLevel} Squire JP per level (hook at 0x{build - exeBase:X}).", false);
@@ -83,16 +86,16 @@ internal sealed unsafe class GuildHooks
             for (int i = 0; i < Candidates; i++)
             {
                 byte* rec = _candidates + i * CandidateSize;
-                byte* unit = (byte*)_menuUnits[i];
-                if (rec[RSlot] == 0xFF || rec[RLevel] != 1 || unit == null) continue; // empty, or already raised
+                if (rec[RSlot] == 0xFF || rec[RLevel] != 1) continue; // empty, or already raised
+                byte* job = _jobs + rec[RJob] * JobSize;
                 bool growthKnown = true;
-                for (int s = 0; s < 5; s++) if (unit[UGrowth + 2 * s] < 2) growthKnown = false;
-                if (!growthKnown) { _log($"Guild: candidate {i} has no growth values on its menu unit - left at level 1.", true); continue; }
+                for (int s = 0; s < 5; s++) if (job[JGrowth + 2 * s] < 2) growthKnown = false;
+                if (!growthKnown) { _log($"Guild: candidate {i} (job {rec[RJob]}) has no growth values - left at level 1.", true); continue; }
                 for (int s = 0; s < 5; s++)
                 {
                     byte* p = rec + RRaw + 3 * s;
                     uint raw = (uint)(p[0] | p[1] << 8 | p[2] << 16);
-                    int growth = unit[UGrowth + 2 * s];
+                    int growth = job[JGrowth + 2 * s];
                     for (int l = 1; l < level; l++) raw = Math.Min(0xFFFFFFu, raw + raw / (uint)(growth + l));
                     p[0] = (byte)raw; p[1] = (byte)(raw >> 8); p[2] = (byte)(raw >> 16);
                 }
