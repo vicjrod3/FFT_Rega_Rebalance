@@ -82,7 +82,7 @@ internal sealed unsafe class JpPool
 
     /// <summary>The first time a save with units is loaded: slot 22 must be 0 everywhere (or the marker says we
     /// checked before and the pool is ours).</summary>
-    private bool Enabled(bool inBattle = false)
+    private bool Enabled()
     {
         if (_checked) return _on;
         try
@@ -94,66 +94,35 @@ internal sealed unsafe class JpPool
                 return false;
             }
             if (File.Exists(_marker)) { _checked = _on = true; return true; }
-            // The check (and the one-time Shared JP migration) runs at the first JP award of a battle: then the
-            // roster and the battle units are the only live copies of each unit's JP (no menu units to write back).
-            if (!inBattle) return false;
-            int units = 0, migrated = 0; var odd = new List<string>();
+            int units = 0; var odd = new List<string>();
             for (int i = 0; i < RosterCount; i++)
             {
                 byte* r = _roster + i * RosterSize;
                 if (r[1] == 0xFF) continue;
                 units++;
-                string? m = MigrateSharedJp((ushort*)(r + RecordJp), $"roster {i}");
-                if (m == "") continue;
-                if (m != null) { migrated++; continue; }
-                odd.Add($"roster {i}: {*(ushort*)(r + RecordJp + 2 * PoolSlot)}");
-            }
-            for (int i = 0; i < 21; i++)
-            {
-                byte* u = _battleUnits + (i << 9);
-                if (u[1] == 0xFF || (u[0x1EE] & 0x30) != 0) continue;
-                MigrateSharedJp((ushort*)(u + BattleJp), $"battle unit {i} (roster {u[2]})");
+                ushort v = *(ushort*)(r + RecordJp + 2 * PoolSlot);
+                if (v != 0) odd.Add($"roster {i}: {v}");
             }
             if (units == 0) return false; // no save loaded yet: decide later
             _checked = true;
             if (odd.Count > 0)
             {
                 _on = false;
-                _log($"JP pool off: JP slot 22 is in use in this save in a way that isn't Shared JP's ({string.Join(", ", odd.Take(6))}). Those units were not changed.", true);
+                _log($"JP pool off: JP slot 22 is already in use in this save ({string.Join(", ", odd.Take(6))}). Nothing was changed.", true);
                 return false;
             }
-            File.WriteAllText(_marker, $"Regabond JP pool: checked {units} units on {DateTime.Now:yyyy-MM-dd HH:mm} ({migrated} moved over from Shared JP). Delete this file to re-run the check.\r\n");
+            File.WriteAllText(_marker, $"Regabond JP pool: slot 22 checked at 0 for {units} units on {DateTime.Now:yyyy-MM-dd HH:mm}. Delete this file to re-run the check.\r\n");
             _on = true;
-            _log($"JP pool on: {units} units checked, {migrated} moved over from Shared JP (saved only when you save in game).", false);
-            BattleLog.Write($"jp pool: check passed for {units} units, {migrated} migrated from Shared JP");
+            _log($"JP pool on: slot 22 is 0 for all {units} units.", false);
+            BattleLog.Write($"jp pool: check passed for {units} units");
         }
         catch (Exception e) { _checked = true; _on = false; _log($"JP pool off ({e.Message}).", true); }
         return _on;
     }
 
-    /// <summary>Shared JP's leftovers: its pool in slot 22 and the same number copied into the jobs' JP. Keeps the pool,
-    /// zeroes the job copies. Returns "" when slot 22 is 0, a note when migrated, null when slot 22 is used otherwise.</summary>
-    private string? MigrateSharedJp(ushort* jp, string who)
-    {
-        ushort pool = jp[PoolSlot];
-        if (pool == 0) return "";
-        int same = 0;
-        for (int s = 0; s < PoolSlot; s++) if (jp[s] == pool) same++;
-        if (same < 10) { _log($"JP pool: {who} has {pool} in slot 22 but only {same} job(s) match it - left alone.", true); return null; }
-        var before = new System.Text.StringBuilder();
-        for (int s = 0; s < PoolSlot; s++) before.Append(jp[s]).Append(s < PoolSlot - 1 ? "," : "");
-        for (int s = 0; s < PoolSlot; s++) if (jp[s] == pool) jp[s] = 0;
-        var after = new System.Text.StringBuilder();
-        for (int s = 0; s < PoolSlot; s++) after.Append(jp[s]).Append(s < PoolSlot - 1 ? "," : "");
-        string note = $"JP pool: {who} moved from Shared JP: pool {pool}; job JP before [{before}] after [{after}]";
-        _log(note, false);
-        BattleLog.Write(note);
-        return note;
-    }
-
     private int OnAddJp(int unitIndex, int amount, int team, int slot)
     {
-        if (NoSplit || amount <= 1 || slot == PoolSlot || !Enabled(true))
+        if (NoSplit || amount <= 1 || slot == PoolSlot || !Enabled())
             return _addHook!.OriginalFunction(unitIndex, amount, team, slot);
         int pool = amount * PoolPercent / 100;
         int r = _addHook!.OriginalFunction(unitIndex, amount - pool, team, slot);
