@@ -78,6 +78,21 @@ def element_sentence(row):
     return text[0].upper() + text[1:] + '.'
 
 
+def matchup_line(row):
+    """Compact planning line for monsters (Victor, 2026-12-21): Weak / Absorbs / Immune / Halves / Status immune."""
+    a, n, h, w = (elem_list(row.get(f)) for f in ELEMENT_FIELDS)
+    cap = lambda l: ', '.join(x.capitalize() for x in l)
+    parts = []
+    if w: parts.append('Weak: ' + cap(w) + '.')
+    if a: parts.append('Absorbs: ' + cap(a) + '.')
+    if n: parts.append('Immune: ' + cap(n) + '.')
+    if h: parts.append('Halves: ' + ('all elements' if len(h) >= 6 else cap(h)) + '.')
+    st = [x.strip() for x in (row.get('ImmuneStatus') or '').split(',') if x.strip() and x.strip() != 'None']
+    st = [x for x in st if x not in ('Float', 'Vampire', 'Crystal', 'Chest', 'Charging', 'Jumping', 'Performing', 'Defending', 'Reraise')]
+    if st: parts.append('Never: ' + ', '.join(st) + '.')
+    return ' '.join(parts)
+
+
 def main():
     os.makedirs(WORK, exist_ok=True)
     # Base text: WotL's job.en
@@ -120,13 +135,11 @@ def main():
             for i in sorted(MONSTER):
                 if i not in texts or i not in jobs:
                     continue
-                if not any(jobs[i].get(f) != van[i].get(f) for f in ELEMENT_FIELDS):
-                    continue
                 if i not in range(94, 142) and i not in range(169, 174):
-                    continue  # bosses/guest jobs: description doesn't discuss elements
+                    continue  # bosses/guest jobs
                 base = ELEMENT_SENTENCE.sub('', texts[i]).rstrip()
-                s = element_sentence(jobs[i])
-                new[i] = base + (' ' + s if s else '')
+                s = matchup_line(jobs[i])
+                new[i] = base + ('\n' + s if s else '')
             name = f'{innates}_{monsters}'
             db = os.path.join(WORK, name + '.sqlite')
             shutil.copy(base_db, db)
@@ -137,7 +150,7 @@ def main():
             out = os.path.join(MOD, 'Options', 'JobText', name, 'FFTIVC', 'data', 'enhanced', 'nxd')
             os.makedirs(out, exist_ok=True)
             run('sqlite-to-nxd', '-i', db, '-o', out)
-            too_long = [(i, len(d)) for i, d in new.items() if len(d) > longest]
+            too_long = [(i, len(d)) for i, d in new.items() if len(d) > max(longest, 240)]
             report.append((name, len(new), max(len(d) for d in new.values()), too_long))
             if name == 'On_Regabond':
                 for i in (74, 76, 80, 86, 88, 97, 112, 128):

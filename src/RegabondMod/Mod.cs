@@ -13,7 +13,8 @@ namespace FFT.Regabonds.Rebalance;
 public class Mod : IMod
 {
     private const string Tag = "[Regabond] ";
-    private WeaponHooks? _weaponHooks; // kept alive: the hooks call into it
+    private WeaponHooks? _weaponHooks;
+    private FallenHooks? _fallenHooks; // kept alive: the hooks call into it
 
     public void StartEx(IModLoaderV1 loaderApi, IModConfigV1 modConfig)
     {
@@ -57,6 +58,7 @@ public class Mod : IMod
         Action<string, bool> log = (m, warn) => logger.WriteLine(Tag + m, warn ? logger.ColorYellow : logger.TextColor);
         _weaponHooks = new WeaponHooks(scanner, hooks, exeBase, log);
         CrystalTimer.Install(scanner, exeBase, log);
+        _fallenHooks = new FallenHooks(scanner, hooks, exeBase, log);
     }
 
     public void Suspend() { }

@@ -31,3 +31,19 @@
 - The Multiplayer mod also hooks TurnCheck.
 - Our hooks chain with it, but its "revive after battle" rule would make our gear step pointless for revived units. We
   only act on units that will really be lost (presence 0x80/0xFF).
+
+## Built (2026-12-21, untested in game)
+
+All under "Battle code changes" (FallenHooks.cs):
+- **Gear:** when a fallen party member becomes a crystal or chest, its 7 equipment slots (+0x1A..+0x26) go back
+  to the bag via AddItem (0x2847F8). Skipped: empty ids, stacks already at 99, and ids above 0x104 (WotL items:
+  the base bag holds ids 1..0x104 only).
+- **2 skills:** a hook after the crystal builder (0x271EFC) trims the rolled ability list (0x11A6AC8, 19 jobs x 3
+  bytes) to 2, and clears the trimmed abilities from the two display bitmaps (0x11A6B0E, 0x11A6B61 + row x 0x40).
+  The two kept are picked from the units' bytes, not the RNG. Applies to every crystal.
+- **JP:** on "acquire abilities" from a fallen *party member's* crystal (unit index at 0x11A6B0A), 60% of each job's
+  total JP (+0x11E) goes to the picker's same job through the game's AddJp (0x283664: caps 9,999, updates job level
+  and unlocks). JP for locked jobs, and past the cap, goes to the picker's current job. There is no "generic" JP
+  pool in the game; Victor's Shared JP mod isn't read (no API), so the current job is the fallback.
+- Victor (4:31 PM): JP per matching job, overflow to "generic" JP; uniques return through the Guild list with a
+  big price multiplier.
