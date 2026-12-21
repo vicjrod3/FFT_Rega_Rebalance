@@ -95,7 +95,7 @@ def weapon_text(old, cat, w, opts, ability_names):
     if f == 3:
         dmg = 'level (no stats)'
     elif f == 4:
-        dmg = 'MA and Faith (casts magick)'
+        dmg = 'WP and Faith (caster and target)'  # magic guns: WP x a random Fire/Ice/Bolt tier's power
     elif f == 7:
         dmg = 'MA (heals the target)'
     elif f in (45, 47, 48):
@@ -173,6 +173,7 @@ def spell_line(a):
         bits.append(label('Status') + (f"{x}% + 5 x PA (max 80%)" if x > 0 else "19%"))
     if not bits and f in FALLBACK:
         t = FALLBACK[f]
+        t = t.replace('{BRAVE_PMS}', brave_pms(a.get('X'), a.get('Y')))
         bits.append(t.replace('{X}', str(a.get('X', ''))).replace('{Y}', str(a.get('Y', ''))))
     return '  '.join(bits) or None
 
@@ -180,16 +181,25 @@ def spell_line(a):
 # Formulas whose name lists no stat (Victor: every description names what it scales with or how it hits).
 FALLBACK = {
     1: label('Scaling') + 'PA (or the weapon)',
-    28: label('Hit') + '{X}% (fixed)', 29: label('Hit') + '{X}% (fixed)',
-    34: label('Hit') + 'always', 56: label('Hit') + 'always', 90: label('Hit') + 'always',
-    54: label('Scaling') + 'fixed (+{Y} PA)', 57: label('Scaling') + 'fixed (+{Y} Speed)', 58: label('Scaling') + 'fixed (+{Y} Brave)',
-    59: label('Scaling') + 'fixed', 92: label('Scaling') + 'fixed', 87: label('Scaling') + 'fixed (+1 level)',
-    93: label('Hit') + 'always',
+    28: label('Hit') + '{X}%', 29: label('Hit') + '{X}%',
+    34: label('Hit') + '100%', 56: label('Hit') + '100%', 90: label('Hit') + '100%',
+    # Buffs that add a set amount scale with nothing: they say what they grant (Victor, 2026-12-21).
+    54: label('Grants') + 'PA +{Y}', 57: label('Grants') + 'Speed +{Y}', 58: label('Grants') + 'Brave +{Y}',
+    59: label('Grants') + '{BRAVE_PMS}', 92: label('Grants') + '{BRAVE_PMS}', 87: label('Grants') + 'Level +1',
+    93: label('Grants') + 'an immediate turn',
     71: label('Scaling') + "target's HP ({Y}%)", 91: label('Scaling') + "target's max HP ({Y}%)",
     101: label('Scaling') + 'PA and WP, absorbs HP', 102: label('Scaling') + 'PA and WP',
     103: label('Hit') + "MA vs target's MA", 104: label('Scaling') + 'PA and WP',
     105: label('Scaling') + "caster's HP", 106: label('Scaling') + 'equipped weapon',
 }
+
+
+def brave_pms(x, y):
+    """Shout-style buffs: Brave +X and PA/MA/Speed +Y, leaving out a part that is 0."""
+    out = []
+    if int(x or 0): out.append(f'Brave +{x}')
+    if int(y or 0): out.append(f'PA, MA and Speed +{y}')
+    return ', '.join(out) or 'nothing'
 
 
 # Old unlabeled ability sentences -> the labeled vocabulary (None: already said by the Scaling/Hit line).
@@ -208,9 +218,7 @@ SENTENCE_LABELS = [
 
 
 # Lines for abilities with no formula of their own (the battle-code hooks).
-EXTRA = {472: [label('Scaling') + 'PA and Brave (bare hands)'],  # Brawler; fists hit PA x (2 + Brave/20)
-         # Live-number probe, step 2 (src/RegabondMod/TextProbe.cs looks for "~###"): Cure and Fire only.
-         1: [label('HP') + '~###'], 16: [label('Damage') + '~###']}
+EXTRA = {472: [label('Scaling') + 'PA and Brave (bare hands)']}  # Brawler; fists hit PA x (2 + Brave/20)
 
 
 def ability_parts(desc):

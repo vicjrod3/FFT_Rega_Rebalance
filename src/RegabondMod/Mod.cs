@@ -63,8 +63,8 @@ public class Mod : IMod
         try { EvasionHooks.Install(exe, hooks, exeBase, Path.Combine(modDir, "ItemEvasion.txt"), log, _keep); } catch (Exception e) { log($"item evasion failed: {e.Message}", true); }
         try { CrystalTimer.Install(exe, exeBase, log); } catch (Exception e) { log($"crystal timer failed: {e.Message}", true); }
         try { _fallenHooks = new FallenHooks(exe, hooks, exeBase, log); } catch (Exception e) { log($"fallen units failed: {e.Message}", true); }
-        log("text probe starts; it logs at 1, 3 and 6 minutes after launch.", false);
-        TextProbe.Start(log);
+        // Text probe step 2 finished (2026-12-21 test): menu text is rebuilt every few seconds, so live numbers will come
+        // from hooking the text lookup instead of rewriting memory. TextProbe.Start(log) stays available for later probes.
     }
 
     public void Suspend() { }
