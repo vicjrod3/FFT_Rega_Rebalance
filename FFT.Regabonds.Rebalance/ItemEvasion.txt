@@ -1,0 +1,69 @@
+# Evasion from equipped items (Regabond battle code; needs "Battle code changes" on).
+# One line per item: <item id> <physical evasion %> <magical evasion %>  # name
+# Added to the accessory evasion slot, so it follows a mantle's rules (facing, Don't Act/Sleep etc. remove it).
+# Bonuses from all equipped items add up; the slot is capped at 80%. All zero until the item review sets values.
+# Shields, mantles and weapons already have evasion in the game tables (ItemShieldData, ItemAccessoryData, ItemWeaponData).
+144 0 0  # Leather Helm
+145 0 0  # Bronze Helm
+146 0 0  # Iron Helm
+147 0 0  # Barbut
+148 0 0  # Mythril Helm
+149 0 0  # Golden Helm
+150 0 0  # Close Helmet
+151 0 0  # Diamond Helm
+152 0 0  # Platinum Helm
+153 0 0  # Circlet
+154 0 0  # Crystal Helm
+155 0 0  # Genji Helm
+156 0 0  # Grand Helm
+157 0 0  # Leather Cap
+158 0 0  # Plumed Hat
+159 0 0  # Red Hood
+160 0 0  # Headgear
+161 0 0  # Wizard's Hat
+162 0 0  # Green Beret
+163 0 0  # Headband
+164 0 0  # Celebrant's Miter
+165 0 0  # Black Cowl
+166 0 0  # Gold Hairpin
+167 0 0  # Lambent Hat
+168 0 0  # Thief's Cap
+169 0 0  # Hairband
+170 0 0  # Barrette
+171 0 0  # Ribbon
+172 0 0  # Leather Armor
+173 0 0  # Linen Cuirass
+174 0 0  # Bronze Armor
+175 0 0  # Chainmail
+176 0 0  # Mythril Armor
+177 0 0  # Plate Mail
+178 0 0  # Golden Armor
+179 0 0  # Diamond Armor
+180 0 0  # Platinum Armor
+181 0 0  # Carabineer Mail
+182 0 0  # Crystal Mail
+183 0 0  # Genji Armor
+184 0 0  # Mirror Mail
+185 0 0  # Maximillian
+186 0 0  # Clothing
+187 0 0  # Leather Clothing
+188 0 0  # Leather Plate
+189 0 0  # Ringmail
+190 0 0  # Mythril Vest
+191 0 0  # Adamant Vest
+192 0 0  # Wizard Clothing
+193 0 0  # Brigandine
+194 0 0  # Jujitsu Gi
+195 0 0  # Power Garb
+196 0 0  # Gaia Gear
+197 0 0  # Ninja Gear
+198 0 0  # Black Garb
+199 0 0  # Rubber Suit
+200 0 0  # Hempen Robe
+201 0 0  # Silken Robe
+202 0 0  # Wizard's Robe
+203 0 0  # Chameleon Robe
+204 0 0  # White Robe
+205 0 0  # Black Robe
+206 0 0  # Luminous Robe
+207 0 0  # Lordly Robe

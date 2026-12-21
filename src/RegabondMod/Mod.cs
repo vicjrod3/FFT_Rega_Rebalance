@@ -14,6 +14,7 @@ public class Mod : IMod
 {
     private const string Tag = "[Regabond] ";
     private WeaponHooks? _weaponHooks;
+    private readonly List<object> _keep = new();
     private FallenHooks? _fallenHooks; // kept alive: the hooks call into it
 
     public void StartEx(IModLoaderV1 loaderApi, IModConfigV1 modConfig)
@@ -59,6 +60,7 @@ public class Mod : IMod
         try { exe = new ExeImage(exeBase); }
         catch (Exception e) { log($"could not read the game's exe ({e.Message}) - battle code changes are off.", true); return; }
         try { _weaponHooks = new WeaponHooks(exe, hooks, exeBase, log); } catch (Exception e) { log($"weapon hooks failed: {e.Message}", true); }
+        try { EvasionHooks.Install(exe, hooks, exeBase, Path.Combine(modDir, "ItemEvasion.txt"), log, _keep); } catch (Exception e) { log($"item evasion failed: {e.Message}", true); }
         try { CrystalTimer.Install(exe, exeBase, log); } catch (Exception e) { log($"crystal timer failed: {e.Message}", true); }
         try { _fallenHooks = new FallenHooks(exe, hooks, exeBase, log); } catch (Exception e) { log($"fallen units failed: {e.Message}", true); }
         log("text probe starts; it logs at 1, 3 and 6 minutes after launch.", false);

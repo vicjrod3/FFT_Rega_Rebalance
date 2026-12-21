@@ -249,7 +249,7 @@ Summary:
 | Kiku-ichimonji | — | 5 (15) |
 | Masamune | — | 5 (15) |
 | Chirijiraden | 22 (25) | 5 (15) |
-| Battle Axe | 4 (9) | — |
+| Battle Axe | 3 (9) | — |
 | Giant's Axe | 6 (12) | — |
 | Slasher | 8 (16) | — |
 | Rod | 2 (3) | 5 (20) |
@@ -1073,7 +1073,9 @@ Damage is roughly power × MA, so Times1_3 is about +30% magic damage.
   - Guns deal WP × (3 + level/5): Romandan Pistol 5, Mythril Gun 6, Stoneshooter 7, about 6 hits at every level.
   - Axes roll 75–100% of PA, flails 50–100%.
   - Axes cast Ashura and flails cast Rush on **50%** of hits (vanilla 19%; Victor, 2026-12-21). WP retuned for that,
-    about 6 hits counting half a proc per swing: axes 4/6/8 (no PA bonus since 2.4.6), flails 7/9/10, Scorpion Tail 10.
+    about 6 hits counting half a proc per swing: axes 3/6/8 (no PA bonus since 2.4.6), flails 7/9/10, Scorpion Tail 10. Scorpion Tail poisons on 50% of hits instead of casting Rush (Victor).
+  - Item evasion: ItemEvasion.txt (mod folder) can give any item physical/magical evasion (armor and helms have no
+    evasion field in the tables). All 0 for now; research/evasion_code.md.
   - Fallen units: crystals after 4 turns; gear back to the inventory; a fallen ally's crystal teaches 2 abilities
     and passes on 60% of its JP per job (enemy crystals stay vanilla).
   - Geomancy status chance = min(80%, X + 5 × PA).

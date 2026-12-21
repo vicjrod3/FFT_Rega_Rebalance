@@ -1,0 +1,123 @@
+using Reloaded.Hooks.Definitions;
+using Reloaded.Hooks.Definitions.X64;
+using IReloadedHooks = Reloaded.Hooks.ReloadedII.Interfaces.IReloadedHooks;
+
+namespace FFT.Regabonds.Rebalance;
+
+/// <summary>
+/// Evasion from any equipped item (Victor, 2026-12-21: armor and helms can't grant evasion in the tables).
+/// The game gathers the defender's evasion into one-byte slots before each hit roll (research/evasion_code.md):
+/// class, accessory, right hand, left hand. Physical evasion is gathered by 0x3055F0, magical by 0x306D70; both then
+/// call 0x305700. This adds the item bonuses from ItemEvasion.txt (per item id: physical, magical) to the accessory
+/// slot, so they follow the mantle's rules (facing, statuses that remove evasion). The slot is capped at
+/// <see cref="Cap"/>.
+/// </summary>
+internal sealed unsafe class EvasionHooks
+{
+    public const int Cap = 80;
+    private const string PhysSig = "40 53 48 83 EC 20 4C 8B 1D ?? ?? ?? ?? 33 DB 41 F6 83 97 00 00 00 40 74 10 49 8B CB E8 ?? ?? ?? ?? 85 C0 8D 4B 01 0F 44 D9";
+    private const string MagicSig = "40 53 48 83 EC 20 4C 8B 1D ?? ?? ?? ?? 33 DB C6 05 ?? ?? ?? ?? 64 89 1D ?? ?? ?? ?? 41 F6 43 06 20 75 69 41 0F B7 4B 1E";
+    private const string AfterSig = "48 83 EC 28 4C 8B 15 ?? ?? ?? ?? 49 8B CA E8 ?? ?? ?? ?? 85 C0 75 20 41 F6 82 97 00 00 00 10 74 16 48 8B 05";
+
+    [Function(CallingConventions.Microsoft)] public delegate void VoidFn();
+    [Function(CallingConventions.Microsoft)] public delegate int IntFn();
+
+    private readonly Dictionary<ushort, (int phys, int magic)> _bonus;
+    private readonly ExeImage _exe;
+    private IHook<VoidFn>? _physHook, _afterHook;
+    private IHook<IntFn>? _magicHook;
+    private VoidFn? _physFn, _afterFn;
+    private IntFn? _magicFn;
+    private nint _defender, _attacker, _accEv;
+    private bool _magic;
+
+    public static void Install(ExeImage exe, IReloadedHooks hooks, nint baseAddress, string table, Action<string, bool> log, List<object> keep)
+    {
+        var bonus = Load(table, log);
+        nint p = exe.Find(PhysSig), m = exe.Find(MagicSig), a = exe.Find(AfterSig);
+        if (p == 0 || m == 0 || a == 0 || exe.ByteAt(m + 0x8C) != 0x48 || exe.ByteAt(m + 0x8D) != 0x8B || exe.ByteAt(m + 0x8E) != 0x05)
+        {
+            log("evasion code not found - armor/helm evasion bonuses are off.", true);
+            return;
+        }
+        if (bonus.Count == 0)
+        {
+            log($"item evasion: code found (0x{p - baseAddress:X}, 0x{m - baseAddress:X}); no bonuses set in ItemEvasion.txt, so nothing is hooked.", false);
+            return;
+        }
+        var h = new EvasionHooks(exe, bonus);
+        h._defender = h.Rel(p + 13, p + 9);
+        h._accEv = h.Rel(p + 0x31, p + 0x2C);
+        h._attacker = h.Rel(m + 0x93, m + 0x8F);
+        h._physHook = hooks.CreateHook<VoidFn>(h._physFn = h.OnPhys, (long)p).Activate();
+        h._magicHook = hooks.CreateHook<IntFn>(h._magicFn = h.OnMagic, (long)m).Activate();
+        h._afterHook = hooks.CreateHook<VoidFn>(h._afterFn = h.OnAfter, (long)a).Activate();
+        keep.Add(h);
+        log($"item evasion: {bonus.Count} items give evasion (cap {Cap}%).", false);
+    }
+
+    private EvasionHooks(ExeImage exe, Dictionary<ushort, (int, int)> bonus) { _exe = exe; _bonus = bonus; }
+    private nint Rel(nint insnEnd, nint dispAt) => insnEnd + _exe.Int32At(dispAt);
+
+    private static Dictionary<ushort, (int, int)> Load(string path, Action<string, bool> log)
+    {
+        var d = new Dictionary<ushort, (int, int)>();
+        if (!File.Exists(path)) return d;
+        foreach (string raw in File.ReadAllLines(path))
+        {
+            string line = raw.Split('#')[0].Trim();
+            if (line.Length == 0) continue;
+            string[] t = line.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+            if (t.Length < 3 || !ushort.TryParse(t[0], out ushort id) || !int.TryParse(t[1], out int pe) || !int.TryParse(t[2], out int me))
+            { log($"ItemEvasion.txt: skipped '{raw}'.", true); continue; }
+            if (pe != 0 || me != 0) d[id] = (Math.Clamp(pe, 0, Cap), Math.Clamp(me, 0, Cap));
+        }
+        return d;
+    }
+
+    private int Sum(byte* unit, bool magic)
+    {
+        int s = 0;
+        for (int slot = 0; slot < 7; slot++)
+        {
+            ushort id = *(ushort*)(unit + 0x1A + 2 * slot);
+            if (_bonus.TryGetValue(id, out var b)) s += magic ? b.magic : b.phys;
+        }
+        return s;
+    }
+
+    private void Add(byte* unit, bool magic)
+    {
+        int s = Sum(unit, magic);
+        if (s == 0) return;
+        byte* slot = (byte*)_accEv;
+        *slot = (byte)Math.Min(Cap, *slot + s);
+    }
+
+    // Physical: the callers clear the slots afterwards when the attack can't be evaded, so adding here is safe.
+    private void OnPhys()
+    {
+        _physHook!.OriginalFunction();
+        byte* d = *(byte**)_defender;
+        if (d != null && (d[6] & 0x20) == 0) Add(d, false);
+    }
+
+    private int OnMagic()
+    {
+        _magic = true;
+        try { return _magicHook!.OriginalFunction(); }
+        finally { _magic = false; }
+    }
+
+    // Magical: added once the gather (and its "can't evade" clear) is done, before the defender's status checks.
+    private void OnAfter()
+    {
+        if (_magic)
+        {
+            _magic = false;
+            byte* d = *(byte**)_defender, at = *(byte**)_attacker;
+            if (d != null && (d[6] & 0x20) == 0 && (at == null || (at[0x63] & 0x10) == 0)) Add(d, true);
+        }
+        _afterHook!.OriginalFunction();
+    }
+}
