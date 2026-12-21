@@ -49,7 +49,7 @@ public static class OptionFiles
     /// <summary>Romandan Pistol, Mythril Gun, Stoneshooter: WP for the game's WP x WP.</summary>
     private static readonly (int Id, int Wp)[] GunWpWithoutHook = { (71, 5), (72, 5), (73, 12) };
     /// <summary>Battle Axe, Giant's Axe, Slasher, Iron Flail, Flail of Flame, Morning Star: WP for the game's 1..PA roll.</summary>
-    private static readonly (int Id, int Wp)[] AxeFlailWpWithoutHook = { (48, 8), (49, 9), (50, 12), (67, 8), (68, 10), (69, 14) };
+    private static readonly (int Id, int Wp)[] AxeFlailWpWithoutHook = { (48, 8), (49, 9), (50, 12), (67, 8), (68, 10), (69, 14), (70, 8) };
 
     public static List<string> Apply(string modDir, Config config)
     {
