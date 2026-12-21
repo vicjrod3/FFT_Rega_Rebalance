@@ -65,7 +65,9 @@ public class Mod : IMod
         try { _fallenHooks = new FallenHooks(exe, hooks, exeBase, log); } catch (Exception e) { log($"fallen units failed: {e.Message}", true); }
         // Text probe step 2 finished (2026-12-21 test): menu text is rebuilt every few seconds, so live numbers will come
         // from hooking the text lookup instead of rewriting memory. TextProbe.Start(log) stays available for later probes.
-        try { TextLookupProbe.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"text lookup probe failed: {e.Message}", true); }
+        // TextLookupProbe (2026-12-21 test) is off: hooking the text row lookup blanked UI text (title menu, battle
+        // panels), likely because callers of that routine rely on registers a managed hook does not keep. Its log did
+        // show the UI's template tags (<num=lnum0>, <if(...)>, <string=lstr0>) and that table 19 is the UI text.
     }
 
     public void Suspend() { }
