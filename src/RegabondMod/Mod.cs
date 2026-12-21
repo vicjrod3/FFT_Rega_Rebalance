@@ -59,6 +59,7 @@ public class Mod : IMod
         _weaponHooks = new WeaponHooks(scanner, hooks, exeBase, log);
         CrystalTimer.Install(scanner, exeBase, log);
         _fallenHooks = new FallenHooks(scanner, hooks, exeBase, log);
+        TextProbe.Start(log);
     }
 
     public void Suspend() { }
