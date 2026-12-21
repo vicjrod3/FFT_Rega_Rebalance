@@ -13,3 +13,6 @@ FFT.Regabonds.Rebalance/*.deps.json
 FFT.Regabonds.Rebalance/*.pdb
 src/**/bin/
 src/**/obj/
+
+# test logs written by the mod
+FFT.Regabonds.Rebalance/Logs/battle-*.txt
