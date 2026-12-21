@@ -200,8 +200,8 @@ Written down from Victor's description on 2026-12-19, so every later change can 
   Immune, Absorbs/Nullifies/Halves/Weak/Boosts, Cures, Scaling, Range. Abilities: Scaling, Hit, Status, Inflicts,
   Target, Caster, Damage, Cures. Vocabulary lives in tools/item_text_pass.py (LABELS) and tools/gen_formula_text.py
   (SENTENCE_LABELS); both passes are idempotent.
-- **Fists** (Victor, 2026-12-21): bare hands hit PA x (2 + Brave/20) (YA in the XA hook), not PA x PA x Brave/100.
-  PA 11 at Brave 70: 55 (was 77); with Martial Arts 82, with Attack Boost too 110. Brawler text says so.
+- **Fists** (Victor, 2026-12-21): bare hands hit PA x (Brave + 40) / 30 (XA = PA x (Brave+40)/60, YA = 2), not PA x PA x Brave/100. Average Lv50 Monk with Martial Arts: 5-6 hits.
+  PA 13 Brave 95: 58, with Martial Arts 86 (was 78/114). Brawler text says so.
 - **Menu evasion**: the stat routine that stores a unit's evasion (+0x48 accessory physical, +0x4C magical) is hooked
   too, so the equip/status menus show the ItemEvasion.txt bonuses. Battle rolls read item records (the gather hook).
 - **Live-number probe, step 2**: Cure and Fire show "~###"; TextProbe logs every copy of it for 15 minutes.
