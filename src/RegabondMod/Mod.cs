@@ -17,6 +17,7 @@ public class Mod : IMod
     private readonly List<object> _keep = new();
     private FallenHooks? _fallenHooks;
     private GuildHooks? _guildHooks; // kept alive: the hooks call into it
+    private JpPool? _jpPool; // kept alive: the hooks call into it
 
     public void StartEx(IModLoaderV1 loaderApi, IModConfigV1 modConfig)
     {
@@ -70,6 +71,9 @@ public class Mod : IMod
         try { CrystalTimer.Install(exe, exeBase, log); } catch (Exception e) { log($"crystal timer failed: {e.Message}", true); }
         try { _fallenHooks = new FallenHooks(exe, hooks, exeBase, log); } catch (Exception e) { log($"fallen units failed: {e.Message}", true); }
         try { _guildHooks = new GuildHooks(exe, hooks, exeBase, log); } catch (Exception e) { log($"Guild recruits failed: {e.Message}", true); }
+        bool sharedJp = false;
+        try { sharedJp = loader.GetActiveMods().Any(m => m.Generic.ModId.Equals("fftivc.mechanics.sharedjp", StringComparison.OrdinalIgnoreCase)); } catch { }
+        try { _jpPool = new JpPool(exe, hooks, exeBase, modDir, sharedJp, log); } catch (Exception e) { log($"JP pool failed: {e.Message}", true); }
         // Text probe step 2 finished (2026-12-21 test): menu text is rebuilt every few seconds, so live numbers will come
         // from hooking the text lookup instead of rewriting memory. TextProbe.Start(log) stays available for later probes.
         // TextLookupProbe (2026-12-21 test) is off: hooking the text row lookup blanked UI text (title menu, battle

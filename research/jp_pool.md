@@ -69,3 +69,21 @@ setting.
 - **Spending:** medium–high effort. It depends on finding the purchase routine. Risk is moderate: a mistake there
   could let abilities be bought for free or block purchases. Test with a fresh save copy.
 - **Display:** low effort for the log; high for a real in-menu number.
+
+## Purchase routine (found later the same day) and the 2.8.0 build
+
+- **Buy** (0x2B9AD0: ability, job): reads the cost (0x2CC0AC, ability data +0x40), then subtracts it from the selected
+  menu unit's current JP (+0xCA + slot × 2; the selected unit index is at 0x1811428).
+- **Affordability:** the two learn-list builders (0x2867BC: unit, job, …; 0x28A474: …, unit, job, …) read the job's
+  JP once and grey out what it can't pay for.
+- **Menu JP number:** a UI callback (0x2B8FA8) returns the job's current JP.
+- **Menu unit layout:** current JP at +0xCA and total at +0xF8, 23 words each (slot 22 = +0xF6 / +0x124). The
+  record ↔ menu ↔ battle copies all move 23 words (0x2E bytes), so slot 22 travels with the unit.
+
+**Built (JpPool.cs):**
+- AddJp split 75/25.
+- The purchase hook draws any shortfall from the pool.
+- Both list builders run with the pool temporarily added to every job's JP of that unit, then the exact values are
+  put back.
+- The menu's JP number shows job JP + pool.
+- Safety: a marker file after the first loaded save shows slot 22 = 0 for every unit; off while Shared JP is loaded.
