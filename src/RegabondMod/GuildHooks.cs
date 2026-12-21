@@ -17,6 +17,8 @@ namespace FFT.Regabonds.Rebalance;
 internal sealed unsafe class GuildHooks
 {
     public const int JpPerLevel = 20, TopUnits = 5;
+    public const int LevelSpreadPercent = 10, JpSpreadPercent = 25; // each recruit: level and bonus JP vary by up to this much
+    private readonly Random _rng = new();
     private const int Candidates = 15, CandidateSize = 0x234, RosterCount = 0x36, RosterSize = 0x258, JpCap = 9999;
     // Record (roster / candidate) offsets.
     private const int RSlot = 0x01, RFlags = 0x04, RExp = 0x1C, RLevel = 0x1D, RRaw = 0x20, RJp = 0x80;
@@ -80,13 +82,17 @@ internal sealed unsafe class GuildHooks
         _hook!.OriginalFunction();
         try
         {
-            int level = PartyLevel();
-            if (level <= 1) return;
+            int party = PartyLevel();
+            if (party <= 1) return;
+            int low = 99, high = 0;
             int raised = 0;
             for (int i = 0; i < Candidates; i++)
             {
                 byte* rec = _candidates + i * CandidateSize;
                 if (rec[RSlot] == 0xFF || rec[RLevel] != 1) continue; // empty, or already raised
+                int spread = Math.Max(1, party * LevelSpreadPercent / 100);
+                int level = Math.Clamp(party + _rng.Next(-spread, spread + 1), 2, 99);
+                low = Math.Min(low, level); high = Math.Max(high, level);
                 byte* job = _jobs + rec[RJob] * JobSize;
                 bool growthKnown = true;
                 for (int s = 0; s < 5; s++) if (job[JGrowth + 2 * s] < 2) growthKnown = false;
@@ -104,15 +110,16 @@ internal sealed unsafe class GuildHooks
                 if ((rec[RFlags] & 0xC0) != 0) // humans (monsters have no Squire JP)
                 {
                     ushort* jp = (ushort*)(rec + RJp);
-                    *jp = (ushort)Math.Min(JpCap, *jp + JpPerLevel * (level - 1));
+                    int bonus = JpPerLevel * (level - 1) * (100 + _rng.Next(-JpSpreadPercent, JpSpreadPercent + 1)) / 100;
+                    *jp = (ushort)Math.Min(JpCap, *jp + bonus);
                 }
                 _menuUnit!((nint)rec, i);
                 raised++;
             }
             if (raised > 0)
             {
-                _log($"Guild: {raised} recruit(s) raised to level {level} (party top-{TopUnits} average).", false);
-                BattleLog.Write($"guild: {raised} recruits raised to level {level}");
+                _log($"Guild: {raised} recruit(s) raised to levels {low}-{high} (party top-{TopUnits} average {party}).", false);
+                BattleLog.Write($"guild: {raised} recruits raised to levels {low}-{high} (average {party})");
             }
         }
         catch (Exception e) { _log($"Guild recruits: {e.Message}", true); }
