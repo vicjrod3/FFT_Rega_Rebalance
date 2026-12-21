@@ -65,6 +65,7 @@ public class Mod : IMod
         try { _fallenHooks = new FallenHooks(exe, hooks, exeBase, log); } catch (Exception e) { log($"fallen units failed: {e.Message}", true); }
         // Text probe step 2 finished (2026-12-21 test): menu text is rebuilt every few seconds, so live numbers will come
         // from hooking the text lookup instead of rewriting memory. TextProbe.Start(log) stays available for later probes.
+        try { TextLookupProbe.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"text lookup probe failed: {e.Message}", true); }
     }
 
     public void Suspend() { }

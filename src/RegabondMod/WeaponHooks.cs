@@ -23,8 +23,12 @@ namespace FFT.Regabonds.Rebalance;
 /// </summary>
 internal sealed unsafe class WeaponHooks
 {
-    public const int GunBase = 3, GunLevelDivisor = 5;
-    private const byte TypeAxe = 6, TypeFlail = 9, TypeBag = 0x11; // bags roll like flails (Victor, 2026-12-21)
+    public const int GunBase = 6, GunLevelDivisor = 20; // Victor, 2026-12-21: WP does the heavy lifting, level is a light term
+    private const byte TypeAxe = 6, TypeFlail = 9, TypeBag = 0x11, TypeGun = 10;
+    /// <summary>Magic guns (Victor, 2026-12-21): weapon formula 2 (the gun damage below, then a chance to cast their
+    /// spell), the chance being the wielder's Faith / MagicGunFaithDivisor.</summary>
+    private static readonly HashSet<ushort> MagicGuns = new() { 74, 75, 76 };
+    public const int MagicGunFaithDivisor = 3; // bags roll like flails (Victor, 2026-12-21)
 
     // Formula 3's routine: XA = WP + bonus, YA = WP, then modifiers, critical, damage = XA x YA.
     private const string GunSig = "48 83 EC 28 0F B6 0D ?? ?? ?? ?? 0F B6 05 ?? ?? ?? ?? 66 03 C1 66 89 0D ?? ?? ?? ?? " +
@@ -260,7 +264,8 @@ internal sealed unsafe class WeaponHooks
             else
             {
                 chance = ProcChance();
-                if (!ProcFromX.Contains(*(byte*)_formula)) chance = ScaleByTargetBrave(chance); // Geomancy is exempt (Victor)
+                if (MagicGunChance(out int faith)) chance = faith;
+                else if (!ProcFromX.Contains(*(byte*)_formula)) chance = ScaleByTargetBrave(chance); // Geomancy is exempt (Victor)
             }
             if (_roll!(100, chance) == 0) *flags |= 0x200;
         }
@@ -270,6 +275,15 @@ internal sealed unsafe class WeaponHooks
 
     public const int FistBase = 2, FistBraveDivisor = 20;
     public const int ProcPaFactor = 5, ProcCap = 80, AxeFlailProc = 50;
+
+    private bool MagicGunChance(out int chance)
+    {
+        chance = 0;
+        if (*(byte*)_formula != 2 || !MagicGuns.Contains(*(ushort*)_weaponId)) return false;
+        byte* a = *(byte**)_attacker;
+        chance = a == null ? DefaultProc : a[0x2D] / MagicGunFaithDivisor;
+        return true;
+    }
 
     /// <summary>Axe/flail weapon attacks: 50%. Formula 36 (Geomancy) with X set: min(ProcCap, X + ProcPaFactor x PA). Otherwise the game's 19%.</summary>
     private int ProcChance()
@@ -328,6 +342,12 @@ internal sealed unsafe class WeaponHooks
             return;
         }
         byte type = *(byte*)(_itemData!(id) + 5);
+        if (type == TypeGun) // guns on a weapon formula (magic guns): the same multiplier as the gun routine; YA is WP
+        {
+            byte* g = *(byte**)_attacker;
+            if (g != null) *(short*)_xa = (short)(GunBase + g[0x29] / GunLevelDivisor);
+            return;
+        }
         if (type != TypeAxe && type != TypeFlail && type != TypeBag) return;
         byte* attacker = *(byte**)_attacker;
         if (attacker == null) return;

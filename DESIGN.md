@@ -205,6 +205,11 @@ Written down from Victor's description on 2026-12-19, so every later change can 
 - **Menu evasion**: the stat routine that stores a unit's evasion (+0x48 accessory physical, +0x4C magical) is hooked
   too, so the equip/status menus show the ItemEvasion.txt bonuses. Battle rolls read item records (the gather hook).
 - **Live-number probe, step 2**: Cure and Fire show "~###"; TextProbe logs every copy of it for 15 minutes.
+- **Guns rework** (Victor, 2026-12-21): WP does the heavy lifting: WP x (6 + level/20) (was 3 + level/5).
+  WP: Romandan 4, Mythril 5, Stoneshooter 6. Magic guns (Glacial/Blaze/Blaster): weapon formula 2 with the same gun
+  multiplier (XA hook, gun type 10), WP 6, cast Blizzara/Fira/Thundara on hit at Faith/3 %. They are evadable now
+  (formula 2 runs the evasion check). Battle code off or vanilla pacing: back to formula 4.
+- **Text lookup probe** (step 3): hooks the text row lookup (table, row) and logs tables and rows with colored lines.
 - **Skillset flag fix**: JobCommandData's ExtendAbilityIdFlagBits now follow the real ability ids (v2.3 flagged every
   slot, turning Mettle into Vertical Jump/Aim and crashing).
 - **2.4.6 item review, round 2** (Victor, 11:21 PM; research/item_review_round2.md):
