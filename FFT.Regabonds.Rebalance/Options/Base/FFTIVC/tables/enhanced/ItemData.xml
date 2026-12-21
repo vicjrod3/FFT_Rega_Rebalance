@@ -115,15 +115,15 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>48</Id> <!-- Battle Axe / はとるあっくす / hache de guerre / kampfaxt -->
-      <EquipBonusId>9</EquipBonusId>
+      <EquipBonusId>0</EquipBonusId>
     </Item>
     <Item>
       <Id>49</Id> <!-- Giant's Axe / きょしんのおの / hache de geant / riesenaxt -->
-      <EquipBonusId>15</EquipBonusId>
+      <EquipBonusId>0</EquipBonusId>
     </Item>
     <Item>
       <Id>50</Id> <!-- Slasher / すらっしゃー / fendeuse / schlitzer -->
-      <EquipBonusId>15</EquipBonusId>
+      <EquipBonusId>0</EquipBonusId>
     </Item>
     <Item>
       <Id>52</Id> <!-- Thunder Rod / さんたーろっと / sceptre de foudre / blitzrute -->
@@ -298,7 +298,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>132</Id> <!-- Mythril Shield / みすりるしーると / bouclier de mithril / mithril-schild -->
-      <EquipBonusId>0</EquipBonusId>
+      <EquipBonusId>59</EquipBonusId>
     </Item>
     <Item>
       <Id>133</Id> <!-- Golden Shield / こーるとしーると / bouclier dor / goldschild -->

@@ -272,7 +272,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <ItemWeapon>
       <Id>48</Id> <!-- Battle Axe -->
       <Formula>2</Formula>
-      <Power>3</Power>
+      <Power>4</Power>
       <OptionsAbilityId>76</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
