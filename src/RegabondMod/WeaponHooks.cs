@@ -251,6 +251,11 @@ internal sealed unsafe class WeaponHooks
     /// <summary>The game's proc check, step for step; only the chance differs.</summary>
     private int OnProc()
     {
+        if (*(byte*)_formula == 2 && MagicGuns.Contains(*(ushort*)_weaponId))
+        {
+            byte* g = *(byte**)_attacker;
+            if (g != null) LogGunHit(g, *(short*)(_xa + 2), GunBase + g[0x29] / GunLevelDivisor);
+        }
         ushort* flags = (ushort*)(*(byte**)_result + 0x12);
         int bypass = *(int*)_bypass;
         if (bypass == 0)
@@ -275,6 +280,20 @@ internal sealed unsafe class WeaponHooks
 
     public const int FistBraveAdd = 40, FistDivisor = 30;
     public const int ProcPaFactor = 5, ProcCap = 80, AxeFlailProc = 50;
+
+    private int _gunLogs;
+
+    /// <summary>The first few gun hits of a session (read-only): what our formula gave and what the game made of it
+    /// after Attack/Defense Boost, Protect, zodiac, criticals and elements.</summary>
+    private void LogGunHit(byte* attacker, int wp, int multiplier)
+    {
+        if (_gunLogs >= 10) return;
+        _gunLogs++;
+        byte* r = *(byte**)_result;
+        int final = r == null ? -1 : *(short*)(r + 6);
+        _log($"gun hit: level {attacker[0x29]}, weapon {*(ushort*)_weaponId}, WP {wp} x {multiplier} = {wp * multiplier} before modifiers; " +
+             $"after the game's modifiers XA {*(short*)_xa} x YA {*(short*)(_xa + 2)}, damage {final}.", false);
+    }
 
     private bool MagicGunChance(out int chance)
     {
@@ -311,6 +330,7 @@ internal sealed unsafe class WeaponHooks
         _modifiers!(); // Attack Boost, Defense Boost, Protect, zodiac... as for any weapon
         _critical!();
         _damage!();    // XA x YA
+        LogGunHit(attacker, wp, GunBase + attacker[0x29] / GunLevelDivisor + *(byte*)_bonus);
         if (_procCall != null && ProcGuns.Contains(*(ushort*)_weaponId))
         {
             _element!(*(byte*)_elementByte);
