@@ -38,6 +38,9 @@ internal sealed class ExeImage
     /// <summary>The exe file's int at a runtime address in .text (unaffected by other mods' patches).</summary>
     public int Int32At(nint address) => BitConverter.ToInt32(_text, (int)(address - _base - _textRva));
 
+    /// <summary>The exe file's byte at a runtime address in .text.</summary>
+    public byte ByteAt(nint address) => _text[(int)(address - _base - _textRva)];
+
     /// <summary>Runtime address of the signature's first match, or 0.</summary>
     public nint Find(string sig)
     {

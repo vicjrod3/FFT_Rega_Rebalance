@@ -272,7 +272,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <ItemWeapon>
       <Id>48</Id> <!-- Battle Axe -->
       <Formula>2</Formula>
-      <Power>4</Power>
+      <Power>3</Power>
       <OptionsAbilityId>76</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
@@ -394,9 +394,9 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>70</Id> <!-- Scorpion Tail -->
-      <Formula>2</Formula>
+      <Formula>1</Formula>
       <Power>10</Power>
-      <OptionsAbilityId>147</OptionsAbilityId>
+      <OptionsAbilityId>22</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>71</Id> <!-- Romandan Pistol -->
