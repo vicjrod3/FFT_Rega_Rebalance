@@ -55,7 +55,6 @@ internal sealed unsafe class FallenHooks
     private readonly IReloadedHooks _hooks;
     private readonly nint _base;
     private readonly Action<string, bool> _log;
-    private int _pending = 5;
 
     private nint _countSite, _build, _pickup, _addItemAt, _addJpAt;
     private byte* _units, _crystalIndex, _area, _jobTable;
@@ -67,34 +66,28 @@ internal sealed unsafe class FallenHooks
     private IHook<BuildFn>? _buildHook; private BuildFn? _buildFn;
     private IHook<PickupFn>? _pickupHook; private PickupFn? _pickupFn;
 
-    public FallenHooks(IStartupScanner scanner, IReloadedHooks hooks, nint baseAddress, Action<string, bool> log)
+    public FallenHooks(ExeImage exe, IReloadedHooks hooks, nint baseAddress, Action<string, bool> log)
     {
-        _hooks = hooks; _base = baseAddress; _log = log;
-        Scan(scanner, CountSiteSig, a => _countSite = a);
-        Scan(scanner, BuildSig, a => _build = a);
-        Scan(scanner, PickupSig, a => _pickup = a);
-        Scan(scanner, AddItemSig, a => _addItemAt = a);
-        Scan(scanner, AddJpSig, a => _addJpAt = a);
-    }
-
-    private void Scan(IStartupScanner scanner, string sig, Action<nint> found)
-    {
-        scanner.AddMainModuleScan(sig, r =>
-        {
-            if (r.Found) found(_base + r.Offset);
-            if (Interlocked.Decrement(ref _pending) == 0) Install();
-        });
+        _hooks = hooks; _base = baseAddress; _log = log; _exe = exe;
+        var missing = new List<string>();
+        nint Find(string name, string sig) { nint a = exe.Find(sig); if (a == 0) missing.Add(name); return a; }
+        _countSite = Find("TurnCheck", CountSiteSig);
+        _build = Find("crystal builder", BuildSig);
+        _pickup = Find("crystal pickup", PickupSig);
+        _addItemAt = Find("AddItem", AddItemSig);
+        _addJpAt = Find("AddJp", AddJpSig);
+        if (missing.Count > 0) { _log($"fallen units not changed (not found: {string.Join(", ", missing)}).", true); return; }
+        Install();
     }
 
     private static bool At(nint a, params byte[] b) { for (int i = 0; i < b.Length; i++) if (((byte*)a)[i] != b[i]) return false; return true; }
-    private static nint Rel(nint ins, int dispAt, int len) => ins + len + *(int*)(ins + dispAt);
+    private ExeImage? _exe;
+    private nint Rel(nint ins, int dispAt, int len) => ins + len + (_exe != null ? _exe.Int32At(ins + dispAt) : *(int*)(ins + dispAt));
 
     private void Install()
     {
         try
         {
-            if (_countSite == 0 || _build == 0 || _pickup == 0 || _addItemAt == 0 || _addJpAt == 0)
-                throw new InvalidOperationException("some of the game's code was not found");
             // Sites inside the builder (checked byte for byte before use).
             nint units = _build + 0x3D, store = _build + 0x52, area = _build + 0xE1, table = _build + 0x240, call = _build + 0x27F;
             if (!At(units, 0x48, 0x8D, 0x0D) || !At(store, 0x88, 0x05) || !At(area, 0x4C, 0x8D, 0x1D) ||

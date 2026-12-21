@@ -76,30 +76,31 @@ internal sealed unsafe class WeaponHooks
     private IHook<VoidFn>? _hitHook, _zodiacHook;
     private VoidFn? _hitFn, _zodiacFn;
 
-    public WeaponHooks(IStartupScanner scanner, IReloadedHooks hooks, nint baseAddress, Action<string, bool> log)
+    public WeaponHooks(ExeImage exe, IReloadedHooks hooks, nint baseAddress, Action<string, bool> log)
     {
-        _hooks = hooks; _base = baseAddress; _log = log;
-        scanner.AddMainModuleScan(WeaponXaSig, r =>
-        {
-            if (!r.Found) { _log("weapon damage routine not found - guns, axes, flails and procs keep the game's rules.", true); return; }
-            nint w = _base + r.Offset;
-            _attacker = Rel(w + 13, w + 9);
-            _weaponId = Rel(w + 20, w + 16);
-            _xa = Rel(w + 0x3A, w + 0x36);
-            scanner.AddMainModuleScan(GunSig, g => { if (g.Found) InstallGun(_base + g.Offset); else _log("gun routine not found - guns keep WP x WP.", true); });
-            scanner.AddMainModuleScan(ProcSig, p =>
-            {
-                if (!p.Found) { _log("proc check not found - status procs and Brave rules keep the game's.", true); return; }
-                InstallProc(_base + p.Offset);
-                if (_procHook == null) return;
-                scanner.AddMainModuleScan(HitRollSig, h => { if (h.Found) InstallHitRoll(_base + h.Offset); else _log("hit roll not found - target Brave doesn't change status chances.", true); });
-                scanner.AddMainModuleScan(HitSumSig, z => { if (z.Found) InstallHitSum(_base + z.Offset); else _log("hit sum not found - Talk skills keep MA.", true); });
-            });
-            scanner.AddMainModuleScan(ItemDataSig, i => { if (i.Found) InstallAxeFlail(w, _base + i.Offset); else _log("item lookup not found - axes and flails keep 1..PA.", true); });
-        });
+        _hooks = hooks; _base = baseAddress; _log = log; _exe = exe;
+        nint w = exe.Find(WeaponXaSig);
+        if (w == 0) { _log("weapon damage routine not found - guns, axes, flails and procs keep the game's rules.", true); return; }
+        _attacker = Rel(w + 13, w + 9);
+        _weaponId = Rel(w + 20, w + 16);
+        _xa = Rel(w + 0x3A, w + 0x36);
+        nint g = exe.Find(GunSig);
+        if (g != 0) InstallGun(g); else _log("gun routine not found - guns keep WP x WP.", true);
+        nint i = exe.Find(ItemDataSig);
+        if (i != 0) InstallAxeFlail(w, i); else _log("item lookup not found - axes and flails keep 1..PA.", true);
+        nint p = exe.Find(ProcSig);
+        if (p == 0) { _log("proc check not found - status procs and Brave rules keep the game's.", true); return; }
+        InstallProc(p);
+        if (_procHook == null) return;
+        nint h = exe.Find(HitRollSig);
+        if (h != 0) InstallHitRoll(h); else _log("hit roll not found - target Brave doesn't change status chances.", true);
+        nint z = exe.Find(HitSumSig);
+        if (z != 0) InstallHitSum(z); else _log("hit sum not found - Talk skills keep MA.", true);
     }
 
-    private static nint Rel(nint insnEnd, nint dispAt) => insnEnd + *(int*)dispAt;
+    private ExeImage? _exe;
+    // Displacements are read from the exe file, so another mod's patch at a function's start can't skew them.
+    private nint Rel(nint insnEnd, nint dispAt) => insnEnd + (_exe != null ? _exe.Int32At(dispAt) : *(int*)dispAt);
 
     private void InstallGun(nint g)
     {
