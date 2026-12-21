@@ -53,8 +53,10 @@ public class Mod : IMod
             logger.WriteLine(Tag + "the Reloaded hooks or sigscan library isn't loaded - guns, axes and flails keep the game's damage.", logger.ColorYellow);
             return;
         }
-        _weaponHooks = new WeaponHooks(scanner, hooks, Process.GetCurrentProcess().MainModule!.BaseAddress,
-            (m, warn) => logger.WriteLine(Tag + m, warn ? logger.ColorYellow : logger.TextColor));
+        nint exeBase = Process.GetCurrentProcess().MainModule!.BaseAddress;
+        Action<string, bool> log = (m, warn) => logger.WriteLine(Tag + m, warn ? logger.ColorYellow : logger.TextColor);
+        _weaponHooks = new WeaponHooks(scanner, hooks, exeBase, log);
+        CrystalTimer.Install(scanner, exeBase, log);
     }
 
     public void Suspend() { }
