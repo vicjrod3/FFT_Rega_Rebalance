@@ -207,6 +207,12 @@ SENTENCE_LABELS = [
 ]
 
 
+# Lines for abilities with no formula of their own (the battle-code hooks).
+EXTRA = {472: [label('Scaling') + 'PA and Brave (bare hands)'],  # Brawler; fists hit PA x (2 + Brave/20)
+         # Live-number probe, step 2 (src/RegabondMod/TextProbe.cs looks for "~###"): Cure and Fire only.
+         1: [label('HP') + '~###'], 16: [label('Damage') + '~###']}
+
+
 def ability_parts(desc):
     """Splits an ability text into lore and labeled bits (old sentences converted, existing colored bits kept)."""
     lore, bits = [], []
@@ -295,6 +301,7 @@ def main():
             up = {}
             for k, (n, d) in abilities.items():  # every ability: old sentences become labeled lines
                 lore, bits = ability_parts(d)
+                bits += [b for b in EXTRA.get(k, []) if b not in bits]
                 if bits and (k not in defaults or k > 367):
                     up[k] = fit(lore, '\n'.join(pack(bits)), LIMIT_ABILITY)
             for k, a in defaults.items():
@@ -310,6 +317,7 @@ def main():
                 lore = re.sub(r' Trades [^.]*\.', '', lore)
                 ours = re.compile(r'^<color=151>(?:Scaling|Hit|Status):</color>')
                 bits = [b for b in bits if not ours.match(b)] + (line.split('  ') if line else [])
+                bits += [b for b in EXTRA.get(k, []) if b not in bits]
                 if bits:
                     up[k] = fit(lore, '\n'.join(pack(bits)), LIMIT_ABILITY)
             write_variant(ab_db, 'Ability-en', up,
