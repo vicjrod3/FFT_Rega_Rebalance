@@ -68,8 +68,23 @@ SPELLBLADES = {24, 29}  # the battle-code hook: (PA + MA) / 2 x WP
 OLD_CLAUSE = re.compile(r'(When attacking, [^.]*\.\s*|The damage dealt varies greatly\.\s*)')
 
 
+PACK_WIDTH = 46  # visible characters per mechanics line; labels share a line, two spaces apart
+
+
+def pack(labeled):
+    """Puts short labeled bits side by side ("Element: Fire  Boosts: Fire") so a description stays 3-4 lines."""
+    out = []
+    for b in labeled:
+        vis = lambda t: len(re.sub(r'<[^>]+>', '', t))
+        if out and vis(out[-1]) + 2 + vis(b) <= PACK_WIDTH: out[-1] += '  ' + b
+        else: out.append(b)
+    return out
+
+
 def weapon_text(old, cat, w, opts, ability_names):
     lines = old.split('\n')
+    ours = re.compile(r'^<color=151>(?:Scaling|Range|Basic range):</color>')
+    mech = [l for l in lines if l.startswith('<color=151>')]  # item_text_pass.py's labeled lines (Scaling/Range redone below)
     keep = [l for l in lines if not l.startswith('<color=151>')]
     text = '\n'.join(keep)
     text = OLD_CLAUSE.sub('', text).replace(' \n', '\n').strip()
@@ -97,7 +112,8 @@ def weapon_text(old, cat, w, opts, ability_names):
     rng = int(w.get('Range', 1) or 1)
     if rng > 1 and cat not in ('Throwing', 'Bomb'):
         parts.append(label('Range') + str(rng))
-    return fit(text, '  '.join(parts), LIMIT_ITEM)
+    bits = [x for l in mech for x in l.split('  ') if not ours.match(x)] + parts
+    return fit(text, '\n'.join(pack(bits)), LIMIT_ITEM)
 
 
 # ---------------- spells ----------------
@@ -176,6 +192,38 @@ FALLBACK = {
 }
 
 
+# Old unlabeled ability sentences -> the labeled vocabulary (None: already said by the Scaling/Hit line).
+SENTENCE_LABELS = [
+    (r"Uses the caster's and target's Faith\.", None),
+    (r"Based on the target's max HP\.", None),
+    (r"Better with a brave caster\.", ('Caster', 'high Brave helps')),
+    (r"Better with a timid caster\.", ('Caster', 'low Brave helps')),
+    (r"More likely to land on brave targets\.", ('Target', 'high Brave more likely')),
+    (r"Less likely to land on brave targets\.", ('Target', 'high Brave resists')),
+    (r"Stronger against low-Faith targets\.", ('Target', 'low Faith takes more')),
+    (r"Deals the target's missing HP\.", ('Damage', "target's missing HP")),
+    (r"May cover the target in Oil\.", ('Inflicts', 'Oil')),
+    (r"May inflict ([A-Za-z ]+)\.", ('Inflicts', r'\1')),
+]
+
+
+def ability_parts(desc):
+    """Splits an ability text into lore and labeled bits (old sentences converted, existing colored bits kept)."""
+    lore, bits = [], []
+    for line in (desc or '').split('\n'):
+        if line.startswith('<color=151>'):
+            bits += [b.replace('<color=151>Cure:</color>', '<color=151>Cures:</color>') for b in line.split('  ')]
+            continue
+        rest = line
+        for pat, lab_ in SENTENCE_LABELS:
+            m = re.search(pat, rest)
+            if m:
+                if lab_: bits.append(label(lab_[0]) + m.expand(lab_[1]))
+                rest = (rest[:m.start()] + rest[m.end():]).strip()
+        if rest: lore.append(rest)
+    return ' '.join(lore).replace(' <br>', '<br>'), bits
+
+
 def visible(t):
     return len(re.sub(r'<[^>]*>', '', t))
 
@@ -245,6 +293,10 @@ def main():
             ov = {r[0]: r for r in sqlite3.connect(odb).execute(
                 'select Key, Range, EffectArea, Formula, X, Y, CT, MPCost from OverrideAbilityActionData')}
             up = {}
+            for k, (n, d) in abilities.items():  # every ability: old sentences become labeled lines
+                lore, bits = ability_parts(d)
+                if bits and (k not in defaults or k > 367):
+                    up[k] = fit(lore, '\n'.join(pack(bits)), LIMIT_ABILITY)
             for k, a in defaults.items():
                 if k not in abilities or not abilities[k][1] or k > 367:
                     continue
@@ -254,11 +306,12 @@ def main():
                         if val != -1:
                             a[col] = str(val)
                 line = spell_line(a)
-                if not line:
-                    continue
-                desc = re.sub(r'\n<color=151>.*$', '', abilities[k][1], flags=re.S)
-                desc = re.sub(r' Trades [^.]*\.', '', desc)
-                up[k] = fit(desc, line, LIMIT_ABILITY)
+                lore, bits = ability_parts(abilities[k][1])
+                lore = re.sub(r' Trades [^.]*\.', '', lore)
+                ours = re.compile(r'^<color=151>(?:Scaling|Hit|Status):</color>')
+                bits = [b for b in bits if not ours.match(b)] + (line.split('  ') if line else [])
+                if bits:
+                    up[k] = fit(lore, '\n'.join(pack(bits)), LIMIT_ABILITY)
             write_variant(ab_db, 'Ability-en', up,
                           os.path.join(MOD, 'Options', 'FormulaText', 'Abilities', f'{power}_{econ}', NXD))
             over = [(k, visible(d)) for k, d in up.items() if visible(d) > ab_max]

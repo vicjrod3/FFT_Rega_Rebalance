@@ -195,6 +195,13 @@ Written down from Victor's description on 2026-12-19, so every later change can 
   (174 items: real equip bonuses incl. MP, on-hit procs with their %, elements); every action ability has a
   Scaling/Hit line (366 of 366; the other 137 are support/reaction/movement). Mythril: MA +1 only on Sword, Gun,
   Bow, Vest (Victor's 2026-12-20 trim); Mythril Helm/Armor/Vest MP +10; Shield and Spear have no bonus.
+- **Description standard** (Victor, 2026-12-21): lore first, then `<color=151>Label:</color> value` lines (like the
+  potions' "HP: 30"), packed two or three to a line. Items: On hit, Element, Equipped, Grants (with "(battle start)"),
+  Immune, Absorbs/Nullifies/Halves/Weak/Boosts, Cures, Scaling, Range. Abilities: Scaling, Hit, Status, Inflicts,
+  Target, Caster, Damage, Cures. Vocabulary lives in tools/item_text_pass.py (LABELS) and tools/gen_formula_text.py
+  (SENTENCE_LABELS); both passes are idempotent.
+- **Skillset flag fix**: JobCommandData's ExtendAbilityIdFlagBits now follow the real ability ids (v2.3 flagged every
+  slot, turning Mettle into Vertical Jump/Aim and crashing).
 - **2.4.6 item review, round 2** (Victor, 11:21 PM; research/item_review_round2.md):
   - Spellblades: Coral Sword (WP 8) and Icebrand (WP 12) hit with (PA + MA) / 2 x WP (battle-code hook), no cast.
     Ice/Lightning Bow: element only. Holy Lance: element + Boosts Holy, no cast.

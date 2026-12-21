@@ -30,6 +30,9 @@ internal sealed unsafe class EvasionHooks
     private IntFn? _magicFn;
     private nint _defender, _attacker, _accEv;
     private bool _magic;
+    private Action<string, bool> _log = (_, _) => { };
+    private int _logged, _calls;
+    private const int LogLimit = 8; // the first few rolls, so a test log shows the hook at work
 
     public static void Install(ExeImage exe, IReloadedHooks hooks, nint baseAddress, string table, Action<string, bool> log, List<object> keep)
     {
@@ -45,7 +48,7 @@ internal sealed unsafe class EvasionHooks
             log($"item evasion: code found (0x{p - baseAddress:X}, 0x{m - baseAddress:X}); no bonuses set in ItemEvasion.txt, so nothing is hooked.", false);
             return;
         }
-        var h = new EvasionHooks(exe, bonus);
+        var h = new EvasionHooks(exe, bonus) { _log = log };
         h._defender = h.Rel(p + 13, p + 9);
         h._accEv = h.Rel(p + 0x31, p + 0x2C);
         h._attacker = h.Rel(m + 0x93, m + 0x8F);
@@ -89,9 +92,22 @@ internal sealed unsafe class EvasionHooks
     private void Add(byte* unit, bool magic)
     {
         int s = Sum(unit, magic);
-        if (s == 0) return;
+        _calls++;
+        if (s == 0)
+        {
+            if (_calls == 1) _log($"item evasion: first {(magic ? "magic" : "physical")} roll seen (defender wears no evasion items).", false);
+            return;
+        }
         byte* slot = (byte*)_accEv;
-        *slot = (byte)Math.Min(Cap, *slot + s);
+        int before = *slot;
+        *slot = (byte)Math.Min(Cap, before + s);
+        if (_logged < LogLimit)
+        {
+            _logged++;
+            var ids = new List<string>();
+            for (int i = 0; i < 7; i++) { ushort id = *(ushort*)(unit + 0x1A + 2 * i); if (_bonus.ContainsKey(id)) ids.Add(id.ToString()); }
+            _log($"item evasion: {(magic ? "magic" : "physical")} roll, defender items {string.Join(", ", ids)} add {s}% (accessory evasion {before}% -> {*slot}%).", false);
+        }
     }
 
     // Physical: the callers clear the slots afterwards when the attack can't be evaded, so adding here is safe.

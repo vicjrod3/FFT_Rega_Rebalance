@@ -11,7 +11,7 @@ namespace FFT.Regabonds.Rebalance;
 /// </summary>
 internal static class TextProbe
 {
-    private const string Needle = "Less likely to land on brave targets.";
+    private const string Needle = "high Brave resists";
 
     [StructLayout(LayoutKind.Sequential)]
     private struct MemInfo
