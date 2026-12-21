@@ -87,3 +87,11 @@ setting.
   put back.
 - The menu's JP number shows job JP + pool.
 - Safety: a marker file after the first loaded save shows slot 22 = 0 for every unit; off while Shared JP is loaded.
+
+## 2.8.2 (after Victor's first test)
+- The safety check runs on every use, so each loaded save is judged on its own (no marker file). It's off while
+  Shared JP is loaded, or for a save whose roster shows Shared JP's leftovers: slot 22 non-zero and copied into 10+ jobs.
+- The JP numbers on screen stay the job's own. The UI callback hook (0x2B8FA8) is gone. Only the learn lists count
+  job JP + pool, so the gap between what's shown and what can be bought is the pool.
+- The battle log lists every unit's pool when the pool turns on, and before each battle's first JP award, with one
+  line per split and per purchase.
