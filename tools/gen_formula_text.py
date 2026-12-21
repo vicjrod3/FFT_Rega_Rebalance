@@ -64,6 +64,7 @@ TYPE_SCALING = {
     'Staff': 'MA', 'Pole': 'MA', 'Book': 'PA and MA', 'Instrument': 'PA and MA',
     'Gun': 'level (no stats)', 'Throwing': 'Speed', 'Bomb': 'Speed',
 }
+SPELLBLADES = {24, 29}  # the battle-code hook: (PA + MA) / 2 x WP
 OLD_CLAUSE = re.compile(r'(When attacking, [^.]*\.\s*|The damage dealt varies greatly\.\s*)')
 
 
@@ -84,6 +85,8 @@ def weapon_text(old, cat, w, opts, ability_names):
         dmg = 'MA (heals the target)'
     elif f in (45, 47, 48):
         dmg = 'PA' + {47: ', absorbs MP', 48: ', absorbs HP', 45: ''}[f]
+    elif w.get('_id') in SPELLBLADES:
+        dmg = 'PA and MA'
     else:
         dmg = TYPE_SCALING.get(cat, 'PA')
         if f == 6:
@@ -224,6 +227,7 @@ def main():
             if pacing == 'Vanilla':
                 override.pop('Power', None); override.pop('Evasion', None)
             w.update(override)
+            w["_id"] = i
             cat = dict(vi[i], **ri.get(i, {})).get('ItemCategory')
             if i not in items or not items[i][1]:
                 continue

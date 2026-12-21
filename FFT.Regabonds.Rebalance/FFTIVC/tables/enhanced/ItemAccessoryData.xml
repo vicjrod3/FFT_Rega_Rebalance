@@ -41,7 +41,8 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemAccessory>
     <ItemAccessory>
       <Id>12</Id> <!-- Protect Ring / まもりのゆひわ / anneau protecteur / schutzring -->
-      <PhysicalEvasion>15</PhysicalEvasion>
+      <PhysicalEvasion>0</PhysicalEvasion>
+      <MagicalEvasion>0</MagicalEvasion>
     </ItemAccessory>
     <ItemAccessory>
       <Id>13</Id> <!-- Magick Ring / まほうのりんく / bague de mage / magiering -->

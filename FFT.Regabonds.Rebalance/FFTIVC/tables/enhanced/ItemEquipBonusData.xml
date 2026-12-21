@@ -129,14 +129,15 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemEquipBonus>
     <ItemEquipBonus>
       <Id>19</Id>
-      <SpeedBonus>2</SpeedBonus>
-      <StartingStatus>Invisible</StartingStatus>
+      <SpeedBonus>0</SpeedBonus>
+      <StartingStatus>Haste</StartingStatus>
       <HalveElements>None</HalveElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
       <Id>20</Id>
-      <SpeedBonus>2</SpeedBonus>
-      <ImmuneStatus>Disable, Immobilize</ImmuneStatus>
+      <SpeedBonus>0</SpeedBonus>
+      <ImmuneStatus>None</ImmuneStatus>
+      <StartingStatus>Immobilize</StartingStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
       <Id>21</Id>
@@ -283,8 +284,12 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemEquipBonus>
     <ItemEquipBonus>
       <Id>47</Id>
-      <SpeedBonus>0</SpeedBonus>
-      <StartingStatus>Stone</StartingStatus>
+      <SpeedBonus>1</SpeedBonus>
+      <StartingStatus>None</StartingStatus>
+      <PABonus>1</PABonus>
+      <MABonus>1</MABonus>
+      <InnateStatus>Undead</InnateStatus>
+      <ImmuneStatus>Traitor</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
       <Id>48</Id>
@@ -360,7 +365,8 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemEquipBonus>
     <ItemEquipBonus>
       <Id>62</Id>
-      <ImmuneStatus>Sleep, Doom</ImmuneStatus>
+      <ImmuneStatus>Sleep</ImmuneStatus>
+      <InnateStatus>Protect</InnateStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
       <Id>63</Id>
@@ -369,7 +375,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemEquipBonus>
     <ItemEquipBonus>
       <Id>64</Id>
-      <InnateStatus>Protect</InnateStatus>
+      <InnateStatus>None</InnateStatus>
       <ImmuneStatus>Stone, Stop</ImmuneStatus>
       <StartingStatus>None</StartingStatus>
     </ItemEquipBonus>
@@ -425,8 +431,8 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemEquipBonus>
     <ItemEquipBonus>
       <Id>76</Id>
-      <InnateStatus>Undead</InnateStatus>
-      <ImmuneStatus>Traitor</ImmuneStatus>
+      <InnateStatus>None</InnateStatus>
+      <ImmuneStatus>Blind</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
       <Id>77</Id> <!-- Platinum Armor: Shell (Regabond 2.4.5) -->
@@ -434,7 +440,8 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemEquipBonus>
     <ItemEquipBonus>
       <Id>78</Id> <!-- Crystal Mail: Protect (Regabond 2.4.5) -->
-      <InnateStatus>Protect</InnateStatus>
+      <InnateStatus>None</InnateStatus>
+      <ImmuneStatus>Immobilize</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
       <Id>79</Id> <!-- Dagger: +1 Speed (Regabond 2.4.6) -->
