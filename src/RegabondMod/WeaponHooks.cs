@@ -143,7 +143,7 @@ internal sealed unsafe class WeaponHooks
         {
             _itemData = _hooks.CreateWrapper<ItemDataFn>((long)itemData, out _);
             _xaHook = _hooks.CreateHook<VoidFn>(_xaFn = OnWeaponXa, (long)w).Activate();
-            _log($"axes 75-100% of PA, flails 50-100% (hook at 0x{w - _base:X}).", false);
+            _log($"axes 75-100% of PA, flails 50-100%, fists PA x ({FistBase} + Brave/{FistBraveDivisor}) (hook at 0x{w - _base:X}).", false);
         }
         catch (Exception e) { _log($"axe/flail hook failed ({e.Message}) - they keep 1..PA.", true); }
     }
@@ -268,6 +268,7 @@ internal sealed unsafe class WeaponHooks
         return (*flags & 0x200) != 0 ? 0 : 1;
     }
 
+    public const int FistBase = 2, FistBraveDivisor = 20;
     public const int ProcPaFactor = 5, ProcCap = 80, AxeFlailProc = 50;
 
     /// <summary>Axe/flail weapon attacks: 50%. Formula 36 (Geomancy) with X set: min(ProcCap, X + ProcPaFactor x PA). Otherwise the game's 19%.</summary>
@@ -312,7 +313,14 @@ internal sealed unsafe class WeaponHooks
     {
         _xaHook!.OriginalFunction();
         ushort id = *(ushort*)_weaponId;
-        if (id == 0) return;
+        if (id == 0 || (_itemData != null && *(byte*)(_itemData(id) + 5) == 0))
+        {
+            // Bare hands (Victor, 2026-12-21): PA x (2 + Brave/20) instead of PA x PA x Brave/100, so fists grow
+            // linearly with PA like weapons. YA sits right after XA. Martial Arts etc. still raise XA afterwards.
+            byte* a = *(byte**)_attacker;
+            if (a != null) *(short*)(_xa + 2) = (short)(FistBase + a[0x2B] / FistBraveDivisor);
+            return;
+        }
         if (Spellblades.Contains(id))
         {
             byte* a = *(byte**)_attacker;

@@ -19,6 +19,13 @@ internal sealed unsafe class EvasionHooks
     private const string MagicSig = "40 53 48 83 EC 20 4C 8B 1D ?? ?? ?? ?? 33 DB C6 05 ?? ?? ?? ?? 64 89 1D ?? ?? ?? ?? 41 F6 43 06 20 75 69 41 0F B7 4B 1E";
     private const string AfterSig = "48 83 EC 28 4C 8B 15 ?? ?? ?? ?? 49 8B CA E8 ?? ?? ?? ?? 85 C0 75 20 41 F6 82 97 00 00 00 10 74 16 48 8B 05";
 
+    // The unit's stored evasion values (what the status and equip menus show): +0x48 accessory physical, +0x4C accessory
+    // magical. Filled from the equipment by this routine whenever the unit's stats are recomputed.
+    private const string StoredSig = "40 53 48 83 EC 20 33 DB 4C 8B D9 48 89 59 44 66 89 59 4C 88 59 4E 80 79 03 A1 75 11 8A 81 EE 00 00 00 24 0F 3C 08 B8 A4 00 00 00 73 04 0F B6 41 03";
+    [Function(CallingConventions.Microsoft)] public delegate void UnitFn(byte* unit);
+    private IHook<UnitFn>? _storedHook;
+    private UnitFn? _storedFn;
+
     [Function(CallingConventions.Microsoft)] public delegate void VoidFn();
     [Function(CallingConventions.Microsoft)] public delegate int IntFn();
 
@@ -55,8 +62,11 @@ internal sealed unsafe class EvasionHooks
         h._physHook = hooks.CreateHook<VoidFn>(h._physFn = h.OnPhys, (long)p).Activate();
         h._magicHook = hooks.CreateHook<IntFn>(h._magicFn = h.OnMagic, (long)m).Activate();
         h._afterHook = hooks.CreateHook<VoidFn>(h._afterFn = h.OnAfter, (long)a).Activate();
+        nint st = exe.Find(StoredSig);
+        if (st != 0) h._storedHook = hooks.CreateHook<UnitFn>(h._storedFn = h.OnStored, (long)st).Activate();
         keep.Add(h);
-        log($"item evasion: {bonus.Count} items give evasion (cap {Cap}%).", false);
+        log($"item evasion: {bonus.Count} items give evasion (cap {Cap}%); " +
+            (st != 0 ? $"shown in the menus' accessory evasion (hook at 0x{st - baseAddress:X})." : "menu values not found, so the menus show only the game's evasion."), st == 0);
     }
 
     private EvasionHooks(ExeImage exe, Dictionary<ushort, (int, int)> bonus) { _exe = exe; _bonus = bonus; }
@@ -116,6 +126,16 @@ internal sealed unsafe class EvasionHooks
         _physHook!.OriginalFunction();
         byte* d = *(byte**)_defender;
         if (d != null && (d[6] & 0x20) == 0) Add(d, false);
+    }
+
+    // Menus: the same bonus goes into the unit's stored accessory evasion. Battle rolls read the item records, not these.
+    private void OnStored(byte* unit)
+    {
+        _storedHook!.OriginalFunction(unit);
+        if (unit == null || (unit[6] & 0x20) != 0) return;
+        int p = Sum(unit, false), m = Sum(unit, true);
+        if (p != 0) unit[0x48] = (byte)Math.Min(Cap, unit[0x48] + p);
+        if (m != 0) unit[0x4C] = (byte)Math.Min(Cap, unit[0x4C] + m);
     }
 
     private int OnMagic()

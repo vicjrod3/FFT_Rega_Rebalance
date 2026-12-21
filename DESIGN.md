@@ -200,6 +200,11 @@ Written down from Victor's description on 2026-12-19, so every later change can 
   Immune, Absorbs/Nullifies/Halves/Weak/Boosts, Cures, Scaling, Range. Abilities: Scaling, Hit, Status, Inflicts,
   Target, Caster, Damage, Cures. Vocabulary lives in tools/item_text_pass.py (LABELS) and tools/gen_formula_text.py
   (SENTENCE_LABELS); both passes are idempotent.
+- **Fists** (Victor, 2026-12-21): bare hands hit PA x (2 + Brave/20) (YA in the XA hook), not PA x PA x Brave/100.
+  PA 11 at Brave 70: 55 (was 77); with Martial Arts 82, with Attack Boost too 110. Brawler text says so.
+- **Menu evasion**: the stat routine that stores a unit's evasion (+0x48 accessory physical, +0x4C magical) is hooked
+  too, so the equip/status menus show the ItemEvasion.txt bonuses. Battle rolls read item records (the gather hook).
+- **Live-number probe, step 2**: Cure and Fire show "~###"; TextProbe logs every copy of it for 15 minutes.
 - **Skillset flag fix**: JobCommandData's ExtendAbilityIdFlagBits now follow the real ability ids (v2.3 flagged every
   slot, turning Mettle into Vertical Jump/Aim and crashing).
 - **2.4.6 item review, round 2** (Victor, 11:21 PM; research/item_review_round2.md):
