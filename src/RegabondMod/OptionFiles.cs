@@ -47,6 +47,8 @@ public static class OptionFiles
 
     /// <summary>Returns the files it changed (empty when everything already matched the settings).</summary>
     /// <summary>Romandan Pistol, Mythril Gun, Stoneshooter: WP for the game's WP x WP.</summary>
+    private static readonly int[] MagicGuns = { 74, 75, 76 };
+    private const int MagicGunWpWithoutHook = 10; // formula 4: WP x spell power x Faith x Faith (about 50 at Faith 50/50)
     private static readonly (int Id, int Wp)[] GunWpWithoutHook = { (71, 5), (72, 5), (73, 12) };
     /// <summary>Battle Axe, Giant's Axe, Slasher, Iron Flail, Flail of Flame, Morning Star: WP for the game's 1..PA roll.</summary>
     private static readonly (int Id, int Wp)[] AxeFlailWpWithoutHook = { (48, 8), (49, 9), (50, 12), (67, 8), (68, 10), (69, 14), (70, 8) };
@@ -146,6 +148,13 @@ public static class OptionFiles
         {
             // The WP of guns, axes and flails is tuned for the weapon hooks (WeaponHooks); with a hook off, the 2.4.5 WP.
             if (gunOff) foreach (var (id, wp) in GunWpWithoutHook) t.Set(id, "Power", wp);
+            if (gunOff || vanillaPacing) // magic guns need the hook for weapon formula 2: back to their own formula 4
+                foreach (int id in MagicGuns)
+                {
+                    t.Remove(id, "Formula");
+                    t.Remove(id, "OptionsAbilityId");
+                    if (!vanillaPacing) t.Set(id, "Power", MagicGunWpWithoutHook);
+                }
             if (axeFlailOff) foreach (var (id, wp) in AxeFlailWpWithoutHook) t.Set(id, "Power", wp);
             if (vanillaPacing)
                 foreach (int id in t.Ids())

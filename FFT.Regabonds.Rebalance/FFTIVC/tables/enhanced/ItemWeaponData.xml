@@ -408,34 +408,40 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <ItemWeapon>
       <Id>71</Id> <!-- Romandan Pistol -->
       <Range>6</Range>
-      <Power>5</Power>
+      <Power>4</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>72</Id> <!-- Mythril Gun -->
       <Range>6</Range>
-      <Power>6</Power>
+      <Power>5</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>73</Id> <!-- Stoneshooter -->
       <Range>6</Range>
-      <Power>7</Power>
+      <Power>6</Power>
       <Elements>Earth</Elements>
       <OptionsAbilityId>17</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>74</Id> <!-- Glacial Gun -->
       <Range>6</Range>
-      <Power>15</Power>
+      <Power>6</Power>
+      <Formula>2</Formula>
+      <OptionsAbilityId>25</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>75</Id> <!-- Blaze Gun -->
       <Range>6</Range>
-      <Power>15</Power>
+      <Power>6</Power>
+      <Formula>2</Formula>
+      <OptionsAbilityId>17</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>76</Id> <!-- Blaster -->
       <Range>6</Range>
-      <Power>15</Power>
+      <Power>6</Power>
+      <Formula>2</Formula>
+      <OptionsAbilityId>21</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>77</Id> <!-- Bowgun -->

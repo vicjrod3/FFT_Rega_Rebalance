@@ -62,7 +62,7 @@ TYPE_SCALING = {
     'KnightSword': 'PA and Brave', 'Katana': 'PA and Brave',
     'Axe': 'PA (75-100%)', 'Flail': 'PA (50-100%)', 'Bag': 'PA (50-100%)',
     'Staff': 'MA', 'Pole': 'MA', 'Book': 'PA and MA', 'Instrument': 'PA and MA',
-    'Gun': 'level (no stats)', 'Throwing': 'Speed', 'Bomb': 'Speed',
+    'Gun': 'WP (+ level)', 'Throwing': 'Speed', 'Bomb': 'Speed',
 }
 SPELLBLADES = {24, 29}  # the battle-code hook: (PA + MA) / 2 x WP
 OLD_CLAUSE = re.compile(r'(When attacking, [^.]*\.\s*|The damage dealt varies greatly\.\s*)')
@@ -93,7 +93,7 @@ def weapon_text(old, cat, w, opts, ability_names):
     f = int(w['Formula'])
     oid = int(w.get('OptionsAbilityId', 0) or 0)
     if f == 3:
-        dmg = 'level (no stats)'
+        dmg = 'WP (+ level)'  # WeaponHooks: WP x (6 + level/20)
     elif f == 4:
         dmg = 'WP and Faith (caster and target)'  # magic guns: WP x a random Fire/Ice/Bolt tier's power
     elif f == 7:

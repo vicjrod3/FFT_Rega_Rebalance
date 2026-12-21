@@ -21,6 +21,7 @@ ABIL = f'{MOD}/Options/Text/Regabond/{NXD}/ability.en.nxd'
 REG = f'{MOD}/FFTIVC/tables/enhanced'
 LIMIT = 243
 PROC = 19  # the game's fixed weapon proc chance (0x306C10)
+PROC_BY_ITEM = {74: 'Faith/3', 75: 'Faith/3', 76: 'Faith/3'}  # magic guns (WeaponHooks.MagicGunFaithDivisor)
 PROC_BY_CATEGORY = {'Axe': 50, 'Flail': 50}  # Regabond's battle-code hook (WeaponHooks.AxeFlailProc)
 BUFFS = {'Faith', 'Haste', 'Protect', 'Shell', 'Regen', 'Reraise', 'Float', 'Reflect', 'Invisible'}
 
@@ -176,7 +177,7 @@ def main():
         if not cures and old_cures: new += old_cures  # this text was made by an earlier run
         if 'Weapon' in flags and add in weap:
             w = weap[add]; o = int(w.get('OptionsAbilityId', '0') or 0); f = int(w.get('Formula', '0') or 0)
-            pc = PROC_BY_CATEGORY.get(it.get('ItemCategory'), PROC)
+            pc = PROC_BY_ITEM.get(k, PROC_BY_CATEGORY.get(it.get('ItemCategory'), PROC))
             if o:
                 if f == 2: new.append(lab('On hit', f'{pc}% casts {abil.get(o, "?")}'))
                 elif o in opts and items_of(opts[o].get('Effects')):
