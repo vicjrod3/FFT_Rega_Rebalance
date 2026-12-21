@@ -89,15 +89,8 @@ def weapon_text(old, cat, w, opts, ability_names):
         if f == 6:
             dmg += ', absorbs HP'
     parts = [label('Scaling') + dmg]
-    if f == 2 and oid:
-        parts.append(label('On hit') + f'19%: casts {ability_names.get(oid, oid)}')
-    elif f in (1, 5, 6) and oid and opts.get(oid, {}).get('OptionType') not in (None, 'None', 'Cancel'):
-        o = opts[oid]
-        eff = o['Effects'].replace(', ', ' + ' if o['OptionType'] == 'AllOrNothing' else ' or ')
-        parts.append(label('On hit') + f'19% {eff}')
-    el = w.get('Elements', 'None')
-    if el and el != 'None' and f != 4:
-        parts.append(label('Element') + el)
+    # On-hit procs and elements are in the item's own text (tools/item_text_pass.py), with the real chances.
+    pass
     rng = int(w.get('Range', 1) or 1)
     if rng > 1 and cat not in ('Throwing', 'Bomb'):
         parts.append(label('Range') + str(rng))
@@ -130,7 +123,7 @@ def studio_defaults():
 
 STAT_TOKENS = [(r'\bPA\b', 'PA'), (r'\bMA\b', 'MA'), (r'\bSP\b', 'Speed'), (r'Brave', 'Brave'),
                (r'F\(|CasF|TarF', 'Faith'), (r'LVL', 'Level'), (r'MaxHP|CurHP', 'HP'), (r'CurMP', 'MP')]
-SKIP_FORMULAS = {0, 1, 2, 5, 17, 19, 24, 25, 70}
+SKIP_FORMULAS = {0, 2, 5, 17, 19, 24, 25, 70}
 
 
 def stats_in(text):
@@ -159,7 +152,25 @@ def spell_line(a):
     if f == 36:  # Geomancy: the battle-code hook gives min(80, X + 5 x PA) (vanilla 19%)
         x = int(a['X'])
         bits.append(label('Status') + (f"{x}% + 5 x PA (max 80%)" if x > 0 else "19%"))
+    if not bits and f in FALLBACK:
+        t = FALLBACK[f]
+        bits.append(t.replace('{X}', str(a.get('X', ''))).replace('{Y}', str(a.get('Y', ''))))
     return '  '.join(bits) or None
+
+
+# Formulas whose name lists no stat (Victor: every description names what it scales with or how it hits).
+FALLBACK = {
+    1: label('Scaling') + 'PA (or the weapon)',
+    28: label('Hit') + '{X}% (fixed)', 29: label('Hit') + '{X}% (fixed)',
+    34: label('Hit') + 'always', 56: label('Hit') + 'always', 90: label('Hit') + 'always',
+    54: label('Scaling') + 'fixed (+{Y} PA)', 57: label('Scaling') + 'fixed (+{Y} Speed)', 58: label('Scaling') + 'fixed (+{Y} Brave)',
+    59: label('Scaling') + 'fixed', 92: label('Scaling') + 'fixed', 87: label('Scaling') + 'fixed (+1 level)',
+    93: label('Hit') + 'always',
+    71: label('Scaling') + "target's HP ({Y}%)", 91: label('Scaling') + "target's max HP ({Y}%)",
+    101: label('Scaling') + 'PA and WP, absorbs HP', 102: label('Scaling') + 'PA and WP',
+    103: label('Hit') + "MA vs target's MA", 104: label('Scaling') + 'PA and WP',
+    105: label('Scaling') + "caster's HP", 106: label('Scaling') + 'equipped weapon',
+}
 
 
 def visible(t):

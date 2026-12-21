@@ -78,9 +78,11 @@ public static class OptionFiles
             string dst = Path.Combine(modDir, Nxd, name);
             if (config.Text == TextChoice.Vanilla)
                 DeleteIfPresent(dst, changed);
-            else if (config.Text == TextChoice.RegabondPlusScaling && name == "item.en.nxd")
+            // Victor (2026-12-21): every description names its scaling and hit stats, so Regabond text includes the
+            // scaling lines too (RegabondPlusScaling is now the same; fold it in the final options pass).
+            else if (name == "item.en.nxd")
                 CopyIfDifferent(Path.Combine(modDir, "Options", "FormulaText", "Items", config.CombatPacing.ToString(), Nxd, name), dst, changed);
-            else if (config.Text == TextChoice.RegabondPlusScaling && name == "ability.en.nxd")
+            else if (name == "ability.en.nxd")
                 CopyIfDifferent(Path.Combine(modDir, "Options", "FormulaText", "Abilities", spellChoice, Nxd, name), dst, changed);
             else
                 CopyIfDifferent(Path.Combine(modDir, "Options", "Text", "Regabond", Nxd, name), dst, changed);

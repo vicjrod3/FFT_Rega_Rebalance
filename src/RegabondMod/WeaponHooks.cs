@@ -233,13 +233,19 @@ internal sealed unsafe class WeaponHooks
         return (*flags & 0x200) != 0 ? 0 : 1;
     }
 
-    public const int ProcPaFactor = 5, ProcCap = 80;
+    public const int ProcPaFactor = 5, ProcCap = 80, AxeFlailProc = 50;
 
-    /// <summary>Formula 36 (Geomancy) with X set: min(ProcCap, X + ProcPaFactor x PA). Otherwise the game's 19%.</summary>
+    /// <summary>Axe/flail weapon attacks: 50%. Formula 36 (Geomancy) with X set: min(ProcCap, X + ProcPaFactor x PA). Otherwise the game's 19%.</summary>
     private int ProcChance()
     {
+        byte f = *(byte*)_formula;
+        if ((f == 1 || f == 2) && _itemData != null)
+        {
+            byte type = *(byte*)(_itemData((ushort)*(ushort*)_weaponId) + 5);
+            if (type == 6 || type == 9) return AxeFlailProc; // axes cast Ashura, flails Rush (Victor: 50%)
+        }
         byte x = *(byte*)_x;
-        if (x == 0 || !ProcFromX.Contains(*(byte*)_formula)) return DefaultProc;
+        if (x == 0 || !ProcFromX.Contains(f)) return DefaultProc;
         byte* atk = *(byte**)_attacker;
         return Math.Min(ProcCap, x + ProcPaFactor * (atk == null ? 0 : atk[0x3E]));
     }

@@ -249,9 +249,9 @@ Summary:
 | Kiku-ichimonji | — | 5 (15) |
 | Masamune | — | 5 (15) |
 | Chirijiraden | 22 (25) | 5 (15) |
-| Battle Axe | 6 (9) | — |
-| Giant's Axe | 8 (12) | — |
-| Slasher | 11 (16) | — |
+| Battle Axe | 3 (9) | — |
+| Giant's Axe | 6 (12) | — |
+| Slasher | 8 (16) | — |
 | Rod | 2 (3) | 5 (20) |
 | Thunder Rod | 2 (3) | 5 (20) |
 | Flame Rod | 2 (3) | 5 (20) |
@@ -268,10 +268,10 @@ Summary:
 | Golden Staff | 4 (6) | 20 (15) |
 | Zeus Mace | 4 (6) | — |
 | Staff of the Magi | 4 (7) | — |
-| Iron Flail | 9 (9) | — |
-| Flail of Flame | 11 (11) | — |
-| Morning Star | 15 (16) | — |
-| Scorpion Tail | 7 (23) | — |
+| Iron Flail | 7 (9) | — |
+| Flail of Flame | 9 (11) | — |
+| Morning Star | 10 (16) | — |
+| Scorpion Tail | 11 (23) | — |
 | Romandan Pistol | 5 (6) | — |
 | Mythril Gun | 6 (8) | — |
 | Stoneshooter | 7 (16) | — |
@@ -1063,14 +1063,19 @@ Damage is roughly power × MA, so Times1_3 is about +30% magic damage.
 - Table: `AbilityData` (rows 413, 479).
 
 ### Ability, item and command text (Compatibility)
-- **Regabond** (default): English names and descriptions match this mod.
+- **Regabond** (default): English names and descriptions match this mod, with a Scaling/Hit line on every weapon and
+  action ability (2.4.6; RegabondPlusScaling is now the same and goes in the final options pass).
 - **Vanilla**: Regabond's text files are left out, so the game's (or WotL Restoration's) text shows. Descriptions may
   then not match the numbers.
 - **Battle code changes** (2.4.6, on by default): one switch for every change Regabond makes in the game's code
   instead of a table. It's there for troubleshooting, not for picking pieces (Victor: individual changes don't need
   toggles; they're balanced as a set). Details are in research/damage_code.md.
   - Guns deal WP × (3 + level/5): Romandan Pistol 5, Mythril Gun 6, Stoneshooter 7, about 6 hits at every level.
-  - Axes roll 75–100% of PA, flails 50–100%. Axes 6/8/11, flails 9/11/15.
+  - Axes roll 75–100% of PA, flails 50–100%.
+  - Axes cast Ashura and flails cast Rush on **50%** of hits (vanilla 19%; Victor, 2026-12-21). WP retuned for that,
+    about 6 hits counting half a proc per swing: axes 3/6/8, flails 7/9/10, Scorpion Tail 11.
+  - Fallen units: crystals after 4 turns; gear back to the inventory; a fallen ally's crystal teaches 2 abilities
+    and passes on 60% of its JP per job (enemy crystals stay vanilla).
   - Geomancy status chance = min(80%, X + 5 × PA).
     - X = 40 for Sinkhole, Torrent, Tremor, Wind Slash, Will-o'-the-Wisp, Sandstorm, Snowstorm and Wind Blast:
       60/65/70% at PA 4/5/6 (a Geomancer at level 10/25/45).
