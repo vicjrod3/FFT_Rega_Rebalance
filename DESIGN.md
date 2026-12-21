@@ -195,7 +195,7 @@ Written down from Victor's description on 2026-12-19, so every later change can 
   (174 items: real equip bonuses incl. MP, on-hit procs with their %, elements); every action ability has a
   Scaling/Hit line (366 of 366; the other 137 are support/reaction/movement). Mythril: MA +1 only on Sword, Gun,
   Bow, Vest (Victor's 2026-12-20 trim); Mythril Helm/Armor/Vest MP +10; Shield and Spear have no bonus.
-- **2.4.6 axes/flails 50% procs** (Victor): WP 3/6/8 and 7/9/10/11 (model in DESIGN/balance notes).
+- **2.4.6 axes/flails 50% procs** (Victor): WP 3/6/8 and 7/9/10/10 (model in DESIGN/balance notes).
 - **2.4.6 crystals form after 4 turns** (Victor; one-byte code patch under Battle code changes; the option's text
   will mention it in the final options pass).
 - **Fallen units, planning UI:** plans in research/fallen_units.md and research/planning_ui.md.

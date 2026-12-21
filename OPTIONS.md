@@ -271,7 +271,7 @@ Summary:
 | Iron Flail | 7 (9) | — |
 | Flail of Flame | 9 (11) | — |
 | Morning Star | 10 (16) | — |
-| Scorpion Tail | 11 (23) | — |
+| Scorpion Tail | 10 (23) | — |
 | Romandan Pistol | 5 (6) | — |
 | Mythril Gun | 6 (8) | — |
 | Stoneshooter | 7 (16) | — |
@@ -1073,7 +1073,7 @@ Damage is roughly power × MA, so Times1_3 is about +30% magic damage.
   - Guns deal WP × (3 + level/5): Romandan Pistol 5, Mythril Gun 6, Stoneshooter 7, about 6 hits at every level.
   - Axes roll 75–100% of PA, flails 50–100%.
   - Axes cast Ashura and flails cast Rush on **50%** of hits (vanilla 19%; Victor, 2026-12-21). WP retuned for that,
-    about 6 hits counting half a proc per swing: axes 3/6/8, flails 7/9/10, Scorpion Tail 11.
+    about 6 hits counting half a proc per swing: axes 3/6/8, flails 7/9/10, Scorpion Tail 10.
   - Fallen units: crystals after 4 turns; gear back to the inventory; a fallen ally's crystal teaches 2 abilities
     and passes on 60% of its JP per job (enemy crystals stay vanilla).
   - Geomancy status chance = min(80%, X + 5 × PA).
