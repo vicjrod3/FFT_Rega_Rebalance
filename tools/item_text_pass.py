@@ -67,12 +67,25 @@ def elems(v):
     return [e for e in ELEM if e in xs]
 
 
-def equip_sentences(bonus, mp):
+def load_evasion():
+    """ItemEvasion.txt (the battle-code evasion hook): item id -> (physical, magical)."""
+    ev = {}
+    path = os.path.join(MOD, 'ItemEvasion.txt')
+    if os.path.exists(path):
+        for line in open(path, encoding='utf-8'):
+            t = line.split('#')[0].split()
+            if len(t) >= 3 and t[0].isdigit() and (int(t[1]) or int(t[2])): ev[int(t[0])] = (int(t[1]), int(t[2]))
+    return ev
+
+
+def equip_sentences(bonus, mp, ev=(0, 0)):
     out = []
     stats = [f'{lab} +{bonus.get(f)}' for f, lab in (('PABonus', 'PA'), ('MABonus', 'MA'), ('SpeedBonus', 'Speed'),
                                                        ('MoveBonus', 'Move'), ('JumpBonus', 'Jump'))
              if bonus.get(f) not in (None, '', '0')]
     if mp: stats.append(f'MP +{mp}')
+    if ev[0]: stats.append(f'Evasion +{ev[0]}%')
+    if ev[1]: stats.append(f'Magic evasion +{ev[1]}%')
     if bonus.get('BoostJP') == 'true': stats.append('more JP')
     if stats: out.append('Equipped: ' + ', '.join(stats) + '.')
     grant = items_of(bonus.get('InnateStatus'))
@@ -97,7 +110,12 @@ STRIP = [r'While equipped,[^.\n]*(?:\.|$)', r'Also grants [^.]*\.', r'When (?:at
 def visible(s): return len(re.sub(r'<[^>]+>', '', s))
 
 
+EVASION = {}
+
+
 def main():
+    global EVASION
+    EVASION = load_evasion()
     os.makedirs(WORK, exist_ok=True)
     item, bonus, weap, armor = merged('ItemData'), merged('ItemEquipBonusData'), merged('ItemWeaponData'), merged('ItemArmorData')
     opts = merged('ItemOptionsData')
@@ -135,8 +153,7 @@ def main():
         if ('Armor' in flags or 'Headgear' in flags) and add in armor:
             mp = int(armor[add].get('MPBonus', '0') or 0)
         b = int(it.get('EquipBonusId', '0') or 0)
-        if b: new += equip_sentences(bonus.get(b, {}), mp)
-        elif mp: new.append(f'Equipped: MP +{mp}.')
+        new += equip_sentences(bonus.get(b, {}) if b else {}, mp, EVASION.get(k, (0, 0)))
         effect = ' '.join(new)
         # Sentences we keep from the old effect line (e.g. "When attacking, absorbs the target's HP.") go first.
         tail = [l for l in kept if l.startswith('<color') or l.startswith('(')]

@@ -60,7 +60,7 @@ TYPE_SCALING = {
     'Knife': 'PA and Speed', 'NinjaBlade': 'PA and Speed', 'Bow': 'PA and Speed',
     'Sword': 'PA', 'Polearm': 'PA', 'Crossbow': 'PA', 'Rod': 'PA', 'Cloth': 'PA',
     'KnightSword': 'PA and Brave', 'Katana': 'PA and Brave',
-    'Axe': 'PA (75-100%)', 'Flail': 'PA (50-100%)', 'Bag': 'PA (random)',
+    'Axe': 'PA (75-100%)', 'Flail': 'PA (50-100%)', 'Bag': 'PA (50-100%)',
     'Staff': 'MA', 'Pole': 'MA', 'Book': 'PA and MA', 'Instrument': 'PA and MA',
     'Gun': 'level (no stats)', 'Throwing': 'Speed', 'Bomb': 'Speed',
 }

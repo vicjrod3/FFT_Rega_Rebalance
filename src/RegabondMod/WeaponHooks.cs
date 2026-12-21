@@ -9,7 +9,7 @@ namespace FFT.Regabonds.Rebalance;
 /// Battle-code hooks in fft_enhanced.exe (found with capstone; notes in research/damage_code.md):
 /// <list type="bullet">
 /// <item>Guns (weapon formula 3): damage = WP x (GunBase + attacker level / GunLevelDivisor) instead of WP x WP.</item>
-/// <item>Axes and flails: the game's random 1..PA roll is narrowed to 75-100% (axes) or 50-100% (flails) of PA.</item>
+/// <item>Axes, flails and bags: the game's random 1..PA roll is narrowed to 75-100% (axes) or 50-100% (flails, bags) of PA.</item>
 /// <item>Status procs on damaging abilities (the game's fixed 19%): an ability with formula 36 (Geomancy) and a
 /// non-zero X gets min(80, X + 5 x PA) as its proc chance. X is otherwise unused by that formula.</item>
 /// <item>Talk skills: Insult and Condemn use the caster's Brave / 5 in place of MA; Entice uses (100 - Brave) / 5.</item>
@@ -24,7 +24,7 @@ namespace FFT.Regabonds.Rebalance;
 internal sealed unsafe class WeaponHooks
 {
     public const int GunBase = 3, GunLevelDivisor = 5;
-    private const byte TypeAxe = 6, TypeFlail = 9;
+    private const byte TypeAxe = 6, TypeFlail = 9, TypeBag = 0x11; // bags roll like flails (Victor, 2026-12-21)
 
     // Formula 3's routine: XA = WP + bonus, YA = WP, then modifiers, critical, damage = XA x YA.
     private const string GunSig = "48 83 EC 28 0F B6 0D ?? ?? ?? ?? 0F B6 05 ?? ?? ?? ?? 66 03 C1 66 89 0D ?? ?? ?? ?? " +
@@ -270,7 +270,7 @@ internal sealed unsafe class WeaponHooks
         ushort id = *(ushort*)_weaponId;
         if (id == 0) return;
         byte type = *(byte*)(_itemData!(id) + 5);
-        if (type != TypeAxe && type != TypeFlail) return;
+        if (type != TypeAxe && type != TypeFlail && type != TypeBag) return;
         byte* attacker = *(byte**)_attacker;
         if (attacker == null) return;
         int pa = attacker[0x3E];

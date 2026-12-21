@@ -195,6 +195,17 @@ Written down from Victor's description on 2026-12-19, so every later change can 
   (174 items: real equip bonuses incl. MP, on-hit procs with their %, elements); every action ability has a
   Scaling/Hit line (366 of 366; the other 137 are support/reaction/movement). Mythril: MA +1 only on Sword, Gun,
   Bow, Vest (Victor's 2026-12-20 trim); Mythril Helm/Armor/Vest MP +10; Shield and Spear have no bonus.
+- **2.4.6 item review, round 1** (Victor, 10:51 PM; research/item_review.md):
+  - Dagger: Poison proc instead of Speed +1. Thief's Cap and Ninja Gear Speed +1 (was +2).
+  - Headband and Power Garb PA +1 (Monk bare hands count PA twice).
+  - Ashura (everyone, Samurai included): formula 49, ((PA + 2) / 2) x PA, physical (can be evaded), was MA x 8.
+    Same numbers as before for a Knight/Samurai (Lv25: 24, Lv45: 40); MA no longer helps (the "mage axe").
+  - Escutcheon II 50/40 (was 65/50; next best shield Venetian 40/25). Chaos Blade WP 20 (was 27).
+  - Set pieces: Golden Shield Halve Dark, Golden Helm immune Doom, Golden Armor Boosts Holy; Diamond Armor Protect,
+    Diamond Helm starts with Protect, Diamond Shield Halves Earth, Crystal Mail starts with Shell.
+  - Bags roll 50-100% of PA like flails.
+  - Item evasion (ItemEvasion.txt): clothing +5/8/12% physical, robes +5/8/12% magical by tier, Thief's Cap +10%;
+    clothing HP -4/6/10% and robe HP -2/4/6% to match.
 - **2.4.6 axes/flails 50% procs** (Victor): WP 3/6/8 and 7/9/10/10; axes lost their v2.3 PA +1/+2 (Victor: an early uniqueness attempt). Mythril Shield: immune to Silence (bonus row 59), its magick touch (model in DESIGN/balance notes).
 - **2.4.6 crystals form after 4 turns** (Victor; one-byte code patch under Battle code changes; the option's text
   will mention it in the final options pass).
