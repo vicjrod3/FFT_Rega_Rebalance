@@ -40,7 +40,8 @@ All under "Battle code changes" (FallenHooks.cs):
   the base bag holds ids 1..0x104 only).
 - **2 skills:** a hook after the crystal builder (0x271EFC) trims the rolled ability list (0x11A6AC8, 19 jobs x 3
   bytes) to 2, and clears the trimmed abilities from the two display bitmaps (0x11A6B0E, 0x11A6B61 + row x 0x40).
-  The two kept are picked from the units' bytes, not the RNG. Applies to every crystal.
+  The two kept are picked from the units' bytes, not the RNG. Only for crystals of fallen party members; enemy
+  crystals stay vanilla (Victor, 8:56 PM).
 - **JP:** on "acquire abilities" from a fallen *party member's* crystal (unit index at 0x11A6B0A), 60% of each job's
   total JP (+0x11E) goes to the picker's same job through the game's AddJp (0x283664: caps 9,999, updates job level
   and unlocks). JP for locked jobs, and past the cap, goes to the picker's current job. There is no "generic" JP

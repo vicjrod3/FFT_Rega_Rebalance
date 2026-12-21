@@ -10,7 +10,7 @@ namespace FFT.Regabonds.Rebalance;
 /// <list type="bullet">
 /// <item>Gear is never lost: when a fallen party member turns into a crystal or a chest, everything it had equipped
 ///   goes back to the inventory (the game's AddItem; a stack already at 99 keeps 99).</item>
-/// <item>A crystal teaches at most 2 abilities: the game rolls its usual list, then this keeps 2 of them (picked
+/// <item>A fallen ally's crystal teaches at most 2 abilities (enemy crystals stay vanilla): the game rolls its usual list, then this keeps 2 of them (picked
 ///   from the units' own bytes, no extra random draw, so multiplayer copies stay alike).</item>
 /// <item>Taking a fallen party member's crystal ("acquire abilities") also passes on JP: 60% of the total JP the
 ///   fallen unit earned in each job goes to the same job of the picker, through the game's own JP routine (job
@@ -163,6 +163,7 @@ internal sealed unsafe class FallenHooks
         {
             if ((*(int*)_area & 1) == 0 || *(int*)_area == -1) return r; // no abilities to give (or no crystal)
             int idx = *_crystalIndex;
+            if (idx >= UnitCount || !PartyMember(Unit(idx))) return r; // enemy crystals stay vanilla (Victor)
             byte* rows = _area + 0x18;
             var bits = new List<(int Row, int Bit)>();
             for (int row = 0; row < 19; row++)
