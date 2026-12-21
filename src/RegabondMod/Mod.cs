@@ -48,17 +48,20 @@ public class Mod : IMod
         }
 
         if (config.BattleCode == OnOff.Off) return;
-        if (!loader.GetController<IStartupScanner>().TryGetTarget(out var scanner) ||
-            !loader.GetController<IReloadedHooks>().TryGetTarget(out var hooks))
+        if (!loader.GetController<IReloadedHooks>().TryGetTarget(out var hooks))
         {
-            logger.WriteLine(Tag + "the Reloaded hooks or sigscan library isn't loaded - guns, axes and flails keep the game's damage.", logger.ColorYellow);
+            logger.WriteLine(Tag + "the Reloaded hooks library isn't loaded - guns, axes and flails keep the game's damage.", logger.ColorYellow);
             return;
         }
         nint exeBase = Process.GetCurrentProcess().MainModule!.BaseAddress;
         Action<string, bool> log = (m, warn) => logger.WriteLine(Tag + m, warn ? logger.ColorYellow : logger.TextColor);
-        _weaponHooks = new WeaponHooks(scanner, hooks, exeBase, log);
-        CrystalTimer.Install(scanner, exeBase, log);
-        _fallenHooks = new FallenHooks(scanner, hooks, exeBase, log);
+        ExeImage exe;
+        try { exe = new ExeImage(exeBase); }
+        catch (Exception e) { log($"could not read the game's exe ({e.Message}) - battle code changes are off.", true); return; }
+        try { _weaponHooks = new WeaponHooks(exe, hooks, exeBase, log); } catch (Exception e) { log($"weapon hooks failed: {e.Message}", true); }
+        try { CrystalTimer.Install(exe, exeBase, log); } catch (Exception e) { log($"crystal timer failed: {e.Message}", true); }
+        try { _fallenHooks = new FallenHooks(exe, hooks, exeBase, log); } catch (Exception e) { log($"fallen units failed: {e.Message}", true); }
+        log("text probe starts; it logs at 1, 3 and 6 minutes after launch.", false);
         TextProbe.Start(log);
     }
 

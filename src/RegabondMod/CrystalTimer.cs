@@ -18,16 +18,15 @@ internal static unsafe class CrystalTimer
     [DllImport("kernel32.dll")]
     private static extern bool VirtualProtect(nint address, nuint size, uint protect, out uint old);
 
-    public static void Install(IStartupScanner scanner, nint baseAddress, Action<string, bool> log)
+    public static void Install(ExeImage exe, nint baseAddress, Action<string, bool> log)
     {
-        scanner.AddMainModuleScan(Sig, r =>
-        {
-            if (!r.Found) { log("crystal timer not found - crystals keep 3 turns.", true); return; }
-            nint at = baseAddress + r.Offset + ImmediateOffset;
-            if (!VirtualProtect(at, 1, 0x40, out uint old)) { log("crystal timer: memory is protected - crystals keep 3 turns.", true); return; }
-            *(byte*)at = Turns;
-            VirtualProtect(at, 1, old, out _);
-            log($"crystals form after {Turns} turns (patch at 0x{at - baseAddress:X}).", false);
-        });
+        nint site = exe.Find(Sig);
+        if (site == 0) { log("crystal timer not found - crystals keep 3 turns.", true); return; }
+        nint at = site + ImmediateOffset;
+        if (*(byte*)at != 3) { log($"crystal timer: unexpected byte {*(byte*)at} (another mod?) - left alone.", true); return; }
+        if (!VirtualProtect(at, 1, 0x40, out uint old)) { log("crystal timer: memory is protected - crystals keep 3 turns.", true); return; }
+        *(byte*)at = Turns;
+        VirtualProtect(at, 1, old, out _);
+        log($"crystals form after {Turns} turns (patch at 0x{at - baseAddress:X}).", false);
     }
 }
