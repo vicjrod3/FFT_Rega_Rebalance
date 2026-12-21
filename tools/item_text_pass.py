@@ -187,9 +187,7 @@ def main():
                     new.append(lab('On hit', f'{pc}% {what}'))
             es = elems(w.get('Elements'))
             if es: new.append(lab('Element', csv(es)))
-        mp = 0
-        if ('Armor' in flags or 'Headgear' in flags) and add in armor:
-            mp = int(armor[add].get('MPBonus', '0') or 0)
+        mp = 0  # armor and headgear MP shows in the item panel's own HP/MP boxes (Victor, 2026-12-21)
         b = int(it.get('EquipBonusId', '0') or 0)
         new += equip_sentences(bonus.get(b, {}) if b else {}, mp, EVASION.get(k, (0, 0)))
         # Lore stays on top; leftover mechanics sentences from the old text stay next to it, then our labeled lines,
