@@ -27,6 +27,37 @@ internal sealed unsafe class GuildHooks
 
     [Function(CallingConventions.Microsoft)] public delegate void BuildFn();
     [Function(CallingConventions.Microsoft)] public delegate void MenuUnitFn(nint record, int index);
+    [Function(CallingConventions.Microsoft)] public delegate int FeeFn(int index);
+    [Function(CallingConventions.Microsoft)] public delegate int GetVarFn(int var);
+
+    // 2.9.1: the hire fee scales with the recruit's level: vanilla 1,000 + gear, plus FeePerLevel per level above 1.
+    // The fee routine 0x2EEC2C has only the two hire callers; the Guild's fee board is rewritten to match (UiTextProbe).
+    public const int FeePerLevel = 100;
+    private const string FeeSig = "48 83 EC 28 48 63 C1 4C 8D 05 ?? ?? ?? ?? 41 B9 E8 03 00 00 41 BA 05 00 00 00";
+    private const string HireSig = "0F BF 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? F7 D8 8B C8 E8 ?? ?? ?? ?? 8B 4C 24 50";
+    private IHook<FeeFn>? _feeHook; private FeeFn? _feeFn;
+    private GetVarFn _getVar = null!;
+    private short* _selected;
+
+    private int Scaled(int index, int vanilla)
+    {
+        if (index < 0 || index >= Candidates) return vanilla;
+        byte* rec = _candidates + index * CandidateSize;
+        int level = rec[RLevel];
+        return level is >= 2 and <= 99 ? vanilla + FeePerLevel * (level - 1) : vanilla;
+    }
+
+    private int OnFee(int index)
+    {
+        int vanilla = _feeHook!.OriginalFunction(index);
+        try
+        {
+            int fee = Scaled(index, vanilla);
+            if (fee != vanilla) BattleLog.Write($"guild: hire fee {fee} (vanilla {vanilla}, level {_candidates[index * CandidateSize + RLevel]})");
+            return fee;
+        }
+        catch { return vanilla; }
+    }
 
     private const string BuildSig = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 54 41 55 41 56 41 57 48 83 EC 20 E8 ?? ?? ?? ?? 33 DB 44 8B F8 85 C0 0F 88 ?? ?? ?? ?? E8 ?? ?? ?? ?? 8B EB 4C 8D 2D ?? ?? ?? ?? 44 8B F3 48 8D 3D ?? ?? ?? ?? 44 8B E3 83 FD 08";
     private const string MenuUnitSig = "48 89 5C 24 18 55 56 57 41 56 41 57 48 81 EC 30 02 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 20 02 00 00 44 8A 41 01 48 8B E9 4C 63 F2 48 8B D1 48 8D 4C 24 20 C7 05 ?? ?? ?? ?? 01 00 00 00";
@@ -40,12 +71,13 @@ internal sealed unsafe class GuildHooks
     private MenuUnitFn? _menuUnit;
     private IHook<BuildFn>? _hook; private BuildFn? _fn;
     private IHook<MenuUnitFn>? _menuHook; private MenuUnitFn? _menuFn;
+    private FeeFn? _feeOriginal;
 
     /// <summary>The Guild list's menu units are (re)built: the list is opening. Only asks for the price probe.</summary>
     private void OnMenuUnit(nint record, int index)
     {
         _menuHook!.OriginalFunction(record, index);
-        try { UiTextProbe.RequestDump("guild"); } catch { }
+        try { UiTextProbe.RequestGuild(); } catch { }
     }
 
     public GuildHooks(ExeImage exe, IReloadedHooks hooks, nint exeBase, Action<string, bool> log)
@@ -65,6 +97,25 @@ internal sealed unsafe class GuildHooks
             _menuHook = hooks.CreateHook<MenuUnitFn>(_menuFn = OnMenuUnit, (long)menu).Activate();
             _menuUnit = _menuHook.OriginalFunction;
             _hook = hooks.CreateHook(_fn = OnBuild, (long)build).Activate();
+            nint fee = exe.Find(FeeSig), hire = exe.Find(HireSig);
+            // Hire site: movsx ecx, [selected]; call fee; neg eax; mov ecx, eax; call AddGil (whose +0x0D calls GetVar).
+            nint addGil = hire == 0 ? 0 : hire + 0x15 + exe.Int32At(hire + 0x11);
+            if (fee != 0 && hire != 0 && hire + 12 + exe.Int32At(hire + 8) == fee && exe.ByteAt(addGil + 0x0D) == 0xE8)
+            {
+                _selected = (short*)(hire + 7 + exe.Int32At(hire + 3));
+                _getVar = hooks.CreateWrapper<GetVarFn>((long)(addGil + 0x12 + exe.Int32At(addGil + 0x0E)), out _);
+                _feeHook = hooks.CreateHook<FeeFn>(_feeFn = OnFee, (long)fee).Activate();
+                _feeOriginal = _feeHook.OriginalFunction;
+                UiTextProbe.GuildFee = () =>
+                {
+                    int i = *_selected;
+                    if (i < 0 || i >= Candidates || _candidates[i * CandidateSize + RSlot] == 0xFF) return null;
+                    int v = _feeOriginal!(i);
+                    return (v, Scaled(i, v), _getVar(0x2C));
+                };
+                log($"Guild fee: +{FeePerLevel} gil per recruit level above 1 (fee board matched).", false);
+            }
+            else log("Guild fee routine not found - fee stays vanilla.", true);
             log($"Guild recruits join at the party's top-{TopUnits} average level, +{JpPerLevel} Squire JP per level (hook at 0x{build - exeBase:X}).", false);
         }
         catch (Exception e) { log($"Guild recruit hook failed ({e.Message}) - recruits stay level 1.", true); }

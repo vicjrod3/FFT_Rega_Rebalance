@@ -82,6 +82,113 @@ internal static unsafe class UiTextProbe
     private static DateTime _dumpDue = DateTime.MaxValue;
     private static string _dumpScreen = "";
     private static bool _digitsOnly;
+    // 2.9.1: the Guild's fee boards (found by the 2.9.0 dump: TextBoardReferralFee and TextBoardGillTotal, each
+    // widget's LayerRoot/Title). While the Guild shows them, a fee equal to the vanilla fee of the selected recruit is
+    // rewritten to the scaled fee, and the total after hiring moves by the same difference.
+    public static Func<(int vanilla, int scaled, int gil)?>? GuildFee;
+    private static DateTime _guildDue = DateTime.MaxValue;
+    private static byte* _feeNode, _totalNode;
+    private static string _totalWritten = "";
+    public static void RequestGuild()
+    {
+        if (_off || _registry == null || _setText == null || GuildFee == null) return;
+        if (_guildDue == DateTime.MaxValue) _guildDue = DateTime.Now.AddSeconds(1.0);
+    }
+
+    private static void LocateGuild()
+    {
+        _pages.Clear(); _clock.Restart();
+        var texts = new List<(nint node, string path, nint ui)>();
+        nint reg = Readable((nint)_registry, 8) ? *_registry : 0;
+        nint agents = Readable(reg + RegistryAgents, 8) ? *(nint*)(reg + RegistryAgents) : 0;
+        if (agents == 0) return;
+        var seen = new HashSet<nint>();
+        for (int k = 0; k < AgentSlots && _clock.ElapsedMilliseconds < 150; k++)
+        {
+            nint ag = Readable(agents + k * 8, 8) ? *(nint*)(agents + k * 8) : 0;
+            if (ag == 0 || !Readable(ag, Fields * 8)) continue;
+            for (int f = 0; f < Fields; f++)
+            {
+                nint p = *(nint*)(ag + f * 8);
+                Collect(p, seen, texts);
+                if (!IsUi(p) && Readable(p, Fields * 8))
+                    for (int g = 0; g < Fields; g++) Collect(*(nint*)(p + g * 8), seen, texts);
+            }
+        }
+        _feeNode = _totalNode = null;
+        foreach (var (n, path, _) in texts)
+        {
+            if (path.StartsWith("TextBoardReferralFee/", StringComparison.Ordinal) && path.EndsWith("/Title")) _feeNode = (byte*)n;
+            if (path.StartsWith("TextBoardGillTotal/", StringComparison.Ordinal) && path.EndsWith("/Title")) _totalNode = (byte*)n;
+        }
+        BattleLog.Write($"guild fee: board {(_feeNode != null ? $"found (\"{TextOf(_feeNode)}\")" : "not found")}, total {(_totalNode != null ? $"found (\"{TextOf(_totalNode)}\")" : "not found")} ({_clock.ElapsedMilliseconds} ms)");
+    }
+
+    /// <summary>The number in a text (digits only, separators and format codes skipped); -1 if none.</summary>
+    private static long NumberIn(string t)
+    {
+        long v = 0; bool any = false;
+        foreach (char ch in t) if (ch >= '0' && ch <= '9') { v = v * 10 + (ch - '0'); any = true; if (v > 1_000_000_000) return -1; }
+        return any ? v : -1;
+    }
+
+    /// <summary>A number written like the game's own: digit groups joined by whatever the original put between
+    /// them (its comma and format codes), or a plain comma.</summary>
+    private static string Formatted(long v, string like)
+    {
+        string join = ",";
+        int c = like.IndexOf(',');
+        if (c > 0)
+        {
+            int a = c, b = c;
+            while (a > 0 && !char.IsDigit(like[a - 1])) a--;
+            while (b < like.Length - 1 && !char.IsDigit(like[b + 1])) b++;
+            join = like.Substring(a, b - a + 1);
+        }
+        string digits = v.ToString();
+        var sb = new StringBuilder();
+        int first = digits.Length % 3 == 0 ? 3 : digits.Length % 3;
+        sb.Append(digits, 0, first);
+        for (int i = first; i < digits.Length; i += 3) sb.Append(join).Append(digits, i, 3);
+        int lead = 0; while (lead < like.Length && !char.IsDigit(like[lead])) lead++;
+        int tail = like.Length; while (tail > 0 && !char.IsDigit(like[tail - 1])) tail--;
+        return like[..lead] + sb + like[tail..];
+    }
+
+    private static void GuildLines()
+    {
+        _pages.Clear();
+        if (!Readable((nint)_feeNode, 0x140) || *(int*)(_feeNode + NodeType) != TextNode) { _feeNode = _totalNode = null; return; }
+        if (_feeNode[NodeVisible] == 0) return;
+        var fee = GuildFee?.Invoke();
+        if (fee == null || fee.Value.vanilla == fee.Value.scaled) return;
+        string now = TextOf(_feeNode);
+        long shown = NumberIn(now);
+        if (shown == fee.Value.vanilla)
+        {
+            Write(_feeNode, Formatted(fee.Value.scaled, now));
+            if (_totalNode != null && Readable((nint)_totalNode, 0x140) && *(int*)(_totalNode + NodeType) == TextNode)
+            {
+                string t = TextOf(_totalNode);
+                long total = NumberIn(t);
+                if (total >= 0 && t != _totalWritten && total == fee.Value.gil - fee.Value.vanilla) // gil after hiring, as the game counted it
+                {
+                    _totalWritten = Formatted(Math.Max(0, total + fee.Value.vanilla - fee.Value.scaled), t);
+                    Write(_totalNode, _totalWritten);
+                }
+            }
+        }
+    }
+
+    private static void Write(byte* n, string text)
+    {
+        byte[] bytes = Encoding.UTF8.GetBytes(text + "\0");
+        if (bytes.Length > 512) return;
+        if (_buffer == 0) _buffer = Marshal.AllocHGlobal(512);
+        Marshal.Copy(bytes, 0, _buffer, bytes.Length);
+        _setText(n, (byte*)_buffer);
+    }
+
     public static void RequestDump(string screen)
     {
         if (_off || _registry == null || _dumps >= MaxDumps || _dumpDue != DateTime.MaxValue) return;
@@ -96,6 +203,8 @@ internal static unsafe class UiTextProbe
         {
             if (DateTime.Now >= _locateDue) { _locateDue = DateTime.MaxValue; Locate(); LocateValues(); }
             if (DateTime.Now >= _dumpDue) { _dumpDue = DateTime.MaxValue; _digitsOnly = true; Dump(_dumpScreen); }
+            if (DateTime.Now >= _guildDue) { _guildDue = DateTime.MaxValue; LocateGuild(); }
+            if (_feeNode != null) GuildLines();
             if (_helpNode != null) PoolLine();
             if (_copies.Count > 0) ValueLines();
         }
@@ -254,8 +363,6 @@ internal static unsafe class UiTextProbe
                 // The label copy stays inside the label's own component (as the original), shifted left and one row down.
                 var labelCopy = Dup(ui, lab, labLayer, lab, *(int*)(lab + NodeX) - LabelShift, *(int*)(lab + NodeY) + HeaderRow, new Copy { Kind = 'L', Original = (nint)lab, Header = true });
                 if (labelCopy != null) *(int*)(labelCopy + NodeW) = *(int*)(lab + NodeW) + LabelShift + 4;
-                if (bar != null && (IsImage(bar) || *(int*)(bar + NodeType) == TextNode))
-                    Dup(ui, bar, parent, bar, *(int*)(bar + NodeX) - LabelShift, *(int*)(bar + NodeY) + HeaderRow, new Copy { Kind = 'I', Original = (nint)bar, Header = true });
                 if (_ancestors.ContainsKey(n)) Banner(ui, n, parent, *(int*)((bar != null ? bar : labRef) + NodeX) - LabelShift);
                 Dup(ui, (byte*)n, parent, (byte*)n, x, y + HeaderRow, new Copy { Kind = 'V', Original = n, Header = true, Measure = n, BaseX = x, DigitW = HeaderDigitW });
                 made++;
@@ -333,6 +440,7 @@ internal static unsafe class UiTextProbe
         int ax = AbsX(jp), ay = AbsY(jp) + 15;
         int layerAbsX = ax - *(int*)((byte*)jp + NodeX);   // jp's layer origin, same frame
         byte* best = null; long bestArea = long.MaxValue; int bestAbs = 0;
+        byte* bar = null; int barAbs = int.MinValue;
         var log = new StringBuilder();
         void Walk(byte* l, int ox, int oy, int d)
         {
@@ -353,11 +461,20 @@ internal static unsafe class UiTextProbe
                     if (Math.Abs(my - ay) < 80) log.Append($" {Str(*(byte**)(m + NodeName))}[{t}]({mx},{my} {w}x{h})");
                     if (w >= 60 && h >= 20 && h <= 60 && mx <= ax && mx + w >= ax + 40 && my <= ay && my + h >= ay && (long)w * h < bestArea)
                     { best = m; bestArea = (long)w * h; bestAbs = mx; }
+                    // The JP row's green bar: a narrow nine-grid on the row, just left of the JP label.
+                    if (t == 4 && w <= 24 && h >= 20 && h <= 40 && my <= ay && my + h >= ay && mx < ax && mx > ax - 80 && mx > barAbs)
+                    { bar = m; barAbs = mx; }
                 }
             }
         }
         Walk(top + WidgetRoot, *(int*)(top + WidgetRoot + NodeX), *(int*)(top + WidgetRoot + NodeY), 0);
         BattleLog.Write($"GJP: header images near the JP number ({ax},{ay}):{log}");
+        if (bar != null && *(byte**)(bar + NodeParent) != null)
+        {
+            Dup(ui, bar, *(byte**)(bar + NodeParent), bar, *(int*)(bar + NodeX) - LabelShift, *(int*)(bar + NodeY) + HeaderRow, new Copy { Kind = 'I', Original = (nint)bar, Header = true });
+            BattleLog.Write($"GJP: header bar from {Str(*(byte**)(bar + NodeName))} at {barAbs}");
+        }
+        else BattleLog.Write("GJP: no green bar on the header JP row found");
         if (best == null) { BattleLog.Write("GJP: no banner behind the header JP found"); return; }
         byte* bp = *(byte**)(best + NodeParent);
         if (bp == null) return;
