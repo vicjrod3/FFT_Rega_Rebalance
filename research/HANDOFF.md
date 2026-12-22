@@ -1,6 +1,6 @@
 # Handoff (2026-12-22, overnight)
 
-**Installed: 2.9.17** (check ModVersion in C:\Reloaded-II\Mods\FFT.Regabonds.Rebalance\ModConfig.json).
+**Installed: 2.9.18 (pending install)** (check ModVersion in C:\Reloaded-II\Mods\FFT.Regabonds.Rebalance\ModConfig.json).
 
 ## Untested in game (2.9.6 to 2.9.11): one session
 1. Knight with Parry + Counter: both can trigger, one per hit (fall-through). The battle log `parry:` and `reaction:` lines show the rolls.
@@ -28,6 +28,9 @@
     (Bruce Lv9 = 2,150); with less gil than the fee, the hire is refused; the charged amount (`gil: -N`) matches.
     The grid title should read "Who will you recruit?" with no fee (log `guild fee: title ...` or `no title ... among N texts`).
     Each grid card shows "N GJP" right of its fee (position is approximate; tell me if it overlaps).
+15. 2.9.18 inspect probe (read-only): with the battle log on, open the Guild recruit list and move over a few
+    recruits, open one's confirm screen; then leave, open the party roster, pick a unit, open its job grid, a job
+    card and its abilities. The `menu probe:` lines tell me how those screens pick their unit.
 9. Performer: Bard and Dancer both show as "Performer" with songs and dances, unlocked by Orator 3 + Geomancer 3.
 
 ## Done overnight (research, pushed)
