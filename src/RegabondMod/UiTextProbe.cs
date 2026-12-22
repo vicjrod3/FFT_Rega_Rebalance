@@ -266,6 +266,8 @@ internal static unsafe class UiTextProbe
             if (_feeAll.Count > 0) GuildLines();
             if (_helpNode != null) PoolLine();
             if (_copies.Count > 0) ValueLines();
+            if (BattleLog.On && _hudLogs < HudLogLimit)
+                try { HudWatch(); } catch (Exception e) { _hudLogs = HudLogLimit; BattleLog.Write($"hud layout: off ({e.Message})"); }
         }
         catch (Exception e) { _off = true; _helpNode = null; BattleLog.Write($"GJP line: off ({e.Message})"); }
     }
@@ -801,6 +803,72 @@ internal static unsafe class UiTextProbe
         if (bytes.Length > 512) return;
         Marshal.Copy(bytes, 0, _buffer, bytes.Length);
         _setText(n, (byte*)_buffer);
+    }
+
+    // 2.9.10, read-only layout log for the area-damage preview (research/area_preview.md): watches the big UIs (the
+    // battle HUD and the menus, >1000 widgets, which Dump skips) and logs the shown widgets whenever that set changes,
+    // with the text of the ones just shown. Up to HudLogLimit changes per session; writes nothing to the game.
+    private const int HudLogLimit = 200;
+    private static int _hudLogs;
+    private static DateTime _hudNext, _hudFind;
+    private static readonly List<nint> _huds = new();
+    private static HashSet<nint> _hudShown = new();
+    private static readonly Dictionary<nint, string> _hudNames = new();
+
+    private static void HudWatch()
+    {
+        if (DateTime.Now < _hudNext) return;
+        _hudNext = DateTime.Now.AddMilliseconds(400);
+        _clock.Restart();
+        if (DateTime.Now >= _hudFind)
+        {
+            _hudFind = DateTime.Now.AddSeconds(5);
+            _pages.Clear(); _huds.Clear();
+            nint reg = Readable((nint)_registry, 8) ? *_registry : 0;
+            nint agents = Readable(reg + RegistryAgents, 8) ? *(nint*)(reg + RegistryAgents) : 0;
+            if (agents == 0) return;
+            for (int k = 0; k < AgentSlots && _clock.ElapsedMilliseconds < 100; k++)
+            {
+                nint ag = Readable(agents + k * 8, 8) ? *(nint*)(agents + k * 8) : 0;
+                if (ag == 0 || !Readable(ag, Fields * 8)) continue;
+                for (int f = 0; f < Fields; f++)
+                {
+                    nint p = *(nint*)(ag + f * 8);
+                    if (IsUi(p) && *(byte***)(p + UiWidgetsEnd) - *(byte***)(p + UiWidgets) > 1000 && !_huds.Contains(p)) _huds.Add(p);
+                }
+            }
+        }
+        var shown = new HashSet<nint>();
+        foreach (nint ui in _huds)
+        {
+            if (!IsUi(ui) || ((byte*)ui)[UiShown] == 0) continue;
+            byte** b = *(byte***)(ui + UiWidgets), e = *(byte***)(ui + UiWidgetsEnd);
+            if (!Readable((nint)b, (int)((e - b) * 8))) continue;
+            for (byte** w = b; w < e; w++)
+            {
+                byte* wd = *w;
+                if (wd == null || !Readable((nint)wd, 0x220) || wd[WidgetShown] == 0) continue;
+                shown.Add((nint)wd);
+                if (!_hudNames.ContainsKey((nint)wd)) _hudNames[(nint)wd] = Str(*(byte**)(wd + WidgetName));
+            }
+        }
+        if (shown.SetEquals(_hudShown)) return;
+        var added = shown.Where(x => !_hudShown.Contains(x)).ToList();
+        var gone = _hudShown.Where(x => !shown.Contains(x)).ToList();
+        _hudShown = shown;
+        if (_hudLogs == 0 || added.Count + gone.Count > 0)
+        {
+            _hudLogs++;
+            var sb = new StringBuilder($"hud layout #{_hudLogs}: {shown.Count} shown; +{added.Count}: {string.Join(' ', added.Select(x => _hudNames[x]).Take(40))}; -{gone.Count}: {string.Join(' ', gone.Select(x => _hudNames.TryGetValue(x, out var n) ? n : "?").Take(40))}\n");
+            int lines = 0; _uiStart = 0; _digitsOnly = false;
+            foreach (nint wd in added.Take(12))
+            {
+                byte* w = (byte*)wd;
+                sb.Append($"  widget {_hudNames[wd]} 0x{wd:X}\n");
+                if (lines < 80) Walk(w + WidgetRoot, _hudNames[wd], 0, sb, ref lines);
+            }
+            BattleLog.Write(sb.ToString().TrimEnd());
+        }
     }
 
     private static void Dump(string screen)
