@@ -166,6 +166,8 @@ internal static unsafe class UiTextProbe
     private static readonly Dictionary<nint, nint[]> _ancestors = new();
     private static readonly Dictionary<nint, nint[]> _cardChains = new();
     private static readonly Stack<nint> _chain = new();
+    private static readonly Dictionary<nint, nint> _uiOf = new();
+    private static nint _curUi;
     private static bool _panelLogged;
 
     private static void LocateValues()
@@ -173,7 +175,7 @@ internal static unsafe class UiTextProbe
         if (_cloneNode == null || _insertAfter == null) return;
         _pages.Clear(); _clock.Restart();
         var texts = new List<(nint node, string path, nint ui)>();
-        _ancestors.Clear();
+        _ancestors.Clear(); _uiOf.Clear();
         nint reg = Readable((nint)_registry, 8) ? *_registry : 0;
         nint agents = Readable(reg + RegistryAgents, 8) ? *(nint*)(reg + RegistryAgents) : 0;
         if (agents == 0) return;
@@ -197,6 +199,7 @@ internal static unsafe class UiTextProbe
         {
             bool card = path.EndsWith("/GroupJp/TitleJp") && *(int*)((byte*)n + TextKey) == 1034;
             bool header = path.Contains("Status/") && path.Contains("UnitInfoLeft=UnitInfoLeft/LayerAll/") && path.EndsWith("/TextJobJp");
+            if (header && !HeaderGjp) continue;
             if (!card && !header) continue;
             if (card) { _cardTitles.Add(n); _cardChains[n] = _ancestors.TryGetValue(n, out var ch) ? ch : Array.Empty<nint>(); }
             if (_copies.Any(c => c.Original == n)) continue;
@@ -229,14 +232,19 @@ internal static unsafe class UiTextProbe
             {
                 // Header (job grid only): "GJP" from the "JP" label piece, the value from the JP number piece
                 // (right-aligned with it), the green bar from JobJp, and a copy of the row's translucent banner.
-                byte* lab = ChildNamed(parent, "TextBoardJp"), bar = ChildNamed(parent, "JobJp");
-                if (lab == null) { BattleLog.Write("GJP: the header's JP label wasn't found"); continue; }
-                int lx = *(int*)(lab + NodeX), ly = *(int*)(lab + NodeY);
-                Banner(ui, n, parent, *(int*)((bar != null ? bar : lab) + NodeX) - LabelShift);
-                var labelCopy = Dup(ui, lab, parent, lab, lx - LabelShift, ly + HeaderRow, new Copy { Kind = 'L', Original = (nint)lab, Header = true });
+                byte* labRef = ChildNamed(parent, "TextBoardJp"), bar = ChildNamed(parent, "JobJp");
+                if (labRef == null || *(int*)(labRef + NodeType) != RefNode) { BattleLog.Write("GJP: the header's JP label wasn't found"); continue; }
+                byte* labComp = *(byte**)(labRef + RefCache);
+                byte* lab = labComp == null || !Readable((nint)labComp, 0x220) ? null : FirstText(labComp + WidgetRoot, 0);
+                if (lab == null) { BattleLog.Write("GJP: the header's JP label has no text piece"); continue; }
+                byte* labLayer = *(byte**)(lab + NodeParent);
+                if (labLayer == null) continue;
+                // The label copy stays inside the label's own component (as the original), shifted left and one row down.
+                var labelCopy = Dup(ui, lab, labLayer, lab, *(int*)(lab + NodeX) - LabelShift, *(int*)(lab + NodeY) + HeaderRow, new Copy { Kind = 'L', Original = (nint)lab, Header = true });
                 if (labelCopy != null) *(int*)(labelCopy + NodeW) = *(int*)(lab + NodeW) + LabelShift + 4;
-                if (bar != null && IsImage(bar))
+                if (bar != null && (IsImage(bar) || *(int*)(bar + NodeType) == TextNode))
                     Dup(ui, bar, parent, bar, *(int*)(bar + NodeX) - LabelShift, *(int*)(bar + NodeY) + HeaderRow, new Copy { Kind = 'I', Original = (nint)bar, Header = true });
+                if (_ancestors.ContainsKey(n)) Banner(ui, n, parent, *(int*)((bar != null ? bar : labRef) + NodeX) - LabelShift);
                 Dup(ui, (byte*)n, parent, (byte*)n, x, y + HeaderRow, new Copy { Kind = 'V', Original = n, Header = true, Measure = n, BaseX = x, DigitW = HeaderDigitW });
                 made++;
                 LogLayer(path, parent);
@@ -245,6 +253,9 @@ internal static unsafe class UiTextProbe
         BattleLog.Write($"GJP: {made} piece(s) made, {_copies.Count} in use, {_cardTitles.Count} job card(s) ({_clock.ElapsedMilliseconds} ms)");
     }
 
+    // The job grid header's GJP row: off until it is tested with a later feature batch (2.8.17 crashed there by
+    // setting text on a copied reference node; 2.8.18 fixes that, but the row also never showed).
+    private const bool HeaderGjp = false;
     private const int LabelShift = 10, CardDigitW = 17, HeaderDigitW = 13;
 
     private static bool IsImage(byte* n) { int t = *(int*)(n + NodeType); return t == 2 || t == 4; }
@@ -265,7 +276,7 @@ internal static unsafe class UiTextProbe
         { BattleLog.Write($"GJP: copying {Str(*(byte**)(src + NodeName))} failed"); return null; }
         copy[NodeVisible] = 0;
         _insertAfter(parent, copy, after);
-        if (*(int*)(copy + NodeType) == TextNode) *(int*)(copy + TextKey) = 0;
+        if (*(int*)(copy + NodeType) == TextNode && c.Kind != 'I') *(int*)(copy + TextKey) = 0;
         *(int*)(copy + NodeX) = x; *(int*)(copy + NodeY) = y;
         copy[NodeDirty] = 1;
         c.Node = (nint)copy; c.Parent = (nint)parent;
@@ -286,39 +297,59 @@ internal static unsafe class UiTextProbe
         return y;
     }
 
-    /// <summary>The header row's translucent banner: the smallest image behind the JP number (same component), copied
-    /// one row lower and trimmed to start just left of the GJP bar.</summary>
+    private static byte* FirstText(byte* layer, int d)
+    {
+        if (d > 6 || !Readable((nint)layer, LayerFirst + 8)) return null;
+        int g = 0;
+        for (byte* m = *(byte**)(layer + LayerFirst); m != null && g++ < 64 && Readable((nint)m, 0x140); m = *(byte**)(m + NodeNext))
+        {
+            int t = *(int*)(m + NodeType);
+            if (t == TextNode) return m;
+            if (t == LayerNode) { var r = FirstText(m, d + 1); if (r != null) return r; }
+        }
+        return null;
+    }
+
+    /// <summary>The header row's translucent banner: the smallest image behind the JP number anywhere in its top
+    /// widget (references followed), copied in its own layer one row lower, starting just left of the GJP bar.</summary>
     private static void Banner(nint ui, nint jp, byte* layer, int barLocalX)
     {
-        int ax = AbsUp((byte*)jp, out byte* root), ay = AbsUpY((byte*)jp) + 15;
-        int layerAbs = AbsUp(layer, out _);
-        byte* best = null; long bestArea = long.MaxValue;
+        var chain = _ancestors[jp];
+        if (chain.Length == 0 || chain[^1] >= 0) return;
+        byte* top = (byte*)(-chain[^1]);
+        int ax = AbsX(jp), ay = AbsY(jp) + 15;
+        int layerAbsX = ax - *(int*)((byte*)jp + NodeX);   // jp's layer origin, same frame
+        byte* best = null; long bestArea = long.MaxValue; int bestAbs = 0;
         var log = new StringBuilder();
-        void Walk(byte* l, int d)
+        void Walk(byte* l, int ox, int oy, int d)
         {
-            if (d > 8 || !Readable((nint)l, LayerFirst + 8)) return;
+            if (d > 10 || !Readable((nint)l, LayerFirst + 8)) return;
             int g = 0;
             for (byte* m = *(byte**)(l + LayerFirst); m != null && g++ < 128 && Readable((nint)m, 0x140); m = *(byte**)(m + NodeNext))
             {
-                int t = *(int*)(m + NodeType);
-                if (t == LayerNode) Walk(m, d + 1);
+                int t = *(int*)(m + NodeType), mx = ox + *(int*)(m + NodeX), my = oy + *(int*)(m + NodeY);
+                if (t == LayerNode) Walk(m, mx, my, d + 1);
+                else if (t == RefNode)
+                {
+                    byte* c = *(byte**)(m + RefCache);
+                    if (c != null && Readable((nint)c, 0x220)) Walk(c + WidgetRoot, mx + *(int*)(c + WidgetRoot + NodeX), my + *(int*)(c + WidgetRoot + NodeY), d + 1);
+                }
                 else if (t == 2 || t == 4)
                 {
-                    int mx = AbsUp(m, out _), my = AbsUpY(m), w = *(int*)(m + NodeW), h = *(int*)(m + NodeH);
-                    log.Append($" {Str(*(byte**)(m + NodeName))}[{t}]({mx},{my} {w}x{h})");
-                    if (w >= 60 && h >= 20 && h <= 60 && mx <= ax && mx + w >= ax + 40 && my <= ay && my + h >= ay && (long)w * h < bestArea) { best = m; bestArea = (long)w * h; }
+                    int w = *(int*)(m + NodeW), h = *(int*)(m + NodeH);
+                    if (Math.Abs(my - ay) < 80) log.Append($" {Str(*(byte**)(m + NodeName))}[{t}]({mx},{my} {w}x{h})");
+                    if (w >= 60 && h >= 20 && h <= 60 && mx <= ax && mx + w >= ax + 40 && my <= ay && my + h >= ay && (long)w * h < bestArea)
+                    { best = m; bestArea = (long)w * h; bestAbs = mx; }
                 }
             }
         }
-        Walk(root, 0);
-        BattleLog.Write($"GJP: header images (JP number at {ax},{ay}):{log}");
+        Walk(top + WidgetRoot, *(int*)(top + WidgetRoot + NodeX), *(int*)(top + WidgetRoot + NodeY), 0);
+        BattleLog.Write($"GJP: header images near the JP number ({ax},{ay}):{log}");
         if (best == null) { BattleLog.Write("GJP: no banner behind the header JP found"); return; }
         byte* bp = *(byte**)(best + NodeParent);
         if (bp == null) return;
-        int bAbs = AbsUp(best, out _), bx = *(int*)(best + NodeX);
-        int left = layerAbs + barLocalX - 6;                    // absolute
-        int right = bAbs + *(int*)(best + NodeW);
-        var copy = Dup(ui, best, bp, best, bx + (left - bAbs), *(int*)(best + NodeY) + HeaderRow, new Copy { Kind = 'I', Original = (nint)best, Header = true });
+        int left = layerAbsX + barLocalX - 6, right = bestAbs + *(int*)(best + NodeW);
+        var copy = Dup(ui, best, bp, best, *(int*)(best + NodeX) + (left - bestAbs), *(int*)(best + NodeY) + HeaderRow, new Copy { Kind = 'I', Original = (nint)best, Header = true });
         if (copy != null) { *(int*)(copy + NodeW) = Math.Max(40, right - left); BattleLog.Write($"GJP: banner from {Str(*(byte**)(best + NodeName))}, {left}..{right}"); }
     }
 
@@ -356,6 +387,14 @@ internal static unsafe class UiTextProbe
     }
 
     /// <summary>X through every layer, reference node and component root above a piece (its recorded chain).</summary>
+    private static int AbsY(nint node)
+    {
+        int y = *(int*)((byte*)node + NodeY);
+        foreach (nint a in _ancestors[node])
+            y += a < 0 ? *(int*)((byte*)(-a) + WidgetRoot + NodeY) : *(int*)((byte*)a + NodeY);
+        return y;
+    }
+
     private static int AbsX(nint node)
     {
         int x = *(int*)((byte*)node + NodeX);
@@ -372,6 +411,7 @@ internal static unsafe class UiTextProbe
     {
         if (!Showing((byte*)title)) return false;
         if (!_cardChains.TryGetValue(title, out var chain)) return false;
+        if (_uiOf.TryGetValue(title, out nint u) && (!Readable(u, UiShown + 1) || ((byte*)u)[UiShown] == 0)) return false;
         foreach (nint a in chain)
         {
             if (a < 0)
@@ -415,7 +455,9 @@ internal static unsafe class UiTextProbe
             if (!Readable((nint)w, 8)) break;
             byte* wd = *w;
             if (wd == null || !Readable((nint)wd, 0x220) || wd[WidgetShown] == 0) continue;
+            _chain.Clear(); _chain.Push(-(nint)wd); _curUi = p;
             CollectLayer(wd + WidgetRoot, Str(*(byte**)(wd + WidgetName)), p, texts, ref count, 0);
+            _chain.Clear();
         }
     }
 
@@ -430,8 +472,8 @@ internal static unsafe class UiTextProbe
             if (type == TextNode)
             {
                 count++; texts.Add(((nint)n, here, ui));
-                if (here.EndsWith("/GroupJp/TitleJp") || here.EndsWith("/Group04/TextLvUp") || (here.Contains("/Group04/NumLvUp=") && here.EndsWith("/TextNum")))
-                    _ancestors[(nint)n] = _chain.ToArray();
+                if (here.EndsWith("/GroupJp/TitleJp") || here.EndsWith("/Group04/TextLvUp") || (here.Contains("/Group04/NumLvUp=") && here.EndsWith("/TextNum")) || here.EndsWith("/TextJobJp"))
+                { _ancestors[(nint)n] = _chain.ToArray(); _uiOf[(nint)n] = _curUi; }
             }
             else if (type == LayerNode) { _chain.Push((nint)n); CollectLayer(n, here, ui, texts, ref count, depth + 1); _chain.Pop(); }
             else if (type == RefNode)
@@ -454,7 +496,12 @@ internal static unsafe class UiTextProbe
         bool cardUp = _cardTitles.Any(CardShowing);
         bool grid = OnJobGrid();
         string state = $"grid {grid}, card {cardUp}";
-        if (state != _headerState) { _headerState = state; BattleLog.Write($"GJP header: {state}"); }
+        if (state != _headerState)
+        {
+            _headerState = state;
+            string which = cardUp ? string.Join(",", _cardTitles.Where(CardShowing).Select(t => _uiOf.TryGetValue(t, out var u) ? $"ui {u:X}" : "?")) : "";
+            BattleLog.Write($"GJP header: {state} {which}");
+        }
         foreach (var c in _copies.ToArray())
         {
             if (!Alive(c)) { _copies.Remove(c); continue; }
@@ -469,7 +516,7 @@ internal static unsafe class UiTextProbe
                 int nx = c.BaseX + (refDigits - text.Length) * c.DigitW;
                 if (*(int*)(n + NodeX) != nx) { *(int*)(n + NodeX) = nx; n[NodeDirty] = 1; }
             }
-            if (show && c.Kind != 'I' && c.Shown != text)
+            if (show && c.Kind != 'I' && c.Shown != text && *(int*)(n + NodeType) == TextNode)
             {
                 byte[] bytes = Encoding.UTF8.GetBytes(text + "\0");
                 if (_buffer == 0) _buffer = Marshal.AllocHGlobal(512);
