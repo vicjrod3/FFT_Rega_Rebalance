@@ -81,11 +81,9 @@ internal sealed unsafe class JpPool
             _buyHook = hooks.CreateHook(_buyFn = OnPurchase, (long)buy).Activate();
             _list1Hook = hooks.CreateHook(_list1Fn = (a, b, c, d, e, f) => WithPool((short)a, () => _list1Hook!.OriginalFunction(a, b, c, d, e, f)), (long)l1).Activate();
             _list2Hook = hooks.CreateHook(_list2Fn = (a, b, c, d, e, f) => WithPool((short)b, () => _list2Hook!.OriginalFunction(a, b, c, d, e, f)), (long)l2).Activate();
-            nint grid = exe.Find(GridJpSig);
-            if (grid != 0) _gridHook = hooks.CreateHook(_gridFn = i => { UiTextProbe.Dump("job grid"); return _gridHook!.OriginalFunction(i); }, (long)grid).Activate();
-            nint learn = exe.Find(LearnJpSig);
-            if (learn != 0) _learnHook = hooks.CreateHook(_learnFn = OnLearnJp, (long)learn).Activate();
-            else log("JP pool: the learn screen's JP number wasn't found; it will show the job's own JP.", true);
+            // 2.8.4/2.8.5 hooked two JP callbacks (0x2B8FA8 job grid, 0x2B9384 learn screen); the 2.8.5 test showed the
+            // menus never call them (classic UI only?), so they're gone. The UI text probe is timed by the learn lists
+            // and the purchase instead.
             // The job grid's JP numbers stay the job's own JP (Victor, 2026-12-21: the pool must be seen apart from it);
             // only the learn lists count job JP + pool when they decide what can be bought.
             log($"JP pool: {PoolPercent}% of battle JP goes to a pool any job can spend (JP slot 22); turns on once a loaded save checks out.", false);
@@ -202,6 +200,7 @@ internal sealed unsafe class JpPool
             {
                 ushort* jp = (ushort*)(m + MenuJp + 2 * slot), pool = (ushort*)(m + MenuJp + 2 * PoolSlot);
                 int cost = _cost!(ability & 0xFFFF);
+                UiTextProbe.Dump("purchase");
                 BattleLog.Write($"jp buy: ability {ability & 0xFFFF} job {job & 0xFFFF} (slot {slot}) cost {cost}, job JP {*jp}, pool {*pool}");
                 if (cost is > 0 and < 0xFFFF && *jp < cost && *pool > 0)
                 {
@@ -229,6 +228,7 @@ internal sealed unsafe class JpPool
             if (m != null)
             {
                 int pool = *(ushort*)(m + MenuJp + 2 * PoolSlot);
+                UiTextProbe.Dump("learn list");
                 if ((unitIndex, pool) != _lastList)
                 {
                     _lastList = (unitIndex, pool);
