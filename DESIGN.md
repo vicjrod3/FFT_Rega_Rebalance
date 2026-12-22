@@ -66,6 +66,9 @@ Delete `enable.txt` to turn it off.
 
 ## To-do
 
+- **Full game currency balance** (Victor, 2026-12-22; not started). Gil coming in (battle rewards, treasure,
+  poaching, selling) against gil going out (shop prices, recruit fees incl. the 2.9.1 level scaling, other costs).
+
 - **Test: can item/spell descriptions show formulas and numbers?** (asked 2026-12-20) **Built in 2.4.5; the in-game box-fit check is still open.**
   - **Found:** the game text has no placeholders (only `<br>`, `<color=151>`, line breaks) and never uses "×".
   - **Built:** `tools/gen_formula_text.py`, used by the Text option RegabondPlusScaling (formula lines replaced by stat names in 2.4.6, at Victor's request), with 2 weapon sets and 4 spell sets.
