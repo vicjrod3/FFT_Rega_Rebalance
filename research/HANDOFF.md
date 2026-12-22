@@ -1,6 +1,6 @@
 # Handoff (2026-12-22, overnight)
 
-**Installed: 2.9.12** (check ModVersion in C:\Reloaded-II\Mods\FFT.Regabonds.Rebalance\ModConfig.json).
+**Installed: 2.9.13** (check ModVersion in C:\Reloaded-II\Mods\FFT.Regabonds.Rebalance\ModConfig.json).
 
 ## Untested in game (2.9.6 to 2.9.11): one session
 1. Knight with Parry + Counter: both can trigger, one per hit (fall-through). The battle log `parry:` and `reaction:` lines show the rolls.
@@ -13,11 +13,12 @@
 8. Guild fees and the GJP rows (from 2.9.5).
 10. 2.9.12: careers also pick a secondary skillset, reaction, support and movement from learned abilities (check
     the recruit's equip screen). The battle log has `gil:` lines for every gil change (for the currency plan).
+11. 2.9.13: hire a Guild recruit once; the `guild: hire fee` line shows the menu's gil-check value (for the can't-afford fix).
 9. Performer: Bard and Dancer both show as "Performer" with songs and dances, unlocked by Orator 3 + Geomancer 3.
 
 ## Done overnight (research, pushed)
 - research/currency_balance.md: cost table by shop tier and a draft gil progression plan (targets per chapter).
-- research/guild_afford.md: where the Guild's gil check is; fix options. Needs a read-only log of 0xD49460 next.
+- research/guild_afford.md: where the Guild's gil check is; fix options. 2.9.13 logs that value at each hire.
 - research/guild_uniques.md: story-safety list; **needs Victor's choice**: return as a generic copy (A) or true return (B).
 - research/enhanced_encounters.md: secondary objectives and dynamic loot notes.
 

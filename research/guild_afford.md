@@ -21,4 +21,4 @@ Fix options:
    not built without a test.
 3. Simplest stopgap: none in code; the fee board already shows the scaled fee (UiTextProbe), so players see the real price.
 
-Blocked on: a read-only log of 0xD49460 while browsing recruits (to add to the next build).
+2.9.13 logs the value at each hire (`guild: hire fee ...; menu gil check value N`). Blocked on that test.
