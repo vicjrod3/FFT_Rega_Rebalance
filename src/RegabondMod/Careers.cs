@@ -1,0 +1,203 @@
+namespace FFT.Regabonds.Rebalance;
+
+/// <summary>
+/// Recruit career paths (Victor, 2026-12-22; 2.9.11; notes in research/recruit_careers.md). Each Guild recruit spends a
+/// level-scaled JP budget on a career: a target job, the job levels its unlock chain needs (earned as total JP in each job,
+/// part of it spent on random abilities of that job), and random abilities of the target job. The recruit joins as the
+/// target job. What isn't spent goes to GJP. Rarely (<see cref="BulkGjpOneIn"/>) a recruit skips the career and keeps the
+/// whole budget as GJP instead.
+/// Record layout (roster / candidate): +0x02 job, +0x04 gender (0x80 male, 0x40 female), +0x0E equipment (7 words),
+/// +0x2F unlocked jobs (24 bits, big-endian; bit 23 - j = job index j), +0x32 learned abilities (3 bytes per job: 16 action
+/// bits then 8 reaction/support/movement bits, highest bit first), +0x74 job levels (a nibble per job, even j = high),
+/// +0x80 JP and +0xAE total JP (a word per job; slot 22 = GJP). Found in the game's AddJp (0x283664) and unlock (0x348684).
+/// </summary>
+internal sealed unsafe class Careers
+{
+    // 2.9.11 constants (Victor, 2026-12-22: careers mustn't go overboard; recruits keep a bundle of GJP).
+    public const int JpPerLevel = 150, SpreadPercent = 25, JpCap = 9999;
+    public const int CareerPercent = 55;              // normal recruits spend at most this share on the career; the rest is GJP
+    public const int BulkGjpOneIn = 16, BulkCareerPercent = 15, BulkGjpPercent = 125; // rare finds: light career, bulk GJP
+    public const int MinTargetAbilities = 2, MaxTargetAbilities = 4;
+    private const int Jobs = 20, GjpSlot = 22, FirstJob = 74;
+    private const int RJob = 0x02, RGender = 0x04, REquip = 0x0E, RUnlock = 0x2F, RLearned = 0x32, RLevels = 0x74, RJp = 0x80, RTotal = 0xAE;
+    private static readonly string[] Names = { "Squire", "Chemist", "Knight", "Archer", "Monk", "White Mage", "Black Mage", "Time Mage",
+        "Summoner", "Thief", "Orator", "Mystic", "Geomancer", "Dragoon", "Samurai", "Ninja", "Arithmetician", "Bard", "Dancer", "Mime" };
+
+    private sealed class Job
+    {
+        public int Index, Id;
+        public int[] Need = new int[Jobs];
+        public (int Id, int Cost)[] Act = Array.Empty<(int, int)>(), Rsm = Array.Empty<(int, int)>();
+        public HashSet<int> Items = new();
+    }
+
+    private readonly Job[] _jobs = new Job[Jobs];
+    private readonly Func<int, int, int> _threshold; // (job slot, level) -> total JP the level needs (the game's 0x2CC008)
+    private readonly Random _rng;
+
+    public static Careers? Load(string path, Func<int, int, int> threshold, Random rng, Action<string, bool> log)
+    {
+        if (!File.Exists(path)) { log("Careers.txt missing - recruits get no career path.", true); return null; }
+        var c = new Careers(threshold, rng);
+        foreach (string raw in File.ReadAllLines(path))
+        {
+            string[] t = raw.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            if (t.Length < 3 || t[0] != "job") continue;
+            var j = new Job { Index = int.Parse(t[1]), Id = int.Parse(t[2]) };
+            int at = Array.IndexOf(t, "need");
+            for (int k = 0; k < Jobs; k++) j.Need[k] = int.Parse(t[at + 1 + k]);
+            (int, int)[] Pairs(string key)
+            {
+                int i = Array.IndexOf(t, key);
+                return i < 0 || i + 1 >= t.Length ? Array.Empty<(int, int)>() : t[i + 1].Split(',').Select(p => p.Split(':'))
+                    .Select(p => (int.Parse(p[0]), int.Parse(p[1]))).ToArray();
+            }
+            j.Act = Pairs("act"); j.Rsm = Pairs("rsm");
+            int it = Array.IndexOf(t, "items");
+            if (it >= 0 && it + 1 < t.Length) foreach (string s in t[it + 1].Split(',')) if (int.TryParse(s, out int v)) j.Items.Add(v);
+            if (j.Index is >= 0 and < Jobs) c._jobs[j.Index] = j;
+        }
+        if (c._jobs.Any(j => j == null)) { log("Careers.txt incomplete - recruits get no career path.", true); return null; }
+        return c;
+    }
+
+    private Careers(Func<int, int, int> threshold, Random rng) { _threshold = threshold; _rng = rng; }
+
+    /// <summary>The one gender rule (Victor, 2026-12-22: the gender locks are to go; drop this when they do).
+    /// Performer (2.9.11) is one job on two ids: 91 for men, 92 for women.</summary>
+    public static bool GenderAllows(int job, byte gender) => job switch { 17 => (gender & 0x80) != 0, 18 => (gender & 0x40) != 0, _ => true };
+
+    private int Level(int slot, int total)
+    {
+        int lv = 0;
+        for (int l = 1; l <= 8; l++) if (total >= _threshold(slot, l)) lv++;
+        return Math.Max(1, lv);
+    }
+
+    /// <summary>All the job levels the target's unlock needs, following each needed job's own needs too.</summary>
+    private int[] Chain(int target)
+    {
+        var need = new int[Jobs];
+        var todo = new Stack<int>(); todo.Push(target);
+        while (todo.Count > 0)
+        {
+            int j = todo.Pop();
+            for (int k = 0; k < Jobs; k++)
+                if (_jobs[j].Need[k] > need[k]) { need[k] = _jobs[j].Need[k]; todo.Push(k); }
+        }
+        if (target != 0 && need[0] < 1) need[0] = 1;
+        return need;
+    }
+
+    public string Apply(byte* rec, int level)
+    {
+        byte gender = rec[RGender];
+        ushort* jp = (ushort*)(rec + RJp), total = (ushort*)(rec + RTotal);
+        int budget = JpPerLevel * level * (100 + _rng.Next(-SpreadPercent, SpreadPercent + 1)) / 100;
+        bool rare = _rng.Next(BulkGjpOneIn) == 0;
+        int cap = budget * (rare ? BulkCareerPercent : CareerPercent) / 100;
+        int gjpPool = rare ? budget * BulkGjpPercent / 100 : budget;
+        int abilities = rare ? _rng.Next(1, 3) : Math.Clamp(MinTargetAbilities + level / 30, MinTargetAbilities, MaxTargetAbilities);
+        // Targets: every generic job whose unlock chain fits in 80% of the career share (no Mime, which equips nothing,
+        // and no Dark/Onion Knight). Pricier careers are likelier, so higher levels lean to deeper jobs.
+        var options = new List<(int job, int[] chain, int cost)>();
+        for (int j = 0; j < Jobs - 1; j++)
+        {
+            if (!GenderAllows(j, gender)) continue;
+            int[] chain = Chain(j);
+            int cost = 0;
+            for (int k = 0; k < Jobs; k++) if (chain[k] > 1 && k != j) cost += Math.Max(0, _threshold(k, chain[k]) - total[k]);
+            if (cost <= cap * 80 / 100) options.Add((j, chain, cost));
+        }
+        if (options.Count == 0)
+        {
+            jp[GjpSlot] = (ushort)Math.Min(JpCap, jp[GjpSlot] + gjpPool); total[GjpSlot] = (ushort)Math.Min(JpCap, total[GjpSlot] + gjpPool);
+            return $"no career fits (budget {budget}); {gjpPool} GJP";
+        }
+        int sum = options.Sum(o => 100 + o.cost / 4), pick = _rng.Next(sum);
+        var (target, need, _) = options[0];
+        foreach (var o in options) { pick -= 100 + o.cost / 4; if (pick < 0) { (target, need, _) = o; break; } }
+
+        int left = cap, careerSpent = 0;
+        var learned = new List<string>();
+        // The chain: earn each needed job's level, then spend that job's JP on random abilities, keeping its vanilla leftover.
+        for (int k = 0; k < Jobs; k++)
+        {
+            if (k == target || need[k] <= 1) continue;
+            int add = Math.Max(0, _threshold(k, need[k]) - total[k]);
+            add = Math.Min(add, left); left -= add; careerSpent += add;
+            int keep = jp[k];
+            total[k] = (ushort)Math.Min(JpCap, total[k] + add); jp[k] = (ushort)Math.Min(JpCap, jp[k] + add);
+            int n = Learn(rec, k, jp[k] - keep, out int spent, weight: false);
+            jp[k] = (ushort)(jp[k] - spent);
+            learned.Add($"{Names[k]} Lv{need[k]} ({n} learned)");
+        }
+        // The target: a few of its abilities (cheaper ones likelier) within what's left of the career share. The JP they
+        // cost counts as earned in that job (total JP), so its job level follows. Everything else of the budget is GJP.
+        int tn = Learn(rec, target, left, out int tspent, weight: true, max: abilities);
+        total[target] = (ushort)Math.Min(JpCap, total[target] + tspent);
+        careerSpent += tspent;
+        int unspent = Math.Max(0, gjpPool - careerSpent);
+        jp[GjpSlot] = (ushort)Math.Min(JpCap, jp[GjpSlot] + unspent); total[GjpSlot] = (ushort)Math.Min(JpCap, total[GjpSlot] + unspent);
+
+        // Job levels from total JP (never lowered), then unlocks as the game works them out (only ever added).
+        for (int k = 0; k < Jobs; k++)
+        {
+            int lv = Level(k, total[k]);
+            byte* b = rec + RLevels + k / 2;
+            int old = (k & 1) == 0 ? *b >> 4 : *b & 0xF;
+            if (lv <= old) continue;
+            *b = (k & 1) == 0 ? (byte)((*b & 0x0F) | lv << 4) : (byte)((*b & 0xF0) | lv);
+        }
+        int unlock = rec[RUnlock] << 16 | rec[RUnlock + 1] << 8 | rec[RUnlock + 2];
+        unlock |= 1 << 23;
+        for (int j = 1; j < Jobs; j++)
+        {
+            if (!GenderAllows(j, gender)) continue;
+            bool ok = true;
+            for (int k = 0; k < Jobs && ok; k++) if (_jobs[j].Need[k] > JobLevel(rec, k)) ok = false;
+            if (ok) unlock |= 1 << (23 - j);
+        }
+        rec[RUnlock] = (byte)(unlock >> 16); rec[RUnlock + 1] = (byte)(unlock >> 8); rec[RUnlock + 2] = (byte)unlock;
+
+        // Join as the target job; gear the job can't use comes off (item 0 = nothing).
+        rec[RJob] = (byte)(FirstJob + target);
+        var removed = new List<int>();
+        for (int s = 0; s < 7; s++)
+        {
+            ushort* e = (ushort*)(rec + REquip + 2 * s);
+            int id = *e & 0x3FF;
+            if (id != 0 && !_jobs[target].Items.Contains(id)) { removed.Add(id); *e = 0; }
+        }
+        return $"{(rare ? "rare find, light career " : "")}{Names[target]} (budget {budget}, career {careerSpent}): {(learned.Count > 0 ? string.Join(", ", learned) + "; " : "")}" +
+               $"{Names[target]} {tn} learned, Lv{JobLevel(rec, target)}; {unspent} to GJP" + (removed.Count > 0 ? $"; gear removed {string.Join(",", removed)}" : "");
+    }
+
+    private static int JobLevel(byte* rec, int k) { byte b = rec[RLevels + k / 2]; return (k & 1) == 0 ? b >> 4 : b & 0xF; }
+
+    /// <summary>Learns random not-yet-learned abilities of job k within the JP given; returns how many.</summary>
+    private int Learn(byte* rec, int k, int jp, out int spent, bool weight, int max = int.MaxValue)
+    {
+        spent = 0;
+        byte* bits = rec + RLearned + 3 * k;
+        var pool = new List<(int bit, int cost)>();
+        for (int i = 0; i < _jobs[k].Act.Length && i < 16; i++) if (_jobs[k].Act[i].Id != 0 && _jobs[k].Act[i].Cost > 0) pool.Add((i, _jobs[k].Act[i].Cost));
+        for (int i = 0; i < _jobs[k].Rsm.Length && i < 8; i++) if (_jobs[k].Rsm[i].Id != 0 && _jobs[k].Rsm[i].Cost > 0) pool.Add((16 + i, _jobs[k].Rsm[i].Cost));
+        pool.RemoveAll(p => (bits[p.bit / 8] & (0x80 >> (p.bit % 8))) != 0);
+        int n = 0;
+        while (n < max)
+        {
+            int room = jp - spent;
+            var can = pool.Where(p => p.cost <= room).ToList();
+            if (can.Count == 0) break;
+            // Cheaper abilities likelier for the target job; even odds along the chain.
+            int total = can.Sum(p => weight ? 100000 / (p.cost + 50) : 1), r = _rng.Next(Math.Max(1, total));
+            var pickd = can[0];
+            foreach (var p in can) { r -= weight ? 100000 / (p.cost + 50) : 1; if (r < 0) { pickd = p; break; } }
+            bits[pickd.bit / 8] |= (byte)(0x80 >> (pickd.bit % 8));
+            spent += pickd.cost; n++;
+            pool.Remove(pickd);
+        }
+        return n;
+    }
+}

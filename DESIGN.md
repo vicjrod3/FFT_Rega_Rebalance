@@ -96,6 +96,7 @@ Delete `enable.txt` to turn it off.
     (GuildHooks.GenderAllows), so the check can go when the locks do.
   - **Nothing here is table-only**, so I'm not proposing any table edit.
 
+- **Free the Performer slot** (later, code): put both genders on one job id with the sprite picked by gender, so 91 or 92 can become a new job. 2.9.11 keeps both ids (male 91, female 92), same skillset and unlock.
 - **Enhanced encounters** (Victor, 2026-12-22; not started). Battles with secondary objectives and dynamic loot
   tables based on the enemies fought.
 
@@ -407,6 +408,7 @@ Counts are in research/free_slots.md:
 - Keep the four extra options (Squire Reequip, Mythril bonus, JP-cost owner, text)?
 
 ## Credits owed if published
+- **Performer** (anshela, fftivc.jobs.performer): the Bard/Dancer merge into one Performer job, folded into our tables and text in 2.9.11 (skillsets 22/23, its job help text, its job and skillset wording).
 - Multiple Abilities (masklovesmirror): inspiration for letting more than one reaction or movement ability work (our own hooks, none of its code).
 
 - **FFT Multiplayer** (FFT Multiplayer contributors, MIT-0): the UI node layout, UI registry signature and text-setter approach used for menu text (UiTextProbe.cs, research/menu_text.md). Credit it in README and here if a published build uses this approach.

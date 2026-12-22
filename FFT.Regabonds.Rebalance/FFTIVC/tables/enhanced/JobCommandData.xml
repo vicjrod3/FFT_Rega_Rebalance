@@ -89,6 +89,64 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <AbilityId12>0</AbilityId12>
     </JobCommand>
     <JobCommand>
+      <Id>22</Id> <!-- Bardsong: Performance (Performer merge, after anshela's Performer mod) -->
+      <ExtendAbilityIdFlagBits>0</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId7, ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <AbilityId1>86</AbilityId1>
+      <AbilityId2>87</AbilityId2>
+      <AbilityId3>88</AbilityId3>
+      <AbilityId4>89</AbilityId4>
+      <AbilityId5>90</AbilityId5>
+      <AbilityId6>91</AbilityId6>
+      <AbilityId7>92</AbilityId7>
+      <AbilityId8>93</AbilityId8>
+      <AbilityId9>94</AbilityId9>
+      <AbilityId10>95</AbilityId10>
+      <AbilityId11>96</AbilityId11>
+      <AbilityId12>97</AbilityId12>
+      <AbilityId13>98</AbilityId13>
+      <AbilityId14>99</AbilityId14>
+      <AbilityId15>0</AbilityId15>
+      <AbilityId16>0</AbilityId16>
+      <ReactionSupportMovementId1>423</ReactionSupportMovementId1>
+      <ReactionSupportMovementId2>430</ReactionSupportMovementId2>
+      <ReactionSupportMovementId3>488</ReactionSupportMovementId3>
+      <ReactionSupportMovementId4>422</ReactionSupportMovementId4>
+      <ReactionSupportMovementId5>429</ReactionSupportMovementId5>
+      <ReactionSupportMovementId6>491</ReactionSupportMovementId6>
+      <ReactionSupportMovementId7>507</ReactionSupportMovementId7>
+      <ReactionSupportMovementId8>0</ReactionSupportMovementId8>
+    </JobCommand>
+    <JobCommand>
+      <Id>23</Id> <!-- Dance: Performance (Performer merge, after anshela's Performer mod) -->
+      <ExtendAbilityIdFlagBits>0</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId7, ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <AbilityId1>86</AbilityId1>
+      <AbilityId2>87</AbilityId2>
+      <AbilityId3>88</AbilityId3>
+      <AbilityId4>89</AbilityId4>
+      <AbilityId5>90</AbilityId5>
+      <AbilityId6>91</AbilityId6>
+      <AbilityId7>92</AbilityId7>
+      <AbilityId8>93</AbilityId8>
+      <AbilityId9>94</AbilityId9>
+      <AbilityId10>95</AbilityId10>
+      <AbilityId11>96</AbilityId11>
+      <AbilityId12>97</AbilityId12>
+      <AbilityId13>98</AbilityId13>
+      <AbilityId14>99</AbilityId14>
+      <AbilityId15>0</AbilityId15>
+      <AbilityId16>0</AbilityId16>
+      <ReactionSupportMovementId1>422</ReactionSupportMovementId1>
+      <ReactionSupportMovementId2>429</ReactionSupportMovementId2>
+      <ReactionSupportMovementId3>491</ReactionSupportMovementId3>
+      <ReactionSupportMovementId4>423</ReactionSupportMovementId4>
+      <ReactionSupportMovementId5>430</ReactionSupportMovementId5>
+      <ReactionSupportMovementId6>488</ReactionSupportMovementId6>
+      <ReactionSupportMovementId7>507</ReactionSupportMovementId7>
+      <ReactionSupportMovementId8>0</ReactionSupportMovementId8>
+    </JobCommand>
+    <JobCommand>
       <Id>25</Id> <!-- Mettle / ガッツ / Vaillance / Einsatz -->
       <ExtendAbilityIdFlagBits>0</ExtendAbilityIdFlagBits>
       <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>

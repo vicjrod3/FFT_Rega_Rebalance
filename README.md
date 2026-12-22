@@ -69,3 +69,6 @@ Adding an option:
 
 Then add a property to `Config.cs`, and build with `dotnet build src/RegabondMod -c Release`, which outputs into the
 mod folder.
+
+## Credits
+- **Performer** by anshela (fftivc.jobs.performer): the Bard and Dancer merge into one Performer job, folded into Regabond's tables and text.

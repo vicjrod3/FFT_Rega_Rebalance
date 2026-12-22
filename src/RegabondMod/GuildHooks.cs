@@ -29,6 +29,10 @@ internal sealed unsafe class GuildHooks
     [Function(CallingConventions.Microsoft)] public delegate void MenuUnitFn(nint record, int index);
     [Function(CallingConventions.Microsoft)] public delegate int FeeFn(int index);
     [Function(CallingConventions.Microsoft)] public delegate int GetVarFn(int var);
+    [Function(CallingConventions.Microsoft)] public delegate int ThresholdFn(int slot, int level);
+    // The game's "total JP a job level needs" (0x2CC008: job slot, level), read from its job-level table.
+    private const string ThresholdSig = "48 89 5C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 33 F6 48 63 FA 8B D9 48 85 C0 75 22 48 8B 0D ?? ?? ??";
+    private Careers? _careers;
 
     // 2.9.1: the hire fee scales with the recruit's level: vanilla 1,000 + gear, plus FeePerLevel per level above 1.
     // The fee routine 0x2EEC2C has only the two hire callers; the Guild's fee board is rewritten to match (UiTextProbe).
@@ -119,6 +123,14 @@ internal sealed unsafe class GuildHooks
                 log($"Guild fee: +{FeePerLevel} gil per recruit level above 1 (fee board matched).", false);
             }
             else log("Guild fee routine not found - fee stays vanilla.", true);
+            nint th = exe.Find(ThresholdSig);
+            if (th != 0)
+            {
+                var thf = hooks.CreateWrapper<ThresholdFn>((long)th, out _);
+                _careers = Careers.Load(Path.Combine(FallenHooks.Dir ?? "", "Careers.txt"), (a, b) => thf(a, b), _rng, log);
+            }
+            else log("job level table routine not found - recruits get no career path.", true);
+            if (_careers != null) log($"Guild careers: {Careers.JpPerLevel} JP per level, career at most {Careers.CareerPercent}%, the rest GJP; 1 in {Careers.BulkGjpOneIn} a rare bulk-GJP find.", false);
             log($"Guild recruits join at the party's top-{TopUnits} average level, +{JpPerLevel} GJP per level (hook at 0x{build - exeBase:X}).", false);
         }
         catch (Exception e) { log($"Guild recruit hook failed ({e.Message}) - recruits stay level 1.", true); }
@@ -172,6 +184,15 @@ internal sealed unsafe class GuildHooks
                 rec[RExp] = 0;
                 if ((rec[RFlags] & 0xC0) != 0) // humans (monsters have no JP)
                 {
+                    if (_careers != null)
+                    {
+                        // 2.9.11 (Victor): a career path; the rest of the budget is GJP.
+                        string path = _careers.Apply(rec, level);
+                        BattleLog.Write($"guild: candidate {i} Lv{level}: {path}");
+                        _menuUnit!((nint)rec, i);
+                        raised++;
+                        continue;
+                    }
                     // 2.9.2 (Victor): the jobs keep vanilla's JP; the level bonus goes to GJP (slot 22, current and total).
                     int bonus = JpPerLevel * (level - 1) * (100 + _rng.Next(-JpSpreadPercent, JpSpreadPercent + 1)) / 100;
                     ushort* gjp = (ushort*)(rec + RJp + 2 * GjpSlot), total = (ushort*)(rec + RTotalJp + 2 * GjpSlot);
