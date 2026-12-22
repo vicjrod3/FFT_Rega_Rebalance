@@ -15,7 +15,12 @@ internal sealed unsafe class Careers
 {
     // 2.9.11 constants (Victor, 2026-12-22: careers mustn't go overboard; recruits keep a bundle of GJP).
     public const int JpPerLevel = 150, SpreadPercent = 25, JpCap = 9999;
-    public const int CareerPercent = 55;              // normal recruits spend at most this share on the career; the rest is GJP
+    public const int CareerPercent = 55;              // (2.9.11-2.9.18; unused since 2.9.19)
+    // 2.9.19 (Victor: recruits had almost no abilities in their prerequisite jobs and lots of unspent JP; closer to the
+    // game's random units, with enough GJP for a couple of abilities, and none that can't function): GJP is a fixed
+    // share of the budget, the whole rest is the career (earned in the chain and target jobs and mostly spent on
+    // abilities there), and the job JP every recruit starts with is mostly spent too.
+    public const int GjpPercent = 20, SpendPercent = 85, TargetSharePercent = 55;
     public const int BulkGjpOneIn = 16, BulkCareerPercent = 15, BulkGjpPercent = 125; // rare finds: light career, bulk GJP
     public const int MinTargetAbilities = 2, MaxTargetAbilities = 4;
     private const int Jobs = 20, GjpSlot = 22, FirstJob = 74;
@@ -100,8 +105,8 @@ internal sealed unsafe class Careers
         ushort* jp = (ushort*)(rec + RJp), total = (ushort*)(rec + RTotal);
         int budget = JpPerLevel * level * (100 + _rng.Next(-SpreadPercent, SpreadPercent + 1)) / 100;
         bool rare = forceTarget < 0 && _rng.Next(BulkGjpOneIn) == 0;
-        int cap = forceTarget >= 0 ? budget : budget * (rare ? BulkCareerPercent : CareerPercent) / 100;
-        int gjpPool = rare ? budget * BulkGjpPercent / 100 : budget;
+        int gjpShare = rare ? budget * BulkGjpPercent / 100 : budget * GjpPercent / 100;
+        int cap = forceTarget >= 0 ? budget : rare ? budget * BulkCareerPercent / 100 : budget - gjpShare;
         int abilities = rare ? _rng.Next(1, 3) : Math.Clamp(MinTargetAbilities + level / 30, MinTargetAbilities, MaxTargetAbilities);
         // Targets: every generic job whose unlock chain fits in 80% of the career share (no Mime, which equips nothing,
         // and no Dark/Onion Knight). Pricier careers are likelier, so higher levels lean to deeper jobs.
@@ -117,8 +122,9 @@ internal sealed unsafe class Careers
         }
         if (options.Count == 0)
         {
-            jp[GjpSlot] = (ushort)Math.Min(JpCap, jp[GjpSlot] + gjpPool); total[GjpSlot] = (ushort)Math.Min(JpCap, total[GjpSlot] + gjpPool);
-            return $"no career fits (budget {budget}); {gjpPool} GJP";
+            int all = rare ? gjpShare : budget;
+            jp[GjpSlot] = (ushort)Math.Min(JpCap, jp[GjpSlot] + all); total[GjpSlot] = (ushort)Math.Min(JpCap, total[GjpSlot] + all);
+            return $"no career fits (budget {budget}); {all} GJP";
         }
         int sum = options.Sum(o => 100 + o.cost / 4), pick = _rng.Next(sum);
         var (target, need, _) = options[0];
@@ -138,12 +144,41 @@ internal sealed unsafe class Careers
             jp[k] = (ushort)(jp[k] - spent);
             learned.Add($"{Names[k]} Lv{need[k]} ({n} learned)");
         }
-        // The target: a few of its abilities (cheaper ones likelier) within what's left of the career share. The JP they
-        // cost counts as earned in that job (total JP), so its job level follows. Everything else of the budget is GJP.
-        int tn = Learn(rec, target, left, out int tspent, weight: true, max: abilities);
-        total[target] = (ushort)Math.Min(JpCap, total[target] + tspent);
-        careerSpent += tspent;
-        int unspent = Math.Max(0, gjpPool - careerSpent);
+        int tn, unspent;
+        if (!learn || forceTarget >= 0 && !learn)
+        {
+            tn = 0;
+            unspent = Math.Max(0, budget - careerSpent);
+        }
+        else
+        {
+            // 2.9.19: the target earns its share of what's left (abilities first, cheaper ones likelier; the rest stays
+            // as its job JP); the remainder is spread over the chain jobs and Squire as extra earned JP.
+            int share = left * TargetSharePercent / 100;
+            tn = Learn(rec, target, share, out int tspent, weight: true, max: Math.Max(abilities, 99));
+            total[target] = (ushort)Math.Min(JpCap, total[target] + share);
+            jp[target] = (ushort)Math.Min(JpCap, jp[target] + share - tspent);
+            careerSpent += share; left -= share;
+            var spread = Enumerable.Range(0, Jobs).Where(k => k != target && (need[k] > 0 || k == 0)).ToList();
+            for (int i = 0; i < spread.Count && left > 0; i++)
+            {
+                int k = spread[i], add = i == spread.Count - 1 ? left : left / (spread.Count - i);
+                total[k] = (ushort)Math.Min(JpCap, total[k] + add); jp[k] = (ushort)Math.Min(JpCap, jp[k] + add);
+                left -= add; careerSpent += add;
+            }
+            // Every job's JP (career and the JP the game gave the recruit) is mostly spent on its abilities.
+            int extra = 0;
+            for (int k = 0; k < Jobs; k++)
+            {
+                if (jp[k] == 0) continue;
+                int n = Learn(rec, k, jp[k] * SpendPercent / 100, out int sp, weight: k == target);
+                jp[k] = (ushort)(jp[k] - sp);
+                if (k == target) tn += n; else extra += n;
+            }
+            if (extra > 0) learned.Add($"{extra} more learned across jobs");
+            learned.Add(Functional(rec, target, need));
+            unspent = gjpShare;
+        }
         jp[GjpSlot] = (ushort)Math.Min(JpCap, jp[GjpSlot] + unspent); total[GjpSlot] = (ushort)Math.Min(JpCap, total[GjpSlot] + unspent);
 
         // Job levels from total JP (never lowered), then unlocks as the game works them out (only ever added).
@@ -204,6 +239,46 @@ internal sealed unsafe class Careers
         void Set(List<int> l, int off, string what) { if (l.Count == 0) return; int id = l[_rng.Next(l.Count)]; *(ushort*)(rec + off) = (ushort)id; parts.Add($"{what} {id}"); }
         Set(react, RReaction, "reaction"); Set(support, RSupport, "support"); Set(move, RMovement, "movement");
         return parts.Count > 0 ? "; " + string.Join(", ", parts) : "";
+    }
+
+    /// <summary>2.9.19: no recruit that can't function. If no job other than the target has a learned action ability
+    /// (no secondary skillset), the cheapest action of the best-levelled chain job (else Squire) is learned; if no reaction
+    /// or support is learned anywhere, the cheapest of the chain's / target's is. Free: these are a gift.</summary>
+    private string Functional(byte* rec, int target, int[] need)
+    {
+        var notes = new List<string>();
+        bool hasAction = false, hasRs = false;
+        for (int k = 0; k < Jobs; k++)
+        {
+            byte* bits = rec + RLearned + 3 * k;
+            if (k != target && _jobs[k].Cmd != 0 && (bits[0] | bits[1]) != 0) hasAction = true;
+            for (int i = 0; i < _jobs[k].Rsm.Length && i < 8; i++)
+                if (_jobs[k].Rsm[i].Id is > 0 and < 486 && (bits[2] & (0x80 >> i)) != 0) hasRs = true;
+        }
+        if (!hasAction)
+        {
+            int k = Enumerable.Range(0, Jobs).Where(j => j != target && (need[j] > 0 || j == 0) && _jobs[j].Cmd != 0)
+                .OrderByDescending(j => JobLevel(rec, j)).DefaultIfEmpty(0).First();
+            int best = -1;
+            for (int i = 0; i < _jobs[k].Act.Length && i < 16; i++)
+                if (_jobs[k].Act[i].Id != 0 && _jobs[k].Act[i].Cost > 0 && (best < 0 || _jobs[k].Act[i].Cost < _jobs[k].Act[best].Cost)) best = i;
+            if (best >= 0) { rec[RLearned + 3 * k + best / 8] |= (byte)(0x80 >> (best % 8)); notes.Add($"gift: a {Names[k]} action"); }
+        }
+        if (!hasRs)
+        {
+            int bk = -1, bi = -1;
+            for (int k = 0; k < Jobs; k++)
+            {
+                if (k != target && need[k] == 0 && k != 0) continue;
+                for (int i = 0; i < _jobs[k].Rsm.Length && i < 8; i++)
+                {
+                    var (id, cost) = _jobs[k].Rsm[i];
+                    if (id is > 0 and < 486 && cost > 0 && (bk < 0 || cost < _jobs[bk].Rsm[bi].Cost)) { bk = k; bi = i; }
+                }
+            }
+            if (bk >= 0) { rec[RLearned + 3 * bk + 2] |= (byte)(0x80 >> bi); notes.Add($"gift: {Names[bk]} R/S {_jobs[bk].Rsm[bi].Id}"); }
+        }
+        return notes.Count > 0 ? string.Join(", ", notes) : "functional";
     }
 
     private static int JobLevel(byte* rec, int k) { byte b = rec[RLevels + k / 2]; return (k & 1) == 0 ? b >> 4 : b & 0xF; }
