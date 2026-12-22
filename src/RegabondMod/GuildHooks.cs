@@ -37,6 +37,23 @@ internal sealed unsafe class GuildHooks
     // to learn whether it holds the selected recruit's price (research/guild_afford.md).
     private const string GateSig = "B9 2C 00 00 00 E8 ?? ?? ?? ?? 3B 05 ?? ?? ?? ?? 7D 41 BE 03 00 00 00 B9 11 B8 00 00";
     private int* _gate;
+    private int _gateVanilla, _gateLast = -1;
+
+    /// <summary>2.9.17: the Guild's one fee value (shown in the title and the fee board, and the gil check before a hire;
+    /// vanilla 1,500 for everyone) is set to the scaled fee of the selected recruit. With no recruit selected it goes
+    /// back to the cheapest fee on the list, or vanilla.</summary>
+    private void SyncGate()
+    {
+        if (_gate == null || _selected == null) return;
+        int want = _gateVanilla, i = *_selected;
+        if (i >= 0 && i < Candidates && _candidates[i * CandidateSize + RSlot] != 0xFF) want = Scaled(i, _feeOriginal!(i));
+        if (want != *_gate)
+        {
+            *_gate = want;
+            if (want != _gateLast && BattleLog.On) BattleLog.Write($"guild: fee value set to {want} (recruit {i})");
+            _gateLast = want;
+        }
+    }
 
     // 2.9.1: the hire fee scales with the recruit's level: vanilla 1,000 + gear, plus FeePerLevel per level above 1.
     // The fee routine 0x2EEC2C has only the two hire callers; the Guild's fee board is rewritten to match (UiTextProbe).
@@ -119,6 +136,7 @@ internal sealed unsafe class GuildHooks
                 _feeOriginal = _feeHook.OriginalFunction;
                 UiTextProbe.SelectedIndex = () => *_selected;
                 UiTextProbe.CandidateLevel = k => k is >= 0 and < Candidates && _candidates[k * CandidateSize + RSlot] != 0xFF ? _candidates[k * CandidateSize + RLevel] : -1;
+                UiTextProbe.CandidateGjp = k => k is >= 0 and < Candidates && _candidates[k * CandidateSize + RSlot] != 0xFF ? *(ushort*)(_candidates + k * CandidateSize + RJp + 2 * GjpSlot) : -1;
                 UiTextProbe.GuildFeeOf = k => k is >= 0 and < Candidates && _candidates[k * CandidateSize + RSlot] != 0xFF ? Scaled(k, _feeOriginal!(k)) : -1;
                 UiTextProbe.GuildFee = () =>
                 {
@@ -131,7 +149,13 @@ internal sealed unsafe class GuildHooks
             }
             else log("Guild fee routine not found - fee stays vanilla.", true);
             nint gate = exe.Find(GateSig);
-            if (gate != 0) _gate = (int*)(gate + 16 + *(int*)(gate + 12));
+            if (gate != 0 && _feeOriginal != null)
+            {
+                _gate = (int*)(gate + 16 + *(int*)(gate + 12));
+                _gateVanilla = *_gate;
+                UiTextProbe.FrameTick = SyncGate;
+                log($"Guild fee value at 0x{(nint)_gate - exeBase:X} ({_gateVanilla}) follows the selected recruit (title, fee board, gil check).", false);
+            }
             nint th = exe.Find(ThresholdSig);
             if (th != 0)
             {

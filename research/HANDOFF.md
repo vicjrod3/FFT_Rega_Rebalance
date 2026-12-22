@@ -1,6 +1,6 @@
 # Handoff (2026-12-22, overnight)
 
-**Installed: 2.9.16** (check ModVersion in C:\Reloaded-II\Mods\FFT.Regabonds.Rebalance\ModConfig.json).
+**Installed: 2.9.17** (check ModVersion in C:\Reloaded-II\Mods\FFT.Regabonds.Rebalance\ModConfig.json).
 
 ## Untested in game (2.9.6 to 2.9.11): one session
 1. Knight with Parry + Counter: both can trigger, one per hit (fall-through). The battle log `parry:` and `reaction:` lines show the rolls.
@@ -23,6 +23,11 @@
     field's location and encoding are a best guess (record +0xDC, detected UTF-16/UTF-8): check the name shows in
     the Guild list and after hiring. If the log says "keeps its generic name", the field wasn't recognized.
     A unique is offered again only after its latest copy has fallen.
+14. 2.9.17 Guild fees: the game's single fee value (vanilla 1,500 for everyone: title, confirm-screen fee board,
+    and the gil check) now follows the selected recruit's scaled fee. Check: the confirm board shows the grid's fee
+    (Bruce Lv9 = 2,150); with less gil than the fee, the hire is refused; the charged amount (`gil: -N`) matches.
+    The grid title should read "Who will you recruit?" with no fee (log `guild fee: title ...` or `no title ... among N texts`).
+    Each grid card shows "N GJP" right of its fee (position is approximate; tell me if it overlaps).
 9. Performer: Bard and Dancer both show as "Performer" with songs and dances, unlocked by Orator 3 + Geomancer 3.
 
 ## Done overnight (research, pushed)

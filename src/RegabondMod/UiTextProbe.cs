@@ -87,6 +87,8 @@ internal static unsafe class UiTextProbe
     // widget's LayerRoot/Title). While the Guild shows them, a fee equal to the vanilla fee of the selected recruit is
     // rewritten to the scaled fee, and the total after hiring moves by the same difference.
     public static Func<(int vanilla, int scaled, int gil)?>? GuildFee;
+    /// <summary>Called every frame (GuildHooks keeps the game's Guild fee value in step with the selected recruit).</summary>
+    public static Action? FrameTick;
     private static DateTime _guildDue = DateTime.MaxValue;
     private static byte* _feeNode, _totalNode;
     private static string _totalWritten = "";
@@ -125,10 +127,22 @@ internal static unsafe class UiTextProbe
             {
                 nint ag = Readable(agents + k * 8, 8) ? *(nint*)(agents + k * 8) : 0;
                 if (ag == 0 || !Readable(ag, Fields * 8)) continue;
-                for (int f = 0; f < Fields; f++) { nint p = *(nint*)(ag + f * 8); if (IsUi(p) && (*(byte***)(p + UiWidgetsEnd) - *(byte***)(p + UiWidgets)) > 1000) Collect(p, seen, texts); }
+                for (int f = 0; f < Fields; f++)
+                {
+                    nint p = *(nint*)(ag + f * 8);
+                    if (IsUi(p) && (*(byte***)(p + UiWidgetsEnd) - *(byte***)(p + UiWidgets)) > 1000) Collect(p, seen, texts);
+                    // 2.9.17: big UIs one level deeper too (the recruit grid's title wasn't reached).
+                    else if (!IsUi(p) && Readable(p, Fields * 8))
+                        for (int g = 0; g < Fields; g++)
+                        {
+                            nint q = *(nint*)(p + g * 8);
+                            if (IsUi(q) && (*(byte***)(q + UiWidgetsEnd) - *(byte***)(q + UiWidgets)) > 1000) Collect(q, seen, texts);
+                        }
+                }
             }
         }
         finally { _bigToo = false; }
+        if (!_titles.Any()) BattleLog.Write($"guild fee: no title with \"Fee:\" among {texts.Count} texts");
         _feeNode = _totalNode = null; _feeAll.Clear();
         foreach (var (n, path, _) in texts)
         {
@@ -146,7 +160,10 @@ internal static unsafe class UiTextProbe
     private static DateTime _guildNext = DateTime.MinValue;
     private static byte* _titleNode;
     public static Func<int>? SelectedIndex;
-    public static Func<int, int>? GuildFeeOf, CandidateLevel;
+    public static Func<int, int>? GuildFeeOf, CandidateLevel, CandidateGjp;
+    // 2.9.17 (Victor): each recruit's GJP on the fee line, right-aligned in the card's column (approximate: the copy's
+    // text is left-aligned, so its x moves left by a character width per character).
+    private const int ListGjpRight = 270, ListGjpCharW = 9;
     private const int ListFeeDrop = 30;
     private static int x0(nint n) => *(int*)((byte*)n + NodeX);
     private static void GuildWatch()
@@ -256,6 +273,7 @@ internal static unsafe class UiTextProbe
     private static void OnFrame(nint manager, nint pad)
     {
         _frameHook!.OriginalFunction(manager, pad);
+        try { FrameTick?.Invoke(); } catch { FrameTick = null; }
         if (_off) return;
         try
         {
@@ -402,6 +420,11 @@ internal static unsafe class UiTextProbe
                 _makingPanel = false; _makingOwner = n;
                 var f = Dup(ui, (byte*)n, rowLayer, (byte*)n, x0(n), *(int*)((byte*)n + NodeY) + ListFeeDrop, new Copy { Kind = 'F', Original = n, Index = k, Owner = n });
                 if (f != null) made++;
+                if (CandidateGjp != null)
+                {
+                    var g = Dup(ui, (byte*)n, rowLayer, (byte*)n, x0(n) + ListGjpRight, *(int*)((byte*)n + NodeY) + ListFeeDrop, new Copy { Kind = 'G', Original = n, Index = k, Owner = n, BaseX = x0(n) + ListGjpRight });
+                    if (g != null) made++;
+                }
                 continue;
             }
             if (!card && !header) continue;
@@ -747,6 +770,21 @@ internal static unsafe class UiTextProbe
         {
             if (!Alive(c)) { _copies.Remove(c); continue; }
             byte* n = (byte*)c.Node;
+            if (c.Kind == 'G')
+            {
+                bool on = _guildMode && Showing((byte*)c.Owner) && OwnerUiShown(c.Owner) && GuildFeeOf!(c.Index) > 0;
+                int gjp = on ? CandidateGjp!(c.Index) : -1;
+                on &= gjp >= 0;
+                if (n[NodeVisible] != (on ? 1 : 0)) { n[NodeVisible] = (byte)(on ? 1 : 0); n[NodeDirty] = 1; }
+                string gt = on ? Formatted(gjp, "1\U000F0080,\U000F0100000") + " GJP" : "";
+                if (on)
+                {
+                    int nx = c.BaseX - ListGjpCharW * gt.Count(ch => ch < 0xD800 || ch > 0xDFFF ? !char.IsControl(ch) && (ch < 0xE000 || ch > 0xF8FF) : false);
+                    if (*(int*)(n + NodeX) != nx) { *(int*)(n + NodeX) = nx; n[NodeDirty] = 1; }
+                }
+                if (on && c.Shown != gt && *(int*)(n + NodeType) == TextNode) { Write(n, gt); c.Shown = gt; }
+                continue;
+            }
             if (c.Kind == 'F')
             {
                 bool on = _guildMode && Showing((byte*)c.Owner) && OwnerUiShown(c.Owner);

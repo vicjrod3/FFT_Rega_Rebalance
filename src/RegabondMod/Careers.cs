@@ -173,7 +173,7 @@ internal sealed unsafe class Careers
         {
             ushort* e = (ushort*)(rec + REquip + 2 * s);
             int id = *e & 0x3FF;
-            if (id != 0 && !_jobs[target].Items.Contains(id)) { removed.Add(id); *e = 0; }
+            if (id != 0 && id < 0xFE && !_jobs[target].Items.Contains(id)) { removed.Add(id); *e = 0; }
         }
         string kit = Kit(rec, target);
         return $"{(rare ? "rare find, light career " : "")}{Names[target]} (budget {budget}, career {careerSpent}): {(learned.Count > 0 ? string.Join(", ", learned) + "; " : "")}" +
