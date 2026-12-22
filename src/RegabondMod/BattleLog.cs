@@ -47,7 +47,11 @@ internal static unsafe class BattleLog
     {
         if (u == null) return "nobody";
         long i = ((long)u - (long)_units) / 0x200;
-        string id = i >= 0 && i < 21 && ((long)u - (long)_units) % 0x200 == 0 ? $"unit {i}" : $"unit@{(long)u:X}";
+        bool inArray = _units != null && (long)u >= (long)_units && i >= 0 && i < 21 && ((long)u - (long)_units) % 0x200 == 0;
+        // 2.9.19: only units in the battle array are read; any other pointer (a stale or small value, as in the
+        // 2.9.16 crash during a Vigilance roll) is printed, never dereferenced.
+        if (!inArray) return $"unit@{(long)u:X}";
+        string id = $"unit {i}";
         return $"{id} (job {u[3]} Lv{u[0x29]} PA{u[0x3E]} MA{u[0x3F]} Sp{u[0x40]} Br{u[0x2B]} Fa{u[0x2D]})";
     }
 
