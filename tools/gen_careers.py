@@ -2,7 +2,7 @@
 Reads the Mod Studio's vanilla tables with our own FFTIVC/tables/enhanced edits on top (field by field, as the loader does).
 
 One line per generic job index j (0 Squire .. 19 Mime; JP slot order):
-  job <j> <job id> need <20 levels> act <id:cost,...> rsm <id:cost,...> items <item ids the job can equip>
+  job <j> <job id> cmd <skillset id> need <20 levels> act <id:cost,...> rsm <id:cost,...> items <item ids the job can equip>
 Usage: python -I -X utf8 tools/gen_careers.py <Mod Studio data dir>
 """
 import os, sys, xml.etree.ElementTree as ET
@@ -42,7 +42,7 @@ for j, name in enumerate(NAMES):
     rsm = [int(cmd.get(f'ReactionSupportMovementId{k}', 0)) for k in range(1, 9)]
     cats = {c.strip() for c in job.get('EquippableItems', '').split(',') if c.strip()}
     ok = sorted(i for i, it in items.items() if 0 < i < 256 + 64 and it.get('ItemCategory') in cats)
-    out.append(f"job {j} {jid} need {' '.join(map(str, req))} "
+    out.append(f"job {j} {jid} cmd {int(job.get('JobCommandId', 0))} need {' '.join(map(str, req))} "
                f"act {','.join(f'{a}:{cost(a)}' for a in act)} rsm {','.join(f'{a}:{cost(a)}' for a in rsm)} "
                f"items {','.join(map(str, ok))}")
 path = os.path.join(REPO, 'FFT.Regabonds.Rebalance', 'Careers.txt')

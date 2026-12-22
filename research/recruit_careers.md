@@ -33,4 +33,4 @@ Confirmed in the battle-unit-to-roster copy 0x274EB8, AddJp 0x283664 and the unl
 The battle generator works on battle units and battle globals (the RNG-using unit builders sit in 0x27xxxx/0x38xxxx).
 Calling it on a candidate record isn't safe, and its rules aren't a table we can read. So careers are custom code, using
 the game's own threshold function and the same record fields the game writes when a unit joins.
-Not set yet: secondary / reaction / support / movement picks (the offsets are now confirmed, so this is a small follow-up).
+Secondary skillset, reaction, support and movement are picked at random from what the recruit learned (2.9.11).

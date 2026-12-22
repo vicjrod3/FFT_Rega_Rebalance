@@ -19,13 +19,14 @@ internal sealed unsafe class Careers
     public const int BulkGjpOneIn = 16, BulkCareerPercent = 15, BulkGjpPercent = 125; // rare finds: light career, bulk GJP
     public const int MinTargetAbilities = 2, MaxTargetAbilities = 4;
     private const int Jobs = 20, GjpSlot = 22, FirstJob = 74;
+    private const int RSecondary = 0x07, RReaction = 0x08, RSupport = 0x0A, RMovement = 0x0C;
     private const int RJob = 0x02, RGender = 0x04, REquip = 0x0E, RUnlock = 0x2F, RLearned = 0x32, RLevels = 0x74, RJp = 0x80, RTotal = 0xAE;
     private static readonly string[] Names = { "Squire", "Chemist", "Knight", "Archer", "Monk", "White Mage", "Black Mage", "Time Mage",
         "Summoner", "Thief", "Orator", "Mystic", "Geomancer", "Dragoon", "Samurai", "Ninja", "Arithmetician", "Bard", "Dancer", "Mime" };
 
     private sealed class Job
     {
-        public int Index, Id;
+        public int Index, Id, Cmd;
         public int[] Need = new int[Jobs];
         public (int Id, int Cost)[] Act = Array.Empty<(int, int)>(), Rsm = Array.Empty<(int, int)>();
         public HashSet<int> Items = new();
@@ -44,6 +45,8 @@ internal sealed unsafe class Careers
             string[] t = raw.Split(' ', StringSplitOptions.RemoveEmptyEntries);
             if (t.Length < 3 || t[0] != "job") continue;
             var j = new Job { Index = int.Parse(t[1]), Id = int.Parse(t[2]) };
+            int ci = Array.IndexOf(t, "cmd");
+            if (ci > 0) j.Cmd = int.Parse(t[ci + 1]);
             int at = Array.IndexOf(t, "need");
             for (int k = 0; k < Jobs; k++) j.Need[k] = int.Parse(t[at + 1 + k]);
             (int, int)[] Pairs(string key)
@@ -169,8 +172,35 @@ internal sealed unsafe class Careers
             int id = *e & 0x3FF;
             if (id != 0 && !_jobs[target].Items.Contains(id)) { removed.Add(id); *e = 0; }
         }
+        string kit = Kit(rec, target);
         return $"{(rare ? "rare find, light career " : "")}{Names[target]} (budget {budget}, career {careerSpent}): {(learned.Count > 0 ? string.Join(", ", learned) + "; " : "")}" +
-               $"{Names[target]} {tn} learned, Lv{JobLevel(rec, target)}; {unspent} to GJP" + (removed.Count > 0 ? $"; gear removed {string.Join(",", removed)}" : "");
+               $"{Names[target]} {tn} learned, Lv{JobLevel(rec, target)}; {unspent} to GJP" + (removed.Count > 0 ? $"; gear removed {string.Join(",", removed)}" : "") + kit;
+    }
+
+    /// <summary>Sets the secondary skillset and the reaction / support / movement from what the recruit has learned
+    /// (record +0x07 skillset id, +0x08 / +0x0A / +0x0C ability ids, as the game copies them from unit +0x13..+0x19).
+    /// Only learned abilities are used, so nothing is equipped that the unit couldn't pick itself.</summary>
+    private string Kit(byte* rec, int target)
+    {
+        var secondary = new List<int>();
+        var react = new List<int>(); var support = new List<int>(); var move = new List<int>();
+        for (int k = 0; k < Jobs; k++)
+        {
+            byte* bits = rec + RLearned + 3 * k;
+            int unlocked = rec[RUnlock] << 16 | rec[RUnlock + 1] << 8 | rec[RUnlock + 2];
+            if (k != target && _jobs[k].Cmd != 0 && (bits[0] | bits[1]) != 0 && (unlocked & (1 << (23 - k))) != 0) secondary.Add(k);
+            for (int i = 0; i < _jobs[k].Rsm.Length && i < 8; i++)
+            {
+                int id = _jobs[k].Rsm[i].Id;
+                if (id == 0 || (bits[2] & (0x80 >> i)) == 0) continue;
+                (id < 454 ? react : id < 486 ? support : move).Add(id);
+            }
+        }
+        var parts = new List<string>();
+        if (secondary.Count > 0) { int k = secondary[_rng.Next(secondary.Count)]; rec[RSecondary] = (byte)_jobs[k].Cmd; parts.Add($"secondary {Names[k]}"); }
+        void Set(List<int> l, int off, string what) { if (l.Count == 0) return; int id = l[_rng.Next(l.Count)]; *(ushort*)(rec + off) = (ushort)id; parts.Add($"{what} {id}"); }
+        Set(react, RReaction, "reaction"); Set(support, RSupport, "support"); Set(move, RMovement, "movement");
+        return parts.Count > 0 ? "; " + string.Join(", ", parts) : "";
     }
 
     private static int JobLevel(byte* rec, int k) { byte b = rec[RLevels + k / 2]; return (k & 1) == 0 ? b >> 4 : b & 0xF; }
