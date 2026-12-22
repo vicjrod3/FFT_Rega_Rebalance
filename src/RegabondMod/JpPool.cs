@@ -47,6 +47,7 @@ internal sealed unsafe class JpPool
     private IHook<PurchaseFn>? _buyHook; private PurchaseFn? _buyFn;
     private IHook<ListFn>? _list1Hook, _list2Hook; private ListFn? _list1Fn, _list2Fn;
     private bool? _state;
+    private (short, int) _lastList = (-1, -1);
     private bool? _sharedJpLoaded;
     private DateTime _lastAward;
 
@@ -174,6 +175,7 @@ internal sealed unsafe class JpPool
             {
                 ushort* jp = (ushort*)(m + MenuJp + 2 * slot), pool = (ushort*)(m + MenuJp + 2 * PoolSlot);
                 int cost = _cost!(ability & 0xFFFF);
+                BattleLog.Write($"jp buy: ability {ability & 0xFFFF} job {job & 0xFFFF} (slot {slot}) cost {cost}, job JP {*jp}, pool {*pool}");
                 if (cost is > 0 and < 0xFFFF && *jp < cost && *pool > 0)
                 {
                     int take = Math.Min(cost - *jp, (int)*pool);
@@ -200,6 +202,11 @@ internal sealed unsafe class JpPool
             if (m != null)
             {
                 int pool = *(ushort*)(m + MenuJp + 2 * PoolSlot);
+                if ((unitIndex, pool) != _lastList)
+                {
+                    _lastList = (unitIndex, pool);
+                    BattleLog.Write($"jp learn list: menu unit {unitIndex}, pool {pool}");
+                }
                 if (pool <= 0) m = null;
                 else
                     for (int s = 0; s < PoolSlot; s++)
