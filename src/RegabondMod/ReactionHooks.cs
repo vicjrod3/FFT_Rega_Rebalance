@@ -230,13 +230,34 @@ internal sealed unsafe class ReactionHooks
         finally { _rollId = 0; }
     }
 
-    // Mana Shield, Cup of Life, Soulbind: the game checks only the first the unit has (no fall-through here yet).
+    // Mana Shield, Cup of Life, Soulbind (damage swap 0x30BC64; bits +0x96 & 1, +0x96 & 2, +0x97 & 0x80): the game checks
+    // only the first the unit has. 2.9.14: when that one doesn't trigger (failed roll or no use), the next is tried, by
+    // hiding the earlier bits for one more call. Each call writes nothing unless its reaction triggers.
+    private static readonly (int id, int off, byte bit)[] Shields = { (0x1BD, 0x96, 1), (0x1BC, 0x96, 2), (0x1BE, 0x97, 0x80) };
     private void OnShield()
     {
         byte* u = *_defender;
-        _rollId = u == null ? 0 : (u[0x96] & 1) != 0 ? 0x1BD : (u[0x96] & 2) != 0 ? 0x1BC : (u[0x97] & 0x80) != 0 ? 0x1BE : 0;
-        try { _shield!.OriginalFunction(); }
-        finally { _rollId = 0; }
+        if (u == null) { _shield!.OriginalFunction(); return; }
+        byte b96 = u[0x96], b97 = u[0x97];
+        try
+        {
+            bool first = true;
+            for (int k = 0; k < Shields.Length; k++)
+            {
+                var (id, off, bit) = Shields[k];
+                if ((u[off] & bit) == 0) continue;
+                byte* slot = *_slot;
+                ushort before = slot == null ? (ushort)0 : *(ushort*)(slot + 0x10);
+                _rollId = id;
+                _shield!.OriginalFunction();
+                slot = *_slot;
+                if (slot != null && *(ushort*)(slot + 0x10) != before) break; // it triggered
+                if (!first && BattleLog.On) BattleLog.Write($"reaction: {BattleLog.Unit(u)} tried 0x{id:X} after the first shield reaction didn't trigger");
+                first = false;
+                u[off] &= (byte)~bit; // hide it so the next call reaches the next one
+            }
+        }
+        finally { u[0x96] = b96; u[0x97] = b97; _rollId = 0; }
     }
 
     private byte* Unit(int i) => i is >= 0 and < 21 ? _units + i * 0x200 : null;

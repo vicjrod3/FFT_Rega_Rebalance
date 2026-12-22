@@ -1,6 +1,6 @@
 # Handoff (2026-12-22, overnight)
 
-**Installed: 2.9.13** (check ModVersion in C:\Reloaded-II\Mods\FFT.Regabonds.Rebalance\ModConfig.json).
+**Installed: 2.9.14** (check ModVersion in C:\Reloaded-II\Mods\FFT.Regabonds.Rebalance\ModConfig.json).
 
 ## Untested in game (2.9.6 to 2.9.11): one session
 1. Knight with Parry + Counter: both can trigger, one per hit (fall-through). The battle log `parry:` and `reaction:` lines show the rolls.
@@ -14,6 +14,7 @@
 10. 2.9.12: careers also pick a secondary skillset, reaction, support and movement from learned abilities (check
     the recruit's equip screen). The battle log has `gil:` lines for every gil change (for the currency plan).
 11. 2.9.13: hire a Guild recruit once; the `guild: hire fee` line shows the menu's gil-check value (for the can't-afford fix).
+12. 2.9.14: a unit with two of Mana Shield / Cup of Life / Soulbind: when the first doesn't trigger, the next is tried (log line `tried 0x...`).
 9. Performer: Bard and Dancer both show as "Performer" with songs and dances, unlocked by Orator 3 + Geomancer 3.
 
 ## Done overnight (research, pushed)
@@ -22,12 +23,13 @@
 - research/guild_uniques.md: story-safety list; **needs Victor's choice**: return as a generic copy (A) or true return (B).
 - research/enhanced_encounters.md: secondary objectives and dynamic loot notes.
 
+- research/gender_locks.md: unlock/JP gender checks found; the gear check isn't (needs a live session); one-id Performer plan.
+
 ## Next steps
 - Area-damage preview build (after the HUD layout log).
 - A can't-afford check for the scaled Guild fee.
 - Fallen uniques returning through the Guild.
 - Career follow-up: pick the secondary skillset, reaction, support and movement (offsets confirmed, see recruit_careers.md).
-- Mana Shield / Cup of Life / Soulbind fall-through.
 - Full-game currency balance; enhanced encounters (secondary objectives, dynamic loot).
 - Remove the gender locks; free the Performer slot (one id, sprite by gender).
 - Final options pass. With Text: Vanilla, our job and skillset text is removed, so the names go back to Bard/Dancer.
