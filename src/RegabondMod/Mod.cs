@@ -73,7 +73,7 @@ public class Mod : IMod
         try { _guildHooks = new GuildHooks(exe, hooks, exeBase, log); } catch (Exception e) { log($"Guild recruits failed: {e.Message}", true); }
         bool sharedJp = false;
         try { sharedJp = loader.GetActiveMods().Any(m => m.Generic.ModId.Equals("fftivc.mechanics.sharedjp", StringComparison.OrdinalIgnoreCase)); } catch { }
-        try { UiTextProbe.Install(exe, log); } catch (Exception e) { log($"UI text probe failed: {e.Message}", true); }
+        // UiTextProbe is off (2.8.7): the 2.8.6 test crashed opening the menu after three dumps.
         try { _jpPool = new JpPool(exe, hooks, exeBase, modDir, sharedJp, log); } catch (Exception e) { log($"JP pool failed: {e.Message}", true); }
         // Text probe step 2 finished (2026-12-21 test): menu text is rebuilt every few seconds, so live numbers will come
         // from hooking the text lookup instead of rewriting memory. TextProbe.Start(log) stays available for later probes.
