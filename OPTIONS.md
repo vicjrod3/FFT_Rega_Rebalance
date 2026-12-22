@@ -1076,8 +1076,8 @@ Damage is roughly power × MA, so Times1_3 is about +30% magic damage.
     about 6 hits counting half a proc per swing: axes 3/6/8 (no PA bonus since 2.4.6), flails 7/9/10, Scorpion Tail 10. Scorpion Tail poisons on 50% of hits instead of casting Rush (Victor).
   - Item evasion: ItemEvasion.txt (mod folder) can give any item physical/magical evasion (armor and helms have no
     evasion field in the tables). All 0 for now; research/evasion_code.md.
-  - Fallen units: crystals after 4 turns; gear back to the inventory; a fallen ally's crystal teaches 2 abilities
-    and passes on 60% of its JP per job (enemy crystals stay vanilla).
+  - Fallen units: gear back to the inventory. Crystals are vanilla (3 turns, every rolled ability offered); abilities
+    of the crystal the picker already knows become JP in that job (cost x the crystal's learn chance). 2.9.19.
   - Geomancy status chance = min(80%, X + 5 × PA).
     - X = 40 for Sinkhole, Torrent, Tremor, Wind Slash, Will-o'-the-Wisp, Sandstorm, Snowstorm and Wind Blast:
       60/65/70% at PA 4/5/6 (a Geomancer at level 10/25/45).

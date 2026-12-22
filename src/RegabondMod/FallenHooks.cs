@@ -10,6 +10,10 @@ namespace FFT.Regabonds.Rebalance;
 /// <list type="bullet">
 /// <item>Gear is never lost: when a fallen party member turns into a crystal or a chest, everything it had equipped
 ///   goes back to the inventory (the game's AddItem; a stack already at 99 keeps 99).</item>
+/// <item>2.9.19 (Victor): crystals are vanilla again (every ability the game rolls is offered, 3 turns). New: abilities of
+///   the crystal that the picker already knows become JP in that job: each one's JP cost times the crystal's learn
+///   chance (abilities offered / abilities the picker could learn from it; 1/2 when it offers none), when the picker
+///   takes the abilities, or when the crystal had none to offer. The two items below are off (UseCapAndShare).</item>
 /// <item>A fallen ally's crystal teaches at most 2 abilities (enemy crystals stay vanilla): the game rolls its usual list, then this keeps 2 of them (picked
 ///   from the units' own bytes, no extra random draw, so multiplayer copies stay alike).</item>
 /// <item>Taking a fallen party member's crystal ("acquire abilities") also passes on JP: 60% of the total JP the
@@ -23,6 +27,9 @@ namespace FFT.Regabonds.Rebalance;
 internal sealed unsafe class FallenHooks
 {
     public const int JpSharePercent = 60;
+    public const bool UseCapAndShare = false; // 2.9.4-2.9.18 crystal cap (2 abilities) and 60% JP share
+    private const int ULearned = 0xA2;        // 3 bytes per job slot, as roster +0x32
+    private int _offered = -1;                // abilities the current crystal offers (set by Build)
     public const int SkillsKept = 2;
     private const int JpCap = 9999;
 
@@ -105,7 +112,7 @@ internal sealed unsafe class FallenHooks
             _turnHook = _hooks.CreateHook(_turnFn = TurnCheck, (long)(_countSite - CountSiteFromEntry)).Activate();
             _buildHook = _hooks.CreateHook(_buildFn = Build, (long)_build).Activate();
             _pickupHook = _hooks.CreateHook(_pickupFn = Pickup, (long)_pickup).Activate();
-            _log($"fallen units: gear returns to the inventory, crystals teach up to {SkillsKept} abilities and pass on {JpSharePercent}% of a fallen ally's JP.", false);
+            _log("fallen units: gear returns to the inventory; crystals are vanilla, and abilities the picker already knows become JP.", false);
         }
         catch (Exception e) { _log($"fallen units not changed ({e.Message}).", true); }
     }
@@ -192,7 +199,13 @@ internal sealed unsafe class FallenHooks
         nint r = _buildHook!.OriginalFunction(picker);
         try
         {
+            _offered = 0;
             if ((*(int*)_area & 1) == 0 || *(int*)_area == -1) return r; // no abilities to give (or no crystal)
+            byte* rows0 = _area + 0x18;
+            for (int row = 0; row < 19; row++)
+                for (int b = 0; b < 24; b++)
+                    if ((rows0[row * 3 + (b >> 3)] & (0x80 >> (b & 7))) != 0) _offered++;
+            if (!UseCapAndShare) return r;
             int idx = *_crystalIndex;
             if (idx >= UnitCount || !PartyMember(Unit(idx))) return r; // enemy crystals stay vanilla (Victor)
             byte* rows = _area + 0x18;
@@ -229,6 +242,41 @@ internal sealed unsafe class FallenHooks
         return r;
     }
 
+    // ---- Crystal (2.9.19): abilities the picker already knows become JP ----
+
+    private void KnownToJp(byte* p, byte* dead, int pi)
+    {
+        var careers = Careers.Current;
+        int team = p[UTeam] & 0x30, known = 0, learnable = 0;
+        var perJob = new int[20];
+        for (int j = 0; j < 20; j++)
+            for (int b = 0; b < 24; b++)
+            {
+                byte m = (byte)(0x80 >> (b & 7));
+                if ((dead[ULearned + 3 * j + (b >> 3)] & m) == 0) continue;
+                if ((p[ULearned + 3 * j + (b >> 3)] & m) != 0) { known++; perJob[j] += careers?.Cost(j, b) is int c and > 0 ? c : 150; }
+                else learnable++;
+            }
+        if (known == 0) return;
+        // Learn chance as the game rolled it for this crystal; 1/2 when it offered nothing (or nothing was learnable).
+        int num = learnable > 0 && _offered > 0 ? Math.Min(_offered, learnable) : 1, den = learnable > 0 && _offered > 0 ? learnable : 2;
+        int unlocked = (p[UUnlockedJobs] << 16) | (p[UUnlockedJobs + 1] << 8) | p[UUnlockedJobs + 2];
+        int current = p[UJob] >= 0x4A && p[UJob] <= 0x5D ? p[UJob] - 0x4A : 0;
+        int moved = 0;
+        for (int j = 0; j < 20; j++)
+        {
+            int give = perJob[j] * num / den;
+            if (give <= 0) continue;
+            int slot = j == 0 || j == current || (unlocked & (0x800000 >> j)) != 0 ? j : current;
+            give = Math.Min(give, Math.Max(0, JpCap - *(ushort*)(p + UJp + 2 * slot)));
+            if (give <= 0) continue;
+            JpPool.NoSplit = true;
+            try { if (_addJp!(pi, give, team, slot) != -1) moved += give; } finally { JpPool.NoSplit = false; }
+            if (BattleLog.On) BattleLog.Write($"crystal JP: job slot {slot}: +{give} for known abilities of job {j}");
+        }
+        _log($"crystal: {known} known abilities became {moved} JP (chance {num}/{den}).", false);
+    }
+
     // ---- Crystal: JP from a fallen ally ----
 
     private int Pickup(nint picker, int choice)
@@ -239,6 +287,12 @@ internal sealed unsafe class FallenHooks
         {
             byte* p = (byte*)picker, dead = idx < UnitCount ? Unit(idx) : null;
             int pi = IndexOf(p);
+            if (!UseCapAndShare)
+            {
+                if ((choice & 4) == 0 && dead != null && pi >= 0 && ((choice & 1) != 0 || _offered == 0)) KnownToJp(p, dead, pi);
+                _offered = -1;
+                return r;
+            }
             if ((choice & 4) != 0 || (choice & 1) == 0 || dead == null || pi < 0 || !PartyMember(dead) || (p[UTeam] & 0x30) != 0) return r;
             int team = p[UTeam] & 0x30;
             int unlocked = (p[UUnlockedJobs] << 16) | (p[UUnlockedJobs + 1] << 8) | p[UUnlockedJobs + 2];

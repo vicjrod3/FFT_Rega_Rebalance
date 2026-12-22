@@ -10,7 +10,7 @@ namespace FFT.Regabonds.Rebalance;
 /// </summary>
 internal static unsafe class CrystalTimer
 {
-    public const byte Turns = 4;
+    public const byte Turns = 3; // 2.9.19 (Victor): back to vanilla's 3 turns; the patch is skipped while this is 3
     // KO status (2): unless the unit is exempt (flags at +5/+6), death counter = 3.
     private const string Sig = "83 FA 02 75 18 F6 41 05 04 75 0C F6 41 06 09 75 06 C6 41 07 03 EB";
     private const int ImmediateOffset = 20;
@@ -20,6 +20,7 @@ internal static unsafe class CrystalTimer
 
     public static void Install(ExeImage exe, nint baseAddress, Action<string, bool> log)
     {
+        if (Turns == 3) { log("crystals form after 3 turns (vanilla).", false); return; }
         nint site = exe.Find(Sig);
         if (site == 0) { log("crystal timer not found - crystals keep 3 turns.", true); return; }
         nint at = site + ImmediateOffset;
