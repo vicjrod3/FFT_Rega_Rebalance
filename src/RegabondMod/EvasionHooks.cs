@@ -127,6 +127,10 @@ internal sealed unsafe class EvasionHooks
         _physHook!.OriginalFunction();
         byte* d = *(byte**)_defender;
         if (d != null && (d[6] & 0x20) == 0) Add(d, false);
+        // 2.9.6 check (research/multiple_reactions.md): is Parry on (reaction flags +0x97 bit 0x40, which the gather
+        // above reads) next to the unit's equipped reaction (+0x14, as in the PSX unit layout)?
+        if (d != null && BattleLog.On)
+            BattleLog.Write($"parry: {BattleLog.Unit(d)} job {d[3]} parry {((d[0x97] & 0x40) != 0 ? "ON" : "off")}, equipped reaction 0x{*(ushort*)(d + 0x14):X}, reaction flags {d[0x95]:X2} {d[0x96]:X2} {d[0x97]:X2}");
     }
 
     // Menus: the same bonus goes into the unit's stored accessory evasion. Battle rolls read the item records, not these.
