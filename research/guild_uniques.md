@@ -120,3 +120,10 @@ The question for Victor: safe version first (A), or both?
   progress). This keeps names and quotes, but needs each story flag found.
 
 Blocked on that choice before building. The candidate swap and the ×3 price at the hire are ready to build once it's made.
+
+## Built (2.9.15): option A
+Victor chose the generic copy. UniqueReturn.cs: 1 in 3 fresh Guild lists swaps one same-gender candidate for a
+remembered fallen unique that isn't alive in the roster and wasn't hired back before (Fallen/returned.txt). It stays
+a generic id, takes the closest generic job (story job -> generic map in UniqueReturn.JobFor; unmapped jobs aren't
+offered), the unique's Brave and Faith, no gear, no learned abilities (job levels for the job are earned), and costs 3x.
+The unique's sprite and name don't come along: for story units the sprite follows the character id.

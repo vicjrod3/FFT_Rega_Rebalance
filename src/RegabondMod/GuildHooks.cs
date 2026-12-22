@@ -52,7 +52,8 @@ internal sealed unsafe class GuildHooks
         if (index < 0 || index >= Candidates) return vanilla;
         byte* rec = _candidates + index * CandidateSize;
         int level = rec[RLevel];
-        return level is >= 2 and <= 99 ? vanilla + FeePerLevel * (level - 1) : vanilla;
+        int fee = level is >= 2 and <= 99 ? vanilla + FeePerLevel * (level - 1) : vanilla;
+        return index == UniqueReturn.ReturningIndex ? fee * UniqueReturn.FeeMultiplier : fee;
     }
 
     private int OnFee(int index)
@@ -61,6 +62,7 @@ internal sealed unsafe class GuildHooks
         try
         {
             int fee = Scaled(index, vanilla);
+            UniqueReturn.Hired(index);
             BattleLog.Write($"guild: hire fee {fee} (vanilla {vanilla}, level {_candidates[index * CandidateSize + RLevel]})" +
                             (_gate != null ? $"; menu gil check value {*_gate}" : ""));
             return fee;
@@ -168,6 +170,11 @@ internal sealed unsafe class GuildHooks
             if (party <= 1) return;
             int low = 99, high = 0;
             int raised = 0;
+            // 2.9.15 (Victor: option A): sometimes one fresh candidate becomes a returning fallen unique (UniqueReturn).
+            bool fresh = false;
+            for (int i = 0; i < Candidates; i++) { byte* c = _candidates + i * CandidateSize; if (c[RSlot] != 0xFF && c[RLevel] == 1) fresh = true; }
+            (int id, byte[] rec)? ret = null;
+            if (fresh && _careers != null) { try { ret = UniqueReturn.Pick(_rng, _roster, RosterCount, RosterSize); } catch (Exception e) { _log($"Guild uniques: {e.Message}", true); } }
             for (int i = 0; i < Candidates; i++)
             {
                 byte* rec = _candidates + i * CandidateSize;
@@ -194,7 +201,15 @@ internal sealed unsafe class GuildHooks
                     if (_careers != null)
                     {
                         // 2.9.11 (Victor): a career path; the rest of the budget is GJP.
-                        string path = _careers.Apply(rec, level);
+                        string path;
+                        if (ret != null && UniqueReturn.GenderMatches(rec, ret.Value.rec))
+                        {
+                            int target = UniqueReturn.Prepare(rec, ret.Value.rec, i, ret.Value.id);
+                            path = $"returning unique 0x{ret.Value.id:X2} (was job {ret.Value.rec[2]}), fee x{UniqueReturn.FeeMultiplier}: " + _careers.Apply(rec, level, target, learn: false);
+                            _log($"Guild: fallen unique 0x{ret.Value.id:X2} offered as candidate {i} (generic copy).", false);
+                            ret = null;
+                        }
+                        else path = _careers.Apply(rec, level);
                         BattleLog.Write($"guild: candidate {i} Lv{level}: {path}");
                         _menuUnit!((nint)rec, i);
                         raised++;

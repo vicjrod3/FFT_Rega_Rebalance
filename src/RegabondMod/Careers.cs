@@ -92,17 +92,20 @@ internal sealed unsafe class Careers
         return need;
     }
 
-    public string Apply(byte* rec, int level)
+    /// <param name="forceTarget">A job index to use as the target (returning uniques), or -1 to pick one.</param>
+    /// <param name="learn">False: job levels are earned but no abilities are learned (returning uniques).</param>
+    public string Apply(byte* rec, int level, int forceTarget = -1, bool learn = true)
     {
         byte gender = rec[RGender];
         ushort* jp = (ushort*)(rec + RJp), total = (ushort*)(rec + RTotal);
         int budget = JpPerLevel * level * (100 + _rng.Next(-SpreadPercent, SpreadPercent + 1)) / 100;
-        bool rare = _rng.Next(BulkGjpOneIn) == 0;
-        int cap = budget * (rare ? BulkCareerPercent : CareerPercent) / 100;
+        bool rare = forceTarget < 0 && _rng.Next(BulkGjpOneIn) == 0;
+        int cap = forceTarget >= 0 ? budget : budget * (rare ? BulkCareerPercent : CareerPercent) / 100;
         int gjpPool = rare ? budget * BulkGjpPercent / 100 : budget;
         int abilities = rare ? _rng.Next(1, 3) : Math.Clamp(MinTargetAbilities + level / 30, MinTargetAbilities, MaxTargetAbilities);
         // Targets: every generic job whose unlock chain fits in 80% of the career share (no Mime, which equips nothing,
         // and no Dark/Onion Knight). Pricier careers are likelier, so higher levels lean to deeper jobs.
+        if (!learn) abilities = 0;
         var options = new List<(int job, int[] chain, int cost)>();
         for (int j = 0; j < Jobs - 1; j++)
         {
@@ -110,7 +113,7 @@ internal sealed unsafe class Careers
             int[] chain = Chain(j);
             int cost = 0;
             for (int k = 0; k < Jobs; k++) if (chain[k] > 1 && k != j) cost += Math.Max(0, _threshold(k, chain[k]) - total[k]);
-            if (cost <= cap * 80 / 100) options.Add((j, chain, cost));
+            if (forceTarget >= 0 ? j == forceTarget : cost <= cap * 80 / 100) options.Add((j, chain, cost));
         }
         if (options.Count == 0)
         {
@@ -131,7 +134,7 @@ internal sealed unsafe class Careers
             add = Math.Min(add, left); left -= add; careerSpent += add;
             int keep = jp[k];
             total[k] = (ushort)Math.Min(JpCap, total[k] + add); jp[k] = (ushort)Math.Min(JpCap, jp[k] + add);
-            int n = Learn(rec, k, jp[k] - keep, out int spent, weight: false);
+            int spent = 0, n = learn ? Learn(rec, k, jp[k] - keep, out spent, weight: false) : 0;
             jp[k] = (ushort)(jp[k] - spent);
             learned.Add($"{Names[k]} Lv{need[k]} ({n} learned)");
         }
