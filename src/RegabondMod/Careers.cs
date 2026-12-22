@@ -66,7 +66,19 @@ internal sealed unsafe class Careers
             if (j.Index is >= 0 and < Jobs) c._jobs[j.Index] = j;
         }
         if (c._jobs.Any(j => j == null)) { log("Careers.txt incomplete - recruits get no career path.", true); return null; }
+        Current = c;
         return c;
+    }
+
+    public static Careers? Current { get; private set; }
+
+    /// <summary>JP cost of a generic job's ability by its learned-bit index (0-15 actions, 16-23 reaction/support/movement),
+    /// or 0 when unknown.</summary>
+    public int Cost(int job, int bit)
+    {
+        if (job < 0 || job >= Jobs) return 0;
+        var j = _jobs[job];
+        return bit < 16 ? (bit < j.Act.Length ? j.Act[bit].Cost : 0) : (bit - 16 < j.Rsm.Length ? j.Rsm[bit - 16].Cost : 0);
     }
 
     private Careers(Func<int, int, int> threshold, Random rng) { _threshold = threshold; _rng = rng; }
