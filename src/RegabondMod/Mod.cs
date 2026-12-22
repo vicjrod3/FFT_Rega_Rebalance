@@ -68,6 +68,7 @@ public class Mod : IMod
         catch (Exception e) { log($"could not read the game's exe ({e.Message}) - battle code changes are off.", true); return; }
         try { _weaponHooks = new WeaponHooks(exe, hooks, exeBase, log); } catch (Exception e) { log($"weapon hooks failed: {e.Message}", true); }
         try { EvasionHooks.Install(exe, hooks, exeBase, Path.Combine(modDir, "ItemEvasion.txt"), log, _keep); } catch (Exception e) { log($"item evasion failed: {e.Message}", true); }
+        try { MoveHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"after-move hooks failed: {e.Message}", true); }
         try { ReactionHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"reaction hooks failed: {e.Message}", true); }
         try { CrystalTimer.Install(exe, exeBase, log); } catch (Exception e) { log($"crystal timer failed: {e.Message}", true); }
         FallenHooks.Dir = modDir;
