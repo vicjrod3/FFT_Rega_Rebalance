@@ -77,8 +77,7 @@ Delete `enable.txt` to turn it off.
   - **Opposite-sex abilities** (Charm-type Speechcraft, Plunder Heart; descriptions say "Only works on the opposite
     sex"): **code** (a target check), plus a text update.
   - **Songs and dances** follow the Bard/Dancer job lock.
-  - **Stats:** male/female raw stat ranges differ in the recruit roller (0x275310). The "equalized genders" option idea
-    is still open. **Code.**
+  - **Stats:** already equal in Regabond (same base stats for both genders; OPTIONS.md). Done.
   - **Recruits:** the Guild roller caps at most 8 of each gender per list. **Code**, and harmless.
   - **Careers (2.9.11):** they respect the locks the game enforces now, checked in one place
     (GuildHooks.GenderAllows), so the check can go when the locks do.
