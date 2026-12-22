@@ -428,6 +428,9 @@ internal static unsafe class UiTextProbe
     // setting text on a copied reference node; 2.8.18 fixes that, but the row also never showed).
     private const bool HeaderGjp = true; // 2.9.0: back on for the bundled test (2.8.18 fixes)
     private const int CardValueNudge = 6;
+    // 2.9.4 (Victor: a smaller G): the game's text has inline scale codes (its own numbers use U+F0080 before a
+    // comma and U+F0100 after it: 128/256 then 256/256; "To Next Level" starts at U+F00CC). G at 75%, then JP at 100%.
+    private const string GjpLabel = "\U000F00C0G\U000F0100JP";
     private const int BarExtra = 8; // 2.9.2's bar sat on the G
     private const int LabelShift = 10, CardDigitW = 17, HeaderDigitW = 13;
 
@@ -709,7 +712,7 @@ internal static unsafe class UiTextProbe
             byte* n = (byte*)c.Node;
             bool show = pool >= 0 && (c.Panel ? Showing((byte*)c.Owner) && OwnerUiShown(c.Owner)
                                               : !c.Header || (grid && !cardUp) || (_guildMode && Showing((byte*)c.Owner) && OwnerUiShown(c.Owner)));
-            string text = !show ? "" : c.Kind == 'L' ? "GJP" : c.Kind == 'V' ? pool.ToString() : "";
+            string text = !show ? "" : c.Kind == 'L' ? GjpLabel : c.Kind == 'V' ? pool.ToString() : "";
             if (n[NodeVisible] != (show ? 1 : 0)) { n[NodeVisible] = (byte)(show ? 1 : 0); n[NodeDirty] = 1; }
             if (show && c.Kind == 'V' && c.Measure != 0)
             {
