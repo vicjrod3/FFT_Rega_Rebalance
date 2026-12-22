@@ -85,3 +85,10 @@ sets "JP Pool: N" on that node with the game's setter and checks it stays after 
 
 Credit: the UI node layout, the text setter and the node copy come from FFT Multiplayer's source (MIT-0); credit it
 if published.
+
+## Found (2.8.11 probe) and used (2.8.12)
+- Job/learn screens: UI at agent +0x58 (about 229 widgets), widget "Status".
+  - Help line: Status/LayerRoot/TextArea (ref) -> LayerRoot/Text, plain text with key 0. It reads "Change to a different job or learn new abilities." on the grid and "Use a job's JP to learn abilities." on the learn screen.
+  - Also there: ButtonJob/TextBoardNextJp/TextBoardJp/Num (the job's JP, "305") and UnitInfoLeft/.../TextJobJp.
+- The battle HUD UI (about 1,400 widgets) stays "shown" in menus; skip it.
+- 2.8.12 appends "   JP Pool: N" to exactly those two help strings with the game's SetText (0x3F0F8C), on the per-frame input update. It finds the node 0.4 s after a learn list is built, and leaves any other text alone.

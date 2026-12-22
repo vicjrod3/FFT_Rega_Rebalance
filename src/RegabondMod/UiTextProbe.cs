@@ -45,24 +45,118 @@ internal static unsafe class UiTextProbe
         nint a = exe.Find(SetBoardSig), f = exe.Find(UpdateActionsSig);
         if (a == 0 || f == 0) { log("UI text probe: the UI registry or the frame update wasn't found; probe off.", true); return; }
         _registry = (nint*)(a + 0x0A + 7 + *(int*)(a + 0x0A + 3));
+        nint t = exe.Find(SetTextSig);
+        if (t == 0) { log("JP Pool line: the UI text setter wasn't found; line off.", true); return; }
+        _setText = (delegate* unmanaged<byte*, byte*, void>)t;
         _frameHook = hooks.CreateHook(_frameFn = OnFrame, (long)f).Activate();
-        log("UI text probe: on (read-only, 2.5 s after the job/learn screens open, 3 reads at most).", false);
+        log("JP Pool line: on (job and learn screens' help line).", false);
     }
 
-    /// <summary>From the learn-list/purchase hooks: only arms the timer (a read at most every ~10 s, 3 a session).</summary>
+    // ---- 2.8.12: the JP Pool line ----------------------------------------------------------------------------
+    // The 2.8.11 probe found the job screen's help line: widget "Status" > TextArea > Text (plain text, key 0), holding
+    // "Change to a different job or learn new abilities." on the job grid and "Use a job's JP to learn abilities." on
+    // the learn screen. The pool is appended to exactly those two strings, with the game's own text setter, on the
+    // per-frame tick; any other text on that node is left alone, and any error turns the line off for the session.
+    private const string SetTextSig = "40 53 48 83 EC 20 48 8B D9 48 85 D2 74 51 48 8D 81 D8 00 00 00 48 83 78 18 10 72 03";
+    private static readonly string[] HelpLines = { "Change to a different job or learn new abilities.", "Use a job's JP to learn abilities." };
+    private const string PoolTag = "   JP Pool: ";
+    private static delegate* unmanaged<byte*, byte*, void> _setText;
+    private static byte* _helpNode;
+    private static DateTime _locateDue = DateTime.MaxValue;
+    private static nint _buffer;
+    /// <summary>The selected menu unit's pool, or -1 when the pool is off (set by JpPool).</summary>
+    public static Func<int>? SelectedPool;
+
+    /// <summary>From the learn-list/purchase hooks: the job or learn screen is up; find its help line shortly.</summary>
     public static void Request(string screen)
     {
-        if (_off || _registry == null || _dumps >= MaxDumps || _pending != null || DateTime.Now < _due.AddSeconds(8)) return;
-        _pending = screen; _due = DateTime.Now.AddSeconds(2.5);
+        if (_off || _registry == null || _setText == null) return;
+        _locateDue = DateTime.Now.AddSeconds(0.4);
     }
 
     private static void OnFrame(nint manager, nint pad)
     {
         _frameHook!.OriginalFunction(manager, pad);
-        if (_pending == null || _off || DateTime.Now < _due) return;
-        string screen = _pending; _pending = null;
-        try { Dump(screen); }
-        catch (Exception e) { _off = true; BattleLog.Write($"ui text: probe off ({e.Message})"); }
+        if (_off) return;
+        try
+        {
+            if (DateTime.Now >= _locateDue) { _locateDue = DateTime.MaxValue; Locate(); }
+            if (_helpNode != null) PoolLine();
+        }
+        catch (Exception e) { _off = true; _helpNode = null; BattleLog.Write($"JP Pool line: off ({e.Message})"); }
+    }
+
+    private static void Locate()
+    {
+        _pages.Clear(); _clock.Restart();
+        byte* found = null;
+        nint reg = Readable((nint)_registry, 8) ? *_registry : 0;
+        nint agents = Readable(reg + RegistryAgents, 8) ? *(nint*)(reg + RegistryAgents) : 0;
+        if (agents == 0) return;
+        var seen = new HashSet<nint>();
+        for (int k = 0; k < AgentSlots && found == null && _clock.ElapsedMilliseconds < 100; k++)
+        {
+            nint ag = Readable(agents + k * 8, 8) ? *(nint*)(agents + k * 8) : 0;
+            if (ag == 0 || !Readable(ag, Fields * 8)) continue;
+            for (int f = 0; f < Fields && found == null; f++)
+            {
+                nint p = *(nint*)(ag + f * 8);
+                found = FindHelp(p, seen);
+                if (found == null && Readable(p, Fields * 8))
+                    for (int g = 0; g < Fields && found == null; g++) found = FindHelp(*(nint*)(p + g * 8), seen);
+            }
+        }
+        if (found != _helpNode) BattleLog.Write(found != null ? $"JP Pool line: help line found ({_clock.ElapsedMilliseconds} ms)" : "JP Pool line: help line not found");
+        _helpNode = found;
+    }
+
+    private static byte* FindHelp(nint p, HashSet<nint> seen)
+    {
+        if (!IsUi(p) || !seen.Add(p) || ((byte*)p)[UiShown] == 0) return null;
+        byte** b = *(byte***)(p + UiWidgets), e = *(byte***)(p + UiWidgetsEnd);
+        if (e - b > 1000) return null;
+        for (byte** w = b; w < e && w - b < 2048; w++)
+        {
+            if (!Readable((nint)w, 8)) break;
+            byte* wd = *w;
+            if (wd == null || !Readable((nint)wd, 0x220) || wd[WidgetShown] == 0 || Str(*(byte**)(wd + WidgetName)) != "Status") continue;
+            byte* area = Child(wd + WidgetRoot, "LayerRoot", LayerNode);
+            byte* refArea = area == null ? null : Child(area, "TextArea", RefNode);
+            byte* comp = refArea == null ? null : *(byte**)(refArea + RefCache);
+            if (comp == null || !Readable((nint)comp, 0x220)) continue;
+            byte* inner = Child(comp + WidgetRoot, "LayerRoot", LayerNode);
+            byte* text = inner == null ? null : Child(inner, "Text", TextNode);
+            if (text != null) return text;
+        }
+        return null;
+    }
+
+    private static byte* Child(byte* layer, string name, int type)
+    {
+        if (!Readable((nint)layer, LayerFirst + 8)) return null;
+        int guard = 0;
+        for (byte* n = *(byte**)(layer + LayerFirst); n != null && guard++ < 256 && Readable((nint)n, 0x140); n = *(byte**)(n + NodeNext))
+            if (*(int*)(n + NodeType) == type && Str(*(byte**)(n + NodeName)) == name) return n;
+        return null;
+    }
+
+    private static void PoolLine()
+    {
+        _pages.Clear();
+        byte* n = _helpNode;
+        if (!Readable((nint)n, 0x140) || *(int*)(n + NodeType) != TextNode) { _helpNode = null; return; }
+        string now = TextOf(n);
+        string? help = null;
+        foreach (var h in HelpLines) if (now == h || now.StartsWith(h + PoolTag, StringComparison.Ordinal)) help = h;
+        if (help == null) return; // another text (or a freed node): never touched
+        int pool = SelectedPool?.Invoke() ?? -1;
+        string want = pool >= 0 ? help + PoolTag + pool : help;
+        if (now == want) return;
+        byte[] bytes = Encoding.UTF8.GetBytes(want + "\0");
+        if (_buffer == 0) _buffer = Marshal.AllocHGlobal(512);
+        if (bytes.Length > 512) return;
+        Marshal.Copy(bytes, 0, _buffer, bytes.Length);
+        _setText(n, (byte*)_buffer);
     }
 
     private static void Dump(string screen)
