@@ -371,5 +371,6 @@ Counts are in research/free_slots.md:
 - Keep the four extra options (Squire Reequip, Mythril bonus, JP-cost owner, text)?
 
 ## Credits owed if published
+- Multiple Abilities (masklovesmirror): inspiration for letting more than one reaction or movement ability work (our own hooks, none of its code).
 
 - **FFT Multiplayer** (FFT Multiplayer contributors, MIT-0): the UI node layout, UI registry signature and text-setter approach used for menu text (UiTextProbe.cs, research/menu_text.md). Credit it in README and here if a published build uses this approach.

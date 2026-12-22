@@ -1,0 +1,235 @@
+using Reloaded.Hooks.Definitions;
+using Reloaded.Hooks.Definitions.X64;
+using IReloadedHooks = Reloaded.Hooks.ReloadedII.Interfaces.IReloadedHooks;
+
+namespace FFT.Regabonds.Rebalance;
+
+/// <summary>
+/// Reaction changes (Victor, 2026-12-22; 2.9.7). Notes in research/multiple_reactions.md.
+/// <list type="bullet">
+/// <item>Every reaction gets its chance: the game checks a hit's reactions in a fixed order and stops at the first one
+/// the unit has, even when that one's roll fails. Now, when one fails or doesn't apply, the next one the unit has
+/// rolls, until one triggers (one reaction per hit, as before). This covers the two cascades that go through the
+/// game's roll helpers: on hit (Vanish, Vigilance, Dragonheart, Bravery/Faith Surge, Counter Tackle, Nature's Wrath,
+/// Absorb MP, Counter, Magick Counter) and after damage (the surges, Regenerate, the Critical ones, Bonecrusher,
+/// Gil Snapper, Auto-Potion).</item>
+/// <item>Defensive reactions trigger on low Brave: chance (100 - Brave)% instead of Brave% (<see cref="Defensive"/>).</item>
+/// <item>First Strike no longer cancels the attack: when the attacker is still standing where it was and able to act,
+/// its action goes ahead after the strike.</item>
+/// </list>
+/// </summary>
+internal sealed unsafe class ReactionHooks
+{
+    // Roll(max, chance): 0 = success (random % max < chance). Every reaction roll is Roll(100, Brave).
+    private const string RollSig = "44 8B 05 ?? ?? ?? ?? 44 8B D2 8B 05 ?? ?? ?? ?? 44 8B 0D ?? ?? ?? ?? 41 C1 E1 0B 44";
+    private const string HitSig = "48 83 EC 28 80 3D ?? ?? ?? ?? 15 44 0F B7 D9 74 41 84 15 ?? ?? ?? ?? 74 39 83 3D ??";      // (id, attack mask)
+    private const string HitMpSig = "48 83 EC 28 80 3D ?? ?? ?? ?? 00 44 0F B7 D9 74 39 83 3D ?? ?? ?? ?? 00 75 19 48 8B";    // (id): needs MP in the hit
+    private const string DamageSig = "40 53 48 83 EC 20 4C 8B 1D ?? ?? ?? ?? 0F B7 D9 41 80 7B 27 00 7D 31 83 3D ?? ?? ??";   // (id): needs HP damage
+    private const string CriticalSig = "40 53 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 0F B7 D9 F6 40 63 01 74 2E 4C 8B 1D ?? ?? ??"; // (id): needs Critical
+    private const string ShieldSig = "48 89 5C 24 08 57 48 83 EC 20 80 3D ?? ?? ?? ?? 07 0F 84 ?? ?? ?? ?? E8 ?? ?? ?? ??";   // Mana Shield / Cup of Life / Soulbind
+    private const string StepSig = "48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 48 89 78 20 41 56 48 83 EC 20 33 ED 48 63 F1 83 C8 FF 89 2D ?? ?? ?? ?? 89 05 ?? ?? ?? ?? 83 FE 15";
+    private const string FirstStrikeSig = "48 89 5C 24 18 48 89 6C 24 20 56 57 41 54 41 56 41 57 48 83 EC 40 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 38 45 33 E4 48 63 E9 48 8B FD 44 89 25";
+
+    /// <summary>Reactions that trigger on low Brave (Victor, 2026-12-22: "defensive reaction proc chances should be better
+    /// at lower Brave"). The rest stay on Brave. The list and the reasons are in research/multiple_reactions.md.</summary>
+    public static readonly HashSet<int> Defensive = new()
+    {
+        0x1A9, // Vanish
+        0x1AA, // Vigilance
+        0x1AB, // Dragonheart
+        0x1AC, // Regenerate
+        0x1AF, // Critical: Recover HP
+        0x1B0, // Critical: Recover MP
+        0x1B1, // Critical: Quick
+        0x1B6, // Absorb MP
+        0x1B9, // Auto-Potion
+        0x1BC, // Cup of Life
+        0x1BD, // Mana Shield
+    };
+
+    private enum Kind { Hit, HitMp, Damage, Critical }
+    private readonly record struct Entry(int Off, byte Bit, ushort Id, Kind Kind, byte Mask);
+
+    // The game's own order (0x30BBA8 for the hit, the end of 0x30A488 for damage); bits at battle unit +0x94..+0x97.
+    private static readonly Entry[] OnHit =
+    {
+        new(0x94, 0x10, 0x1A9, Kind.Hit, 0x10), new(0x94, 0x08, 0x1AA, Kind.Hit, 0x10), new(0x94, 0x04, 0x1AB, Kind.Hit, 0x10),
+        new(0x94, 0x01, 0x1AD, Kind.Hit, 0x10), new(0x95, 0x80, 0x1AE, Kind.HitMp, 0), new(0x95, 0x02, 0x1B4, Kind.Hit, 0x10),
+        new(0x95, 0x01, 0x1B5, Kind.Hit, 0x80), new(0x96, 0x80, 0x1B6, Kind.HitMp, 0), new(0x96, 0x08, 0x1BA, Kind.Hit, 0x10),
+        new(0x95, 0x04, 0x1B3, Kind.Hit, 0x40),
+    };
+    private static readonly Entry[] OnDamage =
+    {
+        new(0x94, 0x80, 0x1A6, Kind.Damage, 0), new(0x94, 0x40, 0x1A7, Kind.Damage, 0), new(0x94, 0x20, 0x1A8, Kind.Damage, 0),
+        new(0x94, 0x02, 0x1AC, Kind.Damage, 0), new(0x95, 0x40, 0x1AF, Kind.Critical, 0), new(0x95, 0x20, 0x1B0, Kind.Critical, 0),
+        new(0x95, 0x10, 0x1B1, Kind.Critical, 0), new(0x95, 0x08, 0x1B2, Kind.Critical, 0), new(0x96, 0x40, 0x1B7, Kind.Damage, 0),
+        new(0x96, 0x10, 0x1B9, Kind.Damage, 0),
+    };
+
+    private static readonly Dictionary<int, string> Names = new()
+    {
+        [0x1A6] = "Strength Surge", [0x1A7] = "Magick Surge", [0x1A8] = "Speed Surge", [0x1A9] = "Vanish", [0x1AA] = "Vigilance",
+        [0x1AB] = "Dragonheart", [0x1AC] = "Regenerate", [0x1AD] = "Bravery Surge", [0x1AE] = "Faith Surge",
+        [0x1AF] = "Critical: Recover HP", [0x1B0] = "Critical: Recover MP", [0x1B1] = "Critical: Quick", [0x1B2] = "Bonecrusher",
+        [0x1B3] = "Magick Counter", [0x1B4] = "Counter Tackle", [0x1B5] = "Nature's Wrath", [0x1B6] = "Absorb MP",
+        [0x1B7] = "Gil Snapper", [0x1B9] = "Auto-Potion", [0x1BA] = "Counter", [0x1BC] = "Cup of Life", [0x1BD] = "Mana Shield",
+        [0x1BE] = "Soulbind", [0x1C5] = "First Strike",
+    };
+    private static string Name(int id) => Names.TryGetValue(id, out var n) ? n : $"reaction 0x{id:X}";
+
+    [Function(CallingConventions.Microsoft)] public delegate int RollFn(int max, int chance);
+    [Function(CallingConventions.Microsoft)] public delegate void HitFn(ushort id, byte mask);
+    [Function(CallingConventions.Microsoft)] public delegate void IdFn(ushort id);
+    [Function(CallingConventions.Microsoft)] public delegate void VoidFn();
+    [Function(CallingConventions.Microsoft)] public delegate int StepFn(int unit);
+    [Function(CallingConventions.Microsoft)] public delegate int FirstStrikeFn(int unit, nint result);
+
+    private IHook<RollFn>? _roll; private IHook<HitFn>? _hit; private IHook<IdFn>? _hitMp, _damage, _critical;
+    private IHook<VoidFn>? _shield; private IHook<StepFn>? _step; private IHook<FirstStrikeFn>? _fs;
+    private RollFn? _rollFn; private HitFn? _hitFn; private IdFn? _hitMpFn, _damageFn, _criticalFn; private VoidFn? _shieldFn;
+    private StepFn? _stepFn; private FirstStrikeFn? _fsFn;
+
+    private byte** _defender, _slot; // the unit reacting and its reaction slot (+0x10 = the reaction that will run)
+    private int* _fsFlag;            // 1 while the current action was answered by First Strike
+    private byte* _units;            // 21 battle units, 0x200 bytes each
+    private int _rollId;             // the reaction whose roll is running, 0 when none
+    private int _fsAttacker = -1, _fsX, _fsY, _fsZ;
+    private int _resumed = -1; private long _resumedAt;
+
+    public static void Install(ExeImage exe, IReloadedHooks hooks, nint baseAddress, Action<string, bool> log, List<object> keep)
+    {
+        nint roll = exe.Find(RollSig), hit = exe.Find(HitSig), hitMp = exe.Find(HitMpSig), damage = exe.Find(DamageSig),
+             critical = exe.Find(CriticalSig), shield = exe.Find(ShieldSig), step = exe.Find(StepSig), fs = exe.Find(FirstStrikeSig);
+        var h = new ReactionHooks();
+        if (roll != 0 && hit != 0 && hitMp != 0 && damage != 0 && critical != 0 && shield != 0
+            && exe.ByteAt(damage + 6) == 0x4C && exe.ByteAt(damage + 8) == 0x1D && exe.ByteAt(critical + 6) == 0x48 && exe.ByteAt(critical + 8) == 0x05)
+        {
+            h._slot = (byte**)(damage + 13 + exe.Int32At(damage + 9));
+            h._defender = (byte**)(critical + 13 + exe.Int32At(critical + 9));
+            h._roll = hooks.CreateHook<RollFn>(h._rollFn = h.OnRoll, (long)roll).Activate();
+            h._hit = hooks.CreateHook<HitFn>(h._hitFn = h.OnHitReaction, (long)hit).Activate();
+            h._hitMp = hooks.CreateHook<IdFn>(h._hitMpFn = id => h.Run(OnHit, id), (long)hitMp).Activate();
+            h._damage = hooks.CreateHook<IdFn>(h._damageFn = id => h.Run(OnDamage, id), (long)damage).Activate();
+            h._critical = hooks.CreateHook<IdFn>(h._criticalFn = id => h.Run(OnDamage, id), (long)critical).Activate();
+            h._shield = hooks.CreateHook<VoidFn>(h._shieldFn = h.OnShield, (long)shield).Activate();
+            log($"reactions: every reaction gets its chance; {Defensive.Count} defensive ones trigger on low Brave (roll at 0x{roll - baseAddress:X}).", false);
+        }
+        else log("reaction code not found - reactions stay vanilla (first one only, all on Brave).", true);
+
+        nint lea = step + 0x39;
+        if (step != 0 && fs != 0 && exe.ByteAt(lea) == 0x4C && exe.ByteAt(lea + 1) == 0x8D && exe.ByteAt(lea + 2) == 0x35)
+        {
+            h._units = (byte*)(lea + 7 + exe.Int32At(lea + 3));
+            h._fsFlag = (int*)(fs + 53 + exe.Int32At(fs + 49));
+            h._fs = hooks.CreateHook<FirstStrikeFn>(h._fsFn = h.OnFirstStrike, (long)fs).Activate();
+            h._step = hooks.CreateHook<StepFn>(h._stepFn = h.OnStep, (long)step).Activate();
+            log($"First Strike: the attacker still acts if able (hook at 0x{step - baseAddress:X}).", false);
+        }
+        else log("First Strike code not found - it still cancels the attack.", true);
+        keep.Add(h);
+    }
+
+    private int OnRoll(int max, int chance)
+    {
+        int id = _rollId;
+        if (id == 0 || max != 100) return _roll!.OriginalFunction(max, chance);
+        bool low = Defensive.Contains(id);
+        int use = low ? Math.Clamp(100 - chance, 0, 100) : chance;
+        int r = _roll!.OriginalFunction(max, use);
+        if (BattleLog.On)
+            BattleLog.Write($"reaction: {Name(id)} roll on {BattleLog.Unit(*_defender)}: chance {use}% ({(low ? "low" : "high")} Brave) - {(r == 0 ? "triggers" : "no")}");
+        return r;
+    }
+
+    private void OnHitReaction(ushort id, byte mask) => Run(OnHit, id);
+
+    /// <summary>The game picked <paramref name="first"/>, the first reaction of its list the unit has. Try it, then
+    /// each later one the unit has, until one triggers.</summary>
+    private void Run(Entry[] list, ushort first)
+    {
+        int start = Array.FindIndex(list, e => e.Id == first);
+        byte* u = *_defender, slot = *_slot;
+        if (start < 0 || u == null || slot == null) { Call(new Entry(0, 0, first, list == OnHit ? Kind.Hit : Kind.Damage, 0x10), first); return; }
+        ushort before = *(ushort*)(slot + 0x10);
+        int tried = 0;
+        for (int i = start; i < list.Length; i++)
+        {
+            Entry e = list[i];
+            if ((u[e.Off] & e.Bit) == 0) continue;
+            tried++;
+            Call(e, e.Id);
+            ushort now = *(ushort*)(*_slot + 0x10);
+            if (now != before)
+            {
+                if (tried > 1 && BattleLog.On) BattleLog.Write($"reaction: {Name(e.Id)} triggered after {tried - 1} earlier reaction(s) didn't (vanilla would have stopped)");
+                return;
+            }
+        }
+    }
+
+    private void Call(Entry e, ushort id)
+    {
+        _rollId = id;
+        try
+        {
+            switch (e.Kind)
+            {
+                case Kind.Hit: _hit!.OriginalFunction(id, e.Mask); break;
+                case Kind.HitMp: _hitMp!.OriginalFunction(id); break;
+                case Kind.Damage: _damage!.OriginalFunction(id); break;
+                default: _critical!.OriginalFunction(id); break;
+            }
+        }
+        finally { _rollId = 0; }
+    }
+
+    // Mana Shield, Cup of Life, Soulbind: the game checks only the first the unit has (no fall-through here yet).
+    private void OnShield()
+    {
+        byte* u = *_defender;
+        _rollId = u == null ? 0 : (u[0x96] & 1) != 0 ? 0x1BD : (u[0x96] & 2) != 0 ? 0x1BC : (u[0x97] & 0x80) != 0 ? 0x1BE : 0;
+        try { _shield!.OriginalFunction(); }
+        finally { _rollId = 0; }
+    }
+
+    private byte* Unit(int i) => i is >= 0 and < 21 ? _units + i * 0x200 : null;
+
+    private int OnFirstStrike(int unit, nint result)
+    {
+        // A resumed attack must not be answered by a second First Strike.
+        if (unit == _resumed && Environment.TickCount64 - _resumedAt < 1500)
+        {
+            *_fsFlag = 0;
+            if (BattleLog.On) BattleLog.Write($"first strike: no second strike on unit {unit}'s resumed attack");
+            return -1;
+        }
+        int r = _fs!.OriginalFunction(unit, result);
+        byte* a = Unit(unit);
+        if (r != -1 && a != null)
+        {
+            _fsAttacker = unit; _fsX = a[0x4F]; _fsY = a[0x50]; _fsZ = a[0x51] >> 7;
+            if (BattleLog.On) BattleLog.Write($"first strike: unit {r} strikes first against {BattleLog.Unit(a)}");
+        }
+        return r;
+    }
+
+    private int OnStep(int unit)
+    {
+        byte* a = Unit(unit);
+        if (*_fsFlag != 0 && unit == _fsAttacker && a != null)
+        {
+            _fsAttacker = -1;
+            string? why = (a[0x61] & 0x60) != 0 || *(ushort*)(a + 0x30) == 0 ? "KO'd" : (a[0x62] & 0x80) != 0 ? "petrified"
+                : (a[0x64] & 0x02) != 0 ? "stopped" : (a[0x65] & 0x34) != 0 ? "asleep, charmed or can't act"
+                : a[0x4F] != _fsX || a[0x50] != _fsY || a[0x51] >> 7 != _fsZ ? "knocked out of place" : null;
+            if (why == null)
+            {
+                *_fsFlag = 0;
+                _resumed = unit; _resumedAt = Environment.TickCount64;
+                if (BattleLog.On) BattleLog.Write($"first strike: {BattleLog.Unit(a)} survived and still acts");
+            }
+            else if (BattleLog.On) BattleLog.Write($"first strike: {BattleLog.Unit(a)}'s action is cancelled ({why})");
+        }
+        return _step!.OriginalFunction(unit);
+    }
+}

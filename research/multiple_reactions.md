@@ -69,3 +69,53 @@ Victor: First Strike should strike first, and the attacker should still act if i
   4. Range: ranged First Strike is vanilla-restricted already.
 - **Status:** not built. The loop and state risks need one careful build and an in-game check, with a log line on
   each First Strike and resume.
+
+# Reactions in the game code (2026-12-22) and what 2.9.7 changes
+
+**How the game picks reactions.** The reaction bits are battle unit +0x94..+0x97, one per reaction 422..453. Each
+check point is a cascade that takes the first reaction the unit has, in a fixed order, and gives only that one its
+Brave roll. If the roll fails, nothing else is tried. That's the "only one reaction triggers" Victor remembered.
+- **On hit** (0x30BBA8, inside the per-target damage step 0x30A488), in this order:
+  1. Vanish, Vigilance, Dragonheart, Bravery Surge
+  2. Faith Surge
+  3. Counter Tackle, Nature's Wrath
+  4. Absorb MP
+  5. Counter, Magick Counter
+
+  The roll helpers are 0x30BDC0 (id, attack-type mask) and 0x30BEB4 (id; needs MP in the hit).
+- **After damage** (end of 0x30A488), in this order: Strength, Magick and Speed Surge, Regenerate, Critical HP, MP and
+  Quick, Bonecrusher, Gil Snapper, Auto-Potion. Helpers: 0x30BE18 (needs HP damage) and 0x30BE68 (needs Critical).
+- **Damage swap** (0x30BC64): Mana Shield, Cup of Life, Soulbind (inline rolls).
+- **Evasive** (0x30AFEC): Shirahadori, then Archer's Bane. Brave rolls; the hit's shown miss chance is set to
+  100 - Brave.
+- **First Strike** is separate (0x282BDC, see above). Parry is an evasion switch with no roll.
+- Every roll is 0x278E68(100, Brave): it returns 0 when random % 100 < Brave.
+
+**2.9.7, our own hooks (no other mod's code):**
+- **Fall-through:** the four roll helpers are each called from one cascade only. Our hook takes the game's first
+  pick, then tries each later reaction the unit has, in the game's order, until one triggers. Still one reaction per
+  hit (the game has one reaction slot); Mana Shield/Cup of Life/Soulbind and the evasive pair aren't changed yet.
+- **Low-Brave defensive reactions:** while a defensive reaction's roll runs, the roll uses 100 - Brave.
+- **First Strike:** when the attacker's action step sees the First Strike flag, the flag is cleared if the attacker
+  is alive, not Petrified, Stopped, Asleep, Charmed or under Don't Act, and still on the same tile. The game's own
+  can-act check then runs as for any action. A second First Strike on the resumed attack is blocked.
+- **Battle log:** "reaction:" lines (each roll with its chance and result; fall-through triggers) and "first strike:"
+  lines (strike, resume or cancel, with the reason).
+
+**Classification (Victor can change it):**
+
+| Group | Reactions | Trigger |
+|---|---|---|
+| Defensive | Vanish, Vigilance, Dragonheart, Regenerate, Critical: Recover HP, Critical: Recover MP, Critical: Quick, Absorb MP, Auto-Potion, Cup of Life, Mana Shield | Low Brave, (100 - Brave)% |
+| Offensive | Counter, Counter Tackle, Magick Counter, Nature's Wrath, Bonecrusher, First Strike | High Brave, Brave% |
+| Neutral, flagged | Strength Surge, Magick Surge, Speed Surge, Bravery Surge, Faith Surge, Gil Snapper | Brave% for now |
+| Flagged | Soulbind | Brave% for now: it hits back |
+| Flagged | Shirahadori, Archer's Bane | Brave% for now: evasive, but their roll also sets the hit's shown miss chance |
+| No roll | Parry, Reflexes, Earplugs, Sticky Fingers | Nothing to flip |
+
+Descriptions: each rolled reaction ends with "Trigger: Low Brave." or "Trigger: High Brave."
+(tools/reaction_text_pass.py). First Strike's text now says the attacker still acts if able.
+
+**Movement abilities (not done yet).** A movement ability that's equipped and one that's innate are both set as bits
+on the unit. Whether Manafont and Lifefont both apply after a move depends on the post-move code; I haven't found it
+yet. Next research step.
