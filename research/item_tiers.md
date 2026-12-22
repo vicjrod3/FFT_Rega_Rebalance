@@ -1,0 +1,29 @@
+# Item tier markers (proposal, 2026-12-22; nothing applied)
+
+Victor: mark Early / Standard / Legendary on items; suggest better names for the first two (Mundane for Early?);
+maybe one letter or symbol at the start of the name.
+
+## Facts
+- Item names (item.en Name) run up to 19 characters (Zwill Straightblade); 17 names are 14, 16 are 15. The only
+  symbol any name uses today is "+". A one-character prefix plus a space adds 2.
+- Which glyphs the game font draws beyond letters, digits and common punctuation is unknown; it needs one in-game
+  look (a test item renamed with a few candidates: ★ ◆ ◇ • † ✦ I II III).
+- The descriptions have room for one more line ("Tier: Fine"), as the Scaling/Status lines already do.
+
+## Names
+| Tier | Suggestions (first = my pick) |
+|---|---|
+| Early | **Mundane**, Crude, Plain, Common |
+| Standard | **Fine**, Tempered, Crafted, Quality |
+| Legendary | Legendary (keep) |
+
+## Markers
+- A: letter prefix: "M Broadsword", "F Mythril Sword", "L Excalibur". Safe glyphs, but reads oddly.
+- B: symbol prefix for the two ends only: Mundane "·", Fine no mark (the bulk), Legendary "★". Least clutter.
+- C: a "Tier: X" line at the end of every description, no name change. Always safe.
+- My pick: C for all three, plus B's "★" on Legendary names if the glyph renders.
+
+## Still needed
+- Victor's pick of names and marker.
+- The item list per tier: Legendary = items 261-315 (WotL). Early vs Standard isn't written down yet; I can draft it
+  from price and shop availability (the first shop tier = Mundane) for Victor to adjust.
