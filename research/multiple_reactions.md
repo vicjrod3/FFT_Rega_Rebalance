@@ -146,3 +146,5 @@ Shirahadori and Archer's Bane are hooked at 0x30AFEC. After the game's roll, the
 100 − Brave) is moved to 100 − the capped chance, when that path wrote it.
 
 Descriptions end with "Trigger: Low/High Brave (max 80%).", and Shirahadori's says "80% of its bravery value".
+
+**2.9.9 (Victor, 12:48 AM):** Dragonheart triggers on high Brave (it fits the knightly Lancers and dragons). It keeps the 80% cap: 0.8 × Brave.

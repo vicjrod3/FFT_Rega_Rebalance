@@ -36,8 +36,7 @@ internal sealed unsafe class ReactionHooks
     {
         0x1A9, // Vanish
         0x1AA, // Vigilance
-        0x1AB, // Dragonheart
-        0x1AC, // Regenerate
+        0x1AC, // Regenerate (Dragonheart moved to high Brave, Victor 2026-12-22: fits Lancers and dragons)
         0x1AF, // Critical: Recover HP
         0x1B0, // Critical: Recover MP
         0x1B1, // Critical: Quick
