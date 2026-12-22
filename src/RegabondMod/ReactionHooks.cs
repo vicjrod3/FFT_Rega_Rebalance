@@ -124,6 +124,8 @@ internal sealed unsafe class ReactionHooks
         {
             h._slot = (byte**)(damage + 13 + exe.Int32At(damage + 9));
             h._defender = (byte**)(critical + 13 + exe.Int32At(critical + 9));
+            _slotStatic = h._slot;
+            UiTextProbe.FrameTick += () => { try { NatureWatch(); } catch { _nwUntil = 0; _slotStatic = null; } };
             h._roll = hooks.CreateHook<RollFn>(h._rollFn = h.OnRoll, (long)roll).Activate();
             h._hit = hooks.CreateHook<HitFn>(h._hitFn = h.OnHitReaction, (long)hit).Activate();
             h._hitMp = hooks.CreateHook<IdFn>(h._hitMpFn = id => h.Run(OnHit, id), (long)hitMp).Activate();
@@ -255,6 +257,33 @@ internal sealed unsafe class ReactionHooks
             }
         }
         finally { _rollId = 0; }
+        try
+        {
+            if (id == 0x1B5 && !_off && _slot != null && *_slot != null && *(ushort*)(*_slot + 0x10) == 0x1B5)
+            {
+                _nwUntil = Environment.TickCount64 + 6000; _nwLast = ""; _nwLogs = 0;
+                if (BattleLog.On) BattleLog.Write($"nature probe: Nature's Wrath queued by {BattleLog.Unit(*_defender)}");
+            }
+        }
+        catch { }
+    }
+
+    // 2.9.20 read-only probe for the Geomancer innate (research/geomancer_innate.md): for 6 s after Nature's Wrath is
+    // queued, logs the reaction slot's first 0x40 bytes (pointer and contents) whenever they change, to see how the
+    // game turns 0x1B5 into the tile's Geomancy ability. Reads only; any error ends the probe for the session.
+    private static long _nwUntil; private static string _nwLast = ""; private static int _nwLogs;
+    private static byte** _slotStatic;
+    public static void NatureWatch()
+    {
+        if (_nwUntil == 0 || Environment.TickCount64 > _nwUntil || _slotStatic == null || _nwLogs > 60) return;
+        byte* sl = *_slotStatic;
+        if (sl == null) return;
+        var sb = new System.Text.StringBuilder();
+        for (int i = 0; i < 0x40; i++) sb.Append(sl[i].ToString("X2")).Append(i % 8 == 7 ? " " : "");
+        string now = $"0x{(long)sl:X}: {sb}";
+        if (now == _nwLast) return;
+        _nwLast = now; _nwLogs++;
+        BattleLog.Write($"nature probe: slot {now}");
     }
 
     // Mana Shield, Cup of Life, Soulbind (damage swap 0x30BC64; bits +0x96 & 1, +0x96 & 2, +0x97 & 0x80): the game checks
