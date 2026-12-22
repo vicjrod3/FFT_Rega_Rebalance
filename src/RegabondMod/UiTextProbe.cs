@@ -74,7 +74,7 @@ internal static unsafe class UiTextProbe
     public static void Request(string screen)
     {
         if (_off || _registry == null || _setText == null) return;
-        _guildMode = false; _titleNode = null;
+        _guildMode = false; _titleNode = null; _titles.Clear();
         if (_locateDue == DateTime.MaxValue) _locateDue = DateTime.Now.AddSeconds(0.4);
     }
 
@@ -129,11 +129,12 @@ internal static unsafe class UiTextProbe
             }
         }
         finally { _bigToo = false; }
-        _feeNode = _totalNode = null;
+        _feeNode = _totalNode = null; _feeAll.Clear();
         foreach (var (n, path, _) in texts)
         {
-            if (_titleNode == null && TextOf((byte*)n).Contains("Fee:", StringComparison.Ordinal)) { _titleNode = (byte*)n; BattleLog.Write($"guild fee: title {path} \"{TextOf((byte*)n)}\""); }
-            if (path.StartsWith("TextBoardReferralFee/", StringComparison.Ordinal) && path.EndsWith("/Title")) _feeNode = (byte*)n;
+            if (TextOf((byte*)n).Contains("Fee:", StringComparison.Ordinal) && !_titles.Any(t => t.Node == n))
+            { _titles.Add(new Title { Node = n }); _titleNode = (byte*)n; BattleLog.Write($"guild fee: title {path} \"{TextOf((byte*)n)}\""); }
+            if (path.StartsWith("TextBoardReferralFee/", StringComparison.Ordinal)) { if (path.EndsWith("/Title")) _feeNode = (byte*)n; if (!_feeAll.Contains(n)) _feeAll.Add(n); }
             if (path.StartsWith("TextBoardGillTotal/", StringComparison.Ordinal) && path.EndsWith("/Title")) _totalNode = (byte*)n;
         }
         BattleLog.Write($"guild fee: board {(_feeNode != null ? $"found (\"{TextOf(_feeNode)}\")" : "not found")}, total {(_totalNode != null ? $"found (\"{TextOf(_totalNode)}\")" : "not found")} ({_clock.ElapsedMilliseconds} ms)");
@@ -145,6 +146,9 @@ internal static unsafe class UiTextProbe
     private static DateTime _guildNext = DateTime.MinValue;
     private static byte* _titleNode;
     public static Func<int>? SelectedIndex;
+    public static Func<int, int>? GuildFeeOf, CandidateLevel;
+    private const int ListFeeDrop = 30;
+    private static int x0(nint n) => *(int*)((byte*)n + NodeX);
     private static void GuildWatch()
     {
         int sel = SelectedIndex?.Invoke() ?? -1;
@@ -155,18 +159,29 @@ internal static unsafe class UiTextProbe
     }
 
     /// <summary>"… Fee: 1,500 gil" in the Guild's title: the number becomes the fee the selected recruit costs.</summary>
+    private sealed class Title { public nint Node; public string Game = "", Written = ""; }
+    private static readonly List<Title> _titles = new();
+    private static string _boardGame = "", _boardWritten = "";
+
+    /// <summary>Victor (2.9.5): the recruit list's title shows no fee; on a recruit's own screen (its unit header is up)
+    /// the title and the fee board show the fee that recruit costs, the one that's charged.</summary>
     private static void TitleFee()
     {
-        if (!Readable((nint)_titleNode, 0x140) || *(int*)(_titleNode + NodeType) != TextNode) { _titleNode = null; return; }
-        string now = TextOf(_titleNode);
-        int at = now.IndexOf("Fee:", StringComparison.Ordinal);
-        if (at < 0) return;
         var fee = GuildFee?.Invoke();
-        if (fee == null) return;
-        string rest = now[(at + 4)..];
-        if (NumberIn(rest) == fee.Value.scaled || NumberIn(rest) < 0) return;
-        if (now.Contains(" / ")) return; // TextOf turned a line break into " / ": don't write that back
-        Write(_titleNode, now[..(at + 4)] + Formatted(fee.Value.scaled, rest));
+        bool detail = _copies.Any(c => c.Header && c.Owner != 0 && Showing((byte*)c.Owner) && OwnerUiShown(c.Owner));
+        foreach (var t in _titles.ToArray())
+        {
+            byte* n = (byte*)t.Node;
+            if (!Readable(t.Node, 0x140) || *(int*)(n + NodeType) != TextNode) { _titles.Remove(t); continue; }
+            string now = TextOf(n);
+            if (now.Contains(" / ")) continue; // a line break: don't write that back
+            if (now != t.Written) t.Game = now;  // the game wrote it
+            int at = t.Game.IndexOf("Fee:", StringComparison.Ordinal);
+            if (at < 0) continue;
+            string want = detail && fee != null ? t.Game[..(at + 4)] + Formatted(fee.Value.scaled, t.Game[(at + 4)..]) : t.Game[..at].TrimEnd();
+            if (now != want) { Write(n, want); t.Written = want; }
+        }
+        if (_titles.Count == 0) _titleNode = null;
     }
 
     /// <summary>The number in a text (digits only, separators and format codes skipped); -1 if none.</summary>
@@ -200,28 +215,26 @@ internal static unsafe class UiTextProbe
         return like[..lead] + sb + like[tail..];
     }
 
+    // Every text piece of the fee board ("Fee" and its number): whichever holds a number shows the scaled fee
+    // (the game's board says 1,500 for every recruit).
+    private static readonly List<nint> _feeAll = new();
+    private static readonly Dictionary<nint, (string game, string written)> _feeText = new();
     private static void GuildLines()
     {
         _pages.Clear();
-        if (!Readable((nint)_feeNode, 0x140) || *(int*)(_feeNode + NodeType) != TextNode) { _feeNode = _totalNode = null; return; }
-        if (_feeNode[NodeVisible] == 0) return;
         var fee = GuildFee?.Invoke();
-        if (fee == null || fee.Value.vanilla == fee.Value.scaled) return;
-        string now = TextOf(_feeNode);
-        long shown = NumberIn(now);
-        if (shown == fee.Value.vanilla)
+        if (fee == null) return;
+        foreach (nint a in _feeAll.ToArray())
         {
-            Write(_feeNode, Formatted(fee.Value.scaled, now));
-            if (_totalNode != null && Readable((nint)_totalNode, 0x140) && *(int*)(_totalNode + NodeType) == TextNode)
-            {
-                string t = TextOf(_totalNode);
-                long total = NumberIn(t);
-                if (total >= 0 && t != _totalWritten && total == fee.Value.gil - fee.Value.vanilla) // gil after hiring, as the game counted it
-                {
-                    _totalWritten = Formatted(Math.Max(0, total + fee.Value.vanilla - fee.Value.scaled), t);
-                    Write(_totalNode, _totalWritten);
-                }
-            }
+            byte* n = (byte*)a;
+            if (!Readable(a, 0x140) || *(int*)(n + NodeType) != TextNode) { _feeAll.Remove(a); continue; }
+            string now = TextOf(n);
+            var st = _feeText.TryGetValue(a, out var v) ? v : ("", "");
+            if (now != st.Item2) st.Item1 = now;
+            if (NumberIn(st.Item1) < 0 || now.Contains(" / ")) { _feeText[a] = st; continue; }
+            string want = Formatted(fee.Value.scaled, st.Item1);
+            if (now != want) { Write(n, want); st.Item2 = want; }
+            _feeText[a] = st;
         }
     }
 
@@ -250,7 +263,7 @@ internal static unsafe class UiTextProbe
             if (DateTime.Now >= _dumpDue) { _dumpDue = DateTime.MaxValue; _digitsOnly = true; Dump(_dumpScreen); }
             if (DateTime.Now >= _guildDue) { _guildDue = DateTime.MaxValue; LocateGuild(); LocateValues(); _guildTries++; }
             if (_guildMode) GuildWatch();
-            if (_feeNode != null) GuildLines();
+            if (_feeAll.Count > 0) GuildLines();
             if (_helpNode != null) PoolLine();
             if (_copies.Count > 0) ValueLines();
         }
@@ -325,7 +338,7 @@ internal static unsafe class UiTextProbe
     private static delegate* unmanaged<byte*, byte*, byte*, void> _insertAfter;
     private const int NodeParent = 0x18, NodeX = 0x38, NodeY = 0x3C, NodeW = 0x40, NodeH = 0x44, NodeOpacity = 0x6C, NodeDirty = 0x95;
     private const int CardGjpX = 290, HeaderRow = 34;
-    private sealed class Copy { public nint Node, Parent, Original, Measure, Owner; public bool Header, Panel; public char Kind; public int BaseX, DigitW; public string Shown = ""; }
+    private sealed class Copy { public nint Node, Parent, Original, Measure, Owner; public bool Header, Panel; public char Kind; public int BaseX, DigitW; public string Shown = ""; public string? Fixed; public int Index; }
     private static bool _makingPanel; private static nint _makingOwner;
     private static readonly Dictionary<nint, (nint node, int x)> _cardValueX = new();
     private static readonly List<Copy> _copies = new();
@@ -373,6 +386,22 @@ internal static unsafe class UiTextProbe
             if (panel) header = true;
             _makingPanel = panel; _makingOwner = n;
             if (header && !HeaderGjp) continue;
+            // 2.9.5 (Victor): each recruit's own fee under its name on the Guild list: a copy of the row's "Lv." text,
+            // one line lower. Row k (TeamListListItem, #1, #2 ...) is candidate k; checked against the candidate's level.
+            const string row = "Widget/All=All/LayerRoot/TeamListListItem";
+            if (!card && !header && path.StartsWith(row, StringComparison.Ordinal) && path.EndsWith("/LayerLv/TextLv") && GuildFeeOf != null && _copies.All(c => c.Original != n))
+            {
+                string rest = path[row.Length..];
+                int k = rest.StartsWith("#") && int.TryParse(rest[1..rest.IndexOf('=')], out int kk) ? kk : rest.StartsWith("=") ? 0 : -1;
+                int lv = (int)NumberIn(TextOf((byte*)n));
+                if (k < 0 || CandidateLevel == null || CandidateLevel(k) != lv) { BattleLog.Write($"guild list: row {k} (\"{TextOf((byte*)n)}\") doesn't match candidate {k}'s level; no fee shown"); continue; }
+                byte* rowLayer = *(byte**)((byte*)n + NodeParent);
+                if (rowLayer == null) continue;
+                _makingPanel = false; _makingOwner = n;
+                var f = Dup(ui, (byte*)n, rowLayer, (byte*)n, x0(n), *(int*)((byte*)n + NodeY) + ListFeeDrop, new Copy { Kind = 'F', Original = n, Index = k, Owner = n });
+                if (f != null) made++;
+                continue;
+            }
             if (!card && !header) continue;
             if (card) { _cardTitles.Add(n); _cardChains[n] = _ancestors.TryGetValue(n, out var ch) ? ch : Array.Empty<nint>(); }
             if (_copies.Any(c => c.Original == n)) continue;
@@ -387,8 +416,12 @@ internal static unsafe class UiTextProbe
                 string prefix = path[..path.LastIndexOf("/GroupJp/", StringComparison.Ordinal)];
                 var lvUp = texts.FirstOrDefault(t => t.path.StartsWith(prefix + "/GroupJobEXP/", StringComparison.Ordinal) && t.path.EndsWith("/Group04/TextLvUp"));
                 if (lvUp.node != 0 && _ancestors.ContainsKey(lvUp.node) && _ancestors.ContainsKey(n)) cx = AbsX(lvUp.node) - AbsX(n) + x;
-                var label = Dup(ui, (byte*)n, parent, (byte*)n, cx, y, new Copy { Kind = 'L', Original = n });
+                var label = Dup(ui, (byte*)n, parent, (byte*)n, cx + CardGWidth, y, new Copy { Kind = 'L', Original = n, Fixed = "JP" });
                 if (label == null) continue;
+                // 2.9.5: the G is its own piece, copied from the EXP row's small "To Next Level" text (with the same
+                // leading code the game puts on that text), placed just left of "JP".
+                if (lvUp.node != 0)
+                    Dup(ui, (byte*)lvUp.node, parent, label, cx, y + CardGDrop, new Copy { Kind = 'L', Original = lvUp.node, Fixed = SmallG });
                 byte* bar = ChildNamed(parent, "NineGrid04");
                 if (bar != null && IsImage(bar))
                     Dup(ui, bar, parent, bar, cx + (*(int*)(bar + NodeX) - x), *(int*)(bar + NodeY), new Copy { Kind = 'I', Original = (nint)bar });
@@ -430,8 +463,10 @@ internal static unsafe class UiTextProbe
     private const int CardValueNudge = 6;
     // 2.9.4 (Victor: a smaller G): the game's text has inline scale codes (its own numbers use U+F0080 before a
     // comma and U+F0100 after it: 128/256 then 256/256; "To Next Level" starts at U+F00CC). G at 75%, then JP at 100%.
-    private const string GjpLabel = "\U000F00C0G\U000F0100JP";
-    private const int BarExtra = 8; // 2.9.2's bar sat on the G
+    private const string GjpLabel = "\U000FFF10\U000F00CCG\U000F0000\U000FFF10\U000F0100JP";
+    private const int BarExtra = 20; // 2.9.2-2.9.4: the header bar sat on the G
+    private const int CardGWidth = 12, CardGDrop = 4;
+    private const string SmallG = "\U000FFF10\U000F00CCG";
     private const int LabelShift = 10, CardDigitW = 17, HeaderDigitW = 13;
 
     private static bool IsImage(byte* n) { int t = *(int*)(n + NodeType); return t == 2 || t == 4; }
@@ -710,9 +745,19 @@ internal static unsafe class UiTextProbe
         {
             if (!Alive(c)) { _copies.Remove(c); continue; }
             byte* n = (byte*)c.Node;
+            if (c.Kind == 'F')
+            {
+                bool on = _guildMode && Showing((byte*)c.Owner) && OwnerUiShown(c.Owner);
+                int feeK = on ? GuildFeeOf!(c.Index) : -1;
+                on &= feeK > 0;
+                if (n[NodeVisible] != (on ? 1 : 0)) { n[NodeVisible] = (byte)(on ? 1 : 0); n[NodeDirty] = 1; }
+                string ft = on ? Formatted(feeK, "1\U000F0080,\U000F0100000 gil") : "";
+                if (on && c.Shown != ft && *(int*)(n + NodeType) == TextNode) { Write(n, ft); c.Shown = ft; }
+                continue;
+            }
             bool show = pool >= 0 && (c.Panel ? Showing((byte*)c.Owner) && OwnerUiShown(c.Owner)
                                               : !c.Header || (grid && !cardUp) || (_guildMode && Showing((byte*)c.Owner) && OwnerUiShown(c.Owner)));
-            string text = !show ? "" : c.Kind == 'L' ? GjpLabel : c.Kind == 'V' ? pool.ToString() : "";
+            string text = !show ? "" : c.Kind == 'L' ? c.Fixed ?? GjpLabel : c.Kind == 'V' ? pool.ToString() : "";
             if (n[NodeVisible] != (show ? 1 : 0)) { n[NodeVisible] = (byte)(show ? 1 : 0); n[NodeDirty] = 1; }
             if (show && c.Kind == 'V' && c.Measure != 0)
             {

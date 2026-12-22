@@ -107,6 +107,8 @@ internal sealed unsafe class GuildHooks
                 _feeHook = hooks.CreateHook<FeeFn>(_feeFn = OnFee, (long)fee).Activate();
                 _feeOriginal = _feeHook.OriginalFunction;
                 UiTextProbe.SelectedIndex = () => *_selected;
+                UiTextProbe.CandidateLevel = k => k is >= 0 and < Candidates && _candidates[k * CandidateSize + RSlot] != 0xFF ? _candidates[k * CandidateSize + RLevel] : -1;
+                UiTextProbe.GuildFeeOf = k => k is >= 0 and < Candidates && _candidates[k * CandidateSize + RSlot] != 0xFF ? Scaled(k, _feeOriginal!(k)) : -1;
                 UiTextProbe.GuildFee = () =>
                 {
                     int i = *_selected;
