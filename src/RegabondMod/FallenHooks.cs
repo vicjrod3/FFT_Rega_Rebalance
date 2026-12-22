@@ -141,11 +141,47 @@ internal sealed unsafe class FallenHooks
                     _addItem(item, 1); returned++;
                 }
                 _log($"a fallen ally's {returned} equipped item(s) went back to the inventory.", false);
+                RememberUnique(u);
                 if (BattleLog.On) BattleLog.Write($"fallen gear: {BattleLog.Unit(u)} returned {returned} item(s)");
             }
         }
         catch (Exception e) { _log($"fallen gear: {e.Message}", true); }
         return result;
+    }
+
+    // ---- Fallen uniques remembered (2.8.19; first step of their Guild return, research/guild_uniques.md) ----
+    // A story character (character id below the generics' 0x80-0x82) who turns into a crystal or a chest: its roster
+    // record (0x258 bytes, as it was when it fell) is appended to Fallen/uniques.jsonl in the mod folder. Nothing reads
+    // it back yet: the Guild offer comes later, story-safe.
+    public static string? Dir;
+    private const string RosterSig = "32 D2 4C 8D 0D ?? ?? ?? ?? 41 BB 36 00 00 00 88 91 23 01 00 00 4C 8B D1 44 8A C2 41 8B CB 41 80 B9 DF FE FF FF FF";
+    private const int RosterSize = 0x258, RosterCount = 0x36;
+    private byte* _roster;
+
+    private void RememberUnique(byte* u)
+    {
+        try
+        {
+            int id = u[UCharacter], slot = u[URoster];
+            if (id >= 0x80 || id == 0 || slot >= RosterCount || Dir == null) return;
+            if (_roster == null)
+            {
+                nint r = _exe?.Find(RosterSig) ?? 0;
+                if (r == 0) { _log("fallen uniques: roster not found; not remembered.", true); return; }
+                _roster = (byte*)(r + 9 + _exe!.Int32At(r + 5)) - 0x122;
+            }
+            byte* rec = _roster + slot * RosterSize;
+            if (rec[0] != id) { _log($"fallen uniques: roster slot {slot} holds id 0x{rec[0]:X2}, not 0x{id:X2}; not remembered.", true); return; }
+            var bytes = new byte[RosterSize];
+            for (int i = 0; i < RosterSize; i++) bytes[i] = rec[i];
+            string dir = Path.Combine(Dir, "Fallen");
+            Directory.CreateDirectory(dir);
+            string line = $"{{\"date\":\"{DateTime.Now:yyyy-MM-dd HH:mm:ss}\",\"id\":{id},\"job\":{rec[2]},\"level\":{rec[0x1D]},\"slot\":{slot},\"record\":\"{Convert.ToHexString(bytes)}\"}}";
+            File.AppendAllText(Path.Combine(dir, "uniques.jsonl"), line + Environment.NewLine);
+            _log($"fallen uniques: character 0x{id:X2} (job {rec[2]}, level {rec[0x1D]}) remembered.", false);
+            BattleLog.Write($"fallen unique remembered: id 0x{id:X2} job {rec[2]} level {rec[0x1D]} slot {slot}");
+        }
+        catch (Exception e) { _log($"fallen uniques: {e.Message}", true); }
     }
 
     // ---- Crystal: at most 2 abilities ----

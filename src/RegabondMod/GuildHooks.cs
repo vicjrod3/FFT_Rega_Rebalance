@@ -39,6 +39,14 @@ internal sealed unsafe class GuildHooks
     private nint* _menuUnits;
     private MenuUnitFn? _menuUnit;
     private IHook<BuildFn>? _hook; private BuildFn? _fn;
+    private IHook<MenuUnitFn>? _menuHook; private MenuUnitFn? _menuFn;
+
+    /// <summary>The Guild list's menu units are (re)built: the list is opening. Only asks for the price probe.</summary>
+    private void OnMenuUnit(nint record, int index)
+    {
+        _menuHook!.OriginalFunction(record, index);
+        try { UiTextProbe.RequestDump("guild"); } catch { }
+    }
 
     public GuildHooks(ExeImage exe, IReloadedHooks hooks, nint exeBase, Action<string, bool> log)
     {
@@ -54,7 +62,8 @@ internal sealed unsafe class GuildHooks
             _menuUnits = (nint*)(exeBase + exe.Int32At(arrayStore + 4));
             _roster = (byte*)(roster + 9 + exe.Int32At(roster + 5)) - 0x122;
             _jobs = (byte*)(jobs + 0x21 + exe.Int32At(jobs + 0x1D));
-            _menuUnit = hooks.CreateWrapper<MenuUnitFn>((long)menu, out _);
+            _menuHook = hooks.CreateHook<MenuUnitFn>(_menuFn = OnMenuUnit, (long)menu).Activate();
+            _menuUnit = _menuHook.OriginalFunction;
             _hook = hooks.CreateHook(_fn = OnBuild, (long)build).Activate();
             log($"Guild recruits join at the party's top-{TopUnits} average level, +{JpPerLevel} Squire JP per level (hook at 0x{build - exeBase:X}).", false);
         }

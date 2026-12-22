@@ -85,3 +85,12 @@
 - Unique ids and story flags still need listing (Mustadio, Agrias, Rapha, Marach, Cloud, Beowulf, Reis, Meliadoul,
   Orlandeau, Worker 8, Construct 8, Balthier, Luso).
 - The menu price for uniques (×3) depends on finding the price display.
+
+## 2.9.0 (2026-12-21)
+- **Price display search (read-only):** the fee routine 0x2EEC2C (1,000 + the five equipped items' prices, item
+  price at item data +8 via 0x2B8C44) has no other caller, and no other function pairs the 1,000 constant with a
+  five-item price sum. The new UI must draw the price its own way, so 2.9.0 dumps the Guild screen's number texts
+  once (UiTextProbe.RequestDump, triggered by the Guild's menu-unit builder 0x28B7D0, whose only callers are the
+  Guild's). Next: rewrite that text piece and the fee together.
+- **Remembered:** FallenHooks.RememberUnique appends a fallen story character's roster record to
+  Fallen/uniques.jsonl in the mod folder. Nothing reads it yet.
