@@ -47,6 +47,23 @@ internal sealed unsafe class ReactionHooks
         0x1BD, // Mana Shield
     };
 
+    /// <summary>Capped at 80% of their usual chance (Victor, 2026-12-22: "some reactions need a maximum trigger rate"):
+    /// the ones that negate a hit or swing a fight. 0.8 x Brave, or 0.8 x (100 - Brave) for the low-Brave ones.</summary>
+    public static readonly HashSet<int> Capped = new()
+    {
+        0x1A9, // Vanish
+        0x1AA, // Vigilance
+        0x1AB, // Dragonheart
+        0x1AF, // Critical: Recover HP
+        0x1B1, // Critical: Quick
+        0x1BD, // Mana Shield
+        0x1C3, // Shirahadori (Blade Grasp)
+        0x1C4, // Archer's Bane
+    };
+    public const int CapPercent = 80;
+
+    private const string EvadeSig = "40 53 48 83 EC 20 8B 05 ?? ?? ?? ?? 33 DB 85 C0 0F 85 ?? ?? ?? ?? 8A 0D ?? ?? ?? ?? 80 F9 07 0F"; // Shirahadori / Archer's Bane
+
     private enum Kind { Hit, HitMp, Damage, Critical }
     private readonly record struct Entry(int Off, byte Bit, ushort Id, Kind Kind, byte Mask);
 
@@ -73,7 +90,7 @@ internal sealed unsafe class ReactionHooks
         [0x1AF] = "Critical: Recover HP", [0x1B0] = "Critical: Recover MP", [0x1B1] = "Critical: Quick", [0x1B2] = "Bonecrusher",
         [0x1B3] = "Magick Counter", [0x1B4] = "Counter Tackle", [0x1B5] = "Nature's Wrath", [0x1B6] = "Absorb MP",
         [0x1B7] = "Gil Snapper", [0x1B9] = "Auto-Potion", [0x1BA] = "Counter", [0x1BC] = "Cup of Life", [0x1BD] = "Mana Shield",
-        [0x1BE] = "Soulbind", [0x1C5] = "First Strike",
+        [0x1BE] = "Soulbind", [0x1C3] = "Shirahadori", [0x1C4] = "Archer's Bane", [0x1C5] = "First Strike",
     };
     private static string Name(int id) => Names.TryGetValue(id, out var n) ? n : $"reaction 0x{id:X}";
 
@@ -85,6 +102,7 @@ internal sealed unsafe class ReactionHooks
     [Function(CallingConventions.Microsoft)] public delegate int FirstStrikeFn(int unit, nint result);
 
     private IHook<RollFn>? _roll; private IHook<HitFn>? _hit; private IHook<IdFn>? _hitMp, _damage, _critical;
+    private IHook<VoidFn>? _evade; private VoidFn? _evadeFn;
     private IHook<VoidFn>? _shield; private IHook<StepFn>? _step; private IHook<FirstStrikeFn>? _fs;
     private RollFn? _rollFn; private HitFn? _hitFn; private IdFn? _hitMpFn, _damageFn, _criticalFn; private VoidFn? _shieldFn;
     private StepFn? _stepFn; private FirstStrikeFn? _fsFn;
@@ -112,6 +130,9 @@ internal sealed unsafe class ReactionHooks
             h._damage = hooks.CreateHook<IdFn>(h._damageFn = id => h.Run(OnDamage, id), (long)damage).Activate();
             h._critical = hooks.CreateHook<IdFn>(h._criticalFn = id => h.Run(OnDamage, id), (long)critical).Activate();
             h._shield = hooks.CreateHook<VoidFn>(h._shieldFn = h.OnShield, (long)shield).Activate();
+            nint evade = exe.Find(EvadeSig);
+            if (evade != 0) h._evade = hooks.CreateHook<VoidFn>(h._evadeFn = h.OnEvade, (long)evade).Activate();
+            else log("Shirahadori/Archer's Bane code not found - they stay uncapped.", true);
             log($"reactions: every reaction gets its chance; {Defensive.Count} defensive ones trigger on low Brave (roll at 0x{roll - baseAddress:X}).", false);
         }
         else log("reaction code not found - reactions stay vanilla (first one only, all on Brave).", true);
@@ -134,11 +155,38 @@ internal sealed unsafe class ReactionHooks
         int id = _rollId;
         if (id == 0 || max != 100) return _roll!.OriginalFunction(max, chance);
         bool low = Defensive.Contains(id);
-        int use = low ? Math.Clamp(100 - chance, 0, 100) : chance;
+        int use = Chance(id, chance);
         int r = _roll!.OriginalFunction(max, use);
         if (BattleLog.On)
-            BattleLog.Write($"reaction: {Name(id)} roll on {BattleLog.Unit(*_defender)}: chance {use}% ({(low ? "low" : "high")} Brave) - {(r == 0 ? "triggers" : "no")}");
+            BattleLog.Write($"reaction: {Name(id)} roll on {BattleLog.Unit(*_defender)}: chance {use}% ({(low ? "low" : "high")} Brave{(Capped.Contains(id) ? $", max {CapPercent}%" : "")}) - {(r == 0 ? "triggers" : "no")}");
         return r;
+    }
+
+    public static int Chance(int id, int brave)
+    {
+        int c = Defensive.Contains(id) ? Math.Clamp(100 - brave, 0, 100) : Math.Clamp(brave, 0, 100);
+        return Capped.Contains(id) ? c * CapPercent / 100 : c;
+    }
+
+    // Shirahadori, then Archer's Bane: Brave rolls inline. The roll also sets the hit's shown chance (+0x2C = 100 - Brave),
+    // which is moved to match the capped chance.
+    private void OnEvade()
+    {
+        byte* u = *_defender, slot = *_slot;
+        _rollId = u == null ? 0 : (u[0x97] & 4) != 0 ? 0x1C3 : (u[0x97] & 2) != 0 ? 0x1C4 : 0;
+        ushort old = slot == null ? (ushort)0 : *(ushort*)(slot + 0x2C);
+        try { _evade!.OriginalFunction(); }
+        finally
+        {
+            int id = _rollId; _rollId = 0;
+            slot = *_slot;
+            if (id != 0 && u != null && slot != null && Capped.Contains(id))
+            {
+                int brave = u[0x2B];
+                ushort shown = *(ushort*)(slot + 0x2C);
+                if (shown == 100 - brave && shown != old) *(ushort*)(slot + 0x2C) = (ushort)(100 - Chance(id, brave));
+            }
+        }
     }
 
     private void OnHitReaction(ushort id, byte mask) => Run(OnHit, id);

@@ -14,6 +14,8 @@ FILES = [f'{MOD}/Options/Text/Regabond/{NXD}/ability.en.nxd', f'{MOD}/{NXD}/abil
 LIMIT = 212
 LOW = {425, 426, 427, 428, 431, 432, 433, 438, 441, 444, 445}            # must match ReactionHooks.Defensive (id - 0x1A6 + 422)
 HIGH = {422, 423, 424, 429, 430, 434, 435, 436, 437, 439, 442, 446, 451, 452, 453}
+CAP = {425, 426, 427, 431, 433, 445, 451, 452}                         # must match ReactionHooks.Capped: "(max 80%)"
+SHIRAHADORI = "When receiving a physical attack, the unit's parry rate is 80% of its bravery value."
 FIRST_STRIKE = ('When about to receive certain attacks from a human unit within standard attack range, strikes '
                 'preemptively. If the attacker survives and can still act, its attack goes ahead.')
 
@@ -35,9 +37,9 @@ def one(path, tag):
     for k in sorted(LOW | HIGH):
         row = c.execute('select Description from "Ability-en" where Key=?', (k,)).fetchone()
         if not row or not row[0]: continue
-        desc = FIRST_STRIKE if k == 453 else row[0]
-        desc = re.sub(r'\n?Trigger: (Low|High) Brave\.', '', desc).rstrip()
-        new = desc + '\n' + ('Trigger: Low Brave.' if k in LOW else 'Trigger: High Brave.')
+        desc = FIRST_STRIKE if k == 453 else SHIRAHADORI if k == 451 else row[0]
+        desc = re.sub(r'\n?Trigger: (Low|High) Brave( \(max \d+%\))?\.', '', desc).rstrip()
+        new = desc + '\n' + ('Trigger: Low Brave' if k in LOW else 'Trigger: High Brave') + (' (max 80%).' if k in CAP else '.')
         if visible(new) > LIMIT: over.append(k); continue
         if new != row[0]:
             c.execute('update "Ability-en" set Description=? where Key=?', (new, k)); done += 1

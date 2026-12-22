@@ -119,3 +119,30 @@ Descriptions: each rolled reaction ends with "Trigger: Low Brave." or "Trigger: 
 **Movement abilities (not done yet).** A movement ability that's equipped and one that's innate are both set as bits
 on the unit. Whether Manafont and Lifefont both apply after a move depends on the post-move code; I haven't found it
 yet. Next research step.
+
+# 2.9.8: movement stacking and 80% caps
+
+**After-move abilities.** 0x30C5A0 (called from the post-move step 0x20435C) builds flags the same way as 0x271AC0:
+- +0x9C 0x01 Lifefont, +0x9D 0x80 Manafont, 0x40 Accrue EXP, 0x20 Accrue JP.
+- It applies only the first one: Lifefont heals maxHP/10 (rounded up), Manafont maxMP/10, and Accrue EXP and
+  Accrue JP use 0x283B78, doubled by the matching support.
+- Each one writes its own field of the result record (unit +0x1BE): +0x08 HP heal, +0x0C MP heal, +0x2A EXP,
+  +0x2B JP. +0x27 is a bit set of effect kinds (0x40 HP heal, 0x10 MP heal, 1 EXP/JP), the same way Chakra heals
+  both at once.
+
+Our hook (MoveHooks) runs the game's step, then fills in every other after-move ability the unit has. The battle log
+writes an "after move:" line when it adds one. Passive movement abilities (Move+, Jump+, terrain) are plain bits and
+already add up.
+
+**80% caps (Victor, 12:44 AM: "some reactions need a maximum trigger rate").** Chance = 0.8 × Brave, or
+0.8 × (100 − Brave) for the low-Brave ones.
+- **Capped:** Vanish, Vigilance, Dragonheart, Critical: Recover HP, Critical: Quick, Mana Shield, Shirahadori (Blade
+  Grasp), Archer's Bane.
+- **Uncapped, small or heal effects:** Regenerate, Critical: Recover MP, Absorb MP, Auto-Potion, Cup of Life.
+- **Uncapped, flagged:** the counters (Counter, Counter Tackle, Magick Counter, Nature's Wrath, Bonecrusher, First
+  Strike). At Brave 97+ they counter nearly every hit, as in vanilla.
+
+Shirahadori and Archer's Bane are hooked at 0x30AFEC. After the game's roll, the hit's shown chance (+0x2C =
+100 − Brave) is moved to 100 − the capped chance, when that path wrote it.
+
+Descriptions end with "Trigger: Low/High Brave (max 80%).", and Shirahadori's says "80% of its bravery value".
