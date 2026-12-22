@@ -7,7 +7,7 @@ namespace FFT.Regabonds.Rebalance;
 /// Menu text research, step 1 (2.8.8, read-only, the safer probe). The 2.8.6 version read every UI from inside the menu
 /// build and crashed. This one: a request (learn list built, ability bought) only arms a timer; the read happens on
 /// the game thread at the per-frame input update, 2.5 s later, outside any build. It walks only shown widgets and
-/// visible nodes, checks every pointer, stops at 200 lines or 30 ms, runs once per screen and at most 3 times a
+/// visible nodes, checks every pointer, stops at 200 lines or 150 ms, runs once per screen and at most 3 times a
 /// session, and turns itself off on any error. Never writes to the game.
 ///
 /// The UI layout (registry -> agents -> UIs -> widgets -> layers of nodes; text nodes keep a std::string at +0xD8 and
@@ -69,6 +69,7 @@ internal static unsafe class UiTextProbe
     {
         _dumps++;
         _clock.Restart();
+        _pages.Clear(); _uis = _shownUis = _shownWidgets = 0;
         try
         {
             var sb = new StringBuilder();
@@ -90,6 +91,7 @@ internal static unsafe class UiTextProbe
                     for (int g = 0; g < Fields; g++) TryUi(*(nint*)(p + g * 8), k, f, seen, sb, ref lines);
                 }
             }
+            sb.Append($" ({_uis} UIs, {_shownUis} shown, {_shownWidgets} shown widgets, {lines} lines, {_clock.ElapsedMilliseconds} ms)");
             BattleLog.Write(sb.ToString().TrimEnd());
         }
         catch (Exception e) { _off = true; BattleLog.Write($"ui text ({screen}): {e.Message}; probe off"); }
@@ -98,13 +100,15 @@ internal static unsafe class UiTextProbe
     private static bool TryUi(nint p, int agent, int field, HashSet<nint> seen, StringBuilder sb, ref int lines)
     {
         if (!IsUi(p)) return false;
-        if (!seen.Add(p) || ((byte*)p)[UiShown] == 0 || lines >= MaxLines || _clock.ElapsedMilliseconds > 30) return true;
+        if (!seen.Contains(p)) { _uis++; if (((byte*)p)[UiShown] != 0) _shownUis++; }
+        if (!seen.Add(p) || ((byte*)p)[UiShown] == 0 || lines >= MaxLines || _clock.ElapsedMilliseconds > 150) return true;
         byte** b = *(byte***)(p + UiWidgets), e = *(byte***)(p + UiWidgetsEnd);
         sb.Append($" ui 0x{p:X} (agent +0x{agent * 8:X} field +0x{field * 8:X}), {e - b} widgets\n");
         for (byte** w = b; w < e && w - b < 64; w++)
         {
             byte* wd = *w;
             if (wd == null || !Readable((nint)wd, 0x220) || wd[WidgetShown] == 0) continue;
+            _shownWidgets++;
             Walk(wd + WidgetRoot, Str(*(byte**)(wd + WidgetName)), 0, sb, ref lines);
         }
         return true;
@@ -112,7 +116,7 @@ internal static unsafe class UiTextProbe
 
     private static void Walk(byte* layer, string path, int depth, StringBuilder sb, ref int lines)
     {
-        if (depth > 10 || lines >= MaxLines || _clock.ElapsedMilliseconds > 30 || !Readable((nint)layer, LayerFirst + 8)) return;
+        if (depth > 10 || lines >= MaxLines || _clock.ElapsedMilliseconds > 150 || !Readable((nint)layer, LayerFirst + 8)) return;
         int guard = 0;
         for (byte* n = *(byte**)(layer + LayerFirst); n != null && guard++ < 256 && Readable((nint)n, 0x140); n = *(byte**)(n + NodeNext))
         {
@@ -160,15 +164,22 @@ internal static unsafe class UiTextProbe
         return sb.ToString();
     }
 
+    private static readonly Dictionary<long, bool> _pages = new();
+    private static int _uis, _shownUis, _shownWidgets;
+
+    /// <summary>Committed, readable, not a guard page; per 4 KB page, cached for one read.</summary>
     private static bool Readable(nint p, int len)
     {
-        if (p < 0x10000 || p > 0x7FFFFFFFFFFF) return false;
-        nint at = p, end = p + len;
-        while (at < end)
+        if (p < 0x10000 || p > 0x7FFFFFFFFFFF || len <= 0) return false;
+        for (long page = (long)p >> 12, last = ((long)p + len - 1) >> 12; page <= last; page++)
         {
-            if (VirtualQuery(at, out var m, Marshal.SizeOf<Mbi>()) == 0) return false;
-            if (m.State != 0x1000 || (m.Protect & 0xEE) == 0 || (m.Protect & 0x100) != 0) return false; // committed, readable, not guard
-            at = m.Base + m.Size;
+            if (!_pages.TryGetValue(page, out bool ok))
+            {
+                ok = VirtualQuery((nint)(page << 12), out var m, Marshal.SizeOf<Mbi>()) != 0
+                     && m.State == 0x1000 && (m.Protect & 0xEE) != 0 && (m.Protect & 0x100) == 0;
+                _pages[page] = ok;
+            }
+            if (!ok) return false;
         }
         return true;
     }
