@@ -46,20 +46,20 @@ internal static unsafe class UiTextProbe
         if (a == 0 || f == 0) { log("UI text probe: the UI registry or the frame update wasn't found; probe off.", true); return; }
         _registry = (nint*)(a + 0x0A + 7 + *(int*)(a + 0x0A + 3));
         nint t = exe.Find(SetTextSig);
-        if (t == 0) { log("JP Pool line: the UI text setter wasn't found; line off.", true); return; }
+        if (t == 0) { log("GJP line: the UI text setter wasn't found; line off.", true); return; }
         _setText = (delegate* unmanaged<byte*, byte*, void>)t;
         _frameHook = hooks.CreateHook(_frameFn = OnFrame, (long)f).Activate();
-        log("JP Pool line: on (job and learn screens' help line).", false);
+        log("GJP line: on (job and learn screens' help line).", false);
     }
 
-    // ---- 2.8.12: the JP Pool line ----------------------------------------------------------------------------
+    // ---- 2.8.12: the GJP line ----------------------------------------------------------------------------
     // The 2.8.11 probe found the job screen's help line: widget "Status" > TextArea > Text (plain text, key 0), holding
     // "Change to a different job or learn new abilities." on the job grid and "Use a job's JP to learn abilities." on
     // the learn screen. The pool is appended to exactly those two strings, with the game's own text setter, on the
     // per-frame tick; any other text on that node is left alone, and any error turns the line off for the session.
     private const string SetTextSig = "40 53 48 83 EC 20 48 8B D9 48 85 D2 74 51 48 8D 81 D8 00 00 00 48 83 78 18 10 72 03";
     private static readonly string[] HelpLines = { "Change to a different job or learn new abilities.", "Use a job's JP to learn abilities." };
-    private const string PoolTag = "   JP Pool: ";
+    private const string PoolTag = "   GJP: ";
     private static delegate* unmanaged<byte*, byte*, void> _setText;
     private static byte* _helpNode;
     private static DateTime _locateDue = DateTime.MaxValue;
@@ -71,7 +71,7 @@ internal static unsafe class UiTextProbe
     public static void Request(string screen)
     {
         if (_off || _registry == null || _setText == null) return;
-        _locateDue = DateTime.Now.AddSeconds(0.4);
+        if (_locateDue == DateTime.MaxValue) _locateDue = DateTime.Now.AddSeconds(0.4);
     }
 
     private static void OnFrame(nint manager, nint pad)
@@ -83,7 +83,7 @@ internal static unsafe class UiTextProbe
             if (DateTime.Now >= _locateDue) { _locateDue = DateTime.MaxValue; Locate(); }
             if (_helpNode != null) PoolLine();
         }
-        catch (Exception e) { _off = true; _helpNode = null; BattleLog.Write($"JP Pool line: off ({e.Message})"); }
+        catch (Exception e) { _off = true; _helpNode = null; BattleLog.Write($"GJP line: off ({e.Message})"); }
     }
 
     private static void Locate()
@@ -106,7 +106,7 @@ internal static unsafe class UiTextProbe
                     for (int g = 0; g < Fields && found == null; g++) found = FindHelp(*(nint*)(p + g * 8), seen);
             }
         }
-        if (found != _helpNode) BattleLog.Write(found != null ? $"JP Pool line: help line found ({_clock.ElapsedMilliseconds} ms)" : "JP Pool line: help line not found");
+        if (found != _helpNode) BattleLog.Write(found != null ? $"GJP line: help line found ({_clock.ElapsedMilliseconds} ms)" : "GJP line: help line not found");
         _helpNode = found;
     }
 
