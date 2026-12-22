@@ -27,6 +27,10 @@ ELEMENT_WORD = {'Fire': 'fire', 'Lightning': 'lightning', 'Ice': 'ice', 'Wind': 
                 'Water': 'water', 'Holy': 'holy', 'Dark': 'darkness'}
 ELEMENT_ORDER = ['Fire', 'Ice', 'Lightning', 'Wind', 'Earth', 'Water', 'Holy', 'Dark']
 ELEMENT_FIELDS = ('AbsorbElements', 'NullifyElements', 'HalveElements', 'WeakElements')
+# Performer merge (2.9.11, after anshela's Performer mod): Bard (91) and Dancer (92) become one job with both skillsets.
+PERFORMER_NAME = 'Performer'
+PERFORMER_DESC = ("A warrior whose voice and movements are a weapon. The performer's job command Performance holds both "
+                  "the bard's songs and the dancer's dances, to support allies and hinder the enemy in battle.")
 # Sentences in vanilla descriptions that state elements, to be replaced.
 ELEMENT_SENTENCE = re.compile(r'\s*(?:Absorbs|Halves|Weak against|Immune to|Nullifies)[^.]*\.\s*$')
 
@@ -110,6 +114,7 @@ def main():
     names = dict(sqlite3.connect(ab_db).execute('select Key, Name from "Ability-en"'))
 
     texts = dict(sqlite3.connect(base_db).execute('select Key, Description from "Job-en"'))
+    texts[91] = texts[92] = PERFORMER_DESC
     longest = max(len(t or '') for t in texts.values())
     report = []
     for innates in ('On', 'Off'):
@@ -146,6 +151,7 @@ def main():
             c = sqlite3.connect(db)
             for i, d in new.items():
                 c.execute('update "Job-en" set Description=? where Key=?', (d, i))
+            c.execute('update "Job-en" set Name=? where Key in (91, 92)', (PERFORMER_NAME,))
             c.commit(); c.close()
             out = os.path.join(MOD, 'Options', 'JobText', name, 'FFTIVC', 'data', 'enhanced', 'nxd')
             os.makedirs(out, exist_ok=True)
@@ -153,7 +159,7 @@ def main():
             too_long = [(i, len(d)) for i, d in new.items() if len(d) > max(longest, 240)]
             report.append((name, len(new), max(len(d) for d in new.values()), too_long))
             if name == 'On_Regabond':
-                for i in (74, 76, 80, 86, 88, 97, 112, 128):
+                for i in (74, 76, 80, 86, 88, 91, 92, 97, 112, 128):
                     if i in new: print(f'  {i}: {new[i]}')
     print('longest base description:', longest)
     for r in report:

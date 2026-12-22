@@ -91,24 +91,38 @@ IMPORTANT 3: Id cannot be more than 21 (hardcoded table size is 22).
       <Mystic>3</Mystic>
     </JobNeedLevel>
     <JobNeedLevel>
-      <Id>16</Id> <!-- Bard / 吟遊詩人 / Barde / Barde -->
-      <Chemist>0</Chemist>
-      <WhiteMage>0</WhiteMage>
-      <BlackMage>0</BlackMage>
-      <TimeMage>0</TimeMage>
-      <Summoner>3</Summoner>
-      <Orator>3</Orator>
-      <Mystic>0</Mystic>
-    </JobNeedLevel>
-    <JobNeedLevel>
-      <Id>17</Id> <!-- Dancer / 踊り子 / Danseuse / Tänzerin -->
+      <Id>16</Id> <!-- Bard = Performer: one shared unlock, Orator 3 + Geomancer 3 (their chains follow) -->
       <Squire>0</Squire>
+      <Chemist>0</Chemist>
       <Knight>0</Knight>
       <Archer>0</Archer>
       <Monk>0</Monk>
+      <WhiteMage>0</WhiteMage>
+      <BlackMage>0</BlackMage>
+      <TimeMage>0</TimeMage>
+      <Summoner>0</Summoner>
       <Thief>0</Thief>
+      <Orator>3</Orator>
+      <Mystic>0</Mystic>
       <Geomancer>3</Geomancer>
-      <Dragoon>3</Dragoon>
+      <Dragoon>0</Dragoon>
+    </JobNeedLevel>
+    <JobNeedLevel>
+      <Id>17</Id> <!-- Dancer = Performer: one shared unlock, Orator 3 + Geomancer 3 (their chains follow) -->
+      <Squire>0</Squire>
+      <Chemist>0</Chemist>
+      <Knight>0</Knight>
+      <Archer>0</Archer>
+      <Monk>0</Monk>
+      <WhiteMage>0</WhiteMage>
+      <BlackMage>0</BlackMage>
+      <TimeMage>0</TimeMage>
+      <Summoner>0</Summoner>
+      <Thief>0</Thief>
+      <Orator>3</Orator>
+      <Mystic>0</Mystic>
+      <Geomancer>3</Geomancer>
+      <Dragoon>0</Dragoon>
     </JobNeedLevel>
     <JobNeedLevel>
       <Id>18</Id> <!-- Mime / ものまね士 / Mime / Pantomime -->
