@@ -157,10 +157,15 @@ internal static unsafe class UiTextProbe
     private static delegate* unmanaged<nint, byte*, byte, byte*> _cloneNode;
     private static delegate* unmanaged<byte*, byte*, byte*, void> _insertAfter;
     private const int NodeParent = 0x18, NodeX = 0x38, NodeY = 0x3C, NodeW = 0x40, NodeH = 0x44, NodeOpacity = 0x6C, NodeDirty = 0x95;
-    private const int CardGjpX = 270, HeaderRow = 30;
-    private sealed class Copy { public nint Node, Parent, Original; public bool Header; public string Shown = ""; }
+    private const int CardGjpX = 290, HeaderRow = 30;
+    private sealed class Copy { public nint Node, Parent, Original; public bool Header, Image, Value; public string Shown = ""; }
+    private static readonly Dictionary<nint, (nint node, int x)> _cardValueX = new();
     private static readonly List<Copy> _copies = new();
     private static readonly List<nint> _cardTitles = new();
+    // Each text piece's chain above it (layers, reference nodes and their components), for "is this card showing".
+    private static readonly Dictionary<nint, nint[]> _ancestors = new();
+    private static readonly Dictionary<nint, nint[]> _cardChains = new();
+    private static readonly Stack<nint> _chain = new();
     private static bool _panelLogged;
 
     private static void LocateValues()
@@ -168,6 +173,7 @@ internal static unsafe class UiTextProbe
         if (_cloneNode == null || _insertAfter == null) return;
         _pages.Clear(); _clock.Restart();
         var texts = new List<(nint node, string path, nint ui)>();
+        _ancestors.Clear();
         nint reg = Readable((nint)_registry, 8) ? *_registry : 0;
         nint agents = Readable(reg + RegistryAgents, 8) ? *(nint*)(reg + RegistryAgents) : 0;
         if (agents == 0) return;
@@ -185,14 +191,14 @@ internal static unsafe class UiTextProbe
             }
         }
         _copies.RemoveAll(c => !Alive(c));
-        _cardTitles.Clear();
+        _cardTitles.Clear(); _cardChains.Clear(); _cardValueX.Clear();
         int made = 0;
         foreach (var (n, path, ui) in texts)
         {
             bool card = path.EndsWith("/GroupJp/TitleJp") && *(int*)((byte*)n + TextKey) == 1034;
             bool header = path.Contains("Status/") && path.Contains("UnitInfoLeft=UnitInfoLeft/LayerAll/") && path.EndsWith("/TextJobJp");
             if (!card && !header) continue;
-            if (card) _cardTitles.Add(n);
+            if (card) { _cardTitles.Add(n); _cardChains[n] = _ancestors.TryGetValue(n, out var ch) ? ch : Array.Empty<nint>(); }
             if (_copies.Any(c => c.Original == n)) continue;
             byte* parent = *(byte**)((byte*)n + NodeParent);
             if (parent == null || !Readable((nint)parent, LayerFirst + 8)) continue;
@@ -202,10 +208,57 @@ internal static unsafe class UiTextProbe
             _insertAfter(parent, copy, (byte*)n);
             *(int*)(copy + TextKey) = 0; // our own text, not the game's "JP"
             int x = *(int*)((byte*)n + NodeX), y = *(int*)((byte*)n + NodeY);
-            *(int*)(copy + NodeX) = card ? CardGjpX : x;
+            int cx = CardGjpX;
+            if (card)
+            {
+                // Line up with the EXP row's "To Next Level" label (absolute x, through the card's layers).
+                string prefix = path[..path.LastIndexOf("/GroupJp/", StringComparison.Ordinal)];
+                var lvUp = texts.FirstOrDefault(t => t.path.StartsWith(prefix + "/GroupJobEXP/", StringComparison.Ordinal) && t.path.EndsWith("/Group04/TextLvUp"));
+                if (lvUp.node != 0 && _ancestors.ContainsKey(lvUp.node) && _ancestors.ContainsKey(n))
+                    cx = AbsX(lvUp.node) - AbsX(n) + x;
+                var num = texts.FirstOrDefault(t => t.path.StartsWith(prefix + "/GroupJobEXP/", StringComparison.Ordinal) && t.path.Contains("/Group04/NumLvUp=") && t.path.EndsWith("/TextNum"));
+                if (num.node != 0 && _ancestors.ContainsKey(num.node))
+                    _cardValueX[n] = (num.node, AbsX(num.node) - AbsX(n) + x);
+            }
+            *(int*)(copy + NodeX) = card ? cx : x;
             *(int*)(copy + NodeY) = card ? y : y + HeaderRow;
             copy[NodeDirty] = 1;
             _copies.Add(new Copy { Node = (nint)copy, Parent = (nint)parent, Original = n, Header = header });
+            if (card)
+            {
+                // The card's green bar left of "JP" (NineGrid04, 16 px left of the title): copied left of "GJP".
+                byte* bar = null; int g = 0;
+                for (byte* m = *(byte**)(parent + LayerFirst); m != null && g++ < 32 && Readable((nint)m, 0x48); m = *(byte**)(m + NodeNext))
+                    if (Str(*(byte**)(m + NodeName)) == "NineGrid04" && *(int*)(m + NodeType) == 2) bar = m;
+                if (bar != null)
+                {
+                    byte* barCopy = _cloneNode(ui, bar, 1);
+                    if (barCopy != null && Readable((nint)barCopy, 0x140) && *(int*)(barCopy + NodeType) == 2)
+                    {
+                        barCopy[NodeVisible] = 0;
+                        _insertAfter(parent, barCopy, bar);
+                        *(int*)(barCopy + NodeX) = cx + (*(int*)(bar + NodeX) - x);
+                        *(int*)(barCopy + NodeY) = *(int*)(bar + NodeY);
+                        barCopy[NodeDirty] = 1;
+                        _copies.Add(new Copy { Node = (nint)barCopy, Parent = (nint)parent, Original = (nint)bar, Image = true });
+                    }
+                }
+                if (_cardValueX.TryGetValue(n, out var val))
+                {
+                    byte* vCopy = _cloneNode(ui, (byte*)val.node, 1);
+                    if (vCopy != null && Readable((nint)vCopy, 0x140) && *(int*)(vCopy + NodeType) == TextNode)
+                    {
+                        vCopy[NodeVisible] = 0;
+                        _insertAfter(parent, vCopy, copy);
+                        *(int*)(vCopy + TextKey) = 0;
+                        *(int*)(vCopy + NodeX) = val.x;
+                        *(int*)(vCopy + NodeY) = 0; // the JP value's row (the Jp number sits at y 0 in this layer)
+                        vCopy[NodeDirty] = 1;
+                        _copies.Add(new Copy { Node = (nint)vCopy, Parent = (nint)parent, Original = val.node, Value = true });
+                        BattleLog.Write($"GJP: card label x {cx}, value x {val.x}");
+                    }
+                }
+            }
             made++;
             var sib = new StringBuilder();
             int guard = 0;
@@ -224,6 +277,37 @@ internal static unsafe class UiTextProbe
         for (byte* n = *(byte**)(parent + LayerFirst); n != null && guard++ < 256 && Readable((nint)n, 0x40); n = *(byte**)(n + NodeNext))
             if (n == (byte*)c.Node) return true;
         return false;
+    }
+
+    /// <summary>X through every layer, reference node and component root above a piece (its recorded chain).</summary>
+    private static int AbsX(nint node)
+    {
+        int x = *(int*)((byte*)node + NodeX);
+        foreach (nint a in _ancestors[node])
+            x += a < 0 ? *(int*)((byte*)(-a) + WidgetRoot + NodeX) : *(int*)((byte*)a + NodeX);
+        return x;
+    }
+
+    private static string _headerState = "";
+
+    /// <summary>A job card's "JP" title, every layer and reference node above it visible and not faded, and every
+    /// component on the way shown.</summary>
+    private static bool CardShowing(nint title)
+    {
+        if (!Showing((byte*)title)) return false;
+        if (!_cardChains.TryGetValue(title, out var chain)) return false;
+        foreach (nint a in chain)
+        {
+            if (a < 0)
+            {
+                byte* c = (byte*)(-a);
+                if (!Readable((nint)c, 0x220) || c[WidgetShown] == 0) return false;
+                continue;
+            }
+            byte* n = (byte*)a;
+            if (!Readable(a, 0x140) || n[NodeVisible] == 0 || *(float*)(n + NodeOpacity) <= 0.01f) return false;
+        }
+        return true;
     }
 
     /// <summary>Shown: the piece and every layer above it visible and not faded out, and its component shown.</summary>
@@ -267,12 +351,22 @@ internal static unsafe class UiTextProbe
         {
             int type = *(int*)(n + NodeType);
             string here = path + "/" + Str(*(byte**)(n + NodeName));
-            if (type == TextNode) { count++; texts.Add(((nint)n, here, ui)); }
-            else if (type == LayerNode) CollectLayer(n, here, ui, texts, ref count, depth + 1);
+            if (type == TextNode)
+            {
+                count++; texts.Add(((nint)n, here, ui));
+                if (here.EndsWith("/GroupJp/TitleJp") || here.EndsWith("/Group04/TextLvUp") || (here.Contains("/Group04/NumLvUp=") && here.EndsWith("/TextNum")))
+                    _ancestors[(nint)n] = _chain.ToArray();
+            }
+            else if (type == LayerNode) { _chain.Push((nint)n); CollectLayer(n, here, ui, texts, ref count, depth + 1); _chain.Pop(); }
             else if (type == RefNode)
             {
                 byte* c = *(byte**)(n + RefCache);
-                if (c != null && Readable((nint)c, 0x220)) CollectLayer(c + WidgetRoot, here + "=" + Str(*(byte**)(c + WidgetName)), ui, texts, ref count, depth + 1);
+                if (c != null && Readable((nint)c, 0x220))
+                {
+                    _chain.Push((nint)n); _chain.Push(-(nint)c); // a component: negative = check its shown flag
+                    CollectLayer(c + WidgetRoot, here + "=" + Str(*(byte**)(c + WidgetName)), ui, texts, ref count, depth + 1);
+                    _chain.Pop(); _chain.Pop();
+                }
             }
         }
     }
@@ -281,16 +375,19 @@ internal static unsafe class UiTextProbe
     {
         _pages.Clear();
         int pool = SelectedPool?.Invoke() ?? -1;
-        bool cardUp = _cardTitles.Any(t => Showing((byte*)t));
+        bool cardUp = _cardTitles.Any(CardShowing);
         bool grid = OnJobGrid();
+        string state = $"grid {grid}, card {cardUp}";
+        if (state != _headerState) { _headerState = state; BattleLog.Write($"GJP header: {state}"); }
         foreach (var c in _copies.ToArray())
         {
             if (!Alive(c)) { _copies.Remove(c); continue; }
             byte* n = (byte*)c.Node;
             bool show = pool >= 0 && (!c.Header || (grid && !cardUp));
-            string text = show ? $"GJP {pool}" : "";
+            bool hasValue = !c.Header && !c.Value && _copies.Any(v => v.Value && v.Parent == c.Parent);
+            string text = !show ? "" : c.Value ? pool.ToString() : c.Header || !hasValue ? $"GJP {pool}" : "GJP";
             if (n[NodeVisible] != (show ? 1 : 0)) { n[NodeVisible] = (byte)(show ? 1 : 0); n[NodeDirty] = 1; }
-            if (show && c.Shown != text)
+            if (show && !c.Image && c.Shown != text)
             {
                 byte[] bytes = Encoding.UTF8.GetBytes(text + "\0");
                 if (_buffer == 0) _buffer = Marshal.AllocHGlobal(512);
