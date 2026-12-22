@@ -48,6 +48,9 @@ internal static unsafe class UiTextProbe
         nint t = exe.Find(SetTextSig);
         if (t == 0) { log("GJP line: the UI text setter wasn't found; line off.", true); return; }
         _setText = (delegate* unmanaged<byte*, byte*, void>)t;
+        nint cl = exe.Find(CloneNodeSig), ins = exe.Find(InsertAfterSig);
+        if (cl != 0 && ins != 0) { _cloneNode = (delegate* unmanaged<nint, byte*, byte, byte*>)cl; _insertAfter = (delegate* unmanaged<byte*, byte*, byte*, void>)ins; }
+        else log("GJP: the UI node copy wasn't found; no GJP pieces.", true);
         _frameHook = hooks.CreateHook(_frameFn = OnFrame, (long)f).Activate();
         log("GJP line: on (job and learn screens' help line).", false);
     }
@@ -82,7 +85,7 @@ internal static unsafe class UiTextProbe
         {
             if (DateTime.Now >= _locateDue) { _locateDue = DateTime.MaxValue; Locate(); LocateValues(); }
             if (_helpNode != null) PoolLine();
-            if (_valueNodes.Count > 0) ValueLines();
+            if (_copies.Count > 0) ValueLines();
         }
         catch (Exception e) { _off = true; _helpNode = null; BattleLog.Write($"GJP line: off ({e.Message})"); }
     }
@@ -141,20 +144,30 @@ internal static unsafe class UiTextProbe
         return null;
     }
 
-    // ---- 2.8.14: GJP beside the JP numbers ------------------------------------------------------------------
-    // The header's job JP (Status > UnitInfoLeft > ... > TextJobJp) and the learn screen's job panel JP get "  GJP N"
-    // appended while they hold a plain number. The panel's pieces weren't in the probe data: they're found by the
-    // "Job Level" label, and that panel's text pieces are logged once (names, places, text) for the next step.
-    private static readonly List<nint> _valueNodes = new();
-    private static readonly HashSet<nint> _headerNodes = new();
-    private const string ValueTag = "  GJP ";
+    // ---- 2.8.15: GJP pieces of its own ----------------------------------------------------------------------
+    // Copies of existing text pieces, made with the UI library's node copy and linked after the original (as the
+    // FFT Multiplayer mod adds its rows), then given their own text with the game's setter:
+    //  - every job card (the grid's pop-up card and the learn screen's card): a copy of the card's "JP" title
+    //    (GroupJp/TitleJp), placed right of the JP value, reading "GJP N";
+    //  - the header (job grid only, while no job card shows): a copy of the job's JP number (TextJobJp) one row
+    //    lower, reading "GJP N". The game's own JP pieces are never changed.
+    // Copies are checked every frame (still linked in their layer) and made again at the next screen visit if gone.
+    private const string CloneNodeSig = "48 89 5C 24 20 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 30 48 8B E9 44 88 44 24 20 8B 4A 34 33 F6 45 8A E0 48 8B DA 83 F9 07";
+    private const string InsertAfterSig = "48 89 5C 24 10 57 48 83 EC 20 48 83 62 20 00 48 8B DA 48 83 62 28 00 48 8B F9 48 89 4A 18 8B 41 30 89 42 30";
+    private static delegate* unmanaged<nint, byte*, byte, byte*> _cloneNode;
+    private static delegate* unmanaged<byte*, byte*, byte*, void> _insertAfter;
+    private const int NodeParent = 0x18, NodeX = 0x38, NodeY = 0x3C, NodeW = 0x40, NodeH = 0x44, NodeOpacity = 0x6C, NodeDirty = 0x95;
+    private const int CardGjpX = 270, HeaderRow = 30;
+    private sealed class Copy { public nint Node, Parent, Original; public bool Header; public string Shown = ""; }
+    private static readonly List<Copy> _copies = new();
+    private static readonly List<nint> _cardTitles = new();
     private static bool _panelLogged;
-    private const int NodeParent = 0x18, NodeX = 0x38, NodeY = 0x3C, NodeW = 0x40, NodeH = 0x44;
 
     private static void LocateValues()
     {
+        if (_cloneNode == null || _insertAfter == null) return;
         _pages.Clear(); _clock.Restart();
-        var texts = new List<(nint node, string path)>();
+        var texts = new List<(nint node, string path, nint ui)>();
         nint reg = Readable((nint)_registry, 8) ? *_registry : 0;
         nint agents = Readable(reg + RegistryAgents, 8) ? *(nint*)(reg + RegistryAgents) : 0;
         if (agents == 0) return;
@@ -171,56 +184,82 @@ internal static unsafe class UiTextProbe
                     for (int g = 0; g < Fields; g++) Collect(*(nint*)(p + g * 8), seen, texts);
             }
         }
-        _valueNodes.Clear(); _headerNodes.Clear();
-        foreach (var (n, path) in texts)
-            if (path.Contains("Status/") && path.EndsWith("/TextJobJp")) { _valueNodes.Add(n); _headerNodes.Add(n); }
-        // The learn screen's job panel: the layer two levels above the "Job Level" label.
-        foreach (var (n, path) in texts)
+        _copies.RemoveAll(c => !Alive(c));
+        _cardTitles.Clear();
+        int made = 0;
+        foreach (var (n, path, ui) in texts)
         {
-            if (TextOf((byte*)n) != "Job Level") continue;
+            bool card = path.EndsWith("/GroupJp/TitleJp") && *(int*)((byte*)n + TextKey) == 1034;
+            bool header = path.Contains("Status/") && path.Contains("UnitInfoLeft=UnitInfoLeft/LayerAll/") && path.EndsWith("/TextJobJp");
+            if (!card && !header) continue;
+            if (card) _cardTitles.Add(n);
+            if (_copies.Any(c => c.Original == n)) continue;
             byte* parent = *(byte**)((byte*)n + NodeParent);
-            byte* panel = parent != null && Readable((nint)parent, 0x40) ? *(byte**)(parent + NodeParent) : null;
-            if (panel == null || !Readable((nint)panel, LayerFirst + 8)) continue;
-            var inPanel = new List<(nint node, string path)>();
-            int lines = 0;
-            CollectLayer(panel, "panel", inPanel, ref lines, 0);
-            if (!_panelLogged)
-            {
-                _panelLogged = true;
-                var sb = new StringBuilder($"GJP: job panel at {path}:\n");
-                foreach (var (m, mp) in inPanel)
-                    sb.Append($"  {mp} ({*(int*)((byte*)m + NodeX)},{*(int*)((byte*)m + NodeY)}) {*(int*)((byte*)m + NodeW)}x{*(int*)((byte*)m + NodeH)} key {*(int*)((byte*)m + TextKey)} \"{TextOf((byte*)m)}\"\n");
-                BattleLog.Write(sb.ToString().TrimEnd());
-            }
-            // The JP value: a piece named like "...Jp..." (not Job/Exp/Level), holding a number.
-            foreach (var (m, mp) in inPanel)
-            {
-                string name = mp[(mp.LastIndexOf('/') + 1)..];
-                if (name.Contains("Jp", StringComparison.OrdinalIgnoreCase) && !name.Contains("Exp", StringComparison.OrdinalIgnoreCase)
-                    && !name.Contains("Lv", StringComparison.OrdinalIgnoreCase) && IsNumber(TextOf((byte*)m), out _))
-                { _valueNodes.Add(m); BattleLog.Write($"GJP: job panel JP piece {mp}"); }
-            }
-            break;
+            if (parent == null || !Readable((nint)parent, LayerFirst + 8)) continue;
+            byte* copy = _cloneNode(ui, (byte*)n, 1);
+            if (copy == null || !Readable((nint)copy, 0x140) || *(int*)(copy + NodeType) != TextNode) { BattleLog.Write($"GJP: copying {path} failed"); continue; }
+            copy[NodeVisible] = 0;
+            _insertAfter(parent, copy, (byte*)n);
+            *(int*)(copy + TextKey) = 0; // our own text, not the game's "JP"
+            int x = *(int*)((byte*)n + NodeX), y = *(int*)((byte*)n + NodeY);
+            *(int*)(copy + NodeX) = card ? CardGjpX : x;
+            *(int*)(copy + NodeY) = card ? y : y + HeaderRow;
+            copy[NodeDirty] = 1;
+            _copies.Add(new Copy { Node = (nint)copy, Parent = (nint)parent, Original = n, Header = header });
+            made++;
+            var sib = new StringBuilder();
+            int guard = 0;
+            for (byte* m = *(byte**)(parent + LayerFirst); m != null && guard++ < 32 && Readable((nint)m, 0x48); m = *(byte**)(m + NodeNext))
+                sib.Append($" {Str(*(byte**)(m + NodeName))}({*(int*)(m + NodeX)},{*(int*)(m + NodeY)} {*(int*)(m + NodeW)}x{*(int*)(m + NodeH)})");
+            BattleLog.Write($"GJP: copy of {path} at ({*(int*)(copy + NodeX)},{*(int*)(copy + NodeY)}); layer:{sib}");
         }
-        BattleLog.Write($"GJP: {_valueNodes.Count} JP number piece(s) found ({_clock.ElapsedMilliseconds} ms)");
+        BattleLog.Write($"GJP: {made} piece(s) made, {_copies.Count} in use, {_cardTitles.Count} job card(s) ({_clock.ElapsedMilliseconds} ms)");
     }
 
-    private static void Collect(nint p, HashSet<nint> seen, List<(nint, string)> texts)
+    private static bool Alive(Copy c)
+    {
+        byte* parent = (byte*)c.Parent;
+        if (!Readable(c.Parent, LayerFirst + 8)) return false;
+        int guard = 0;
+        for (byte* n = *(byte**)(parent + LayerFirst); n != null && guard++ < 256 && Readable((nint)n, 0x40); n = *(byte**)(n + NodeNext))
+            if (n == (byte*)c.Node) return true;
+        return false;
+    }
+
+    /// <summary>Shown: the piece and every layer above it visible and not faded out, and its component shown.</summary>
+    private static bool Showing(byte* n)
+    {
+        for (int d = 0; d < 24 && n != null; d++)
+        {
+            if (!Readable((nint)n, 0x140)) return false;
+            if (n[NodeVisible] == 0 || *(float*)(n + NodeOpacity) <= 0.01f) return false;
+            byte* up = *(byte**)(n + NodeParent);
+            if (up == null)
+            {
+                byte* comp = n - WidgetRoot; // a component's root layer
+                return !Readable((nint)comp, 0x220) || comp[WidgetShown] != 0;
+            }
+            n = up;
+        }
+        return true;
+    }
+
+    private static void Collect(nint p, HashSet<nint> seen, List<(nint, string, nint)> texts)
     {
         if (!IsUi(p) || !seen.Add(p) || ((byte*)p)[UiShown] == 0) return;
         byte** b = *(byte***)(p + UiWidgets), e = *(byte***)(p + UiWidgetsEnd);
         if (e - b > 1000) return;
-        int lines = 0;
+        int count = 0;
         for (byte** w = b; w < e && w - b < 2048 && _clock.ElapsedMilliseconds < 150; w++)
         {
             if (!Readable((nint)w, 8)) break;
             byte* wd = *w;
             if (wd == null || !Readable((nint)wd, 0x220) || wd[WidgetShown] == 0) continue;
-            CollectLayer(wd + WidgetRoot, Str(*(byte**)(wd + WidgetName)), texts, ref lines, 0);
+            CollectLayer(wd + WidgetRoot, Str(*(byte**)(wd + WidgetName)), p, texts, ref count, 0);
         }
     }
 
-    private static void CollectLayer(byte* layer, string path, List<(nint, string)> texts, ref int count, int depth)
+    private static void CollectLayer(byte* layer, string path, nint ui, List<(nint, string, nint)> texts, ref int count, int depth)
     {
         if (depth > 10 || count > 4000 || !Readable((nint)layer, LayerFirst + 8)) return;
         int guard = 0;
@@ -228,49 +267,37 @@ internal static unsafe class UiTextProbe
         {
             int type = *(int*)(n + NodeType);
             string here = path + "/" + Str(*(byte**)(n + NodeName));
-            if (type == TextNode) { count++; texts.Add(((nint)n, here)); }
-            else if (type == LayerNode) CollectLayer(n, here, texts, ref count, depth + 1);
+            if (type == TextNode) { count++; texts.Add(((nint)n, here, ui)); }
+            else if (type == LayerNode) CollectLayer(n, here, ui, texts, ref count, depth + 1);
             else if (type == RefNode)
             {
                 byte* c = *(byte**)(n + RefCache);
-                if (c != null && Readable((nint)c, 0x220)) CollectLayer(c + WidgetRoot, here + "=" + Str(*(byte**)(c + WidgetName)), texts, ref count, depth + 1);
+                if (c != null && Readable((nint)c, 0x220)) CollectLayer(c + WidgetRoot, here + "=" + Str(*(byte**)(c + WidgetName)), ui, texts, ref count, depth + 1);
             }
         }
     }
-
-    /// <summary>A plain JP number, or one we already extended ("305  GJP 20", "305\nGJP 20").</summary>
-    private static bool IsNumber(string t, out int v)
-    {
-        int cut = 0;
-        while (cut < t.Length && char.IsAsciiDigit(t[cut])) cut++;
-        v = 0;
-        if (cut is 0 or > 4) return false;
-        string rest = t[cut..];
-        if (rest.Length > 0 && !rest.StartsWith(ValueTag, StringComparison.Ordinal) && !rest.StartsWith(HeaderTag, StringComparison.Ordinal)) return false;
-        return int.TryParse(t[..cut], out v);
-    }
-    private const string HeaderTag = "\nGJP ";
 
     private static void ValueLines()
     {
         _pages.Clear();
         int pool = SelectedPool?.Invoke() ?? -1;
-        foreach (nint p in _valueNodes)
+        bool cardUp = _cardTitles.Any(t => Showing((byte*)t));
+        bool grid = OnJobGrid();
+        foreach (var c in _copies.ToArray())
         {
-            byte* n = (byte*)p;
-            if (!Readable(p, 0x140) || *(int*)(n + NodeType) != TextNode) continue;
-            string now = TextOf(n);
-            if (!IsNumber(now, out int jp)) continue; // not a JP number (or a freed piece): never touched
-            // The header (job grid only, per Victor): GJP on a second line under the job's JP. Elsewhere the header
-            // keeps its plain number; the learn screen's job panel gets "  GJP N" beside its JP.
-            string want;
-            if (_headerNodes.Contains(p)) want = pool >= 0 && OnJobGrid() ? jp + HeaderTag + pool : jp.ToString();
-            else want = pool >= 0 ? jp + ValueTag + pool : jp.ToString();
-            if (now == want) continue;
-            byte[] bytes = Encoding.UTF8.GetBytes(want + "\0");
-            if (_buffer == 0) _buffer = Marshal.AllocHGlobal(512);
-            Marshal.Copy(bytes, 0, _buffer, bytes.Length);
-            _setText(n, (byte*)_buffer);
+            if (!Alive(c)) { _copies.Remove(c); continue; }
+            byte* n = (byte*)c.Node;
+            bool show = pool >= 0 && (!c.Header || (grid && !cardUp));
+            string text = show ? $"GJP {pool}" : "";
+            if (n[NodeVisible] != (show ? 1 : 0)) { n[NodeVisible] = (byte)(show ? 1 : 0); n[NodeDirty] = 1; }
+            if (show && c.Shown != text)
+            {
+                byte[] bytes = Encoding.UTF8.GetBytes(text + "\0");
+                if (_buffer == 0) _buffer = Marshal.AllocHGlobal(512);
+                Marshal.Copy(bytes, 0, _buffer, bytes.Length);
+                _setText(n, (byte*)_buffer);
+                c.Shown = text;
+            }
         }
     }
 
