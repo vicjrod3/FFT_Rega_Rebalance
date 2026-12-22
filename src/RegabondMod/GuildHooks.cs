@@ -33,6 +33,10 @@ internal sealed unsafe class GuildHooks
     // The game's "total JP a job level needs" (0x2CC008: job slot, level), read from its job-level table.
     private const string ThresholdSig = "48 89 5C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 33 F6 48 63 FA 8B D9 48 85 C0 75 22 48 8B 0D ?? ?? ??";
     private Careers? _careers;
+    // The Guild menu's gil check (0x2EDEB5: GetVar(0x2C) compared with one stored price). Read-only, logged at each hire
+    // to learn whether it holds the selected recruit's price (research/guild_afford.md).
+    private const string GateSig = "B9 2C 00 00 00 E8 ?? ?? ?? ?? 3B 05 ?? ?? ?? ?? 7D 41 BE 03 00 00 00 B9 11 B8 00 00";
+    private int* _gate;
 
     // 2.9.1: the hire fee scales with the recruit's level: vanilla 1,000 + gear, plus FeePerLevel per level above 1.
     // The fee routine 0x2EEC2C has only the two hire callers; the Guild's fee board is rewritten to match (UiTextProbe).
@@ -57,7 +61,8 @@ internal sealed unsafe class GuildHooks
         try
         {
             int fee = Scaled(index, vanilla);
-            if (fee != vanilla) BattleLog.Write($"guild: hire fee {fee} (vanilla {vanilla}, level {_candidates[index * CandidateSize + RLevel]})");
+            BattleLog.Write($"guild: hire fee {fee} (vanilla {vanilla}, level {_candidates[index * CandidateSize + RLevel]})" +
+                            (_gate != null ? $"; menu gil check value {*_gate}" : ""));
             return fee;
         }
         catch { return vanilla; }
@@ -123,6 +128,8 @@ internal sealed unsafe class GuildHooks
                 log($"Guild fee: +{FeePerLevel} gil per recruit level above 1 (fee board matched).", false);
             }
             else log("Guild fee routine not found - fee stays vanilla.", true);
+            nint gate = exe.Find(GateSig);
+            if (gate != 0) _gate = (int*)(gate + 16 + *(int*)(gate + 12));
             nint th = exe.Find(ThresholdSig);
             if (th != 0)
             {
