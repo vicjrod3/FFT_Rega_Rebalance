@@ -118,6 +118,7 @@ internal sealed unsafe class ReactionHooks
         nint roll = exe.Find(RollSig), hit = exe.Find(HitSig), hitMp = exe.Find(HitMpSig), damage = exe.Find(DamageSig),
              critical = exe.Find(CriticalSig), shield = exe.Find(ShieldSig), step = exe.Find(StepSig), fs = exe.Find(FirstStrikeSig);
         var h = new ReactionHooks();
+        _log = log;
         if (roll != 0 && hit != 0 && hitMp != 0 && damage != 0 && critical != 0 && shield != 0
             && exe.ByteAt(damage + 6) == 0x4C && exe.ByteAt(damage + 8) == 0x1D && exe.ByteAt(critical + 6) == 0x48 && exe.ByteAt(critical + 8) == 0x05)
         {
@@ -152,13 +153,30 @@ internal sealed unsafe class ReactionHooks
     private int OnRoll(int max, int chance)
     {
         int id = _rollId;
-        if (id == 0 || max != 100) return _roll!.OriginalFunction(max, chance);
-        bool low = Defensive.Contains(id);
-        int use = Chance(id, chance);
+        if (id == 0 || max != 100 || _off) return _roll!.OriginalFunction(max, chance);
+        int use;
+        try { use = Chance(id, chance); }
+        catch (Exception e) { Off("roll", e); return _roll!.OriginalFunction(max, chance); }
         int r = _roll!.OriginalFunction(max, use);
-        if (BattleLog.On)
-            BattleLog.Write($"reaction: {Name(id)} roll on {BattleLog.Unit(*_defender)}: chance {use}% ({(low ? "low" : "high")} Brave{(Capped.Contains(id) ? $", max {CapPercent}%" : "")}) - {(r == 0 ? "triggers" : "no")}");
+        try
+        {
+            if (BattleLog.On)
+                BattleLog.Write($"reaction: {Name(id)} roll on {BattleLog.Unit(*_defender)}: chance {use}% ({(Defensive.Contains(id) ? "low" : "high")} Brave{(Capped.Contains(id) ? $", max {CapPercent}%" : "")}) - {(r == 0 ? "triggers" : "no")}");
+        }
+        catch { }
         return r;
+    }
+
+    // 2.9.19: an error in a reaction hook turns the Regabond reaction changes off for the session (vanilla behaviour
+    // from then on) instead of crashing the game.
+    private static bool _off;
+    private static Action<string, bool>? _log;
+    private static void Off(string where, Exception e)
+    {
+        if (_off) return;
+        _off = true;
+        _log?.Invoke($"reactions: error in {where} ({e.GetType().Name}: {e.Message}) - reaction changes off until restart.", true);
+        BattleLog.Write($"reactions: error in {where} - changes off");
     }
 
     public static int Chance(int id, int brave)
@@ -171,6 +189,7 @@ internal sealed unsafe class ReactionHooks
     // which is moved to match the capped chance.
     private void OnEvade()
     {
+        if (_off) { _evade!.OriginalFunction(); return; }
         byte* u = *_defender, slot = *_slot;
         _rollId = u == null ? 0 : (u[0x97] & 4) != 0 ? 0x1C3 : (u[0x97] & 2) != 0 ? 0x1C4 : 0;
         ushort old = slot == null ? (ushort)0 : *(ushort*)(slot + 0x2C);
@@ -179,7 +198,7 @@ internal sealed unsafe class ReactionHooks
         {
             int id = _rollId; _rollId = 0;
             slot = *_slot;
-            if (id != 0 && u != null && slot != null && Capped.Contains(id))
+            if (!_off && id != 0 && u != null && slot != null && Capped.Contains(id))
             {
                 int brave = u[0x2B];
                 ushort shown = *(ushort*)(slot + 0x2C);
@@ -194,9 +213,15 @@ internal sealed unsafe class ReactionHooks
     /// each later one the unit has, until one triggers.</summary>
     private void Run(Entry[] list, ushort first)
     {
-        int start = Array.FindIndex(list, e => e.Id == first);
+        int start = _off ? -1 : Array.FindIndex(list, e => e.Id == first);
         byte* u = *_defender, slot = *_slot;
         if (start < 0 || u == null || slot == null) { Call(new Entry(0, 0, first, list == OnHit ? Kind.Hit : Kind.Damage, 0x10), first); return; }
+        try { RunFrom(list, start, u, slot); }
+        catch (Exception ex) { Off("fall-through", ex); }
+    }
+
+    private void RunFrom(Entry[] list, int start, byte* u, byte* slot)
+    {
         ushort before = *(ushort*)(slot + 0x10);
         int tried = 0;
         for (int i = start; i < list.Length; i++)
@@ -205,7 +230,9 @@ internal sealed unsafe class ReactionHooks
             if ((u[e.Off] & e.Bit) == 0) continue;
             tried++;
             Call(e, e.Id);
-            ushort now = *(ushort*)(*_slot + 0x10);
+            byte* s2 = *_slot;
+            if (s2 == null) return;
+            ushort now = *(ushort*)(s2 + 0x10);
             if (now != before)
             {
                 if (tried > 1 && BattleLog.On) BattleLog.Write($"reaction: {Name(e.Id)} triggered after {tried - 1} earlier reaction(s) didn't (vanilla would have stopped)");
@@ -237,7 +264,7 @@ internal sealed unsafe class ReactionHooks
     private void OnShield()
     {
         byte* u = *_defender;
-        if (u == null) { _shield!.OriginalFunction(); return; }
+        if (u == null || _off) { _shield!.OriginalFunction(); return; }
         byte b96 = u[0x96], b97 = u[0x97];
         try
         {
@@ -251,7 +278,7 @@ internal sealed unsafe class ReactionHooks
                 _rollId = id;
                 _shield!.OriginalFunction();
                 slot = *_slot;
-                if (slot != null && *(ushort*)(slot + 0x10) != before) break; // it triggered
+                if (slot == null || *(ushort*)(slot + 0x10) != before) break; // it triggered (or no slot: stop)
                 if (!first && BattleLog.On) BattleLog.Write($"reaction: {BattleLog.Unit(u)} tried 0x{id:X} after the first shield reaction didn't trigger");
                 first = false;
                 u[off] &= (byte)~bit; // hide it so the next call reaches the next one
@@ -272,16 +299,28 @@ internal sealed unsafe class ReactionHooks
             return -1;
         }
         int r = _fs!.OriginalFunction(unit, result);
-        byte* a = Unit(unit);
-        if (r != -1 && a != null)
+        if (_off) return r;
+        try
         {
-            _fsAttacker = unit; _fsX = a[0x4F]; _fsY = a[0x50]; _fsZ = a[0x51] >> 7;
-            if (BattleLog.On) BattleLog.Write($"first strike: unit {r} strikes first against {BattleLog.Unit(a)}");
+            byte* a = Unit(unit);
+            if (r != -1 && a != null)
+            {
+                _fsAttacker = unit; _fsX = a[0x4F]; _fsY = a[0x50]; _fsZ = a[0x51] >> 7;
+                if (BattleLog.On) BattleLog.Write($"first strike: unit {r} strikes first against {BattleLog.Unit(a)}");
+            }
         }
+        catch (Exception e) { Off("first strike", e); }
         return r;
     }
 
     private int OnStep(int unit)
+    {
+        if (_off) return _step!.OriginalFunction(unit);
+        try { StepCheck(unit); } catch (Exception e) { Off("first strike step", e); }
+        return _step!.OriginalFunction(unit);
+    }
+
+    private void StepCheck(int unit)
     {
         byte* a = Unit(unit);
         if (*_fsFlag != 0 && unit == _fsAttacker && a != null)
@@ -298,6 +337,5 @@ internal sealed unsafe class ReactionHooks
             }
             else if (BattleLog.On) BattleLog.Write($"first strike: {BattleLog.Unit(a)}'s action is cancelled ({why})");
         }
-        return _step!.OriginalFunction(unit);
     }
 }
