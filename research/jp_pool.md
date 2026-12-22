@@ -95,3 +95,8 @@ setting.
   job JP + pool, so the gap between what's shown and what can be bought is the pool.
 - The battle log lists every unit's pool when the pool turns on, and before each battle's first JP award, with one
   line per split and per purchase.
+
+## 2.8.4: seeing the pool
+- The learn screen's JP number is a UI callback (0x2B9384, registered at 0x2B9602 in slot 0x1876AE8). It returns the
+  selected unit's JP in the job being learned (slot set at 0x2B92A0 when a job tile is confirmed). Hooked to return job
+  JP + pool. The job grid's callback (0x2B8FA8) is not hooked, so the grid shows raw job JP and the difference is the pool.
