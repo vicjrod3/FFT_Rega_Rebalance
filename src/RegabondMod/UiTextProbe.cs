@@ -77,6 +77,17 @@ internal static unsafe class UiTextProbe
         if (_locateDue == DateTime.MaxValue) _locateDue = DateTime.Now.AddSeconds(0.4);
     }
 
+    // 2.8.19: Guild price probe (read-only). The Guild's recruit list draws its own price, not from the routine that
+    // charges the fee; a dump of the Guild screen's number texts shows which piece holds it.
+    private static DateTime _dumpDue = DateTime.MaxValue;
+    private static string _dumpScreen = "";
+    private static bool _digitsOnly;
+    public static void RequestDump(string screen)
+    {
+        if (_off || _registry == null || _dumps >= MaxDumps || _dumpDue != DateTime.MaxValue) return;
+        _dumpScreen = screen; _dumpDue = DateTime.Now.AddSeconds(1.5);
+    }
+
     private static void OnFrame(nint manager, nint pad)
     {
         _frameHook!.OriginalFunction(manager, pad);
@@ -84,6 +95,7 @@ internal static unsafe class UiTextProbe
         try
         {
             if (DateTime.Now >= _locateDue) { _locateDue = DateTime.MaxValue; Locate(); LocateValues(); }
+            if (DateTime.Now >= _dumpDue) { _dumpDue = DateTime.MaxValue; _digitsOnly = true; Dump(_dumpScreen); }
             if (_helpNode != null) PoolLine();
             if (_copies.Count > 0) ValueLines();
         }
@@ -222,7 +234,7 @@ internal static unsafe class UiTextProbe
                 var num = texts.FirstOrDefault(t => t.path.StartsWith(prefix + "/GroupJobEXP/", StringComparison.Ordinal) && t.path.Contains("/Group04/NumLvUp=") && t.path.EndsWith("/TextNum"));
                 if (num.node != 0 && _ancestors.ContainsKey(num.node))
                 {
-                    int vx = AbsX(num.node) - AbsX(n) + x;
+                    int vx = AbsX(num.node) - AbsX(n) + x + CardValueNudge; // 2.8.17 screenshot: about 7 px short of 275's right edge
                     Dup(ui, (byte*)num.node, parent, label, vx, 0, new Copy { Kind = 'V', Original = num.node, Measure = num.node, BaseX = vx, DigitW = CardDigitW });
                 }
                 made++;
@@ -255,7 +267,8 @@ internal static unsafe class UiTextProbe
 
     // The job grid header's GJP row: off until it is tested with a later feature batch (2.8.17 crashed there by
     // setting text on a copied reference node; 2.8.18 fixes that, but the row also never showed).
-    private const bool HeaderGjp = false;
+    private const bool HeaderGjp = true; // 2.9.0: back on for the bundled test (2.8.18 fixes)
+    private const int CardValueNudge = 6;
     private const int LabelShift = 10, CardDigitW = 17, HeaderDigitW = 13;
 
     private static bool IsImage(byte* n) { int t = *(int*)(n + NodeType); return t == 2 || t == 4; }
@@ -606,7 +619,7 @@ internal static unsafe class UiTextProbe
             _shownWidgets++;
             string name = Str(*(byte**)(wd + WidgetName));
             if (names.Length < 1500) names.Append(name).Append(' ');
-            if (lines - _uiStart < 60) Walk(wd + WidgetRoot, name, 0, sb, ref lines);
+            if (lines - _uiStart < (_digitsOnly ? 200 : 60)) Walk(wd + WidgetRoot, name, 0, sb, ref lines);
         }
         sb.Append($"  shown widgets: {names}\n");
         return true;
@@ -618,13 +631,14 @@ internal static unsafe class UiTextProbe
         int guard = 0;
         for (byte* n = *(byte**)(layer + LayerFirst); n != null && guard++ < 256 && Readable((nint)n, 0x140); n = *(byte**)(n + NodeNext))
         {
-            if (lines >= MaxLines || lines - _uiStart >= 80) return;
+            if (lines >= MaxLines || lines - _uiStart >= (_digitsOnly ? 200 : 80)) return;
             if (n[NodeVisible] == 0) continue;
             int type = *(int*)(n + NodeType);
             string here = path + "/" + Str(*(byte**)(n + NodeName));
             if (type == TextNode)
             {
                 if (*(ulong*)(n + TextSize) == 0) continue;
+                if (_digitsOnly && !TextOf(n).Any(char.IsDigit)) continue;
                 lines++;
                 sb.Append($"  {here} vis {n[NodeVisible]} key {*(int*)(n + TextKey)} \"{TextOf(n)}\" 0x{(nint)n:X}\n");
             }
