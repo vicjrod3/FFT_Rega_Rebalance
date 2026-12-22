@@ -41,6 +41,11 @@ internal sealed unsafe class JpPool
     private const string GridJpSig = "48 83 EC 28 48 63 C1 4C 8D 05 ?? ?? ?? ?? 41 0F B7 8C 40 00 F8 75 03 E8 ?? ?? ?? ?? 48 63 C8 48 0F BF 05 ?? ?? ?? ?? 49 8B 84 C0 50 0F 80 01 0F B7 84 48 CA 00 00 00";
     [Function(CallingConventions.Microsoft)] public delegate int GridJpFn(int listIndex);
     private IHook<GridJpFn>? _gridHook; private GridJpFn? _gridFn;
+    // The learn screen's ability rows (new UI): RowFn(row, list, index, flag) fills a row with the ability's cost (+0x9C)
+    // and the selected unit's JP in that job (+0xA0), which decide whether it can be bought. Run with GJP added (2.8.13).
+    private const string RowSig = "48 89 5C 24 10 48 89 74 24 18 55 57 41 55 41 56 41 57 48 8D 6C 24 E0 48 81 EC 20 01 00 00 41 8B D8 4C 8B F2 48 8B F1 33 D2 41";
+    [Function(CallingConventions.Microsoft)] public delegate nint RowFn(nint row, nint list, nint index, nint flag);
+    private IHook<RowFn>? _rowHook; private RowFn? _rowFn;
     private const string PurchaseSig = "48 89 5C 24 08 57 48 83 EC 20 44 0F B7 C1 0F B7 FA 8B D9 E8 ?? ?? ?? ?? 8B CB E8 ?? ?? ?? ?? 0F B7 CF 44 0F B7 C8 E8 ?? ?? ?? ??";
     private const string CostSig = "40 53 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 8B D9 48 85 C0 75 20 48 8B 0D ?? ?? ?? ?? 48 85 C9 74 56";
     private const string List1Sig = "48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 48 89 78 20 41 55 41 56 41 57 48 83 EC 30 33 F6 4C 0F BF D1 4D 8B F9 41 8B D8 8D 6E 01 39 6C 24 70";
@@ -81,15 +86,18 @@ internal sealed unsafe class JpPool
             _buyHook = hooks.CreateHook(_buyFn = OnPurchase, (long)buy).Activate();
             _list1Hook = hooks.CreateHook(_list1Fn = (a, b, c, d, e, f) => WithPool((short)a, () => _list1Hook!.OriginalFunction(a, b, c, d, e, f)), (long)l1).Activate();
             _list2Hook = hooks.CreateHook(_list2Fn = (a, b, c, d, e, f) => WithPool((short)b, () => _list2Hook!.OriginalFunction(a, b, c, d, e, f)), (long)l2).Activate();
+            nint rowFn = exe.Find(RowSig);
+            if (rowFn != 0) _rowHook = hooks.CreateHook(_rowFn = (a, b, c, d) => WithPool(*_selected, () => _rowHook!.OriginalFunction(a, b, c, d), log: false), (long)rowFn).Activate();
+            else log("GJP: the learn screen's ability rows weren't found; GJP can't be spent there.", true);
             UiTextProbe.SelectedPool = () => { byte* m = Enabled() ? SelectedMenuUnit() : null; return m == null ? -1 : *(ushort*)(m + MenuJp + 2 * PoolSlot); };
             // 2.8.4/2.8.5 hooked two JP callbacks (0x2B8FA8 job grid, 0x2B9384 learn screen); the 2.8.5 test showed the
             // menus never call them (classic UI only?), so they're gone. The UI text probe is timed by the learn lists
             // and the purchase instead.
             // The job grid's JP numbers stay the job's own JP (Victor, 2026-12-21: the pool must be seen apart from it);
             // only the learn lists count job JP + pool when they decide what can be bought.
-            log($"JP pool: {PoolPercent}% of battle JP goes to a pool any job can spend (JP slot 22); turns on once a loaded save checks out.", false);
+            log($"GJP: {PoolPercent}% of battle JP goes to a pool any job can spend (JP slot 22); turns on once a loaded save checks out.", false);
         }
-        catch (Exception e) { log($"JP pool off ({e.Message}).", true); }
+        catch (Exception e) { log($"GJP off ({e.Message}).", true); }
     }
 
     /// <summary>Checked on every use, so each loaded save is judged on its own: the pool is on unless the save
@@ -207,8 +215,8 @@ internal sealed unsafe class JpPool
                     int take = Math.Min(cost - *jp, (int)*pool);
                     *pool -= (ushort)take;
                     *jp += (ushort)take;
-                    _log($"JP pool: {take} JP from the pool for ability {ability & 0xFFFF} (pool left {*pool}).", false);
-                    BattleLog.Write($"jp pool: ability {ability & 0xFFFF} cost {cost}, {take} from the pool, pool left {*pool}");
+                    _log($"GJP: {take} JP from the pool for ability {ability & 0xFFFF} (GJP left {*pool}).", false);
+                    BattleLog.Write($"gjp: ability {ability & 0xFFFF} cost {cost}, {take} from GJP, GJP left {*pool}");
                 }
             }
         }
@@ -218,7 +226,7 @@ internal sealed unsafe class JpPool
 
     /// <summary>Runs a learn-list builder with the pool added to every job's JP of that menu unit, then puts the
     /// exact values back (the builders only read JP to grey out what can't be afforded).</summary>
-    private nint WithPool(short unitIndex, Func<nint> original)
+    private nint WithPool(short unitIndex, Func<nint> original, bool log = true)
     {
         byte* m = null;
         Span<ushort> added = stackalloc ushort[PoolSlot];
@@ -228,8 +236,8 @@ internal sealed unsafe class JpPool
             if (m != null)
             {
                 int pool = *(ushort*)(m + MenuJp + 2 * PoolSlot);
-                UiTextProbe.Request("learn list"); // 2.8.8: only arms the probe; it reads 2.5 s later on a frame tick
-                if ((unitIndex, pool) != _lastList)
+                if (log) UiTextProbe.Request("learn list"); // finds the help line 0.4 s later, on a frame tick
+                if (log && (unitIndex, pool) != _lastList)
                 {
                     _lastList = (unitIndex, pool);
                     BattleLog.Write($"jp learn list: menu unit {unitIndex}, pool {pool}");

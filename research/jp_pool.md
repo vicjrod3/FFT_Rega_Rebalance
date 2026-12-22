@@ -100,3 +100,8 @@ setting.
 - The learn screen's JP number is a UI callback (0x2B9384, registered at 0x2B9602 in slot 0x1876AE8). It returns the
   selected unit's JP in the job being learned (slot set at 0x2B92A0 when a job tile is confirmed). Hooked to return job
   JP + pool. The job grid's callback (0x2B8FA8) is not hooked, so the grid shows raw job JP and the difference is the pool.
+
+## 2.8.13: GJP and the new UI's learn rows
+- Victor named the pool **GJP** (General JP).
+- The new UI's learn screen fills each ability row with RowFn 0x367AA0 (row, list, index, flag): the cost (0x2CC0AC) goes to row +0x9C and the selected unit's job JP to +0xA0. The old list builders 0x2867BC/0x28A474 aren't used for greying there.
+- 2.8.13 runs RowFn with GJP temporarily added to the selected unit's JP, like the old builders. The purchase (0x2B9AD0, which the new UI does call) draws the shortfall from GJP.
