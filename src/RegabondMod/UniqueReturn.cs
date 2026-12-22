@@ -10,12 +10,25 @@ namespace FFT.Regabonds.Rebalance;
 ///   - its Brave and Faith are the unique's; gear is removed; level and JP follow the party like any recruit;
 ///   - its fee is <see cref="FeeMultiplier"/>× the scaled fee.
 /// The unique's own sprite and name can't come along: for story units the sprite follows the character id, which is
-/// exactly what would let story events fire (research/guild_uniques.md). Hired ids go to Fallen/returned.txt and
-/// aren't offered again; ids alive in the current roster are skipped (an older save).
+/// exactly what would let story events fire (research/guild_uniques.md). The name does: each return is named with
+/// its generation (Victor, 2026-12-22): "Mustadio II", then "Mustadio III" if that copy falls too.
+/// Fallen/returned.txt keeps "hired id gen name" and "fallen id gen" lines: a unique is offered again only when its
+/// latest copy has fallen. Ids alive in the current roster are skipped (an older save).
+/// The name field (record +0xDC, unit +0x14C, 0x40 bytes, from the game's unit-to-roster copy 0x274EB8) is written in
+/// the encoding the generic candidate's own name uses (UTF-16 or UTF-8, detected); if it isn't recognized, the
+/// name is left alone and the log says so.
 /// </summary>
 internal static unsafe class UniqueReturn
 {
-    public const int OfferOneIn = 3, FeeMultiplier = 3;
+    public const int OfferOneIn = 3, FeeMultiplier = 3, MaxNameChars = 15;
+    private const int RName = 0xDC, UName = 0x14C, NameBytes = 0x40;
+    private static readonly Dictionary<int, string> BaseName = new()
+    {
+        [13] = "Orlandeau", [15] = "Reis", [18] = "Marach", [26] = "Marach", [22] = "Mustadio", [34] = "Mustadio",
+        [25] = "Rapha", [41] = "Rapha", [30] = "Agrias", [52] = "Agrias", [31] = "Beowulf", [42] = "Meliadoul",
+        [47] = "Meliadoul", [50] = "Cloud",
+    };
+    public static int ReturningGen = 0; public static string? ReturningName;
     private const int RId = 0x00, RSlot = 0x01, RJob = 0x02, RGender = 0x04, REquip = 0x0E, RBrave = 0x1E, RFaith = 0x1F;
     private static readonly HashSet<int> Never = new() { 1, 2, 3, 4, 5, 6, 12, 17, 20, 23, 44, 48, 72 };
 
@@ -49,9 +62,7 @@ internal static unsafe class UniqueReturn
         ReturningIndex = ReturningId = -1;
         string file = Path.Combine(Dir, "uniques.jsonl");
         if (FallenHooks.Dir == null || !File.Exists(file) || rng.Next(OfferOneIn) != 0) return null;
-        var returned = new HashSet<int>();
-        string rf = Path.Combine(Dir, "returned.txt");
-        if (File.Exists(rf)) foreach (string l in File.ReadAllLines(rf)) if (int.TryParse(l.Trim(), out int v)) returned.Add(v);
+        var (hired, fell) = History();
         var alive = new HashSet<int>();
         for (int i = 0; i < rosterCount; i++) { byte* r = roster + i * rosterSize; if (r[RSlot] != 0xFF) alive.Add(r[RId]); }
         var latest = new Dictionary<int, byte[]>();
@@ -64,10 +75,94 @@ internal static unsafe class UniqueReturn
             if (hex.Length < 0x40 * 2) continue;
             latest[id] = Convert.FromHexString(hex);
         }
-        var ok = latest.Where(kv => !Never.Contains(kv.Key) && !returned.Contains(kv.Key) && !alive.Contains(kv.Key) && JobFor(kv.Value[RJob]) >= 0).ToList();
+        // Offered when no copy is out there: never hired back, or its latest copy fell too.
+        bool Free(int id) => !hired.TryGetValue(id, out int g) || (fell.TryGetValue(id, out int f) && f >= g);
+        var ok = latest.Where(kv => !Never.Contains(kv.Key) && Free(kv.Key) && !alive.Contains(kv.Key) && JobFor(kv.Value[RJob]) >= 0).ToList();
         if (ok.Count == 0) return null;
         var pick = ok[rng.Next(ok.Count)];
         return (pick.Key, pick.Value);
+    }
+
+    private static (Dictionary<int, int> hired, Dictionary<int, int> fell) History()
+    {
+        var hired = new Dictionary<int, int>(); var fell = new Dictionary<int, int>();
+        string rf = Path.Combine(Dir, "returned.txt");
+        if (!File.Exists(rf)) return (hired, fell);
+        foreach (string l in File.ReadAllLines(rf))
+        {
+            string[] t = l.Split(' ', 4, StringSplitOptions.RemoveEmptyEntries);
+            if (t.Length < 3 || !int.TryParse(t[1], out int id) || !int.TryParse(t[2], out int g)) continue;
+            var d = t[0] == "hired" ? hired : t[0] == "fallen" ? fell : null;
+            if (d != null) d[id] = Math.Max(d.TryGetValue(id, out int o) ? o : 0, g);
+        }
+        return (hired, fell);
+    }
+
+    private static string Roman(int n)
+    {
+        string[] r = { "", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X" };
+        return n <= 10 ? r[n] : n.ToString();
+    }
+
+    /// <summary>Reads a name field: (text, utf16) or null when it doesn't look like a name.</summary>
+    private static (string text, bool utf16)? ReadName(byte* p)
+    {
+        if (p[0] < 0x20) return null;
+        if (p[1] == 0)
+        {
+            var sb = new System.Text.StringBuilder();
+            for (int i = 0; i + 1 < NameBytes; i += 2) { char c = (char)(p[i] | p[i + 1] << 8); if (c == 0) break; if (c < 0x20) return null; sb.Append(c); }
+            return (sb.ToString(), true);
+        }
+        int n = 0; while (n < NameBytes && p[n] != 0) n++;
+        if (n == NameBytes) return null;
+        try { return (System.Text.Encoding.UTF8.GetString(p, n), false); } catch { return null; }
+    }
+
+    private static bool WriteName(byte* p, string name, bool utf16)
+    {
+        byte[] b = utf16 ? System.Text.Encoding.Unicode.GetBytes(name) : System.Text.Encoding.UTF8.GetBytes(name);
+        if (b.Length + (utf16 ? 2 : 1) > NameBytes) return false;
+        for (int i = 0; i < NameBytes; i++) p[i] = i < b.Length ? b[i] : (byte)0;
+        return true;
+    }
+
+    /// <summary>Names candidate rec for its generation. Returns the name used, or null when left alone.</summary>
+    private static string? Name(byte* rec, int id, out string why)
+    {
+        var (hired, _) = History();
+        ReturningGen = (hired.TryGetValue(id, out int g) ? g : 1) + 1;
+        why = "";
+        if (!BaseName.TryGetValue(id, out string? bn)) { why = "no base name for this id"; return null; }
+        var cur = ReadName(rec + RName);
+        if (cur == null) { why = "candidate name field not recognized"; return null; }
+        string suffix = " " + Roman(ReturningGen);
+        string name = (bn.Length + suffix.Length > MaxNameChars ? bn[..(MaxNameChars - suffix.Length)] : bn) + suffix;
+        if (!WriteName(rec + RName, name, cur.Value.utf16)) { why = "name too long for the field"; return null; }
+        return name;
+    }
+
+    /// <summary>Called when a generic party member falls: if it's a returned copy (by its name), the next return is free.</summary>
+    public static void CopyFell(byte* unit)
+    {
+        try
+        {
+            var n = ReadName(unit + UName);
+            if (n == null || FallenHooks.Dir == null) return;
+            string rf = Path.Combine(Dir, "returned.txt");
+            if (!File.Exists(rf)) return;
+            foreach (string l in File.ReadAllLines(rf))
+            {
+                string[] t = l.Split(' ', 4, StringSplitOptions.RemoveEmptyEntries);
+                if (t.Length == 4 && t[0] == "hired" && t[3] == n.Value.text)
+                {
+                    File.AppendAllText(rf, $"fallen {t[1]} {t[2]}" + Environment.NewLine);
+                    BattleLog.Write($"fallen unique copy: {t[3]} fell; the next return is generation {int.Parse(t[2]) + 1}");
+                    return;
+                }
+            }
+        }
+        catch { }
     }
 
     /// <summary>Turns candidate rec into the returning copy (before the career runs). Returns the target job index.</summary>
@@ -76,6 +171,8 @@ internal static unsafe class UniqueReturn
         rec[RBrave] = u[RBrave]; rec[RFaith] = u[RFaith];
         for (int s = 0; s < 7; s++) *(ushort*)(rec + REquip + 2 * s) = 0;
         ReturningIndex = index; ReturningId = id;
+        ReturningName = Name(rec, id, out string why);
+        BattleLog.Write(ReturningName != null ? $"guild: returning unique 0x{id:X2} named {ReturningName}" : $"guild: returning unique 0x{id:X2} keeps its generic name ({why})");
         return JobFor(u[RJob]);
     }
 
@@ -85,8 +182,8 @@ internal static unsafe class UniqueReturn
     public static void Hired(int index)
     {
         if (index != ReturningIndex || ReturningId < 0) return;
-        try { Directory.CreateDirectory(Dir); File.AppendAllText(Path.Combine(Dir, "returned.txt"), ReturningId + Environment.NewLine); } catch { }
-        BattleLog.Write($"guild: returning unique 0x{ReturningId:X2} hired");
+        try { Directory.CreateDirectory(Dir); File.AppendAllText(Path.Combine(Dir, "returned.txt"), $"hired {ReturningId} {ReturningGen} {ReturningName ?? "?"}" + Environment.NewLine); } catch { }
+        BattleLog.Write($"guild: returning unique 0x{ReturningId:X2} hired ({ReturningName ?? "generic name"}, generation {ReturningGen})");
         ReturningIndex = ReturningId = -1;
     }
 }

@@ -1,6 +1,6 @@
 # Handoff (2026-12-22, overnight)
 
-**Installed: 2.9.15** (check ModVersion in C:\Reloaded-II\Mods\FFT.Regabonds.Rebalance\ModConfig.json).
+**Installed: 2.9.16** (check ModVersion in C:\Reloaded-II\Mods\FFT.Regabonds.Rebalance\ModConfig.json).
 
 ## Untested in game (2.9.6 to 2.9.11): one session
 1. Knight with Parry + Counter: both can trigger, one per hit (fall-through). The battle log `parry:` and `reaction:` lines show the rolls.
@@ -19,6 +19,10 @@
     few times (1 in 3 lists offers one). Check that the candidate shows, has the unique's Brave/Faith, a matching
     generic job (Holy Knight -> Knight, Machinist -> Archer, ...), no gear, a 3x fee, and can be hired. Also hire a
     different recruit first and check the 3x fee stays on the right one (the list may shift). Log: `returning unique`.
+    2.9.16: the copy is named for its generation ("Mustadio II"; "Mustadio III" if that copy falls too). The name
+    field's location and encoding are a best guess (record +0xDC, detected UTF-16/UTF-8): check the name shows in
+    the Guild list and after hiring. If the log says "keeps its generic name", the field wasn't recognized.
+    A unique is offered again only after its latest copy has fallen.
 9. Performer: Bard and Dancer both show as "Performer" with songs and dances, unlocked by Orator 3 + Geomancer 3.
 
 ## Done overnight (research, pushed)
