@@ -203,7 +203,7 @@ internal static unsafe class UiTextProbe
         {
             if (DateTime.Now >= _locateDue) { _locateDue = DateTime.MaxValue; Locate(); LocateValues(); }
             if (DateTime.Now >= _dumpDue) { _dumpDue = DateTime.MaxValue; _digitsOnly = true; Dump(_dumpScreen); }
-            if (DateTime.Now >= _guildDue) { _guildDue = DateTime.MaxValue; LocateGuild(); }
+            if (DateTime.Now >= _guildDue) { _guildDue = DateTime.MaxValue; LocateGuild(); LocateValues(); RequestDump("guild, recruit highlighted"); }
             if (_feeNode != null) GuildLines();
             if (_helpNode != null) PoolLine();
             if (_copies.Count > 0) ValueLines();
@@ -279,7 +279,8 @@ internal static unsafe class UiTextProbe
     private static delegate* unmanaged<byte*, byte*, byte*, void> _insertAfter;
     private const int NodeParent = 0x18, NodeX = 0x38, NodeY = 0x3C, NodeW = 0x40, NodeH = 0x44, NodeOpacity = 0x6C, NodeDirty = 0x95;
     private const int CardGjpX = 290, HeaderRow = 34;
-    private sealed class Copy { public nint Node, Parent, Original, Measure; public bool Header; public char Kind; public int BaseX, DigitW; public string Shown = ""; }
+    private sealed class Copy { public nint Node, Parent, Original, Measure, Owner; public bool Header, Panel; public char Kind; public int BaseX, DigitW; public string Shown = ""; }
+    private static bool _makingPanel; private static nint _makingOwner;
     private static readonly Dictionary<nint, (nint node, int x)> _cardValueX = new();
     private static readonly List<Copy> _copies = new();
     private static readonly List<nint> _cardTitles = new();
@@ -320,6 +321,11 @@ internal static unsafe class UiTextProbe
         {
             bool card = path.EndsWith("/GroupJp/TitleJp") && *(int*)((byte*)n + TextKey) == 1034;
             bool header = path.Contains("Status/") && path.Contains("UnitInfoLeft=UnitInfoLeft/LayerAll/") && path.EndsWith("/TextJobJp");
+            // 2.9.2: the unit panel beside the Guild's recruit list (and other unit lists): its own GJP row, shown while
+            // its JP number shows.
+            bool panel = !header && path.StartsWith("Widget/LayerUnitInfoLeft/", StringComparison.Ordinal) && path.Contains("UnitInfoLeft=UnitInfoLeft/LayerAll/") && path.EndsWith("/TextJobJp");
+            if (panel) header = true;
+            _makingPanel = panel; _makingOwner = n;
             if (header && !HeaderGjp) continue;
             if (!card && !header) continue;
             if (card) { _cardTitles.Add(n); _cardChains[n] = _ancestors.TryGetValue(n, out var ch) ? ch : Array.Empty<nint>(); }
@@ -400,6 +406,7 @@ internal static unsafe class UiTextProbe
         *(int*)(copy + NodeX) = x; *(int*)(copy + NodeY) = y;
         copy[NodeDirty] = 1;
         c.Node = (nint)copy; c.Parent = (nint)parent;
+        if (c.Header) { c.Panel = _makingPanel; c.Owner = _makingOwner; }
         _copies.Add(c);
         return copy;
     }
@@ -535,6 +542,12 @@ internal static unsafe class UiTextProbe
 
     private static string _headerState = "";
 
+    private static bool OwnerUiShown(nint owner)
+    {
+        if (!Readable(owner, 0x140) || *(int*)((byte*)owner + NodeType) != TextNode) return false;
+        return !_uiOf.TryGetValue(owner, out nint u) || (Readable(u, UiShown + 1) && ((byte*)u)[UiShown] != 0);
+    }
+
     /// <summary>A job card's "JP" title, every layer and reference node above it visible and not faded, and every
     /// component on the way shown.</summary>
     private static bool CardShowing(nint title)
@@ -636,7 +649,7 @@ internal static unsafe class UiTextProbe
         {
             if (!Alive(c)) { _copies.Remove(c); continue; }
             byte* n = (byte*)c.Node;
-            bool show = pool >= 0 && (!c.Header || (grid && !cardUp));
+            bool show = pool >= 0 && (c.Panel ? Showing((byte*)c.Owner) && OwnerUiShown(c.Owner) : !c.Header || (grid && !cardUp));
             string text = !show ? "" : c.Kind == 'L' ? "GJP" : c.Kind == 'V' ? pool.ToString() : "";
             if (n[NodeVisible] != (show ? 1 : 0)) { n[NodeVisible] = (byte)(show ? 1 : 0); n[NodeDirty] = 1; }
             if (show && c.Kind == 'V' && c.Measure != 0)

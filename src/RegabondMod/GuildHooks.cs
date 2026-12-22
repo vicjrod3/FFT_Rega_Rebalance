@@ -9,7 +9,7 @@ namespace FFT.Regabonds.Rebalance;
 /// research/guild_uniques.md.
 /// <para>The game rolls 15 candidates at level 1 when the Guild's list is made (0x2EFBE0). After it, each fresh
 /// candidate is raised to the average level of the party's five highest-level units: its stats grow level by level
-/// with the game's own rule (raw += raw / (job growth + level), the growth values from the game's job table) and its Squire JP gains <see cref="JpPerLevel"/> per level gained, unspent (no
+/// with the game's own rule (raw += raw / (job growth + level), the growth values from the game's job table) and its GJP (the split pool, slot 22) gains <see cref="JpPerLevel"/> per level gained (2.9.2; was Squire JP) (no
 /// abilities are learned). The menu unit is then rebuilt with the game's routine so the list shows the new level.</para>
 /// <para>The fee is left alone for now: the menu shows its own price, which isn't drawn from the routine that
 /// charges it, so a changed fee wouldn't match what the player sees.</para>
@@ -23,7 +23,7 @@ internal sealed unsafe class GuildHooks
     // Record (roster / candidate) offsets.
     private const int RSlot = 0x01, RFlags = 0x04, RExp = 0x1C, RLevel = 0x1D, RRaw = 0x20, RJp = 0x80;
     private const int JobSize = 0x31, JGrowth = 0x0E; // job table: growth then multiplier for HP, MP, Speed, PA, MA
-    private const int RJob = 0x02;
+    private const int RJob = 0x02, RTotalJp = 0xAE, GjpSlot = 22;
 
     [Function(CallingConventions.Microsoft)] public delegate void BuildFn();
     [Function(CallingConventions.Microsoft)] public delegate void MenuUnitFn(nint record, int index);
@@ -116,7 +116,7 @@ internal sealed unsafe class GuildHooks
                 log($"Guild fee: +{FeePerLevel} gil per recruit level above 1 (fee board matched).", false);
             }
             else log("Guild fee routine not found - fee stays vanilla.", true);
-            log($"Guild recruits join at the party's top-{TopUnits} average level, +{JpPerLevel} Squire JP per level (hook at 0x{build - exeBase:X}).", false);
+            log($"Guild recruits join at the party's top-{TopUnits} average level, +{JpPerLevel} GJP per level (hook at 0x{build - exeBase:X}).", false);
         }
         catch (Exception e) { log($"Guild recruit hook failed ({e.Message}) - recruits stay level 1.", true); }
     }
@@ -167,11 +167,13 @@ internal sealed unsafe class GuildHooks
                 }
                 rec[RLevel] = (byte)level;
                 rec[RExp] = 0;
-                if ((rec[RFlags] & 0xC0) != 0) // humans (monsters have no Squire JP)
+                if ((rec[RFlags] & 0xC0) != 0) // humans (monsters have no JP)
                 {
-                    ushort* jp = (ushort*)(rec + RJp);
+                    // 2.9.2 (Victor): the jobs keep vanilla's JP; the level bonus goes to GJP (slot 22, current and total).
                     int bonus = JpPerLevel * (level - 1) * (100 + _rng.Next(-JpSpreadPercent, JpSpreadPercent + 1)) / 100;
-                    *jp = (ushort)Math.Min(JpCap, *jp + bonus);
+                    ushort* gjp = (ushort*)(rec + RJp + 2 * GjpSlot), total = (ushort*)(rec + RTotalJp + 2 * GjpSlot);
+                    *gjp = (ushort)Math.Min(JpCap, *gjp + bonus);
+                    *total = (ushort)Math.Min(JpCap, *total + bonus);
                 }
                 _menuUnit!((nint)rec, i);
                 raised++;
