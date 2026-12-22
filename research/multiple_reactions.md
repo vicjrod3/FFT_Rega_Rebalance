@@ -36,3 +36,36 @@ lowest-id one triggers. He thought the Multiple Abilities mod fixes this.
   ZoC) shows whether the innate survives:
   - bit set: nothing to fix;
   - bit missing: (b), or (c) if Victor prefers simple.
+
+**Correction (Victor, 12:31 AM):** what Multiple Abilities fixes is movement-ability **stacking** (Manafont +
+Lifefont, Accrue EXP + Accrue JP all applying after a move), which its extra movement slots need. Not reactions.
+So Multiple Abilities = extra slots + movement stacking fix.
+
+# First Strike (research, 2026-12-22)
+
+Victor: First Strike should strike first, and the attacker should still act if it survives.
+
+- **Ids:** First Strike is ability 453 (0x1C5). The reaction flags are 32 bits at battle unit +0x94..+0x97, one per
+  reaction from 422 (0x1A6) to 453. First Strike is +0x97 bit 0x01, Parry +0x97 bit 0x40.
+- **The check:** 0x282BDC (called from the action state machine at 0x206615).
+  - It finds the unit the action targets (0x282754). That unit needs the First Strike bit and has to pass its rolls
+    (Brave via 0x278E68, a status check 0x278FA8).
+  - Then it saves the reactor's own action (0x14 bytes to 0x186AF88) and sets the reactor's action to 0x1C5.
+  - It sets the **First Strike flag 0x186AFF8 = 1** and returns the reactor's index. The caller then runs the First
+    Strike action.
+  - The flag is cleared at the start of the check, so it covers one action.
+- **The cancel:** the attacker's action step, function at 0x28198C (called from the state machine at 0x2064A1),
+  tests the flag at 0x2819D9.
+  - Flag set: result 6 and cleanup 0x2829FC (the action is dropped).
+  - Flag clear: the usual can-act check 0x2828E4, then the action goes ahead.
+  - Two other checks skip work while the flag is set: 0x2833C0, a reaction step, and 0x30CD22.
+- **Change idea:** a hook on 0x28198C that clears the flag when the attacker is alive and able (not KO, Stop,
+  Petrify, Sleep or Don't Act). The existing can-act check 0x2828E4 then handles the rest, and the action proceeds.
+- **Risks to test:**
+  1. First Strike triggering again on the resumed action, which could loop. Guard: allow one First Strike per
+     action, keyed on the acting unit and turn.
+  2. The target's other reactions (Counter) firing on the resumed attack: probably fine and wanted.
+  3. The attacker moved out of range or behind cover by knockback: the game's own checks should apply.
+  4. Range: ranged First Strike is vanilla-restricted already.
+- **Status:** not built. The loop and state risks need one careful build and an in-game check, with a log line on
+  each First Strike and resume.

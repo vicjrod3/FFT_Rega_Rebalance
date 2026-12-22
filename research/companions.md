@@ -31,3 +31,7 @@ Wield + Attack Boost: see item_review.md). Options: accept it and tune for it, o
 
 **Test (needs Victor's OK to tick it in Reloaded):** enable it below Regabond with Action 2, Support 2, Movement 1;
 launch, open the party menu and one battle, and send both mods' log lines. Its own log says which patches applied.
+
+
+**2026-12-22 (Victor):** Multiple Abilities also fixes movement-ability stacking (Manafont + Lifefont, Accrue EXP +
+Accrue JP all apply after a move), needed for its extra movement slots. It doesn't touch reactions.
