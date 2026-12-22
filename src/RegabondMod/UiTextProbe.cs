@@ -4,9 +4,11 @@ using System.Text;
 namespace FFT.Regabonds.Rebalance;
 
 /// <summary>
-/// Menu text research, step 1 (2.8.5, read-only). Lists every text piece of the UIs shown at that moment (node path,
-/// text, text key, visible) in the battle log, so a later build can put "JP Pool: N" on the right one. Called on the
-/// game thread from the job grid's and the learn screen's JP callbacks. Never writes to the game.
+/// Menu text research, step 1 (2.8.8, read-only, the safer probe). The 2.8.6 version read every UI from inside the menu
+/// build and crashed. This one: a request (learn list built, ability bought) only arms a timer; the read happens on
+/// the game thread at the per-frame input update, 2.5 s later, outside any build. It walks only shown widgets and
+/// visible nodes, checks every pointer, stops at 200 lines or 30 ms, runs once per screen and at most 3 times a
+/// session, and turns itself off on any error. Never writes to the game.
 ///
 /// The UI layout (registry -> agents -> UIs -> widgets -> layers of nodes; text nodes keep a std::string at +0xD8 and
 /// a text key at +0xF8) is from the FFT Multiplayer mod's source (MIT-0), Native/UiNodes.cs and UiProbe.cs.
@@ -21,7 +23,15 @@ internal static unsafe class UiTextProbe
     private const int LayerNode = 1, TextNode = 3, RefNode = 0xC;
     private const int NodeName = 0x08, NodeNext = 0x20, NodeType = 0x34, NodeVisible = 0x90, LayerFirst = 0xD0, RefCache = 0x130;
     private const int TextString = 0xD8, TextSize = 0xE8, TextCapacity = 0xF0, TextKey = 0xF8;
-    private const int MaxDumps = 6;
+    private const int MaxDumps = 3, MaxLines = 200, WidgetShown = 0x1A0;
+    // The action manager's per-frame input update (FFT Multiplayer's FrameHook.UpdateActionsSig; other mods chain it).
+    private const string UpdateActionsSig = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 40 33 ED 48 8B FA 48 8B D9 40 38 A9 9F 35 00 00";
+    [Reloaded.Hooks.Definitions.X64.Function(Reloaded.Hooks.Definitions.X64.CallingConventions.Microsoft)]
+    public delegate void UpdateActionsFn(nint manager, nint pad);
+    private static Reloaded.Hooks.Definitions.IHook<UpdateActionsFn>? _frameHook;
+    private static UpdateActionsFn? _frameFn;
+    private static string? _pending; private static DateTime _due; private static bool _off;
+    private static System.Diagnostics.Stopwatch _clock = new();
 
     [StructLayout(LayoutKind.Sequential)]
     private struct Mbi { public nint Base, AllocBase; public uint AllocProtect; public nint Size; public uint State, Protect, Type; }
@@ -29,24 +39,36 @@ internal static unsafe class UiTextProbe
 
     private static nint* _registry;
     private static int _dumps;
-    private static readonly Dictionary<string, DateTime> _last = new();
 
-    public static void Install(ExeImage exe, Action<string, bool> log)
+    public static void Install(ExeImage exe, Reloaded.Hooks.ReloadedII.Interfaces.IReloadedHooks hooks, Action<string, bool> log)
     {
-        nint a = exe.Find(SetBoardSig);
-        if (a == 0) { log("UI text probe: the UI registry wasn't found.", true); return; }
+        nint a = exe.Find(SetBoardSig), f = exe.Find(UpdateActionsSig);
+        if (a == 0 || f == 0) { log("UI text probe: the UI registry or the frame update wasn't found; probe off.", true); return; }
         _registry = (nint*)(a + 0x0A + 7 + *(int*)(a + 0x0A + 3));
-        log("UI text probe: on (read-only); lists the job and learn screens' text in the battle log.", false);
+        _frameHook = hooks.CreateHook(_frameFn = OnFrame, (long)f).Activate();
+        log("UI text probe: on (read-only, 2.5 s after the job/learn screens open, 3 reads at most).", false);
     }
 
-    /// <summary>Once per screen visit (10 s apart), at most 6 times a session.</summary>
-    public static void Dump(string screen)
+    /// <summary>From the learn-list/purchase hooks: only arms the timer (a read at most every ~10 s, 3 a session).</summary>
+    public static void Request(string screen)
     {
-        if (_registry == null || _dumps >= MaxDumps) return;
-        var now = DateTime.Now;
-        if (_last.TryGetValue(screen, out var t) && now - t < TimeSpan.FromSeconds(10)) { _last[screen] = now; return; }
-        _last[screen] = now;
+        if (_off || _registry == null || _dumps >= MaxDumps || _pending != null || DateTime.Now < _due.AddSeconds(8)) return;
+        _pending = screen; _due = DateTime.Now.AddSeconds(2.5);
+    }
+
+    private static void OnFrame(nint manager, nint pad)
+    {
+        _frameHook!.OriginalFunction(manager, pad);
+        if (_pending == null || _off || DateTime.Now < _due) return;
+        string screen = _pending; _pending = null;
+        try { Dump(screen); }
+        catch (Exception e) { _off = true; BattleLog.Write($"ui text: probe off ({e.Message})"); }
+    }
+
+    private static void Dump(string screen)
+    {
         _dumps++;
+        _clock.Restart();
         try
         {
             var sb = new StringBuilder();
@@ -70,19 +92,19 @@ internal static unsafe class UiTextProbe
             }
             BattleLog.Write(sb.ToString().TrimEnd());
         }
-        catch (Exception e) { BattleLog.Write($"ui text ({screen}): {e.Message}"); }
+        catch (Exception e) { _off = true; BattleLog.Write($"ui text ({screen}): {e.Message}; probe off"); }
     }
 
     private static bool TryUi(nint p, int agent, int field, HashSet<nint> seen, StringBuilder sb, ref int lines)
     {
         if (!IsUi(p)) return false;
-        if (!seen.Add(p) || ((byte*)p)[UiShown] == 0) return true;
+        if (!seen.Add(p) || ((byte*)p)[UiShown] == 0 || lines >= MaxLines || _clock.ElapsedMilliseconds > 30) return true;
         byte** b = *(byte***)(p + UiWidgets), e = *(byte***)(p + UiWidgetsEnd);
         sb.Append($" ui 0x{p:X} (agent +0x{agent * 8:X} field +0x{field * 8:X}), {e - b} widgets\n");
         for (byte** w = b; w < e && w - b < 64; w++)
         {
             byte* wd = *w;
-            if (wd == null || !Readable((nint)wd, 0x220)) continue;
+            if (wd == null || !Readable((nint)wd, 0x220) || wd[WidgetShown] == 0) continue;
             Walk(wd + WidgetRoot, Str(*(byte**)(wd + WidgetName)), 0, sb, ref lines);
         }
         return true;
@@ -90,10 +112,12 @@ internal static unsafe class UiTextProbe
 
     private static void Walk(byte* layer, string path, int depth, StringBuilder sb, ref int lines)
     {
-        if (depth > 10 || lines > 1500 || !Readable((nint)layer, LayerFirst + 8)) return;
+        if (depth > 10 || lines >= MaxLines || _clock.ElapsedMilliseconds > 30 || !Readable((nint)layer, LayerFirst + 8)) return;
         int guard = 0;
         for (byte* n = *(byte**)(layer + LayerFirst); n != null && guard++ < 256 && Readable((nint)n, 0x140); n = *(byte**)(n + NodeNext))
         {
+            if (lines >= MaxLines) return;
+            if (n[NodeVisible] == 0) continue;
             int type = *(int*)(n + NodeType);
             string here = path + "/" + Str(*(byte**)(n + NodeName));
             if (type == TextNode)
