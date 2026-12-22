@@ -66,6 +66,24 @@ Delete `enable.txt` to turn it off.
 
 ## To-do
 
+- **Remove all gender locks** (Victor, 2026-12-22; not started). Quick inventory from the tables, read-only (easy = table
+  only, code = a hook, art = no sprite exists):
+  - **Bard (male) / Dancer (female) jobs:** the job tables (JobData, JobNeedLevelData) have no gender field, so the lock
+    is in code (job unlock / job list). **Code**, plus **art**: there's no female Bard or male Dancer sprite set; the
+    fix would reuse the other gender's sheet or show the unit's normal sprite.
+  - **Female-only gear (Ribbon, perfumes, hair adornments):** every job lists Perfume and HairAdornment as equippable,
+    and the items have no gender flag (ItemData TypeFlags only say Headgear/Accessory/Rare). So the female-only rule
+    is a gender check in code. **Code.**
+  - **Opposite-sex abilities** (Charm-type Speechcraft, Plunder Heart; descriptions say "Only works on the opposite
+    sex"): **code** (a target check), plus a text update.
+  - **Songs and dances** follow the Bard/Dancer job lock.
+  - **Stats:** male/female raw stat ranges differ in the recruit roller (0x275310). The "equalized genders" option idea
+    is still open. **Code.**
+  - **Recruits:** the Guild roller caps at most 8 of each gender per list. **Code**, and harmless.
+  - **Careers (2.9.11):** they respect the locks the game enforces now, checked in one place
+    (GuildHooks.GenderAllows), so the check can go when the locks do.
+  - **Nothing here is table-only**, so I'm not proposing any table edit.
+
 - **Enhanced encounters** (Victor, 2026-12-22; not started). Battles with secondary objectives and dynamic loot
   tables based on the enemies fought.
 
