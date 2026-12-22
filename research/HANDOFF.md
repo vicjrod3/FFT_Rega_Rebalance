@@ -1,0 +1,24 @@
+# Handoff (2026-12-22, overnight)
+
+**Installed: 2.9.11** (check ModVersion in C:\Reloaded-II\Mods\FFT.Regabonds.Rebalance\ModConfig.json).
+
+## Untested in game (2.9.6 to 2.9.11): one session
+1. Knight with Parry + Counter: both can trigger, one per hit (fall-through). The battle log `parry:` and `reaction:` lines show the rolls.
+2. Two reactions on one unit (for example Vanish + Counter): low-Brave reactions favour low Brave.
+3. Monk First Strike: if the attacker survives and can act, its attack still goes ahead (log: "survived and still acts").
+4. Manafont + Lifefont together after moving (log `after move:`). The popup may show only one of them.
+5. Blade Grasp (Shirahadori) capped at 80% at 100 Brave; Dragonheart is now high Brave.
+6. Iaido / area preview: target an enemy, then Iaido, with the battle log on; the `hud layout` lines are for the preview build.
+7. Guild careers: recruit jobs, job levels, learned abilities, GJP left over (`guild: candidate` lines). Rare bulk-GJP finds are about 1 in 16.
+8. Guild fees and the GJP rows (from 2.9.5).
+9. Performer: Bard and Dancer both show as "Performer" with songs and dances, unlocked by Orator 3 + Geomancer 3.
+
+## Next steps
+- Area-damage preview build (after the HUD layout log).
+- A can't-afford check for the scaled Guild fee.
+- Fallen uniques returning through the Guild.
+- Career follow-up: pick the secondary skillset, reaction, support and movement (offsets confirmed, see recruit_careers.md).
+- Mana Shield / Cup of Life / Soulbind fall-through.
+- Full-game currency balance; enhanced encounters (secondary objectives, dynamic loot).
+- Remove the gender locks; free the Performer slot (one id, sprite by gender).
+- Final options pass. With Text: Vanilla, our job and skillset text is removed, so the names go back to Bard/Dancer.
