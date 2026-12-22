@@ -94,3 +94,29 @@
   Guild's). Next: rewrite that text piece and the fee together.
 - **Remembered:** FallenHooks.RememberUnique appends a fallen story character's roster record to
   Fallen/uniques.jsonl in the mod folder. Nothing reads it yet.
+
+## Story-safety list (2026-12-22, draft for Victor)
+
+Character ids are from the Mod Studio's SpriteSetNames.txt (sprite id = record +0 character id for story units;
+unverified for every one). One unit can have several ids by chapter.
+
+| Unit | Ids | Return? | Why |
+|---|---|---|---|
+| Ramza | 1-3 | Never | His death is a game over. |
+| Delita, Ovelia, Alma, Gaffgarion (guest) | 4-6, 12, 20/44/48, 17/23 | Never | Guests or story-only units. |
+| Mustadio | 22, 34 | After Chapter 3 | Goug and Bart scenes need him alive. |
+| Agrias | 30, 52 | After joining (Ch2 end) | No later story scene needs her that I know of; WotL birthday side event to check. |
+| Rapha, Marach | 25/41, 18/26 | After Chapter 4 Riovanes and Nelveska | Their family story runs into Chapter 4. |
+| Orlandeau, Meliadoul | 13, 42/47 | Yes | Join late; no later scene known. Meliadoul's join battle to check. |
+| Beowulf, Reis | 31, 15/72 | After the side quest ends | Reis's dragon form and the quest flags. |
+| Cloud | 50 | Yes, after his side quest | His join chain; check for later flags. |
+| Worker 8, Byblos, Luso, Balthier | to find | Probably yes | Side joins; ids not in the sprite list. |
+
+The question for Victor: safe version first (A), or both?
+- **A. Safest (proposal):** a returning unique comes back as a fresh copy that the game treats as a generic, with
+  the unique's job and sprite but a generic character id. No story flags can fire. It needs proof that a unique job
+  and sprite work on a generic id; Onion Knight and Dark Knight show unique-type jobs can be generic.
+- **B. True return:** keep the character id, only for the "Yes" rows after their story point (checked against story
+  progress). This keeps names and quotes, but needs each story flag found.
+
+Blocked on that choice before building. The candidate swap and the ×3 price at the hire are ready to build once it's made.
