@@ -66,6 +66,9 @@ Delete `enable.txt` to turn it off.
 
 ## To-do
 
+- **Enhanced encounters** (Victor, 2026-12-22; not started). Battles with secondary objectives and dynamic loot
+  tables based on the enemies fought.
+
 - **Full game currency balance** (Victor, 2026-12-22; not started). Gil coming in (battle rewards, treasure,
   poaching, selling) against gil going out (shop prices, recruit fees incl. the 2.9.1 level scaling, other costs).
 
