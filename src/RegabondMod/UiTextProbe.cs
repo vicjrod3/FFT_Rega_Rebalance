@@ -74,6 +74,7 @@ internal static unsafe class UiTextProbe
     public static void Request(string screen)
     {
         if (_off || _registry == null || _setText == null) return;
+        _guildMode = false; _titleNode = null;
         if (_locateDue == DateTime.MaxValue) _locateDue = DateTime.Now.AddSeconds(0.4);
     }
 
@@ -92,6 +93,7 @@ internal static unsafe class UiTextProbe
     public static void RequestGuild()
     {
         if (_off || _registry == null || _setText == null || GuildFee == null) return;
+        _guildMode = true; _guildTries = 0; _lastSel = int.MinValue;
         if (_guildDue == DateTime.MaxValue) _guildDue = DateTime.Now.AddSeconds(1.0);
     }
 
@@ -115,13 +117,56 @@ internal static unsafe class UiTextProbe
                     for (int g = 0; g < Fields; g++) Collect(*(nint*)(p + g * 8), seen, texts);
             }
         }
+        _bigToo = true;
+        seen = new HashSet<nint>(); // the first pass marked the big UIs as seen
+        try
+        {
+            for (int k = 0; k < AgentSlots && _clock.ElapsedMilliseconds < 250; k++)
+            {
+                nint ag = Readable(agents + k * 8, 8) ? *(nint*)(agents + k * 8) : 0;
+                if (ag == 0 || !Readable(ag, Fields * 8)) continue;
+                for (int f = 0; f < Fields; f++) { nint p = *(nint*)(ag + f * 8); if (IsUi(p) && (*(byte***)(p + UiWidgetsEnd) - *(byte***)(p + UiWidgets)) > 1000) Collect(p, seen, texts); }
+            }
+        }
+        finally { _bigToo = false; }
         _feeNode = _totalNode = null;
         foreach (var (n, path, _) in texts)
         {
+            if (_titleNode == null && TextOf((byte*)n).Contains("Fee:", StringComparison.Ordinal)) { _titleNode = (byte*)n; BattleLog.Write($"guild fee: title {path} \"{TextOf((byte*)n)}\""); }
             if (path.StartsWith("TextBoardReferralFee/", StringComparison.Ordinal) && path.EndsWith("/Title")) _feeNode = (byte*)n;
             if (path.StartsWith("TextBoardGillTotal/", StringComparison.Ordinal) && path.EndsWith("/Title")) _totalNode = (byte*)n;
         }
         BattleLog.Write($"guild fee: board {(_feeNode != null ? $"found (\"{TextOf(_feeNode)}\")" : "not found")}, total {(_totalNode != null ? $"found (\"{TextOf(_totalNode)}\")" : "not found")} ({_clock.ElapsedMilliseconds} ms)");
+    }
+
+    // While in the Guild: when the cursor moves to another recruit (or every 3 s), look again (at most 8 times) until
+    // the fee title and a GJP row for the unit panel are in place.
+    private static int _guildTries, _lastSel = int.MinValue;
+    private static DateTime _guildNext = DateTime.MinValue;
+    private static byte* _titleNode;
+    public static Func<int>? SelectedIndex;
+    private static void GuildWatch()
+    {
+        int sel = SelectedIndex?.Invoke() ?? -1;
+        bool ready = _titleNode != null && _copies.Any(c => c.Header && (c.Panel || Showing((byte*)c.Owner)));
+        if (!ready && _guildTries < 8 && _guildDue == DateTime.MaxValue && (sel != _lastSel || DateTime.Now >= _guildNext))
+        { _lastSel = sel; _guildNext = DateTime.Now.AddSeconds(3); _guildDue = DateTime.Now.AddSeconds(0.3); }
+        if (_titleNode != null) TitleFee();
+    }
+
+    /// <summary>"… Fee: 1,500 gil" in the Guild's title: the number becomes the fee the selected recruit costs.</summary>
+    private static void TitleFee()
+    {
+        if (!Readable((nint)_titleNode, 0x140) || *(int*)(_titleNode + NodeType) != TextNode) { _titleNode = null; return; }
+        string now = TextOf(_titleNode);
+        int at = now.IndexOf("Fee:", StringComparison.Ordinal);
+        if (at < 0) return;
+        var fee = GuildFee?.Invoke();
+        if (fee == null) return;
+        string rest = now[(at + 4)..];
+        if (NumberIn(rest) == fee.Value.scaled || NumberIn(rest) < 0) return;
+        if (now.Contains(" / ")) return; // TextOf turned a line break into " / ": don't write that back
+        Write(_titleNode, now[..(at + 4)] + Formatted(fee.Value.scaled, rest));
     }
 
     /// <summary>The number in a text (digits only, separators and format codes skipped); -1 if none.</summary>
@@ -203,7 +248,8 @@ internal static unsafe class UiTextProbe
         {
             if (DateTime.Now >= _locateDue) { _locateDue = DateTime.MaxValue; Locate(); LocateValues(); }
             if (DateTime.Now >= _dumpDue) { _dumpDue = DateTime.MaxValue; _digitsOnly = true; Dump(_dumpScreen); }
-            if (DateTime.Now >= _guildDue) { _guildDue = DateTime.MaxValue; LocateGuild(); LocateValues(); RequestDump("guild, recruit highlighted"); }
+            if (DateTime.Now >= _guildDue) { _guildDue = DateTime.MaxValue; LocateGuild(); LocateValues(); _guildTries++; }
+            if (_guildMode) GuildWatch();
             if (_feeNode != null) GuildLines();
             if (_helpNode != null) PoolLine();
             if (_copies.Count > 0) ValueLines();
@@ -382,6 +428,7 @@ internal static unsafe class UiTextProbe
     // setting text on a copied reference node; 2.8.18 fixes that, but the row also never showed).
     private const bool HeaderGjp = true; // 2.9.0: back on for the bundled test (2.8.18 fixes)
     private const int CardValueNudge = 6;
+    private const int BarExtra = 8; // 2.9.2's bar sat on the G
     private const int LabelShift = 10, CardDigitW = 17, HeaderDigitW = 13;
 
     private static bool IsImage(byte* n) { int t = *(int*)(n + NodeType); return t == 2 || t == 4; }
@@ -478,7 +525,7 @@ internal static unsafe class UiTextProbe
         BattleLog.Write($"GJP: header images near the JP number ({ax},{ay}):{log}");
         if (bar != null && *(byte**)(bar + NodeParent) != null)
         {
-            Dup(ui, bar, *(byte**)(bar + NodeParent), bar, *(int*)(bar + NodeX) - LabelShift, *(int*)(bar + NodeY) + HeaderRow, new Copy { Kind = 'I', Original = (nint)bar, Header = true });
+            Dup(ui, bar, *(byte**)(bar + NodeParent), bar, *(int*)(bar + NodeX) - LabelShift - BarExtra, *(int*)(bar + NodeY) + HeaderRow, new Copy { Kind = 'I', Original = (nint)bar, Header = true });
             BattleLog.Write($"GJP: header bar from {Str(*(byte**)(bar + NodeName))} at {barAbs}");
         }
         else BattleLog.Write("GJP: no green bar on the header JP row found");
@@ -541,6 +588,8 @@ internal static unsafe class UiTextProbe
     }
 
     private static string _headerState = "";
+    private static bool _gridRaw, _gridStable; private static DateTime _gridSince;
+    private static bool _guildMode;
 
     private static bool OwnerUiShown(nint owner)
     {
@@ -587,11 +636,12 @@ internal static unsafe class UiTextProbe
         return true;
     }
 
+    private static bool _bigToo;
     private static void Collect(nint p, HashSet<nint> seen, List<(nint, string, nint)> texts)
     {
         if (!IsUi(p) || !seen.Add(p) || ((byte*)p)[UiShown] == 0) return;
         byte** b = *(byte***)(p + UiWidgets), e = *(byte***)(p + UiWidgetsEnd);
-        if (e - b > 1000) return;
+        if (e - b > 1000 && !_bigToo) return;
         int count = 0;
         for (byte** w = b; w < e && w - b < 2048 && _clock.ElapsedMilliseconds < 150; w++)
         {
@@ -616,7 +666,12 @@ internal static unsafe class UiTextProbe
             {
                 count++; texts.Add(((nint)n, here, ui));
                 if (here.EndsWith("/GroupJp/TitleJp") || here.EndsWith("/Group04/TextLvUp") || (here.Contains("/Group04/NumLvUp=") && here.EndsWith("/TextNum")) || here.EndsWith("/TextJobJp"))
-                { _ancestors[(nint)n] = _chain.ToArray(); _uiOf[(nint)n] = _curUi; }
+                {
+                    // The same piece is reached through each component listed as a widget of its own; keep the
+                    // fullest chain (2.9.2's shortest one missed the hidden card's outer reference: "card open" stuck).
+                    if (!_ancestors.TryGetValue((nint)n, out var had) || had.Length < _chain.Count)
+                    { _ancestors[(nint)n] = _chain.ToArray(); _uiOf[(nint)n] = _curUi; }
+                }
             }
             else if (type == LayerNode) { _chain.Push((nint)n); CollectLayer(n, here, ui, texts, ref count, depth + 1); _chain.Pop(); }
             else if (type == RefNode)
@@ -637,7 +692,10 @@ internal static unsafe class UiTextProbe
         _pages.Clear();
         int pool = SelectedPool?.Invoke() ?? -1;
         bool cardUp = _cardTitles.Any(CardShowing);
-        bool grid = OnJobGrid();
+        bool gridNow = OnJobGrid();
+        if (gridNow != _gridRaw) { _gridRaw = gridNow; _gridSince = DateTime.Now; }
+        if (gridNow != _gridStable && (DateTime.Now - _gridSince).TotalMilliseconds >= 300) _gridStable = gridNow;
+        bool grid = _gridStable;
         string state = $"grid {grid}, card {cardUp}";
         if (state != _headerState)
         {
@@ -649,7 +707,8 @@ internal static unsafe class UiTextProbe
         {
             if (!Alive(c)) { _copies.Remove(c); continue; }
             byte* n = (byte*)c.Node;
-            bool show = pool >= 0 && (c.Panel ? Showing((byte*)c.Owner) && OwnerUiShown(c.Owner) : !c.Header || (grid && !cardUp));
+            bool show = pool >= 0 && (c.Panel ? Showing((byte*)c.Owner) && OwnerUiShown(c.Owner)
+                                              : !c.Header || (grid && !cardUp) || (_guildMode && Showing((byte*)c.Owner) && OwnerUiShown(c.Owner)));
             string text = !show ? "" : c.Kind == 'L' ? "GJP" : c.Kind == 'V' ? pool.ToString() : "";
             if (n[NodeVisible] != (show ? 1 : 0)) { n[NodeVisible] = (byte)(show ? 1 : 0); n[NodeDirty] = 1; }
             if (show && c.Kind == 'V' && c.Measure != 0)
