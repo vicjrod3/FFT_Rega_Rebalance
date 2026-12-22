@@ -172,7 +172,7 @@ internal sealed unsafe class GuildHooks
             {
                 _gate = (int*)(gate + 16 + *(int*)(gate + 12));
                 _gateVanilla = *_gate;
-                UiTextProbe.FrameTick = SyncGate;
+                UiTextProbe.FrameTick += SyncGate;
                 log($"Guild fee value at 0x{(nint)_gate - exeBase:X} ({_gateVanilla}) follows the selected recruit (title, fee board, gil check).", false);
             }
             nint th = exe.Find(ThresholdSig);

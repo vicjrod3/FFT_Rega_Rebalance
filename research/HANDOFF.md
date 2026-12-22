@@ -48,3 +48,13 @@
 - Full-game currency balance; enhanced encounters (secondary objectives, dynamic loot).
 - Remove the gender locks; free the Performer slot (one id, sprite by gender).
 - Final options pass. With Text: Vanilla, our job and skillset text is removed, so the names go back to Bard/Dancer.
+
+## 2.9.19-2.9.21 test list (2026-12-22)
+16. Crash fix: reaction rolls on any attack (the Monk crash). On an error the Reloaded log says "reactions: error in ..."
+    and reactions are vanilla until restart.
+17. Job grid GJP row: label clear of the bar; a 4-digit value right-aligned, shrunk, with a narrow comma.
+18. New recruits: abilities in their prerequisite jobs, about 20% of the budget as GJP, a secondary and an R/S.
+19. Crystals: 3 turns, full vanilla ability offer; a picker who knows some of them gets JP ("crystal: N known abilities").
+20. Geomancy: Toad/Stop/Petrify/Confuse/Sleep/Doom/KO single target; Toad/Confuse/Sleep 25% + 5 x PA.
+21. Font test: Potion's description ends with "Font test: 1★ 2☆ 3◆ 4◇ 5• 6† 7♦ 8✦ 9※" - which numbers show a symbol?
+22. Nature's Wrath probe: a Geomancer with Nature's Wrath gets hit (on any terrain); the `nature probe:` lines.
