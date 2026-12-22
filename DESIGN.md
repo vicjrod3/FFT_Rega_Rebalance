@@ -77,6 +77,19 @@ Delete `enable.txt` to turn it off.
   - **Opposite-sex abilities** (Charm-type Speechcraft, Plunder Heart; descriptions say "Only works on the opposite
     sex"): **code** (a target check), plus a text update.
   - **Songs and dances** follow the Bard/Dancer job lock.
+  - **Performer mod** (fftivc.jobs.performer 1.0.0 by anshela, in _survey; Victor wants to adopt it):
+    - Data only (no DLL). It renames Bard (91) and Dancer (92) to "Performer" and gives both jobs both skillsets
+      (JobCommandData), with text in job/jobcommand/uijobabilityhelp nxd. Its JobNeedLevelData sets one combined
+      unlock (Squire 2, Chemist 2, Knight 3, Monk 4, White Mage 3, Orator 5, Mystic 3, Geomancer 5), and it changes
+      generaljob.nxd.
+    - Both IDs still exist: males get Performer as job 91, females as job 92, each with its own gendered sprite. So it
+      removes the gameplay lock (both genders get the same job and abilities), but it doesn't free a job slot by
+      itself. Hiding one of the two from the job list is how a slot would be freed; to check in its generaljob.nxd.
+    - No readme and no licence in the archive, so the credit rule applies: fine to use privately, credit anshela if
+      published.
+    - Compatibility: it touches JobData, JobCommandData and JobNeedLevelData for 91/92 and the skillsets. Our tables
+      don't edit those entries; WotL Restoration's Bard/Dancer edits would need a load-order check. Careers read the
+      unlock table at build time, so they'd follow it once it's merged.
   - **Stats:** already equal in Regabond (same base stats for both genders; OPTIONS.md). Done.
   - **Recruits:** the Guild roller caps at most 8 of each gender per list. **Code**, and harmless.
   - **Careers (2.9.11):** they respect the locks the game enforces now, checked in one place
