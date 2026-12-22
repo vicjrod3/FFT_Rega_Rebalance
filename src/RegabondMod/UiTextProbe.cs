@@ -7,7 +7,7 @@ namespace FFT.Regabonds.Rebalance;
 /// Menu text research, step 1 (2.8.8, read-only, the safer probe). The 2.8.6 version read every UI from inside the menu
 /// build and crashed. This one: a request (learn list built, ability bought) only arms a timer; the read happens on
 /// the game thread at the per-frame input update, 2.5 s later, outside any build. It walks only shown widgets and
-/// visible nodes, checks every pointer, stops at 200 lines or 150 ms, runs once per screen and at most 3 times a
+/// visible nodes, checks every pointer, stops at 300 text lines or 250 ms, runs once per screen and at most 3 times a
 /// session, and turns itself off on any error. Never writes to the game.
 ///
 /// The UI layout (registry -> agents -> UIs -> widgets -> layers of nodes; text nodes keep a std::string at +0xD8 and
@@ -23,7 +23,7 @@ internal static unsafe class UiTextProbe
     private const int LayerNode = 1, TextNode = 3, RefNode = 0xC;
     private const int NodeName = 0x08, NodeNext = 0x20, NodeType = 0x34, NodeVisible = 0x90, LayerFirst = 0xD0, RefCache = 0x130;
     private const int TextString = 0xD8, TextSize = 0xE8, TextCapacity = 0xF0, TextKey = 0xF8;
-    private const int MaxDumps = 3, MaxLines = 200, WidgetShown = 0x1A0;
+    private const int MaxDumps = 3, MaxLines = 300, WidgetShown = 0x1A0;
     // The action manager's per-frame input update (FFT Multiplayer's FrameHook.UpdateActionsSig; other mods chain it).
     private const string UpdateActionsSig = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 40 33 ED 48 8B FA 48 8B D9 40 38 A9 9F 35 00 00";
     [Reloaded.Hooks.Definitions.X64.Function(Reloaded.Hooks.Definitions.X64.CallingConventions.Microsoft)]
@@ -101,22 +101,28 @@ internal static unsafe class UiTextProbe
     {
         if (!IsUi(p)) return false;
         if (!seen.Contains(p)) { _uis++; if (((byte*)p)[UiShown] != 0) _shownUis++; }
-        if (!seen.Add(p) || ((byte*)p)[UiShown] == 0 || lines >= MaxLines || _clock.ElapsedMilliseconds > 150) return true;
+        if (!seen.Add(p) || ((byte*)p)[UiShown] == 0 || lines >= MaxLines || _clock.ElapsedMilliseconds > 250) return true;
         byte** b = *(byte***)(p + UiWidgets), e = *(byte***)(p + UiWidgetsEnd);
         sb.Append($" ui 0x{p:X} (agent +0x{agent * 8:X} field +0x{field * 8:X}), {e - b} widgets\n");
-        for (byte** w = b; w < e && w - b < 64; w++)
+        var names = new StringBuilder();
+        // All widgets (2.8.9 stopped at 64, and the menus' UI has ~1400); only text pieces that hold text are listed.
+        for (byte** w = b; w < e && w - b < 2048; w++)
         {
+            if (!Readable((nint)w, 8)) break;
             byte* wd = *w;
             if (wd == null || !Readable((nint)wd, 0x220) || wd[WidgetShown] == 0) continue;
             _shownWidgets++;
-            Walk(wd + WidgetRoot, Str(*(byte**)(wd + WidgetName)), 0, sb, ref lines);
+            string name = Str(*(byte**)(wd + WidgetName));
+            if (names.Length < 1500) names.Append(name).Append(' ');
+            Walk(wd + WidgetRoot, name, 0, sb, ref lines);
         }
+        sb.Append($"  shown widgets: {names}\n");
         return true;
     }
 
     private static void Walk(byte* layer, string path, int depth, StringBuilder sb, ref int lines)
     {
-        if (depth > 10 || lines >= MaxLines || _clock.ElapsedMilliseconds > 150 || !Readable((nint)layer, LayerFirst + 8)) return;
+        if (depth > 10 || lines >= MaxLines || _clock.ElapsedMilliseconds > 250 || !Readable((nint)layer, LayerFirst + 8)) return;
         int guard = 0;
         for (byte* n = *(byte**)(layer + LayerFirst); n != null && guard++ < 256 && Readable((nint)n, 0x140); n = *(byte**)(n + NodeNext))
         {
@@ -126,6 +132,7 @@ internal static unsafe class UiTextProbe
             string here = path + "/" + Str(*(byte**)(n + NodeName));
             if (type == TextNode)
             {
+                if (*(ulong*)(n + TextSize) == 0) continue;
                 lines++;
                 sb.Append($"  {here} vis {n[NodeVisible]} key {*(int*)(n + TextKey)} \"{TextOf(n)}\" 0x{(nint)n:X}\n");
             }
