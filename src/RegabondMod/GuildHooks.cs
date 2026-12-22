@@ -106,6 +106,7 @@ internal sealed unsafe class GuildHooks
                 _getVar = hooks.CreateWrapper<GetVarFn>((long)(addGil + 0x12 + exe.Int32At(addGil + 0x0E)), out _);
                 _feeHook = hooks.CreateHook<FeeFn>(_feeFn = OnFee, (long)fee).Activate();
                 _feeOriginal = _feeHook.OriginalFunction;
+                UiTextProbe.SelectedIndex = () => *_selected;
                 UiTextProbe.GuildFee = () =>
                 {
                     int i = *_selected;
