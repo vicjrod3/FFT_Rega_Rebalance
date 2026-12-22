@@ -24,3 +24,12 @@ Victor: look at a recruit's jobs and learned abilities before hiring, like the p
 
 ## Next step
 Build option 3 after Victor's OK; investigate option 1 only in a live session with the battle log on.
+
+## Victor (2026-12-22): reuse the vanilla roster screens, no custom summary
+Findings so far: the menu-unit builder 0x28B7D0 is called only by the Guild (list build 0x2EFBE0 and GuildFrame
+0x2EF3FC), which fills the shared menu-unit pointer array 0x1800F50 with the candidates. If the roster's job grid /
+job card / ability screens read their unit through that same array (by the selected index 0x1811428), they could show
+a candidate without borrowing a roster slot; opening them would then be a menu-state change (0x1848BB0) to the
+roster's job-screen state, guarded and restored on exit, with learning/equipping/job changes blocked.
+2.9.18 adds a read-only probe (`menu probe:` lines: state, selected index, menu unit pointer on every change) to
+confirm this in one short test before anything is built.

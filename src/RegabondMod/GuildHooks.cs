@@ -38,12 +38,29 @@ internal sealed unsafe class GuildHooks
     private const string GateSig = "B9 2C 00 00 00 E8 ?? ?? ?? ?? 3B 05 ?? ?? ?? ?? 7D 41 BE 03 00 00 00 B9 11 B8 00 00";
     private int* _gate;
     private int _gateVanilla, _gateLast = -1;
+    // 2.9.18 read-only probe for the recruit "inspect" idea (research/recruit_inspect.md): logs each change of the menu
+    // state (0x1848BB0) and selected index (0x1811428) with the selected menu unit pointer (0x1800F50[sel]), in the
+    // Guild and in the party roster's unit / job / ability screens, to learn how those screens pick their unit.
+    private const string MenuStateSig = "66 39 05 ?? ?? ?? ?? 75 14 48 8B 05 ?? ?? ?? ?? 48 39 98 90 10 00 00";
+    private short* _menuState;
+    private int _probeState = int.MinValue, _probeSel = int.MinValue, _probeLogs;
+    private void Probe()
+    {
+        if (_menuState == null || _selected == null || _probeLogs >= 300 || !BattleLog.On) return;
+        int st = *_menuState, sel = *_selected;
+        if (st == _probeState && sel == _probeSel) return;
+        _probeState = st; _probeSel = sel; _probeLogs++;
+        nint mu = _menuUnits != null && sel is >= 0 and < 64 ? _menuUnits[sel] : 0;
+        // Pointers only (never dereferenced here): a pointer inside the Guild's candidate menu units vs elsewhere is the answer.
+        BattleLog.Write($"menu probe: state 0x{st & 0xFFFF:X4} sel {sel} unit 0x{(long)mu:X}");
+    }
 
     /// <summary>2.9.17: the Guild's one fee value (shown in the title and the fee board, and the gil check before a hire;
     /// vanilla 1,500 for everyone) is set to the scaled fee of the selected recruit. With no recruit selected it goes
     /// back to the cheapest fee on the list, or vanilla.</summary>
     private void SyncGate()
     {
+        try { Probe(); } catch { _probeLogs = int.MaxValue; }
         if (_gate == null || _selected == null) return;
         int want = _gateVanilla, i = *_selected;
         if (i >= 0 && i < Candidates && _candidates[i * CandidateSize + RSlot] != 0xFF) want = Scaled(i, _feeOriginal!(i));
@@ -148,6 +165,8 @@ internal sealed unsafe class GuildHooks
                 log($"Guild fee: +{FeePerLevel} gil per recruit level above 1 (fee board matched).", false);
             }
             else log("Guild fee routine not found - fee stays vanilla.", true);
+            nint ms = exe.Find(MenuStateSig);
+            if (ms != 0) _menuState = (short*)(ms + 7 + *(int*)(ms + 3));
             nint gate = exe.Find(GateSig);
             if (gate != 0 && _feeOriginal != null)
             {
