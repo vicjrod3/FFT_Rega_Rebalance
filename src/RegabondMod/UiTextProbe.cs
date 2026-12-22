@@ -80,8 +80,9 @@ internal static unsafe class UiTextProbe
         if (_off) return;
         try
         {
-            if (DateTime.Now >= _locateDue) { _locateDue = DateTime.MaxValue; Locate(); }
+            if (DateTime.Now >= _locateDue) { _locateDue = DateTime.MaxValue; Locate(); LocateValues(); }
             if (_helpNode != null) PoolLine();
+            if (_valueNodes.Count > 0) ValueLines();
         }
         catch (Exception e) { _off = true; _helpNode = null; BattleLog.Write($"GJP line: off ({e.Message})"); }
     }
@@ -140,6 +141,145 @@ internal static unsafe class UiTextProbe
         return null;
     }
 
+    // ---- 2.8.14: GJP beside the JP numbers ------------------------------------------------------------------
+    // The header's job JP (Status > UnitInfoLeft > ... > TextJobJp) and the learn screen's job panel JP get "  GJP N"
+    // appended while they hold a plain number. The panel's pieces weren't in the probe data: they're found by the
+    // "Job Level" label, and that panel's text pieces are logged once (names, places, text) for the next step.
+    private static readonly List<nint> _valueNodes = new();
+    private static readonly HashSet<nint> _headerNodes = new();
+    private const string ValueTag = "  GJP ";
+    private static bool _panelLogged;
+    private const int NodeParent = 0x18, NodeX = 0x38, NodeY = 0x3C, NodeW = 0x40, NodeH = 0x44;
+
+    private static void LocateValues()
+    {
+        _pages.Clear(); _clock.Restart();
+        var texts = new List<(nint node, string path)>();
+        nint reg = Readable((nint)_registry, 8) ? *_registry : 0;
+        nint agents = Readable(reg + RegistryAgents, 8) ? *(nint*)(reg + RegistryAgents) : 0;
+        if (agents == 0) return;
+        var seen = new HashSet<nint>();
+        for (int k = 0; k < AgentSlots && _clock.ElapsedMilliseconds < 150; k++)
+        {
+            nint ag = Readable(agents + k * 8, 8) ? *(nint*)(agents + k * 8) : 0;
+            if (ag == 0 || !Readable(ag, Fields * 8)) continue;
+            for (int f = 0; f < Fields; f++)
+            {
+                nint p = *(nint*)(ag + f * 8);
+                Collect(p, seen, texts);
+                if (!IsUi(p) && Readable(p, Fields * 8))
+                    for (int g = 0; g < Fields; g++) Collect(*(nint*)(p + g * 8), seen, texts);
+            }
+        }
+        _valueNodes.Clear(); _headerNodes.Clear();
+        foreach (var (n, path) in texts)
+            if (path.Contains("Status/") && path.EndsWith("/TextJobJp")) { _valueNodes.Add(n); _headerNodes.Add(n); }
+        // The learn screen's job panel: the layer two levels above the "Job Level" label.
+        foreach (var (n, path) in texts)
+        {
+            if (TextOf((byte*)n) != "Job Level") continue;
+            byte* parent = *(byte**)((byte*)n + NodeParent);
+            byte* panel = parent != null && Readable((nint)parent, 0x40) ? *(byte**)(parent + NodeParent) : null;
+            if (panel == null || !Readable((nint)panel, LayerFirst + 8)) continue;
+            var inPanel = new List<(nint node, string path)>();
+            int lines = 0;
+            CollectLayer(panel, "panel", inPanel, ref lines, 0);
+            if (!_panelLogged)
+            {
+                _panelLogged = true;
+                var sb = new StringBuilder($"GJP: job panel at {path}:\n");
+                foreach (var (m, mp) in inPanel)
+                    sb.Append($"  {mp} ({*(int*)((byte*)m + NodeX)},{*(int*)((byte*)m + NodeY)}) {*(int*)((byte*)m + NodeW)}x{*(int*)((byte*)m + NodeH)} key {*(int*)((byte*)m + TextKey)} \"{TextOf((byte*)m)}\"\n");
+                BattleLog.Write(sb.ToString().TrimEnd());
+            }
+            // The JP value: a piece named like "...Jp..." (not Job/Exp/Level), holding a number.
+            foreach (var (m, mp) in inPanel)
+            {
+                string name = mp[(mp.LastIndexOf('/') + 1)..];
+                if (name.Contains("Jp", StringComparison.OrdinalIgnoreCase) && !name.Contains("Exp", StringComparison.OrdinalIgnoreCase)
+                    && !name.Contains("Lv", StringComparison.OrdinalIgnoreCase) && IsNumber(TextOf((byte*)m), out _))
+                { _valueNodes.Add(m); BattleLog.Write($"GJP: job panel JP piece {mp}"); }
+            }
+            break;
+        }
+        BattleLog.Write($"GJP: {_valueNodes.Count} JP number piece(s) found ({_clock.ElapsedMilliseconds} ms)");
+    }
+
+    private static void Collect(nint p, HashSet<nint> seen, List<(nint, string)> texts)
+    {
+        if (!IsUi(p) || !seen.Add(p) || ((byte*)p)[UiShown] == 0) return;
+        byte** b = *(byte***)(p + UiWidgets), e = *(byte***)(p + UiWidgetsEnd);
+        if (e - b > 1000) return;
+        int lines = 0;
+        for (byte** w = b; w < e && w - b < 2048 && _clock.ElapsedMilliseconds < 150; w++)
+        {
+            if (!Readable((nint)w, 8)) break;
+            byte* wd = *w;
+            if (wd == null || !Readable((nint)wd, 0x220) || wd[WidgetShown] == 0) continue;
+            CollectLayer(wd + WidgetRoot, Str(*(byte**)(wd + WidgetName)), texts, ref lines, 0);
+        }
+    }
+
+    private static void CollectLayer(byte* layer, string path, List<(nint, string)> texts, ref int count, int depth)
+    {
+        if (depth > 10 || count > 4000 || !Readable((nint)layer, LayerFirst + 8)) return;
+        int guard = 0;
+        for (byte* n = *(byte**)(layer + LayerFirst); n != null && guard++ < 256 && Readable((nint)n, 0x140); n = *(byte**)(n + NodeNext))
+        {
+            int type = *(int*)(n + NodeType);
+            string here = path + "/" + Str(*(byte**)(n + NodeName));
+            if (type == TextNode) { count++; texts.Add(((nint)n, here)); }
+            else if (type == LayerNode) CollectLayer(n, here, texts, ref count, depth + 1);
+            else if (type == RefNode)
+            {
+                byte* c = *(byte**)(n + RefCache);
+                if (c != null && Readable((nint)c, 0x220)) CollectLayer(c + WidgetRoot, here + "=" + Str(*(byte**)(c + WidgetName)), texts, ref count, depth + 1);
+            }
+        }
+    }
+
+    /// <summary>A plain JP number, or one we already extended ("305  GJP 20", "305\nGJP 20").</summary>
+    private static bool IsNumber(string t, out int v)
+    {
+        int cut = 0;
+        while (cut < t.Length && char.IsAsciiDigit(t[cut])) cut++;
+        v = 0;
+        if (cut is 0 or > 4) return false;
+        string rest = t[cut..];
+        if (rest.Length > 0 && !rest.StartsWith(ValueTag, StringComparison.Ordinal) && !rest.StartsWith(HeaderTag, StringComparison.Ordinal)) return false;
+        return int.TryParse(t[..cut], out v);
+    }
+    private const string HeaderTag = "\nGJP ";
+
+    private static void ValueLines()
+    {
+        _pages.Clear();
+        int pool = SelectedPool?.Invoke() ?? -1;
+        foreach (nint p in _valueNodes)
+        {
+            byte* n = (byte*)p;
+            if (!Readable(p, 0x140) || *(int*)(n + NodeType) != TextNode) continue;
+            string now = TextOf(n);
+            if (!IsNumber(now, out int jp)) continue; // not a JP number (or a freed piece): never touched
+            // The header (job grid only, per Victor): GJP on a second line under the job's JP. Elsewhere the header
+            // keeps its plain number; the learn screen's job panel gets "  GJP N" beside its JP.
+            string want;
+            if (_headerNodes.Contains(p)) want = pool >= 0 && OnJobGrid() ? jp + HeaderTag + pool : jp.ToString();
+            else want = pool >= 0 ? jp + ValueTag + pool : jp.ToString();
+            if (now == want) continue;
+            byte[] bytes = Encoding.UTF8.GetBytes(want + "\0");
+            if (_buffer == 0) _buffer = Marshal.AllocHGlobal(512);
+            Marshal.Copy(bytes, 0, _buffer, bytes.Length);
+            _setText(n, (byte*)_buffer);
+        }
+    }
+
+    private static bool OnJobGrid()
+    {
+        byte* h = _helpNode;
+        return h != null && Readable((nint)h, 0x140) && TextOf(h).StartsWith(HelpLines[0], StringComparison.Ordinal);
+    }
+
     private static void PoolLine()
     {
         _pages.Clear();
@@ -150,7 +290,8 @@ internal static unsafe class UiTextProbe
         foreach (var h in HelpLines) if (now == h || now.StartsWith(h + PoolTag, StringComparison.Ordinal)) help = h;
         if (help == null) return; // another text (or a freed node): never touched
         int pool = SelectedPool?.Invoke() ?? -1;
-        string want = pool >= 0 ? help + PoolTag + pool : help;
+        string want = help; // 2.8.14: the help line is vanilla again (GJP has its own spots); this only undoes our old suffix
+        _ = pool;
         if (now == want) return;
         byte[] bytes = Encoding.UTF8.GetBytes(want + "\0");
         if (_buffer == 0) _buffer = Marshal.AllocHGlobal(512);
