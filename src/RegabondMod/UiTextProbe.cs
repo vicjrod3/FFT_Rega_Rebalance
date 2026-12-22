@@ -471,8 +471,8 @@ internal static unsafe class UiTextProbe
                 byte* labLayer = *(byte**)(lab + NodeParent);
                 if (labLayer == null) continue;
                 // The label copy stays inside the label's own component (as the original), shifted left and one row down.
-                var labelCopy = Dup(ui, lab, labLayer, lab, *(int*)(lab + NodeX) - LabelShift, *(int*)(lab + NodeY) + HeaderRow, new Copy { Kind = 'L', Original = (nint)lab, Header = true });
-                if (labelCopy != null) *(int*)(labelCopy + NodeW) = *(int*)(lab + NodeW) + LabelShift + 4;
+                var labelCopy = Dup(ui, lab, labLayer, lab, *(int*)(lab + NodeX) - HeaderLabelShift, *(int*)(lab + NodeY) + HeaderRow, new Copy { Kind = 'L', Original = (nint)lab, Header = true });
+                if (labelCopy != null) *(int*)(labelCopy + NodeW) = *(int*)(lab + NodeW) + HeaderLabelShift + 14;
                 if (_ancestors.ContainsKey(n)) Banner(ui, n, parent, *(int*)((bar != null ? bar : labRef) + NodeX) - LabelShift);
                 Dup(ui, (byte*)n, parent, (byte*)n, x, y + HeaderRow, new Copy { Kind = 'V', Original = n, Header = true, Measure = n, BaseX = x, DigitW = HeaderDigitW });
                 made++;
@@ -490,9 +490,29 @@ internal static unsafe class UiTextProbe
     // comma and U+F0100 after it: 128/256 then 256/256; "To Next Level" starts at U+F00CC). G at 75%, then JP at 100%.
     private const string GjpLabel = "\U000FFF10\U000F00CCG\U000F0000\U000FFF10\U000F0100JP";
     private const int BarExtra = 20; // 2.9.2-2.9.4: the header bar sat on the G
-    private const int CardGWidth = 12, CardGDrop = 4;
+    private const int CardGWidth = 11, CardGDrop = 2; // 2.9.19: the G sat too low (was 12 / 4)
     private const string SmallG = "\U000FFF10\U000F00CCG";
     private const int LabelShift = 10, CardDigitW = 17, HeaderDigitW = 13;
+    // 2.9.19 (Victor's screenshots: the header bar sat on the G, and "1002" ran into the P): the header label moves
+    // only 4 px left of "JP" (clear of the bar, which stays where the game draws it), and the value is right-aligned
+    // with JP's number, with a half-width comma and shrunk to fit once it has 4+ digits.
+    private const int HeaderLabelShift = 4, HeaderValueRoom = 40;
+    private static (string text, int width) FitValue(int v, int digitW, int room)
+    {
+        string d = v.ToString();
+        int commas = (d.Length - 1) / 3;
+        int full = d.Length * digitW + commas * digitW / 2;
+        int scale = full <= room ? 0x100 : Math.Max(0x90, room * 0x100 / full);
+        string sc = char.ConvertFromUtf32(0xF0000 + scale), half = char.ConvertFromUtf32(0xF0000 + scale / 2);
+        var sb = new StringBuilder();
+        if (scale != 0x100) sb.Append(sc);
+        for (int i = 0; i < d.Length; i++)
+        {
+            if (i > 0 && (d.Length - i) % 3 == 0) sb.Append(half).Append(',').Append(sc);
+            sb.Append(d[i]);
+        }
+        return (sb.ToString(), full * scale / 0x100);
+    }
 
     private static bool IsImage(byte* n) { int t = *(int*)(n + NodeType); return t == 2 || t == 4; }
 
@@ -798,12 +818,14 @@ internal static unsafe class UiTextProbe
             bool show = pool >= 0 && (c.Panel ? Showing((byte*)c.Owner) && OwnerUiShown(c.Owner)
                                               : !c.Header || (grid && !cardUp) || (_guildMode && Showing((byte*)c.Owner) && OwnerUiShown(c.Owner)));
             string text = !show ? "" : c.Kind == 'L' ? c.Fixed ?? GjpLabel : c.Kind == 'V' ? pool.ToString() : "";
+            int width = text.Length * c.DigitW;
+            if (show && c.Kind == 'V' && c.Header && pool >= 0) (text, width) = FitValue(pool, c.DigitW, HeaderValueRoom);
             if (n[NodeVisible] != (show ? 1 : 0)) { n[NodeVisible] = (byte)(show ? 1 : 0); n[NodeDirty] = 1; }
             if (show && c.Kind == 'V' && c.Measure != 0)
             {
                 int refDigits = Digits(c.Measure);
                 if (refDigits == 0) refDigits = 3;
-                int nx = c.BaseX + (refDigits - text.Length) * c.DigitW;
+                int nx = c.BaseX + refDigits * c.DigitW - width;
                 if (*(int*)(n + NodeX) != nx) { *(int*)(n + NodeX) = nx; n[NodeDirty] = 1; }
             }
             if (show && c.Kind != 'I' && c.Shown != text && *(int*)(n + NodeType) == TextNode)
