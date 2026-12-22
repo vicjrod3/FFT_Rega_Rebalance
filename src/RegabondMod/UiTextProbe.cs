@@ -23,7 +23,7 @@ internal static unsafe class UiTextProbe
     private const int LayerNode = 1, TextNode = 3, RefNode = 0xC;
     private const int NodeName = 0x08, NodeNext = 0x20, NodeType = 0x34, NodeVisible = 0x90, LayerFirst = 0xD0, RefCache = 0x130;
     private const int TextString = 0xD8, TextSize = 0xE8, TextCapacity = 0xF0, TextKey = 0xF8;
-    private const int MaxDumps = 3, MaxLines = 300, WidgetShown = 0x1A0;
+    private const int MaxDumps = 3, MaxLines = 700, WidgetShown = 0x1A0;
     // The action manager's per-frame input update (FFT Multiplayer's FrameHook.UpdateActionsSig; other mods chain it).
     private const string UpdateActionsSig = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 40 33 ED 48 8B FA 48 8B D9 40 38 A9 9F 35 00 00";
     [Reloaded.Hooks.Definitions.X64.Function(Reloaded.Hooks.Definitions.X64.CallingConventions.Microsoft)]
@@ -101,8 +101,12 @@ internal static unsafe class UiTextProbe
     {
         if (!IsUi(p)) return false;
         if (!seen.Contains(p)) { _uis++; if (((byte*)p)[UiShown] != 0) _shownUis++; }
-        if (!seen.Add(p) || ((byte*)p)[UiShown] == 0 || lines >= MaxLines || _clock.ElapsedMilliseconds > 250) return true;
+        if (!seen.Add(p) || ((byte*)p)[UiShown] == 0 || lines >= MaxLines || _clock.ElapsedMilliseconds > 300) return true;
         byte** b = *(byte***)(p + UiWidgets), e = *(byte***)(p + UiWidgetsEnd);
+        // 2.8.11: the battle HUD (~1400 widgets, kept "shown" in the menus) ate 2.8.10's whole budget; skip it, and give
+        // each other UI at most 60 text lines so every shown UI gets listed.
+        if (e - b > 1000) { sb.Append($" ui 0x{p:X}: {e - b} widgets, skipped (battle HUD)\n"); return true; }
+        _uiStart = lines;
         sb.Append($" ui 0x{p:X} (agent +0x{agent * 8:X} field +0x{field * 8:X}), {e - b} widgets\n");
         var names = new StringBuilder();
         // All widgets (2.8.9 stopped at 64, and the menus' UI has ~1400); only text pieces that hold text are listed.
@@ -114,7 +118,7 @@ internal static unsafe class UiTextProbe
             _shownWidgets++;
             string name = Str(*(byte**)(wd + WidgetName));
             if (names.Length < 1500) names.Append(name).Append(' ');
-            Walk(wd + WidgetRoot, name, 0, sb, ref lines);
+            if (lines - _uiStart < 60) Walk(wd + WidgetRoot, name, 0, sb, ref lines);
         }
         sb.Append($"  shown widgets: {names}\n");
         return true;
@@ -122,11 +126,11 @@ internal static unsafe class UiTextProbe
 
     private static void Walk(byte* layer, string path, int depth, StringBuilder sb, ref int lines)
     {
-        if (depth > 10 || lines >= MaxLines || _clock.ElapsedMilliseconds > 250 || !Readable((nint)layer, LayerFirst + 8)) return;
+        if (depth > 10 || lines >= MaxLines || _clock.ElapsedMilliseconds > 300 || !Readable((nint)layer, LayerFirst + 8)) return;
         int guard = 0;
         for (byte* n = *(byte**)(layer + LayerFirst); n != null && guard++ < 256 && Readable((nint)n, 0x140); n = *(byte**)(n + NodeNext))
         {
-            if (lines >= MaxLines) return;
+            if (lines >= MaxLines || lines - _uiStart >= 80) return;
             if (n[NodeVisible] == 0) continue;
             int type = *(int*)(n + NodeType);
             string here = path + "/" + Str(*(byte**)(n + NodeName));
@@ -172,7 +176,7 @@ internal static unsafe class UiTextProbe
     }
 
     private static readonly Dictionary<long, bool> _pages = new();
-    private static int _uis, _shownUis, _shownWidgets;
+    private static int _uis, _shownUis, _shownWidgets, _uiStart;
 
     /// <summary>Committed, readable, not a guard page; per 4 KB page, cached for one read.</summary>
     private static bool Readable(nint p, int len)
