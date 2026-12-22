@@ -180,7 +180,7 @@ internal sealed unsafe class JpPool
     private int OnLearnJp()
     {
         int v = _learnHook!.OriginalFunction();
-        UiTextProbe.Dump("learn screen");
+        // UiTextProbe.Dump("learn screen"); // off since 2.8.7: the 2.8.6 test crashed after three dumps
         try
         {
             byte* m = Enabled() ? SelectedMenuUnit() : null;
@@ -200,7 +200,7 @@ internal sealed unsafe class JpPool
             {
                 ushort* jp = (ushort*)(m + MenuJp + 2 * slot), pool = (ushort*)(m + MenuJp + 2 * PoolSlot);
                 int cost = _cost!(ability & 0xFFFF);
-                UiTextProbe.Dump("purchase");
+                // UiTextProbe.Dump("purchase"); // off since 2.8.7: the 2.8.6 test crashed after three dumps
                 BattleLog.Write($"jp buy: ability {ability & 0xFFFF} job {job & 0xFFFF} (slot {slot}) cost {cost}, job JP {*jp}, pool {*pool}");
                 if (cost is > 0 and < 0xFFFF && *jp < cost && *pool > 0)
                 {
@@ -228,7 +228,7 @@ internal sealed unsafe class JpPool
             if (m != null)
             {
                 int pool = *(ushort*)(m + MenuJp + 2 * PoolSlot);
-                UiTextProbe.Dump("learn list");
+                // UiTextProbe.Dump("learn list"); // off since 2.8.7: the 2.8.6 test crashed after three dumps
                 if ((unitIndex, pool) != _lastList)
                 {
                     _lastList = (unitIndex, pool);
