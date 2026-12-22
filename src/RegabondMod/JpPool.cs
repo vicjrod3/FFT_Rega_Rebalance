@@ -81,6 +81,7 @@ internal sealed unsafe class JpPool
             _buyHook = hooks.CreateHook(_buyFn = OnPurchase, (long)buy).Activate();
             _list1Hook = hooks.CreateHook(_list1Fn = (a, b, c, d, e, f) => WithPool((short)a, () => _list1Hook!.OriginalFunction(a, b, c, d, e, f)), (long)l1).Activate();
             _list2Hook = hooks.CreateHook(_list2Fn = (a, b, c, d, e, f) => WithPool((short)b, () => _list2Hook!.OriginalFunction(a, b, c, d, e, f)), (long)l2).Activate();
+            UiTextProbe.SelectedPool = () => { byte* m = Enabled() ? SelectedMenuUnit() : null; return m == null ? -1 : *(ushort*)(m + MenuJp + 2 * PoolSlot); };
             // 2.8.4/2.8.5 hooked two JP callbacks (0x2B8FA8 job grid, 0x2B9384 learn screen); the 2.8.5 test showed the
             // menus never call them (classic UI only?), so they're gone. The UI text probe is timed by the learn lists
             // and the purchase instead.
