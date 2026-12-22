@@ -37,6 +37,10 @@ internal sealed unsafe class JpPool
     private const string LearnJpSig = "48 0F BF 05 ?? ?? ?? ?? 48 8D 15 ?? ?? ?? ?? 48 0F BF 0D ?? ?? ?? ?? 48 8B 04 C2 0F B7 84 48 CA 00 00 00 C3";
     [Function(CallingConventions.Microsoft)] public delegate int LearnJpFn();
     private IHook<LearnJpFn>? _learnHook; private LearnJpFn? _learnFn;
+    // Job grid's JP number (a UI callback, per tile). Hooked as a pass-through only, to time the UI text probe (2.8.5).
+    private const string GridJpSig = "48 83 EC 28 48 63 C1 4C 8D 05 ?? ?? ?? ?? 41 0F B7 8C 40 00 F8 75 03 E8 ?? ?? ?? ?? 48 63 C8 48 0F BF 05 ?? ?? ?? ?? 49 8B 84 C0 50 0F 80 01 0F B7 84 48 CA 00 00 00";
+    [Function(CallingConventions.Microsoft)] public delegate int GridJpFn(int listIndex);
+    private IHook<GridJpFn>? _gridHook; private GridJpFn? _gridFn;
     private const string PurchaseSig = "48 89 5C 24 08 57 48 83 EC 20 44 0F B7 C1 0F B7 FA 8B D9 E8 ?? ?? ?? ?? 8B CB E8 ?? ?? ?? ?? 0F B7 CF 44 0F B7 C8 E8 ?? ?? ?? ??";
     private const string CostSig = "40 53 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 8B D9 48 85 C0 75 20 48 8B 0D ?? ?? ?? ?? 48 85 C9 74 56";
     private const string List1Sig = "48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 48 89 78 20 41 55 41 56 41 57 48 83 EC 30 33 F6 4C 0F BF D1 4D 8B F9 41 8B D8 8D 6E 01 39 6C 24 70";
@@ -77,6 +81,8 @@ internal sealed unsafe class JpPool
             _buyHook = hooks.CreateHook(_buyFn = OnPurchase, (long)buy).Activate();
             _list1Hook = hooks.CreateHook(_list1Fn = (a, b, c, d, e, f) => WithPool((short)a, () => _list1Hook!.OriginalFunction(a, b, c, d, e, f)), (long)l1).Activate();
             _list2Hook = hooks.CreateHook(_list2Fn = (a, b, c, d, e, f) => WithPool((short)b, () => _list2Hook!.OriginalFunction(a, b, c, d, e, f)), (long)l2).Activate();
+            nint grid = exe.Find(GridJpSig);
+            if (grid != 0) _gridHook = hooks.CreateHook(_gridFn = i => { UiTextProbe.Dump("job grid"); return _gridHook!.OriginalFunction(i); }, (long)grid).Activate();
             nint learn = exe.Find(LearnJpSig);
             if (learn != 0) _learnHook = hooks.CreateHook(_learnFn = OnLearnJp, (long)learn).Activate();
             else log("JP pool: the learn screen's JP number wasn't found; it will show the job's own JP.", true);
@@ -176,6 +182,7 @@ internal sealed unsafe class JpPool
     private int OnLearnJp()
     {
         int v = _learnHook!.OriginalFunction();
+        UiTextProbe.Dump("learn screen");
         try
         {
             byte* m = Enabled() ? SelectedMenuUnit() : null;
