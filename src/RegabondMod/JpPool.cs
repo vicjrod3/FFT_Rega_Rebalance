@@ -32,6 +32,11 @@ internal sealed unsafe class JpPool
     [Function(CallingConventions.Microsoft)] public delegate nint ListFn(nint a, nint b, nint c, nint d, nint e, nint f);
 
     private const string AddJpSig = "48 89 5C 24 08 57 48 83 EC 20 49 63 F9 85 D2 78 42 48 63 D9 48 8D 05 ?? ?? ?? ?? 48 C1 E3 09 48 03 D8 80 7B 01 FF 74 2B F6 43 61 60 75 25";
+    // Learn screen's JP number (a UI callback: the selected unit's JP in the job being learned). Shows job JP + pool there,
+    // so the job grid (raw job JP) and the learn screen (what can be spent) differ by the pool.
+    private const string LearnJpSig = "48 0F BF 05 ?? ?? ?? ?? 48 8D 15 ?? ?? ?? ?? 48 0F BF 0D ?? ?? ?? ?? 48 8B 04 C2 0F B7 84 48 CA 00 00 00 C3";
+    [Function(CallingConventions.Microsoft)] public delegate int LearnJpFn();
+    private IHook<LearnJpFn>? _learnHook; private LearnJpFn? _learnFn;
     private const string PurchaseSig = "48 89 5C 24 08 57 48 83 EC 20 44 0F B7 C1 0F B7 FA 8B D9 E8 ?? ?? ?? ?? 8B CB E8 ?? ?? ?? ?? 0F B7 CF 44 0F B7 C8 E8 ?? ?? ?? ??";
     private const string CostSig = "40 53 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 8B D9 48 85 C0 75 20 48 8B 0D ?? ?? ?? ?? 48 85 C9 74 56";
     private const string List1Sig = "48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 48 89 78 20 41 55 41 56 41 57 48 83 EC 30 33 F6 4C 0F BF D1 4D 8B F9 41 8B D8 8D 6E 01 39 6C 24 70";
@@ -72,7 +77,10 @@ internal sealed unsafe class JpPool
             _buyHook = hooks.CreateHook(_buyFn = OnPurchase, (long)buy).Activate();
             _list1Hook = hooks.CreateHook(_list1Fn = (a, b, c, d, e, f) => WithPool((short)a, () => _list1Hook!.OriginalFunction(a, b, c, d, e, f)), (long)l1).Activate();
             _list2Hook = hooks.CreateHook(_list2Fn = (a, b, c, d, e, f) => WithPool((short)b, () => _list2Hook!.OriginalFunction(a, b, c, d, e, f)), (long)l2).Activate();
-            // The menus' JP numbers stay the job's own JP (Victor, 2026-12-21: the pool must be seen apart from it);
+            nint learn = exe.Find(LearnJpSig);
+            if (learn != 0) _learnHook = hooks.CreateHook(_learnFn = OnLearnJp, (long)learn).Activate();
+            else log("JP pool: the learn screen's JP number wasn't found; it will show the job's own JP.", true);
+            // The job grid's JP numbers stay the job's own JP (Victor, 2026-12-21: the pool must be seen apart from it);
             // only the learn lists count job JP + pool when they decide what can be bought.
             log($"JP pool: {PoolPercent}% of battle JP goes to a pool any job can spend (JP slot 22); turns on once a loaded save checks out.", false);
         }
@@ -163,6 +171,18 @@ internal sealed unsafe class JpPool
     {
         short sel = *_selected;
         return sel is >= 0 and < 64 ? (byte*)_menuUnits[sel] : null;
+    }
+
+    private int OnLearnJp()
+    {
+        int v = _learnHook!.OriginalFunction();
+        try
+        {
+            byte* m = Enabled() ? SelectedMenuUnit() : null;
+            if (m != null) v = Math.Min(JpCap, v + *(ushort*)(m + MenuJp + 2 * PoolSlot));
+        }
+        catch { }
+        return v;
     }
 
     private void OnPurchase(int ability, int job)
