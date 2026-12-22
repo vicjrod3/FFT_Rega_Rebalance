@@ -1,6 +1,6 @@
 # Handoff (2026-12-22, overnight)
 
-**Installed: 2.9.11** (check ModVersion in C:\Reloaded-II\Mods\FFT.Regabonds.Rebalance\ModConfig.json).
+**Installed: 2.9.12** (check ModVersion in C:\Reloaded-II\Mods\FFT.Regabonds.Rebalance\ModConfig.json).
 
 ## Untested in game (2.9.6 to 2.9.11): one session
 1. Knight with Parry + Counter: both can trigger, one per hit (fall-through). The battle log `parry:` and `reaction:` lines show the rolls.
@@ -11,7 +11,15 @@
 6. Iaido / area preview: target an enemy, then Iaido, with the battle log on; the `hud layout` lines are for the preview build.
 7. Guild careers: recruit jobs, job levels, learned abilities, GJP left over (`guild: candidate` lines). Rare bulk-GJP finds are about 1 in 16.
 8. Guild fees and the GJP rows (from 2.9.5).
+10. 2.9.12: careers also pick a secondary skillset, reaction, support and movement from learned abilities (check
+    the recruit's equip screen). The battle log has `gil:` lines for every gil change (for the currency plan).
 9. Performer: Bard and Dancer both show as "Performer" with songs and dances, unlocked by Orator 3 + Geomancer 3.
+
+## Done overnight (research, pushed)
+- research/currency_balance.md: cost table by shop tier and a draft gil progression plan (targets per chapter).
+- research/guild_afford.md: where the Guild's gil check is; fix options. Needs a read-only log of 0xD49460 next.
+- research/guild_uniques.md: story-safety list; **needs Victor's choice**: return as a generic copy (A) or true return (B).
+- research/enhanced_encounters.md: secondary objectives and dynamic loot notes.
 
 ## Next steps
 - Area-damage preview build (after the HUD layout log).
