@@ -8,6 +8,8 @@ FFT.Regabonds.Rebalance/Options/JobText/<Innates>_<Monsters>/FFTIVC/data/enhance
 
 Usage: python -I tools/gen_job_text.py <FF16Tools.CLI.exe> <WotL job.en.nxd> <vanilla TableData dir> <work dir>
 """
+# 2.10.9: innates given by the DLL instead of the job table (EvasionHooks.ParryJobs: the Knight's Parry)
+CODE_INNATE = {76: 'Parry'}
 import os
 import re
 import shutil
@@ -134,6 +136,7 @@ def main():
                 src_row = jobs[i] if innates == 'On' else van[i]  # innates Off: the DLL restores vanilla innates
                 innate = [names.get(int(src_row[f'InnateAbilityId{k}']), '?') for k in range(1, 5)
                           if src_row.get(f'InnateAbilityId{k}') not in (None, '0')]
+                if innates == 'On' and i in CODE_INNATE: innate.append(CODE_INNATE[i])
                 if innate:
                     desc = desc.rstrip() + ' Innate: ' + ', '.join(innate) + '.'
                 new[i] = desc
