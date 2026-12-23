@@ -375,7 +375,7 @@ internal static unsafe class UiTextProbe
                     if (now >= _locateDue) { _locateDue = DateTime.MaxValue; Locate(); LocateValues(); }
                     if (now >= _dumpDue) { _dumpDue = DateTime.MaxValue; _digitsOnly = true; Dump(_dumpScreen); }
                     if (now >= _guildDue) { _guildDue = DateTime.MaxValue; // 2.11.6: the values pass runs on the confirm's look too - it makes the recruit page's gJP line (2.11.5 skipped it)
-                        bool conf = _confirmLook; if (!conf || !ReuseConfirm()) LocateGuild(); LocateValues(); if (conf) _confirmLook = false; else _guildTries++; }
+                        bool conf = _confirmLook; if (!conf || !ReuseConfirm()) LocateGuild(); LocateValues(conf); if (conf) _confirmLook = false; else _guildTries++; }
                 }
                 long s0 = _profClock.ElapsedTicks;
                 if (_guildMode) GuildWatch();
@@ -501,7 +501,10 @@ internal static unsafe class UiTextProbe
     private static nint _curUi;
     private static bool _panelLogged;
 
-    private static void LocateValues()
+    // 2.11.7: the recruit detail page's UI (where its gJP line was made); later detail pages walk only that UI.
+    private static nint _headerUi;
+
+    private static void LocateValues(bool headerOnly = false)
     {
         if (_cloneNode == null || _insertAfter == null) return;
         _pages.Clear(); _clock.Restart();
@@ -511,7 +514,9 @@ internal static unsafe class UiTextProbe
         nint agents = Readable(reg + RegistryAgents, 8) ? *(nint*)(reg + RegistryAgents) : 0;
         if (agents == 0) return;
         var seen = new HashSet<nint>();
-        for (int k = 0; k < AgentSlots && _clock.ElapsedMilliseconds < 150; k++)
+        bool focused = headerOnly && _headerUi != 0 && IsUi(_headerUi);
+        if (focused) Collect(_headerUi, seen, texts);
+        for (int k = 0; !focused && k < AgentSlots && _clock.ElapsedMilliseconds < 150; k++)
         {
             nint ag = Readable(agents + k * 8, 8) ? *(nint*)(agents + k * 8) : 0;
             if (ag == 0 || !Readable(ag, Fields * 8)) continue;
@@ -536,6 +541,7 @@ internal static unsafe class UiTextProbe
             if (panel) continue; // 2.10.2 (Victor): no GJP in the unit banner (Guild grid hover); only the status page and the grid
             _makingPanel = panel; _makingOwner = n;
             if (header && !HeaderGjp) continue;
+            if (header) { _headerUi = ui; if (_copies.Any(c => c.Header && c.Original == n && Alive(c))) continue; } // already has its line
             // 2.9.5 (Victor): each recruit's own fee under its name on the Guild list: a copy of the row's "Lv." text,
             // one line lower. Row k (TeamListListItem, #1, #2 ...) is candidate k; checked against the candidate's level.
             const string row = "Widget/All=All/LayerRoot/TeamListListItem";
@@ -608,7 +614,7 @@ internal static unsafe class UiTextProbe
                 LogLayer(path, parent);
             }
         }
-        BattleLog.Write($"GJP: {made} piece(s) made, {_copies.Count} in use, {_cardTitles.Count} job card(s) ({_clock.ElapsedMilliseconds} ms)");
+        BattleLog.Write($"GJP: {made} piece(s) made, {_copies.Count} in use, {_cardTitles.Count} job card(s){(focused ? ", detail page only" : "")} ({_clock.ElapsedMilliseconds} ms)");
     }
 
     // The job grid header's GJP row: off until it is tested with a later feature batch (2.8.17 crashed there by
