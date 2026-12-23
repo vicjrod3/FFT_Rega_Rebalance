@@ -10,6 +10,8 @@ Usage: python -I tools/gen_job_text.py <FF16Tools.CLI.exe> <WotL job.en.nxd> <va
 """
 # 2.10.9: innates given by the DLL instead of the job table (EvasionHooks.ParryJobs: the Knight's Parry)
 CODE_INNATE = {76: 'Parry'}
+# 2.12.0: GeomancerInnate (weapon hits cast the tile's Geomancy), after the Innate sentence, innates On only
+CODE_EXTRA = {86: 'Weapon attacks also cast the Geomancy of the tile it stands on.'}
 import os
 import re
 import shutil
@@ -139,6 +141,8 @@ def main():
                 if innates == 'On' and i in CODE_INNATE: innate.append(CODE_INNATE[i])
                 if innate:
                     desc = desc.rstrip() + ' Innate: ' + ', '.join(innate) + '.'
+                if innates == 'On' and i in CODE_EXTRA:
+                    desc = desc.rstrip() + ' ' + CODE_EXTRA[i]
                 new[i] = desc
             for i in sorted(MONSTER):
                 if i not in texts or i not in jobs:

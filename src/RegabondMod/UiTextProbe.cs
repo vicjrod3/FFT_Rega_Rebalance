@@ -635,7 +635,7 @@ internal static unsafe class UiTextProbe
     private const int CardValueNudge = 6;
     // 2.9.4 (Victor: a smaller G): the game's text has inline scale codes (its own numbers use U+F0080 before a
     // comma and U+F0100 after it: 128/256 then 256/256; "To Next Level" starts at U+F00CC). G at 75%, then JP at 100%.
-    private const int HeaderCharW = 15;
+    private const int HeaderCharW = 15, MeasuredDigitW = 17;
     private const string GjpLabel = "gJP"; // 2.10.2 (Victor): a plain lowercase g instead of the scaled G
     private const int BarExtra = 20; // 2.9.2-2.9.4: the header bar sat on the G
     private const int CardGWidth = 11, CardGDrop = 2; // 2.9.19: the G sat too low (was 12 / 4)
@@ -981,9 +981,10 @@ internal static unsafe class UiTextProbe
                                               : !c.Header || (grid && !cardUp) || (_guildMode && Showing((byte*)c.Owner) && OwnerUiShown(c.Owner)));
             // 2.11.9: on the status pages the label piece carries the whole line, "gJP 1293", left-aligned where the
             // label sits; the separate right-aligned number overlapped the label (the copies' widths aren't measured).
-            if (c.Header && c.Kind == 'V') show = false;
-            string text = !show ? "" : c.Kind == 'L' ? (c.Header ? $"{c.Fixed ?? GjpLabel} {pool}" : c.Fixed ?? GjpLabel) : c.Kind == 'V' ? pool.ToString() : "";
-            if (show && c.Header && c.Kind == 'L')
+            // 2.12.0: back to label + number pieces (the one-string line sat too far right: the piece's alignment isn't
+            // known); the number keeps the start a vanilla-width number has, growing right (see below).
+            string text = !show ? "" : c.Kind == 'L' ? c.Fixed ?? GjpLabel : c.Kind == 'V' ? pool.ToString() : "";
+            if (false)
             {
                 if (c.BaseX != 0 && *(int*)(n + NodeX) != c.BaseX) { *(int*)(n + NodeX) = c.BaseX; n[NodeDirty] = 1; }
                 // 2.11.10: the label piece is right-aligned in its box: the box is sized to the text so it starts at the label's x
@@ -997,7 +998,10 @@ internal static unsafe class UiTextProbe
             {
                 int refDigits = Digits(c.Measure);
                 if (refDigits == 0) refDigits = 3;
-                int nx = c.BaseX + refDigits * c.DigitW - width;
+                // 2.12.0: the number piece is right-aligned; each digit past the vanilla number's count moves it right by a
+                // measured digit width (17 px), so the number starts where "JP 298"'s does and never covers "gJP".
+                int extra = Math.Max(0, pool.ToString().Length - refDigits) * MeasuredDigitW;
+                int nx = c.Header ? c.BaseX + extra : c.BaseX + refDigits * c.DigitW - width;
                 if (*(int*)(n + NodeX) != nx) { *(int*)(n + NodeX) = nx; n[NodeDirty] = 1; }
                 if (*(int*)(n + NodeW) < width + 32) { *(int*)(n + NodeW) = width + 32; n[NodeDirty] = 1; } // 2.10.2: room for 4+ digits, no squeeze
                 // 2.10.7: a value wider than the vanilla number ("1,039" vs "966") grows left; its label moves left with it
@@ -1009,7 +1013,7 @@ internal static unsafe class UiTextProbe
                     {
                         if (l.Kind != 'L' || !l.Header || l.Owner != c.Owner || l.Ui != c.Ui || l.BaseX == 0) continue;
                         byte* ln = (byte*)l.Node;
-                        int lx = l.BaseX - over;
+                        int lx = l.BaseX; _ = over; // 2.12.0: the label stays put
                         if (*(int*)(ln + NodeX) != lx) { *(int*)(ln + NodeX) = lx; ln[NodeDirty] = 1; }
                     }
                 }

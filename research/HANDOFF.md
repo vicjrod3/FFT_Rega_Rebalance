@@ -115,3 +115,10 @@
   start the game, Mandalia test battle, Madison (Geomancer, Nature's Wrath equipped) on different terrain types;
   let enemies hit her with weapons. Wanted in the log: "nature probe: ... queued", then an "action: unit 17 -> ..."
   line with the Geomancy ability id, per terrain. "[not the frame thread]" marks checks off the game's frame thread.
+
+## 2.12.0 (not installed; coordinator tests with Victor's go)
+- Geomancer innate built (GeomancerInnate.cs; research/geomancer_innate.md "Probe result and build"). Job text
+  (innates On variants) adds "Weapon attacks also cast the Geomancy of the tile it stands on."
+- Recruit/status gJP: back to label + number pieces; the right-aligned number moves right 17 px per digit past the
+  vanilla JP number's count, so it starts like "JP 298" and the label stays put.
+- Probe saves stored as test state "probe-1223"; Victor's saves restored and verified; Tests\naturewrath.txt removed.

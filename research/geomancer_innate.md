@@ -48,3 +48,20 @@ check. Needs ability text and a JP cost; the job's innate stays.
   it equipped queues the counter; the "action:" log line of the counter then shows the resolved Geomancy ability
   and the reaction watch shows the slot as it runs. With that, the innate (attacker casts its tile's Geomancy after
   a weapon hit) can reuse the game's own resolution.
+
+## Probe result and build (2.12.0)
+- Probe run (log battle-20261223-1223.txt): with Tests\naturewrath.txt, Madison (Nature's Wrath) on a grass tile
+  answered a weapon hit with "ability 130 formula 36" (the tile's Geomancy), proc 80%.
+- The reaction runner 0x282E38 dispatches queued reactions (unit +0x1CE) by id; 0x1B5's case (0x2830D0): tile index
+  = y (+0x50) x map width (byte 0xC6AD6A) + layer (+0x51 bit 7) x 256 + x (+0x4F); surface = byte at 0xD8DCB0 +
+  index x 8, & 0x3F; ability = byte at 0x67F750 + surface; then 0x283280(unit, 0x11, ability, 0) builds the action
+  at unit +0x1A0 aimed at the unit in the counter-target index 0x186AFF4 (no range check with r9 = 0).
+- "auto" (0x186AF80) is 1 for forecasts/previews (no roll) and 0 for the real hit; the actor byte (0x7B0770) is the
+  acting unit's index for real actions (values above 0x14 are previews' virtual units).
+- GeomancerInnate.cs: after the hit-reaction dispatch (0x30BBA8) of a real hit with ability 0 by a job-86 unit, it
+  queues 0x1B5 on the Geomancer; when the runner handles it, the counter-target index is the unit it hit (units
+  before it react first; later ones wait one call). Dropped if not run within 5 s. Generic innates On only.
+- To check in game: a Geomancer (job 86) attacks with its weapon; the log shows "geomancer innate: ... hit ...",
+  then "... casts ability N (its tile's Geomancy) at ...", and the Geomancy animation plays on the target.
+  Watch for: target correct, no self-cast, no softlock when the target dies from the weapon hit or when the target
+  also counters.
