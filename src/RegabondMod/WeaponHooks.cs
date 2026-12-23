@@ -90,6 +90,8 @@ internal sealed unsafe class WeaponHooks
     private VoidFn? _gunFn, _xaFn, _modifiers, _critical, _damage;
     private ItemDataFn? _itemData;
     private nint _wp, _bonus, _xa, _ya, _attacker, _weaponId;
+    // 2.12.1: the game's "unit making this attack" pointer, for the Geomancer innate.
+    internal static byte** AttackerGlobal;
     private IHook<IntFn>? _procHook;
     private IntFn? _procFn;
     private RollFn? _roll;
@@ -103,6 +105,7 @@ internal sealed unsafe class WeaponHooks
         nint w = exe.Find(WeaponXaSig);
         if (w == 0) { _log("weapon damage routine not found - guns, axes, flails and procs keep the game's rules.", true); return; }
         _attacker = Rel(w + 13, w + 9);
+        AttackerGlobal = (byte**)_attacker;
         _weaponId = Rel(w + 20, w + 16);
         _xa = Rel(w + 0x3A, w + 0x36);
         nint g = exe.Find(GunSig);
