@@ -34,3 +34,11 @@ Since 2.12.3 there's no text change: the game builds the box from a fixed 1500 i
 (ComfirmWindowEmploy, routine 0x29E86C). The mod puts the selected recruit's fee into that constant before the box is
 built. Victor's 1-2 s delay was on 2.12.2, which still rewrote the text after the box drew; 2.12.3 has not been tested
 yet. If the window isn't built at that moment, the old text fix runs as a fallback, and the log says which one ran.
+
+## 2.12.5 additions
+- Recruit grid: a copy of the game's gil coin (the image beside the Guild's gil total, found by its value) goes first
+  on the fee line, then the amount (no "gil"). If the coin isn't in the grid's own UI, the line keeps "gil" (logged).
+  gJP line: a grey "gJP" label (copy of the card's level text, coloured with the banner labels' grey, found by
+  comparing the banner's "Next" label with its white JP number), then the amount, right edge unchanged.
+- Units > Status > Equipment job box ("Geomancer Lv. 5 Next 479 |JP371"): copies of that JP's own bar, "JP" label and
+  number, inside the same board, placed after the JP number (digits x 19 px + 16 px gap), label "gJP", number = pool.
