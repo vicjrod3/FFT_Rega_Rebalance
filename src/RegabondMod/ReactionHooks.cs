@@ -109,7 +109,7 @@ internal sealed unsafe class ReactionHooks
     private byte** _defender, _slot; // the unit reacting and its reaction slot (+0x10 = the reaction that will run)
     private int* _fsFlag;            // 1 while the current action was answered by First Strike
     private byte* _units;            // 21 battle units, 0x200 bytes each
-    private int _rollId;             // the reaction whose roll is running, 0 when none
+    [ThreadStatic] private static int _rollId; // the reaction whose roll is running on this thread, 0 when none (2.10.4: the AI looks ahead on its own thread)
     private int _fsAttacker = -1, _fsX, _fsY, _fsZ;
     private int _resumed = -1; private long _resumedAt;
 

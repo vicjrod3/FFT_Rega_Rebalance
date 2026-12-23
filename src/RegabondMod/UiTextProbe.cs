@@ -338,7 +338,7 @@ internal static unsafe class UiTextProbe
     private static delegate* unmanaged<byte*, byte*, byte*, void> _insertAfter;
     private const int NodeParent = 0x18, NodeX = 0x38, NodeY = 0x3C, NodeW = 0x40, NodeH = 0x44, NodeOpacity = 0x6C, NodeDirty = 0x95;
     private const int CardGjpX = 290, HeaderRow = 34;
-    private sealed class Copy { public nint Node, Parent, Original, Measure, Owner; public bool Header, Panel; public char Kind; public int BaseX, DigitW; public string Shown = ""; public string? Fixed; public int Index; }
+    private sealed class Copy { public nint Node, Parent, Original, Measure, Owner, Ui; public bool Header, Panel; public char Kind; public int BaseX, DigitW; public string Shown = ""; public string? Fixed; public int Index; }
     private static bool _makingPanel; private static nint _makingOwner;
     private static readonly Dictionary<nint, (nint node, int x)> _cardValueX = new();
     private static readonly List<Copy> _copies = new();
@@ -511,7 +511,7 @@ internal static unsafe class UiTextProbe
         if (*(int*)(copy + NodeType) == TextNode && c.Kind != 'I') *(int*)(copy + TextKey) = 0;
         *(int*)(copy + NodeX) = x; *(int*)(copy + NodeY) = y;
         copy[NodeDirty] = 1;
-        c.Node = (nint)copy; c.Parent = (nint)parent;
+        c.Node = (nint)copy; c.Parent = (nint)parent; c.Ui = ui;
         if (c.Header) { c.Panel = _makingPanel; c.Owner = _makingOwner; }
         _copies.Add(c);
         return copy;
@@ -621,6 +621,10 @@ internal static unsafe class UiTextProbe
 
     private static bool Alive(Copy c)
     {
+        // 2.10.4: a copy belongs to the screen (UI) it was made in, and is freed with it. Once that UI is gone the copy
+        // must never be touched again: writing its visible/dirty bytes into freed memory corrupted the heap (the
+        // crashes during enemy turns after a status screen had been opened in battle).
+        if (c.Ui == 0 || !IsUi(c.Ui)) return false;
         byte* parent = (byte*)c.Parent;
         if (!Readable(c.Parent, LayerFirst + 8)) return false;
         int guard = 0;
