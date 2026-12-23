@@ -93,6 +93,8 @@ internal sealed unsafe class ReactionHooks
     };
     private static string Name(int id) => Names.TryGetValue(id, out var n) ? n : $"reaction 0x{id:X}";
 
+    // 2.10.5: the game calls the roll as a leaf that keeps r11; its callers (Shirahadori/Archer's Bane at 0x30AFEC and
+    // others) keep a pointer in r11 across the call. Saving r11 (RegSave) stops the crash on enemy turns (a write to address 2).
     [Function(CallingConventions.Microsoft)] public delegate int RollFn(int max, int chance);
     [Function(CallingConventions.Microsoft)] public delegate void HitFn(ushort id, byte mask);
     [Function(CallingConventions.Microsoft)] public delegate void IdFn(ushort id);
@@ -139,7 +141,7 @@ internal sealed unsafe class ReactionHooks
             h._defender = (byte**)(critical + 13 + exe.Int32At(critical + 9));
             _slotStatic = h._slot;
             UiTextProbe.FrameTick += () => { try { NatureWatch(); } catch { _nwUntil = 0; _slotStatic = null; } };
-            h._roll = hooks.CreateHook<RollFn>(h._rollFn = h.OnRoll, (long)roll).Activate();
+            h._roll = RegSave.CreateHook<RollFn>(hooks, h._rollFn = h.OnRoll, (long)roll, 11).Activate();
             h._hit = hooks.CreateHook<HitFn>(h._hitFn = h.OnHitReaction, (long)hit).Activate();
             h._hitMp = hooks.CreateHook<IdFn>(h._hitMpFn = id => h.Run(OnHit, id), (long)hitMp).Activate();
             h._damage = hooks.CreateHook<IdFn>(h._damageFn = id => h.Run(OnDamage, id), (long)damage).Activate();

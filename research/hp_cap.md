@@ -76,3 +76,13 @@ unknown in the UI.
 - The crash during enemy turns in that session was not the HP test: all four recent dumps (also before the test
   existed) share one signature, traced to the gJP screen pieces being written after their screen was freed (2.10.4).
 - Test turned off on Victor's PC (Tests/hpcap.txt deleted) until the status clamp is found.
+
+## 2.10.5: the real crash (enemy turns)
+- Dump 27752 (resumed autosave): the original fault is native, FFT_enhanced+0x30B11A `mov byte [r11+2], 0xB`
+  (write to 0x2), in the Shirahadori/Archer's Bane routine 0x30AFEC, right after its call to the reaction roll 0x278E68.
+- 0x278E68 is a leaf without unwind data that never writes r11; the compiler let callers keep pointers in r11 across
+  the call. Our managed roll hook clobbered r11. The coreclr frames in every dump are the secondary crash.
+- Fix: RegSave.cs - the roll hook goes through a stub that saves r11 (and the shown-fee getter 0x2EECF8 saves r9-r11,
+  the volatile registers it leaves alone). Checked all hooked functions: every other one clobbers all volatiles itself.
+- Stub verified standalone (scratchpad refl test): without it managed code trashes r10/r11; with it they survive.
+- Not caused by the HP test; units with HP 1500 in the autosave are harmless (16-bit fields, damage cap 999).
