@@ -11,3 +11,12 @@
   exists and deletes it otherwise; a restart is needed when the file changes (as for the other options).
 - Covers: Dragonheart, First Strike, Archer's Bane (use bows/guns on the Archer), Mana Shield, enemy Auto-Potion,
   Cup of Life, Soulbind, crystals (Lv1 Goblins die in one hit), and the Knight's Parry by job on enemy Knights.
+
+## 2.11.2: humans only in human slots (coordinator's run, battle 2)
+- 2.11.1 put the test Knights into monster slots: they spawned with no gear and an Archer's body. An override can't
+  change a slot's monster/male/female flag (ENTD byte), and monster slots have gear 0 (none) where human slots have
+  254 (chosen by level), so a human in a monster slot gets neither gear nor a matching sprite.
+- Now: monsters go into monster slots, humans into human slots (keeping the slot's own sprite set, i.e. its gender),
+  preferring a slot whose original job is the unit's job (the battle may load graphics by the slot's job).
+- Human slots exist only in 158, 160, 162, 164, 166 and 168, and almost all are random, so the human test units
+  appear only in those variants and by chance; 157/159/161/163/165/167 bring only the monster tests.
