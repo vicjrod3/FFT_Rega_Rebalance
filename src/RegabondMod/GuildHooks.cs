@@ -92,6 +92,9 @@ internal sealed unsafe class GuildHooks
         {
             _syncSel = i; _syncDirty = false;
             _syncWant = i >= 0 && i < Candidates && _candidates[i * CandidateSize + RSlot] != 0xFF ? Scaled(i, _feeOriginal!(i)) : _gateVanilla;
+            // 2.12.4: the confirm window's fee constants follow the cursor too, in case the window is set up before
+            // the hook sees the final selection.
+            if (_confirmImm1 != null && _syncWant > 0) { *_confirmImm1 = _syncWant; *_confirmImm2 = _syncWant; }
         }
         int want = _syncWant;
         if (want != *_gate)
