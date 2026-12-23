@@ -1,0 +1,70 @@
+# Can the 999 HP cap be lifted? (research, 2026-12-23)
+
+Read-only look at FFT_enhanced.exe, nothing built. Addresses are RVAs.
+
+## Verdict: partial → likely feasible, needs one live UI test
+
+The cap is not spread through the game. It's a short list of `999` constants, every one a single
+immediate value that a hook or a 4-byte patch can raise. The storage already holds bigger numbers. The
+one unknown is the **screens**: whether the HUD, status screens and damage popups draw 4 digits cleanly.
+Only an in-game test can show that.
+
+## Storage (fine)
+
+- **Battle unit:** HP, max HP, MP and max MP are 16-bit words (+0x30/+0x32/+0x34/+0x36). The damage code
+  compares them as signed words, so the safe ceiling is 32,767. 9,999 fits easily.
+- **Roster/save:** the unit record keeps the *raw* HP/MP growth value (24 bits, clamped to 0xFFFFFF at
+  0x276F8E). Max HP is recalculated from it at every battle and menu, and the cap is applied then.
+  Nothing capped is written to the save, so raising the cap and later lowering it again is
+  **save-compatible** both ways.
+- **The engine already supports more than 999.** The stat routine (0x276EBC) picks the cap from unit byte
+  +6 bit 0x04: 999 normally, **65,535** with the flag. The flag also divides by 10 instead of 100, so
+  stats come out ×10. It's an unused or special-unit path, so it can't be used as is. It does show that
+  the code after it copes with HP above 999.
+
+## Every 999 site that matters (9)
+
+| # | RVA | What it caps | Change needed |
+|---|---|---|---|
+| 1 | 0x276F11 | stat calc: max HP / max MP from raw growth | raise 999 (or set the 0x04 path's cap without ×10) |
+| 2 | 0x277B8B | equipment bonus added to max HP / max MP | raise 999 |
+| 3 | 0x284A7D | copy of HP / max HP / MP into the **display** struct (clamps <1000) | raise, *or keep it to show 999 while the real value is higher* |
+| 4 | 0x30A321 | final damage/heal result: HP damage, HP heal, MP damage, MP heal (the **999 damage cap**) | raise if hits should do more than 999 |
+| 5 | 0x30A0F5 | two formula outputs (damage/heal pair) | with #4 |
+| 6 | 0x3095C6 | a %-of-max-HP formula result | with #4 |
+| 7 | 0x30C518 | another formula's damage result (clamped 1..999) | with #4 |
+| 8 | 0x30B9CD | absorb or restore amount added to the heal field (reaction 0x1BD path) | with #4 |
+| 9 | 0x30BCF5 | same, second path | with #4 |
+
+The other `0x3E7` constants in the exe aren't HP: a timer (0x3485BE), loop bounds (0x3FB3E0, 0x3912B6),
+UI list code (0x391D75) and a non-battle routine (0xF00B6).
+
+- **MP:** sites 1, 2 and 3 cap MP together with HP. Raising MP is the same work and optional.
+- **The 999 damage cap:** sites 4-9 are separate from the HP cap. HP could go past 999 while single hits
+  stay capped at 999. With our pacing, hits are well under 999, so the damage cap barely matters
+  until the late game.
+
+## Formulas and AI
+
+- **%-based formulas** (Gravity/Graviga, Lich, Demi-type, Blood Price-style MaxHP%) read the 16-bit max
+  HP. They scale naturally. Their results then pass through the damage cap (#4-#7).
+- **Death/Doom/KO checks** test HP == 0, not 999.
+- **No AI code compares HP against 999.** I didn't find a 999 constant in the AI routines.
+- **Fixed amounts** (Potion 30/70/150, Elixir sets HP to max, Phoenix Down) are unaffected.
+
+## Risks
+
+- **UI (unknown, main risk):** whether 4-digit HP fits in the battle HUD, unit status screens, formation
+  and party menus, and damage popups. Site 3 suggests the screens were only ever given ≤999. They might
+  cut off a digit, overlap the "/", or draw correctly.
+- **Other mods:** anything else that assumes ≤999 (e.g. WotL Restoration's own code, if any).
+
+## How to try it cheaply (when wanted)
+
+A DLL option that patches sites 1-3 to 9,999 at start, with our JobData unchanged. Then give one unit max
+HP over 999 for a single battle (e.g. a temporary JobData multiplier), and look at the HUD, status screen,
+formation menu and a heal popup. If the screens are fine, add sites 4-9 for the damage cap as a separate
+choice. Undo is turning the option off. Saves aren't affected.
+
+**Count:** 9 code sites (3 for the HP cap, 6 for the damage cap). Risk: low in the battle code,
+unknown in the UI.
