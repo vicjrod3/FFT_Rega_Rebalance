@@ -170,8 +170,8 @@ Stats used: Lv10 Knight PA 5, Monk PA 6, Thief Sp 7, BM MA 7; Lv20 Knight PA 6, 
    Also moves human-vs-human balance (Knights hit humans harder from Ch4).
 2. **Monk fists fall behind late.** Fists grow only with PA: 32 at Lv10 but 80 at Lv99, while the Knight goes 20 -> 156.
    Monks out-hit Knights early (as you want) but drop to half by Lv50. Lever (smallest): let Martial Arts grow with level,
-   x1.5 at Lv1 rising to about x2.5 at Lv99 (x(1.5 + level/100)). Keeps the Lv8 hit you tested (38 -> 39) and puts a Lv99
-   Monk at about 133, above a Knight with the same tier of weapon only through the late WP. Also affects Monks vs humans.
+   x1.5 at Lv1 rising to about x2.5 at Lv99 (x(1.5 + level/100)). Barely changes the Lv8 hit you tested (38 -> 40) and puts a Lv99
+   Monk at about 134 (a Knight with Icebrand does 156, about 130 with Icebrand at WP 10). Also affects Monks vs humans.
 3. **Doublehand doubles everything:** 312 at Lv99 is 2-3 hits on anything. Lever: Doublehand x1.5 instead of x2.
 4. **Unsold ultimate weapons** (Javelin WP 16 for Jump, Chirijiraden WP 22, Excalibur/Ragnarok/Chaos Blade) roughly halve
    hits-to-kill once found. That may be the reward you want; if not, trim their WP.
