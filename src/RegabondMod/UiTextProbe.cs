@@ -502,10 +502,11 @@ internal static unsafe class UiTextProbe
     private static delegate* unmanaged<byte*, byte*, byte*, void> _insertAfter;
     private const int NodeParent = 0x18, NodeX = 0x38, NodeY = 0x3C, NodeW = 0x40, NodeH = 0x44, NodeOpacity = 0x6C, NodeDirty = 0x95;
     private const int CardGjpX = 290, HeaderRow = 34;
-    private sealed class Copy { public nint Node, Parent, Original, Measure, Owner, Ui; public bool Header, Panel; public char Kind; public int BaseX, DigitW; public string Shown = ""; public string? Fixed; public int Index; }
+    private sealed class Copy { public nint Node, Parent, Original, Measure, Owner, Ui; public bool Header, Panel, Strip; public char Kind; public int BaseX, DigitW; public string Shown = ""; public string? Fixed; public int Index; }
     private static bool _makingPanel; private static nint _makingOwner;
     private static readonly Dictionary<nint, (nint node, int x)> _cardValueX = new();
     private static readonly List<Copy> _copies = new();
+    private static readonly Dictionary<nint, int> _movedNext = new();
     private static readonly List<nint> _cardTitles = new();
     // Each text piece's chain above it (layers, reference nodes and their components), for "is this card showing".
     private static readonly Dictionary<nint, nint[]> _ancestors = new();
@@ -604,6 +605,9 @@ internal static unsafe class UiTextProbe
                 var num = texts.FirstOrDefault(t => t.path.StartsWith(prefix + "/GroupJobEXP/", StringComparison.Ordinal) && t.path.Contains("/Group04/NumLvUp=") && t.path.EndsWith("/TextNum"));
                 if (num.node != 0 && _ancestors.ContainsKey(num.node))
                 {
+                    // 2.12.4 (Victor): the "To Next Level" number and the gJP number move one digit right so a 4-digit
+                    // value fits (overlapping the job art a little is fine). The vanilla number is moved once.
+                    { byte* nn = (byte*)num.node; int cur = *(int*)(nn + NodeX); if (!_movedNext.TryGetValue(num.node, out int mx) || mx != cur) { cur += CardDigitW; *(int*)(nn + NodeX) = cur; nn[NodeDirty] = 1; _movedNext[num.node] = cur; } }
                     int vx = AbsX(num.node) - AbsX(n) + x + CardValueNudge; // 2.8.17 screenshot: about 7 px short of 275's right edge
                     Dup(ui, (byte*)num.node, parent, label, vx, 0, new Copy { Kind = 'V', Original = num.node, Measure = num.node, BaseX = vx, DigitW = CardDigitW });
                 }
@@ -773,8 +777,9 @@ internal static unsafe class UiTextProbe
         byte* bp = *(byte**)(best + NodeParent);
         if (bp == null) return;
         int left = layerAbsX + barLocalX - 6, right = bestAbs + *(int*)(best + NodeW);
-        var copy = Dup(ui, best, bp, best, *(int*)(best + NodeX) + (left - bestAbs), *(int*)(best + NodeY) + HeaderRow, new Copy { Kind = 'I', Original = (nint)best, Header = true });
-        if (copy != null) { *(int*)(copy + NodeW) = Math.Max(40, right - left); BattleLog.Write($"GJP: banner from {Str(*(byte**)(best + NodeName))}, {left}..{right}"); }
+        int stripW = Math.Max(40, right - left);
+        var copy = Dup(ui, best, bp, best, *(int*)(best + NodeX) + (left - bestAbs), *(int*)(best + NodeY) + HeaderRow, new Copy { Kind = 'I', Original = (nint)best, Header = true, Strip = true, BaseX = stripW });
+        if (copy != null) { *(int*)(copy + NodeW) = stripW; BattleLog.Write($"GJP: banner from {Str(*(byte**)(best + NodeName))}, {left}..{right}"); }
     }
 
     private static void LogLayer(string path, byte* parent)
@@ -1008,7 +1013,16 @@ internal static unsafe class UiTextProbe
                 // 2.12.0: the number piece is right-aligned; each digit past the vanilla number's count moves it right by a
                 // measured digit width (17 px), so the number starts where "JP 298"'s does and never covers "gJP".
                 int extra = Math.Max(0, pool.ToString().Length - refDigits) * MeasuredDigitW;
-                int nx = c.Header ? c.BaseX + extra : c.BaseX + refDigits * c.DigitW - width;
+                // 2.12.4: "gJP" is one character longer than "JP", so the header number starts one character further
+                // right than JP's, and the row's dark strip grows by the same amount (Victor: it may stick out).
+                int nx = c.Header ? c.BaseX + extra + HeaderCharW : c.BaseX + refDigits * c.DigitW - width;
+                if (c.Header)
+                    foreach (var st in _copies)
+                        if (st.Strip && st.Owner == c.Owner && st.Ui == c.Ui && st.Node != 0)
+                        {
+                            byte* sn = (byte*)st.Node; int sw = st.BaseX + extra + HeaderCharW;
+                            if (*(int*)(sn + NodeW) != sw) { *(int*)(sn + NodeW) = sw; sn[NodeDirty] = 1; }
+                        }
                 if (*(int*)(n + NodeX) != nx) { *(int*)(n + NodeX) = nx; n[NodeDirty] = 1; }
                 if (*(int*)(n + NodeW) < width + 32) { *(int*)(n + NodeW) = width + 32; n[NodeDirty] = 1; } // 2.10.2: room for 4+ digits, no squeeze
                 // 2.10.7: a value wider than the vanilla number ("1,039" vs "966") grows left; its label moves left with it
