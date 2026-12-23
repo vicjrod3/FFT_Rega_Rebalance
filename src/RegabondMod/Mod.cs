@@ -73,6 +73,8 @@ public class Mod : IMod
         try { MoveHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"after-move hooks failed: {e.Message}", true); }
         try { GilLog.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"gil log failed: {e.Message}", true); }
         try { ReactionHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"reaction hooks failed: {e.Message}", true); }
+        GeomancerInnate.On = config.GenericInnates == OnOff.On;
+        try { GeomancerInnate.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Geomancer innate failed: {e.Message}", true); }
         try { HpCapTest.Install(exe, hooks, exeBase, modDir, log); } catch (Exception e) { log($"HP cap test failed: {e.Message}", true); }
         try { CrystalTimer.Install(exe, exeBase, log); } catch (Exception e) { log($"crystal timer failed: {e.Message}", true); }
         FallenHooks.Dir = modDir;

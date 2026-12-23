@@ -138,7 +138,10 @@ internal sealed unsafe class ReactionHooks
                 _gAuto = (int*)(hit + 0x20 + exe.Int32At(hit + 0x1B));
                 _gInReaction = (int*)((byte*)_gAuto + 0x1C);
             }
+            if (exe.ByteAt(hit + 0x47) == 0x0F && exe.ByteAt(hit + 0x48) == 0xB7 && exe.ByteAt(hit + 0x49) == 0x05)
+                ActionAbility = (ushort*)(hit + 0x4E + exe.Int32At(hit + 0x4A)); // the answered action's ability (slot +0x28)
             h._defender = (byte**)(critical + 13 + exe.Int32At(critical + 9));
+            DefenderPtr = h._defender;
             _slotStatic = h._slot;
             UiTextProbe.FrameTick += () => { try { NatureWatch(); } catch { _nwUntil = 0; _slotStatic = null; } };
             h._roll = RegSave.CreateHook<RollFn>(hooks, h._rollFn = h.OnRoll, (long)roll, 11).Activate();
@@ -399,6 +402,9 @@ internal sealed unsafe class ReactionHooks
     internal static int FrameThread; // the game's frame thread; other threads are the AI looking ahead
     private static string Ahead => FrameThread != 0 && Environment.CurrentManagedThreadId != FrameThread ? " [not the frame thread]" : "";
     internal static byte* Units => _unitsStatic;
+    internal static byte** DefenderPtr; internal static ushort* ActionAbility;
+    internal static byte* ActorPtr => _gActor; internal static int* AutoPtr => _gAuto;
+    internal static bool IsUnit(byte* p) => Valid(p, 0x200);
     private static bool Valid(byte* p, int len = 0x40) => p != null && _unitsStatic != null && p >= _unitsStatic && p + len <= _unitsStatic + 21 * 0x200;
     private byte* Unit(int i) => i is >= 0 and < 21 ? _units + i * 0x200 : null;
 
