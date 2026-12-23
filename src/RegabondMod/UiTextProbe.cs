@@ -516,6 +516,8 @@ internal static unsafe class UiTextProbe
     {
         if (_cloneNode == null || _insertAfter == null) return;
         _pages.Clear(); _clock.Restart();
+        if (headerOnly && _headerUi != 0 && IsUi(_headerUi) && _copies.Any(c => c.Header && c.Ui == _headerUi && Alive(c)))
+        { if (BattleLog.On) BattleLog.Write($"GJP: detail page line in place ({_clock.ElapsedMilliseconds} ms)"); return; }
         var texts = new List<(nint node, string path, nint ui)>();
         _ancestors.Clear(); _uiOf.Clear();
         nint reg = Readable((nint)_registry, 8) ? *_registry : 0;
@@ -973,7 +975,15 @@ internal static unsafe class UiTextProbe
             }
             bool show = pool >= 0 && (c.Panel ? Showing((byte*)c.Owner) && OwnerUiShown(c.Owner)
                                               : !c.Header || (grid && !cardUp) || (_guildMode && Showing((byte*)c.Owner) && OwnerUiShown(c.Owner)));
-            string text = !show ? "" : c.Kind == 'L' ? c.Fixed ?? GjpLabel : c.Kind == 'V' ? pool.ToString() : "";
+            // 2.11.9: on the status pages the label piece carries the whole line, "gJP 1293", left-aligned where the
+            // label sits; the separate right-aligned number overlapped the label (the copies' widths aren't measured).
+            if (c.Header && c.Kind == 'V') show = false;
+            string text = !show ? "" : c.Kind == 'L' ? (c.Header ? $"{c.Fixed ?? GjpLabel} {pool}" : c.Fixed ?? GjpLabel) : c.Kind == 'V' ? pool.ToString() : "";
+            if (show && c.Header && c.Kind == 'L')
+            {
+                if (c.BaseX != 0 && *(int*)(n + NodeX) != c.BaseX) { *(int*)(n + NodeX) = c.BaseX; n[NodeDirty] = 1; }
+                if (*(int*)(n + NodeW) < 200) { *(int*)(n + NodeW) = 200; n[NodeDirty] = 1; }
+            }
             int width = text.Length * c.DigitW;
             if (show && c.Kind == 'V' && c.Header && pool >= 0) (text, width) = FitValue(pool, c.DigitW, HeaderValueRoom);
             if (n[NodeVisible] != (show ? 1 : 0)) { n[NodeVisible] = (byte)(show ? 1 : 0); n[NodeDirty] = 1; }
