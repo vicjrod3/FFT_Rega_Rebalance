@@ -2,7 +2,7 @@
   "ModId": "FFT.Regabonds.Rebalance",
   "ModName": "FFT RegaBalance",
   "ModAuthor": "Regabond",
-  "ModVersion": "2.12.6",
+  "ModVersion": "2.12.7",
   "ModDescription": "Rebalances weapons, armors, jobs, and monsters for longer, more tactical fights. Built on WotL Restoration. Right-click > Configure Mod for options: combat pacing, monster toughness, status durations, spell power and economy, JP costs and more.",
   "ModDll": "FFT.Regabonds.Rebalance.dll",
   "ModIcon": "FFT.jpg",
