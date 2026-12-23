@@ -50,6 +50,9 @@ internal static unsafe class MenuProbe
                 }
                 _lines++;
                 BattleLog.Write($"menu probe {_snaps}: {changed} byte(s) changed;{sb}");
+                // 2.12.6: which screens are up (shown UIs and their shown widgets), to tell the roster's job screens apart
+                string ms = UiTextProbe.MenuState != null ? $"0x{UiTextProbe.MenuState() & 0xFFFF:X4}" : "?";
+                BattleLog.Write($"menu probe {_snaps} screens: state {ms}, sel {UiTextProbe.Selected?.Invoke() ?? -1};{UiTextProbe.ShownWidgets()}");
             }
             _last = now;
         }

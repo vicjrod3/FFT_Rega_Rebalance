@@ -148,7 +148,7 @@ internal static unsafe class UiTextProbe
     // comma code is scaled to match), gJP right-aligned near the end of the card's name area. Measured: a full-size
     // character is about 16-17 px wide, so 14 at 7/8 (a comma about half).
     // 2.12.2 (Victor: still crowding the next card): right edge 300 -> 265 px from the card's text start.
-    private const int ListGjpRight = 265, ListGjpCharW = 14, ListGjpGap = 8, ListCoinSize = 28;
+    private const int ListGjpRight = 265, ListGjpCharW = 14, ListGjpGap = 8, ListCoinSize = 28, ListLabelDrop = 2, BannerLabelW = 40;
     private const string ListScale = "\U000F00E0", ListComma = "\U000F0070,\U000F00E0";
     private const int ListFeeDrop = 30, ListTextW = 260; // 2.10.2: the copies kept TextLv's narrow width, so long text was squeezed
     private static int x0(nint n) => *(int*)((byte*)n + NodeX);
@@ -458,6 +458,40 @@ internal static unsafe class UiTextProbe
         _helpNode = found;
     }
 
+    /// <summary>2.12.6 probe (recruit inspect): the shown UIs and their shown widgets' names, one line.</summary>
+    internal static string ShownWidgets()
+    {
+        _pages.Clear();
+        var sb = new StringBuilder();
+        nint reg = Readable((nint)_registry, 8) ? *_registry : 0;
+        nint agents = Readable(reg + RegistryAgents, 8) ? *(nint*)(reg + RegistryAgents) : 0;
+        if (agents == 0) return "(no registry)";
+        var seen = new HashSet<nint>();
+        void One(nint p)
+        {
+            if (!IsUi(p) || !seen.Add(p) || ((byte*)p)[UiShown] == 0) return;
+            byte** b = *(byte***)(p + UiWidgets), e = *(byte***)(p + UiWidgetsEnd);
+            var names = new List<string>();
+            int total = 0;
+            for (byte** w = b; w < e && w - b < 4096; w++)
+            {
+                if (!Readable((nint)w, 8)) break;
+                byte* wd = *w; total++;
+                if (wd == null || !Readable((nint)wd, 0x220) || wd[WidgetShown] == 0) continue;
+                string nm = Str(*(byte**)(wd + WidgetName));
+                if (names.Count < 24 && !names.Contains(nm)) names.Add(nm);
+            }
+            sb.Append($" [ui {p:X} {total}w: {string.Join(",", names)}]");
+        }
+        for (int k = 0; k < AgentSlots; k++)
+        {
+            nint ag = Readable(agents + k * 8, 8) ? *(nint*)(agents + k * 8) : 0;
+            if (ag == 0 || !Readable(ag, Fields * 8)) continue;
+            for (int f = 0; f < Fields; f++) { nint q = *(nint*)(ag + f * 8); One(q); if (!IsUi(q) && Readable(q, Fields * 8)) for (int g = 0; g < Fields; g++) One(*(nint*)(q + g * 8)); }
+        }
+        return sb.ToString();
+    }
+
     private static byte* FindHelp(nint p, HashSet<nint> seen)
     {
         if (!IsUi(p) || !seen.Add(p) || ((byte*)p)[UiShown] == 0) return null;
@@ -502,7 +536,7 @@ internal static unsafe class UiTextProbe
     private static delegate* unmanaged<byte*, byte*, byte*, void> _insertAfter;
     private const int NodeParent = 0x18, NodeX = 0x38, NodeY = 0x3C, NodeW = 0x40, NodeH = 0x44, NodeOpacity = 0x6C, NodeDirty = 0x95;
     private const int CardGjpX = 290, HeaderRow = 34;
-    private sealed class Copy { public nint Node, Parent, Original, Measure, Owner, Ui; public bool Header, Panel, Strip; public char Kind; public int BaseX, DigitW; public string Shown = ""; public string? Fixed; public int Index; }
+    private sealed class Copy { public nint Node, Parent, Original, Measure, Owner, Ui; public bool Header, Panel, Strip, RightBox; public char Kind; public int BaseX, DigitW; public string Shown = ""; public string? Fixed; public int Index; }
     private static bool _makingPanel; private static nint _makingOwner;
     private static readonly Dictionary<nint, (nint node, int x)> _cardValueX = new();
     private static readonly List<Copy> _copies = new();
@@ -581,7 +615,9 @@ internal static unsafe class UiTextProbe
                 // in this same UI; otherwise the line keeps the word "gil".
                 int fy = *(int*)((byte*)n + NodeY) + ListFeeDrop, fx = x0(n);
                 bool coin = false;
-                if (_coinSrc != null && _coinUi == ui)
+                // 2.12.6: the coin sits in the title bar's UI (TextBoardGill/IconGil in the 2.12.5 log), not the grid's;
+                // it is copied across (Victor wants the game's own coin).
+                if (_coinSrc != null && Readable((nint)_coinSrc, 0x48))
                 {
                     int cw = Math.Min(*(int*)(_coinSrc + NodeW), ListCoinSize), ch = Math.Min(*(int*)(_coinSrc + NodeH), ListCoinSize);
                     int th = *(int*)((byte*)n + NodeH);
@@ -594,8 +630,25 @@ internal static unsafe class UiTextProbe
                 {
                     var g = Dup(ui, (byte*)n, rowLayer, (byte*)n, x0(n) + ListGjpRight, fy, new Copy { Kind = 'G', Original = n, Index = k, Owner = n, BaseX = x0(n) + ListGjpRight, Fixed = "label" });
                     if (g != null) { *(int*)(g + NodeW) = ListTextW; made++; }
-                    var kl = Dup(ui, (byte*)n, rowLayer, (byte*)n, x0(n) + ListGjpRight, fy, new Copy { Kind = 'K', Original = n, Index = k, Owner = n });
-                    if (kl != null) { *(int*)(kl + NodeW) = ListTextW; Grey(kl); made++; }
+                    // 2.12.6 (Victor): "gJP" formatted as the unit banner's "|JP 224": copies of that banner's own grey JP
+                    // label and green bar (small, grey), the number at its current size. Fallback: the grid's text, tinted.
+                    int th2 = *(int*)((byte*)n + NodeH);
+                    if (_jpLabelSrc != null && Readable((nint)_jpLabelSrc, 0x48))
+                    {
+                        int lh = *(int*)(_jpLabelSrc + NodeH);
+                        var kl = Dup(ui, _jpLabelSrc, rowLayer, (byte*)n, x0(n) + ListGjpRight, fy + (th2 - lh) / 2 + ListLabelDrop, new Copy { Kind = 'K', Original = n, Index = k, Owner = n, Fixed = "banner" });
+                        if (kl != null) { *(int*)(kl + NodeW) = *(int*)(_jpLabelSrc + NodeW) * 2 + 8; made++; }
+                        if (_jpBarSrc != null && Readable((nint)_jpBarSrc, 0x48))
+                        {
+                            int bh = *(int*)(_jpBarSrc + NodeH);
+                            if (Dup(ui, _jpBarSrc, rowLayer, (byte*)n, x0(n) + ListGjpRight, fy + (th2 - bh) / 2 + ListLabelDrop, new Copy { Kind = 'B', Original = n, Index = k, Owner = n }) != null) made++;
+                        }
+                    }
+                    else
+                    {
+                        var kl = Dup(ui, (byte*)n, rowLayer, (byte*)n, x0(n) + ListGjpRight, fy, new Copy { Kind = 'K', Original = n, Index = k, Owner = n });
+                        if (kl != null) { *(int*)(kl + NodeW) = ListTextW; Grey(kl); made++; }
+                    }
                 }
                 continue;
             }
@@ -696,7 +749,7 @@ internal static unsafe class UiTextProbe
 
     // 2.12.5: the gil coin beside the Guild's gil total (a copy goes on each recruit card), and the grey of the unit
     // banner's labels ("Next"), found by comparing that label with the white JP number beside it.
-    private static byte* _coinSrc; private static nint _coinUi; private static bool _coinLogged;
+    private static byte* _coinSrc, _jpLabelSrc, _jpBarSrc; private static nint _coinUi; private static bool _coinLogged;
     private static int _greyOff = -1; private static readonly byte[] _grey = new byte[16]; private static bool _greyLogged;
     private static void FindCoinAndGrey(List<(nint node, string path, nint ui)> texts)
     {
@@ -726,6 +779,21 @@ internal static unsafe class UiTextProbe
             if (_coinSrc == null && gil > 0 && !_coinLogged) BattleLog.Write("GJP: no gil coin found beside the gil total; recruit cards keep \"gil\"");
             if (gil > 0) _coinLogged = true;
         }
+        if (_jpLabelSrc == null || !Readable((nint)_jpLabelSrc, 0x48))
+        {
+            _jpLabelSrc = _jpBarSrc = null;
+            foreach (var (n, path, ui) in texts)
+            {
+                if (!path.StartsWith("Widget/LayerUnitInfoLeft/", StringComparison.Ordinal) || !path.EndsWith("/TextBoardJp=TextBoardJp/Title", StringComparison.Ordinal)) continue;
+                _jpLabelSrc = (byte*)n;
+                byte* layer = *(byte**)((byte*)n + NodeParent); int g = 0;
+                if (layer != null && Readable((nint)layer, LayerFirst + 8))
+                    for (byte* m = *(byte**)(layer + LayerFirst); m != null && g++ < 32 && Readable((nint)m, 0x48); m = *(byte**)(m + NodeNext))
+                        if (IsImage(m) && *(int*)(m + NodeW) <= 24) { _jpBarSrc = m; break; }
+                BattleLog.Write($"GJP: banner JP label {path} ({x0(n)},{*(int*)((byte*)n + NodeY)} {*(int*)((byte*)n + NodeW)}x{*(int*)((byte*)n + NodeH)}), bar {(_jpBarSrc == null ? "none" : $"{Str(*(byte**)(_jpBarSrc + NodeName))} ({*(int*)(_jpBarSrc + NodeX)},{*(int*)(_jpBarSrc + NodeY)} {*(int*)(_jpBarSrc + NodeW)}x{*(int*)(_jpBarSrc + NodeH)})")}");
+                break;
+            }
+        }
         if (_greyOff < 0 && !_greyLogged)
             foreach (var (n, path, ui) in texts)
             {
@@ -749,6 +817,9 @@ internal static unsafe class UiTextProbe
                     float fa = *(float*)pa, fb = *(float*)pb;
                     bool floatColour = fb > 0.95f && fb <= 1.0f && fa > 0.2f && fa < 0.95f && o + 12 <= 0xD0
                                        && Math.Abs(*(float*)(pa + 4) - fa) < 0.15f && *(float*)(pb + 4) > 0.95f;
+                    // 2.12.6: the 2.12.5 log: +0x64 and +0xC4 FF8CA0A5 (grey) vs FFCDEBF0 (white); the white isn't pure
+                    bool argb = pa[3] == 0xFF && pb[3] == 0xFF && pa[0] < pb[0] && pa[1] < pb[1] && pa[2] < pb[2];
+                    if (argb) { if (_greyOff < 0) { _greyOff = o; _greyLen = 4; fixed (byte* g = _grey) Buffer.MemoryCopy(pa, g, 16, 4); } else if (_greyOff2 < 0) _greyOff2 = o; continue; }
                     if (_greyOff < 0 && (bytesColour || floatColour))
                     { _greyOff = o; _greyLen = floatColour ? 12 : 4; fixed (byte* g = _grey) Buffer.MemoryCopy(pa, g, 16, _greyLen); }
                 }
@@ -757,17 +828,17 @@ internal static unsafe class UiTextProbe
                 break;
             }
     }
-    private static int _greyLen;
+    private static int _greyLen, _greyOff2 = -1;
     private static void Grey(byte* node)
     {
         if (_greyOff < 0) return;
-        fixed (byte* g = _grey) Buffer.MemoryCopy(g, node + _greyOff, _greyLen, _greyLen);
+        fixed (byte* g = _grey) { Buffer.MemoryCopy(g, node + _greyOff, _greyLen, _greyLen); if (_greyOff2 >= 0) Buffer.MemoryCopy(g, node + _greyOff2, 4, 4); }
         node[NodeDirty] = 1;
     }
 
 
     private const string EquipJpNum = "/ButtonJob=ButtonJob/LayerRoot/TextBoardNextJp=TextBoardNextJp/TextBoardJp=TextBoardJp/Num";
-    private const int EquipDigitW = 19, EquipGap = 16;
+    private const int EquipDigitW = 19, EquipGap = 20;
     private static int EquipJobGjp(nint ui, byte* num, string path)
     {
         byte* layer = *(byte**)(num + NodeParent);
@@ -782,17 +853,19 @@ internal static unsafe class UiTextProbe
         }
         BattleLog.Write($"GJP: equipment job box {path}; layer:{seen}");
         if (title == null || *(int*)(title + NodeType) != TextNode) { BattleLog.Write("GJP: equipment job box has no JP label piece"); return 0; }
+        // 2.12.6: the JP number is right-aligned in its box (Num 40,1 80x32 in the 2.12.5 log), so the gJP group starts
+        // after the box's right edge; the 2.12.5 shift (from the digits) put the bar on the number's last digit.
         int left = bar != null ? *(int*)(bar + NodeX) : *(int*)(title + NodeX);
-        int digits = Math.Max(3, Digits((nint)num));
-        int shift = *(int*)(num + NodeX) - left + digits * EquipDigitW + EquipGap;
+        int shift = *(int*)(num + NodeX) + *(int*)(num + NodeW) + EquipGap - left;
         int made = 0;
         _makingPanel = false; _makingOwner = (nint)num;
         if (bar != null && Dup(ui, bar, layer, bar, *(int*)(bar + NodeX) + shift, *(int*)(bar + NodeY), new Copy { Kind = 'I', Original = (nint)bar }) != null) made++;
         var l = Dup(ui, title, layer, title, *(int*)(title + NodeX) + shift, *(int*)(title + NodeY), new Copy { Kind = 'L', Original = (nint)title, Fixed = "gJP" });
         if (l != null) { *(int*)(l + NodeW) = *(int*)(title + NodeW) + EquipDigitW; made++; }  // "gJP" is a letter longer than "JP"
-        int vx = *(int*)(num + NodeX) + shift + EquipDigitW;
-        var v = Dup(ui, num, layer, num, vx, *(int*)(num + NodeY), new Copy { Kind = 'V', Original = (nint)num, BaseX = vx, DigitW = EquipDigitW });
-        if (v != null) { *(int*)(v + NodeW) = Math.Max(*(int*)(num + NodeW), 5 * EquipDigitW); made++; }
+        // the number starts after "gJP" (the label box is the JP label's width plus a letter)
+        int vx = *(int*)(title + NodeX) + shift + *(int*)(title + NodeW) + EquipDigitW + 6;
+        var v = Dup(ui, num, layer, num, vx, *(int*)(num + NodeY), new Copy { Kind = 'V', Original = (nint)num, BaseX = vx, DigitW = EquipDigitW, RightBox = true });
+        if (v != null) made++;
         return made;
     }
 
@@ -1097,23 +1170,33 @@ internal static unsafe class UiTextProbe
                     foreach (char ch in gt) { if (ch == ',') commas++; else if (ch >= 0x20 && ch < 0xD800) chars++; }
                     int nx = c.BaseX - ListGjpCharW * chars - ListGjpCharW / 2 * commas;
                     if (*(int*)(n + NodeX) != nx) { *(int*)(n + NodeX) = nx; n[NodeDirty] = 1; }
+                    int labelX = nx - ListGjpCharW * 3 - ListGjpGap;
                     foreach (var kc in _copies)
                         if (kc.Kind == 'K' && kc.Owner == c.Owner && kc.Node != 0)
                         {
-                            byte* kn = (byte*)kc.Node; int kx = nx - ListGjpCharW * 3 - ListGjpGap;
+                            byte* kn = (byte*)kc.Node;
+                            int kx = kc.Fixed == "banner" ? nx - ListGjpGap - BannerLabelW : labelX;
+                            labelX = kx;
                             if (*(int*)(kn + NodeX) != kx) { *(int*)(kn + NodeX) = kx; kn[NodeDirty] = 1; }
+                        }
+                    foreach (var bc in _copies)
+                        if (bc.Kind == 'B' && bc.Owner == c.Owner && bc.Node != 0)
+                        {
+                            byte* bn = (byte*)bc.Node; int bx = labelX - *(int*)(bn + NodeW) - 2;
+                            if (*(int*)(bn + NodeX) != bx) { *(int*)(bn + NodeX) = bx; bn[NodeDirty] = 1; }
                         }
                 }
                 if (on && c.Shown != gt && *(int*)(n + NodeType) == TextNode) { Write(n, gt); c.Shown = gt; }
                 continue;
             }
-            if (c.Kind == 'C' || c.Kind == 'K')
+            if (c.Kind == 'C' || c.Kind == 'K' || c.Kind == 'B')
             {
                 bool on = _guildMode && Showing((byte*)c.Owner) && OwnerUiShown(c.Owner) && GuildFeeOf!(c.Index) > 0
                           && (c.Kind == 'C' || (CandidateGjp!(c.Index) >= 0));
+                if (c.Kind == 'K' && c.Fixed == "banner" && on && c.Shown != "gJP" && *(int*)(n + NodeType) == TextNode) { Write(n, "gJP"); c.Shown = "gJP"; }
                 if (n[NodeVisible] != (on ? 1 : 0)) { n[NodeVisible] = (byte)(on ? 1 : 0); n[NodeDirty] = 1; }
-                string kt = ListScale + "gJP";
-                if (on && c.Kind == 'K' && c.Shown != kt && *(int*)(n + NodeType) == TextNode) { Write(n, kt); Grey(n); c.Shown = kt; }
+                string kt = c.Fixed == "banner" ? "gJP" : ListScale + "gJP";
+                if (on && c.Kind == 'K' && c.Fixed != "banner" && c.Shown != kt && *(int*)(n + NodeType) == TextNode) { Write(n, kt); Grey(n); c.Shown = kt; }
                 continue;
             }
             if (c.Kind == 'F')
@@ -1143,13 +1226,21 @@ internal static unsafe class UiTextProbe
             int width = text.Length * c.DigitW;
             if (show && c.Kind == 'V' && c.Header && pool >= 0) (text, width) = FitValue(pool, c.DigitW, HeaderValueRoom);
             if (n[NodeVisible] != (show ? 1 : 0)) { n[NodeVisible] = (byte)(show ? 1 : 0); n[NodeDirty] = 1; }
+            if (show && c.Kind == 'V' && c.RightBox && c.BaseX != 0)
+            {
+                // 2.12.6: a right-aligned number box placed so its digits start at BaseX (Equipment job box)
+                int bx = c.BaseX + text.Length * c.DigitW - *(int*)(n + NodeW);
+                if (*(int*)(n + NodeX) != bx) { *(int*)(n + NodeX) = bx; n[NodeDirty] = 1; }
+            }
             if (show && c.Kind == 'V' && c.Measure != 0)
             {
                 int refDigits = Digits(c.Measure);
                 if (refDigits == 0) refDigits = 3;
                 // 2.12.0: the number piece is right-aligned; each digit past the vanilla number's count moves it right by a
                 // measured digit width (17 px), so the number starts where "JP 298"'s does and never covers "gJP".
-                int extra = Math.Max(0, pool.ToString().Length - refDigits) * MeasuredDigitW;
+                // 2.12.6 (Victor): the party Status/Jobs header's layout is the right one; the recruit page's 4-digit pools
+                // moved the number and strip further right. No per-digit shift any more: one layout for every header.
+                int extra = c.Header ? 0 : Math.Max(0, pool.ToString().Length - refDigits) * MeasuredDigitW;
                 // 2.12.4: "gJP" is one character longer than "JP", so the header number starts one character further
                 // right than JP's, and the row's dark strip grows by the same amount (Victor: it may stick out).
                 int nx = c.Header ? c.BaseX + extra + HeaderCharW : c.BaseX + refDigits * c.DigitW - width;
