@@ -182,7 +182,7 @@ internal sealed unsafe class GuildHooks
                 _careers = Careers.Load(Path.Combine(FallenHooks.Dir ?? "", "Careers.txt"), (a, b) => thf(a, b), _rng, log);
             }
             else log("job level table routine not found - recruits get no career path.", true);
-            if (_careers != null) log($"Guild careers: {Careers.JpPerLevel} JP per level, career at most {Careers.CareerPercent}%, the rest GJP; 1 in {Careers.BulkGjpOneIn} a rare bulk-GJP find.", false);
+            if (_careers != null) log($"Guild careers: {Careers.JpPerLevel} JP per level, {Careers.GjpPercent}% GJP, the rest a career mostly spent on abilities; 1 in {Careers.BulkGjpOneIn} a rare bulk-GJP find.", false);
             log($"Guild recruits join at the party's top-{TopUnits} average level, +{JpPerLevel} GJP per level (hook at 0x{build - exeBase:X}).", false);
         }
         catch (Exception e) { log($"Guild recruit hook failed ({e.Message}) - recruits stay level 1.", true); }
