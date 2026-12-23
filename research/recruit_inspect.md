@@ -90,3 +90,19 @@ confirm this in one short test before anything is built.
   checked without the game running: not built.
 - What would be needed: one live probe session (debugger-free, read-only) logging which routines build the menu
   units when the party menu opens, then an experiment behind a test-switch file, tried by Victor with a stored save.
+
+## 2026-12-23: unit probe run (2.12.8, battle-20261223-1540.txt)
+- Party menu commands seen (0xEBF88): 0x3E8 open the menu, 0x44C a unit's status, 0x578 Jobs (screen id 0x0E),
+  0x0 close. The job card and Learn are inside Jobs (no new command).
+- The list 0x1800F50 is filled once at load (build 0x284F6C(0,0,0) -> writer 0x285C30(0,0,0x35)). Opening the
+  party menu calls build(0,0,0) again but changes no pointers: it refills the same buffers from the roster. Closing
+  runs build(0,1,0), writer(0x12,0,1), build(0,0xFF,0).
+- Entering the Guild grid swaps the list's pointers (the Guild's builder 0x28B7D0, not hooked here); leaving the
+  Guild calls build at state 0x0D, which puts entries 1..14 back.
+- Verdict: the Guild has no path into the party menu's controller, so the Jobs screen can't be opened from the Guild.
+
+## 2.12.9 experiment (Tests\inspect.txt, test saves only)
+The last recruit selected in the Guild is shown in the party menu's first slot the next time the menu opens: after
+each build(0,0,...) the Guild's builder 0x28B7D0 is run on that recruit into slot 0. Guards: job change 0x2888E8 is
+refused for slot 0; roster record 0 and the recruit's record are snapshotted and written back after every rebuild
+and at the close sequence's last rebuild (mode 0xFF), which ends it. Equipping (inventory moves) is not guarded.
