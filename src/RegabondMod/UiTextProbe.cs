@@ -122,7 +122,7 @@ internal static unsafe class UiTextProbe
         // 2.10.2: the second pass over the big UIs (≈250 ms on the frame thread) only looked for the title's fee, which
         // the title no longer has (UI text 2018); dropped - it was the Guild screen's animation stutter.
         _feeNode = _totalNode = null; _feeAll.Clear();
-        foreach (var (n, path, _) in texts)
+        foreach (var (n, path, nui) in texts)
         {
             if (TextOf((byte*)n).Contains("Fee:", StringComparison.Ordinal) && !_titles.Any(t => t.Node == n))
             { _titles.Add(new Title { Node = n }); _titleNode = (byte*)n; BattleLog.Write($"guild fee: title {path} \"{TextOf((byte*)n)}\""); }
@@ -130,7 +130,7 @@ internal static unsafe class UiTextProbe
             if (path.StartsWith("TextBoardGillTotal/", StringComparison.Ordinal) && path.EndsWith("/Title")) _totalNode = (byte*)n;
             // 2.11.3: the hire confirmation's "Fee 1500" isn't on the board above; any short text with the vanilla fee is one
             else if (_confirmLook && !_feeAll.Contains(n)) { string t = TextOf((byte*)n); if (_confirmLogged < 60 && t.Length > 0 && t.Length < 60) { _confirmLogged++; BattleLog.Write($"guild fee: confirm text {path} \"{Printable(t)}\""); }
-                if (t.Length < 60 && NumberIn(t) == 1500) { _feeAll.Add(n); int sl = path.IndexOf('/'); _confirmWidget ??= sl > 0 ? path[..sl] : path; BattleLog.Write($"guild fee: confirm piece {path} \"{t}\""); } }
+                if (t.Length < 60 && NumberIn(t) == 1500) { _feeAll.Add(n); int sl = path.IndexOf('/'); _confirmWidget ??= sl > 0 ? path[..sl] : path; _confirmNodes.Add((n, nui)); BattleLog.Write($"guild fee: confirm piece {path} \"{t}\""); } }
         }
         BattleLog.Write($"guild fee: board {(_feeNode != null ? $"found (\"{TextOf(_feeNode)}\")" : "not found")}, total {(_totalNode != null ? $"found (\"{TextOf(_totalNode)}\")" : "not found")} ({_clock.ElapsedMilliseconds} ms)");
     }
@@ -323,6 +323,17 @@ internal static unsafe class UiTextProbe
     private static bool _confirmLook;
     private static int _confirmLogged;
     private static string? _confirmWidget;
+    private static readonly List<(nint node, nint ui)> _confirmNodes = new();
+    /// <summary>2.11.5 found the confirm's fee pieces; they stay in place, so later confirms reuse them (no walk).</summary>
+    private static bool ReuseConfirm()
+    {
+        if (_confirmNodes.Count == 0) return false;
+        foreach (var (n, ui) in _confirmNodes)
+            if (!IsUi(ui) || !Readable(n, 0x140) || *(int*)((byte*)n + NodeType) != TextNode) { _confirmNodes.Clear(); return false; }
+        foreach (var (n, _) in _confirmNodes) if (!_feeAll.Contains(n)) _feeAll.Add(n);
+        if (BattleLog.On) BattleLog.Write($"guild fee: confirm pieces reused ({_confirmNodes.Count})");
+        return true;
+    }
     private static string Printable(string t) { var b = new StringBuilder(); foreach (char ch in t) b.Append(ch < 0x20 || char.IsSurrogate(ch) ? '·' : ch); return b.ToString(); }
 
     // timing log (battle log on): every 5 s while UI work ran, the mod's share of the frame and the frame gaps
@@ -363,7 +374,8 @@ internal static unsafe class UiTextProbe
                     DateTime now = DateTime.Now;
                     if (now >= _locateDue) { _locateDue = DateTime.MaxValue; Locate(); LocateValues(); }
                     if (now >= _dumpDue) { _dumpDue = DateTime.MaxValue; _digitsOnly = true; Dump(_dumpScreen); }
-                    if (now >= _guildDue) { _guildDue = DateTime.MaxValue; bool conf = _confirmLook; LocateGuild(); if (!conf) LocateValues(); if (conf) _confirmLook = false; else _guildTries++; }
+                    if (now >= _guildDue) { _guildDue = DateTime.MaxValue; // 2.11.6: the values pass runs on the confirm's look too - it makes the recruit page's gJP line (2.11.5 skipped it)
+                        bool conf = _confirmLook; if (!conf || !ReuseConfirm()) LocateGuild(); LocateValues(); if (conf) _confirmLook = false; else _guildTries++; }
                 }
                 long s0 = _profClock.ElapsedTicks;
                 if (_guildMode) GuildWatch();
