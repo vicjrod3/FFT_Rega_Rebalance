@@ -116,6 +116,8 @@ internal sealed unsafe class WeaponHooks
         nint h = exe.Find(HitRollSig);
         if (h != 0) InstallHitRoll(h); else _log("hit roll not found - target Brave doesn't change status chances.", true);
         InstallGunProc(exe, p);
+        nint bst = exe.Find(BoostSig);
+        if (bst != 0) InstallBoost(bst); else _log("damage boost step not found - Brawler stays x1.5, Doublehand x2.", true);
         nint z = exe.Find(HitSumSig);
         if (z != 0) InstallHitSum(z); else _log("hit sum not found - Talk skills keep MA.", true);
     }
@@ -196,6 +198,48 @@ internal sealed unsafe class WeaponHooks
             _log($"target Brave changes Berserk/Charm/Traitor and Sleep/Confuse/Doom chances (hook at 0x{h - _base:X}).", false);
         }
         catch (Exception e) { _log($"hit roll hook failed ({e.Message}).", true); }
+    }
+
+    // 2.10 (Victor): the boost step after XA (0x306E34) doubles XA for Doublehand, then Attack Boost x4/3, then Brawler x1.5
+    // on bare hands. A hook in front pre-scales XA so that Doublehand comes out x1.5 and Brawler grows with level, from
+    // x1.5 to x(1.5 + level/100) (about x2.5 at Lv99). Brawler is the Monk's innate support (attacker +0x9A bit 0x20).
+    private const string BoostSig = "48 83 EC 28 8A 05 ?? ?? ?? ?? 24 05 3C 04 75 1C 80 3D ?? ?? ?? ?? 00 74 13 0F B7 15 ?? ?? ?? ?? 66 03 D2";
+    public const int DoublehandPercent = 150;
+    private IHook<VoidFn>? _boostHook; private VoidFn? _boostFn;
+    private nint _bFlags, _bTwoHands, _bXa, _bAttacker, _bWeapon;
+    private void InstallBoost(nint b)
+    {
+        try
+        {
+            if (_exe!.ByteAt(b + 0x33) != 0x4C || _exe.ByteAt(b + 0x34) != 0x8B || _exe.ByteAt(b + 0x5F) != 0x66 || _exe.ByteAt(b + 0x60) != 0x83)
+            { _log("damage boost step doesn't match - Brawler stays x1.5, Doublehand x2.", true); return; }
+            _bFlags = Rel(b + 10, b + 6); _bTwoHands = Rel(b + 23, b + 18); _bXa = Rel(b + 32, b + 28);
+            _bAttacker = Rel(b + 0x3A, b + 0x36); _bWeapon = Rel(b + 0x67, b + 0x62);
+            if (_bXa != _xa) { _log("damage boost step reads another XA - Brawler stays x1.5, Doublehand x2.", true); return; }
+            _boostHook = _hooks.CreateHook<VoidFn>(_boostFn = OnBoost, (long)b).Activate();
+            _log($"Doublehand x{DoublehandPercent / 100.0:0.0#}; Brawler x1.5 rising to x2.5 at Lv99 (hook at 0x{b - _base:X}).", false);
+        }
+        catch (Exception e) { _log($"damage boost hook failed ({e.Message}).", true); }
+    }
+
+    private void OnBoost()
+    {
+        try
+        {
+            short* xa = (short*)_bXa;
+            int v = *xa;
+            if ((*(byte*)_bFlags & 5) == 4 && *(byte*)_bTwoHands != 0)
+                v = v * DoublehandPercent / 200; // the game doubles it next
+            byte* a = *(byte**)_bAttacker;
+            if (*(ushort*)_bWeapon == 0 && a != null && (a[0x9A] & 0x20) != 0)
+            {
+                int lv = Math.Clamp((int)a[0x29], 1, 99);
+                v = v * (150 + lv) / 150; // the game's x1.5 follows: x(1.5 + level/100) in all
+            }
+            if (v != *xa) *xa = (short)Math.Max(1, v);
+        }
+        catch { }
+        _boostHook!.OriginalFunction();
     }
 
     private void InstallHitSum(nint z)
