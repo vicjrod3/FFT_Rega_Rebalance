@@ -1,9 +1,9 @@
 # Item tier draft (2026-12-22; for Victor to adjust; nothing applied)
 
-Rule used: Legendary = items 261+ (WotL). Mundane = sold from Chapter 1. Fine = sold from Chapter 2 on.
+Rule used: Legendary = items 261+ (WotL). Common = sold from Chapter 1. Masterwork = sold from Chapter 2 on.
 Gear not sold in shops (rare drops, poach, story) is listed apart: the unique ones may deserve Legendary.
 
-## Mundane (46)
+## Common (46)
 
 - **Armor**: Leather Armor (300), Linen Cuirass (800), Bronze Armor (1200), Chainmail (2000)
 - **Axe**: Battle Axe (1500)
@@ -22,7 +22,7 @@ Gear not sold in shops (rare drops, poach, story) is listed apart: the unique on
 - **Staff**: Oak Staff (120), White Staff (800), Healing Staff (4000)
 - **Sword**: Broadsword (200), Longsword (500), Iron Sword (900), Mythril Sword (1600), Materia Blade+ (10), Akademy Blade (10)
 
-## Fine (145)
+## Masterwork (145)
 
 - **Armguard**: Power Gauntlets (5000), Genji Gloves (60000), Magepower Gloves (20000), Bracers (30000)
 - **Armlet**: Diamond Bracelet (5000), Jade Armlet (10000), Japa Mala (15000), Nu Khai Armband (10000), Guardian Bracelet (7000)
@@ -54,7 +54,7 @@ Gear not sold in shops (rare drops, poach, story) is listed apart: the unique on
 - **Staff**: Serpent Staff (2200), Mage's Staff (4000), Golden Staff (7000)
 - **Sword**: Blood Sword (2500), Coral Sword (3300), Ancient Sword (5000), Sleep Blade (5000), Platinum Sword (11000), Diamond Sword (8000), Icebrand (14000), Runeblade (20000)
 
-## Not sold in shops (Fine or Legendary? check) (47)
+## Not sold in shops (Masterwork or Legendary? check) (47)
 
 - **Armor**: Maximillian (10)
 - **Bag**: Fallingstar Bag (20000)
