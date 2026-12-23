@@ -122,3 +122,13 @@
 - Recruit/status gJP: back to label + number pieces; the right-aligned number moves right 17 px per digit past the
   vanilla JP number's count, so it starts like "JP 298" and the label stays put.
 - Probe saves stored as test state "probe-1223"; Victor's saves restored and verified; Tests\naturewrath.txt removed.
+
+## 2.12.1 (2026-12-23)
+- Geomancer innate fix: the attacker now comes from the weapon routine's attacker pointer (WeaponHooks.AttackerGlobal);
+  the 0x7B0770 byte is not a unit index (read 0x01 when unit 16 attacked). Hits inside a reaction are skipped.
+- Verified in game: Agrias (unit 16, job 86) hit Red Panther unit 2 twice: weapon 81, then ability 130 (tile Geomancy,
+  formula 36) at unit 2 for 84, proc 80% landed, each once, never on herself; battle continued normally.
+- Untested: the target reacting first (Vigilance rolled no both times), and a weapon hit that KOs the target.
+- Cosmetic: the banner reads "Nature's Wrath" (the innate uses that reaction's slot).
+- gJP header label moved 42 px left (HeaderLabelLeft) so it starts under "JP"; not yet seen in game.
+- Test state stored as geo-1223; Victor's saves restored and match the backup.
