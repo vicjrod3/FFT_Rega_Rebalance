@@ -196,7 +196,7 @@ def main():
 
     reps = [r for r in rows if r['name'] in ('Red Panther', 'Goblin', 'Dragon', 'Behemoth', 'Automaton', 'Bomb', 'Minotaur')]
     seen, picks = set(), []
-    for r in reps:
+    for r in sorted(reps, key=lambda r: r['id']):
         if r['name'] not in seen:
             seen.add(r['name']); picks.append(r)
     print('\n## Hits to kill (sword Knight / Monk fists / Firaga) - target about 5-6\n')
