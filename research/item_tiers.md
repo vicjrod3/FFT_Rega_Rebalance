@@ -37,3 +37,9 @@ Proposed: ★ before Legendary names, ☆ before Masterwork names, Common unmark
 (waiting on Victor's choice). Names may use another font than descriptions, so mark one item per tier first and check in a shop.
 Length: today's longest name is 19 characters (Zwill Straightblade); with a prefix it becomes 20, the only name over the
 longest the game shows today. If 19 turns out to be a hard limit, shorten it (e.g. "Zwill Blade"). Every other name fits.
+
+## Applied (2.10.3, 2026-12-23)
+Victor approved the look; a space follows the star ("☆ Mythril Vest", "★ Onion Sword"). tools/item_tiers.py marks
+all four item.en copies (idempotent; rerun it after any item text pass): 47 Common, 171 Masterwork, 60 Legendary,
+consumables none. Unsold uniques proposed as Legendary are in its LEGENDARY_UNSOLD set.
+Names over 19 characters with the marker: Zwill Straightblade (21), Featherweave Cloak (20), Invisibility Cloak (20).
