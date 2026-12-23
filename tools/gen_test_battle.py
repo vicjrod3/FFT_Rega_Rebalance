@@ -49,18 +49,27 @@ template = dict(zip(cols, c.execute('select * from OverrideEntryData where Key=8
 plan = []
 for k in ENCOUNTERS:
     slots = [(s, entd.unit_at(k, s)) for s in range(16)]
-    slots = [(s, u) for s, u in slots if u and u.occupied and u.values.get('main_job')]
-    order = [s for s, u in slots if u.values.get('always_present')] + [s for s, u in slots if not u.values.get('always_present')]
-    for (label, sprite, job, reaction, level), s in zip(UNITS, order):
-        row = dict(template, Key=k, Key2=s, Spriteset=sprite, MainJob=job, Reaction=reaction, Level=level)
-        c.execute('delete from OverrideEntryData where Key=? and Key2=?', (k, s))
+    slots = [(s, u.values) for s, u in slots if u and u.occupied and u.values.get('main_job')]
+    # 2.11.2: a slot's monster/male/female flag and its gear (0 = none on monster slots, 254 = by level on human
+    # slots) can't be changed by an override, so humans go only into human slots and monsters into monster slots.
+    # A human keeps the slot's own sprite set (gender) and prefers a slot whose original job is its own job (the
+    # battle may load the slot's original job graphics: 2.11.1 Knights in other slots looked like Archers).
+    free = {s: v for s, v in slots}
+    for label, sprite, job, reaction, level in UNITS:
+        human = sprite != MONSTER
+        cands = [s for s, v in free.items() if (not v.get('monster')) == human]
+        if not cands: continue
+        cands.sort(key=lambda s: (free[s]['main_job'] != job, not free[s].get('always_present'), s))
+        s0 = cands[0]; v = free.pop(s0)
+        row = dict(template, Key=k, Key2=s0, Spriteset=0 if human else sprite, MainJob=job, Reaction=reaction, Level=level)
+        c.execute('delete from OverrideEntryData where Key=? and Key2=?', (k, s0))
         c.execute(f'insert into OverrideEntryData ({",".join(chr(34)+x+chr(34) for x in cols)}) values ({",".join("?"*len(cols))})',
                   [row[x] for x in cols])
-        plan.append((k, s, label, 'always' if s in order[:sum(1 for _, u in slots if u.values.get('always_present'))] else 'random'))
+        plan.append((k, s0, label, 'always' if v.get('always_present') else 'random', 'same job' if v['main_job'] == job else ''))
 c.commit(); c.close()
 out = os.path.join(WORK, 'out'); shutil.rmtree(out, ignore_errors=True)
 run('sqlite-to-nxd', '-i', db, '-o', out)
 os.makedirs(OUT, exist_ok=True)
 shutil.copy(os.path.join(out, 'overrideentrydata.nxd'), OUT)
-for p in plan[:12]: print(*p)
+for p in plan: print(*p)
 print(len(plan), 'rows for', len(ENCOUNTERS), 'encounters ->', OUT)
