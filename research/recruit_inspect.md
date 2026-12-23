@@ -54,3 +54,24 @@ confirm this in one short test before anything is built.
   screen, so it didn't separate the screens; a set difference between settles would be needed.
 - 2.12.6 crashed on the Guild grid right after (coreclr AV reading 0): the cross-UI coin/label copies; 2.12.7
   copies within one UI only.
+
+## 2026-12-23: static trace of 0x1811424 (offline)
+- 0x1811424 is the party menu's **sub-screen id**, used by dozens of routines. The dispatcher at 0x2BC720 turns a
+  UI command id (read from [g_3CDA...+0x3488], compared with +0x348C) into a screen id:
+  0x452 -> 3 (calls 0x369AB0), 0x3EB -> 5, 0x454 -> 0x1D, 0x4B0/0x7D0 -> 0x10 (0x332DB0), 0x514 -> 0x12 (0x3666CC),
+  **0x578 -> 0x0E = Jobs (calls 0x367F30 -> jmp 0x368B4C)**, 0x5DC -> 0x1B; also 0x19, 0x1A, 0x1C, 0x1E.
+- The job card and Learn Abilities are states inside screen 0x0E (its handler family 0x366xxx-0x369xxx also
+  writes 0x1811424: 9, 0x11, 0x13...). 0x367F38 takes a unit index in cx and builds per-unit job data (calls
+  0x2888E8 with 0x36 and the unit), the likely entry point for showing a non-party unit's job tree.
+- 0x1811428 (selected index) is read by the same family; the Jobs screen works from the party slot.
+- Next for recruit inspect: find how 0x368B4C picks the unit (slot -> unit record) so a candidate's record can
+  be presented for the screen's duration.
+
+## 2026-12-23: gil coin on the Guild grid: no safe inline route
+- The game's text has an inline icon code (U+E104 then U+F0000+id; `<icon=N>` in the text tables, drawn by
+  0x3DDC38 from the Icon table). Every font_icon, base, treasure, glossary and poacher icon was viewed: none
+  is the coin.
+- The coin (IconGil) is a part of ui/ffto/common/textureparts/ui_common_02_uitx, used only by the gil sub-UI
+  (ffto_common_gil.uib, embedded in the Guild UI as TextBoardGillType02). The Guild grid UI
+  (ffto_warriors_guild.uib) loads ui_unit_tex_02, ui_unit_status_01 and ui_shop_parts only, so it has no node
+  that can show the coin. The fee line keeps "gil".
