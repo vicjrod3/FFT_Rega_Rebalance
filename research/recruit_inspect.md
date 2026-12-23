@@ -43,3 +43,14 @@ confirm this in one short test before anything is built.
   so it can't drive (or guard) a jump into them.
 - Decision: not built in 2.10.2. Next step is a probe of the screen stack those job screens use (another variable),
   logged while Victor opens Units > a unit > Jobs > a job card > Learn Abilities and backs out, once.
+
+## 2026-12-23: 2.12.6 probe run (Units > unit > Jobs > job card > Learn, back out; battle-20261223-1518.txt)
+- **0x1811424** (a word just before the selected index 0x1811428) goes 0x00 -> 0x0E when the Jobs screen opens
+  (probe 8) and back to 0x00 when it closes (probe 16); unchanged on the job card and Learn screens in between.
+  Best candidate for "which roster sub-screen": next step is static RE of its writers (the sub-menu dispatcher).
+- A group flips on every open and close (0x1849E19, 0x184B200, 0x1874A18/19, 0x1876B68): transition flags.
+- 0x184B1FD and 0x18622E5 only count up: counters, not a screen id.
+- The "screens" line was capped at 24 widget names per UI and the big UIs list the same first names on every
+  screen, so it didn't separate the screens; a set difference between settles would be needed.
+- 2.12.6 crashed on the Guild grid right after (coreclr AV reading 0): the cross-UI coin/label copies; 2.12.7
+  copies within one UI only.
