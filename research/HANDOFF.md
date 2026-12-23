@@ -80,3 +80,5 @@
 - research/test_battle.md: Tests\testbattle.txt (Mandalia Plains test enemies). Currently ON in the installed mod
   together with Logs\enable.txt, for the coordinator's driven test run; turn off = delete the file (the mod removes
   the live overrideentrydata.nxd at the next start).
+- Crash dumps ON since 2026-12-23 18:18 UTC (Victor ran enable-crash-dumps.reg; key verified: DumpType 2,
+  DumpFolder E:\Dev\FFT\dumps, DumpCount 5). After a crash, read the newest .dmp there. Undo: disable-crash-dumps.reg.
