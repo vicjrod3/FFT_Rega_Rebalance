@@ -353,6 +353,7 @@ internal static unsafe class UiTextProbe
     {
         _frameHook!.OriginalFunction(manager, pad);
         long t0 = _profClock.ElapsedTicks;
+        if (ReactionHooks.FrameThread == 0) ReactionHooks.FrameThread = Environment.CurrentManagedThreadId;
         try { FrameTick?.Invoke(); } catch { FrameTick = null; }
         if (_off) return;
         bool worked = false;
