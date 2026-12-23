@@ -86,3 +86,6 @@ unknown in the UI.
   the volatile registers it leaves alone). Checked all hooked functions: every other one clobbers all volatiles itself.
 - Stub verified standalone (scratchpad refl test): without it managed code trashes r10/r11; with it they survive.
 - Not caused by the HP test; units with HP 1500 in the autosave are harmless (16-bit fields, damage cap 999).
+- Who: in that battle units 0-15 are the enemies (unit 0 = the Mindflayer, job 108) and 16-20 Victor's party. The
+  Blade Grasp unit is Victor's unit 19 (job 80, reaction 0x1C3); the crash came while the AI planned enemy unit 4's
+  attacks on units 18-20 (log 02:00:30). The Mindflayer has no Blade Grasp.
