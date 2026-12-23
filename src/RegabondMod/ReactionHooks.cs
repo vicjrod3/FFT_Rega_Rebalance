@@ -372,6 +372,7 @@ internal sealed unsafe class ReactionHooks
     // the game (dump 2026-12-23 00:41: Roll inside the evade check, as the turn passed to a Red Panther). Every hook now
     // checks both pointers and leaves anything else to the game untouched.
     private static byte* _unitsStatic;
+    internal static byte* Units => _unitsStatic;
     private static bool Valid(byte* p, int len = 0x40) => p != null && _unitsStatic != null && p >= _unitsStatic && p + len <= _unitsStatic + 21 * 0x200;
     private byte* Unit(int i) => i is >= 0 and < 21 ? _units + i * 0x200 : null;
 
