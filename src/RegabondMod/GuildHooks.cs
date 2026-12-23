@@ -53,6 +53,34 @@ internal sealed unsafe class GuildHooks
         }
         catch { }
         _setupHook!.OriginalFunction(self, widget);
+        _confirmSelf = self; _entryLast = 0;
+        try { if (_guildOpened && _syncWant > 0) FeedEntries(_syncWant); } catch { }
+    }
+
+    // 2.12.5: the 2.12.4 log showed the window is set up once, when the Guild opens (with 1500), and reused. Its two
+    // fee entries (0x108-byte records, value first) sit in two lists at window+0x268 and +0x338 (first at +8, last at
+    // +0x10). They follow the selected recruit, so the box may have the fee when it opens. Written only while each
+    // entry still holds 1500 or our last value.
+    private nint _confirmSelf; private int _entryLast;
+    private void FeedEntries(int fee)
+    {
+        if (_confirmSelf == 0 || fee <= 0) return;
+        int wrote = 0;
+        foreach (int off in new[] { 0x268, 0x338 })
+        {
+            nint list = _confirmSelf + off;
+            if (!UiTextProbe.Writable(list, 0x20)) { _confirmSelf = 0; return; }
+            byte* first = *(byte**)(list + 8), last = *(byte**)(list + 0x10);
+            long span = last - first;
+            if (first == null || span <= 0 || span % 0x108 != 0 || span / 0x108 > 4 || !UiTextProbe.Writable((nint)first, (int)span)) continue;
+            for (byte* e = first; e < last; e += 0x108)
+            {
+                int v = *(int*)e;
+                if (v != 1500 && v != _entryLast) continue;
+                *(int*)e = fee; wrote++;
+            }
+        }
+        if (wrote > 0) { _entryLast = fee; if (BattleLog.On) BattleLog.Write($"guild fee: confirm window entries set to {fee} ({wrote})"); }
     }
     // The game's "total JP a job level needs" (0x2CC008: job slot, level), read from its job-level table.
     private const string ThresholdSig = "48 89 5C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 33 F6 48 63 FA 8B D9 48 85 C0 75 22 48 8B 0D ?? ?? ??";
@@ -95,6 +123,7 @@ internal sealed unsafe class GuildHooks
             // 2.12.4: the confirm window's fee constants follow the cursor too, in case the window is set up before
             // the hook sees the final selection.
             if (_confirmImm1 != null && _syncWant > 0) { *_confirmImm1 = _syncWant; *_confirmImm2 = _syncWant; }
+            try { if (_syncWant > 0) FeedEntries(_syncWant); } catch { _confirmSelf = 0; }
         }
         int want = _syncWant;
         if (want != *_gate)

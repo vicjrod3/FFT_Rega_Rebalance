@@ -1394,6 +1394,15 @@ internal static unsafe class UiTextProbe
     private static int _uis, _shownUis, _shownWidgets, _uiStart;
 
     /// <summary>Committed, readable, not a guard page; per 4 KB page, cached for one read.</summary>
+    /// <summary>2.12.5: committed, writable memory (no page cache), for GuildHooks' confirm-window entries.</summary>
+    internal static bool Writable(nint p, int len)
+    {
+        if (p < 0x10000 || p > 0x7FFFFFFFFFFF || len <= 0) return false;
+        for (long page = (long)p >> 12, last = ((long)p + len - 1) >> 12; page <= last; page++)
+            if (VirtualQuery((nint)(page << 12), out var m, Marshal.SizeOf<Mbi>()) == 0 || m.State != 0x1000
+                || (m.Protect & 0xCC) == 0 || (m.Protect & 0x100) != 0) return false;
+        return true;
+    }
     private static bool Readable(nint p, int len)
     {
         if (p < 0x10000 || p > 0x7FFFFFFFFFFF || len <= 0) return false;
