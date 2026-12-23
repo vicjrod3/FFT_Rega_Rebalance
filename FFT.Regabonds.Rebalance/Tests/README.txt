@@ -35,9 +35,4 @@ testbattle.txt (2.11.1) - fixed test enemies in every Mandalia Plains random bat
 hudwatch.txt      - logs the battle HUD layout (research only; costs up to 16 ms per look while on).
 naturewrath.txt   - Nature's Wrath also answers weapon hits (probe for the Geomancer innate; off = vanilla).
 
-unitprobe.txt (2.12.8): read-only log of which game routines rebuild the menu-unit list and which party menu
-commands are sent, for recruit inspect. Lines start with "unit probe:". Needs Logs\enable.txt. Delete when done.
 
-inspect.txt (2.12.9 EXPERIMENT, test saves only): the last recruit selected in the Guild shows in the first
-party slot the next time the party menu opens (job change refused; the first unit's and the recruit's records are
-put back when the menu closes). Do not equip anything while it shows. Lines start with "inspect:". Delete when done.
