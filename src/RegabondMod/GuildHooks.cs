@@ -61,7 +61,7 @@ internal sealed unsafe class GuildHooks
     private void SyncGate()
     {
         try { Probe(); } catch { _probeLogs = int.MaxValue; }
-        if (_gate == null || _selected == null) return;
+        if (!_guildOpened || _gate == null || _selected == null) return;
         int want = _gateVanilla, i = *_selected;
         if (i >= 0 && i < Candidates && _candidates[i * CandidateSize + RSlot] != 0xFF) want = Scaled(i, _feeOriginal!(i));
         if (want != *_gate)
@@ -122,8 +122,13 @@ internal sealed unsafe class GuildHooks
     private void OnMenuUnit(nint record, int index)
     {
         _menuHook!.OriginalFunction(record, index);
+        // 2.9.22: SyncGate stays idle until the Guild list has been built once; at boot the fee routine's tables are not
+        // loaded yet and calling it crashed the game on launch (access violation inside SyncGate).
+        _guildOpened = true;
+        try { if (_gate != null && _gateVanilla <= 0) _gateVanilla = *_gate; } catch { }
         try { UiTextProbe.RequestGuild(); } catch { }
     }
+    private volatile bool _guildOpened;
 
     public GuildHooks(ExeImage exe, IReloadedHooks hooks, nint exeBase, Action<string, bool> log)
     {
