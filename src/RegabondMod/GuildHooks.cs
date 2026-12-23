@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using Reloaded.Hooks.Definitions;
 using Reloaded.Hooks.Definitions.X64;
 using IReloadedHooks = Reloaded.Hooks.ReloadedII.Interfaces.IReloadedHooks;
@@ -30,6 +31,29 @@ internal sealed unsafe class GuildHooks
     [Function(CallingConventions.Microsoft)] public delegate int FeeFn(int index);
     [Function(CallingConventions.Microsoft)] public delegate int GetVarFn(int var);
     [Function(CallingConventions.Microsoft)] public delegate int ThresholdFn(int slot, int level);
+    [Function(CallingConventions.Microsoft)] public delegate void SetupFn(nint self, nint widget);
+    [DllImport("kernel32.dll")] private static extern bool VirtualProtect(nint address, nuint size, uint protect, out uint old);
+
+    // 2.12.3: the hire confirmation ("ComfirmWindowEmploy") is set up by a window routine (vtable 0x712538 slot,
+    // 0x29E86C) that fills its two fee entries (TextBoardBuySell's Gil and the ReferralFee board) from a constant
+    // 1500 in the code: mov dword [rsp+30h], 5DCh, twice. That constant is the confirm box's fee source; it is set to
+    // the selected recruit's fee just before the routine runs, so the box is right on its first frame.
+    private const string ConfirmSetupSig = "48 83 65 58 00 4C 8D 44 24 30 48 89 4D 40 0F 57 C0 BB 01 00 00 00 C7 44 24 30 DC 05 00 00";
+    private IHook<SetupFn>? _setupHook; private SetupFn? _setupFn;
+    private int* _confirmImm1, _confirmImm2;
+    private void OnConfirmSetup(nint self, nint widget)
+    {
+        try
+        {
+            int i = *_selected, fee = 1500;
+            if (_guildOpened && i >= 0 && i < Candidates && _candidates[i * CandidateSize + RSlot] != 0xFF) fee = Scaled(i, _feeOriginal!(i)); // not at boot (2.9.22)
+            *_confirmImm1 = fee; *_confirmImm2 = fee;
+            UiTextProbe.ConfirmFedAt = Environment.TickCount64;
+            if (BattleLog.On) BattleLog.Write($"guild fee: confirm window set up with {fee} (recruit {i}) at the source");
+        }
+        catch { }
+        _setupHook!.OriginalFunction(self, widget);
+    }
     // The game's "total JP a job level needs" (0x2CC008: job slot, level), read from its job-level table.
     private const string ThresholdSig = "48 89 5C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 33 F6 48 63 FA 8B D9 48 85 C0 75 22 48 8B 0D ?? ?? ??";
     private Careers? _careers;
@@ -217,6 +241,17 @@ internal sealed unsafe class GuildHooks
                 log($"Guild shown fee follows the selected recruit (hook at 0x{fg - exeBase:X}).", false);
             }
             else log("Guild shown-fee getter not found - the confirm screen shows 1,500.", true);
+            nint cs = exe.Find(ConfirmSetupSig);
+            if (cs != 0 && _feeOriginal != null && _selected != null && exe.ByteAt(cs - 0x119) == 0x48 && exe.ByteAt(cs - 0x119 + 10) == 0x55
+                && exe.ByteAt(cs + 0x64) == 0xC7 && exe.Int32At(cs + 0x68) == 1500
+                && VirtualProtect(cs + 0x1A, 0x52, 0x40, out _))
+            {
+                _confirmImm1 = (int*)(cs + 0x1A); _confirmImm2 = (int*)(cs + 0x68);
+                _setupHook = hooks.CreateHook<SetupFn>(_setupFn = OnConfirmSetup, (long)(cs - 0x119)).Activate();
+                UiTextProbe.ConfirmFedHooked = true;
+                log($"Guild confirm window gets the recruit's fee at its source (0x{cs - 0x119 - exeBase:X}).", false);
+            }
+            else log("Guild confirm window setup not found - its fee is fixed after it draws.", true);
             nint th = exe.Find(ThresholdSig);
             if (th != 0)
             {

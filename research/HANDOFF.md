@@ -132,3 +132,18 @@
 - Cosmetic: the banner reads "Nature's Wrath" (the innate uses that reaction's slot).
 - gJP header label moved 42 px left (HeaderLabelLeft) so it starts under "JP"; not yet seen in game.
 - Test state stored as geo-1223; Victor's saves restored and match the backup.
+
+## Standing rule (Victor, relayed 2026-12-23): copy vanilla mechanics
+Don't reinvent the wheel: for UI and features, reuse the mechanics of working vanilla UI/features (their widgets, data
+sources and formats) rather than drawing over them or tuning pixel offsets. Feed values at the game's own source.
+
+## 2.12.3 (2026-12-23)
+- Confirm-box fee source found: the hire confirmation ("ComfirmWindowEmploy") is set up by a window routine at
+  0x29E86C (vtable entry at 0x712538) that builds the two fee entries (TextBoardBuySell's Gil, the ReferralFee board)
+  from a constant: `mov dword [rsp+30h], 5DCh` at 0x29E99B and 0x29E9E9. 0x2EECF8 (the "shown fee" getter) is never
+  used by it. GuildHooks now hooks 0x29E86C and writes the selected recruit's fee into those two immediates just
+  before it runs (log "guild fee: confirm window set up with N ... at the source"). When that ran within 3 s, the
+  confirm look skips the text fix ("confirm box fed at the source - no text fix"); otherwise the old fix still runs.
+  Unverified: whether the routine runs on every confirm open (the log line answers it).
+- Recruit page gJP row: label back at the JP label's own place (HeaderLabelLeft 0); the bar copy 37 further left
+  (BarBeforeLabel) so it is in front of "gJP". The 2.12.1 "42 px right" report was probably from another page.

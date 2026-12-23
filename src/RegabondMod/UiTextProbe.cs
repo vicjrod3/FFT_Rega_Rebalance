@@ -323,6 +323,9 @@ internal static unsafe class UiTextProbe
         if (_guildDue == DateTime.MaxValue) _guildDue = DateTime.Now.AddSeconds(0.6);
     }
     private static bool _confirmLook, _detailLook;
+    // 2.12.3: set by GuildHooks when the confirm window got the fee at its source; the text overwrite is then skipped.
+    public static volatile bool ConfirmFedHooked; public static long ConfirmFedAt;
+    private static bool ConfirmFed() => ConfirmFedHooked && Environment.TickCount64 - ConfirmFedAt < 3000;
     private static void DetailOpened()
     {
         _detailLook = true;
@@ -386,7 +389,7 @@ internal static unsafe class UiTextProbe
                         bool conf = _confirmLook, detail = _detailLook && !conf; _detailLook = false;
                         _active = SettleFrames; // 2.11.10: write the new pieces' text now, not at the next input
                         if (detail) { ReuseConfirm(); LocateValues(true); } // the gJP line only (and the known fee pieces)
-                        else { if (!conf || !ReuseConfirm()) LocateGuild(); LocateValues(conf); if (conf) _confirmLook = false; else _guildTries++; } }
+                        else { if (!conf) LocateGuild(); else if (ConfirmFed()) { if (BattleLog.On) BattleLog.Write("guild fee: confirm box fed at the source - no text fix"); } else if (!ReuseConfirm()) LocateGuild(); LocateValues(conf); if (conf) _confirmLook = false; else _guildTries++; } }
                 }
                 long s0 = _profClock.ElapsedTicks;
                 if (_guildMode) GuildWatch();
@@ -645,8 +648,10 @@ internal static unsafe class UiTextProbe
     // 2.9.19 (Victor's screenshots: the header bar sat on the G, and "1002" ran into the P): the header label moves
     // only 4 px left of "JP" (clear of the bar, which stays where the game draws it), and the value is right-aligned
     // with JP's number, with a half-width comma and shrunk to fit once it has 4+ digits.
-    // 2.12.1: HeaderLabelLeft moves the whole label box (same width) so "gJP" starts under "JP" (2.12.0 was ~42 px right).
-    private const int HeaderLabelShift = 4, HeaderLabelLeft = 42, HeaderValueRoom = 40;
+    // 2.12.1 moved the label 42 left (HeaderLabelLeft); Victor's 2.12.2 screenshot of the recruit page shows that put
+    // "gJP" 42 px left of "JP", so 2.12.3 is back at the JP label's own place. The bar copy sits BarBeforeLabel further
+    // left than in 2.11 so it is in front of "gJP" as the JP row's bar is in front of "JP" (it was behind the P).
+    private const int HeaderLabelShift = 4, HeaderLabelLeft = 0, BarBeforeLabel = 37, HeaderValueRoom = 40;
     private static (string text, int width) FitValue(int v, int digitW, int room)
     {
         _ = room;
@@ -757,10 +762,10 @@ internal static unsafe class UiTextProbe
         }
         Walk(top + WidgetRoot, *(int*)(top + WidgetRoot + NodeX), *(int*)(top + WidgetRoot + NodeY), 0);
         BattleLog.Write($"GJP: header images near the JP number ({ax},{ay}):{log}");
-        // 2.12.2 (Victor): the green bar is back (2.11.10 dropped it); it moves left with the label (HeaderLabelLeft).
+        // 2.12.2 (Victor): the green bar is back (2.11.10 dropped it); 2.12.3: placed in front of the label.
         if (bar != null && *(byte**)(bar + NodeParent) != null)
         {
-            Dup(ui, bar, *(byte**)(bar + NodeParent), bar, *(int*)(bar + NodeX) - LabelShift - BarExtra - HeaderLabelLeft, *(int*)(bar + NodeY) + HeaderRow, new Copy { Kind = 'I', Original = (nint)bar, Header = true });
+            Dup(ui, bar, *(byte**)(bar + NodeParent), bar, *(int*)(bar + NodeX) - LabelShift - BarExtra - BarBeforeLabel, *(int*)(bar + NodeY) + HeaderRow, new Copy { Kind = 'I', Original = (nint)bar, Header = true });
             BattleLog.Write($"GJP: header bar from {Str(*(byte**)(bar + NodeName))} at {barAbs}");
         }
         else BattleLog.Write("GJP: no green bar on the header JP row found");
