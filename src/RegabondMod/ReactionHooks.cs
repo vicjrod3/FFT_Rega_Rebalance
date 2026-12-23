@@ -324,11 +324,19 @@ internal sealed unsafe class ReactionHooks
     // game turns 0x1B5 into the tile's Geomancy ability. Reads only; any error ends the probe for the session.
     private static long _nwUntil; private static string _nwLast = ""; private static int _nwLogs;
     private static byte** _slotStatic;
+    private static readonly byte[] _nwBytes = new byte[0x40];
+    private static byte* _nwPtr;
     public static void NatureWatch()
     {
         if (_nwUntil == 0 || Environment.TickCount64 > _nwUntil || _slotStatic == null || _nwLogs > 60) return;
         byte* sl = _watchSlot != null ? _watchSlot : *_slotStatic;
         if (!Valid(sl)) return;
+        // 2.11.4: compare the raw bytes first; the text is built only when the slot changed (it ran every frame)
+        bool same = sl == _nwPtr;
+        for (int i = 0; same && i < 0x40; i++) same = sl[i] == _nwBytes[i];
+        if (same) return;
+        _nwPtr = sl;
+        for (int i = 0; i < 0x40; i++) _nwBytes[i] = sl[i];
         var sb = new System.Text.StringBuilder();
         for (int i = 0; i < 0x40; i++) sb.Append(sl[i].ToString("X2")).Append(i % 8 == 7 ? " " : "");
         string now = $"0x{(long)sl:X}: {sb}";
