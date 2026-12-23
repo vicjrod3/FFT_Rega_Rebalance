@@ -128,6 +128,8 @@ internal static unsafe class UiTextProbe
             { _titles.Add(new Title { Node = n }); _titleNode = (byte*)n; BattleLog.Write($"guild fee: title {path} \"{TextOf((byte*)n)}\""); }
             if (path.StartsWith("TextBoardReferralFee/", StringComparison.Ordinal)) { if (path.EndsWith("/Title")) _feeNode = (byte*)n; if (!_feeAll.Contains(n)) _feeAll.Add(n); }
             if (path.StartsWith("TextBoardGillTotal/", StringComparison.Ordinal) && path.EndsWith("/Title")) _totalNode = (byte*)n;
+            // 2.11.3: the hire confirmation's "Fee 1500" isn't on the board above; any short text with the vanilla fee is one
+            else if (_confirmLook && !_feeAll.Contains(n)) { string t = TextOf((byte*)n); if (t.Length < 40 && (t.Contains("1500") || t.Contains("1,500"))) { _feeAll.Add(n); BattleLog.Write($"guild fee: confirm piece {path} \"{t}\""); } }
         }
         BattleLog.Write($"guild fee: board {(_feeNode != null ? $"found (\"{TextOf(_feeNode)}\")" : "not found")}, total {(_totalNode != null ? $"found (\"{TextOf(_totalNode)}\")" : "not found")} ({_clock.ElapsedMilliseconds} ms)");
     }
@@ -298,7 +300,7 @@ internal static unsafe class UiTextProbe
         int mb = (GetAsyncKeyState(1) < 0 ? 1 : 0) | (GetAsyncKeyState(2) < 0 ? 2 : 0);
         if (mb != _mouseB) { _mouseB = mb; _trigMouse++; changed = true; }
         int ms = MenuState?.Invoke() ?? 0, sel = Selected?.Invoke() ?? 0;
-        if (ms != _msLast) { if (_guildMode && ms == 0x2C) ConfirmOpened(); _msLast = ms; _trigMenu++; changed = true; }
+        if (ms != _msLast) { if (_guildMode && ms != 0x2B && ms != 0x15 && ms != 0) { if (BattleLog.On) BattleLog.Write($"guild: menu state 0x{ms:X}"); ConfirmOpened(); } _msLast = ms; _trigMenu++; changed = true; }
         if (sel != _selLast)
         {
             // 2.10.7 (Victor): hovering on the Guild grid (menu state 0x2B) changes no text of ours - every card shows its
@@ -321,6 +323,7 @@ internal static unsafe class UiTextProbe
     private static readonly System.Diagnostics.Stopwatch _profClock = System.Diagnostics.Stopwatch.StartNew();
     private static long _profLastFrame, _profSince, _profWork, _profWorkMax, _profGapMax, _profFrames, _profActive;
     private static int _profLines;
+    private static long _secTick, _secLocate, _secGuild, _secValues, _secHud;
     public static int MenuUnitCalls, FeeCalls, FeeShownCalls, GateWrites;
 
     private static void OnFrame(nint manager, nint pad)
@@ -330,6 +333,8 @@ internal static unsafe class UiTextProbe
         try { FrameTick?.Invoke(); } catch { FrameTick = null; }
         if (_off) return;
         bool worked = false;
+        long t1 = _profClock.ElapsedTicks;
+        _secTick = Math.Max(_secTick, t1 - t0);
         try
         {
             if (Changed(pad)) _active = SettleFrames;
@@ -347,12 +352,19 @@ internal static unsafe class UiTextProbe
                     if (now >= _dumpDue) { _dumpDue = DateTime.MaxValue; _digitsOnly = true; Dump(_dumpScreen); }
                     if (now >= _guildDue) { _guildDue = DateTime.MaxValue; LocateGuild(); LocateValues(); if (_confirmLook) _confirmLook = false; else _guildTries++; }
                 }
+                long s0 = _profClock.ElapsedTicks;
                 if (_guildMode) GuildWatch();
                 if (_feeAll.Count > 0) GuildLines();
+                long s1 = _profClock.ElapsedTicks;
                 if (_helpNode != null) PoolLine();
                 if (_copies.Count > 0) ValueLines();
+                long s2 = _profClock.ElapsedTicks;
                 if (BattleLog.On && _hudLogs < HudLogLimit)
                     try { HudWatch(); } catch (Exception e) { _hudLogs = HudLogLimit; BattleLog.Write($"hud layout: off ({e.Message})"); }
+                long s3 = _profClock.ElapsedTicks;
+                // 2.11.3: per-section maxima for the timing line (the 2.11.1 run showed an 18 ms frame in every 5 s window)
+                _secLocate = Math.Max(_secLocate, s0 - t1); _secGuild = Math.Max(_secGuild, s1 - s0);
+                _secValues = Math.Max(_secValues, s2 - s1); _secHud = Math.Max(_secHud, s3 - s2);
             }
         }
         catch (Exception e) { _off = true; _helpNode = null; BattleLog.Write($"GJP line: off ({e.Message})"); }
@@ -361,7 +373,7 @@ internal static unsafe class UiTextProbe
 
     private static void Profile(long t0, bool worked)
     {
-        if (!BattleLog.On || _profLines >= 150) return;
+        if (!BattleLog.On || _profLines >= 400) return;
         long now = _profClock.ElapsedTicks, work = now - t0;
         if (_profLastFrame != 0) _profGapMax = Math.Max(_profGapMax, t0 - _profLastFrame);
         _profLastFrame = t0;
@@ -370,14 +382,16 @@ internal static unsafe class UiTextProbe
         if (_profSince == 0) _profSince = now;
         double f = 1000.0 / System.Diagnostics.Stopwatch.Frequency;
         if ((now - _profSince) * f < 5000) return;
-        if (_profActive > 0 || _guildMode)
+        if (_profActive > 12 || _guildMode || _profWorkMax * f > 8) // 2.11.3: quiet heartbeat-only windows aren't logged
         {
             _profLines++;
             BattleLog.Write($"ui timing: {_profFrames} frames ({(now - _profSince) * f / _profFrames:F1} ms avg, longest gap {_profGapMax * f:F0} ms), " +
                 $"UI work on {_profActive}; mod time per frame avg {_profWork * f / _profFrames:F3} ms, max {_profWorkMax * f:F1} ms; " +
+                $"max by part: tick {_secTick * f:F1}, locate {_secLocate * f:F1}, guild {_secGuild * f:F1}, values {_secValues * f:F1}, hud {_secHud * f:F1} ms; " +
                 $"gate {(GateOff ? "OFF" : "on")} (changes seen: input {_trigInput}, mouse {_trigMouse}, menu {_trigMenu}){(_guildMode ? $"; guild hooks: menu unit {MenuUnitCalls}, fee {FeeCalls}, shown fee {FeeShownCalls}, fee value writes {GateWrites}" : "")}");
         }
         _profSince = now; _profFrames = _profActive = _profWork = _profWorkMax = _profGapMax = 0;
+        _secTick = _secLocate = _secGuild = _secValues = _secHud = 0;
         MenuUnitCalls = FeeCalls = FeeShownCalls = GateWrites = 0; _trigInput = _trigMouse = _trigMenu = 0;
     }
 
@@ -592,7 +606,9 @@ internal static unsafe class UiTextProbe
         _ = room;
         string d = v.ToString();
         int commas = (d.Length - 1) / 3;
-        var sb = new StringBuilder();
+        // 2.11.3: starts with the 100% scale code. Without it the game dropped the digit before the first mid-text code
+        // ("gJP , 108" for 1,108 on the recruit status page); the grid's text, which starts with a code, was fine.
+        var sb = new StringBuilder(d.Length > 3 ? "\U000F0100" : "");
         for (int i = 0; i < d.Length; i++)
         {
             if (i > 0 && (d.Length - i) % 3 == 0) sb.Append("\U000F0080,\U000F0100");
@@ -920,7 +936,7 @@ internal static unsafe class UiTextProbe
                 if (refDigits == 0) refDigits = 3;
                 int nx = c.BaseX + refDigits * c.DigitW - width;
                 if (*(int*)(n + NodeX) != nx) { *(int*)(n + NodeX) = nx; n[NodeDirty] = 1; }
-                if (*(int*)(n + NodeW) < width + 16) { *(int*)(n + NodeW) = width + 16; n[NodeDirty] = 1; } // 2.10.2: room for 4+ digits, no squeeze
+                if (*(int*)(n + NodeW) < width + 32) { *(int*)(n + NodeW) = width + 32; n[NodeDirty] = 1; } // 2.10.2: room for 4+ digits, no squeeze
                 // 2.10.7: a value wider than the vanilla number ("1,039" vs "966") grows left; its label moves left with it
                 // instead of being drawn over (the "gUP, 039" on the recruit status page).
                 if (c.Header)
