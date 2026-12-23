@@ -88,6 +88,7 @@ public class Mod : IMod
         ReactionHooks.TestNature = File.Exists(Path.Combine(modDir, "Tests", "naturewrath.txt")); // 2.12.0: Nature's Wrath also answers weapon hits (probe)
         UiTextProbe.GateOff = File.Exists(Path.Combine(modDir, "Tests", "uigate-off.txt")); // 2.10.7 A/B timing switch
         UiTextProbe.HudOn = File.Exists(Path.Combine(modDir, "Tests", "hudwatch.txt")); // 2.11.4: the HUD layout log cost up to 16 ms a look
+        try { UnitProbe.Init(exe, hooks, modDir, log); } catch (Exception e) { log($"unit probe failed: {e.Message}", true); }
         try { MenuProbe.Init(exeBase, modDir); } catch (Exception e) { log($"menu probe failed: {e.Message}", true); }
         try { _jpPool = new JpPool(exe, hooks, exeBase, modDir, sharedJp, log); } catch (Exception e) { log($"JP pool failed: {e.Message}", true); }
         // Text probe step 2 finished (2026-12-21 test): menu text is rebuilt every few seconds, so live numbers will come

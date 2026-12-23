@@ -34,3 +34,6 @@ testbattle.txt (2.11.1) - fixed test enemies in every Mandalia Plains random bat
 
 hudwatch.txt      - logs the battle HUD layout (research only; costs up to 16 ms per look while on).
 naturewrath.txt   - Nature's Wrath also answers weapon hits (probe for the Geomancer innate; off = vanilla).
+
+unitprobe.txt (2.12.8): read-only log of which game routines rebuild the menu-unit list and which party menu
+commands are sent, for recruit inspect. Lines start with "unit probe:". Needs Logs\enable.txt. Delete when done.
