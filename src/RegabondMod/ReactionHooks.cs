@@ -123,6 +123,15 @@ internal sealed unsafe class ReactionHooks
             && exe.ByteAt(damage + 6) == 0x4C && exe.ByteAt(damage + 8) == 0x1D && exe.ByteAt(critical + 6) == 0x48 && exe.ByteAt(critical + 8) == 0x05)
         {
             h._slot = (byte**)(damage + 13 + exe.Int32At(damage + 9));
+            // 2.9.23 diagnostics for the wrong-reaction softlock: the hit routine's gates (actor byte == 0x15 = none,
+            // action flags & mask, auto flag) and the "inside a reaction" flag the caller checks (0x186AF9C).
+            if (exe.ByteAt(hit + 4) == 0x80 && exe.ByteAt(hit + 0x11) == 0x84 && exe.ByteAt(hit + 0x19) == 0x83)
+            {
+                _gActor = (byte*)(hit + 11 + exe.Int32At(hit + 6));
+                _gFlags = (byte*)(hit + 0x17 + exe.Int32At(hit + 0x13));
+                _gAuto = (int*)(hit + 0x20 + exe.Int32At(hit + 0x1B));
+                _gInReaction = (int*)((byte*)_gAuto + 0x1C);
+            }
             h._defender = (byte**)(critical + 13 + exe.Int32At(critical + 9));
             _slotStatic = h._slot;
             UiTextProbe.FrameTick += () => { try { NatureWatch(); } catch { _nwUntil = 0; _slotStatic = null; } };
@@ -216,6 +225,7 @@ internal sealed unsafe class ReactionHooks
     private void Run(Entry[] list, ushort first)
     {
         byte* u = *_defender, slot = *_slot;
+        try { Diag(list == OnHit ? "hit" : "damage", first, u, slot); } catch { _diag = int.MaxValue; }
         // 2.9.23 softlock guard: one reaction per action. A second unit's reaction (seen: the attacking Monk's Counter
         // Tackle right after the Panther's Vigilance) overwrote the queued reaction in the shared slot, so the Panther
         // tried to run the Monk's reaction and the battle locked. While a reaction queued by another unit is still in
@@ -248,6 +258,14 @@ internal sealed unsafe class ReactionHooks
             }
         }
         catch { }
+    }
+    private static byte* _gActor, _gFlags; private static int* _gAuto, _gInReaction; private int _diag;
+    private void Diag(string list, ushort first, byte* u, byte* slot)
+    {
+        if (!BattleLog.On || _diag >= 400 || _gActor == null) return;
+        _diag++;
+        BattleLog.Write($"reaction check: {list} first {Name(first)} unit {BattleLog.Unit(u)} actor 0x{*_gActor:X2} flags 0x{*_gFlags:X2} " +
+                        $"auto {*_gAuto} in-reaction {*_gInReaction} slot 0x{(long)slot:X} queued 0x{(slot == null ? 0 : *(ushort*)(slot + 0x10)):X}");
     }
     private byte* _pendSlot, _pendUnit; private ushort _pendId; private long _pendAt;
 
