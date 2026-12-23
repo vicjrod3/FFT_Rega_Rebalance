@@ -82,3 +82,13 @@
   the live overrideentrydata.nxd at the next start).
 - Crash dumps ON since 2026-12-23 18:18 UTC (Victor ran enable-crash-dumps.reg; key verified: DumpType 2,
   DumpFolder E:\Dev\FFT\dumps, DumpCount 5). After a crash, read the newest .dmp there. Undo: disable-crash-dumps.reg.
+
+## 2.11.3 run (log battle-20261223-1021.txt, coordinator drove)
+- Fall-through confirmed: Nature's Wrath (Madison, unit 17 job 87) didn't answer, lent Counter (secondreaction.txt)
+  then triggered, "vanilla would have stopped" (10:37:55, 10:38:02).
+- Nature's Wrath DID queue 3 times ("nature probe:" at 10:35:09 x2 during the Red Dragon's AI preview of ability 335,
+  10:37:55 real hit). Queued slot +0x10 = 0x1B5 (the reaction), +0x28 = the hit's ability (0x14F) or 0 on the real
+  hit. No geomancy follow-up action logged, so the queued Nature's Wrath produced no attack there.
+- No Vanish (Zell) or First Strike rolls logged; no Knight was hit.
+- Guild confirm (menu state 0x2C) look found no "1500" text: 2.11.4 matches with format codes skipped and logs texts.
+- Timing: idle heartbeat frames spent up to 16 ms in the HUD layout log and 7 ms in value lines: 2.11.4 fixes.
