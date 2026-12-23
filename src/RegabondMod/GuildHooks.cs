@@ -120,6 +120,7 @@ internal sealed unsafe class GuildHooks
         {
             _syncSel = i; _syncDirty = false;
             _syncWant = i >= 0 && i < Candidates && _candidates[i * CandidateSize + RSlot] != 0xFF ? Scaled(i, _feeOriginal!(i)) : _gateVanilla;
+            if (i >= 0 && i < Candidates && _candidates[i * CandidateSize + RSlot] != 0xFF) InspectExperiment.Pending = i;
             // 2.12.4: the confirm window's fee constants follow the cursor too, in case the window is set up before
             // the hook sees the final selection.
             if (_confirmImm1 != null && _syncWant > 0) { *_confirmImm1 = _syncWant; *_confirmImm2 = _syncWant; }
@@ -229,6 +230,10 @@ internal sealed unsafe class GuildHooks
             _jobs = (byte*)(jobs + 0x21 + exe.Int32At(jobs + 0x1D));
             _menuHook = hooks.CreateHook<MenuUnitFn>(_menuFn = OnMenuUnit, (long)menu).Activate();
             _menuUnit = _menuHook.OriginalFunction;
+            // 2.12.9 experiment (Tests\inspect.txt): show a recruit in the party menu's first slot.
+            InspectExperiment.BuildCandidate = k => _menuUnit!((nint)(_candidates + k * CandidateSize), 0);
+            InspectExperiment.CandidateRecord = k => k is >= 0 and < Candidates && _candidates[k * CandidateSize + RSlot] != 0xFF ? (nint)(_candidates + k * CandidateSize) : 0;
+            InspectExperiment.Roster = _roster;
             _hook = hooks.CreateHook(_fn = OnBuild, (long)build).Activate();
             nint fee = exe.Find(FeeSig), hire = exe.Find(HireSig);
             // Hire site: movsx ecx, [selected]; call fee; neg eax; mov ecx, eax; call AddGil (whose +0x0D calls GetVar).
