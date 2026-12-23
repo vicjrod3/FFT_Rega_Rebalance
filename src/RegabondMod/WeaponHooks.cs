@@ -239,7 +239,18 @@ internal sealed unsafe class WeaponHooks
             if (v != *xa) *xa = (short)Math.Max(1, v);
         }
         catch { }
+        short before = BattleLog.On ? *(short*)_bXa : (short)0;
         _boostHook!.OriginalFunction();
+        // 2.10.8: the final XA after Doublehand / Attack Boost / Brawler (the "action:" line is written before them)
+        try
+        {
+            if (BattleLog.On && *(short*)_bXa != before)
+            {
+                byte* a = *(byte**)_bAttacker;
+                BattleLog.Write($"boost: {BattleLog.Unit(a)} XA {before} -> {*(short*)_bXa} (Doublehand, Attack Boost, Brawler{(a != null && (a[0x9A] & 0x20) != 0 && *(ushort*)_bWeapon == 0 ? $" Lv{a[0x29]}" : "")})");
+            }
+        }
+        catch { }
     }
 
     private void InstallHitSum(nint z)

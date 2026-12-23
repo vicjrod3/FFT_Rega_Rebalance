@@ -161,7 +161,7 @@ internal sealed unsafe class JpPool
     {
         if (NoSplit || amount <= 1 || slot == PoolSlot || !Enabled())
             return _addHook!.OriginalFunction(unitIndex, amount, team, slot);
-        if (DateTime.Now - _lastAward > TimeSpan.FromMinutes(2)) LogPools("pools before this battle's first JP");
+        if (DateTime.Now - _lastAward > TimeSpan.FromMinutes(2)) { LogPools("pools before this battle's first JP"); if (BattleLog.On) BattleLog.Write($"gil: total {GilLog.Current} at this battle's first JP"); }
         _lastAward = DateTime.Now;
         int pool = amount * PoolPercent / 100;
         int r = _addHook!.OriginalFunction(unitIndex, amount - pool, team, slot);

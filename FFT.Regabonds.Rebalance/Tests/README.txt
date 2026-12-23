@@ -12,3 +12,8 @@ hpcap.txt (copy hpcap.off.txt to hpcap.txt) - HP cap test:
 uigate-off.txt (2.10.7) - for comparing timings only:
  - The mod's screen text work then runs every frame, as before 2.10.7, instead of only after an input or a menu change.
  - With Logs\enable.txt present, the battle log gets a "ui timing" line every 5 s on busy screens either way.
+
+menuprobe.txt (2.10.8) - recruit-inspect research, read-only, needs Logs\enable.txt:
+  each time a screen settles after a button press, logs which bytes of the game's menu data changed
+  ("menu probe N:" lines). Make this file, then open Units > a unit > Jobs > a job card > Learn Abilities,
+  pausing a second on each, and back out the same way. Delete the file afterwards.

@@ -339,7 +339,7 @@ internal static unsafe class UiTextProbe
             if (_active > 0 || GateOff || due || beat)
             {
                 worked = true;
-                if (_active > 0) _active--;
+                if (_active > 0 && --_active == 0 && MenuProbe.On) MenuProbe.Settled(); // 2.10.8: the screen has settled
                 if (due)
                 {
                     DateTime now = DateTime.Now;
