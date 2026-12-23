@@ -68,3 +68,11 @@ choice. Undo is turning the option off. Saves aren't affected.
 
 **Count:** 9 code sites (3 for the HP cap, 6 for the damage cap). Risk: low in the battle code,
 unknown in the UI.
+
+## Test result (Victor, 2026-12-23, 2.10.1)
+- Battle HUD: "HP 1500/1500" drew cleanly (4 digits fit).
+- In-battle Units > Status for the same unit: 999/999. One more clamp exists on the status-screen path; not a 0x3E7
+  immediate nor a 16-bit compare with 1000 (searched). Still to find.
+- The crash during enemy turns in that session was not the HP test: all four recent dumps (also before the test
+  existed) share one signature, traced to the gJP screen pieces being written after their screen was freed (2.10.4).
+- Test turned off on Victor's PC (Tests/hpcap.txt deleted) until the status clamp is found.
