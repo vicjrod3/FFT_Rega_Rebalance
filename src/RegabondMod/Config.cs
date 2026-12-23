@@ -9,8 +9,6 @@ public enum StatusDurations { Regabond, Vanilla }
 
 public enum SpellPower { Times1_3, Times1_0 }
 
-public enum HpScale { Times1_0, Times1_3, Times1_5, Times2_0 }
-
 public enum OnOff { On, Off }
 
 public enum JpCostOwner { Regabond, OtherMods }
@@ -40,14 +38,8 @@ public class Config : Configurable<Config>
     [DefaultValue(StatusDurations.Regabond)]
     public StatusDurations StatusDurations { get; set; } = StatusDurations.Regabond;
 
-    [Category("Battle pacing")]
-    [DisplayName("HP scale")]
-    [Description("Multiplies every unit's starting HP, so HP at every level scales by the same amount. Base HP 30 " +
-                 "(humans) / 35 (monsters): x1.0 = 30/35, x1.3 = 39/46, x1.5 = 45/53, x2.0 = 60/70. Example Lv20 Knight: " +
-                 "85 / 110 / 127 / 170 HP. Enemies are created fresh each battle and scale at once; party members keep the " +
-                 "HP they were created with, so change this before a new game (or accept tougher enemies). Table: SpawnData.")]
-    [DefaultValue(HpScale.Times1_0)]
-    public HpScale HpScale { get; set; } = HpScale.Times1_0;
+    // 2.10: the HP scale option was removed (Victor): HP now follows the pacing tables, and nothing may reach 999
+    // before Lv99. An old Config.json that still has "HpScale" loads fine - unknown keys are ignored.
 
     [Category("Battle pacing")]
     [DisplayName("Combat pacing (job HP, evasion, weapon power)")]
@@ -56,7 +48,7 @@ public class Config : Configurable<Config>
                  "(Squire 25 (5), Knight 30 (10), Thief 45 (25), Ninja 50 (30), mages 20 (5)); weapon power lowered on 103 of 109 " +
                  "changed weapons, typically to about 70% (Broadsword 3 (vanilla 4), Mythril Sword 4 (7)), and weapon evasion " +
                  "raised (Broadsword 15 (5), Oak Staff 20 (15)). Vanilla: the game's values for all of these. " +
-                 "Combines with HP scale: both multiply. Monsters are under Monster toughness. Tables: JobData, ItemWeaponData.")]
+                 "Monsters are under Monster toughness. Tables: JobData, ItemWeaponData.")]
     [DefaultValue(RegabondOrVanilla.Regabond)]
     public RegabondOrVanilla CombatPacing { get; set; } = RegabondOrVanilla.Regabond;
 
