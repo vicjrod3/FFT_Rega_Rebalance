@@ -32,3 +32,4 @@ testbattle.txt (2.11.1) - fixed test enemies in every Mandalia Plains random bat
   then walk around Mandalia Plains until a battle starts. Delete the file and restart to get normal battles back.
 
 hudwatch.txt      - logs the battle HUD layout (research only; costs up to 16 ms per look while on).
+naturewrath.txt   - Nature's Wrath also answers weapon hits (probe for the Geomancer innate; off = vanilla).

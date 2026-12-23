@@ -270,7 +270,7 @@ internal sealed unsafe class ReactionHooks
         if (!BattleLog.On || _diag >= 400 || _gActor == null) return;
         _diag++;
         BattleLog.Write($"reaction check: {list} first {Name(first)} unit {(u == null ? "(not a battle unit)" : BattleLog.Unit(u))} actor 0x{*_gActor:X2} flags 0x{*_gFlags:X2} " +
-                        $"auto {*_gAuto} in-reaction {*_gInReaction} queued 0x{(slot == null ? 0 : *(ushort*)(slot + 0x10)):X}");
+                        $"auto {*_gAuto} in-reaction {*_gInReaction} queued 0x{(slot == null ? 0 : *(ushort*)(slot + 0x10)):X}{Ahead}");
     }
 
     private void RunFrom(Entry[] list, int start, byte* u, byte* slot)
@@ -301,7 +301,10 @@ internal sealed unsafe class ReactionHooks
         {
             switch (e.Kind)
             {
-                case Kind.Hit: _hit!.OriginalFunction(id, e.Mask); break;
+                // Nature's Wrath answers only hits whose action flags have 0x80 (the game's own call, 0x30BC21); a
+                // weapon attack has 0x12, so it never answers one (vanilla). 2.12.0 test (Tests\naturewrath.txt): it
+                // also answers 0x10 hits, so the queued counter can be watched turning into the tile's Geomancy.
+                case Kind.Hit: _hit!.OriginalFunction(id, id == 0x1B5 && TestNature ? (byte)(e.Mask | 0x10) : e.Mask); break;
                 case Kind.HitMp: _hitMp!.OriginalFunction(id); break;
                 case Kind.Damage: _damage!.OriginalFunction(id); break;
                 default: _critical!.OriginalFunction(id); break;
@@ -313,7 +316,7 @@ internal sealed unsafe class ReactionHooks
             if (id == 0x1B5 && !_off && _slot != null && Valid(*_slot) && *(ushort*)(*_slot + 0x10) == 0x1B5)
             {
                 _nwUntil = Environment.TickCount64 + 6000; _nwLast = ""; _nwLogs = 0;
-                if (BattleLog.On) BattleLog.Write($"nature probe: Nature's Wrath queued by {BattleLog.Unit(*_defender)}");
+                if (BattleLog.On) BattleLog.Write($"nature probe: Nature's Wrath queued by {BattleLog.Unit(*_defender)}, answering ability 0x{*(ushort*)(*_slot + 0x28):X}{Ahead}");
             }
         }
         catch { }
@@ -392,7 +395,9 @@ internal sealed unsafe class ReactionHooks
     // the game (dump 2026-12-23 00:41: Roll inside the evade check, as the turn passed to a Red Panther). Every hook now
     // checks both pointers and leaves anything else to the game untouched.
     private static byte* _unitsStatic;
-    internal static bool TestCounter;
+    internal static bool TestCounter, TestNature;
+    internal static int FrameThread; // the game's frame thread; other threads are the AI looking ahead
+    private static string Ahead => FrameThread != 0 && Environment.CurrentManagedThreadId != FrameThread ? " [not the frame thread]" : "";
     internal static byte* Units => _unitsStatic;
     private static bool Valid(byte* p, int len = 0x40) => p != null && _unitsStatic != null && p >= _unitsStatic && p + len <= _unitsStatic + 21 * 0x200;
     private byte* Unit(int i) => i is >= 0 and < 21 ? _units + i * 0x200 : null;

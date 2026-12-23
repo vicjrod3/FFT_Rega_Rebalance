@@ -106,3 +106,12 @@
   the text; the piece is right-aligned); no separate number, no bar copy, no comma (every comma form drew gaps).
 - Party status pages show no gJP line (not asked for; left as is).
 - "Rare find" recruits (1 in 16) show ~6,000-9,000 gJP by design.
+
+## 2.11.11: Nature's Wrath probe (Geomancer innate not built yet)
+- Why Nature's Wrath didn't answer the archer: see research/geomancer_innate.md "Finding" (vanilla: it answers only
+  actions flagged 0x80, never plain weapon attacks). The innate needs the tile -> Geomancy resolution, found only
+  when a Nature's Wrath counter actually runs.
+- In-game check (test saves only: save_swap.ps1 use guild-tests-1223, restore after): create Tests\naturewrath.txt,
+  start the game, Mandalia test battle, Madison (Geomancer, Nature's Wrath equipped) on different terrain types;
+  let enemies hit her with weapons. Wanted in the log: "nature probe: ... queued", then an "action: unit 17 -> ..."
+  line with the Geomancy ability id, per terrain. "[not the frame thread]" marks checks off the game's frame thread.

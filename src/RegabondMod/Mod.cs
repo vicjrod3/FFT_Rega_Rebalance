@@ -83,6 +83,7 @@ public class Mod : IMod
         // 2.8.8: the safer probe (2.8.6's crashed opening the menu): reads 2.5 s after a request, on a frame tick.
         try { UiTextProbe.Install(exe, hooks, log); } catch (Exception e) { log($"UI text probe failed: {e.Message}", true); }
         ReactionHooks.TestCounter = File.Exists(Path.Combine(modDir, "Tests", "secondreaction.txt")); // 2.11.0 fall-through test
+        ReactionHooks.TestNature = File.Exists(Path.Combine(modDir, "Tests", "naturewrath.txt")); // 2.12.0: Nature's Wrath also answers weapon hits (probe)
         UiTextProbe.GateOff = File.Exists(Path.Combine(modDir, "Tests", "uigate-off.txt")); // 2.10.7 A/B timing switch
         UiTextProbe.HudOn = File.Exists(Path.Combine(modDir, "Tests", "hudwatch.txt")); // 2.11.4: the HUD layout log cost up to 16 ms a look
         try { MenuProbe.Init(exeBase, modDir); } catch (Exception e) { log($"menu probe failed: {e.Message}", true); }
