@@ -1,9 +1,14 @@
-HP cap test (2.10.1) - off by default.
+Test switches - all off by default. Each is a file in this folder; restart the game after adding or removing one.
 
-To turn it on: copy hpcap.off.txt to hpcap.txt (same folder) and start the game.
- - Max HP/MP can go up to 9,999 instead of 999. The damage cap (999 per hit) is unchanged.
+hpcap.txt (copy hpcap.off.txt to hpcap.txt) - HP cap test:
+ - Max HP/MP can go up to 9,999 instead of 999, and (2.10.6) the damage/healing cap per hit is 9,999 too.
  - The number inside hpcap.txt (default 1500) is given as max HP to the first unit in the battle
    table when a battle loads, so you can see a 4-digit HP on the HUD, status screen and heal popups.
    Put 0 in the file to skip that.
+ - While it's on, the battle log lists where any shown "999" or "1500" text comes from (status-screen probe).
  - Reloaded's console and the battle log show "HP cap TEST ON" while it's active.
-To turn it off: delete hpcap.txt and restart. Saves are not affected either way.
+ - To turn it off: delete hpcap.txt and restart. Saves are not affected either way.
+
+uigate-off.txt (2.10.7) - for comparing timings only:
+ - The mod's screen text work then runs every frame, as before 2.10.7, instead of only after an input or a menu change.
+ - With Logs\enable.txt present, the battle log gets a "ui timing" line every 5 s on busy screens either way.
