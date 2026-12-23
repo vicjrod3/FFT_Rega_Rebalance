@@ -40,6 +40,7 @@ IMPORTANT 4: Equipment must be equippable by the job of the spawned units.
     </Spawn>
     <Spawn>
       <Id>3</Id> <!-- Monster Units -->
+      <HP>120</HP> <!-- Regabond 2.10: 35 -> 120 with slower monster HP growth (research/pacing_proposal.md) -->
       <MP>20</MP> <!-- Will actually have Floor(MP * 0.75) -->
     </Spawn>
   </Entries>

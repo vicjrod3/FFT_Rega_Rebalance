@@ -24,7 +24,7 @@ public static class OptionFiles
     private static readonly string[] TextFiles = { "ability.en.nxd", "item.en.nxd", "jobcommand.en.nxd" };
 
     /// <summary>Starting HP of SpawnData rows 0-3 (male, female, Ramza, monster) in the shipped mod.</summary>
-    private static readonly int[] BaseHp = { 30, 30, 30, 35 };
+    private static readonly int[] BaseHp = { 30, 30, 30, 120 }; // monsters 120 since 2.10 (slower growth in JobData)
 
     private static readonly int[] ReequipJobs = { 1, 2, 3, 4, 7, 74 };
     private const int Reequip = 480;
@@ -112,7 +112,10 @@ public static class OptionFiles
                     t.Set(id, "HP", (int)Math.Round(BaseHp[id] * scale, MidpointRounding.AwayFromZero));
             }
             if (vanillaMonsters)
+            {
                 t.Remove(MonsterSpawnRow, "MP");
+                t.Remove(MonsterSpawnRow, "HP"); // vanilla monster jobs grow fast: the 120 base only fits our growth
+            }
         });
 
         bool editJobs = config.SquireReequip == OnOff.Off || config.GenericInnates == OnOff.Off || vanillaPacing || vanillaMonsters;

@@ -176,14 +176,14 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>29</Id> <!-- Icebrand -->
-      <Power>12</Power>
+      <Power>10</Power>
       <Evasion>15</Evasion>
       <OptionsAbilityId>0</OptionsAbilityId>
       <Formula>1</Formula>
     </ItemWeapon>
     <ItemWeapon>
       <Id>30</Id> <!-- Runeblade -->
-      <Power>9</Power>
+      <Power>10</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>31</Id> <!-- Nagnarok -->
