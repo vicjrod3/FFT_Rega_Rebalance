@@ -71,6 +71,14 @@ public static class OptionFiles
         else
             CopyIfDifferent(Path.Combine(modDir, "Options", "WotLShops", config.WotlShops.ToString(), wotlShopFile), Path.Combine(modDir, wotlShopFile), changed);
 
+        // 2.11.1 test battle (tools/gen_test_battle.py): Mandalia Plains random battles get fixed test enemies while
+        // Tests\testbattle.txt exists; otherwise the game's own overrideentrydata.nxd is used.
+        string entryFile = Path.Combine(Nxd, "overrideentrydata.nxd");
+        if (File.Exists(Path.Combine(modDir, "Tests", "testbattle.txt")))
+            CopyIfDifferent(Path.Combine(modDir, "Options", "TestBattle", entryFile), Path.Combine(modDir, entryFile), changed);
+        else
+            DeleteIfPresent(Path.Combine(modDir, entryFile), changed);
+
         SwapFile(modDir, Path.Combine(Nxd, "difficultylevel.nxd"), "Difficulty", config.Difficulty == RegabondOrVanilla.Regabond, changed);
         SwapFile(modDir, Path.Combine(Tables, "MonsterJobCommandData.xml"), "Monsters", config.MonsterToughness == RegabondOrVanilla.Regabond, changed);
 

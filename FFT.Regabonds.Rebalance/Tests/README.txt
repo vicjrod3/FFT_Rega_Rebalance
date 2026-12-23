@@ -23,3 +23,10 @@ secondreaction.txt (2.11.0) - reaction fall-through test, needs Logs\enable.txt:
   reaction (Vanish, Shirahadori, Magick Counter...) has two. When the equipped one fails its roll, Counter should
   roll next; the log shows "reaction test:", both rolls, and "triggered after 1 earlier reaction(s)".
   First Strike doesn't count: it acts before the attack, not after the hit. Delete the file afterwards.
+
+testbattle.txt (2.11.1) - fixed test enemies in every Mandalia Plains random battle:
+  Red Dragon and Dragon (Dragonheart), Knight with First Strike, Archer with Archer's Bane, White Mage with
+  Mana Shield, Chemist with Auto-Potion, Monk with Cup of Life, Knight with Soulbind, two Lv1 Goblins (crystals).
+  Each battle's always-present slots get them first, the rest appear by chance as usual. Levels follow your party
+  (the Goblins are Lv1). Create the file, start the game once and restart it (the table is put in place at start),
+  then walk around Mandalia Plains until a battle starts. Delete the file and restart to get normal battles back.

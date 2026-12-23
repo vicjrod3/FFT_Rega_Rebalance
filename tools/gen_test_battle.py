@@ -1,0 +1,66 @@
+"""Test battle (Tests\\testbattle.txt, 2.11.1): every Mandalia Plains random battle gets a fixed set of enemies that
+trigger the reactions and effects still untested. Built as the game's own OverrideEntryData table (vanilla rows kept,
+rows for encounters 157-168 added or replaced), written to Options/TestBattle/; the DLL copies it into
+FFTIVC/data/enhanced/nxd only while the test file exists (restart the game once after creating or deleting it).
+
+Units go into each battle's always-present slots first, then its random slots, in this order:
+  Red Dragon (Dragonheart, innate), Knight with First Strike, Archer with Archer's Bane, White Mage with Mana Shield,
+  Chemist with Auto-Potion, Monk with Cup of Life, Knight with Soulbind, two Lv1 Goblins (die fast: crystals),
+  Dragon (Dragonheart).
+Usage: python -I -X utf8 tools/gen_test_battle.py <FF16Tools.CLI.exe> <vanilla overrideentrydata.nxd> <Mod Studio dir> <work dir>
+"""
+import os, shutil, sqlite3, subprocess, sys
+
+TOOL, VAN, STUDIO, WORK = sys.argv[1:5]
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(REPO, 'FFT.Regabonds.Rebalance', 'Options', 'TestBattle', 'FFTIVC', 'data', 'enhanced', 'nxd')
+ENCOUNTERS = list(range(157, 169))  # North, South, West 1-4 (155 "South 5" has scripted Chocobos)
+MALE, FEMALE, MONSTER = 128, 129, 130
+UNITS = [  # (label, sprite set, job, reaction or -1, level or -1)
+    ('Red Dragon', MONSTER, 138, -1, -1),
+    ('Knight / First Strike', MALE, 76, 453, -1),
+    ("Archer / Archer's Bane", MALE, 77, 452, -1),
+    ('White Mage / Mana Shield', FEMALE, 79, 445, -1),
+    ('Chemist / Auto-Potion', MALE, 75, 441, -1),
+    ('Monk / Cup of Life', MALE, 78, 444, -1),
+    ('Knight / Soulbind', FEMALE, 76, 446, -1),
+    ('Goblin Lv1', MONSTER, 97, -1, 1),
+    ('Goblin Lv1', MONSTER, 97, -1, 1),
+    ('Dragon', MONSTER, 136, -1, -1),
+]
+
+
+def run(*a):
+    subprocess.run([TOOL, *a, '-g', 'fft'], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+sys.path.insert(0, STUDIO)
+from mod_studio.entd import EntdTables  # GPL-3 reader of the game's ENTD files (read-only)
+entd = EntdTables.from_folder(os.path.join(STUDIO, 'local_data', 'UnpackedGame'))
+
+d = os.path.join(WORK, 'in'); shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
+shutil.copy(VAN, d)
+db = os.path.join(WORK, 'oe.sqlite')
+if os.path.exists(db): os.remove(db)
+run('nxd-to-sqlite', '-i', d, '-o', db)
+c = sqlite3.connect(db)
+cols = [r[1] for r in c.execute('pragma table_info("OverrideEntryData")')]
+template = dict(zip(cols, c.execute('select * from OverrideEntryData where Key=83 and Key2=10').fetchone()))
+plan = []
+for k in ENCOUNTERS:
+    slots = [(s, entd.unit_at(k, s)) for s in range(16)]
+    slots = [(s, u) for s, u in slots if u and u.occupied and u.values.get('main_job')]
+    order = [s for s, u in slots if u.values.get('always_present')] + [s for s, u in slots if not u.values.get('always_present')]
+    for (label, sprite, job, reaction, level), s in zip(UNITS, order):
+        row = dict(template, Key=k, Key2=s, Spriteset=sprite, MainJob=job, Reaction=reaction, Level=level)
+        c.execute('delete from OverrideEntryData where Key=? and Key2=?', (k, s))
+        c.execute(f'insert into OverrideEntryData ({",".join(chr(34)+x+chr(34) for x in cols)}) values ({",".join("?"*len(cols))})',
+                  [row[x] for x in cols])
+        plan.append((k, s, label, 'always' if s in order[:sum(1 for _, u in slots if u.values.get('always_present'))] else 'random'))
+c.commit(); c.close()
+out = os.path.join(WORK, 'out'); shutil.rmtree(out, ignore_errors=True)
+run('sqlite-to-nxd', '-i', db, '-o', out)
+os.makedirs(OUT, exist_ok=True)
+shutil.copy(os.path.join(out, 'overrideentrydata.nxd'), OUT)
+for p in plan[:12]: print(*p)
+print(len(plan), 'rows for', len(ENCOUNTERS), 'encounters ->', OUT)
