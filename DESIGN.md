@@ -52,7 +52,7 @@ Delete `enable.txt` to turn it off.
 
 - ~~SpawnData shipped wrong in v2.3~~ **Decided 2026-12-20: keep 30/16/4/3 (monsters 35/20).** The patch notes said
   25/16/3/3. Measured: 25/3/3 would mean 17% less HP and about 25% less physical damage for the whole game, with magic
-  unchanged (growth is proportional, so the gap never closes). It isn't a Configure Mod option because it overlaps HP scale.
+  unchanged (growth is proportional, so the gap never closes). It isn't a Configure Mod option.
 - The patch notes stopped being kept up to date near the end of v2.
 
 ## Pending ideas (from Pending Changes.docx)
@@ -192,6 +192,19 @@ Delete `enable.txt` to turn it off.
 - **Far future:** Visible gear on unit sprites (investigate much later; look at the Sprite Porter mod).
 - **Don't combine with:** the separate DK&OK mod (same job slots as WotL), Ivalice ReMixed (clashes with WotL),
   Multiple Abilities (breaks balance), Combined Arms (for now: raises damage), full rebalance mods (Antidote, Medicine's, Difficulty Enhanced).
+
+## 2.10 pacing batch (2026-12-23)
+
+- **Monster HP:** SpawnData row 3 base HP 120 (was 35); each monster family's HPMultiplier/HPGrowth refitted
+  (balance/pacing.py, balance/pacing_monsters.csv) so nothing reaches 999 before Lv99 (worst Lv99 max: 988,
+  Automaton). Human-type jobs 160-168 unchanged. Vanilla monsters (option) also drops the 120 base.
+- **Reis:** HPGrowth 8 (was 5) on jobs 15 and 72.
+- **Weapons:** Icebrand WP 10 (was 12), Runeblade 10 (was 9).
+- **Brawler** (Monk innate, the source of the bare-hand x1.5): grows to x(1.5 + level/100), about x2.5 at Lv99.
+  **Doublehand** x1.5 (was x2). Both in a hook on the damage boost step (WeaponHooks.OnBoost); descriptions updated.
+- **AoE:** 48 damaging/debuffing area abilities no longer hit the caster; heals and buffs still do
+  (research/aoe_caster.md).
+- **HP scale option removed** (old Config.json values are ignored).
 
 ## v2.4 working-copy changes so far (2026-12-20)
 
@@ -333,7 +346,6 @@ the mod's own FFTIVC folder; the game reads them at its next start, and the DLL 
 | Option | Choices (default first) |
 |---|---|
 | Status durations | Regabond / Vanilla |
-| HP scale | x1.0 / 1.3 / 1.5 / 2.0. Scales starting HP; enemies at once, existing party not |
 | Combat pacing | Regabond / Vanilla: human job HP multiplier, HP growth, evasion; weapon power and evasion |
 | Monster toughness | Regabond / Vanilla: monster job rows, monster skills, monster MP base |
 | Difficulty levels | Regabond / Vanilla |

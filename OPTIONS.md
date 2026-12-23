@@ -15,9 +15,8 @@ At a glance (default first):
 | Option | Choices | What it touches |
 |---|---|---|
 | Status durations | Regabond / Vanilla | StatusEffectData |
-| HP scale | x1.0 / 1.3 / 1.5 / 2.0 | SpawnData (starting HP) |
 | Combat pacing | Regabond / Vanilla | JobData (human jobs: HP multiplier, HP growth, evasion), ItemWeaponData (power, evasion) |
-| Monster toughness | Regabond / Vanilla | JobData (monster rows), MonsterJobCommandData, SpawnData row 3 MP |
+| Monster toughness | Regabond / Vanilla | JobData (monster rows), MonsterJobCommandData, SpawnData row 3 HP and MP |
 | Difficulty levels | Regabond / Vanilla | difficultylevel |
 | Spell power | x1.3 / x1.0 | overrideabilityactiondata (power) |
 | Spell economy | Regabond / Vanilla | overrideabilityactiondata (MP, range, area, vertical, charge time) |
@@ -31,9 +30,6 @@ At a glance (default first):
 | Text | Regabond / Vanilla / RegabondPlusScaling | ability.en, item.en, jobcommand.en, job.en |
 
 **How options overlap:**
-- **HP scale and Combat pacing / Monster toughness multiply.** Final HP is starting HP (HP scale) times the job's
-  multiplier and growth (Combat pacing for humans, Monster toughness for monsters). For example, a Lv20 Knight with
-  HP scale x1.5 has 127 HP with Regabond pacing (multiplier 110, growth 11) and 147 with vanilla pacing (multiplier 120, growth 10).
 - **Ability JP costs = Vanilla** includes Evasive Stance and Aim +20, so the separate JP-cost setting then makes no
   difference.
 - **Generic innates = Off** includes the Squire's Reequip. The Squire Reequip setting still controls Ramza's, Delita's
@@ -58,25 +54,10 @@ The values are status clock counts: higher lasts longer.
 | Reflect | 24 | 32 |
 | Doom | 4 | 3 |
 
-### HP scale (Battle pacing)
-- **Times1_0** (default), **Times1_3**, **Times1_5** or **Times2_0**.
-- Table: `SpawnData`, the HP field of rows 0–3.
-- It multiplies the starting HP every unit is created with. HP growth is proportional, so HP at every level scales
-  by the same factor, for every job.
-
-| Setting | Human base HP | Monster base HP | Lv20 Knight | Lv45 Knight | Lv20 Black Mage | Lv45 Monk |
-|---|---|---|---|---|---|---|
-| Times1_0 | 30 | 35 | 85 | 154 | 62 | 175 |
-| Times1_3 | 39 | 46 | 110 | 200 | 80 | 227 |
-| Times1_5 | 45 | 53 | 127 | 231 | 93 | 262 |
-| Times2_0 | 60 | 70 | 170 | 308 | 124 | 350 |
-
-**Caveat:** enemies are created fresh for every battle, so they scale at once. Units already in your party keep the HP
-they were created with, as do units you recruited earlier. Set this before starting a new game, or treat it as an
-"enemies are tougher" setting mid-game.
-
-(Scaling the jobs' HP multipliers instead would not work. That field tops out at 255, and several monsters are
-already at 170–190.)
+### HP scale (removed in 2.10)
+Removed: HP now comes from the pacing tables (human jobs, and monster base HP 120 with slower monster growth), built so
+that nothing reaches 999 HP before Lv99. An old Config.json that still holds an HP scale value loads without errors;
+the value is ignored. A damage-based "combat pacing" slider is proposed for the final options pass instead.
 
 ### Combat pacing (Battle pacing)
 - **Regabond** (default) or **Vanilla**.
@@ -1162,7 +1143,7 @@ Regabond's base stats (30 HP / 4 PA / 3 MA) compared with the 25 / 3 / 3 from th
 | Black Mage | MA | 3 / 5 / 6 | 3 / 5 / 6 | 6 / 8 / 11 |
 
 So 25/3/3 means **17% less HP and about 25% less physical damage for the whole game**, with the same magic. That is a
-real difference, but it overlaps HP scale and changes the physical-vs-magic balance, so it is not offered until you
+real difference, but it changes the physical-vs-magic balance, so it is not offered until you
 decide you want it.
 
 Vanilla numbers here use vanilla job multipliers; the other two columns use Regabond's.

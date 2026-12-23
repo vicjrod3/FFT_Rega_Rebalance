@@ -24,7 +24,6 @@ public static class OptionFiles
     private static readonly string[] TextFiles = { "ability.en.nxd", "item.en.nxd", "jobcommand.en.nxd" };
 
     /// <summary>Starting HP of SpawnData rows 0-3 (male, female, Ramza, monster) in the shipped mod.</summary>
-    private static readonly int[] BaseHp = { 30, 30, 30, 120 }; // monsters 120 since 2.10 (slower growth in JobData)
 
     private static readonly int[] ReequipJobs = { 1, 2, 3, 4, 7, 74 };
     private const int Reequip = 480;
@@ -103,19 +102,10 @@ public static class OptionFiles
         bool vanillaMonsters = config.MonsterToughness == RegabondOrVanilla.Vanilla;
         bool vanillaPacing = config.CombatPacing == RegabondOrVanilla.Vanilla;
 
-        PatchTable(modDir, "SpawnData.xml", "Spawn", changed, config.HpScale == HpScale.Times1_0 && !vanillaMonsters ? null : t =>
+        PatchTable(modDir, "SpawnData.xml", "Spawn", changed, !vanillaMonsters ? null : t =>
         {
-            if (config.HpScale != HpScale.Times1_0)
-            {
-                double scale = config.HpScale switch { HpScale.Times1_3 => 1.3, HpScale.Times1_5 => 1.5, _ => 2.0 };
-                for (int id = 0; id < BaseHp.Length; id++)
-                    t.Set(id, "HP", (int)Math.Round(BaseHp[id] * scale, MidpointRounding.AwayFromZero));
-            }
-            if (vanillaMonsters)
-            {
-                t.Remove(MonsterSpawnRow, "MP");
-                t.Remove(MonsterSpawnRow, "HP"); // vanilla monster jobs grow fast: the 120 base only fits our growth
-            }
+            t.Remove(MonsterSpawnRow, "MP");
+            t.Remove(MonsterSpawnRow, "HP"); // vanilla monster jobs grow fast: the 120 base only fits our growth
         });
 
         bool editJobs = config.SquireReequip == OnOff.Off || config.GenericInnates == OnOff.Off || vanillaPacing || vanillaMonsters;
