@@ -119,30 +119,8 @@ internal static unsafe class UiTextProbe
                     for (int g = 0; g < Fields; g++) Collect(*(nint*)(p + g * 8), seen, texts);
             }
         }
-        _bigToo = true;
-        seen = new HashSet<nint>(); // the first pass marked the big UIs as seen
-        try
-        {
-            for (int k = 0; k < AgentSlots && _clock.ElapsedMilliseconds < 250; k++)
-            {
-                nint ag = Readable(agents + k * 8, 8) ? *(nint*)(agents + k * 8) : 0;
-                if (ag == 0 || !Readable(ag, Fields * 8)) continue;
-                for (int f = 0; f < Fields; f++)
-                {
-                    nint p = *(nint*)(ag + f * 8);
-                    if (IsUi(p) && (*(byte***)(p + UiWidgetsEnd) - *(byte***)(p + UiWidgets)) > 1000) Collect(p, seen, texts);
-                    // 2.9.17: big UIs one level deeper too (the recruit grid's title wasn't reached).
-                    else if (!IsUi(p) && Readable(p, Fields * 8))
-                        for (int g = 0; g < Fields; g++)
-                        {
-                            nint q = *(nint*)(p + g * 8);
-                            if (IsUi(q) && (*(byte***)(q + UiWidgetsEnd) - *(byte***)(q + UiWidgets)) > 1000) Collect(q, seen, texts);
-                        }
-                }
-            }
-        }
-        finally { _bigToo = false; }
-        if (!_titles.Any()) BattleLog.Write($"guild fee: no title with \"Fee:\" among {texts.Count} texts");
+        // 2.10.2: the second pass over the big UIs (≈250 ms on the frame thread) only looked for the title's fee, which
+        // the title no longer has (UI text 2018); dropped - it was the Guild screen's animation stutter.
         _feeNode = _totalNode = null; _feeAll.Clear();
         foreach (var (n, path, _) in texts)
         {
@@ -169,8 +147,10 @@ internal static unsafe class UiTextProbe
     private static void GuildWatch()
     {
         int sel = SelectedIndex?.Invoke() ?? -1;
-        bool ready = _titleNode != null && _copies.Any(c => c.Header && (c.Panel || Showing((byte*)c.Owner)));
-        if (!ready && _guildTries < 8 && _guildDue == DateTime.MaxValue && (sel != _lastSel || DateTime.Now >= _guildNext))
+        // 2.10.2: ready once this screen's pieces exist (the list's fee lines, or the status page's gJP row); the title
+        // isn't waited for any more, and at most 3 looks per visit (each look is a ~150 ms walk of the UI tree).
+        bool ready = _copies.Any(c => (c.Kind == 'F' || c.Header) && c.Owner != 0 && Showing((byte*)c.Owner));
+        if (!ready && _guildTries < 3 && _guildDue == DateTime.MaxValue && (sel != _lastSel || DateTime.Now >= _guildNext))
         { _lastSel = sel; _guildNext = DateTime.Now.AddSeconds(3); _guildDue = DateTime.Now.AddSeconds(0.3); }
         if (_titleNode != null) TitleFee();
     }
