@@ -92,3 +92,17 @@
 - No Vanish (Zell) or First Strike rolls logged; no Knight was hit.
 - Guild confirm (menu state 0x2C) look found no "1500" text: 2.11.4 matches with format codes skipped and logs texts.
 - Timing: idle heartbeat frames spent up to 16 ms in the HUD layout log and 7 ms in value lines: 2.11.4 fixes.
+
+## 2.11.4 - 2.11.10 (Guild UI and idle cost, tested by the coordinator 2026-12-23)
+- Idle: the twice-a-second heartbeat compares a cheap fingerprint (pool, grid, selection, Guild state) and runs the
+  UI pass only on a change: idle mod time 0.16 ms/frame + 18-24 ms spikes -> 0.005 ms, no spikes. The HUD layout
+  log (16 ms a look) is opt-in via Tests\hudwatch.txt. Reaction-slot watch builds its text only on change.
+- Guild menu states: 0x2B grid, 0x15 recruit detail page, 0x2C hire confirmation.
+- Confirm fee: the box's pieces live in a big UI (TextBoardBuySell/Gil "1,500" with comma codes, and
+  Gil/.../TextBoardReferralFee/Title). First confirm per session walks the big UIs (~340 ms once), then the pieces
+  are reused (no walk). Fee now matches the grid (tested on 6 recruits).
+- Recruit detail page gJP: looked for 0.3 s after 0x15; first detail page per session is a full pass (~170 ms),
+  later ones skip the walk when the line is alive. Shown as one string "gJP 1293" in the label piece (box sized to
+  the text; the piece is right-aligned); no separate number, no bar copy, no comma (every comma form drew gaps).
+- Party status pages show no gJP line (not asked for; left as is).
+- "Rare find" recruits (1 in 16) show ~6,000-9,000 gJP by design.
