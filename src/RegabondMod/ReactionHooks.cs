@@ -215,12 +215,41 @@ internal sealed unsafe class ReactionHooks
     /// each later one the unit has, until one triggers.</summary>
     private void Run(Entry[] list, ushort first)
     {
-        int start = _off ? -1 : Array.FindIndex(list, e => e.Id == first);
         byte* u = *_defender, slot = *_slot;
-        if (start < 0 || u == null || slot == null) { Call(new Entry(0, 0, first, list == OnHit ? Kind.Hit : Kind.Damage, 0x10), first); return; }
-        try { RunFrom(list, start, u, slot); }
-        catch (Exception ex) { Off("fall-through", ex); }
+        // 2.9.23 softlock guard: one reaction per action. A second unit's reaction (seen: the attacking Monk's Counter
+        // Tackle right after the Panther's Vigilance) overwrote the queued reaction in the shared slot, so the Panther
+        // tried to run the Monk's reaction and the battle locked. While a reaction queued by another unit is still in
+        // the slot, no other reaction is rolled.
+        try
+        {
+            if (slot != null && u != null && slot == _pendSlot && u != _pendUnit && *(ushort*)(slot + 0x10) == _pendId
+                && Environment.TickCount64 - _pendAt < 3000)
+            {
+                if (BattleLog.On) BattleLog.Write($"reaction: {Name(first)} on {BattleLog.Unit(u)} skipped - {Name(_pendId)} already queued (one reaction per action)");
+                return;
+            }
+        }
+        catch { }
+        ushort before = slot == null ? (ushort)0 : *(ushort*)(slot + 0x10);
+        int start = _off ? -1 : Array.FindIndex(list, e => e.Id == first);
+        if (start < 0 || u == null || slot == null) Call(new Entry(0, 0, first, list == OnHit ? Kind.Hit : Kind.Damage, 0x10), first);
+        else
+        {
+            try { RunFrom(list, start, u, slot); }
+            catch (Exception ex) { Off("fall-through", ex); }
+        }
+        try
+        {
+            byte* s2 = *_slot;
+            if (s2 != null && u != null)
+            {
+                ushort now = *(ushort*)(s2 + 0x10);
+                if (now != before) { _pendSlot = s2; _pendUnit = u; _pendId = now; _pendAt = Environment.TickCount64; }
+            }
+        }
+        catch { }
     }
+    private byte* _pendSlot, _pendUnit; private ushort _pendId; private long _pendAt;
 
     private void RunFrom(Entry[] list, int start, byte* u, byte* slot)
     {
