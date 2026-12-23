@@ -75,3 +75,18 @@ confirm this in one short test before anything is built.
   (ffto_common_gil.uib, embedded in the Guild UI as TextBoardGillType02). The Guild grid UI
   (ffto_warriors_guild.uib) loads ui_unit_tex_02, ui_unit_status_01 and ui_shop_parts only, so it has no node
   that can show the coin. The fee line keeps "gil".
+
+## 2026-12-23: how the Jobs screen picks its unit (offline); verdict
+- The party menu's screens (Jobs = sub-screen 0x0E, handler 0x368B4C, family 0x366000-0x36C000) read their unit
+  only through the shared menu-unit array 0x1800F50[0x1811428] (32 references there, none to the roster array
+  0x11A7D10). So they *would* show a candidate if its menu unit sat in that array, as it does while the Guild runs.
+- Slot 0x36 of that array is the Jobs screen's preview unit: 0x367F38 is the job-change preview/dissolve effect, and
+  0x2888E8(slot, job, apply) is the job change itself (it rewrites the unit's job and gear: a write path to block).
+- **Blocker:** the party menu runs on its own screen controller (global 0x3CD9DC0: command at +0x3488/+0x348C, set
+  by 0xEBF88, dispatched by 0x2BC720). The Guild never uses that controller (no call to 0xEBF88 from the Guild
+  code); it is a separate state machine (0x1848BB0). Opening the Jobs screen from the Guild means switching the menu
+  system into the party menu while keeping the Guild's candidate menu units in place, and the party menu's own
+  setup would rebuild those units from the roster. There is no small, guarded switch for that, and it can't be
+  checked without the game running: not built.
+- What would be needed: one live probe session (debugger-free, read-only) logging which routines build the menu
+  units when the party menu opens, then an experiment behind a test-switch file, tried by Victor with a stored save.
