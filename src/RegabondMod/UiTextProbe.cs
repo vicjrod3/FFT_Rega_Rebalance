@@ -107,7 +107,7 @@ internal static unsafe class UiTextProbe
         nint agents = Readable(reg + RegistryAgents, 8) ? *(nint*)(reg + RegistryAgents) : 0;
         if (agents == 0) return;
         var seen = new HashSet<nint>();
-        for (int k = 0; k < AgentSlots && _clock.ElapsedMilliseconds < 150; k++)
+        for (int k = 0; k < AgentSlots && _clock.ElapsedMilliseconds < (_confirmLook ? 450 : 150); k++)
         {
             nint ag = Readable(agents + k * 8, 8) ? *(nint*)(agents + k * 8) : 0;
             if (ag == 0 || !Readable(ag, Fields * 8)) continue;
@@ -129,8 +129,8 @@ internal static unsafe class UiTextProbe
             if (path.StartsWith("TextBoardReferralFee/", StringComparison.Ordinal)) { if (path.EndsWith("/Title")) _feeNode = (byte*)n; if (!_feeAll.Contains(n)) _feeAll.Add(n); }
             if (path.StartsWith("TextBoardGillTotal/", StringComparison.Ordinal) && path.EndsWith("/Title")) _totalNode = (byte*)n;
             // 2.11.3: the hire confirmation's "Fee 1500" isn't on the board above; any short text with the vanilla fee is one
-            else if (_confirmLook && !_feeAll.Contains(n)) { string t = TextOf((byte*)n); if (_confirmLogged < 60 && t.Length < 60) { _confirmLogged++; BattleLog.Write($"guild fee: confirm text {path} \"{Printable(t)}\""); }
-                if (t.Length < 60 && NumberIn(t) == 1500) { _feeAll.Add(n); BattleLog.Write($"guild fee: confirm piece {path} \"{t}\""); } }
+            else if (_confirmLook && !_feeAll.Contains(n)) { string t = TextOf((byte*)n); if (_confirmLogged < 60 && t.Length > 0 && t.Length < 60) { _confirmLogged++; BattleLog.Write($"guild fee: confirm text {path} \"{Printable(t)}\""); }
+                if (t.Length < 60 && NumberIn(t) == 1500) { _feeAll.Add(n); int sl = path.IndexOf('/'); _confirmWidget ??= sl > 0 ? path[..sl] : path; BattleLog.Write($"guild fee: confirm piece {path} \"{t}\""); } }
         }
         BattleLog.Write($"guild fee: board {(_feeNode != null ? $"found (\"{TextOf(_feeNode)}\")" : "not found")}, total {(_totalNode != null ? $"found (\"{TextOf(_totalNode)}\")" : "not found")} ({_clock.ElapsedMilliseconds} ms)");
     }
@@ -302,7 +302,8 @@ internal static unsafe class UiTextProbe
         int mb = (GetAsyncKeyState(1) < 0 ? 1 : 0) | (GetAsyncKeyState(2) < 0 ? 2 : 0);
         if (mb != _mouseB) { _mouseB = mb; _trigMouse++; changed = true; }
         int ms = MenuState?.Invoke() ?? 0, sel = Selected?.Invoke() ?? 0;
-        if (ms != _msLast) { if (_guildMode && ms != 0x2B && ms != 0x15 && ms != 0) { if (BattleLog.On) BattleLog.Write($"guild: menu state 0x{ms:X}"); ConfirmOpened(); } _msLast = ms; _trigMenu++; changed = true; }
+        if (ms != _msLast) { if (_guildMode && ms == 0x2C) { // 2.11.5: 0x2C is the hire confirmation (2.11.3/2.11.4 runs); other states cost a 340 ms look each
+                 if (BattleLog.On) BattleLog.Write($"guild: menu state 0x{ms:X}"); ConfirmOpened(); } _msLast = ms; _trigMenu++; changed = true; }
         if (sel != _selLast)
         {
             // 2.10.7 (Victor): hovering on the Guild grid (menu state 0x2B) changes no text of ours - every card shows its
@@ -321,6 +322,7 @@ internal static unsafe class UiTextProbe
     }
     private static bool _confirmLook;
     private static int _confirmLogged;
+    private static string? _confirmWidget;
     private static string Printable(string t) { var b = new StringBuilder(); foreach (char ch in t) b.Append(ch < 0x20 || char.IsSurrogate(ch) ? '·' : ch); return b.ToString(); }
 
     // timing log (battle log on): every 5 s while UI work ran, the mod's share of the frame and the frame gaps
@@ -361,7 +363,7 @@ internal static unsafe class UiTextProbe
                     DateTime now = DateTime.Now;
                     if (now >= _locateDue) { _locateDue = DateTime.MaxValue; Locate(); LocateValues(); }
                     if (now >= _dumpDue) { _dumpDue = DateTime.MaxValue; _digitsOnly = true; Dump(_dumpScreen); }
-                    if (now >= _guildDue) { _guildDue = DateTime.MaxValue; LocateGuild(); LocateValues(); if (_confirmLook) _confirmLook = false; else _guildTries++; }
+                    if (now >= _guildDue) { _guildDue = DateTime.MaxValue; bool conf = _confirmLook; LocateGuild(); if (!conf) LocateValues(); if (conf) _confirmLook = false; else _guildTries++; }
                 }
                 long s0 = _profClock.ElapsedTicks;
                 if (_guildMode) GuildWatch();
@@ -619,10 +621,11 @@ internal static unsafe class UiTextProbe
         int commas = (d.Length - 1) / 3;
         // 2.11.3: starts with the 100% scale code. Without it the game dropped the digit before the first mid-text code
         // ("gJP , 108" for 1,108 on the recruit status page); the grid's text, which starts with a code, was fine.
-        var sb = new StringBuilder(d.Length > 3 ? "\U000F0100" : "");
+        // 2.11.5: a plain full-size comma. The half-size comma codes left loose gaps ("gJP 1 , 599").
+        var sb = new StringBuilder();
         for (int i = 0; i < d.Length; i++)
         {
-            if (i > 0 && (d.Length - i) % 3 == 0) sb.Append("\U000F0080,\U000F0100");
+            if (i > 0 && (d.Length - i) % 3 == 0) sb.Append(',');
             sb.Append(d[i]);
         }
         return (sb.ToString(), d.Length * digitW + commas * digitW / 2);
@@ -842,15 +845,21 @@ internal static unsafe class UiTextProbe
     {
         if (!IsUi(p) || !seen.Add(p) || ((byte*)p)[UiShown] == 0) return;
         byte** b = *(byte***)(p + UiWidgets), e = *(byte***)(p + UiWidgetsEnd);
-        if (e - b > 1000 && !_bigToo) return;
-        int count = 0;
-        for (byte** w = b; w < e && w - b < 2048 && _clock.ElapsedMilliseconds < 150; w++)
+        // 2.11.5: the hire confirmation's fee board lives in one of the big UIs (>1000 widgets), which the walk skips.
+        // On the confirm's look they're walked too - all of them once (a single hitch), afterwards only the widget
+        // the fee was found in.
+        bool big = e - b > 1000;
+        if (big && !_bigToo && !_confirmLook) return;
+        int count = 0, budget = _confirmLook ? 450 : 150;
+        for (byte** w = b; w < e && w - b < 4096 && _clock.ElapsedMilliseconds < budget; w++)
         {
             if (!Readable((nint)w, 8)) break;
             byte* wd = *w;
             if (wd == null || !Readable((nint)wd, 0x220) || wd[WidgetShown] == 0) continue;
+            string wname = Str(*(byte**)(wd + WidgetName));
+            if (big && _confirmLook && _confirmWidget != null && wname != _confirmWidget) continue;
             _chain.Clear(); _chain.Push(-(nint)wd); _curUi = p;
-            CollectLayer(wd + WidgetRoot, Str(*(byte**)(wd + WidgetName)), p, texts, ref count, 0);
+            CollectLayer(wd + WidgetRoot, wname, p, texts, ref count, 0);
             _chain.Clear();
         }
     }
