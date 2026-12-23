@@ -117,6 +117,21 @@ internal sealed unsafe class GuildHooks
     private IHook<BuildFn>? _hook; private BuildFn? _fn;
     private IHook<MenuUnitFn>? _menuHook; private MenuUnitFn? _menuFn;
     private FeeFn? _feeOriginal;
+    [Function(CallingConventions.Microsoft)] public delegate long LongFn();
+    private const string FeeShownSig = "48 8B 0D ?? ?? ?? ?? 33 C0 44 8D 40 01 48 85 C9 75 05 41 8B C8 EB 03 8B 49 08 0F B7 15 ?? ?? ?? ?? 85 C9 B9 DC 05 00 00";
+    private IHook<LongFn>? _shownHook; private LongFn? _shownFn;
+    private long OnFeeShown()
+    {
+        long v = _shownHook!.OriginalFunction();
+        try
+        {
+            if (v <= 0 || !_guildOpened || _selected == null) return v;
+            int i = *_selected;
+            if (i < 0 || i >= Candidates || _candidates[i * CandidateSize + RSlot] == 0xFF) return v;
+            return Scaled(i, _feeOriginal!(i));
+        }
+        catch { return v; }
+    }
 
     /// <summary>The Guild list's menu units are (re)built: the list is opening. Only asks for the price probe.</summary>
     private void OnMenuUnit(nint record, int index)
@@ -180,6 +195,15 @@ internal sealed unsafe class GuildHooks
                 UiTextProbe.FrameTick += SyncGate;
                 log($"Guild fee value at 0x{(nint)_gate - exeBase:X} ({_gateVanilla}) follows the selected recruit (title, fee board, gil check).", false);
             }
+            // 2.10.2: the fee the Guild's screens show (the confirm screen's "Fee" board) comes from a getter that returns a
+            // flat 1,500 (0x2EECF8, registered as the menu's value callback); it now returns the selected recruit's fee.
+            nint fg = exe.Find(FeeShownSig);
+            if (fg != 0 && _feeOriginal != null && _selected != null)
+            {
+                _shownHook = hooks.CreateHook<LongFn>(_shownFn = OnFeeShown, (long)fg).Activate();
+                log($"Guild shown fee follows the selected recruit (hook at 0x{fg - exeBase:X}).", false);
+            }
+            else log("Guild shown-fee getter not found - the confirm screen shows 1,500.", true);
             nint th = exe.Find(ThresholdSig);
             if (th != 0)
             {
