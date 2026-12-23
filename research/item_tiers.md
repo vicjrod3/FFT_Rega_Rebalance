@@ -29,3 +29,11 @@ maybe one letter or symbol at the start of the name.
 - Victor's pick of names and marker.
 - The item list per tier: Legendary = items 261-315 (WotL). Early vs Standard isn't written down yet; I can draft it
   from price and shop availability (the first shop tier = Common) for Victor to adjust.
+
+
+## Font test result (Victor, 2026-12-23)
+Rendered in item descriptions: ★ ☆ • †. Black boxes: ◆ ◇ ♦ ✦ ※. The test line is removed from Potion (all four item.en copies).
+Proposed: ★ before Legendary names, ☆ before Masterwork names, Common unmarked, plus a "Tier:" description line
+(waiting on Victor's choice). Names may use another font than descriptions, so mark one item per tier first and check in a shop.
+Length: today's longest name is 19 characters (Zwill Straightblade); with a prefix it becomes 20, the only name over the
+longest the game shows today. If 19 turns out to be a hard limit, shorten it (e.g. "Zwill Blade"). Every other name fits.
