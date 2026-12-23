@@ -241,6 +241,7 @@ internal sealed unsafe class GuildHooks
                 _feeOriginal = _feeHook.OriginalFunction;
                 UiTextProbe.SelectedIndex = () => *_selected;
                 UiTextProbe.Selected = () => *_selected;
+                UnitProbe.Selected = _selected; UnitProbe.MenuUnits = _menuUnits; // 2.12.8 probe
                 UiTextProbe.CandidateLevel = k => k is >= 0 and < Candidates && _candidates[k * CandidateSize + RSlot] != 0xFF ? _candidates[k * CandidateSize + RLevel] : -1;
                 UiTextProbe.CandidateGjp = k => k is >= 0 and < Candidates && _candidates[k * CandidateSize + RSlot] != 0xFF ? *(ushort*)(_candidates + k * CandidateSize + RJp + 2 * GjpSlot) : -1;
                 UiTextProbe.GuildFeeOf = k => k is >= 0 and < Candidates && _candidates[k * CandidateSize + RSlot] != 0xFF ? Scaled(k, _feeOriginal!(k)) : -1;
