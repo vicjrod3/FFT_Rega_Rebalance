@@ -131,12 +131,13 @@ internal sealed unsafe class EvasionHooks
     // the equipped reaction when the battle unit is built (Ramza as a Knight lost First Strike; the 2.10.5 log showed
     // reaction 0x1BF and only the Parry bit). Setting +0x97 bit 0x40 just for the game's own gather keeps its checks.
     internal static readonly HashSet<byte> ParryJobs = new() { 76 };
+    internal static bool KnightParry = true; // follows the Generic innates option (Off = vanilla: no innates)
 
     private void OnPhys()
     {
         byte* d0 = *(byte**)_defender;
         bool lent = false;
-        if (d0 != null && ParryJobs.Contains(d0[3]) && (d0[0x97] & 0x40) == 0) { d0[0x97] |= 0x40; lent = true; }
+        if (KnightParry && d0 != null && ParryJobs.Contains(d0[3]) && (d0[0x97] & 0x40) == 0) { d0[0x97] |= 0x40; lent = true; }
         try { _physHook!.OriginalFunction(); }
         finally { if (lent) d0[0x97] &= 0xBF; }
         byte* d = *(byte**)_defender;

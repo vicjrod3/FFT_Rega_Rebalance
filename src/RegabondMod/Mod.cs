@@ -67,7 +67,9 @@ public class Mod : IMod
         try { exe = new ExeImage(exeBase); }
         catch (Exception e) { log($"could not read the game's exe ({e.Message}) - battle code changes are off.", true); return; }
         try { _weaponHooks = new WeaponHooks(exe, hooks, exeBase, log); } catch (Exception e) { log($"weapon hooks failed: {e.Message}", true); }
+        EvasionHooks.KnightParry = config.GenericInnates == OnOff.On;
         try { EvasionHooks.Install(exe, hooks, exeBase, Path.Combine(modDir, "ItemEvasion.txt"), log, _keep); } catch (Exception e) { log($"item evasion failed: {e.Message}", true); }
+        try { PotionHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"hybrid potions failed: {e.Message}", true); }
         try { MoveHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"after-move hooks failed: {e.Message}", true); }
         try { GilLog.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"gil log failed: {e.Message}", true); }
         try { ReactionHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"reaction hooks failed: {e.Message}", true); }
@@ -80,6 +82,7 @@ public class Mod : IMod
         try { sharedJp = loader.GetActiveMods().Any(m => m.Generic.ModId.Equals("fftivc.mechanics.sharedjp", StringComparison.OrdinalIgnoreCase)); } catch { }
         // 2.8.8: the safer probe (2.8.6's crashed opening the menu): reads 2.5 s after a request, on a frame tick.
         try { UiTextProbe.Install(exe, hooks, log); } catch (Exception e) { log($"UI text probe failed: {e.Message}", true); }
+        ReactionHooks.TestCounter = File.Exists(Path.Combine(modDir, "Tests", "secondreaction.txt")); // 2.11.0 fall-through test
         UiTextProbe.GateOff = File.Exists(Path.Combine(modDir, "Tests", "uigate-off.txt")); // 2.10.7 A/B timing switch
         try { MenuProbe.Init(exeBase, modDir); } catch (Exception e) { log($"menu probe failed: {e.Message}", true); }
         try { _jpPool = new JpPool(exe, hooks, exeBase, modDir, sharedJp, log); } catch (Exception e) { log($"JP pool failed: {e.Message}", true); }

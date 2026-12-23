@@ -243,8 +243,17 @@ internal sealed unsafe class ReactionHooks
         if (start < 0 || u == null || slot == null) Call(new Entry(0, 0, first, list == OnHit ? Kind.Hit : Kind.Damage, 0x10), first);
         else
         {
+            // 2.11.0 test (Tests\secondreaction.txt): your units (16-20) also hold Counter, for this check only, so the
+            // fall-through can be seen with one equipped after-hit reaction (e.g. Vanish).
+            bool lent = false;
+            if (TestCounter && Units != null && first != 0x1BA && (u[0x96] & 0x08) == 0)
+            {
+                long idx = (u - Units) / 0x200;
+                if (idx >= 16 && idx <= 20) { u[0x96] |= 0x08; lent = true; if (BattleLog.On) BattleLog.Write($"reaction test: {BattleLog.Unit(u)} also holds Counter for this hit"); }
+            }
             try { RunFrom(list, start, u, slot); }
             catch (Exception ex) { Off("fall-through", ex); }
+            finally { if (lent) u[0x96] &= 0xF7; }
         }
         try
         {
@@ -375,6 +384,7 @@ internal sealed unsafe class ReactionHooks
     // the game (dump 2026-12-23 00:41: Roll inside the evade check, as the turn passed to a Red Panther). Every hook now
     // checks both pointers and leaves anything else to the game untouched.
     private static byte* _unitsStatic;
+    internal static bool TestCounter;
     internal static byte* Units => _unitsStatic;
     private static bool Valid(byte* p, int len = 0x40) => p != null && _unitsStatic != null && p >= _unitsStatic && p + len <= _unitsStatic + 21 * 0x200;
     private byte* Unit(int i) => i is >= 0 and < 21 ? _units + i * 0x200 : null;

@@ -28,3 +28,13 @@ old flat amount plus 10/20/30% of max HP. Player HP from balance/pacing.py (our 
   max HP x p% to the result), plus new description lines ("HP: 20 + 10%"). Low risk, one hook, after Victor's OK on
   the numbers.
 
+
+## Built in 2.11.0 (src/RegabondMod/PotionHooks.cs)
+- Formulas 0x48 (0x308C30, HP) and 0x49 (0x306BD0, MP) are wrapped: the game's amount (X x 10) is replaced after the
+  original runs, so the undead case (0x306378 keeps it as damage) and the preview stay the game's. Items, Throw
+  Items, Auto-Potion and enemy item use all go through these formulas. Elixir (0x4A) unchanged.
+- Auto-Potion (Victor, best fit): the game's pick loop at 0x283036 (first in stock of table 0x7154B8 = Potion,
+  Hi-Potion, X-Potion) is replaced by a call to PotionHooks.Pick: the smallest potion whose heal covers max HP - HP,
+  else the largest in stock. Units flagged +0x1EE & 0x30 still always use a Potion (the game's branch before it).
+  The battle log writes "auto-potion:" lines with the missing HP, stock and pick.
+- Open: whether HP at the pick is already after the hit (assumed; the log line will show it).

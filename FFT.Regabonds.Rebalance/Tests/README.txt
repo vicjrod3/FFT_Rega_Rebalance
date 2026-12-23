@@ -17,3 +17,9 @@ menuprobe.txt (2.10.8) - recruit-inspect research, read-only, needs Logs\enable.
   each time a screen settles after a button press, logs which bytes of the game's menu data changed
   ("menu probe N:" lines). Make this file, then open Units > a unit > Jobs > a job card > Learn Abilities,
   pausing a second on each, and back out the same way. Delete the file afterwards.
+
+secondreaction.txt (2.11.0) - reaction fall-through test, needs Logs\enable.txt:
+  your units (battle slots 16-20) also hold Counter whenever they're hit, so a unit with one equipped after-hit
+  reaction (Vanish, Shirahadori, Magick Counter...) has two. When the equipped one fails its roll, Counter should
+  roll next; the log shows "reaction test:", both rolls, and "triggered after 1 earlier reaction(s)".
+  First Strike doesn't count: it acts before the attack, not after the hit. Delete the file afterwards.
