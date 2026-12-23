@@ -141,7 +141,11 @@ internal static unsafe class UiTextProbe
     public static Func<int, int>? GuildFeeOf, CandidateLevel, CandidateGjp;
     // 2.9.17 (Victor): each recruit's GJP on the fee line, right-aligned in the card's column (approximate: the copy's
     // text is left-aligned, so its x moves left by a character width per character).
-    private const int ListGjpRight = 270, ListGjpCharW = 9;
+    // 2.10.7 (Victor: smaller, and gJP pulled in): both lines at 7/8 size (the game's inline scale code; its numbers'
+    // comma code is scaled to match), gJP right-aligned near the end of the card's name area. Measured: a full-size
+    // character is about 16-17 px wide, so 14 at 7/8 (a comma about half).
+    private const int ListGjpRight = 300, ListGjpCharW = 14;
+    private const string ListScale = "\U000F00E0", ListComma = "\U000F0070,\U000F00E0";
     private const int ListFeeDrop = 30, ListTextW = 260; // 2.10.2: the copies kept TextLv's narrow width, so long text was squeezed
     private static int x0(nint n) => *(int*)((byte*)n + NodeX);
     private static void GuildWatch()
@@ -250,24 +254,125 @@ internal static unsafe class UiTextProbe
         _dumpScreen = screen; _dumpDue = DateTime.Now.AddSeconds(1.5);
     }
 
+    // 2.10.7 (Victor): no UI work every frame. The UI pieces are only looked at after something that can change a
+    // screen - an input (the action state the frame update fills in, the mouse), a menu state change or a new selected
+    // recruit - and for a short settle window after it (screens fade in and build over several frames). Any other
+    // frame only does these compares. Tests\uigate-off.txt turns the gate off (every frame, as before) for comparing.
+    public static Func<int>? MenuState, Selected;
+    private const int SettleFrames = 45, PadBytes = 0x80;
+    private static readonly byte[] _padLast = new byte[PadBytes];
+    private static readonly int[] _padChanges = new int[PadBytes];
+    private static readonly bool[] _padMask = new bool[PadBytes];
+    private static nint _padSeen; private static bool _padOk;
+    private static int _active, _msLast = int.MinValue, _selLast = int.MinValue, _maskFrames;
+    private static int _mouseX, _mouseY, _mouseB, _trigInput, _trigMouse, _trigMenu, _beat;
+    private const int HeartbeatFrames = 30; // a light look twice a second, in case an input isn't seen
+    public static bool GateOff;
+    [StructLayout(LayoutKind.Sequential)] private struct Pt { public int X, Y; }
+    [DllImport("user32.dll")] private static extern bool GetCursorPos(out Pt p);
+    [DllImport("user32.dll")] private static extern short GetAsyncKeyState(int key);
+
+    private static bool Changed(nint pad)
+    {
+        bool changed = false;
+        if (pad != _padSeen) { _padSeen = pad; _pages.Clear(); _padOk = Readable(pad, PadBytes); changed = true; }
+        if (_padOk)
+        {
+            byte* b = (byte*)pad;
+            for (int i = 0; i < PadBytes; i++)
+                if (b[i] != _padLast[i]) { _padLast[i] = b[i]; _padChanges[i]++; if (!_padMask[i]) { if (!changed) _trigInput++; changed = true; } }
+            // a byte that changes on nearly every frame is a timer or an analog value, not an input: left out
+            if (++_maskFrames >= 300)
+            {
+                var masked = new List<string>();
+                for (int i = 0; i < PadBytes; i++)
+                {
+                    if (!_padMask[i] && _padChanges[i] > 270) { _padMask[i] = true; masked.Add($"+0x{i:X}"); }
+                    _padChanges[i] = 0;
+                }
+                _maskFrames = 0;
+                if (masked.Count > 0) BattleLog.Write($"ui gate: input bytes left out (change every frame): {string.Join(" ", masked)}");
+            }
+        }
+        if (GetCursorPos(out var pt) && (pt.X != _mouseX || pt.Y != _mouseY)) { _mouseX = pt.X; _mouseY = pt.Y; _trigMouse++; changed = true; }
+        int mb = (GetAsyncKeyState(1) < 0 ? 1 : 0) | (GetAsyncKeyState(2) < 0 ? 2 : 0);
+        if (mb != _mouseB) { _mouseB = mb; _trigMouse++; changed = true; }
+        int ms = MenuState?.Invoke() ?? 0, sel = Selected?.Invoke() ?? 0;
+        if (ms != _msLast) { if (_guildMode && ms == 0x2C) ConfirmOpened(); _msLast = ms; _trigMenu++; changed = true; }
+        if (sel != _selLast) { _selLast = sel; _trigMenu++; changed = true; }
+        return changed;
+    }
+
+    /// <summary>2.10.7: the hire confirmation builds its own fee board (it said 1,500); look for its pieces once.</summary>
+    private static void ConfirmOpened()
+    {
+        _confirmLook = true;
+        if (_guildDue == DateTime.MaxValue) _guildDue = DateTime.Now.AddSeconds(0.25);
+    }
+    private static bool _confirmLook;
+
+    // timing log (battle log on): every 5 s while UI work ran, the mod's share of the frame and the frame gaps
+    private static readonly System.Diagnostics.Stopwatch _profClock = System.Diagnostics.Stopwatch.StartNew();
+    private static long _profLastFrame, _profSince, _profWork, _profWorkMax, _profGapMax, _profFrames, _profActive;
+    private static int _profLines;
+    public static int MenuUnitCalls, FeeCalls, FeeShownCalls, GateWrites;
+
     private static void OnFrame(nint manager, nint pad)
     {
         _frameHook!.OriginalFunction(manager, pad);
+        long t0 = _profClock.ElapsedTicks;
         try { FrameTick?.Invoke(); } catch { FrameTick = null; }
         if (_off) return;
+        bool worked = false;
         try
         {
-            if (DateTime.Now >= _locateDue) { _locateDue = DateTime.MaxValue; Locate(); LocateValues(); }
-            if (DateTime.Now >= _dumpDue) { _dumpDue = DateTime.MaxValue; _digitsOnly = true; Dump(_dumpScreen); }
-            if (DateTime.Now >= _guildDue) { _guildDue = DateTime.MaxValue; LocateGuild(); LocateValues(); _guildTries++; }
-            if (_guildMode) GuildWatch();
-            if (_feeAll.Count > 0) GuildLines();
-            if (_helpNode != null) PoolLine();
-            if (_copies.Count > 0) ValueLines();
-            if (BattleLog.On && _hudLogs < HudLogLimit)
-                try { HudWatch(); } catch (Exception e) { _hudLogs = HudLogLimit; BattleLog.Write($"hud layout: off ({e.Message})"); }
+            if (Changed(pad)) _active = SettleFrames;
+            bool due = _locateDue != DateTime.MaxValue || _dumpDue != DateTime.MaxValue || _guildDue != DateTime.MaxValue;
+            bool beat = ++_beat >= HeartbeatFrames;
+            if (beat) _beat = 0;
+            if (_active > 0 || GateOff || due || beat)
+            {
+                worked = true;
+                if (_active > 0) _active--;
+                if (due)
+                {
+                    DateTime now = DateTime.Now;
+                    if (now >= _locateDue) { _locateDue = DateTime.MaxValue; Locate(); LocateValues(); }
+                    if (now >= _dumpDue) { _dumpDue = DateTime.MaxValue; _digitsOnly = true; Dump(_dumpScreen); }
+                    if (now >= _guildDue) { _guildDue = DateTime.MaxValue; LocateGuild(); LocateValues(); if (_confirmLook) _confirmLook = false; else _guildTries++; }
+                }
+                if (_guildMode) GuildWatch();
+                if (_feeAll.Count > 0) GuildLines();
+                if (_helpNode != null) PoolLine();
+                if (_copies.Count > 0) ValueLines();
+                if (BattleLog.On && _hudLogs < HudLogLimit)
+                    try { HudWatch(); } catch (Exception e) { _hudLogs = HudLogLimit; BattleLog.Write($"hud layout: off ({e.Message})"); }
+            }
         }
         catch (Exception e) { _off = true; _helpNode = null; BattleLog.Write($"GJP line: off ({e.Message})"); }
+        Profile(t0, worked);
+    }
+
+    private static void Profile(long t0, bool worked)
+    {
+        if (!BattleLog.On || _profLines >= 150) return;
+        long now = _profClock.ElapsedTicks, work = now - t0;
+        if (_profLastFrame != 0) _profGapMax = Math.Max(_profGapMax, t0 - _profLastFrame);
+        _profLastFrame = t0;
+        _profFrames++; _profWork += work; _profWorkMax = Math.Max(_profWorkMax, work);
+        if (worked) _profActive++;
+        if (_profSince == 0) _profSince = now;
+        double f = 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+        if ((now - _profSince) * f < 5000) return;
+        if (_profActive > 0 || _guildMode)
+        {
+            _profLines++;
+            BattleLog.Write($"ui timing: {_profFrames} frames ({(now - _profSince) * f / _profFrames:F1} ms avg, longest gap {_profGapMax * f:F0} ms), " +
+                $"UI work on {_profActive}; mod time per frame avg {_profWork * f / _profFrames:F3} ms, max {_profWorkMax * f:F1} ms; " +
+                $"gate {(GateOff ? "OFF" : "on")} (changes seen: input {_trigInput}, mouse {_trigMouse}, menu {_trigMenu}){(_guildMode ? $"; guild hooks: menu unit {MenuUnitCalls}, fee {FeeCalls}, shown fee {FeeShownCalls}, fee value writes {GateWrites}" : "")}");
+        }
+        _profSince = now; _profFrames = _profActive = _profWork = _profWorkMax = _profGapMax = 0;
+        MenuUnitCalls = FeeCalls = FeeShownCalls = GateWrites = 0; _trigInput = _trigMouse = _trigMenu = 0;
     }
 
     private static void Locate()
@@ -450,7 +555,7 @@ internal static unsafe class UiTextProbe
                 byte* labLayer = *(byte**)(lab + NodeParent);
                 if (labLayer == null) continue;
                 // The label copy stays inside the label's own component (as the original), shifted left and one row down.
-                var labelCopy = Dup(ui, lab, labLayer, lab, *(int*)(lab + NodeX) - HeaderLabelShift, *(int*)(lab + NodeY) + HeaderRow, new Copy { Kind = 'L', Original = (nint)lab, Header = true });
+                var labelCopy = Dup(ui, lab, labLayer, lab, *(int*)(lab + NodeX) - HeaderLabelShift, *(int*)(lab + NodeY) + HeaderRow, new Copy { Kind = 'L', Original = (nint)lab, Header = true, BaseX = *(int*)(lab + NodeX) - HeaderLabelShift });
                 if (labelCopy != null) *(int*)(labelCopy + NodeW) = *(int*)(lab + NodeW) + HeaderLabelShift + 14;
                 if (_ancestors.ContainsKey(n)) Banner(ui, n, parent, *(int*)((bar != null ? bar : labRef) + NodeX) - LabelShift);
                 Dup(ui, (byte*)n, parent, (byte*)n, x, y + HeaderRow, new Copy { Kind = 'V', Original = n, Header = true, Measure = n, BaseX = x, DigitW = HeaderDigitW });
@@ -776,10 +881,12 @@ internal static unsafe class UiTextProbe
                 int gjp = on ? CandidateGjp!(c.Index) : -1;
                 on &= gjp >= 0;
                 if (n[NodeVisible] != (on ? 1 : 0)) { n[NodeVisible] = (byte)(on ? 1 : 0); n[NodeDirty] = 1; }
-                string gt = on ? Formatted(gjp, "1\U000F0080,\U000F0100000") + " gJP" : "";
+                string gt = on ? ListScale + Formatted(gjp, "1" + ListComma + "000") + " gJP" : "";
                 if (on)
                 {
-                    int nx = c.BaseX - ListGjpCharW * gt.Count(ch => ch < 0xD800 || ch > 0xDFFF ? !char.IsControl(ch) && (ch < 0xE000 || ch > 0xF8FF) : false);
+                    int chars = 0, commas = 0;
+                    foreach (char ch in gt) { if (ch == ',') commas++; else if (ch >= 0x20 && ch < 0xD800) chars++; }
+                    int nx = c.BaseX - ListGjpCharW * chars - ListGjpCharW / 2 * commas;
                     if (*(int*)(n + NodeX) != nx) { *(int*)(n + NodeX) = nx; n[NodeDirty] = 1; }
                 }
                 if (on && c.Shown != gt && *(int*)(n + NodeType) == TextNode) { Write(n, gt); c.Shown = gt; }
@@ -791,7 +898,7 @@ internal static unsafe class UiTextProbe
                 int feeK = on ? GuildFeeOf!(c.Index) : -1;
                 on &= feeK > 0;
                 if (n[NodeVisible] != (on ? 1 : 0)) { n[NodeVisible] = (byte)(on ? 1 : 0); n[NodeDirty] = 1; }
-                string ft = on ? Formatted(feeK, "1\U000F0080,\U000F0100000 gil") : "";
+                string ft = on ? ListScale + Formatted(feeK, "1" + ListComma + "000 gil") : "";
                 if (on && c.Shown != ft && *(int*)(n + NodeType) == TextNode) { Write(n, ft); c.Shown = ft; }
                 continue;
             }
@@ -808,6 +915,19 @@ internal static unsafe class UiTextProbe
                 int nx = c.BaseX + refDigits * c.DigitW - width;
                 if (*(int*)(n + NodeX) != nx) { *(int*)(n + NodeX) = nx; n[NodeDirty] = 1; }
                 if (*(int*)(n + NodeW) < width + 16) { *(int*)(n + NodeW) = width + 16; n[NodeDirty] = 1; } // 2.10.2: room for 4+ digits, no squeeze
+                // 2.10.7: a value wider than the vanilla number ("1,039" vs "966") grows left; its label moves left with it
+                // instead of being drawn over (the "gUP, 039" on the recruit status page).
+                if (c.Header)
+                {
+                    int over = Math.Max(0, width - refDigits * c.DigitW);
+                    foreach (var l in _copies)
+                    {
+                        if (l.Kind != 'L' || !l.Header || l.Owner != c.Owner || l.Ui != c.Ui || l.BaseX == 0) continue;
+                        byte* ln = (byte*)l.Node;
+                        int lx = l.BaseX - over;
+                        if (*(int*)(ln + NodeX) != lx) { *(int*)(ln + NodeX) = lx; ln[NodeDirty] = 1; }
+                    }
+                }
             }
             if (show && c.Kind != 'I' && c.Shown != text && *(int*)(n + NodeType) == TextNode)
             {

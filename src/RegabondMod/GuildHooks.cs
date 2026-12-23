@@ -72,6 +72,7 @@ internal sealed unsafe class GuildHooks
         int want = _syncWant;
         if (want != *_gate)
         {
+            UiTextProbe.GateWrites++;
             *_gate = want;
             if (want != _gateLast && BattleLog.On) BattleLog.Write($"guild: fee value set to {want} (recruit {i})");
             _gateLast = want;
@@ -130,6 +131,7 @@ internal sealed unsafe class GuildHooks
     private long OnFeeShown()
     {
         long v = _shownHook!.OriginalFunction();
+        UiTextProbe.FeeShownCalls++;
         try
         {
             if (v <= 0 || !_guildOpened || _selected == null) return v;
@@ -144,6 +146,7 @@ internal sealed unsafe class GuildHooks
     private void OnMenuUnit(nint record, int index)
     {
         _menuHook!.OriginalFunction(record, index);
+        UiTextProbe.MenuUnitCalls++;
         // 2.9.22: SyncGate stays idle until the Guild list has been built once; at boot the fee routine's tables are not
         // loaded yet and calling it crashed the game on launch (access violation inside SyncGate).
         _guildOpened = true;
@@ -181,6 +184,7 @@ internal sealed unsafe class GuildHooks
                 _feeHook = hooks.CreateHook<FeeFn>(_feeFn = OnFee, (long)fee).Activate();
                 _feeOriginal = _feeHook.OriginalFunction;
                 UiTextProbe.SelectedIndex = () => *_selected;
+                UiTextProbe.Selected = () => *_selected;
                 UiTextProbe.CandidateLevel = k => k is >= 0 and < Candidates && _candidates[k * CandidateSize + RSlot] != 0xFF ? _candidates[k * CandidateSize + RLevel] : -1;
                 UiTextProbe.CandidateGjp = k => k is >= 0 and < Candidates && _candidates[k * CandidateSize + RSlot] != 0xFF ? *(ushort*)(_candidates + k * CandidateSize + RJp + 2 * GjpSlot) : -1;
                 UiTextProbe.GuildFeeOf = k => k is >= 0 and < Candidates && _candidates[k * CandidateSize + RSlot] != 0xFF ? Scaled(k, _feeOriginal!(k)) : -1;
@@ -195,7 +199,7 @@ internal sealed unsafe class GuildHooks
             }
             else log("Guild fee routine not found - fee stays vanilla.", true);
             nint ms = exe.Find(MenuStateSig);
-            if (ms != 0) _menuState = (short*)(ms + 7 + *(int*)(ms + 3));
+            if (ms != 0) { _menuState = (short*)(ms + 7 + *(int*)(ms + 3)); UiTextProbe.MenuState = () => *_menuState; }
             nint gate = exe.Find(GateSig);
             if (gate != 0 && _feeOriginal != null)
             {

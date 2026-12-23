@@ -58,3 +58,19 @@
 20. Geomancy: Toad/Stop/Petrify/Confuse/Sleep/Doom/KO single target; Toad/Confuse/Sleep 25% + 5 x PA.
 21. Font test: Potion's description ends with "Font test: 1★ 2☆ 3◆ 4◇ 5• 6† 7♦ 8✦ 9※" - which numbers show a symbol?
 22. Nature's Wrath probe: a Geomancer with Nature's Wrath gets hit (on any terrain); the `nature probe:` lines.
+
+## Performance (2.10.7, 2026-12-23) - rule: the mod must not cost frame time
+- UI text work (Guild fee/gJP lines, job grid/cards, status gJP, help line) runs only after a change: input
+  (the action state UpdateActions fills, bytes that change every frame auto-masked), mouse, menu state 0x1848BB0,
+  selected recruit; then a 45-frame settle window; plus a light check every 30 frames as a safety net. A quiet
+  frame does one 128-byte compare, GetCursorPos and two key reads.
+- The full UI walks (Locate/LocateGuild, ~150 ms) run once per screen open (and once when the hire confirmation
+  opens), never per frame.
+- Logging: off unless Logs\enable.txt exists. BattleLog.Write($"...") uses an interpolated-string handler, so with
+  the log off nothing is formatted and the holes aren't evaluated (no cost in the battle hooks).
+- Hot battle hooks: no allocations on the common path (reaction fall-through loop replaced a closure).
+- Measured timings: pending the first 2.10.7 session ("ui timing" lines every 5 s on busy screens: frame gap,
+  mod time per frame avg/max, Guild hook call counts, what triggered the work). Tests\uigate-off.txt gives the
+  before numbers in the same build. Fill in: idle frame cost, Guild screen, battle turn.
+- Suspect to check in those numbers: "fee value writes" per 5 s. If the game resets the fee value every frame and
+  SyncGate writes it back every frame, the Guild grid may be refreshing constantly (the slow sprites).

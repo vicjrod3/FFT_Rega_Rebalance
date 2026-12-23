@@ -80,6 +80,7 @@ public class Mod : IMod
         try { sharedJp = loader.GetActiveMods().Any(m => m.Generic.ModId.Equals("fftivc.mechanics.sharedjp", StringComparison.OrdinalIgnoreCase)); } catch { }
         // 2.8.8: the safer probe (2.8.6's crashed opening the menu): reads 2.5 s after a request, on a frame tick.
         try { UiTextProbe.Install(exe, hooks, log); } catch (Exception e) { log($"UI text probe failed: {e.Message}", true); }
+        UiTextProbe.GateOff = File.Exists(Path.Combine(modDir, "Tests", "uigate-off.txt")); // 2.10.7 A/B timing switch
         try { _jpPool = new JpPool(exe, hooks, exeBase, modDir, sharedJp, log); } catch (Exception e) { log($"JP pool failed: {e.Message}", true); }
         // Text probe step 2 finished (2026-12-21 test): menu text is rebuilt every few seconds, so live numbers will come
         // from hooking the text lookup instead of rewriting memory. TextProbe.Start(log) stays available for later probes.

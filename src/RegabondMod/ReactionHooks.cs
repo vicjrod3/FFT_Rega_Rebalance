@@ -238,7 +238,8 @@ internal sealed unsafe class ReactionHooks
         if (!Valid(slot)) slot = null;
         try { Diag(list == OnHit ? "hit" : "damage", first, u, slot); } catch { _diag = int.MaxValue; }
         ushort before = slot == null ? (ushort)0 : *(ushort*)(slot + 0x10);
-        int start = _off ? -1 : Array.FindIndex(list, e => e.Id == first);
+        int start = -1; // 2.10.7: a plain loop (the lambda allocated a closure on every reaction check)
+        if (!_off) for (int k = 0; k < list.Length; k++) if (list[k].Id == first) { start = k; break; }
         if (start < 0 || u == null || slot == null) Call(new Entry(0, 0, first, list == OnHit ? Kind.Hit : Kind.Damage, 0x10), first);
         else
         {

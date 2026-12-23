@@ -32,6 +32,33 @@ internal static unsafe class BattleLog
         Write("session start");
     }
 
+    /// <summary>2.10.7: a $"..." line is only built when the log is on (the handler tells the compiler to skip the
+    /// formatting, and the holes' expressions, otherwise): no cost in the battle hooks during normal play.</summary>
+    public static void Write([System.Runtime.CompilerServices.InterpolatedStringHandlerArgument] ref Line line)
+    {
+        if (line.Ok) Write(line.Text);
+    }
+
+    [System.Runtime.CompilerServices.InterpolatedStringHandler]
+    public ref struct Line
+    {
+        private readonly StringBuilder? _sb;
+        public readonly bool Ok;
+        public Line(int literalLength, int formattedCount, out bool ok)
+        {
+            Ok = ok = _path != null;
+            _sb = ok ? new StringBuilder(literalLength + formattedCount * 8) : null;
+        }
+        public void AppendLiteral(string s) => _sb!.Append(s);
+        public void AppendFormatted<T>(T value) => _sb!.Append(value);
+        public void AppendFormatted<T>(T value, string? format) => _sb!.Append(value is IFormattable f ? f.ToString(format, null) : value?.ToString());
+        public void AppendFormatted<T>(T value, int alignment)
+        { string t = value?.ToString() ?? ""; _sb!.Append(alignment < 0 ? t.PadRight(-alignment) : t.PadLeft(alignment)); }
+        public void AppendFormatted<T>(T value, int alignment, string? format)
+        { string t = value is IFormattable f ? f.ToString(format, null) : value?.ToString() ?? ""; _sb!.Append(alignment < 0 ? t.PadRight(-alignment) : t.PadLeft(alignment)); }
+        public readonly string Text => _sb?.ToString() ?? "";
+    }
+
     public static void Write(string line)
     {
         if (_path == null) return;
