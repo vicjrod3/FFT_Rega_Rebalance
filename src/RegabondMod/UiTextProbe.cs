@@ -164,7 +164,7 @@ internal static unsafe class UiTextProbe
     // 2.9.17 (Victor): each recruit's GJP on the fee line, right-aligned in the card's column (approximate: the copy's
     // text is left-aligned, so its x moves left by a character width per character).
     private const int ListGjpRight = 270, ListGjpCharW = 9;
-    private const int ListFeeDrop = 30;
+    private const int ListFeeDrop = 30, ListTextW = 260; // 2.10.2: the copies kept TextLv's narrow width, so long text was squeezed
     private static int x0(nint n) => *(int*)((byte*)n + NodeX);
     private static void GuildWatch()
     {
@@ -403,7 +403,7 @@ internal static unsafe class UiTextProbe
             // 2.9.2: the unit panel beside the Guild's recruit list (and other unit lists): its own GJP row, shown while
             // its JP number shows.
             bool panel = !header && path.StartsWith("Widget/LayerUnitInfoLeft/", StringComparison.Ordinal) && path.Contains("UnitInfoLeft=UnitInfoLeft/LayerAll/") && path.EndsWith("/TextJobJp");
-            if (panel) header = true;
+            if (panel) continue; // 2.10.2 (Victor): no GJP in the unit banner (Guild grid hover); only the status page and the grid
             _makingPanel = panel; _makingOwner = n;
             if (header && !HeaderGjp) continue;
             // 2.9.5 (Victor): each recruit's own fee under its name on the Guild list: a copy of the row's "Lv." text,
@@ -419,11 +419,11 @@ internal static unsafe class UiTextProbe
                 if (rowLayer == null) continue;
                 _makingPanel = false; _makingOwner = n;
                 var f = Dup(ui, (byte*)n, rowLayer, (byte*)n, x0(n), *(int*)((byte*)n + NodeY) + ListFeeDrop, new Copy { Kind = 'F', Original = n, Index = k, Owner = n });
-                if (f != null) made++;
+                if (f != null) { *(int*)(f + NodeW) = ListTextW; made++; }
                 if (CandidateGjp != null)
                 {
                     var g = Dup(ui, (byte*)n, rowLayer, (byte*)n, x0(n) + ListGjpRight, *(int*)((byte*)n + NodeY) + ListFeeDrop, new Copy { Kind = 'G', Original = n, Index = k, Owner = n, BaseX = x0(n) + ListGjpRight });
-                    if (g != null) made++;
+                    if (g != null) { *(int*)(g + NodeW) = ListTextW; made++; }
                 }
                 continue;
             }
@@ -441,12 +441,11 @@ internal static unsafe class UiTextProbe
                 string prefix = path[..path.LastIndexOf("/GroupJp/", StringComparison.Ordinal)];
                 var lvUp = texts.FirstOrDefault(t => t.path.StartsWith(prefix + "/GroupJobEXP/", StringComparison.Ordinal) && t.path.EndsWith("/Group04/TextLvUp"));
                 if (lvUp.node != 0 && _ancestors.ContainsKey(lvUp.node) && _ancestors.ContainsKey(n)) cx = AbsX(lvUp.node) - AbsX(n) + x;
-                var label = Dup(ui, (byte*)n, parent, (byte*)n, cx + CardGWidth, y, new Copy { Kind = 'L', Original = n, Fixed = "JP" });
+                var label = Dup(ui, (byte*)n, parent, (byte*)n, cx, y, new Copy { Kind = 'L', Original = n, Fixed = GjpLabel });
                 if (label == null) continue;
                 // 2.9.5: the G is its own piece, copied from the EXP row's small "To Next Level" text (with the same
                 // leading code the game puts on that text), placed just left of "JP".
-                if (lvUp.node != 0)
-                    Dup(ui, (byte*)lvUp.node, parent, label, cx, y + CardGDrop, new Copy { Kind = 'L', Original = lvUp.node, Fixed = SmallG });
+                if (label != null) *(int*)(label + NodeW) = Math.Max(*(int*)(label + NodeW), 80);
                 byte* bar = ChildNamed(parent, "NineGrid04");
                 if (bar != null && IsImage(bar))
                     Dup(ui, bar, parent, bar, cx + (*(int*)(bar + NodeX) - x), *(int*)(bar + NodeY), new Copy { Kind = 'I', Original = (nint)bar });
@@ -488,7 +487,7 @@ internal static unsafe class UiTextProbe
     private const int CardValueNudge = 6;
     // 2.9.4 (Victor: a smaller G): the game's text has inline scale codes (its own numbers use U+F0080 before a
     // comma and U+F0100 after it: 128/256 then 256/256; "To Next Level" starts at U+F00CC). G at 75%, then JP at 100%.
-    private const string GjpLabel = "\U000FFF10\U000F00CCG\U000F0000\U000FFF10\U000F0100JP";
+    private const string GjpLabel = "gJP"; // 2.10.2 (Victor): a plain lowercase g instead of the scaled G
     private const int BarExtra = 20; // 2.9.2-2.9.4: the header bar sat on the G
     private const int CardGWidth = 11, CardGDrop = 2; // 2.9.19: the G sat too low (was 12 / 4)
     private const string SmallG = "\U000FFF10\U000F00CCG";
@@ -499,19 +498,16 @@ internal static unsafe class UiTextProbe
     private const int HeaderLabelShift = 4, HeaderValueRoom = 40;
     private static (string text, int width) FitValue(int v, int digitW, int room)
     {
+        _ = room;
         string d = v.ToString();
         int commas = (d.Length - 1) / 3;
-        int full = d.Length * digitW + commas * digitW / 2;
-        int scale = full <= room ? 0x100 : Math.Max(0x90, room * 0x100 / full);
-        string sc = char.ConvertFromUtf32(0xF0000 + scale), half = char.ConvertFromUtf32(0xF0000 + scale / 2);
         var sb = new StringBuilder();
-        if (scale != 0x100) sb.Append(sc);
         for (int i = 0; i < d.Length; i++)
         {
-            if (i > 0 && (d.Length - i) % 3 == 0) sb.Append(half).Append(',').Append(sc);
+            if (i > 0 && (d.Length - i) % 3 == 0) sb.Append("\U000F0080,\U000F0100");
             sb.Append(d[i]);
         }
-        return (sb.ToString(), full * scale / 0x100);
+        return (sb.ToString(), d.Length * digitW + commas * digitW / 2);
     }
 
     private static bool IsImage(byte* n) { int t = *(int*)(n + NodeType); return t == 2 || t == 4; }
@@ -796,7 +792,7 @@ internal static unsafe class UiTextProbe
                 int gjp = on ? CandidateGjp!(c.Index) : -1;
                 on &= gjp >= 0;
                 if (n[NodeVisible] != (on ? 1 : 0)) { n[NodeVisible] = (byte)(on ? 1 : 0); n[NodeDirty] = 1; }
-                string gt = on ? Formatted(gjp, "1\U000F0080,\U000F0100000") + " GJP" : "";
+                string gt = on ? Formatted(gjp, "1\U000F0080,\U000F0100000") + " gJP" : "";
                 if (on)
                 {
                     int nx = c.BaseX - ListGjpCharW * gt.Count(ch => ch < 0xD800 || ch > 0xDFFF ? !char.IsControl(ch) && (ch < 0xE000 || ch > 0xF8FF) : false);
@@ -827,6 +823,7 @@ internal static unsafe class UiTextProbe
                 if (refDigits == 0) refDigits = 3;
                 int nx = c.BaseX + refDigits * c.DigitW - width;
                 if (*(int*)(n + NodeX) != nx) { *(int*)(n + NodeX) = nx; n[NodeDirty] = 1; }
+                if (*(int*)(n + NodeW) < width + 16) { *(int*)(n + NodeW) = width + 16; n[NodeDirty] = 1; } // 2.10.2: room for 4+ digits, no squeeze
             }
             if (show && c.Kind != 'I' && c.Shown != text && *(int*)(n + NodeType) == TextNode)
             {

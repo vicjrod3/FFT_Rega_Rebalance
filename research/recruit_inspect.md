@@ -33,3 +33,13 @@ a candidate without borrowing a roster slot; opening them would then be a menu-s
 roster's job-screen state, guarded and restored on exit, with learning/equipping/job changes blocked.
 2.9.18 adds a read-only probe (`menu probe:` lines: state, selected index, menu unit pointer on every change) to
 confirm this in one short test before anything is built.
+
+## 2026-12-23: what the 2.9.18 probe showed (2.10.1 session log)
+- The Guild's candidates and the party roster use **one shared menu-unit array** (0x1800F50): candidate k and party
+  slot k get the same pointer (e.g. 0x...15A0 for both sel 0). So the roster's screens read "menu unit [sel]", and a
+  candidate loaded there could in principle be shown by them.
+- Menu state (0x1848BB0): 0x2B Guild grid, 0x15 recruit status page, 0x2C confirm, 0x14 roster status. Browsing the
+  roster's job grid, job cards and Learn list all logged **0x0000**: that variable doesn't tell those screens apart,
+  so it can't drive (or guard) a jump into them.
+- Decision: not built in 2.10.2. Next step is a probe of the screen stack those job screens use (another variable),
+  logged while Victor opens Units > a unit > Jobs > a job card > Learn Abilities and backs out, once.

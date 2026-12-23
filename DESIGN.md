@@ -421,6 +421,7 @@ Counts are in research/free_slots.md:
 
 ## Credits owed if published
 - **Performer** (anshela, fftivc.jobs.performer): the Bard/Dancer merge into one Performer job, folded into our tables and text in 2.9.11 (skillsets 22/23, its job help text, its job and skillset wording).
+- **WotL Restoration** (Dana Crysalis): our ui.en.nxd (2.10.2) is its UI text table with one row changed (2018, the Guild title without the fee). Rebuild from its current file if it updates.
 - Multiple Abilities (masklovesmirror): inspiration for letting more than one reaction or movement ability work (our own hooks, none of its code).
 
 - **FFT Multiplayer** (FFT Multiplayer contributors, MIT-0): the UI node layout, UI registry signature and text-setter approach used for menu text (UiTextProbe.cs, research/menu_text.md). Credit it in README and here if a published build uses this approach.
