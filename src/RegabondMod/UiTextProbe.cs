@@ -129,7 +129,8 @@ internal static unsafe class UiTextProbe
             if (path.StartsWith("TextBoardReferralFee/", StringComparison.Ordinal)) { if (path.EndsWith("/Title")) _feeNode = (byte*)n; if (!_feeAll.Contains(n)) _feeAll.Add(n); }
             if (path.StartsWith("TextBoardGillTotal/", StringComparison.Ordinal) && path.EndsWith("/Title")) _totalNode = (byte*)n;
             // 2.11.3: the hire confirmation's "Fee 1500" isn't on the board above; any short text with the vanilla fee is one
-            else if (_confirmLook && !_feeAll.Contains(n)) { string t = TextOf((byte*)n); if (t.Length < 40 && (t.Contains("1500") || t.Contains("1,500"))) { _feeAll.Add(n); BattleLog.Write($"guild fee: confirm piece {path} \"{t}\""); } }
+            else if (_confirmLook && !_feeAll.Contains(n)) { string t = TextOf((byte*)n); if (_confirmLogged < 60 && t.Length < 60) { _confirmLogged++; BattleLog.Write($"guild fee: confirm text {path} \"{Printable(t)}\""); }
+                if (t.Length < 60 && NumberIn(t) == 1500) { _feeAll.Add(n); BattleLog.Write($"guild fee: confirm piece {path} \"{t}\""); } }
         }
         BattleLog.Write($"guild fee: board {(_feeNode != null ? $"found (\"{TextOf(_feeNode)}\")" : "not found")}, total {(_totalNode != null ? $"found (\"{TextOf(_totalNode)}\")" : "not found")} ({_clock.ElapsedMilliseconds} ms)");
     }
@@ -269,7 +270,8 @@ internal static unsafe class UiTextProbe
     private static int _active, _msLast = int.MinValue, _selLast = int.MinValue, _maskFrames;
     private static int _mouseX, _mouseY, _mouseB, _trigInput, _trigMouse, _trigMenu, _beat;
     private const int HeartbeatFrames = 30; // a light look twice a second, in case an input isn't seen
-    public static bool GateOff;
+    public static bool GateOff, HudOn;
+    private static long _beatPrint = long.MinValue;
     [StructLayout(LayoutKind.Sequential)] private struct Pt { public int X, Y; }
     [DllImport("user32.dll")] private static extern bool GetCursorPos(out Pt p);
     [DllImport("user32.dll")] private static extern short GetAsyncKeyState(int key);
@@ -315,9 +317,11 @@ internal static unsafe class UiTextProbe
     private static void ConfirmOpened()
     {
         _confirmLook = true;
-        if (_guildDue == DateTime.MaxValue) _guildDue = DateTime.Now.AddSeconds(0.25);
+        if (_guildDue == DateTime.MaxValue) _guildDue = DateTime.Now.AddSeconds(0.6);
     }
     private static bool _confirmLook;
+    private static int _confirmLogged;
+    private static string Printable(string t) { var b = new StringBuilder(); foreach (char ch in t) b.Append(ch < 0x20 || char.IsSurrogate(ch) ? '·' : ch); return b.ToString(); }
 
     // timing log (battle log on): every 5 s while UI work ran, the mod's share of the frame and the frame gaps
     private static readonly System.Diagnostics.Stopwatch _profClock = System.Diagnostics.Stopwatch.StartNew();
@@ -341,6 +345,13 @@ internal static unsafe class UiTextProbe
             bool due = _locateDue != DateTime.MaxValue || _dumpDue != DateTime.MaxValue || _guildDue != DateTime.MaxValue;
             bool beat = ++_beat >= HeartbeatFrames;
             if (beat) _beat = 0;
+            // 2.11.4: the heartbeat (no input seen) only compares a few cheap values; the full UI pass (7 ms in the
+            // 2.11.3 timing) runs only when one of them changed since the last heartbeat.
+            if (beat && _active == 0 && !due && !GateOff)
+            {
+                long print = HashCode.Combine(SelectedPool?.Invoke() ?? -1, _helpNode != null && OnJobGrid(), _copies.Count, _feeAll.Count, _titles.Count, _guildMode, SelectedIndex?.Invoke() ?? -1);
+                if (print == _beatPrint) { beat = false; if (_guildMode) GuildWatch(); } else { _beatPrint = print; _active = SettleFrames; }
+            }
             if (_active > 0 || GateOff || due || beat)
             {
                 worked = true;
@@ -359,7 +370,7 @@ internal static unsafe class UiTextProbe
                 if (_helpNode != null) PoolLine();
                 if (_copies.Count > 0) ValueLines();
                 long s2 = _profClock.ElapsedTicks;
-                if (BattleLog.On && _hudLogs < HudLogLimit)
+                if (HudOn && BattleLog.On && _hudLogs < HudLogLimit)
                     try { HudWatch(); } catch (Exception e) { _hudLogs = HudLogLimit; BattleLog.Write($"hud layout: off ({e.Message})"); }
                 long s3 = _profClock.ElapsedTicks;
                 // 2.11.3: per-section maxima for the timing line (the 2.11.1 run showed an 18 ms frame in every 5 s window)

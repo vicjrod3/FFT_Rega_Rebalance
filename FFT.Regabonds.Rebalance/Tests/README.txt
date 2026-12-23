@@ -30,3 +30,5 @@ testbattle.txt (2.11.1) - fixed test enemies in every Mandalia Plains random bat
   Each battle's always-present slots get them first, the rest appear by chance as usual. Levels follow your party
   (the Goblins are Lv1). Create the file, start the game once and restart it (the table is put in place at start),
   then walk around Mandalia Plains until a battle starts. Delete the file and restart to get normal battles back.
+
+hudwatch.txt      - logs the battle HUD layout (research only; costs up to 16 ms per look while on).
