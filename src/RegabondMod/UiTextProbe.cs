@@ -618,7 +618,7 @@ internal static unsafe class UiTextProbe
                 byte* labLayer = *(byte**)(lab + NodeParent);
                 if (labLayer == null) continue;
                 // The label copy stays inside the label's own component (as the original), shifted left and one row down.
-                var labelCopy = Dup(ui, lab, labLayer, lab, *(int*)(lab + NodeX) - HeaderLabelShift, *(int*)(lab + NodeY) + HeaderRow, new Copy { Kind = 'L', Original = (nint)lab, Header = true, BaseX = *(int*)(lab + NodeX) - HeaderLabelShift });
+                var labelCopy = Dup(ui, lab, labLayer, lab, *(int*)(lab + NodeX) - HeaderLabelShift - HeaderLabelLeft, *(int*)(lab + NodeY) + HeaderRow, new Copy { Kind = 'L', Original = (nint)lab, Header = true, BaseX = *(int*)(lab + NodeX) - HeaderLabelShift - HeaderLabelLeft });
                 if (labelCopy != null) *(int*)(labelCopy + NodeW) = *(int*)(lab + NodeW) + HeaderLabelShift + 14;
                 if (_ancestors.ContainsKey(n)) Banner(ui, n, parent, *(int*)((bar != null ? bar : labRef) + NodeX) - LabelShift);
                 Dup(ui, (byte*)n, parent, (byte*)n, x, y + HeaderRow, new Copy { Kind = 'V', Original = n, Header = true, Measure = n, BaseX = x, DigitW = HeaderDigitW });
@@ -644,7 +644,8 @@ internal static unsafe class UiTextProbe
     // 2.9.19 (Victor's screenshots: the header bar sat on the G, and "1002" ran into the P): the header label moves
     // only 4 px left of "JP" (clear of the bar, which stays where the game draws it), and the value is right-aligned
     // with JP's number, with a half-width comma and shrunk to fit once it has 4+ digits.
-    private const int HeaderLabelShift = 4, HeaderValueRoom = 40;
+    // 2.12.1: HeaderLabelLeft moves the whole label box (same width) so "gJP" starts under "JP" (2.12.0 was ~42 px right).
+    private const int HeaderLabelShift = 4, HeaderLabelLeft = 42, HeaderValueRoom = 40;
     private static (string text, int width) FitValue(int v, int digitW, int room)
     {
         _ = room;
