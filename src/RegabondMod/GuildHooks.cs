@@ -60,10 +60,16 @@ internal sealed unsafe class GuildHooks
     /// back to the cheapest fee on the list, or vanilla.</summary>
     private void SyncGate()
     {
-        try { Probe(); } catch { _probeLogs = int.MaxValue; }
+        // 2.10.2: the menu probe has its data (research/recruit_inspect.md) and is off; the fee is worked out only when the
+        // cursor moves or the list is rebuilt, not every frame.
         if (!_guildOpened || _gate == null || _selected == null) return;
-        int want = _gateVanilla, i = *_selected;
-        if (i >= 0 && i < Candidates && _candidates[i * CandidateSize + RSlot] != 0xFF) want = Scaled(i, _feeOriginal!(i));
+        int i = *_selected;
+        if (i != _syncSel || _syncDirty)
+        {
+            _syncSel = i; _syncDirty = false;
+            _syncWant = i >= 0 && i < Candidates && _candidates[i * CandidateSize + RSlot] != 0xFF ? Scaled(i, _feeOriginal!(i)) : _gateVanilla;
+        }
+        int want = _syncWant;
         if (want != *_gate)
         {
             *_gate = want;
@@ -128,7 +134,7 @@ internal sealed unsafe class GuildHooks
             if (v <= 0 || !_guildOpened || _selected == null) return v;
             int i = *_selected;
             if (i < 0 || i >= Candidates || _candidates[i * CandidateSize + RSlot] == 0xFF) return v;
-            return Scaled(i, _feeOriginal!(i));
+            return i == _syncSel && !_syncDirty ? _syncWant : Scaled(i, _feeOriginal!(i));
         }
         catch { return v; }
     }
@@ -140,10 +146,12 @@ internal sealed unsafe class GuildHooks
         // 2.9.22: SyncGate stays idle until the Guild list has been built once; at boot the fee routine's tables are not
         // loaded yet and calling it crashed the game on launch (access violation inside SyncGate).
         _guildOpened = true;
+        _syncDirty = true;
         try { if (_gate != null && _gateVanilla <= 0) _gateVanilla = *_gate; } catch { }
         try { UiTextProbe.RequestGuild(); } catch { }
     }
     private volatile bool _guildOpened;
+    private int _syncSel = int.MinValue, _syncWant; private volatile bool _syncDirty = true;
 
     public GuildHooks(ExeImage exe, IReloadedHooks hooks, nint exeBase, Action<string, bool> log)
     {
@@ -298,6 +306,7 @@ internal sealed unsafe class GuildHooks
             }
             if (raised > 0)
             {
+                _syncDirty = true;
                 _log($"Guild: {raised} recruit(s) raised to levels {low}-{high} (party top-{TopUnits} average {party}).", false);
                 BattleLog.Write($"guild: {raised} recruits raised to levels {low}-{high} (average {party})");
             }
