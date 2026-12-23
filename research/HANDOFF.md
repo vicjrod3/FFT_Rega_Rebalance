@@ -74,3 +74,9 @@
   before numbers in the same build. Fill in: idle frame cost, Guild screen, battle turn.
 - Suspect to check in those numbers: "fee value writes" per 5 s. If the game resets the fee value every frame and
   SyncGate writes it back every frame, the Guild grid may be refreshing constantly (the slow sprites).
+
+## Test setup (2026-12-23)
+- research/test_saves.md: save backup, tools/save_swap.ps1, crash-dump .reg files (enable/undo) in E:\Dev\FFT\dumps.
+- research/test_battle.md: Tests\testbattle.txt (Mandalia Plains test enemies). Currently ON in the installed mod
+  together with Logs\enable.txt, for the coordinator's driven test run; turn off = delete the file (the mod removes
+  the live overrideentrydata.nxd at the next start).
