@@ -382,6 +382,7 @@ internal static unsafe class UiTextProbe
                     if (now >= _dumpDue) { _dumpDue = DateTime.MaxValue; _digitsOnly = true; Dump(_dumpScreen); }
                     if (now >= _guildDue) { _guildDue = DateTime.MaxValue; // 2.11.6: the values pass runs on the confirm's look too - it makes the recruit page's gJP line (2.11.5 skipped it)
                         bool conf = _confirmLook, detail = _detailLook && !conf; _detailLook = false;
+                        _active = SettleFrames; // 2.11.10: write the new pieces' text now, not at the next input
                         if (detail) { ReuseConfirm(); LocateValues(true); } // the gJP line only (and the known fee pieces)
                         else { if (!conf || !ReuseConfirm()) LocateGuild(); LocateValues(conf); if (conf) _confirmLook = false; else _guildTries++; } }
                 }
@@ -633,6 +634,7 @@ internal static unsafe class UiTextProbe
     private const int CardValueNudge = 6;
     // 2.9.4 (Victor: a smaller G): the game's text has inline scale codes (its own numbers use U+F0080 before a
     // comma and U+F0100 after it: 128/256 then 256/256; "To Next Level" starts at U+F00CC). G at 75%, then JP at 100%.
+    private const int HeaderCharW = 15;
     private const string GjpLabel = "gJP"; // 2.10.2 (Victor): a plain lowercase g instead of the scaled G
     private const int BarExtra = 20; // 2.9.2-2.9.4: the header bar sat on the G
     private const int CardGWidth = 11, CardGDrop = 2; // 2.9.19: the G sat too low (was 12 / 4)
@@ -752,7 +754,8 @@ internal static unsafe class UiTextProbe
         }
         Walk(top + WidgetRoot, *(int*)(top + WidgetRoot + NodeX), *(int*)(top + WidgetRoot + NodeY), 0);
         BattleLog.Write($"GJP: header images near the JP number ({ax},{ay}):{log}");
-        if (bar != null && *(byte**)(bar + NodeParent) != null)
+        // 2.11.10: no bar copy - with the one-string "gJP N" line it read as a stray "|" under the JP icon
+        if (false && bar != null && *(byte**)(bar + NodeParent) != null)
         {
             Dup(ui, bar, *(byte**)(bar + NodeParent), bar, *(int*)(bar + NodeX) - LabelShift - BarExtra, *(int*)(bar + NodeY) + HeaderRow, new Copy { Kind = 'I', Original = (nint)bar, Header = true });
             BattleLog.Write($"GJP: header bar from {Str(*(byte**)(bar + NodeName))} at {barAbs}");
@@ -982,7 +985,9 @@ internal static unsafe class UiTextProbe
             if (show && c.Header && c.Kind == 'L')
             {
                 if (c.BaseX != 0 && *(int*)(n + NodeX) != c.BaseX) { *(int*)(n + NodeX) = c.BaseX; n[NodeDirty] = 1; }
-                if (*(int*)(n + NodeW) < 200) { *(int*)(n + NodeW) = 200; n[NodeDirty] = 1; }
+                // 2.11.10: the label piece is right-aligned in its box: the box is sized to the text so it starts at the label's x
+                int bw = text.Length * HeaderCharW + 8;
+                if (*(int*)(n + NodeW) != bw) { *(int*)(n + NodeW) = bw; n[NodeDirty] = 1; }
             }
             int width = text.Length * c.DigitW;
             if (show && c.Kind == 'V' && c.Header && pool >= 0) (text, width) = FitValue(pool, c.DigitW, HeaderValueRoom);
