@@ -147,7 +147,8 @@ internal static unsafe class UiTextProbe
     // 2.10.7 (Victor: smaller, and gJP pulled in): both lines at 7/8 size (the game's inline scale code; its numbers'
     // comma code is scaled to match), gJP right-aligned near the end of the card's name area. Measured: a full-size
     // character is about 16-17 px wide, so 14 at 7/8 (a comma about half).
-    private const int ListGjpRight = 300, ListGjpCharW = 14;
+    // 2.12.2 (Victor: still crowding the next card): right edge 300 -> 265 px from the card's text start.
+    private const int ListGjpRight = 265, ListGjpCharW = 14;
     private const string ListScale = "\U000F00E0", ListComma = "\U000F0070,\U000F00E0";
     private const int ListFeeDrop = 30, ListTextW = 260; // 2.10.2: the copies kept TextLv's narrow width, so long text was squeezed
     private static int x0(nint n) => *(int*)((byte*)n + NodeX);
@@ -756,10 +757,10 @@ internal static unsafe class UiTextProbe
         }
         Walk(top + WidgetRoot, *(int*)(top + WidgetRoot + NodeX), *(int*)(top + WidgetRoot + NodeY), 0);
         BattleLog.Write($"GJP: header images near the JP number ({ax},{ay}):{log}");
-        // 2.11.10: no bar copy - with the one-string "gJP N" line it read as a stray "|" under the JP icon
-        if (false && bar != null && *(byte**)(bar + NodeParent) != null)
+        // 2.12.2 (Victor): the green bar is back (2.11.10 dropped it); it moves left with the label (HeaderLabelLeft).
+        if (bar != null && *(byte**)(bar + NodeParent) != null)
         {
-            Dup(ui, bar, *(byte**)(bar + NodeParent), bar, *(int*)(bar + NodeX) - LabelShift - BarExtra, *(int*)(bar + NodeY) + HeaderRow, new Copy { Kind = 'I', Original = (nint)bar, Header = true });
+            Dup(ui, bar, *(byte**)(bar + NodeParent), bar, *(int*)(bar + NodeX) - LabelShift - BarExtra - HeaderLabelLeft, *(int*)(bar + NodeY) + HeaderRow, new Copy { Kind = 'I', Original = (nint)bar, Header = true });
             BattleLog.Write($"GJP: header bar from {Str(*(byte**)(bar + NodeName))} at {barAbs}");
         }
         else BattleLog.Write("GJP: no green bar on the header JP row found");
