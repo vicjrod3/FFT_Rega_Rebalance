@@ -119,6 +119,10 @@ internal sealed unsafe class ReactionHooks
              critical = exe.Find(CriticalSig), shield = exe.Find(ShieldSig), step = exe.Find(StepSig), fs = exe.Find(FirstStrikeSig);
         var h = new ReactionHooks();
         _log = log;
+        nint lea0 = step + 0x39;
+        if (step != 0 && exe.ByteAt(lea0) == 0x4C && exe.ByteAt(lea0 + 1) == 0x8D && exe.ByteAt(lea0 + 2) == 0x35)
+            _unitsStatic = (byte*)(lea0 + 7 + exe.Int32At(lea0 + 3));
+        if (_unitsStatic == null) { log("reaction code: battle unit table not found - reactions stay vanilla.", true); keep.Add(h); return; }
         if (roll != 0 && hit != 0 && hitMp != 0 && damage != 0 && critical != 0 && shield != 0
             && exe.ByteAt(damage + 6) == 0x4C && exe.ByteAt(damage + 8) == 0x1D && exe.ByteAt(critical + 6) == 0x48 && exe.ByteAt(critical + 8) == 0x05)
         {
@@ -202,6 +206,8 @@ internal sealed unsafe class ReactionHooks
     {
         if (_off) { _evade!.OriginalFunction(); return; }
         byte* u = *_defender, slot = *_slot;
+        if (!Valid(u, 0x100)) u = null;
+        if (!Valid(slot)) slot = null;
         _rollId = u == null ? 0 : (u[0x97] & 4) != 0 ? 0x1C3 : (u[0x97] & 2) != 0 ? 0x1C4 : 0;
         ushort old = slot == null ? (ushort)0 : *(ushort*)(slot + 0x2C);
         try { _evade!.OriginalFunction(); }
@@ -209,6 +215,7 @@ internal sealed unsafe class ReactionHooks
         {
             int id = _rollId; _rollId = 0;
             slot = *_slot;
+            if (!Valid(slot)) slot = null;
             if (!_off && id != 0 && u != null && slot != null && Capped.Contains(id))
             {
                 int brave = u[0x2B];
@@ -225,21 +232,9 @@ internal sealed unsafe class ReactionHooks
     private void Run(Entry[] list, ushort first)
     {
         byte* u = *_defender, slot = *_slot;
+        if (!Valid(u, 0x100)) u = null;
+        if (!Valid(slot)) slot = null;
         try { Diag(list == OnHit ? "hit" : "damage", first, u, slot); } catch { _diag = int.MaxValue; }
-        // 2.9.23 softlock guard: one reaction per action. A second unit's reaction (seen: the attacking Monk's Counter
-        // Tackle right after the Panther's Vigilance) overwrote the queued reaction in the shared slot, so the Panther
-        // tried to run the Monk's reaction and the battle locked. While a reaction queued by another unit is still in
-        // the slot, no other reaction is rolled.
-        try
-        {
-            if (slot != null && u != null && slot == _pendSlot && u != _pendUnit && *(ushort*)(slot + 0x10) == _pendId
-                && Environment.TickCount64 - _pendAt < 3000)
-            {
-                if (BattleLog.On) BattleLog.Write($"reaction: {Name(first)} on {BattleLog.Unit(u)} skipped - {Name(_pendId)} already queued (one reaction per action)");
-                return;
-            }
-        }
-        catch { }
         ushort before = slot == null ? (ushort)0 : *(ushort*)(slot + 0x10);
         int start = _off ? -1 : Array.FindIndex(list, e => e.Id == first);
         if (start < 0 || u == null || slot == null) Call(new Entry(0, 0, first, list == OnHit ? Kind.Hit : Kind.Damage, 0x10), first);
@@ -251,23 +246,20 @@ internal sealed unsafe class ReactionHooks
         try
         {
             byte* s2 = *_slot;
-            if (s2 != null && u != null)
-            {
-                ushort now = *(ushort*)(s2 + 0x10);
-                if (now != before) { _pendSlot = s2; _pendUnit = u; _pendId = now; _pendAt = Environment.TickCount64; }
-            }
+            if (Valid(s2) && u != null && *(ushort*)(s2 + 0x10) != before) Watch(s2, u, *(ushort*)(s2 + 0x10));
         }
         catch { }
     }
+
+
     private static byte* _gActor, _gFlags; private static int* _gAuto, _gInReaction; private int _diag;
     private void Diag(string list, ushort first, byte* u, byte* slot)
     {
         if (!BattleLog.On || _diag >= 400 || _gActor == null) return;
         _diag++;
-        BattleLog.Write($"reaction check: {list} first {Name(first)} unit {BattleLog.Unit(u)} actor 0x{*_gActor:X2} flags 0x{*_gFlags:X2} " +
-                        $"auto {*_gAuto} in-reaction {*_gInReaction} slot 0x{(long)slot:X} queued 0x{(slot == null ? 0 : *(ushort*)(slot + 0x10)):X}");
+        BattleLog.Write($"reaction check: {list} first {Name(first)} unit {(u == null ? "(not a battle unit)" : BattleLog.Unit(u))} actor 0x{*_gActor:X2} flags 0x{*_gFlags:X2} " +
+                        $"auto {*_gAuto} in-reaction {*_gInReaction} queued 0x{(slot == null ? 0 : *(ushort*)(slot + 0x10)):X}");
     }
-    private byte* _pendSlot, _pendUnit; private ushort _pendId; private long _pendAt;
 
     private void RunFrom(Entry[] list, int start, byte* u, byte* slot)
     {
@@ -280,7 +272,7 @@ internal sealed unsafe class ReactionHooks
             tried++;
             Call(e, e.Id);
             byte* s2 = *_slot;
-            if (s2 == null) return;
+            if (!Valid(s2)) return;
             ushort now = *(ushort*)(s2 + 0x10);
             if (now != before)
             {
@@ -306,7 +298,7 @@ internal sealed unsafe class ReactionHooks
         finally { _rollId = 0; }
         try
         {
-            if (id == 0x1B5 && !_off && _slot != null && *_slot != null && *(ushort*)(*_slot + 0x10) == 0x1B5)
+            if (id == 0x1B5 && !_off && _slot != null && Valid(*_slot) && *(ushort*)(*_slot + 0x10) == 0x1B5)
             {
                 _nwUntil = Environment.TickCount64 + 6000; _nwLast = ""; _nwLogs = 0;
                 if (BattleLog.On) BattleLog.Write($"nature probe: Nature's Wrath queued by {BattleLog.Unit(*_defender)}");
@@ -323,14 +315,25 @@ internal sealed unsafe class ReactionHooks
     public static void NatureWatch()
     {
         if (_nwUntil == 0 || Environment.TickCount64 > _nwUntil || _slotStatic == null || _nwLogs > 60) return;
-        byte* sl = *_slotStatic;
-        if (sl == null) return;
+        byte* sl = _watchSlot != null ? _watchSlot : *_slotStatic;
+        if (!Valid(sl)) return;
         var sb = new System.Text.StringBuilder();
         for (int i = 0; i < 0x40; i++) sb.Append(sl[i].ToString("X2")).Append(i % 8 == 7 ? " " : "");
         string now = $"0x{(long)sl:X}: {sb}";
         if (now == _nwLast) return;
         _nwLast = now; _nwLogs++;
-        BattleLog.Write($"nature probe: slot {now}");
+        BattleLog.Write($"{_watchWhat}: slot {now}");
+    }
+
+    // 2.9.24 reaction watch: when any reaction is queued, log the reacting unit's slot (+0x10 = reaction id, +0x28 = the
+    // value the game copies from 0x7B0778) and its changes for 4 s, to see which ability the game then runs.
+    private static byte* _watchSlot; private static string _watchWhat = "nature probe";
+    private static void Watch(byte* slot, byte* u, ushort id)
+    {
+        if (!BattleLog.On) return;
+        _watchSlot = slot; _watchWhat = $"reaction watch ({Name(id)} by unit@{(long)u:X})";
+        _nwUntil = Environment.TickCount64 + 4000; _nwLast = ""; _nwLogs = 0;
+        BattleLog.Write($"reaction: {Name(id)} queued for {BattleLog.Unit(u)}; slot unit+0x{(long)(slot - u):X}, +0x10 0x{*(ushort*)(slot + 0x10):X}, +0x28 0x{*(ushort*)(slot + 0x28):X}");
     }
 
     // Mana Shield, Cup of Life, Soulbind (damage swap 0x30BC64; bits +0x96 & 1, +0x96 & 2, +0x97 & 0x80): the game checks
@@ -340,7 +343,7 @@ internal sealed unsafe class ReactionHooks
     private void OnShield()
     {
         byte* u = *_defender;
-        if (u == null || _off) { _shield!.OriginalFunction(); return; }
+        if (!Valid(u, 0x100) || !Valid(*_slot) || _off) { _shield!.OriginalFunction(); return; }
         byte b96 = u[0x96], b97 = u[0x97];
         try
         {
@@ -350,11 +353,12 @@ internal sealed unsafe class ReactionHooks
                 var (id, off, bit) = Shields[k];
                 if ((u[off] & bit) == 0) continue;
                 byte* slot = *_slot;
-                ushort before = slot == null ? (ushort)0 : *(ushort*)(slot + 0x10);
+                if (!Valid(slot)) break;
+                ushort before = *(ushort*)(slot + 0x10);
                 _rollId = id;
                 _shield!.OriginalFunction();
                 slot = *_slot;
-                if (slot == null || *(ushort*)(slot + 0x10) != before) break; // it triggered (or no slot: stop)
+                if (!Valid(slot) || *(ushort*)(slot + 0x10) != before) break; // it triggered (or no slot: stop)
                 if (!first && BattleLog.On) BattleLog.Write($"reaction: {BattleLog.Unit(u)} tried 0x{id:X} after the first shield reaction didn't trigger");
                 first = false;
                 u[off] &= (byte)~bit; // hide it so the next call reaches the next one
@@ -363,6 +367,12 @@ internal sealed unsafe class ReactionHooks
         finally { u[0x96] = b96; u[0x97] = b97; _rollId = 0; }
     }
 
+    // 2.9.24: the defender pointer (0x186AF68) and the reaction slot (0x186AF70) point into the 21 battle units (the slot is
+    // a field of the reacting unit). During AI previews they can hold other values; reading through one of those crashed
+    // the game (dump 2026-12-23 00:41: Roll inside the evade check, as the turn passed to a Red Panther). Every hook now
+    // checks both pointers and leaves anything else to the game untouched.
+    private static byte* _unitsStatic;
+    private static bool Valid(byte* p, int len = 0x40) => p != null && _unitsStatic != null && p >= _unitsStatic && p + len <= _unitsStatic + 21 * 0x200;
     private byte* Unit(int i) => i is >= 0 and < 21 ? _units + i * 0x200 : null;
 
     private int OnFirstStrike(int unit, nint result)
