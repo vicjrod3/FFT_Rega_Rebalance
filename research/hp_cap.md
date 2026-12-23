@@ -89,3 +89,11 @@ unknown in the UI.
 - Who: in that battle units 0-15 are the enemies (unit 0 = the Mindflayer, job 108) and 16-20 Victor's party. The
   Blade Grasp unit is Victor's unit 19 (job 80, reaction 0x1C3); the crash came while the AI planned enemy unit 4's
   attacks on units 18-20 (log 02:00:30). The Mindflayer has no Blade Grasp.
+
+## 2.13.0: the status-screen clamp found (static)
+- Two more copies of a battle unit's HP / max HP / MP / max MP (+0x30/+0x32/+0x34/+0x36) into a display struct
+  (+0x0C/+0x10/+0x12/+0x16), in 0x360048 (at 0x360135) and 0x39625C (at 0x3962DD). They clamp with
+  `mov edx, 1000; lea eax, [rdx-1]; cmp cx, dx; jb; mov cx, ax`, so no 0x3E7 immediate: that's why the earlier
+  search missed them. The site-3 copy (0x284A08) builds from computed stats; these two build from the battle unit,
+  which is what the in-battle Status page shows.
+- HpCapTest now also sets those two 1000s to Cap + 1 (still only with Tests\hpcap.txt).

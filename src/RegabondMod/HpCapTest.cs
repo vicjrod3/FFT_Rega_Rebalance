@@ -21,6 +21,14 @@ internal static unsafe class HpCapTest
     private const string ShowSig = "0F B6 46 02 66 89 43 0A B8 E7 03 00 00 0F B7 4E 32 44 8D 40 01 66 41 3B C8";
     // 2.10.6 (Victor: "damage should also be uncapped"): the six 999 caps on a hit's HP/MP damage and healing
     // (16-bit fields of the hit record). The 999 is the imm32 at +5 in each.
+    // 2.13.0: the status screens' copies of a battle unit's HP / max HP / MP / max MP (0x360135 and 0x3962DD) clamp at
+    // 1000 - 1 (edx = 1000, lea eax,[rdx-1]): the in-battle Status page showing 999/999 for a 1500 HP unit. The 1000
+    // is the imm32 at +1; it becomes Cap + 1.
+    private static readonly string[] StatusSigs =
+    {
+        "BA E8 03 00 00 0F B6 47 01 66 89 43 0A 0F B7 4F 30 8D 42 FF",
+        "BA E8 03 00 00 0F B6 43 01 66 89 47 0A 0F B7 4B 30 8D 42 FF",
+    };
     private static readonly string[] DamageSigs =
     {
         "E8 1F 03 D0 B8 E7 03 00 00 3B D0 0F 4F D0 66 41",   // 0x3095C6
@@ -52,6 +60,13 @@ internal static unsafe class HpCapTest
             nint d = exe.Find(sig);
             if (d != 0 && *(int*)(d + 5) == 999 && Patch(d + 5, Cap)) dmg.Add($"0x{d - baseAddress:X}");
         }
+        var stat = new List<string>();
+        foreach (string sig in StatusSigs)
+        {
+            nint d = exe.Find(sig);
+            if (d != 0 && *(int*)(d + 1) == 1000 && Patch(d + 1, Cap + 1)) stat.Add($"0x{d - baseAddress:X}");
+        }
+        BattleLog.Write($"HP cap test: status screen copies {Cap} at {stat.Count} of {StatusSigs.Length} sites ({string.Join(", ", stat)})");
         log($"HP cap TEST ON: max HP/MP cap {Cap} (sites 0x{st - baseAddress:X}, 0x{eq - baseAddress:X}, 0x{sh - baseAddress:X}); " +
             $"damage cap {Cap} at {dmg.Count} of {DamageSigs.Length} sites ({string.Join(", ", dmg)}). Delete Tests\\hpcap.txt to turn it off." +
             (boost > 999 ? $" The first battle unit gets {boost} HP." : ""), true);

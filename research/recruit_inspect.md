@@ -106,3 +106,5 @@ The last recruit selected in the Guild is shown in the party menu's first slot t
 each build(0,0,...) the Guild's builder 0x28B7D0 is run on that recruit into slot 0. Guards: job change 0x2888E8 is
 refused for slot 0; roster record 0 and the recruit's record are snapshotted and written back after every rebuild
 and at the close sequence's last rebuild (mode 0xFF), which ends it. Equipping (inventory moves) is not guarded.
+
+## Parked by Victor 2026-12-23: he declined the first-party-slot experiment; it and the unit probe were removed in 2.13.0.
