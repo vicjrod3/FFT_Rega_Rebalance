@@ -302,7 +302,8 @@ internal static unsafe class UiTextProbe
         int mb = (GetAsyncKeyState(1) < 0 ? 1 : 0) | (GetAsyncKeyState(2) < 0 ? 2 : 0);
         if (mb != _mouseB) { _mouseB = mb; _trigMouse++; changed = true; }
         int ms = MenuState?.Invoke() ?? 0, sel = Selected?.Invoke() ?? 0;
-        if (ms != _msLast) { if (_guildMode && ms == 0x2C) { // 2.11.5: 0x2C is the hire confirmation (2.11.3/2.11.4 runs); other states cost a 340 ms look each
+        if (ms != _msLast) { if (_guildMode && ms == 0x15 && _msLast == 0x2B) DetailOpened(); // 2.11.8: 0x15 is a recruit's detail page (from the grid 0x2B)
+            if (_guildMode && ms == 0x2C) { // 2.11.5: 0x2C is the hire confirmation (2.11.3/2.11.4 runs); other states cost a 340 ms look each
                  if (BattleLog.On) BattleLog.Write($"guild: menu state 0x{ms:X}"); ConfirmOpened(); } _msLast = ms; _trigMenu++; changed = true; }
         if (sel != _selLast)
         {
@@ -320,7 +321,12 @@ internal static unsafe class UiTextProbe
         _confirmLook = true;
         if (_guildDue == DateTime.MaxValue) _guildDue = DateTime.Now.AddSeconds(0.6);
     }
-    private static bool _confirmLook;
+    private static bool _confirmLook, _detailLook;
+    private static void DetailOpened()
+    {
+        _detailLook = true;
+        if (_guildDue == DateTime.MaxValue) _guildDue = DateTime.Now.AddSeconds(0.3);
+    }
     private static int _confirmLogged;
     private static string? _confirmWidget;
     private static readonly List<(nint node, nint ui)> _confirmNodes = new();
@@ -375,7 +381,9 @@ internal static unsafe class UiTextProbe
                     if (now >= _locateDue) { _locateDue = DateTime.MaxValue; Locate(); LocateValues(); }
                     if (now >= _dumpDue) { _dumpDue = DateTime.MaxValue; _digitsOnly = true; Dump(_dumpScreen); }
                     if (now >= _guildDue) { _guildDue = DateTime.MaxValue; // 2.11.6: the values pass runs on the confirm's look too - it makes the recruit page's gJP line (2.11.5 skipped it)
-                        bool conf = _confirmLook; if (!conf || !ReuseConfirm()) LocateGuild(); LocateValues(conf); if (conf) _confirmLook = false; else _guildTries++; }
+                        bool conf = _confirmLook, detail = _detailLook && !conf; _detailLook = false;
+                        if (detail) { ReuseConfirm(); LocateValues(true); } // the gJP line only (and the known fee pieces)
+                        else { if (!conf || !ReuseConfirm()) LocateGuild(); LocateValues(conf); if (conf) _confirmLook = false; else _guildTries++; } }
                 }
                 long s0 = _profClock.ElapsedTicks;
                 if (_guildMode) GuildWatch();
@@ -639,14 +647,15 @@ internal static unsafe class UiTextProbe
         int commas = (d.Length - 1) / 3;
         // 2.11.3: starts with the 100% scale code. Without it the game dropped the digit before the first mid-text code
         // ("gJP , 108" for 1,108 on the recruit status page); the grid's text, which starts with a code, was fine.
-        // 2.11.5: a plain full-size comma. The half-size comma codes left loose gaps ("gJP 1 , 599").
+        // 2.11.8: no comma, as the game writes the JP number right above it ("JP 1116"). Every comma form tried
+        // ("1 , 599", "gJP1 ,128") was drawn with a gap the width estimate didn't match.
         var sb = new StringBuilder();
         for (int i = 0; i < d.Length; i++)
         {
-            if (i > 0 && (d.Length - i) % 3 == 0) sb.Append(',');
             sb.Append(d[i]);
         }
-        return (sb.ToString(), d.Length * digitW + commas * digitW / 2);
+        _ = commas;
+        return (sb.ToString(), d.Length * digitW);
     }
 
     private static bool IsImage(byte* n) { int t = *(int*)(n + NodeType); return t == 2 || t == 4; }
