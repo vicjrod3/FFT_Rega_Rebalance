@@ -299,7 +299,13 @@ internal static unsafe class UiTextProbe
         if (mb != _mouseB) { _mouseB = mb; _trigMouse++; changed = true; }
         int ms = MenuState?.Invoke() ?? 0, sel = Selected?.Invoke() ?? 0;
         if (ms != _msLast) { if (_guildMode && ms == 0x2C) ConfirmOpened(); _msLast = ms; _trigMenu++; changed = true; }
-        if (sel != _selLast) { _selLast = sel; _trigMenu++; changed = true; }
+        if (sel != _selLast)
+        {
+            // 2.10.7 (Victor): hovering on the Guild grid (menu state 0x2B) changes no text of ours - every card shows its
+            // fee and gJP already; a new unit on a status page (Q/E) does.
+            _selLast = sel;
+            if (ms != 0x2B) { _trigMenu++; changed = true; }
+        }
         return changed;
     }
 
