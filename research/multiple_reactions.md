@@ -148,3 +148,14 @@ Shirahadori and Archer's Bane are hooked at 0x30AFEC. After the game's roll, the
 Descriptions end with "Trigger: Low/High Brave (max 80%).", and Shirahadori's says "80% of its bravery value".
 
 **2.9.9 (Victor, 12:48 AM):** Dragonheart triggers on high Brave (it fits the knightly Lancers and dragons). It keeps the 80% cap: 0.8 × Brave.
+
+## 2.10.9: the innate Parry did wipe the equipped reaction (2.10.5 log)
+- Unit 16 as a Knight (job 76) logged reaction slot 0x1BF (Parry) and reaction flags 00 00 40 on every physical roll:
+  only the Parry bit, no First Strike bit (+0x97 bit 0x01) and no First Strike roll in the whole log, though Victor had
+  First Strike equipped on Ramza. An innate reaction in the job table replaces the equipped one when the battle unit
+  is built (as with monsters, whose innate reaction shows up as their "equipped" reaction).
+- Fix: Parry removed from the Knight's innates (JobData, both copies); EvasionHooks.OnPhys sets the Parry bit for jobs
+  in ParryJobs (76) just for the game's own evasion gather and clears it after, so the game's Parry rules apply and
+  the equipped reaction is untouched. Hooked even with no item-evasion bonuses.
+- Side effect: the Knight's job screen no longer lists Parry under innate abilities.
+- Other human jobs: no innate reactions (all innates are supports or movement), so nothing else is wiped.
