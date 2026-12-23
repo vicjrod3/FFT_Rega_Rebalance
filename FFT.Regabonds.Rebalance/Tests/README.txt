@@ -17,6 +17,7 @@ menuprobe.txt (2.10.8) - recruit-inspect research, read-only, needs Logs\enable.
   each time a screen settles after a button press, logs which bytes of the game's menu data changed
   ("menu probe N:" lines). Make this file, then open Units > a unit > Jobs > a job card > Learn Abilities,
   pausing a second on each, and back out the same way. Delete the file afterwards.
+  2.12.6: each settle also logs the screens that are up ("menu probe N screens:" - shown UIs and their widgets).
 
 secondreaction.txt (2.11.0) - reaction fall-through test, needs Logs\enable.txt:
   your units (battle slots 16-20) also hold Counter whenever they're hit, so a unit with one equipped after-hit
