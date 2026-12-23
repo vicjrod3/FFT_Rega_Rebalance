@@ -52,7 +52,12 @@ internal sealed unsafe class EvasionHooks
         }
         if (bonus.Count == 0)
         {
-            log($"item evasion: code found (0x{p - baseAddress:X}, 0x{m - baseAddress:X}); no bonuses set in ItemEvasion.txt, so nothing is hooked.", false);
+            log($"item evasion: code found (0x{p - baseAddress:X}, 0x{m - baseAddress:X}); no bonuses set in ItemEvasion.txt (Knight Parry still hooked).", false);
+            var k = new EvasionHooks(exe, bonus) { _log = log };
+            k._defender = k.Rel(p + 13, p + 9);
+            k._accEv = k.Rel(p + 0x31, p + 0x2C);
+            k._physHook = hooks.CreateHook<VoidFn>(k._physFn = k.OnPhys, (long)p).Activate();
+            keep.Add(k);
             return;
         }
         var h = new EvasionHooks(exe, bonus) { _log = log };
@@ -122,15 +127,24 @@ internal sealed unsafe class EvasionHooks
     }
 
     // Physical: the callers clear the slots afterwards when the attack can't be evaded, so adding here is safe.
+    // 2.10.8: the Knight's Parry is given here by job, not as a job innate: an innate reaction in the job table replaces
+    // the equipped reaction when the battle unit is built (Ramza as a Knight lost First Strike; the 2.10.5 log showed
+    // reaction 0x1BF and only the Parry bit). Setting +0x97 bit 0x40 just for the game's own gather keeps its checks.
+    internal static readonly HashSet<byte> ParryJobs = new() { 76 };
+
     private void OnPhys()
     {
-        _physHook!.OriginalFunction();
+        byte* d0 = *(byte**)_defender;
+        bool lent = false;
+        if (d0 != null && ParryJobs.Contains(d0[3]) && (d0[0x97] & 0x40) == 0) { d0[0x97] |= 0x40; lent = true; }
+        try { _physHook!.OriginalFunction(); }
+        finally { if (lent) d0[0x97] &= 0xBF; }
         byte* d = *(byte**)_defender;
         if (d != null && (d[6] & 0x20) == 0) Add(d, false);
         // 2.9.6 check (research/multiple_reactions.md): is Parry on (reaction flags +0x97 bit 0x40, which the gather
         // above reads) next to the unit's equipped reaction (+0x14, as in the PSX unit layout)?
         if (d != null && BattleLog.On)
-            BattleLog.Write($"parry: {BattleLog.Unit(d)} job {d[3]} parry {((d[0x97] & 0x40) != 0 ? "ON" : "off")}, equipped reaction 0x{*(ushort*)(d + 0x14):X}, reaction flags {d[0x95]:X2} {d[0x96]:X2} {d[0x97]:X2}");
+            BattleLog.Write($"parry: {BattleLog.Unit(d)} job {d[3]} parry {((d[0x97] & 0x40) != 0 || (lent && d == d0) ? "ON" : "off")}{(lent && d == d0 ? " (Knight)" : "")}, equipped reaction 0x{*(ushort*)(d + 0x14):X}, reaction flags {d[0x95]:X2} {d[0x96]:X2} {d[0x97]:X2}");
     }
 
     // Menus: the same bonus goes into the unit's stored accessory evasion. Battle rolls read the item records, not these.

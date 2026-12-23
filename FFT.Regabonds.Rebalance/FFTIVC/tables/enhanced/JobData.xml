@@ -454,7 +454,7 @@
     </Job>
     <Job>
       <Id>76</Id> <!-- Knight -->
-      <InnateAbilityId2>447</InnateAbilityId2> <!-- Parry; slot 1 left free for Rampart -->
+      <InnateAbilityId2>0</InnateAbilityId2> <!-- Parry; slot 1 left free for Rampart -->
       <HPGrowth>11</HPGrowth>
       <HPMultiplier>110</HPMultiplier>
       <MPGrowth>12</MPGrowth>
