@@ -34,7 +34,7 @@ internal static unsafe class GeomancerInnate
         if (!On) return;
         nint d = exe.Find(DispatchSig), r = exe.Find(RunnerSig), c = exe.Find(CounterSig);
         if (d == 0 || r == 0 || c == 0 || ReactionHooks.Units == null || ReactionHooks.DefenderPtr == null || ReactionHooks.ActionAbility == null
-            || ReactionHooks.ActorPtr == null || ReactionHooks.AutoPtr == null)
+            || WeaponHooks.AttackerGlobal == null || ReactionHooks.AutoPtr == null || ReactionHooks.InReactionPtr == null)
         { log("Geomancer innate: game code not found - off.", true); return; }
         _target = (int*)(c + 0x1B + exe.Int32At(c + 0x17));
         _dispatch = hooks.CreateHook<VoidFn>(_dispatchFn = OnDispatch, (long)d).Activate();
@@ -53,10 +53,13 @@ internal static unsafe class GeomancerInnate
         try
         {
             if (*ReactionHooks.AutoPtr != 0) return;             // a preview / forecast, not the real hit
-            int actor = *ReactionHooks.ActorPtr;
-            if (actor < 0 || actor > 20 || *ReactionHooks.ActionAbility != 0) return; // plain Attack only
-            byte* a = Unit(actor), d = *ReactionHooks.DefenderPtr;
-            if (!ReactionHooks.IsUnit(d) || d == a || a[3] != GeomancerJob || a[1] == 0xFF) return;
+            if (*ReactionHooks.InReactionPtr != 0 || *ReactionHooks.ActionAbility != 0) return; // plain Attack only, not a counter
+            // 2.12.1: the attacker comes from the weapon routine's pointer; the 0x7B0770 byte isn't a unit index.
+            byte* a = *WeaponHooks.AttackerGlobal, d = *ReactionHooks.DefenderPtr;
+            if (!ReactionHooks.IsUnit(a) || !ReactionHooks.IsUnit(d) || d == a || a[3] != GeomancerJob || a[1] == 0xFF) return;
+            long off = a - ReactionHooks.Units;
+            if (off < 0 || off % 0x200 != 0 || off / 0x200 > 20) return;   // only units in the battle array
+            int actor = (int)(off / 0x200);
             if (_attacker >= 0) return;                          // one per attack
             _attacker = actor; _victim = (int)((d - ReactionHooks.Units) / 0x200); _at = Environment.TickCount64; _set = false;
             if (BattleLog.On) BattleLog.Write($"geomancer innate: {BattleLog.Unit(a)} hit {BattleLog.Unit(d)} with a weapon; tile Geomancy queued");

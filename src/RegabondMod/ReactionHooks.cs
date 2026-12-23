@@ -403,7 +403,7 @@ internal sealed unsafe class ReactionHooks
     private static string Ahead => FrameThread != 0 && Environment.CurrentManagedThreadId != FrameThread ? " [not the frame thread]" : "";
     internal static byte* Units => _unitsStatic;
     internal static byte** DefenderPtr; internal static ushort* ActionAbility;
-    internal static byte* ActorPtr => _gActor; internal static int* AutoPtr => _gAuto;
+    internal static byte* ActorPtr => _gActor; internal static int* AutoPtr => _gAuto; internal static int* InReactionPtr => _gInReaction;
     internal static bool IsUnit(byte* p) => Valid(p, 0x200);
     private static bool Valid(byte* p, int len = 0x40) => p != null && _unitsStatic != null && p >= _unitsStatic && p + len <= _unitsStatic + 21 * 0x200;
     private byte* Unit(int i) => i is >= 0 and < 21 ? _units + i * 0x200 : null;
