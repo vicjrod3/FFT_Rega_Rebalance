@@ -32,3 +32,18 @@ The inventory is in DESIGN.md's to-do. Code findings so far (read-only):
    a sprite for a job isn't found yet. That's the hard part and needs a live test.
 4. Then 92 is free for a new job (JobData, JobCommandData, JobNeedLevelData, text).
 Steps 1-2 are small byte patches but change the job list for every save, so not built without a test.
+
+## 2.21.0 (2026-12-24)
+- **Charm-type abilities: built (GenderLocks.cs).** Formula 0x29 (Steal Heart 109, Charm 201, Snort 311, Plunder
+  Heart 360) is 0x308208, slot 0x28 of the formula table 0x682BD0 (table starts at formula 1). It XORs attacker and
+  target gender bytes (+6) and misses when no bit of 0xE0 differs. The `jne` at 0x308263 is now a `jmp`, so the hit
+  roll always runs. Their descriptions already don't mention gender.
+- **Bard/Dancer:** gameplay is one job since 2.9.11 (Performer on 91 for men, 92 for women: same skillsets, unlock
+  and text, gendered sprites). One id needs the sprite-by-gender logic: still not found statically.
+- **Female-only gear: still not found.** Item rows (0x80EA90, 12 bytes) have category at +5: hair adornments 0x16,
+  perfumes 0x1F; TypeFlags 0x22 / 0x0A where 0x02 is the modloader's "Rare" (shared by non-gendered rares), so
+  there's no gender flag on the item. Scans of every function under 24 KB found no gender test (+6 & 0x40/0x80, direct
+  or through a register) within 40 instructions of a 0x16/0x1F/Ribbon/Minerva compare, and no gender test followed by
+  a mask edit. The check is probably table-driven (a per-category gender list) or lives in the menu's item filter.
+  Next: a live look (equip menu for a male unit, read which routine skips the Ribbon). Added to the next test run as
+  a data-capture step only if a probe can be designed; for now it's open.
