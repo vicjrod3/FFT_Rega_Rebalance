@@ -21,9 +21,9 @@ MOD = os.path.join(ROOT, 'FFT.Regabonds.Rebalance', 'FFTIVC', 'tables', 'enhance
 LEVELS = (10, 20, 30, 50, 70, 99)
 BASE_NOW, VAR, BASE_NEW, CAP = 35, 3, 120, 990
 BRAVE, FAITH = 70, 65
-SHOP_LEVEL = {'Chapter1_Start': 1, 'Chapter1_EnterIgros': 5, 'Chapter1_KillMiluda': 8, 'Chapter1_SaveElmdor': 12,
+SHOP_LEVEL = {'Chapter1_Start': 1, 'Chapter1_EnterIgros': 5, 'Chapter1_SaveElmdor': 8, 'Chapter1_KillMiluda': 12,
               'Chapter2_Start': 15, 'Chapter2_SaveOvelia': 18, 'Chapter2_MeetDraclau': 21, 'Chapter2_SaveAgrias': 24,
-              'Chapter3_Start': 27, 'Chapter3_Zalmo': 30, 'Chapter3_SaveRafa': 33, 'Chapter3_MeetVelius': 36,
+              'Chapter3_Start': 27, 'Chapter3_Zalmo': 30, 'Chapter3_MeetVelius': 33, 'Chapter3_SaveRafa': 36,
               'Chapter4_Start': 40, 'Chapter4_Bethla': 44, 'Chapter4_KillElmdor': 48}
 UNSOLD_FROM = 70
 SPELLS = {'Fira': 23, 'Firaga': 31}   # live Q (Y) values, x1.3 spell power

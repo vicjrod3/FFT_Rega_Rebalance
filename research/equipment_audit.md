@@ -1,0 +1,297 @@
+# Equipment audit (2026-12-23; nothing applied)
+
+Victor: "double check ALL equipment and make sure everything has a reason for existing, their hp/mp numbers need to be
+roughly set with our stat/lvl progression, and that damage numbers, procs, and buffs/debuffs are balanced correctly".
+Additions relayed later: use item evasion as a full design lever, and mine the other balance mods for ideas (with credit).
+
+**Files:**
+- `balance/equipment_audit.xlsx` (and `.csv`): one row per item, 284 items. Columns: tier, shop, WP/parry/formula/
+  element/proc, damage at Lv10/20/35/50 and at the item's own tier, hits to KO at its tier, HP/MP and the HP target (P2),
+  shield/accessory/item evasion, bonuses, what Regabond changed vs vanilla, role, flag, proposal.
+- `tools/equipment_audit.py` builds it. `tools/equipment_notes.py` holds the role, flag and proposal text.
+
+**How to read the numbers:**
+- **Data:** our live tables over vanilla for ids 0-260. Items 261-315 come from WotL Restoration's own tables; we ship no
+  overrides for them, and with the default "Never" option they stay out of shops.
+- **Stats and HP:** the growth model in `balance/pacing.py`, which was checked against play.
+- **Damage:** uses our battle-code rules:
+  - axes roll 75-100% of PA, flails and bags 50-100%;
+  - guns deal WP × (6 + Lv/20);
+  - fists deal PA × (Brave+40)/60 × PA, with Brawler growing with level;
+  - Doublehand is ×1.5;
+  - procs are 19%, or 50% on axes and flails;
+  - katanas and knight swords scale with Brave (70 assumed).
+- **The item's tier:** the level of its shop unlock. Unsold (rare) items are judged at Lv50.
+- **Natural users:** Knight for swords, Thief for knives, Geomancer for axes and flails, Dancer for bags, and so on.
+- **Hits to KO:** against the "typical target" at that level, the average of four:
+  - an on-level Knight (armor + helm);
+  - a Thief (clothing + hat);
+  - a Black Mage (robe + hat);
+  - the median monster family.
+- **Our target:** about 5-6 hits for normal gear (fights 2-3× vanilla) and about 4 for rare/legendary gear.
+
+**Model fix found on the way:** `balance/pacing.py` had two shop unlocks in the wrong order. Vanilla prices show that
+Save Elmdor comes before Kill Miluda, and Meet Velius before Save Rafa. That made Chainmail look stronger than Bronze
+Armor, and the same for Iron vs Mythril Sword. Now fixed (Elmdor Lv8, Miluda Lv12, Velius Lv33, Rafa Lv36). It barely
+moves the pacing proposal's tables.
+
+## Top findings
+
+1. **WotL Restoration's 40 items are on vanilla-size numbers:**
+
+   | Item | Numbers | Hits to KO |
+   |---|---|---|
+   | Onion Sword | WP 50 | 0.8 |
+   | Valhalla | WP 40, 19% KO proc | 1.5 |
+   | Gungnir | WP 29 | 1.4 |
+   | Golden Axe | WP 30 | 1.5 |
+   | Onion Armor | 250 HP | — |
+   | Onion Helm | 200 HP | — |
+   | Onion Shield | 80/75 evasion | — |
+   | Tynar Rouge | PA/MA +3 with Haste, Shell and Protect | — |
+
+   - Ten of them would one- or two-shot anything.
+   - They're given as story rewards, rendezvous rewards and starting gear, so shops staying shut doesn't keep them out.
+   - Fixing them is data only: WotL reads `WotLItem*Data.xml` overlays from our mod (P1).
+2. **Gear is more than half of everyone's HP, and the heavy curve is lumpy:**
+   - Body armor gives 48% of a Knight's own HP at Lv1, then 113-132% from Lv15 on. Helms give 24% early and 50-60% late.
+   - A Lv50 Knight is 167 HP of body plus 280 HP of gear (62%). A Thief is 53% gear, a Black Mage 45%.
+   - P2 sets every body/head piece to a fixed share of its wearer's base HP at that tier.
+   - This smooths the curve (early pieces go up, late heavy pieces go down ~12%) and lands gear at ~55% (Knight), ~49%
+     (Thief) and ~42% (mage).
+3. **Evasion stacks to an 8% front hit chance on a Knight:**
+   - The stack: class 30, Escutcheon II 50, Featherweave 40, and Defender's parry 60, with our innate Parry.
+   - Item evasion (the 2.4.6 hook) is small and sane: clothing 5-12, robes M-Ev 5-12. Nothing comes near the 80% slot
+     cap. The best Ninja is ~24% hit from the front and ~48% from behind.
+   - P3 trims the two outliers and turns clothing and robe evasion into a clean five-step ladder.
+4. **Damage outliers:**
+
+   | Kind | Items |
+   |---|---|
+   | Too strong | Materia Blade Plus (DLC, WP 8 + MA 3 at Lv1: 2.3 hits); Akademy Tunic (64 HP + Shell at Lv1: 237% of a Lv1 body); Chaos Blade (3.0 hits); Chirijiraden (3.2); Javelin II (2.5); Whale Whisker (3.0); Dragon Whisker (3.3); Coral Sword (3.7 at Lv18) |
+   | Too weak | Battle Axe (10.7 hits); bags (7-9); books (7-8); the rare guns (7.4); Mythril Sword (WP 4 after Iron Sword's 5) |
+   | Not judged on damage | Rods (14-33 hits). They're caster sticks, but get an idea from another mod below |
+
+5. **The same proc on many items:**
+
+   | Proc | Items |
+   |---|---|
+   | Poison | 6: Dagger, Mythril Knife, Main Gauche, Serpent Staff, Poison Crossbow, Scorpion Tail |
+   | Immobilize | 6: Orichalcum Dirk, Kunai, Ancient Sword, Partisan, Obelisk, Yoichi Bow |
+   | Oil | 5: Platinum Dagger, Crossbow, Flail of Flame, Musk Pole, Damask Cloth |
+   | Blind | 5 |
+
+   - Two of these pairs are in the same weapon line on back-to-back tiers: Dagger and Mythril Knife, Partisan and Obelisk.
+6. **Still open from the 2026-12-21 review:** axes' Ashura proc scales with the wielder's MA (the "mage axe").
+   Antidote's idea (below) gives axes a better identity that fixes it.
+7. **Dead items:**
+   - Ninja Gear: HP 18 at a Lv50 tier, 13% of its wearer's base.
+   - Nagnarok: a WP 4 joke sword. Fine as a parry stick, if we want it.
+   - A stale table comment: the Dagger comment still says "+1 Speed", which was removed.
+
+## HP and MP (P2, P4)
+
+**Rule:** HP bonus = k × the wearer's base HP at the item's tier level, rounded to 2. Rare items get ×1.2.
+
+| Slot | k | Wearer used | Lv20 / Lv35 / Lv50 target |
+|---|---|---|---|
+| Heavy armor | 1.0 | Knight | 85 / 126 / 167 |
+| Helmet | 0.4 | Knight | 34 / 50 / 67 |
+| Clothing | 0.75 | Thief | 52 / 77 / 103 |
+| Hat | 0.3 | Thief | 21 / 31 / 41 |
+| Robe | 0.45 | Black Mage | 28 / 41 / 55 |
+| Hair adornment | 0.15 | Thief | immunity slot |
+
+**Totals with the best on-tier gear, now → P2:**
+
+| Level | Knight | Thief | Black Mage |
+|---|---|---|---|
+| Lv10 | 129 → 129 | 91 → 91 | 65 → 72 |
+| Lv20 | 213 → 197 | 145 → 137 | 98 → 102 |
+| Lv35 | 302 → 282 | 237 → 207 | 170 → 162 |
+| Lv50 | 447 → 393 | 295 → 269 | 225 → 212 |
+
+- Hits to KO stay in the 4-6 band.
+- Each item's own target is in the spreadsheet (column "HP target (P2)").
+- **Biggest changes:**
+
+  | Change | Items |
+  |---|---|
+  | Up | Leather Armor 16 → 32, Linen Cuirass 32 → 44, Clothing 10 → 20, Leather Clothing 19 → 28, Hempen Robe 8 → 18 |
+  | Down | Golden Armor 112 → 88, Genji Armor 200 → 162, Maximillian 220 → 200, Brigandine 75 → 58, the Ch3-4 helms −12 to −20, the late hats −8 to −14 |
+
+- **Alternative (if gear should be a smaller share):** k = 0.7 / 0.3 / 0.55 / 0.25 / 0.35 puts gear at ~40% of HP.
+  Fights get shorter unless job HP rises to match.
+- **MP (P4):**
+  - Robes give 0.9-1.2× a Black Mage's base MP at their tier. That's fine; the other mods mostly add MP rather than
+    cut it.
+  - Keep MP on robes, mage hats and caster clothing only.
+  - The WotL MP pieces need trimming: Brass Coronet and Sage's Robe give 100 MP each, 1.5× a Lv50 mage's base. Target
+    ~60 (P1).
+
+## Evasion (P3)
+
+**What stacks** (front hits roll each layer separately):
+- Class evasion counts only from the front.
+- Shields count from the front and sides.
+- The accessory slot counts from every direction. It holds mantles plus our item evasion, capped at 80.
+- Weapon parry counts only with Parry. Knights have it innate in Regabond.
+
+| Build (top gear) | Front | Side | Back |
+|---|---|---|---|
+| Knight: class 30, Escutcheon II 50/40, Featherweave 40, Defender parry 60 | **8%** | 30% | 60% |
+| Knight, P3 (shield 45, parry 45) | 13% | 33% | 60% |
+| Knight, Crystal Shield 35, Featherweave, Defender | 11% | 39% | 60% |
+| Ninja: class 50, Black Garb 12 + Featherweave 40 (slot 52) | 24% | 48% | 48% |
+| Thief: class 45, clothing 12 + Featherweave 40 | 26% | 48% | 48% |
+| Black Mage vs magic: Black Robe M 12 + Featherweave M 30 (slot 42) | 58% hit | | |
+
+**Tiers (P3):**
+
+| Slot | Ch1 | Ch2 | Ch3 | Ch4 | Rare |
+|---|---|---|---|---|---|
+| Clothing P-Ev | 5 | 8 | 10 | 12 | 15 |
+| Robe M-Ev | 5 | 8 | 10 | 12 | 15 |
+
+- Heavy armor and helmets stay at 0. Hats stay at 0 except Thief's Cap (P-Ev 10).
+- The light-armor trade then reads clearly: about 25% less HP than heavy armor, for 5-15 evasion all around.
+- **Two trims:** Escutcheon II 50/40 → 45/35 (as the 2026-12-21 review proposed), and Defender parry 60 → 45.
+- **WotL shields:** Onion Shield 80/75 → ~50/40 (legendary, just above Escutcheon II), and Reverie Shield stays at
+  50/25 (P1).
+
+## Weapon damage (P5-P7)
+
+Hits to KO at each weapon's own tier (full table in the spreadsheet). The lines read well apart from the items below.
+
+| Line | Tier progression (hits at tier) | Verdict |
+|---|---|---|
+| Swords | 6.0, 6.0, 4.7, **7.0** (Mythril), 5.3, **3.7** (Coral), 5.4, 5.0, 4.2, 4.5, 3.8, 4.1 | P5 |
+| Knives | 4.8-7.0 | OK |
+| Ninja blades | 4.0-5.8 | OK (dual wield doubles it) |
+| Katanas | 4.4-6.2; Chirijiraden **3.2** | P7 |
+| Knight swords | Defender 5.4, StQ 4.9, Excalibur 4.2, Ragnarok 3.7, Chaos Blade **3.0** | P7 |
+| Axes | Battle Axe **10.7**, Giant's 6.4, Slasher 5.0 | P6 |
+| Flails (Geomancer) | 6.9, 5.2, 5.4, 5.3 | OK |
+| Bags (Dancer) | **8.7, 7.3, 7.0**, Fallingstar 4.9 | P6 |
+| Books | **8.0, 8.1, 7.3**, Omnilex 5.6 | P6 |
+| Guns | 7.1, 7.0, then rare guns **7.4** | P6 (rare guns) |
+| Bows, crossbows | 4.6-7.9 | OK |
+| Polearms | 4.4-5.5; Dragon Whisker **3.3**, Javelin II **2.5** | P7 |
+| Poles | 4.1-7.1; Whale Whisker **3.0** | P7 |
+| Rods | 14-33 | caster sticks; see the idea from Medicine |
+
+**Doublehand (×1.5) and Dual Wield (×2 swings):** the 3-hit items above become 2-hit items with them. That's why P7
+trims the top end rather than the middle.
+
+## Procs and buffs/debuffs (P8)
+
+**Rates:**
+- Weapon procs are 19%, or 50% for axes (Ashura) and flails (Rush).
+- The target's Brave scales Sleep/Charm/Traitor (down) and Doom/Confuse/Berserk (up).
+- Magic guns cast at Faith/3.
+
+**Strong procs:**
+- Chaos Blade (Stone) and Valhalla (KO, WotL) remove a unit outright on 19% of hits.
+- Assassin's Dagger and Arondight (Doom) do the same on a delay.
+- Chaos Blade is fine at WP 16. Valhalla's KO should become Stop or Doom when P1 rescales it.
+
+**Duplicate procs → one identity per line:**
+
+| Item | Now | Proposal |
+|---|---|---|
+| Mythril Knife | Poison (= Dagger) | Slow |
+| Obelisk | Immobilize (= Partisan) | Disable |
+| Kunai | Immobilize | Silence (anti-mage ninja) |
+| Musk Pole | Oil | keep (Oil + fire combo on the pole line) |
+| Crossbow / Platinum Dagger | Oil | keep one; Crossbow → Blind |
+| Poison Crossbow | Poison | keep (it's in the name) |
+
+**Equip bonuses** (from the earlier review, now applied):
+- Speed +1 is down to a few mid/late items: Akademy Blade, Green Beret, Lambent Hat, Thief's Cap, Ninja Gear, Hermes
+  Shoes, Hardscale Bag.
+- PA +2 is on Bracers, Zeus Mace, Lordly Robe and Genji Gloves (with MA +2); Headband and Power Garb are +1.
+- No new stacking problem found.
+- **WotL accessories** are the outliers:
+  - Tynar Rouge: PA +3, MA +3, Haste, Shell, Protect. Proposal: PA/MA +1, Haste only.
+  - Brigand's Gloves: Sp +1 and Haste. Proposal: Haste only.
+  - Empyreal Armband: Sp +1 and immunities. Proposal: drop Sp.
+
+## Ideas from other mods
+
+All read as data and docs only (item tables, readmes); none carries a no-AI notice. **Credit any idea we adopt in the
+patch notes.**
+
+| Mod (author) | What it does with items | Fits us? |
+|---|---|---|
+| **Antidote** (wakkoswami; port of the PS1 hack) | Axes cast Rend Helm/Armor/Weapon: they break gear. Cloths cast Speedsap/Powersap/Mindsap. Flails are all elemental and cast spells. Books inflict statuses. Early shields/cloaks +5 P-Ev; weapons with ≤20 Ev +5. Heavy body armor HP +30%. | **Yes: axes break gear** (replaces Ashura, fixes the mage axe, P10). **Yes: cloths sap stats** (a Dancer/Bard identity). Shield/cloak bumps are already in our tables |
+| **Medicine's Item Balance** (Medicine) | Elemental rods use formula 4 (always cast their element spell). Oak/healing staves heal (formula 7). Real M-Ev on mid shields (Round 10/20, Mythril 17/29). Featherweave 25/50 (a magic mantle). MP on hats/hairpins (Barrette MP 65). Magic guns WP 14-16. | **Yes: rods cast their element** (gives rods a reason beyond MA; P13). **Yes: a magic-mantle vs physical-mantle split** (P3 follow-up). Maybe: staves heal |
+| **Difficulty Enhanced, Original Ed.** (ninjere; credits Antidote, Harder Story Battles, Archael's 1.3) | "Every item has a page-2 effect": an element on most weapons, M-Ev on all shields, HP+MP on armor and clothing, procs or immunities nearly everywhere. Katanas cast spells. | Partly: our tables already give most items an effect. Adopt "every shield has some M-Ev" as a rule |
+| **FFTIVC XII** (Nyoki) | Katanas cast Geomancy terrain spells (Sinkhole, Torrent, Magma Surge...). Staves heal (formula 7). Muramasa drains HP. Platinum Shield 45/0 vs Kaiser 30/40: shields split into physical and magic. | **Yes: the physical/magic shield split**, same as Medicine's mantle idea. Katana terrain casts: maybe (they'd use the wielder's MA, the same problem as the mage axe) |
+| **Ivalice ReMixed port** (unofficial; Lion War ReMixed) | Katanas parry 40 and +2 WP. Bows +2-6 WP. Many custom ItemOptions rows (e.g. Sleep Blade rolls one of seven statuses). | Maybe: one "Random" multi-status option row for a Ch3 weapon. Bow buffs: no (ours are fine) |
+
+## Proposals (approve by number)
+
+1. **P1: rescale WotL Restoration's items** through `WotLItem*Data.xml` overlays in our mod (data only; WotL merges
+   them).
+   - Legendary target: about 4 hits at Lv50, so WP ≈ 1.2-1.4× the best vanilla item of the line:
+
+     | Item | Now → proposed |
+     |---|---|
+     | Moonblade | 20 → 12 |
+     | Onion Sword | 50 → 14 |
+     | Ras Algethi | 12 → 9 |
+     | Fomalhaut | 18 → 11 |
+     | Francisca | 24 → 11 |
+     | Golden Axe | 30 → 13 |
+     | Orochi | 20 → 11 |
+     | Moonsilk Blade | 26 → 12 |
+     | Vesper | 36 → 16 |
+     | Sagittarius Bow | 24 → 12 |
+     | Durandal | 26 → 17 |
+     | Gae Bolg | 24 → 12 |
+     | Gungnir | 29 → 14 |
+     | Fell Swords | 16/20/24/32/40 → 12/13/14/15/17 |
+
+   - Valhalla: KO → Stop.
+   - Armor HP to the P2 legendary targets (helm ~80, armor ~200, clothing ~124, hat ~50, robe ~66). Onion Shield
+     50/40. MP pieces ~60. Tynar Rouge, Brigand's Gloves and Empyreal Armband as in the procs section.
+2. **P2: HP formula for helms, armor, clothing, hats, robes** (table above; per-item targets in the spreadsheet).
+3. **P3: evasion ladder** (clothing P-Ev / robe M-Ev 5-8-10-12-15), Escutcheon II 45/35, Defender parry 45.
+4. **P4: MP stays roughly as is.** Robe MP ≈ 1× mage base MP at the tier; trim only the WotL pieces (in P1).
+5. **P5: sword ladder.** Mythril Sword WP 4 → 5, Coral Sword WP 8 → 6 (or round-2 option B: spellblade at WP 8),
+   Diamond Sword 9 → 8. Optional: Icebrand 10 → 9.
+6. **P6: weak lines up.**
+
+   | Item | WP now → proposed |
+   |---|---|
+   | Battle Axe | 3 → 5 |
+   | Iron Flail | 7 → 8 |
+   | Catskin Bag | 7 → 9 |
+   | Proudhide Bag | 8 → 10 |
+   | Hardscale Bag | 9 → 11 |
+   | Battle Folio | 5 → 6 |
+   | Bestiary | 5 → 7 |
+   | Papyrus Codex | 6 → 7 |
+   | Stoneshooter, Glacial Gun, Blaze Gun, Blaster | 6 → 8 |
+
+7. **P7: strong outliers down.**
+
+   | Item | Now → proposed |
+   |---|---|
+   | Chaos Blade | WP 20 → 16 |
+   | Chirijiraden | WP 22 → 19 |
+   | Javelin II | WP 16 → 12 |
+   | Dragon Whisker | WP 12 → 11 |
+   | Whale Whisker | WP 12 → 10 |
+   | Materia Blade Plus | WP 8 → 5, MA +3 → +2 |
+   | Akademy Tunic | HP 64 → 20, Shell from always → at battle start |
+   | Akademy Beret | HP 20 → 8 |
+
+8. **P8: one proc identity per line** (table above): Mythril Knife Slow, Obelisk Disable, Kunai Silence, Crossbow Blind.
+9. **P9: Ninja Gear back to life.** HP ~100-124, keep Sp +1 and Invisible at battle start, P-Ev 15.
+10. **P10: axes break gear** (Antidote's idea). Replace the Ashura proc with Rend Helm / Rend Armor / Rend Weapon by
+    axe (data: the OptionsAbilityId of the three axes). This settles the mage-axe issue. Credit Antidote.
+11. **P11: the WotL accessory trims** (if P1 is taken in parts).
+12. **P12: housekeeping.** Fix the stale Dagger comment. The model fix in pacing.py is already done.
+13. **P13 (idea, needs a test): rods always cast their element** (Medicine's formula 4 on Flame/Ice/Thunder Rod), and
+    one physical/magic split for shields and mantles (Medicine, FFTIVC XII). Credit both.
