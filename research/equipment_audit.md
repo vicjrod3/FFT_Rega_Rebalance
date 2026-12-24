@@ -159,6 +159,25 @@ moves the pacing proposal's tables.
 - **WotL shields:** Onion Shield 80/75 → ~50/40 (legendary, just above Escutcheon II), and Reverie Shield stays at
   50/25 (P1).
 
+**P3 steep (variant):** evasion carries more of the light-armor identity.
+
+| Slot | Ch1 | Ch2 | Ch3 | Ch4 | Rare | HP share (P2 k) |
+|---|---|---|---|---|---|---|
+| Clothing P-Ev | 8 | 12 | 16 | 20 | 24 | 0.6 (P3: 0.75) |
+| Robe M-Ev | 8 | 12 | 16 | 20 | 24 | 0.4 (P3: 0.45) |
+| Thief's Cap P-Ev | | | | 12 | | |
+
+| Build (top gear, steep) | Front | Back |
+|---|---|---|
+| Ninja: class 50, rare clothing 24 + Featherweave 40 (slot 64) | 18% | 36% |
+| Thief: class 45, Ch4 clothing 20 + Featherweave 40 (slot 60) | 22% | 40% |
+| Black Mage vs magic: Ch4 robe 20 + a magic cloak 35 (P13, slot 55) | 45% hit | |
+
+- Every slot stays under the 80 cap.
+- HP drops a little: a Lv50 Thief has 260 HP (P3: 269, now: 295); a Lv50 Black Mage 205 (P3: 212).
+- The trade-off: fights against Thieves and Ninjas swing more on luck. P3 as written keeps that small.
+- Physical/magic shields and cloaks: see P13.
+
 ## Weapon damage (P5-P7)
 
 Hits to KO at each weapon's own tier (full table in the spreadsheet). The lines read well apart from the items below.
@@ -256,7 +275,8 @@ patch notes.**
    - Armor HP to the P2 legendary targets (helm ~80, armor ~200, clothing ~124, hat ~50, robe ~66). Onion Shield
      50/40. MP pieces ~60. Tynar Rouge, Brigand's Gloves and Empyreal Armband as in the procs section.
 2. **P2: HP formula for helms, armor, clothing, hats, robes** (table above; per-item targets in the spreadsheet).
-3. **P3: evasion ladder** (clothing P-Ev / robe M-Ev 5-8-10-12-15), Escutcheon II 45/35, Defender parry 45.
+3. **P3: evasion ladder** (clothing P-Ev / robe M-Ev 5-8-10-12-15), Escutcheon II 45/35, Defender parry 45. Or
+   **P3 steep** (8-12-16-20-24 with less clothing/robe HP; table in the Evasion section). Pairs with P13.
 4. **P4: MP stays roughly as is.** Robe MP ≈ 1× mage base MP at the tier; trim only the WotL pieces (in P1).
 5. **P5: sword ladder.** Mythril Sword WP 4 → 5, Coral Sword WP 8 → 6 (or round-2 option B: spellblade at WP 8),
    Diamond Sword 9 → 8. Optional: Icebrand 10 → 9.
@@ -293,5 +313,41 @@ patch notes.**
     axe (data: the OptionsAbilityId of the three axes). This settles the mage-axe issue. Credit Antidote.
 11. **P11: the WotL accessory trims** (if P1 is taken in parts).
 12. **P12: housekeeping.** Fix the stale Dagger comment. The model fix in pacing.py is already done.
-13. **P13 (idea, needs a test): rods always cast their element** (Medicine's formula 4 on Flame/Ice/Thunder Rod), and
-    one physical/magic split for shields and mantles (Medicine, FFTIVC XII). Credit both.
+13. **P13: physical vs magic shields and cloaks** (idea from Medicine's Item Balance and FFTIVC XII; credit both).
+    - Every shield keeps at least 5 M-Ev (Difficulty Enhanced's rule).
+    - The physical line keeps the front-line role. The magic line trades P-Ev for M-Ev and leans on its elements and
+      immunities.
+    - Shields (P-Ev/M-Ev, now → proposed):
+
+      | Shield (tier) | Line | Now | Proposed |
+      |---|---|---|---|
+      | Escutcheon (Ch1) | both | 10/5 | = |
+      | Bronze Shield (Ch1) | magic | 15/5 | 10/10 |
+      | Buckler (Ch1) | physical | 15/0 | 15/5 |
+      | Round Shield (Ch2) | physical | 20/0 | 20/5 |
+      | Mythril Shield (Ch2, Silence immune) | magic | 15/15 | 10/20 |
+      | Golden Shield (Ch2, half Dark) | magic | 20/5 | 12/20 |
+      | Ice / Flame Shield (Ch3, absorb) | physical | 30/0 | 28/5 |
+      | Aegis Shield (Ch3, Shell) | magic | 10/50 | 5/40 |
+      | Diamond Shield (Ch3, half Earth) | magic | 30/15 | 20/25 |
+      | Platinum Shield (Ch4) | physical | 35/10 | 38/5 |
+      | Crystal Shield (Ch4) | magic | 35/15 | 22/30 |
+      | Genji Shield (Ch4) | physical | 35/10 | 40/5 |
+      | Kaiser Shield (rare, boosts 3 elements) | magic | 35/20 | 20/35 |
+      | Venetian Shield (rare, halves 3 elements) | magic | 40/25 | 25/38 |
+      | Escutcheon II (rare) | both | 50/40 | 45/35 (P3) |
+
+    - Cloaks (all directions):
+
+      | Cloak (tier) | Line | Now | Proposed |
+      |---|---|---|---|
+      | Shoulder Cape (Ch1) | both | 10/10 | = |
+      | Leather Cloak (Ch2) | physical | 15/15 | 18/8 |
+      | Mage's Cloak (Ch2, MA +1) | magic | 15/15 | 8/20 |
+      | Elven Cloak (Ch3) | physical | 25/25 | 28/12 |
+      | Vampire Cape (Ch3) | magic | 30/30 | 15/35 |
+      | Featherweave Cloak (Ch4) | physical | 40/30 | 40/15 |
+      | Invisibility Cloak (rare) | physical | 35/10 | = |
+
+    - Rods always casting their element (Medicine's formula 4 on Flame/Ice/Thunder Rod) stays an idea that needs one
+      test.
