@@ -15,7 +15,7 @@ EV_TIER = {'Ch1': 5, 'Ch2': 8, 'Ch3': 10, 'Ch4': 12, 'rare': 15}
 ROLE = {
     'Knife': 'fast striker weapon, (PA+Sp)/2', 'NinjaBlade': 'Ninja dual-wield blade, (PA+Sp)/2', 'Sword': 'plain PA weapon, the baseline',
     'KnightSword': 'Brave-scaled relic sword; powers Holy Sword skills', 'FellSword': 'WotL Dark Knight sword, Brave-scaled',
-    'Katana': 'Brave-scaled, Draw Out fuel', 'Axe': 'high-roll PA weapon (75-100%), 50% Ashura proc', 'Rod': 'caster weapon: MA/element bonus, spell procs',
+    'Katana': 'Brave-scaled, Draw Out fuel', 'Axe': 'high-roll PA weapon (75-100%), cleaves front + both sides (allies spared)', 'Rod': 'caster weapon: MA/element bonus, spell procs',
     'Staff': 'healer weapon, MA x WP', 'Flail': 'swingy PA weapon (50-100%), 50% Rush proc', 'Gun': 'stat-free ranged, WP x (6 + Lv/20)',
     'Crossbow': 'PA ranged', 'Bow': 'arc ranged, (PA+Sp)/2', 'Instrument': 'hybrid (PA+MA)/2', 'Book': 'hybrid (PA+MA)/2 with spell procs',
     'Polearm': 'Jump weapon, range 2', 'Pole': 'MA melee, range 2-3', 'Bag': 'swingy PA (50-100%), female only', 'Cloth': 'hybrid (PA+MA)/2, high parry',
@@ -38,7 +38,7 @@ MANUAL = {
     37: ('Top relic sword, Stone proc', 'WP 20: 3 hits at Lv50; Holy Sword skills scale with WP', 'P7: WP 16 (= Ragnarok); keep Stone'),
     47: ('Top katana, casts Fira', 'WP 22: 3.2 hits', 'P7: WP 19'),
     48: ('First axe', 'WP 3: 10.7 hits at Lv12', 'P6: WP 5'),
-    50: ('', '', 'P10: axes Ashura proc scales with MA (mage axe) - see Antidote idea (Rend procs)'),
+    50: ('', '', 'P10 done (2.19.0): axes cleave front + both sides instead of casting Ashura'),
     56: ('Pure MA +2 rod', 'WP 2 at Lv33: not a weapon', 'Fine for mages; P13 idea: rods cast their element (Medicine)'),
     65: ('PA/lightning staff', '', ''),
     67: ('', '6.9 hits at Lv24 (Geomancer)', 'P6: WP 8'),

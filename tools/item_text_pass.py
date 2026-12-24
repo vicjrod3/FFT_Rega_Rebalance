@@ -22,7 +22,8 @@ REG = f'{MOD}/FFTIVC/tables/enhanced'
 LIMIT = 243
 PROC = 19  # the game's fixed weapon proc chance (0x306C10)
 PROC_BY_ITEM = {74: 'Faith/3', 75: 'Faith/3', 76: 'Faith/3', 64: 25}  # 64 Golden Staff: Holy at 25% (2.15.0)  # magic guns (WeaponHooks.MagicGunFaithDivisor)
-PROC_BY_CATEGORY = {'Axe': 50, 'Flail': 50}  # Regabond's battle-code hook (WeaponHooks.AxeFlailProc)
+PROC_BY_CATEGORY = {'Flail': 50}  # Regabond's battle-code hook (WeaponHooks.AxeFlailProc)
+CATEGORY_HIT = {'Axe': 'strikes the front and both side tiles; allies are spared'}  # AxeCleave (2.19.0)
 SPELL_TEXT = {56: 'Firaga, Thundaga or Blizzaga'}  # Wizard's Rod picks one per cast (WeaponHooks, 2.17.0)
 ALWAYS_CAST = {'Rod', 'Staff'}  # spell casts (formula 2) on every hit (WeaponHooks.RodStaffCast, 2.14.0)
 BUFFS = {'Faith', 'Haste', 'Protect', 'Shell', 'Regen', 'Reraise', 'Float', 'Reflect', 'Invisible'}
@@ -188,6 +189,7 @@ def main():
                     what = csv(st) if ot != 'Random' else 'one of ' + csv(st)
                     what = ('removes ' + what) if ot == 'Cancel' else (('gives ' + what) if all(x in BUFFS for x in st) else what)
                     new.append(lab('On hit', f'{pc}% {what}'))
+            if it.get('ItemCategory') in CATEGORY_HIT: new.append(lab('On hit', CATEGORY_HIT[it.get('ItemCategory')]))
             es = elems(w.get('Elements'))
             if es: new.append(lab('Element', csv(es)))
         mp = 0  # armor and headgear MP shows in the item panel's own HP/MP boxes (Victor, 2026-12-21)

@@ -198,7 +198,7 @@ for i in sorted(k for k in ITEMS if isinstance(k, int)):
                  range=w.get('Range', ''))
         o = int(w.get('OptionsAbilityId', 0) or 0)
         if f == 2 and o:
-            ch = '50%' if cat in ('Axe', 'Flail') else '25%' if i == 64 else '100%' if cat in ('Rod', 'Staff') else ('Faith/3' if i in (74, 75, 76) else '19%')
+            ch = '50%' if cat == 'Flail' else '25%' if i == 64 else '100%' if cat in ('Rod', 'Staff') else ('Faith/3' if i in (74, 75, 76) else '19%')
             r['proc'] = f"casts {ABIL.get(o, {}).get('_name', o)} ({ch}, wielder's MA)"
         elif o and o in OPT and OPT[o].get('OptionType') != 'None':
             t = OPT[o]

@@ -5,7 +5,7 @@ using IReloadedHooks = Reloaded.Hooks.ReloadedII.Interfaces.IReloadedHooks;
 namespace FFT.Regabonds.Rebalance;
 
 /// <summary>
-/// Axe cleave (Victor, 2026-12-24; 2.16.0, test switch Tests\axecleave.txt): a weapon Attack with an axe hits the
+/// Axe cleave (Victor, 2026-12-24; tested from 2.16.0, always on from 2.19.0): a weapon Attack with an axe hits the
 /// tile in front and the tiles on both sides of the attacker, like the Hydras' Tri-Attack, and never allies.
 /// How (fft_enhanced.exe, research/equipment_audit.md "Axe cleave"):
 /// <list type="bullet">
@@ -22,11 +22,10 @@ namespace FFT.Regabonds.Rebalance;
 /// its unit list (0x282754) then takes every unit on a marked tile. The 2.18.0 test hit only the target for that
 /// reason. So 0x281C24 is hooked too, with the same Tri-Attack area, and every foe on the 3 tiles is hit.</item>
 /// </list>
-/// The proc that axes had (Ashura at 50%) is off while this is on (WeaponHooks.ProcChance).
+/// 2.19.0: the cleave replaces the axes' old Ashura cast (their ItemWeaponData rows are back to formula 1, no option).
 /// </summary>
 internal sealed unsafe class AxeCleave
 {
-    public static bool On;
     private const ushort TriAttack = 340;
     private const byte ClassWeaponAttack = 8, TypeAxe = 6;
     private const int UnitSize = 0x200, Units = 21, UTeam = 0x1EE, URight = 0x20, ULeft = 0x24;
@@ -52,7 +51,6 @@ internal sealed unsafe class AxeCleave
 
     public static void Install(ExeImage exe, IReloadedHooks hooks, nint baseAddress, Action<string, bool> log, List<object> keep)
     {
-        if (!On) return;
         nint a = exe.Find(AreaSig), b = exe.Find(AbilityAreaSig), t = exe.Find(TileSig), i = exe.Find(ItemDataSig),
              x = exe.Find(ExecAreaSig);
         if (a == 0 || b == 0 || t == 0 || i == 0 || x == 0) { log("axe cleave: area code not found - axes hit one tile.", true); return; }
@@ -68,7 +66,7 @@ internal sealed unsafe class AxeCleave
         h._hook = hooks.CreateHook<AreaFn>(h._fn = h.OnArea, (long)a).Activate();
         h._execHook = hooks.CreateHook<ExecAreaFn>(h._execFn = h.OnExecArea, (long)x).Activate();
         keep.Add(h);
-        log($"axe cleave TEST ON: axe attacks hit every foe in front and on both sides, never allies (area hooks at 0x{a - baseAddress:X}, 0x{x - baseAddress:X}).", false);
+        log($"axe cleave: axe attacks hit every foe in front and on both sides, never allies (area hooks at 0x{a - baseAddress:X}, 0x{x - baseAddress:X}).", false);
     }
 
     private bool HoldsAxe(byte* u)

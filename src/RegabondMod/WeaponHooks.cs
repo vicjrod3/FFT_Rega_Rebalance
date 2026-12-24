@@ -408,15 +408,14 @@ internal sealed unsafe class WeaponHooks
         return true;
     }
 
-    /// <summary>Axe/flail weapon attacks: 50%. Rod/staff spell casts (formula 2): 100%. Formula 36 (Geomancy) with X set: min(ProcCap, X + ProcPaFactor x PA). Otherwise the game's 19%.</summary>
+    /// <summary>Flail weapon attacks: 50%. Rod/staff spell casts (formula 2): 100%. Formula 36 (Geomancy) with X set: min(ProcCap, X + ProcPaFactor x PA). Otherwise the game's 19%.</summary>
     private int ProcChance()
     {
         byte f = *(byte*)_formula;
         if ((f == 1 || f == 2) && _itemData != null)
         {
             byte type = *(byte*)(_itemData((ushort)*(ushort*)_weaponId) + 5);
-            if (type == 6 && AxeCleave.On) return 0; // the cleave replaces the axes' Ashura (Victor, 2.16.0 test)
-            if (type == 6 || type == 9) return AxeFlailProc; // axes cast Ashura, flails Rush (Victor: 50%)
+            if (type == 9) return AxeFlailProc; // flails cast Rush (Victor: 50%); axes cleave instead (AxeCleave, 2.19.0)
             if (f == 2 && *(ushort*)_weaponId == GoldenStaff) return GoldenStaffCast; // Holy stays a chance (Victor, 2.15.0)
             if (f == 2 && (type == 7 || type == 8)) return RodStaffCast; // rods and staves always cast their spell (Victor, 2.14.0)
         }

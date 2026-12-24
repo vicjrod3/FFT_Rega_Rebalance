@@ -109,7 +109,11 @@ Oak Staff C (MP +10), Mage's Staff A (Syphon: fits the MP-cost plan, P4).
   "axe cleave (target)" for the targeting screen and "axe cleave (hit)" for the attack.
 - Side effect to watch: 0x282BDC (a reaction check on single-target attacks, ability 0x1C5) also uses 0x280170 and
   wants exactly one unit. It isn't hooked, so it still sees one tile.
-- Still to check in game: every foe in the 3 tiles takes damage, allies beside the attacker don't, AI axe users.
+- In-game test (2.18.1, 2026-12-24): a foe on a side tile took the hit (target tile empty); an ally beside the
+  attacker was left out twice and kept full HP. Not seen yet: two foes damaged by one swing, AI axe users.
+- 2.19.0 (Victor: "Make it permanent"): always on with battle code changes; the test switch is gone. Axes are back
+  to formula 1 with no option (no Ashura), and their text says "On hit: strikes the front and both side tiles;
+  allies are spared".
 
 ### 8. Spell + status on one weapon (2.18.0, test switch Tests\procstack.txt)
 

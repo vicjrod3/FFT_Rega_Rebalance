@@ -39,7 +39,7 @@ RANGE_KIND = {'Striking': 'melee', 'Lunging': 'reach 2 (hits 2 tiles in line)', 
               'Arc': 'ranged arc'}
 FEMALE = {'Bag', 'Perfume', 'HairAdornment'}
 CAT_RULE = {
-    'Axe': 'damage rolls 75-100% of PA (Regabond)', 'Flail': 'damage rolls 50-100% of PA (Regabond)',
+    'Axe': 'damage rolls 75-100% of PA; strikes the front and both side tiles, allies spared (Regabond)', 'Flail': 'damage rolls 50-100% of PA (Regabond)',
     'Bag': 'damage rolls 50-100% of PA (Regabond)', 'Gun': 'damage WP x (6 + Lv/20): ignores stats, Brave, Faith',
     'KnightSword': 'damage scales with Brave; Holy Sword skills scale with its WP', 'Katana': 'damage scales with Brave; Draw Out',
     'FellSword': 'damage scales with Brave', 'Polearm': 'Jump uses its WP', 'Throwing': 'Throw ammo (Sp x WP)',

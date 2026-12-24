@@ -278,21 +278,21 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>48</Id> <!-- Battle Axe -->
-      <Formula>2</Formula>
+      <Formula>1</Formula>
       <Power>3</Power>
-      <OptionsAbilityId>76</OptionsAbilityId>
+      <OptionsAbilityId>0</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>49</Id> <!-- Giant's Axe -->
-      <Formula>2</Formula>
+      <Formula>1</Formula>
       <Power>7</Power>
-      <OptionsAbilityId>76</OptionsAbilityId>
+      <OptionsAbilityId>0</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>50</Id> <!-- Slasher -->
-      <Formula>2</Formula>
+      <Formula>1</Formula>
       <Power>8</Power>
-      <OptionsAbilityId>76</OptionsAbilityId>
+      <OptionsAbilityId>0</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>51</Id> <!-- Rod -->
