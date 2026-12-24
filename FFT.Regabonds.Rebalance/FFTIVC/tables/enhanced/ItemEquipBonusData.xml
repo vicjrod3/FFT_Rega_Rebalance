@@ -444,7 +444,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <ImmuneStatus>Immobilize</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>79</Id> <!-- Rod (2.17.0) -->
+      <Id>79</Id> <!-- Rod, Oak Staff (2.17.x) -->
       <SpeedBonus>0</SpeedBonus>
       <MABonus>1</MABonus>
     </ItemEquipBonus>
