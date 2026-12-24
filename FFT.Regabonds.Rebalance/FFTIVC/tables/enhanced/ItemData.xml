@@ -26,14 +26,17 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <Item>
       <Id>1</Id> <!-- Dagger (no equip bonus: the 2.4.6 Speed +1 was removed) -->
       <EquipBonusId>0</EquipBonusId>
+      <Price>50</Price>
     </Item>
     <Item>
       <Id>9</Id> <!-- Air Knife -->
       <EquipBonusId>33</EquipBonusId>
+      <Price>3900</Price>
     </Item>
     <Item>
       <Id>10</Id> <!-- Zwill Straightblade -->
       <RequiredLevel>50</RequiredLevel>
+      <Price>6600</Price>
     </Item>
     <Item>
       <Id>16</Id> <!-- Sasuke's Blade -->
@@ -52,22 +55,27 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <Item>
       <Id>22</Id> <!-- Mythril Sword -->
       <EquipBonusId>1</EquipBonusId>
+      <Price>250</Price>
     </Item>
     <Item>
       <Id>24</Id> <!-- Coral Sword / さんこのつるき / epee de corail / korallschwert -->
       <EquipBonusId>32</EquipBonusId>
+      <Price>1850</Price>
     </Item>
     <Item>
       <Id>26</Id> <!-- Sleep Blade / ねむりのつるき / sabre des soupirs / schlummerklinge -->
       <EquipBonusId>61</EquipBonusId>
+      <Price>1700</Price>
     </Item>
     <Item>
       <Id>29</Id> <!-- Icebrand / あいすふらんと / epee de glace / eisbrand -->
       <EquipBonusId>29</EquipBonusId>
+      <Price>5600</Price>
     </Item>
     <Item>
       <Id>30</Id> <!-- Runeblade / るーんふれいと / lame runique / runenklinge -->
       <EquipBonusId>14</EquipBonusId>
+      <Price>9800</Price>
     </Item>
     <Item>
       <Id>31</Id> <!-- Nagnarok / なくらろく / nagrarok / nagrarok -->
@@ -81,6 +89,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <Id>33</Id> <!-- Defender / てぃふぇんたー / defenderesse / verteidiger -->
       <RequiredLevel>50</RequiredLevel>
       <EquipBonusId>43</EquipBonusId>
+      <Price>20000</Price>
     </Item>
     <Item>
       <Id>34</Id> <!-- Save the Queen / せいふさくぃーん / garde la reine / koniginnenwache -->
@@ -106,51 +115,60 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <Id>46</Id> <!-- Masamune / まさむね / masamune / masamune -->
       <RequiredLevel>50</RequiredLevel>
       <TypeFlags>Weapon</TypeFlags>
-      <Price>40000</Price>
+      <Price>20000</Price>
       <EquipBonusId>43</EquipBonusId>
     </Item>
     <Item>
       <Id>47</Id> <!-- Chirijiraden / ちりしらてんかさりつるき / chirijiraden kazari / chirijiraden -->
       <RequiredLevel>50</RequiredLevel>
       <TypeFlags>Weapon</TypeFlags>
-      <Price>40000</Price>
+      <Price>20000</Price>
     </Item>
     <Item>
       <Id>48</Id> <!-- Battle Axe / はとるあっくす / hache de guerre / kampfaxt -->
       <EquipBonusId>0</EquipBonusId>
+      <Price>320</Price>
     </Item>
     <Item>
       <Id>49</Id> <!-- Giant's Axe / きょしんのおの / hache de geant / riesenaxt -->
       <EquipBonusId>0</EquipBonusId>
+      <Price>1400</Price>
     </Item>
     <Item>
       <Id>50</Id> <!-- Slasher / すらっしゃー / fendeuse / schlitzer -->
       <EquipBonusId>0</EquipBonusId>
+      <Price>4050</Price>
     </Item>
     <Item>
       <Id>52</Id> <!-- Thunder Rod / さんたーろっと / sceptre de foudre / blitzrute -->
       <EquipBonusId>31</EquipBonusId>
+      <Price>110</Price>
     </Item>
     <Item>
       <Id>53</Id> <!-- Flame Rod / ふれいむろっと / sceptre de flamme / flammenzepter -->
       <EquipBonusId>27</EquipBonusId>
+      <Price>110</Price>
     </Item>
     <Item>
       <Id>54</Id> <!-- Ice Rod / あいすろっと / sceptre de glace / frostrute -->
       <EquipBonusId>30</EquipBonusId>
+      <Price>110</Price>
     </Item>
     <Item>
       <Id>55</Id> <!-- Poison Rod / ほいすんろっと / sceptre toxique / giftrute -->
       <EquipBonusId>58</EquipBonusId>
+      <Price>240</Price>
     </Item>
     <Item>
       <Id>56</Id> <!-- Wizard's Rod / うぃさーとろっと / sceptre de sorcier / magierrute -->
       <EquipBonusId>14</EquipBonusId>
+      <Price>3050</Price>
     </Item>
     <Item>
       <Id>57</Id> <!-- Dragon Rod / とらこんろっと / sceptre de dragon / drachenstab -->
       <RequiredLevel>50</RequiredLevel>
       <EquipBonusId>44</EquipBonusId>
+      <Price>6600</Price>
     </Item>
     <Item>
       <Id>58</Id> <!-- Rod of Faith / ふぇいすろっと / sceptre de la foi / ener-rute -->
@@ -160,23 +178,28 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <Item>
       <Id>60</Id> <!-- White Staff / ほわいとすたっふ / crosse blanche / weisser stab -->
       <EquipBonusId>54</EquipBonusId>
+      <Price>220</Price>
     </Item>
     <Item>
       <Id>61</Id> <!-- Healing Staff / いやしのつえ / baton guerisseur / heilerstab -->
       <TypeFlags>Weapon</TypeFlags>
       <EquipBonusId>43</EquipBonusId>
+      <Price>930</Price>
     </Item>
     <Item>
       <Id>62</Id> <!-- Serpent Staff / へひのつえ / baton ophidien / schlangenstab -->
       <EquipBonusId>58</EquipBonusId>
+      <Price>930</Price>
     </Item>
     <Item>
       <Id>63</Id> <!-- Mage's Staff / ましゅつしのつえ / baton de mage / zauberstab -->
       <EquipBonusId>14</EquipBonusId>
+      <Price>1050</Price>
     </Item>
     <Item>
       <Id>64</Id> <!-- Golden Staff / こーるとすたっふ / crosse dor / goldstock -->
       <EquipBonusId>28</EquipBonusId>
+      <Price>2650</Price>
     </Item>
     <Item>
       <Id>65</Id> <!-- Zeus Mace / めいすおふせうす / masse de zeus / zeus kolben -->
@@ -191,15 +214,18 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <Item>
       <Id>70</Id> <!-- Scorpion Tail / さそりのしっほ / queue de scorpion / skorpion -->
       <RequiredLevel>50</RequiredLevel>
+      <Price>20000</Price>
     </Item>
     <Item>
       <Id>71</Id> <!-- Romandan Pistol / ろまんたしゅう / fusil romandien / romanda-flinte -->
       <TypeFlags>Weapon</TypeFlags>
+      <Price>1550</Price>
     </Item>
     <Item>
       <Id>72</Id> <!-- Mythril Gun / みすりるしゅう / fusil de mithril / mithril-flinte -->
       <TypeFlags>Weapon</TypeFlags>
       <EquipBonusId>1</EquipBonusId>
+      <Price>4400</Price>
     </Item>
     <Item>
       <Id>73</Id> <!-- Stoneshooter / せきかしゅう / fusil petrifiant / steinflinte -->
@@ -221,14 +247,17 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <Item>
       <Id>78</Id> <!-- Knightslayer / ないときらー / galanticide / ritterschreck -->
       <TypeFlags>Weapon</TypeFlags>
+      <Price>320</Price>
     </Item>
     <Item>
       <Id>82</Id> <!-- Gastrophetes / かすとらふぇてす / gastraphete / gastraphetes -->
       <TypeFlags>Weapon</TypeFlags>
+      <Price>9800</Price>
     </Item>
     <Item>
       <Id>88</Id> <!-- Mythril Bow / みすりるのゆみ / arc de mithril / mithril-bogen -->
       <EquipBonusId>1</EquipBonusId>
+      <Price>1600</Price>
     </Item>
     <Item>
       <Id>90</Id> <!-- Yoichi Bow / よいちのゆみ / arc de yoichi / yoichi-bogen -->
@@ -241,94 +270,108 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <Item>
       <Id>92</Id> <!-- Lamia's Harp / らみあのたてこと / lyre de lamia / lamia-harfe -->
       <EquipBonusId>50</EquipBonusId>
+      <Price>1400</Price>
     </Item>
     <Item>
       <Id>98</Id> <!-- Omnilex / またれむしえん / omnilex / omnilex -->
       <RequiredLevel>50</RequiredLevel>
+      <Price>16500</Price>
     </Item>
     <Item>
       <Id>101</Id> <!-- Mythril Spear / みすりるすひあ / hast de mithril / mithril-speer -->
       <EquipBonusId>59</EquipBonusId>
+      <Price>1450</Price>
     </Item>
     <Item>
       <Id>104</Id> <!-- Holy Lance / ほーりーらんす / lance sacree / heilige lanze -->
       <RequiredLevel>50</RequiredLevel>
       <EquipBonusId>2</EquipBonusId>
+      <Price>20000</Price>
     </Item>
     <Item>
       <Id>105</Id> <!-- Dragon Whisker / りゅうのひけ / barbe de dragon / drachenbart -->
       <RequiredLevel>50</RequiredLevel>
+      <Price>20000</Price>
     </Item>
     <Item>
       <Id>106</Id> <!-- Javelin / しゃへりん / javelot / wurfspeer -->
       <RequiredLevel>50</RequiredLevel>
+      <Price>550</Price>
     </Item>
     <Item>
       <Id>112</Id> <!-- Ivory Pole / そうけのほう / baton divoire / elfenbeinstab -->
       <RequiredLevel>50</RequiredLevel>
       <EquipBonusId>34</EquipBonusId>
+      <Price>5500</Price>
     </Item>
     <Item>
       <Id>114</Id> <!-- Whale Whisker / くしらのひけ / barbe de cachalot / walbart -->
       <RequiredLevel>50</RequiredLevel>
+      <Price>20000</Price>
     </Item>
     <Item>
       <Id>115</Id> <!-- Catskin Bag / ちゃこるのはっく / sac de marque c. / chagaulle-tasche -->
       <RequiredLevel>50</RequiredLevel>
       <EquipBonusId>1</EquipBonusId>
-      <Price>10000</Price>
+      <Price>3200</Price>
     </Item>
     <Item>
       <Id>116</Id> <!-- Fallingstar Bag / ふぁすてのはっく / sac de marque f.s. / fastait-tasche -->
       <RequiredLevel>50</RequiredLevel>
-      <Price>20000</Price>
+      <Price>11000</Price>
     </Item>
     <Item>
       <Id>117</Id> <!-- Proudhide Bag / はとらのはっく / sac de marque p. / patora-tasche -->
       <RequiredLevel>50</RequiredLevel>
       <EquipBonusId>43</EquipBonusId>
-      <Price>30000</Price>
+      <Price>6050</Price>
     </Item>
     <Item>
       <Id>118</Id> <!-- Hardscale Bag / へりおねのはっく / sac de marque h. / helione-tasche -->
       <RequiredLevel>50</RequiredLevel>
       <EquipBonusId>11</EquipBonusId>
-      <Price>40000</Price>
+      <Price>19500</Price>
     </Item>
     <Item>
       <Id>121</Id> <!-- Wyrmweave Silk / りょうさんけん / etoffe de brocart / seidentuch -->
       <RequiredLevel>50</RequiredLevel>
+      <Price>20000</Price>
     </Item>
     <Item>
       <Id>132</Id> <!-- Mythril Shield / みすりるしーると / bouclier de mithril / mithril-schild -->
       <EquipBonusId>59</EquipBonusId>
+      <Price>700</Price>
     </Item>
     <Item>
       <Id>133</Id> <!-- Golden Shield / こーるとしーると / bouclier dor / goldschild -->
       <EquipBonusId>72</EquipBonusId>
+      <Price>980</Price>
     </Item>
     <Item>
       <Id>134</Id> <!-- Ice Shield / あいすしーると / bouclier de glace / eisschild -->
       <EquipBonusId>25</EquipBonusId>
+      <Price>1900</Price>
     </Item>
     <Item>
       <Id>135</Id> <!-- Flame Shield / ふれいむしーると / bouclier de feu / flammenschild -->
       <EquipBonusId>24</EquipBonusId>
-      <Price>6000</Price>
+      <Price>1900</Price>
     </Item>
     <Item>
       <Id>136</Id> <!-- Aegis Shield / いーしすのたて / aegis / aegis-schild -->
       <EquipBonusId>46</EquipBonusId>
+      <Price>3400</Price>
     </Item>
     <Item>
       <Id>137</Id> <!-- Diamond Shield / たいあしーると / bouclier de diamant / diamantschild -->
       <EquipBonusId>83</EquipBonusId>
+      <Price>4550</Price>
     </Item>
     <Item>
       <Id>140</Id> <!-- Genji Shield / けんしのたて / bouclier genji / genji-schild -->
       <RequiredLevel>50</RequiredLevel>
       <TypeFlags>Shield</TypeFlags>
-      <Price>60000</Price>
+      <Price>30000</Price>
       <ShopAvailability>Chapter4_KillElmdor</ShopAvailability>
     </Item>
     <Item>
@@ -341,60 +384,60 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>144</Id> <!-- Leather Helm / れさーへるむ / casque de cuir / lederhelm -->
-      <Price>150</Price>
+      <Price>80</Price>
     </Item>
     <Item>
       <Id>145</Id> <!-- Bronze Helm / ふろんすへるむ / casque de bronze / bronzehelm -->
-      <Price>300</Price>
+      <Price>90</Price>
     </Item>
     <Item>
       <Id>146</Id> <!-- Iron Helm / あいあんへるむ / armet de fer / eisenhelm -->
-      <Price>600</Price>
+      <Price>170</Price>
     </Item>
     <Item>
       <Id>147</Id> <!-- Barbut / はるひゅーた / barbute / barbuta -->
-      <Price>900</Price>
+      <Price>330</Price>
     </Item>
     <Item>
       <Id>148</Id> <!-- Mythril Helm / みすりるへるむ / armet de mithril / mithril-helm -->
       <EquipBonusId>0</EquipBonusId>
-      <Price>1200</Price>
+      <Price>330</Price>
     </Item>
     <Item>
       <Id>149</Id> <!-- Golden Helm / こーるとへるむ / casque dor / goldhelm -->
       <EquipBonusId>53</EquipBonusId>
-      <Price>1500</Price>
+      <Price>420</Price>
     </Item>
     <Item>
       <Id>150</Id> <!-- Close Helmet / くろすへるむ / bascinet / kreuzhelm -->
-      <Price>2000</Price>
+      <Price>520</Price>
       <EquipBonusId>76</EquipBonusId>
     </Item>
     <Item>
       <Id>151</Id> <!-- Diamond Helm / たいあへるむ / armet de diamant / diamanthelm -->
       <RequiredLevel>25</RequiredLevel>
       <EquipBonusId>50</EquipBonusId>
-      <Price>5000</Price>
+      <Price>1700</Price>
     </Item>
     <Item>
       <Id>152</Id> <!-- Platinum Helm / ふらちなへるむ / casque de platine / platinhelm -->
-      <Price>4000</Price>
+      <Price>1650</Price>
     </Item>
     <Item>
       <Id>153</Id> <!-- Circlet / さーくれっと / diademe / stirnreif -->
       <EquipBonusId>9</EquipBonusId>
-      <Price>5000</Price>
+      <Price>2100</Price>
     </Item>
     <Item>
       <Id>154</Id> <!-- Crystal Helm / くりすたるへるむ / casque de cristal / kristallhelm -->
       <EquipBonusId>63</EquipBonusId>
-      <Price>7000</Price>
+      <Price>3900</Price>
     </Item>
     <Item>
       <Id>155</Id> <!-- Genji Helm / けんしのかふと / casque genji / genji-helm -->
       <RequiredLevel>50</RequiredLevel>
       <TypeFlags>Headgear</TypeFlags>
-      <Price>20000</Price>
+      <Price>11000</Price>
       <ShopAvailability>Chapter4_KillElmdor</ShopAvailability>
     </Item>
     <Item>
@@ -403,194 +446,194 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>157</Id> <!-- Leather Cap / かわのほうし / chapeau de cuir / lederhut -->
-      <Price>100</Price>
+      <Price>50</Price>
     </Item>
     <Item>
       <Id>158</Id> <!-- Plumed Hat / はねつきほうし / chapeau a plume / federhut -->
       <EquipBonusId>49</EquipBonusId>
-      <Price>200</Price>
+      <Price>60</Price>
     </Item>
     <Item>
       <Id>159</Id> <!-- Red Hood / あかすきん / chaperon rouge / rote kappe -->
       <EquipBonusId>67</EquipBonusId>
-      <Price>400</Price>
+      <Price>110</Price>
     </Item>
     <Item>
       <Id>160</Id> <!-- Headgear / へっときあ / protege tete / kopfschutz -->
       <EquipBonusId>9</EquipBonusId>
-      <Price>600</Price>
+      <Price>220</Price>
     </Item>
     <Item>
       <Id>161</Id> <!-- Wizard's Hat / さんかくほうし / chapeau pointu / spitzhut -->
       <EquipBonusId>1</EquipBonusId>
-      <Price>1000</Price>
+      <Price>280</Price>
     </Item>
     <Item>
       <Id>162</Id> <!-- Green Beret / くりーんへれー / beret vert / grunes barett -->
       <EquipBonusId>11</EquipBonusId>
-      <Price>1500</Price>
+      <Price>420</Price>
     </Item>
     <Item>
       <Id>163</Id> <!-- Headband / ねしりはちまき / bandeau torsade / stirnband -->
       <EquipBonusId>9</EquipBonusId>
-      <Price>2500</Price>
+      <Price>800</Price>
     </Item>
     <Item>
       <Id>164</Id> <!-- Celebrant's Miter / しさいのほうし / coiffe de pretre / mitra -->
       <EquipBonusId>14</EquipBonusId>
-      <Price>3000</Price>
+      <Price>1000</Price>
     </Item>
     <Item>
       <Id>165</Id> <!-- Black Cowl / くろすきん / capuchon noir / schwarze kappe -->
       <EquipBonusId>53</EquipBonusId>
-      <Price>3500</Price>
+      <Price>1350</Price>
     </Item>
     <Item>
       <Id>166</Id> <!-- Gold Hairpin / きんのかみかさり / barrette dor / goldspange -->
       <EquipBonusId>59</EquipBonusId>
-      <Price>6000</Price>
+      <Price>2500</Price>
     </Item>
     <Item>
       <Id>167</Id> <!-- Lambent Hat / せんこうまほう / chapeau vif eclair / lichthut -->
       <EquipBonusId>11</EquipBonusId>
-      <Price>8000</Price>
+      <Price>3900</Price>
     </Item>
     <Item>
       <Id>168</Id> <!-- Thief's Cap / しーふのほうし / chapeau de voleur / diebesmutze -->
       <EquipBonusId>80</EquipBonusId>
-      <Price>12000</Price>
+      <Price>6550</Price>
     </Item>
     <Item>
       <Id>169</Id> <!-- Hairband / かちゅーしゃ / serre tete / haarreif -->
       <EquipBonusId>68</EquipBonusId>
-      <Price>15000</Price>
+      <Price>8200</Price>
       <ShopAvailability>Chapter4_KillElmdor</ShopAvailability>
     </Item>
     <Item>
       <Id>170</Id> <!-- Barrette / はれった / barrette / haarspange -->
       <RequiredLevel>50</RequiredLevel>
-      <Price>15000</Price>
+      <Price>8200</Price>
       <ShopAvailability>Chapter4_KillElmdor</ShopAvailability>
     </Item>
     <Item>
       <Id>171</Id> <!-- Ribbon / りほん / ruban / schleife -->
       <RequiredLevel>50</RequiredLevel>
       <EquipBonusId>69</EquipBonusId>
-      <Price>35000</Price>
+      <Price>19000</Price>
       <ShopAvailability>Chapter4_KillElmdor</ShopAvailability>
     </Item>
     <Item>
       <Id>172</Id> <!-- Leather Armor / かわのよろい / armure de cuir / lederrustung -->
-      <Price>300</Price>
+      <Price>150</Price>
     </Item>
     <Item>
       <Id>173</Id> <!-- Linen Cuirass / りねんきゅらっさ / cuirasse de lin / leinenkurass -->
-      <Price>800</Price>
+      <Price>250</Price>
     </Item>
     <Item>
       <Id>174</Id> <!-- Bronze Armor / ふろんすあーまー / armure de bronze / bronzerustung -->
-      <Price>1200</Price>
+      <Price>340</Price>
     </Item>
     <Item>
       <Id>175</Id> <!-- Chainmail / ちぇいんめいる / cotte de mailles / kettenhemd -->
-      <Price>2000</Price>
+      <Price>430</Price>
     </Item>
     <Item>
       <Id>176</Id> <!-- Mythril Armor / みすりるあーまー / armure de mithril / mithril-rustung -->
       <EquipBonusId>0</EquipBonusId>
-      <Price>3200</Price>
+      <Price>890</Price>
     </Item>
     <Item>
       <Id>177</Id> <!-- Plate Mail / ふれいとめいる / cotte de plates / plattenpanzer -->
-      <Price>4200</Price>
+      <Price>1150</Price>
     </Item>
     <Item>
       <Id>178</Id> <!-- Golden Armor / こーるとあーまー / armure dor / goldrustung -->
       <EquipBonusId>2</EquipBonusId>
-      <Price>7000</Price>
+      <Price>1700</Price>
     </Item>
     <Item>
       <Id>179</Id> <!-- Diamond Armor / たいああーまー / armure de diamant / diamantrustung -->
       <EquipBonusId>82</EquipBonusId>
-      <Price>10000</Price>
+      <Price>3400</Price>
     </Item>
     <Item>
       <Id>180</Id> <!-- Platinum Armor / ふらちなあーまー / armure de platine / platinrustung -->
-      <Price>13000</Price>
+      <Price>5450</Price>
       <EquipBonusId>77</EquipBonusId>
     </Item>
     <Item>
       <Id>181</Id> <!-- Carabineer Mail / きゃらひにえーる / carabiniere / karabinierrustung -->
-      <Price>18000</Price>
+      <Price>7200</Price>
       <EquipBonusId>78</EquipBonusId>
     </Item>
     <Item>
       <Id>182</Id> <!-- Crystal Mail / くりすたるめいる / cotte de cristal / kristallrustung -->
-      <Price>26000</Price>
+      <Price>12500</Price>
       <EquipBonusId>84</EquipBonusId>
     </Item>
     <Item>
       <Id>183</Id> <!-- Genji Armor / けんしのよろい / armure genji / genji-rustung -->
       <RequiredLevel>50</RequiredLevel>
-      <Price>40000</Price>
+      <Price>22000</Price>
       <ShopAvailability>Chapter4_KillElmdor</ShopAvailability>
     </Item>
     <Item>
       <Id>184</Id> <!-- Mirror Mail / りふれくとめいる / cotte reflectrice / reflek-rustung -->
       <EquipBonusId>42</EquipBonusId>
-      <Price>32000</Price>
+      <Price>15500</Price>
     </Item>
     <Item>
       <Id>186</Id> <!-- Clothing / ふく / habit / gewand -->
-      <Price>250</Price>
+      <Price>120</Price>
     </Item>
     <Item>
       <Id>187</Id> <!-- Leather Clothing / かわのふく / habit de cuir / lederhemd -->
-      <Price>500</Price>
+      <Price>150</Price>
     </Item>
     <Item>
       <Id>188</Id> <!-- Leather Plate / れさーふれいと / plastron de cuir / lederpanzer -->
-      <Price>1000</Price>
+      <Price>280</Price>
     </Item>
     <Item>
       <Id>189</Id> <!-- Ringmail / ちぇいんふれいと / plastron de mailles / ringpanzer -->
       <EquipBonusId>57</EquipBonusId>
-      <Price>1500</Price>
+      <Price>320</Price>
     </Item>
     <Item>
       <Id>190</Id> <!-- Mythril Vest / みすりるへすと / veston de mithril / mithril-weste -->
       <EquipBonusId>1</EquipBonusId>
-      <Price>2500</Price>
+      <Price>890</Price>
     </Item>
     <Item>
       <Id>191</Id> <!-- Adamant Vest / あたまんへすと / veston dadamantium / adamant-weste -->
-      <Price>3500</Price>
+      <Price>970</Price>
       <EquipBonusId>58</EquipBonusId>
     </Item>
     <Item>
       <Id>192</Id> <!-- Wizard Clothing / ましゅつしのふく / tunique de sorcier / zaubergewand -->
       <EquipBonusId>1</EquipBonusId>
-      <Price>3500</Price>
+      <Price>980</Price>
     </Item>
     <Item>
       <Id>193</Id> <!-- Brigandine / ふりかんたいん / brigandine / brigantine -->
       <EquipBonusId>52</EquipBonusId>
-      <Price>5000</Price>
+      <Price>1300</Price>
     </Item>
     <Item>
       <Id>194</Id> <!-- Jujitsu Gi / しゅうしゅつとうき / tenue de jujutsu / judoanzug -->
       <EquipBonusId>9</EquipBonusId>
-      <Price>7000</Price>
+      <Price>2350</Price>
     </Item>
     <Item>
       <Id>195</Id> <!-- Power Garb / ちからたすき / sangle de force / energiescharpe -->
       <EquipBonusId>9</EquipBonusId>
-      <Price>11000</Price>
+      <Price>4150</Price>
     </Item>
     <Item>
       <Id>196</Id> <!-- Gaia Gear / たいちのころも / tunique de gaia / gaia-anzug -->
       <EquipBonusId>23</EquipBonusId>
-      <Price>16000</Price>
+      <Price>6400</Price>
     </Item>
     <Item>
       <Id>197</Id> <!-- Ninja Gear / しのひのころも / tenue de shinobi / ninja-anzug -->
@@ -599,46 +642,47 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <Item>
       <Id>198</Id> <!-- Black Garb / くろしょうそく / tenue noire / dunkelanzug -->
       <EquipBonusId>65</EquipBonusId>
-      <Price>20000</Price>
+      <Price>9800</Price>
     </Item>
     <Item>
       <Id>199</Id> <!-- Rubber Suit / らはーこんしゃす / tunique de latex / gummianzug -->
       <EquipBonusId>73</EquipBonusId>
-      <Price>40000</Price>
+      <Price>20000</Price>
     </Item>
     <Item>
       <Id>200</Id> <!-- Hempen Robe / あさのろーふ / robe de lin / hanfrobe -->
       <EquipBonusId>1</EquipBonusId>
-      <Price>2000</Price>
+      <Price>420</Price>
     </Item>
     <Item>
       <Id>201</Id> <!-- Silken Robe / しるくのろーふ / robe de soie / seidenrobe -->
       <EquipBonusId>1</EquipBonusId>
-      <Price>3500</Price>
+      <Price>650</Price>
     </Item>
     <Item>
       <Id>202</Id> <!-- Wizard's Robe / ましゅつしのろーふ / robe denchanteur / zauberumhang -->
       <EquipBonusId>14</EquipBonusId>
-      <Price>6000</Price>
+      <Price>1700</Price>
     </Item>
     <Item>
       <Id>203</Id> <!-- Chameleon Robe / かめれおんろーふ / robe cameleon / mistelrobe -->
       <EquipBonusId>38</EquipBonusId>
-      <Price>8000</Price>
+      <Price>2700</Price>
     </Item>
     <Item>
       <Id>204</Id> <!-- White Robe / しろのろーふ / robe blanche / weisse robe -->
       <EquipBonusId>5</EquipBonusId>
-      <Price>14000</Price>
+      <Price>5300</Price>
     </Item>
     <Item>
       <Id>205</Id> <!-- Black Robe / くろのろーふ / robe noire / schwarze robe -->
       <EquipBonusId>3</EquipBonusId>
-      <Price>20000</Price>
+      <Price>8350</Price>
     </Item>
     <Item>
       <Id>206</Id> <!-- Luminous Robe / ひかりのろーふ / robe de lumiere / lichtrobe -->
       <EquipBonusId>1</EquipBonusId>
+      <Price>14500</Price>
     </Item>
     <Item>
       <Id>207</Id> <!-- Lordly Robe / ろーふおふろーと / robe de monarque / furstenmantel -->
@@ -647,68 +691,80 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <Item>
       <Id>208</Id> <!-- Battle Boots / はとるふーつ / bottes de combat / kampfstiefel -->
       <EquipBonusId>6</EquipBonusId>
+      <Price>310</Price>
     </Item>
     <Item>
       <Id>209</Id> <!-- Spiked Boots / すはいくしゅーす / souliers cloutes / kletterstiefel -->
       <EquipBonusId>13</EquipBonusId>
+      <Price>440</Price>
     </Item>
     <Item>
       <Id>210</Id> <!-- Germinas Boots / けるみなすふーつ / bottes de germinas / germinas-stiefel -->
       <EquipBonusId>7</EquipBonusId>
+      <Price>1700</Price>
     </Item>
     <Item>
       <Id>211</Id> <!-- Rubber Boots / らはーしゅーす / bottes en latex / gummischuhe -->
       <EquipBonusId>56</EquipBonusId>
+      <Price>420</Price>
     </Item>
     <Item>
       <Id>212</Id> <!-- Winged Boots / ふぇさーふーつ / bottes ailees / federstiefel -->
       <TypeFlags>Accessory</TypeFlags>
       <EquipBonusId>74</EquipBonusId>
+      <Price>800</Price>
     </Item>
     <Item>
       <Id>213</Id> <!-- Hermes Shoes / えるめすのくつ / sandales dhermes / hermes-stiefel -->
       <TypeFlags>Accessory</TypeFlags>
       <EquipBonusId>12</EquipBonusId>
+      <Price>2900</Price>
     </Item>
     <Item>
       <Id>214</Id> <!-- Red Shoes / あかいくつ / souliers rouges / rote stiefel -->
       <TypeFlags>Accessory</TypeFlags>
       <EquipBonusId>8</EquipBonusId>
+      <Price>4900</Price>
     </Item>
     <Item>
       <Id>215</Id> <!-- Power Gauntlets / はわーりすと / poignets de force / kraftreif -->
       <EquipBonusId>9</EquipBonusId>
+      <Price>1200</Price>
     </Item>
     <Item>
       <Id>216</Id> <!-- Genji Gloves / けんしのこて / gants genji / genji-handschuhe -->
       <TypeFlags>Accessory</TypeFlags>
       <EquipBonusId>18</EquipBonusId>
-      <Price>60000</Price>
+      <Price>30000</Price>
       <ShopAvailability>Chapter4_KillElmdor</ShopAvailability>
     </Item>
     <Item>
       <Id>217</Id> <!-- Magepower Gloves / まりょくのこて / gants mystiques / magus-handschuh -->
       <EquipBonusId>14</EquipBonusId>
+      <Price>3200</Price>
     </Item>
     <Item>
       <Id>218</Id> <!-- Bracers / ふれいさー / brassards / lederhandschuhe -->
       <RequiredLevel>50</RequiredLevel>
       <EquipBonusId>15</EquipBonusId>
-      <Price>30000</Price>
+      <Price>8350</Price>
     </Item>
     <Item>
       <Id>219</Id> <!-- Reflect Ring / りふれくとりんく / bague reflectrice / spiegelring -->
       <RequiredLevel>30</RequiredLevel>
       <TypeFlags>Accessory</TypeFlags>
       <EquipBonusId>75</EquipBonusId>
+      <Price>3200</Price>
     </Item>
     <Item>
       <Id>220</Id> <!-- Protect Ring / まもりのゆひわ / anneau protecteur / schutzring -->
       <EquipBonusId>62</EquipBonusId>
+      <Price>1400</Price>
     </Item>
     <Item>
       <Id>221</Id> <!-- Magick Ring / まほうのりんく / bague de mage / magiering -->
       <EquipBonusId>60</EquipBonusId>
+      <Price>3800</Price>
     </Item>
     <Item>
       <Id>222</Id> <!-- Cursed Ring / のろいのゆひわ / bague maudite / fluchring -->
@@ -718,34 +774,42 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <Id>223</Id> <!-- Angel Ring / てんしのゆひわ / bague dange / engelsring -->
       <TypeFlags>Accessory</TypeFlags>
       <EquipBonusId>45</EquipBonusId>
+      <Price>8000</Price>
     </Item>
     <Item>
       <Id>224</Id> <!-- Diamond Bracelet / たいあのうてわ / bracelet de diamant / diamant-armreif -->
       <EquipBonusId>10</EquipBonusId>
+      <Price>1300</Price>
     </Item>
     <Item>
       <Id>225</Id> <!-- Jade Armlet / ひすいのうてわ / bracelet de jade / jadereif -->
       <EquipBonusId>64</EquipBonusId>
+      <Price>3400</Price>
     </Item>
     <Item>
       <Id>226</Id> <!-- Japa Mala / ひゃくはちのしゅす / mala / mala -->
       <EquipBonusId>66</EquipBonusId>
+      <Price>5700</Price>
     </Item>
     <Item>
       <Id>227</Id> <!-- Nu Khai Armband / んかいのうてわ / bracelet de nkai / nkai-armreif -->
       <EquipBonusId>51</EquipBonusId>
+      <Price>3200</Price>
     </Item>
     <Item>
       <Id>228</Id> <!-- Guardian Bracelet / まもりのうてわ / bracelet protecteur / schutzreif -->
       <EquipBonusId>55</EquipBonusId>
+      <Price>1700</Price>
     </Item>
     <Item>
       <Id>231</Id> <!-- Mage's Cloak / まとうしのまんと / cape de mage / zaubermantel -->
       <EquipBonusId>1</EquipBonusId>
+      <Price>560</Price>
     </Item>
     <Item>
       <Id>233</Id> <!-- Vampire Cape / とらきゅらまんと / cape de dracula / vampirmantel -->
       <EquipBonusId>67</EquipBonusId>
+      <Price>6250</Price>
     </Item>
     <Item>
       <Id>235</Id> <!-- Invisibility Cloak / きえるまんと / cape invisible / tarnmantel -->
@@ -754,43 +818,49 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <Item>
       <Id>236</Id> <!-- Chantage / しゃんたーしゅ / chantage / chantage -->
       <EquipBonusId>44</EquipBonusId>
+      <Price>20000</Price>
     </Item>
     <Item>
       <Id>237</Id> <!-- Envoûtement / しぇるしぇ / envoutement / envoutement -->
       <EquipBonusId>36</EquipBonusId>
+      <Price>20000</Price>
     </Item>
     <Item>
       <Id>238</Id> <!-- Septième Sens / せってぃえむそん / septieme sens / septieme sens -->
       <EquipBonusId>4</EquipBonusId>
+      <Price>20000</Price>
     </Item>
     <Item>
       <Id>239</Id> <!-- Sortilège / そるてぃれーしゅ / sortilege / sortilege -->
       <EquipBonusId>41</EquipBonusId>
+      <Price>20000</Price>
     </Item>
     <Item>
       <Id>241</Id> <!-- High Potion / はいほーしょん / super potion / supertrank -->
       <RequiredLevel>10</RequiredLevel>
       <ShopAvailability>Chapter2_Start</ShopAvailability>
+      <Price>120</Price>
     </Item>
     <Item>
       <Id>242</Id> <!-- X-Potion / えくすほーしょん / maxi potion / ubertrank -->
       <RequiredLevel>20</RequiredLevel>
+      <Price>400</Price>
     </Item>
     <Item>
       <Id>243</Id> <!-- Ether / えーてる / ether / ather -->
       <RequiredLevel>3</RequiredLevel>
-      <Price>150</Price>
+      <Price>100</Price>
       <ShopAvailability>Chapter1_Start</ShopAvailability>
     </Item>
     <Item>
       <Id>244</Id> <!-- High Ether / はいえーてる / super ether / super-ather -->
       <RequiredLevel>20</RequiredLevel>
-      <Price>400</Price>
+      <Price>300</Price>
     </Item>
     <Item>
       <Id>245</Id> <!-- Elixir / えりくさー / elixir / elixier -->
       <RequiredLevel>40</RequiredLevel>
-      <Price>5000</Price>
+      <Price>2500</Price>
       <ShopAvailability>Chapter4_Start</ShopAvailability>
     </Item>
     <Item>
@@ -820,14 +890,345 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <Item>
       <Id>43</Id>
       <EquipBonusId>82</EquipBonusId>
+      <Price>4150</Price>
     </Item>
     <Item>
       <Id>51</Id>
       <EquipBonusId>79</EquipBonusId>
+      <Price>100</Price>
     </Item>
     <Item>
       <Id>59</Id>
       <EquipBonusId>79</EquipBonusId>
+      <Price>60</Price>
+    </Item>
+    <Item>
+      <Id>2</Id>
+      <Price>150</Price>
+    </Item>
+    <Item>
+      <Id>3</Id>
+      <Price>220</Price>
+    </Item>
+    <Item>
+      <Id>4</Id>
+      <Price>320</Price>
+    </Item>
+    <Item>
+      <Id>5</Id>
+      <Price>1350</Price>
+    </Item>
+    <Item>
+      <Id>6</Id>
+      <Price>1000</Price>
+    </Item>
+    <Item>
+      <Id>7</Id>
+      <Price>1500</Price>
+    </Item>
+    <Item>
+      <Id>8</Id>
+      <Price>2100</Price>
+    </Item>
+    <Item>
+      <Id>11</Id>
+      <Price>960</Price>
+    </Item>
+    <Item>
+      <Id>12</Id>
+      <Price>1700</Price>
+    </Item>
+    <Item>
+      <Id>13</Id>
+      <Price>2650</Price>
+    </Item>
+    <Item>
+      <Id>14</Id>
+      <Price>4150</Price>
+    </Item>
+    <Item>
+      <Id>15</Id>
+      <Price>6400</Price>
+    </Item>
+    <Item>
+      <Id>19</Id>
+      <Price>100</Price>
+    </Item>
+    <Item>
+      <Id>20</Id>
+      <Price>150</Price>
+    </Item>
+    <Item>
+      <Id>21</Id>
+      <Price>250</Price>
+    </Item>
+    <Item>
+      <Id>23</Id>
+      <Price>890</Price>
+    </Item>
+    <Item>
+      <Id>25</Id>
+      <Price>1600</Price>
+    </Item>
+    <Item>
+      <Id>27</Id>
+      <Price>4600</Price>
+    </Item>
+    <Item>
+      <Id>28</Id>
+      <Price>3050</Price>
+    </Item>
+    <Item>
+      <Id>38</Id>
+      <Price>450</Price>
+    </Item>
+    <Item>
+      <Id>39</Id>
+      <Price>840</Price>
+    </Item>
+    <Item>
+      <Id>40</Id>
+      <Price>1300</Price>
+    </Item>
+    <Item>
+      <Id>41</Id>
+      <Price>2250</Price>
+    </Item>
+    <Item>
+      <Id>42</Id>
+      <Price>2700</Price>
+    </Item>
+    <Item>
+      <Id>44</Id>
+      <Price>6000</Price>
+    </Item>
+    <Item>
+      <Id>45</Id>
+      <Price>11000</Price>
+    </Item>
+    <Item>
+      <Id>67</Id>
+      <Price>1300</Price>
+    </Item>
+    <Item>
+      <Id>68</Id>
+      <Price>1350</Price>
+    </Item>
+    <Item>
+      <Id>69</Id>
+      <Price>3750</Price>
+    </Item>
+    <Item>
+      <Id>77</Id>
+      <Price>200</Price>
+    </Item>
+    <Item>
+      <Id>79</Id>
+      <Price>560</Price>
+    </Item>
+    <Item>
+      <Id>80</Id>
+      <Price>1300</Price>
+    </Item>
+    <Item>
+      <Id>81</Id>
+      <Price>3050</Price>
+    </Item>
+    <Item>
+      <Id>83</Id>
+      <Price>220</Price>
+    </Item>
+    <Item>
+      <Id>84</Id>
+      <Price>320</Price>
+    </Item>
+    <Item>
+      <Id>85</Id>
+      <Price>740</Price>
+    </Item>
+    <Item>
+      <Id>86</Id>
+      <Price>840</Price>
+    </Item>
+    <Item>
+      <Id>87</Id>
+      <Price>3050</Price>
+    </Item>
+    <Item>
+      <Id>89</Id>
+      <Price>11000</Price>
+    </Item>
+    <Item>
+      <Id>93</Id>
+      <Price>3800</Price>
+    </Item>
+    <Item>
+      <Id>94</Id>
+      <Price>16500</Price>
+    </Item>
+    <Item>
+      <Id>95</Id>
+      <Price>1350</Price>
+    </Item>
+    <Item>
+      <Id>96</Id>
+      <Price>2050</Price>
+    </Item>
+    <Item>
+      <Id>97</Id>
+      <Price>3800</Price>
+    </Item>
+    <Item>
+      <Id>99</Id>
+      <Price>1350</Price>
+    </Item>
+    <Item>
+      <Id>100</Id>
+      <Price>1700</Price>
+    </Item>
+    <Item>
+      <Id>102</Id>
+      <Price>2650</Price>
+    </Item>
+    <Item>
+      <Id>103</Id>
+      <Price>4900</Price>
+    </Item>
+    <Item>
+      <Id>107</Id>
+      <Price>280</Price>
+    </Item>
+    <Item>
+      <Id>108</Id>
+      <Price>390</Price>
+    </Item>
+    <Item>
+      <Id>109</Id>
+      <Price>770</Price>
+    </Item>
+    <Item>
+      <Id>110</Id>
+      <Price>1350</Price>
+    </Item>
+    <Item>
+      <Id>111</Id>
+      <Price>2850</Price>
+    </Item>
+    <Item>
+      <Id>113</Id>
+      <Price>9800</Price>
+    </Item>
+    <Item>
+      <Id>119</Id>
+      <Price>2350</Price>
+    </Item>
+    <Item>
+      <Id>120</Id>
+      <Price>6250</Price>
+    </Item>
+    <Item>
+      <Id>122</Id>
+      <Price>180</Price>
+    </Item>
+    <Item>
+      <Id>123</Id>
+      <Price>880</Price>
+    </Item>
+    <Item>
+      <Id>124</Id>
+      <Price>2550</Price>
+    </Item>
+    <Item>
+      <Id>125</Id>
+      <Price>340</Price>
+    </Item>
+    <Item>
+      <Id>126</Id>
+      <Price>340</Price>
+    </Item>
+    <Item>
+      <Id>127</Id>
+      <Price>340</Price>
+    </Item>
+    <Item>
+      <Id>128</Id>
+      <Price>200</Price>
+    </Item>
+    <Item>
+      <Id>129</Id>
+      <Price>200</Price>
+    </Item>
+    <Item>
+      <Id>130</Id>
+      <Price>260</Price>
+    </Item>
+    <Item>
+      <Id>131</Id>
+      <Price>590</Price>
+    </Item>
+    <Item>
+      <Id>138</Id>
+      <Price>6400</Price>
+    </Item>
+    <Item>
+      <Id>139</Id>
+      <Price>10500</Price>
+    </Item>
+    <Item>
+      <Id>143</Id>
+      <Price>220</Price>
+    </Item>
+    <Item>
+      <Id>229</Id>
+      <Price>80</Price>
+    </Item>
+    <Item>
+      <Id>230</Id>
+      <Price>300</Price>
+    </Item>
+    <Item>
+      <Id>232</Id>
+      <Price>2700</Price>
+    </Item>
+    <Item>
+      <Id>234</Id>
+      <Price>9800</Price>
+    </Item>
+    <Item>
+      <Id>240</Id>
+      <Price>30</Price>
+    </Item>
+    <Item>
+      <Id>246</Id>
+      <Price>20</Price>
+    </Item>
+    <Item>
+      <Id>247</Id>
+      <Price>20</Price>
+    </Item>
+    <Item>
+      <Id>248</Id>
+      <Price>30</Price>
+    </Item>
+    <Item>
+      <Id>249</Id>
+      <Price>30</Price>
+    </Item>
+    <Item>
+      <Id>250</Id>
+      <Price>60</Price>
+    </Item>
+    <Item>
+      <Id>251</Id>
+      <Price>600</Price>
+    </Item>
+    <Item>
+      <Id>252</Id>
+      <Price>200</Price>
+    </Item>
+    <Item>
+      <Id>253</Id>
+      <Price>150</Price>
     </Item>
   </Entries>
 </ItemTable>

@@ -7,202 +7,202 @@
   <Entries>
     <Item>
       <Id>261</Id> <!-- Moonblade -->
-      <Price>30000</Price>
+      <Price>200</Price>
       <ShopAvailability>Chapter1_Start</ShopAvailability>
     </Item>
     <Item>
       <Id>262</Id> <!-- Onion Sword -->
-      <Price>40000</Price>
+      <Price>200</Price>
       <ShopAvailability>Chapter1_Start</ShopAvailability>
     </Item>
     <Item>
       <Id>263</Id> <!-- Ras Algethi -->
-      <Price>22500</Price>
+      <Price>1700</Price>
       <ShopAvailability>Chapter2_MeetDraclau</ShopAvailability>
     </Item>
     <Item>
       <Id>264</Id> <!-- Fomalhaut -->
-      <Price>22500</Price>
+      <Price>1700</Price>
       <ShopAvailability>Chapter2_MeetDraclau</ShopAvailability>
     </Item>
     <Item>
       <Id>265</Id> <!-- Francisca -->
-      <Price>18000</Price>
+      <Price>650</Price>
       <ShopAvailability>Chapter1_KillMiluda</ShopAvailability>
     </Item>
     <Item>
       <Id>266</Id> <!-- Golden Axe -->
-      <Price>18000</Price>
+      <Price>650</Price>
       <ShopAvailability>Chapter1_KillMiluda</ShopAvailability>
     </Item>
     <Item>
       <Id>267</Id> <!-- Orochi -->
-      <Price>24000</Price>
+      <Price>3200</Price>
       <ShopAvailability>Chapter3_Start</ShopAvailability>
     </Item>
     <Item>
       <Id>268</Id> <!-- Moonsilk Blade -->
-      <Price>24000</Price>
+      <Price>3200</Price>
       <ShopAvailability>Chapter3_Start</ShopAvailability>
     </Item>
     <Item>
       <Id>269</Id> <!-- Nirvana -->
-      <Price>10500</Price>
+      <Price>200</Price>
       <ShopAvailability>Chapter1_Start</ShopAvailability>
     </Item>
     <Item>
       <Id>270</Id> <!-- Dreamwaker -->
-      <Price>10500</Price>
+      <Price>200</Price>
       <ShopAvailability>Chapter1_Start</ShopAvailability>
     </Item>
     <Item>
       <Id>271</Id> <!-- Stardust Rod -->
-      <Price>12000</Price>
+      <Price>200</Price>
       <ShopAvailability>Chapter1_Start</ShopAvailability>
     </Item>
     <Item>
       <Id>272</Id> <!-- Crown Scepter -->
-      <Price>12000</Price>
+      <Price>200</Price>
       <ShopAvailability>Chapter1_Start</ShopAvailability>
     </Item>
     <Item>
       <Id>273</Id> <!-- Vesper -->
-      <Price>13500</Price>
+      <Price>2300</Price>
       <ShopAvailability>Chapter2_SaveAgrias</ShopAvailability>
     </Item>
     <Item>
       <Id>274</Id> <!-- Sagittarius Bow -->
-      <Price>33000</Price>
+      <Price>420</Price>
       <ShopAvailability>Chapter1_SaveElmdor</ShopAvailability>
     </Item>
     <Item>
       <Id>275</Id> <!-- Durandal -->
-      <Price>30000</Price>
+      <Price>200</Price>
       <ShopAvailability>Chapter1_Start</ShopAvailability>
     </Item>
     <Item>
       <Id>276</Id> <!-- Gae Bolg -->
-      <Price>15000</Price>
+      <Price>890</Price>
       <ShopAvailability>Chapter2_Start</ShopAvailability>
     </Item>
     <Item>
       <Id>277</Id> <!-- Gungnir -->
-      <Price>15000</Price>
+      <Price>890</Price>
       <ShopAvailability>Chapter2_Start</ShopAvailability>
     </Item>
     <Item>
       <Id>278</Id> <!-- Chaosbringer -->
-      <Price>30000</Price>
+      <Price>200</Price>
       <ShopAvailability>Chapter1_Start</ShopAvailability>
     </Item>
     <Item>
       <Id>279</Id> <!-- Deathbringer -->
-      <Price>30000</Price>
+      <Price>200</Price>
       <ShopAvailability>Chapter1_Start</ShopAvailability>
     </Item>
     <Item>
       <Id>280</Id> <!-- Arondight -->
-      <Price>30000</Price>
+      <Price>200</Price>
       <ShopAvailability>Chapter1_Start</ShopAvailability>
     </Item>
     <Item>
       <Id>281</Id> <!-- Balmung -->
-      <Price>30000</Price>
+      <Price>200</Price>
       <ShopAvailability>Chapter1_Start</ShopAvailability>
     </Item>
     <Item>
       <Id>282</Id> <!-- Valhalla -->
-      <Price>30000</Price>
+      <Price>200</Price>
       <ShopAvailability>Chapter1_Start</ShopAvailability>
     </Item>
     <Item>
       <Id>288</Id> <!-- Onion Shield -->
-      <Price>65000</Price>
+      <Price>200</Price>
       <ShopAvailability>Chapter1_Start</ShopAvailability>
     </Item>
     <Item>
       <Id>289</Id> <!-- Reverie Shield -->
-      <Price>65000</Price>
+      <Price>200</Price>
       <ShopAvailability>Chapter1_Start</ShopAvailability>
     </Item>
     <Item>
       <Id>292</Id> <!-- Vanguard Helm -->
-      <Price>30000</Price>
+      <Price>200</Price>
       <ShopAvailability>Chapter1_Start</ShopAvailability>
     </Item>
     <Item>
       <Id>293</Id> <!-- Onion Helm -->
-      <Price>40000</Price>
+      <Price>200</Price>
       <ShopAvailability>Chapter1_Start</ShopAvailability>
     </Item>
     <Item>
       <Id>294</Id> <!-- Acacia Hat -->
-      <Price>18000</Price>
+      <Price>200</Price>
       <ShopAvailability>Chapter1_Start</ShopAvailability>
     </Item>
     <Item>
       <Id>295</Id> <!-- Brass Coronet -->
-      <Price>18000</Price>
+      <Price>200</Price>
       <ShopAvailability>Chapter1_Start</ShopAvailability>
     </Item>
     <Item>
       <Id>300</Id> <!-- Grand Armor -->
-      <Price>60000</Price>
+      <Price>200</Price>
       <ShopAvailability>Chapter1_Start</ShopAvailability>
     </Item>
     <Item>
       <Id>301</Id> <!-- Onion Armor -->
-      <Price>65000</Price>
+      <Price>200</Price>
       <ShopAvailability>Chapter1_Start</ShopAvailability>
     </Item>
     <Item>
       <Id>302</Id> <!-- Minerva Bustier -->
-      <Price>30000</Price>
+      <Price>200</Price>
       <ShopAvailability>Chapter1_Start</ShopAvailability>
     </Item>
     <Item>
       <Id>303</Id> <!-- Mirage Vest -->
-      <Price>30000</Price>
+      <Price>200</Price>
       <ShopAvailability>Chapter1_Start</ShopAvailability>
     </Item>
     <Item>
       <Id>304</Id> <!-- Brave Suit -->
-      <Price>30000</Price>
+      <Price>200</Price>
       <ShopAvailability>Chapter1_Start</ShopAvailability>
     </Item>
     <Item>
       <Id>305</Id> <!-- Sage's Robe -->
-      <Price>45000</Price>
+      <Price>420</Price>
       <ShopAvailability>Chapter1_SaveElmdor</ShopAvailability>
     </Item>
     <Item>
       <Id>308</Id> <!-- Gaius Caligae -->
-      <Price>15000</Price>
+      <Price>310</Price>
       <ShopAvailability>Chapter1_EnterIgros</ShopAvailability>
     </Item>
     <Item>
       <Id>309</Id> <!-- Brigand's Gloves -->
-      <Price>65000</Price>
+      <Price>1200</Price>
       <ShopAvailability>Chapter2_SaveOvelia</ShopAvailability>
     </Item>
     <Item>
       <Id>310</Id> <!-- Onion Gloves -->
-      <Price>65000</Price>
+      <Price>1200</Price>
       <ShopAvailability>Chapter2_SaveOvelia</ShopAvailability>
     </Item>
     <Item>
       <Id>311</Id> <!-- Empyreal Armband -->
-      <Price>22500</Price>
+      <Price>1700</Price>
       <ShopAvailability>Chapter2_MeetDraclau</ShopAvailability>
     </Item>
     <Item>
       <Id>312</Id> <!-- Tynar Rouge -->
-      <Price>30000</Price>
+      <Price>200</Price>
       <ShopAvailability>Chapter1_Start</ShopAvailability>
     </Item>
     <Item>
       <Id>313</Id> <!-- Sage's Ring -->
-      <Price>30000</Price>
+      <Price>200</Price>
       <ShopAvailability>Chapter1_Start</ShopAvailability>
     </Item>
   </Entries>

@@ -1,0 +1,27 @@
+# Decisions for review (overnight 2026-12-24)
+
+Each entry: the question, what I chose, why. Everything here can be changed with a table edit or a constant.
+
+## 1. Currency (2.21.0, tools/apply_2_21.py, balance/prices_2_21.md)
+1. **Price curve.** Target tier price 100 at Lv1 rising to 15,000 at Lv48 (×150 over the game, smooth).
+   - Party kit (5 units, newest piece per slot): Ch1 4,600 (was 20,700), Ch2 18,900 (63,100), Ch3 77,000 (193,000),
+     Ch4 194,000 (391,000).
+   - Why: "bring prices down and start low"; the curve keeps a clear step per chapter (progression) and every item
+     keeps its place inside its tier, so premiums from the 2.17 squash stay.
+2. **Per-item spread inside a tier** is kept but limited to 0.4×-2× the tier price. This is what trims Genji
+   Shield/Gloves (60,000 → 30,000) and the bags (Proudhide 6,050, Hardscale 19,500).
+3. **Price lever** (proposal 2): early weapons that hit like their line's top piece cost at least 35% of it, but at
+   most 3× their own tier price. 10 items (Coral Sword 1,850, Javelin 1,350, Spear 1,700, Platinum Dagger 1,350...).
+4. **Mythril Sword** now costs the same as Iron Sword (250): it's the weaker-but-MA+1 sword.
+5. **Rare items** (not sold): 0.55× their old price, at most 20,000 (sell for at most 10,000). Masamune and Chantage
+   20,000.
+6. **Guild fee:** kept as is (vanilla 1,000 + gear + 100 per level). Cheaper gear already lowers the gear part.
+   With Ch1 kits at ~900 per unit, a 1,000+ recruit is a real choice; late recruits (~5,000) are about one Ch4 piece.
+   Open: a steeper late scale (10 × level²) if late gil piles up.
+7. **Price limit:** the price field is 16-bit (max 65,535); the highest price is now 30,000.
+
+## 6. Consumables (in the same pass)
+- Potion 30, Hi-Potion 120, X-Potion 400, Ether 100, Hi-Ether 300, Elixir 2,500, Antidote/Eye Drops 20,
+  Echo Herbs/Maiden's Kiss 30, Gold Needle 60, Holy Water 600, Remedy 200, Phoenix Down 150.
+- Why: about 40-60% of vanilla, so a Potion is ~1/3 of a Ch1 weapon and a Phoenix Down about half a Ch1 armor piece:
+  affordable, but a stack of 10 still costs a gear piece of the same chapter. Elixir stays the expensive choice.

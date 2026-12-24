@@ -1,0 +1,2415 @@
+{
+ "0": {
+  "name": "Nothing Equipped",
+  "price": 0,
+  "shop": "Blank",
+  "cat": "None",
+  "wotl": false
+ },
+ "1": {
+  "name": "Dagger (no equip bonus",
+  "price": 100,
+  "shop": "Chapter1_Start",
+  "cat": "Knife",
+  "wotl": false
+ },
+ "2": {
+  "name": "Mythril Knife",
+  "price": 500,
+  "shop": "Chapter1_EnterIgros",
+  "cat": "Knife",
+  "wotl": false
+ },
+ "3": {
+  "name": "Blind Knife",
+  "price": 800,
+  "shop": "Chapter1_SaveElmdor",
+  "cat": "Knife",
+  "wotl": false
+ },
+ "4": {
+  "name": "Mage Masher",
+  "price": 1500,
+  "shop": "Chapter1_KillMiluda",
+  "cat": "Knife",
+  "wotl": false
+ },
+ "5": {
+  "name": "Platinum Dagger",
+  "price": 1800,
+  "shop": "Chapter2_SaveOvelia",
+  "cat": "Knife",
+  "wotl": false
+ },
+ "6": {
+  "name": "Main Gauche",
+  "price": 3000,
+  "shop": "Chapter3_Zalmo",
+  "cat": "Knife",
+  "wotl": false
+ },
+ "7": {
+  "name": "Orichalcum Dirk",
+  "price": 4000,
+  "shop": "Chapter3_MeetVelius",
+  "cat": "Knife",
+  "wotl": false
+ },
+ "8": {
+  "name": "Assassin's Dagger",
+  "price": 5000,
+  "shop": "Chapter3_SaveRafa",
+  "cat": "Knife",
+  "wotl": false
+ },
+ "9": {
+  "name": "Air Knife",
+  "price": 8000,
+  "shop": "Chapter4_Bethla",
+  "cat": "Knife",
+  "wotl": false
+ },
+ "10": {
+  "name": "Zwill Straightblade",
+  "price": 12000,
+  "shop": "Unknown20",
+  "cat": "Knife",
+  "wotl": false
+ },
+ "11": {
+  "name": "Ninja Blade",
+  "price": 3000,
+  "shop": "Chapter3_Start",
+  "cat": "NinjaBlade",
+  "wotl": false
+ },
+ "12": {
+  "name": "Kunai",
+  "price": 5000,
+  "shop": "Chapter3_Zalmo",
+  "cat": "NinjaBlade",
+  "wotl": false
+ },
+ "13": {
+  "name": "Kodachi",
+  "price": 7000,
+  "shop": "Chapter3_MeetVelius",
+  "cat": "NinjaBlade",
+  "wotl": false
+ },
+ "14": {
+  "name": "Ninja Longblade",
+  "price": 10000,
+  "shop": "Chapter3_SaveRafa",
+  "cat": "NinjaBlade",
+  "wotl": false
+ },
+ "15": {
+  "name": "Spellbinder",
+  "price": 16000,
+  "shop": "Chapter4_Start",
+  "cat": "NinjaBlade",
+  "wotl": false
+ },
+ "16": {
+  "name": "Sasuke's Blade",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "NinjaBlade",
+  "wotl": false
+ },
+ "17": {
+  "name": "Iga Blade",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "NinjaBlade",
+  "wotl": false
+ },
+ "18": {
+  "name": "Koga Blade",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "NinjaBlade",
+  "wotl": false
+ },
+ "19": {
+  "name": "Broadsword",
+  "price": 200,
+  "shop": "Chapter1_Start",
+  "cat": "Sword",
+  "wotl": false
+ },
+ "20": {
+  "name": "Longsword",
+  "price": 500,
+  "shop": "Chapter1_EnterIgros",
+  "cat": "Sword",
+  "wotl": false
+ },
+ "21": {
+  "name": "Iron Sword",
+  "price": 900,
+  "shop": "Chapter1_SaveElmdor",
+  "cat": "Sword",
+  "wotl": false
+ },
+ "22": {
+  "name": "Mythril Sword",
+  "price": 1600,
+  "shop": "Chapter1_KillMiluda",
+  "cat": "Sword",
+  "wotl": false
+ },
+ "23": {
+  "name": "Blood Sword",
+  "price": 2500,
+  "shop": "Chapter2_Start",
+  "cat": "Sword",
+  "wotl": false
+ },
+ "24": {
+  "name": "Coral Sword",
+  "price": 3300,
+  "shop": "Chapter2_SaveOvelia",
+  "cat": "Sword",
+  "wotl": false
+ },
+ "25": {
+  "name": "Ancient Sword",
+  "price": 5000,
+  "shop": "Chapter3_Start",
+  "cat": "Sword",
+  "wotl": false
+ },
+ "26": {
+  "name": "Sleep Blade",
+  "price": 5000,
+  "shop": "Chapter3_Zalmo",
+  "cat": "Sword",
+  "wotl": false
+ },
+ "27": {
+  "name": "Platinum Sword",
+  "price": 11000,
+  "shop": "Chapter3_SaveRafa",
+  "cat": "Sword",
+  "wotl": false
+ },
+ "28": {
+  "name": "Diamond Sword",
+  "price": 8000,
+  "shop": "Chapter3_MeetVelius",
+  "cat": "Sword",
+  "wotl": false
+ },
+ "29": {
+  "name": "Icebrand",
+  "price": 14000,
+  "shop": "Chapter4_Start",
+  "cat": "Sword",
+  "wotl": false
+ },
+ "30": {
+  "name": "Runeblade",
+  "price": 20000,
+  "shop": "Chapter4_Bethla",
+  "cat": "Sword",
+  "wotl": false
+ },
+ "31": {
+  "name": "Nagnarok",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Sword",
+  "wotl": false
+ },
+ "32": {
+  "name": "Materia Blade",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Sword",
+  "wotl": false
+ },
+ "33": {
+  "name": "Defender",
+  "price": 40000,
+  "shop": "Unknown20",
+  "cat": "KnightSword",
+  "wotl": false
+ },
+ "34": {
+  "name": "Save the Queen",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "KnightSword",
+  "wotl": false
+ },
+ "35": {
+  "name": "Excalibur",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "KnightSword",
+  "wotl": false
+ },
+ "36": {
+  "name": "Ragnarok",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "KnightSword",
+  "wotl": false
+ },
+ "37": {
+  "name": "Chaos Blade",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "KnightSword",
+  "wotl": false
+ },
+ "38": {
+  "name": "Ashura",
+  "price": 1600,
+  "shop": "Chapter2_MeetDraclau",
+  "cat": "Katana",
+  "wotl": false
+ },
+ "39": {
+  "name": "Kotetsu",
+  "price": 3000,
+  "shop": "Chapter2_MeetDraclau",
+  "cat": "Katana",
+  "wotl": false
+ },
+ "40": {
+  "name": "Bizen Osafune",
+  "price": 5000,
+  "shop": "Chapter2_SaveAgrias",
+  "cat": "Katana",
+  "wotl": false
+ },
+ "41": {
+  "name": "Murasame",
+  "price": 7000,
+  "shop": "Chapter3_Start",
+  "cat": "Katana",
+  "wotl": false
+ },
+ "42": {
+  "name": "Ame-no-Murakumo",
+  "price": 8000,
+  "shop": "Chapter3_Zalmo",
+  "cat": "Katana",
+  "wotl": false
+ },
+ "43": {
+  "name": "Kiyomori",
+  "price": 10000,
+  "shop": "Chapter3_SaveRafa",
+  "cat": "Katana",
+  "wotl": false
+ },
+ "44": {
+  "name": "Muramasa",
+  "price": 15000,
+  "shop": "Chapter4_Start",
+  "cat": "Katana",
+  "wotl": false
+ },
+ "45": {
+  "name": "Kiku-ichimonji",
+  "price": 22000,
+  "shop": "Chapter4_Bethla",
+  "cat": "Katana",
+  "wotl": false
+ },
+ "46": {
+  "name": "Masamune",
+  "price": 40000,
+  "shop": "Unknown20",
+  "cat": "Katana",
+  "wotl": false
+ },
+ "47": {
+  "name": "Chirijiraden",
+  "price": 40000,
+  "shop": "Unknown20",
+  "cat": "Katana",
+  "wotl": false
+ },
+ "48": {
+  "name": "Battle Axe",
+  "price": 1500,
+  "shop": "Chapter1_KillMiluda",
+  "cat": "Axe",
+  "wotl": false
+ },
+ "49": {
+  "name": "Giant's Axe",
+  "price": 4000,
+  "shop": "Chapter2_MeetDraclau",
+  "cat": "Axe",
+  "wotl": false
+ },
+ "50": {
+  "name": "Slasher",
+  "price": 12000,
+  "shop": "Chapter3_Zalmo",
+  "cat": "Axe",
+  "wotl": false
+ },
+ "51": {
+  "name": "Rod",
+  "price": 200,
+  "shop": "Chapter1_Start",
+  "cat": "Rod",
+  "wotl": false
+ },
+ "52": {
+  "name": "Thunder Rod",
+  "price": 400,
+  "shop": "Chapter1_SaveElmdor",
+  "cat": "Rod",
+  "wotl": false
+ },
+ "53": {
+  "name": "Flame Rod",
+  "price": 400,
+  "shop": "Chapter1_SaveElmdor",
+  "cat": "Rod",
+  "wotl": false
+ },
+ "54": {
+  "name": "Ice Rod",
+  "price": 400,
+  "shop": "Chapter1_SaveElmdor",
+  "cat": "Rod",
+  "wotl": false
+ },
+ "55": {
+  "name": "Poison Rod",
+  "price": 500,
+  "shop": "Chapter2_SaveOvelia",
+  "cat": "Rod",
+  "wotl": false
+ },
+ "56": {
+  "name": "Wizard's Rod",
+  "price": 8000,
+  "shop": "Chapter3_MeetVelius",
+  "cat": "Rod",
+  "wotl": false
+ },
+ "57": {
+  "name": "Dragon Rod",
+  "price": 12000,
+  "shop": "Unknown20",
+  "cat": "Rod",
+  "wotl": false
+ },
+ "58": {
+  "name": "Rod of Faith",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Rod",
+  "wotl": false
+ },
+ "59": {
+  "name": "Oak Staff",
+  "price": 120,
+  "shop": "Chapter1_Start",
+  "cat": "Staff",
+  "wotl": false
+ },
+ "60": {
+  "name": "White Staff",
+  "price": 800,
+  "shop": "Chapter1_SaveElmdor",
+  "cat": "Staff",
+  "wotl": false
+ },
+ "61": {
+  "name": "Healing Staff",
+  "price": 4000,
+  "shop": "Chapter1_KillMiluda",
+  "cat": "Staff",
+  "wotl": false
+ },
+ "62": {
+  "name": "Serpent Staff",
+  "price": 2200,
+  "shop": "Chapter2_SaveOvelia",
+  "cat": "Staff",
+  "wotl": false
+ },
+ "63": {
+  "name": "Mage's Staff",
+  "price": 4000,
+  "shop": "Chapter2_SaveAgrias",
+  "cat": "Staff",
+  "wotl": false
+ },
+ "64": {
+  "name": "Golden Staff",
+  "price": 7000,
+  "shop": "Chapter3_MeetVelius",
+  "cat": "Staff",
+  "wotl": false
+ },
+ "65": {
+  "name": "Zeus Mace",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Staff",
+  "wotl": false
+ },
+ "66": {
+  "name": "Staff of the Magi",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Staff",
+  "wotl": false
+ },
+ "67": {
+  "name": "Iron Flail",
+  "price": 1200,
+  "shop": "Chapter2_SaveAgrias",
+  "cat": "Flail",
+  "wotl": false
+ },
+ "68": {
+  "name": "Flail of Flame",
+  "price": 4000,
+  "shop": "Chapter3_Zalmo",
+  "cat": "Flail",
+  "wotl": false
+ },
+ "69": {
+  "name": "Morning Star",
+  "price": 9000,
+  "shop": "Chapter3_SaveRafa",
+  "cat": "Flail",
+  "wotl": false
+ },
+ "70": {
+  "name": "Scorpion Tail",
+  "price": 40000,
+  "shop": "Unknown20",
+  "cat": "Flail",
+  "wotl": false
+ },
+ "71": {
+  "name": "Romandan Pistol",
+  "price": 5000,
+  "shop": "Chapter2_MeetDraclau",
+  "cat": "Gun",
+  "wotl": false
+ },
+ "72": {
+  "name": "Mythril Gun",
+  "price": 15000,
+  "shop": "Chapter3_Zalmo",
+  "cat": "Gun",
+  "wotl": false
+ },
+ "73": {
+  "name": "Stoneshooter",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Gun",
+  "wotl": false
+ },
+ "74": {
+  "name": "Glacial Gun",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Gun",
+  "wotl": false
+ },
+ "75": {
+  "name": "Blaze Gun",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Gun",
+  "wotl": false
+ },
+ "76": {
+  "name": "Blaster",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Gun",
+  "wotl": false
+ },
+ "77": {
+  "name": "Bowgun",
+  "price": 400,
+  "shop": "Chapter1_Start",
+  "cat": "Crossbow",
+  "wotl": false
+ },
+ "78": {
+  "name": "Knightslayer",
+  "price": 1500,
+  "shop": "Chapter1_KillMiluda",
+  "cat": "Crossbow",
+  "wotl": false
+ },
+ "79": {
+  "name": "Crossbow",
+  "price": 2000,
+  "shop": "Chapter2_MeetDraclau",
+  "cat": "Crossbow",
+  "wotl": false
+ },
+ "80": {
+  "name": "Poison Crossbow",
+  "price": 4000,
+  "shop": "Chapter3_Start",
+  "cat": "Crossbow",
+  "wotl": false
+ },
+ "81": {
+  "name": "Hunting Crossbow",
+  "price": 8000,
+  "shop": "Chapter3_MeetVelius",
+  "cat": "Crossbow",
+  "wotl": false
+ },
+ "82": {
+  "name": "Gastrophetes",
+  "price": 20000,
+  "shop": "Chapter4_Bethla",
+  "cat": "Crossbow",
+  "wotl": false
+ },
+ "83": {
+  "name": "Longbow",
+  "price": 800,
+  "shop": "Chapter1_SaveElmdor",
+  "cat": "Bow",
+  "wotl": false
+ },
+ "84": {
+  "name": "Silver Bow",
+  "price": 1500,
+  "shop": "Chapter1_KillMiluda",
+  "cat": "Bow",
+  "wotl": false
+ },
+ "85": {
+  "name": "Ice Bow",
+  "price": 2000,
+  "shop": "Chapter2_Start",
+  "cat": "Bow",
+  "wotl": false
+ },
+ "86": {
+  "name": "Lightning Bow",
+  "price": 3000,
+  "shop": "Chapter2_MeetDraclau",
+  "cat": "Bow",
+  "wotl": false
+ },
+ "87": {
+  "name": "Windslash Bow",
+  "price": 8000,
+  "shop": "Chapter3_MeetVelius",
+  "cat": "Bow",
+  "wotl": false
+ },
+ "88": {
+  "name": "Mythril Bow",
+  "price": 5000,
+  "shop": "Chapter3_Start",
+  "cat": "Bow",
+  "wotl": false
+ },
+ "89": {
+  "name": "Artemis Bow",
+  "price": 22000,
+  "shop": "Chapter4_Bethla",
+  "cat": "Bow",
+  "wotl": false
+ },
+ "90": {
+  "name": "Yoichi Bow",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Bow",
+  "wotl": false
+ },
+ "91": {
+  "name": "Perseus Bow",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Bow",
+  "wotl": false
+ },
+ "92": {
+  "name": "Lamia's Harp",
+  "price": 5000,
+  "shop": "Chapter2_MeetDraclau",
+  "cat": "Instrument",
+  "wotl": false
+ },
+ "93": {
+  "name": "Bloodstring Harp",
+  "price": 10000,
+  "shop": "Chapter3_MeetVelius",
+  "cat": "Instrument",
+  "wotl": false
+ },
+ "94": {
+  "name": "Faerie Harp",
+  "price": 30000,
+  "shop": "Unknown20",
+  "cat": "Instrument",
+  "wotl": false
+ },
+ "95": {
+  "name": "Battle Folio",
+  "price": 3000,
+  "shop": "Chapter2_MeetDraclau",
+  "cat": "Book",
+  "wotl": false
+ },
+ "96": {
+  "name": "Bestiary",
+  "price": 6000,
+  "shop": "Chapter3_Zalmo",
+  "cat": "Book",
+  "wotl": false
+ },
+ "97": {
+  "name": "Papyrus Codex",
+  "price": 10000,
+  "shop": "Chapter3_MeetVelius",
+  "cat": "Book",
+  "wotl": false
+ },
+ "98": {
+  "name": "Omnilex",
+  "price": 30000,
+  "shop": "Unknown20",
+  "cat": "Book",
+  "wotl": false
+ },
+ "99": {
+  "name": "Javelin",
+  "price": 1000,
+  "shop": "Chapter2_Start",
+  "cat": "Polearm",
+  "wotl": false
+ },
+ "100": {
+  "name": "Spear",
+  "price": 2000,
+  "shop": "Chapter2_MeetDraclau",
+  "cat": "Polearm",
+  "wotl": false
+ },
+ "101": {
+  "name": "Mythril Spear",
+  "price": 4500,
+  "shop": "Chapter3_Start",
+  "cat": "Polearm",
+  "wotl": false
+ },
+ "102": {
+  "name": "Partisan",
+  "price": 7000,
+  "shop": "Chapter3_MeetVelius",
+  "cat": "Polearm",
+  "wotl": false
+ },
+ "103": {
+  "name": "Obelisk",
+  "price": 10000,
+  "shop": "Chapter4_Bethla",
+  "cat": "Polearm",
+  "wotl": false
+ },
+ "104": {
+  "name": "Holy Lance",
+  "price": 36000,
+  "shop": "Unknown20",
+  "cat": "Polearm",
+  "wotl": false
+ },
+ "105": {
+  "name": "Dragon Whisker",
+  "price": 44000,
+  "shop": "Unknown20",
+  "cat": "Polearm",
+  "wotl": false
+ },
+ "106": {
+  "name": "Javelin",
+  "price": 1000,
+  "shop": "Unknown20",
+  "cat": "Polearm",
+  "wotl": false
+ },
+ "107": {
+  "name": "Cypress Pole",
+  "price": 1000,
+  "shop": "Chapter2_SaveOvelia",
+  "cat": "Pole",
+  "wotl": false
+ },
+ "108": {
+  "name": "Battle Bamboo",
+  "price": 1400,
+  "shop": "Chapter2_MeetDraclau",
+  "cat": "Pole",
+  "wotl": false
+ },
+ "109": {
+  "name": "Musk Pole",
+  "price": 2400,
+  "shop": "Chapter3_Start",
+  "cat": "Pole",
+  "wotl": false
+ },
+ "110": {
+  "name": "Iron Fan",
+  "price": 4000,
+  "shop": "Chapter3_Zalmo",
+  "cat": "Pole",
+  "wotl": false
+ },
+ "111": {
+  "name": "Gokuu's Pole",
+  "price": 7500,
+  "shop": "Chapter3_MeetVelius",
+  "cat": "Pole",
+  "wotl": false
+ },
+ "112": {
+  "name": "Ivory Pole",
+  "price": 10000,
+  "shop": "Unknown20",
+  "cat": "Pole",
+  "wotl": false
+ },
+ "113": {
+  "name": "Eight-fluted Pole",
+  "price": 20000,
+  "shop": "Chapter4_Bethla",
+  "cat": "Pole",
+  "wotl": false
+ },
+ "114": {
+  "name": "Whale Whisker",
+  "price": 37000,
+  "shop": "Unknown20",
+  "cat": "Pole",
+  "wotl": false
+ },
+ "115": {
+  "name": "Catskin Bag",
+  "price": 10000,
+  "shop": "Chapter3_Start",
+  "cat": "Bag",
+  "wotl": false
+ },
+ "116": {
+  "name": "Fallingstar Bag",
+  "price": 20000,
+  "shop": "Unknown20",
+  "cat": "Bag",
+  "wotl": false
+ },
+ "117": {
+  "name": "Proudhide Bag",
+  "price": 30000,
+  "shop": "Chapter3_MeetVelius",
+  "cat": "Bag",
+  "wotl": false
+ },
+ "118": {
+  "name": "Hardscale Bag",
+  "price": 40000,
+  "shop": "Chapter4_Bethla",
+  "cat": "Bag",
+  "wotl": false
+ },
+ "119": {
+  "name": "Damask Cloth",
+  "price": 7000,
+  "shop": "Chapter3_Zalmo",
+  "cat": "Cloth",
+  "wotl": false
+ },
+ "120": {
+  "name": "Cashmere",
+  "price": 15000,
+  "shop": "Chapter3_SaveRafa",
+  "cat": "Cloth",
+  "wotl": false
+ },
+ "121": {
+  "name": "Wyrmweave Silk",
+  "price": 40000,
+  "shop": "Unknown20",
+  "cat": "Cloth",
+  "wotl": false
+ },
+ "122": {
+  "name": "Shuriken",
+  "price": 50,
+  "shop": "Chapter2_Start",
+  "cat": "Throwing",
+  "wotl": false
+ },
+ "123": {
+  "name": "Fuma Shuriken",
+  "price": 300,
+  "shop": "Chapter3_Zalmo",
+  "cat": "Throwing",
+  "wotl": false
+ },
+ "124": {
+  "name": "Yagyu Darkrood",
+  "price": 1000,
+  "shop": "Chapter4_Start",
+  "cat": "Throwing",
+  "wotl": false
+ },
+ "125": {
+  "name": "Flameburst Bomb",
+  "price": 250,
+  "shop": "Chapter2_MeetDraclau",
+  "cat": "Bomb",
+  "wotl": false
+ },
+ "126": {
+  "name": "Snowmelt Bomb",
+  "price": 250,
+  "shop": "Chapter2_MeetDraclau",
+  "cat": "Bomb",
+  "wotl": false
+ },
+ "127": {
+  "name": "Spark Bomb",
+  "price": 250,
+  "shop": "Chapter2_MeetDraclau",
+  "cat": "Bomb",
+  "wotl": false
+ },
+ "128": {
+  "name": "Escutcheon",
+  "price": 400,
+  "shop": "Chapter1_Start",
+  "cat": "Shield",
+  "wotl": false
+ },
+ "129": {
+  "name": "Buckler",
+  "price": 700,
+  "shop": "Chapter1_SaveElmdor",
+  "cat": "Shield",
+  "wotl": false
+ },
+ "130": {
+  "name": "Bronze Shield",
+  "price": 1200,
+  "shop": "Chapter1_KillMiluda",
+  "cat": "Shield",
+  "wotl": false
+ },
+ "131": {
+  "name": "Round Shield",
+  "price": 1600,
+  "shop": "Chapter2_Start",
+  "cat": "Shield",
+  "wotl": false
+ },
+ "132": {
+  "name": "Mythril Shield",
+  "price": 2500,
+  "shop": "Chapter2_SaveOvelia",
+  "cat": "Shield",
+  "wotl": false
+ },
+ "133": {
+  "name": "Golden Shield",
+  "price": 3500,
+  "shop": "Chapter2_MeetDraclau",
+  "cat": "Shield",
+  "wotl": false
+ },
+ "134": {
+  "name": "Ice Shield",
+  "price": 6000,
+  "shop": "Chapter3_Start",
+  "cat": "Shield",
+  "wotl": false
+ },
+ "135": {
+  "name": "Flame Shield",
+  "price": 6000,
+  "shop": "Chapter3_Start",
+  "cat": "Shield",
+  "wotl": false
+ },
+ "136": {
+  "name": "Aegis Shield",
+  "price": 10000,
+  "shop": "Chapter3_Zalmo",
+  "cat": "Shield",
+  "wotl": false
+ },
+ "137": {
+  "name": "Diamond Shield",
+  "price": 12000,
+  "shop": "Chapter3_MeetVelius",
+  "cat": "Shield",
+  "wotl": false
+ },
+ "138": {
+  "name": "Platinum Shield",
+  "price": 16000,
+  "shop": "Chapter4_Start",
+  "cat": "Shield",
+  "wotl": false
+ },
+ "139": {
+  "name": "Crystal Shield",
+  "price": 21000,
+  "shop": "Chapter4_Bethla",
+  "cat": "Shield",
+  "wotl": false
+ },
+ "140": {
+  "name": "Genji Shield",
+  "price": 60000,
+  "shop": "Chapter4_KillElmdor",
+  "cat": "Shield",
+  "wotl": false
+ },
+ "141": {
+  "name": "Kaiser Shield",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Shield",
+  "wotl": false
+ },
+ "142": {
+  "name": "Venetian Shield",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Shield",
+  "wotl": false
+ },
+ "143": {
+  "name": "Escutcheon",
+  "price": 400,
+  "shop": "Unknown20",
+  "cat": "Shield",
+  "wotl": false
+ },
+ "144": {
+  "name": "Leather Helm",
+  "price": 150,
+  "shop": "Chapter1_Start",
+  "cat": "Helmet",
+  "wotl": false
+ },
+ "145": {
+  "name": "Bronze Helm",
+  "price": 300,
+  "shop": "Chapter1_EnterIgros",
+  "cat": "Helmet",
+  "wotl": false
+ },
+ "146": {
+  "name": "Iron Helm",
+  "price": 600,
+  "shop": "Chapter1_SaveElmdor",
+  "cat": "Helmet",
+  "wotl": false
+ },
+ "147": {
+  "name": "Barbut",
+  "price": 900,
+  "shop": "Chapter2_Start",
+  "cat": "Helmet",
+  "wotl": false
+ },
+ "148": {
+  "name": "Mythril Helm",
+  "price": 1200,
+  "shop": "Chapter2_SaveOvelia",
+  "cat": "Helmet",
+  "wotl": false
+ },
+ "149": {
+  "name": "Golden Helm",
+  "price": 1500,
+  "shop": "Chapter2_MeetDraclau",
+  "cat": "Helmet",
+  "wotl": false
+ },
+ "150": {
+  "name": "Close Helmet",
+  "price": 2000,
+  "shop": "Chapter2_SaveAgrias",
+  "cat": "Helmet",
+  "wotl": false
+ },
+ "151": {
+  "name": "Diamond Helm",
+  "price": 5000,
+  "shop": "Chapter3_Zalmo",
+  "cat": "Helmet",
+  "wotl": false
+ },
+ "152": {
+  "name": "Platinum Helm",
+  "price": 4000,
+  "shop": "Chapter3_SaveRafa",
+  "cat": "Helmet",
+  "wotl": false
+ },
+ "153": {
+  "name": "Circlet",
+  "price": 5000,
+  "shop": "Chapter3_SaveRafa",
+  "cat": "Helmet",
+  "wotl": false
+ },
+ "154": {
+  "name": "Crystal Helm",
+  "price": 7000,
+  "shop": "Chapter4_Bethla",
+  "cat": "Helmet",
+  "wotl": false
+ },
+ "155": {
+  "name": "Genji Helm",
+  "price": 20000,
+  "shop": "Chapter4_KillElmdor",
+  "cat": "Helmet",
+  "wotl": false
+ },
+ "156": {
+  "name": "Grand Helm",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Helmet",
+  "wotl": false
+ },
+ "157": {
+  "name": "Leather Cap",
+  "price": 100,
+  "shop": "Chapter1_Start",
+  "cat": "Hat",
+  "wotl": false
+ },
+ "158": {
+  "name": "Plumed Hat",
+  "price": 200,
+  "shop": "Chapter1_EnterIgros",
+  "cat": "Hat",
+  "wotl": false
+ },
+ "159": {
+  "name": "Red Hood",
+  "price": 400,
+  "shop": "Chapter1_SaveElmdor",
+  "cat": "Hat",
+  "wotl": false
+ },
+ "160": {
+  "name": "Headgear",
+  "price": 600,
+  "shop": "Chapter2_Start",
+  "cat": "Hat",
+  "wotl": false
+ },
+ "161": {
+  "name": "Wizard's Hat",
+  "price": 1000,
+  "shop": "Chapter2_SaveOvelia",
+  "cat": "Hat",
+  "wotl": false
+ },
+ "162": {
+  "name": "Green Beret",
+  "price": 1500,
+  "shop": "Chapter2_MeetDraclau",
+  "cat": "Hat",
+  "wotl": false
+ },
+ "163": {
+  "name": "Headband",
+  "price": 2500,
+  "shop": "Chapter3_Start",
+  "cat": "Hat",
+  "wotl": false
+ },
+ "164": {
+  "name": "Celebrant's Miter",
+  "price": 3000,
+  "shop": "Chapter3_Zalmo",
+  "cat": "Hat",
+  "wotl": false
+ },
+ "165": {
+  "name": "Black Cowl",
+  "price": 3500,
+  "shop": "Chapter3_MeetVelius",
+  "cat": "Hat",
+  "wotl": false
+ },
+ "166": {
+  "name": "Gold Hairpin",
+  "price": 6000,
+  "shop": "Chapter3_SaveRafa",
+  "cat": "Hat",
+  "wotl": false
+ },
+ "167": {
+  "name": "Lambent Hat",
+  "price": 8000,
+  "shop": "Chapter4_Bethla",
+  "cat": "Hat",
+  "wotl": false
+ },
+ "168": {
+  "name": "Thief's Cap",
+  "price": 12000,
+  "shop": "Chapter4_KillElmdor",
+  "cat": "Hat",
+  "wotl": false
+ },
+ "169": {
+  "name": "Hairband",
+  "price": 15000,
+  "shop": "Chapter4_KillElmdor",
+  "cat": "HairAdornment",
+  "wotl": false
+ },
+ "170": {
+  "name": "Barrette",
+  "price": 15000,
+  "shop": "Chapter4_KillElmdor",
+  "cat": "HairAdornment",
+  "wotl": false
+ },
+ "171": {
+  "name": "Ribbon",
+  "price": 35000,
+  "shop": "Chapter4_KillElmdor",
+  "cat": "HairAdornment",
+  "wotl": false
+ },
+ "172": {
+  "name": "Leather Armor",
+  "price": 300,
+  "shop": "Chapter1_Start",
+  "cat": "Armor",
+  "wotl": false
+ },
+ "173": {
+  "name": "Linen Cuirass",
+  "price": 800,
+  "shop": "Chapter1_EnterIgros",
+  "cat": "Armor",
+  "wotl": false
+ },
+ "174": {
+  "name": "Bronze Armor",
+  "price": 1200,
+  "shop": "Chapter1_SaveElmdor",
+  "cat": "Armor",
+  "wotl": false
+ },
+ "175": {
+  "name": "Chainmail",
+  "price": 2000,
+  "shop": "Chapter1_KillMiluda",
+  "cat": "Armor",
+  "wotl": false
+ },
+ "176": {
+  "name": "Mythril Armor",
+  "price": 3200,
+  "shop": "Chapter2_Start",
+  "cat": "Armor",
+  "wotl": false
+ },
+ "177": {
+  "name": "Plate Mail",
+  "price": 4200,
+  "shop": "Chapter2_SaveOvelia",
+  "cat": "Armor",
+  "wotl": false
+ },
+ "178": {
+  "name": "Golden Armor",
+  "price": 7000,
+  "shop": "Chapter2_MeetDraclau",
+  "cat": "Armor",
+  "wotl": false
+ },
+ "179": {
+  "name": "Diamond Armor",
+  "price": 10000,
+  "shop": "Chapter3_Zalmo",
+  "cat": "Armor",
+  "wotl": false
+ },
+ "180": {
+  "name": "Platinum Armor",
+  "price": 13000,
+  "shop": "Chapter3_SaveRafa",
+  "cat": "Armor",
+  "wotl": false
+ },
+ "181": {
+  "name": "Carabineer Mail",
+  "price": 18000,
+  "shop": "Chapter4_Start",
+  "cat": "Armor",
+  "wotl": false
+ },
+ "182": {
+  "name": "Crystal Mail",
+  "price": 26000,
+  "shop": "Chapter4_Bethla",
+  "cat": "Armor",
+  "wotl": false
+ },
+ "183": {
+  "name": "Genji Armor",
+  "price": 40000,
+  "shop": "Chapter4_KillElmdor",
+  "cat": "Armor",
+  "wotl": false
+ },
+ "184": {
+  "name": "Mirror Mail",
+  "price": 32000,
+  "shop": "Chapter4_Bethla",
+  "cat": "Armor",
+  "wotl": false
+ },
+ "185": {
+  "name": "Maximillian",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Armor",
+  "wotl": false
+ },
+ "186": {
+  "name": "Clothing",
+  "price": 250,
+  "shop": "Chapter1_Start",
+  "cat": "Clothing",
+  "wotl": false
+ },
+ "187": {
+  "name": "Leather Clothing",
+  "price": 500,
+  "shop": "Chapter1_EnterIgros",
+  "cat": "Clothing",
+  "wotl": false
+ },
+ "188": {
+  "name": "Leather Plate",
+  "price": 1000,
+  "shop": "Chapter1_SaveElmdor",
+  "cat": "Clothing",
+  "wotl": false
+ },
+ "189": {
+  "name": "Ringmail",
+  "price": 1500,
+  "shop": "Chapter1_KillMiluda",
+  "cat": "Clothing",
+  "wotl": false
+ },
+ "190": {
+  "name": "Mythril Vest",
+  "price": 2500,
+  "shop": "Chapter2_Start",
+  "cat": "Clothing",
+  "wotl": false
+ },
+ "191": {
+  "name": "Adamant Vest",
+  "price": 3500,
+  "shop": "Chapter2_SaveOvelia",
+  "cat": "Clothing",
+  "wotl": false
+ },
+ "192": {
+  "name": "Wizard Clothing",
+  "price": 3500,
+  "shop": "Chapter2_MeetDraclau",
+  "cat": "Clothing",
+  "wotl": false
+ },
+ "193": {
+  "name": "Brigandine",
+  "price": 5000,
+  "shop": "Chapter2_SaveAgrias",
+  "cat": "Clothing",
+  "wotl": false
+ },
+ "194": {
+  "name": "Jujitsu Gi",
+  "price": 7000,
+  "shop": "Chapter3_Zalmo",
+  "cat": "Clothing",
+  "wotl": false
+ },
+ "195": {
+  "name": "Power Garb",
+  "price": 11000,
+  "shop": "Chapter3_MeetVelius",
+  "cat": "Clothing",
+  "wotl": false
+ },
+ "196": {
+  "name": "Gaia Gear",
+  "price": 16000,
+  "shop": "Chapter4_Start",
+  "cat": "Clothing",
+  "wotl": false
+ },
+ "197": {
+  "name": "Ninja Gear",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Clothing",
+  "wotl": false
+ },
+ "198": {
+  "name": "Black Garb",
+  "price": 20000,
+  "shop": "Chapter4_Bethla",
+  "cat": "Clothing",
+  "wotl": false
+ },
+ "199": {
+  "name": "Rubber Suit",
+  "price": 40000,
+  "shop": "Unknown20",
+  "cat": "Clothing",
+  "wotl": false
+ },
+ "200": {
+  "name": "Hempen Robe",
+  "price": 2000,
+  "shop": "Chapter1_SaveElmdor",
+  "cat": "Robe",
+  "wotl": false
+ },
+ "201": {
+  "name": "Silken Robe",
+  "price": 3500,
+  "shop": "Chapter1_KillMiluda",
+  "cat": "Robe",
+  "wotl": false
+ },
+ "202": {
+  "name": "Wizard's Robe",
+  "price": 6000,
+  "shop": "Chapter2_MeetDraclau",
+  "cat": "Robe",
+  "wotl": false
+ },
+ "203": {
+  "name": "Chameleon Robe",
+  "price": 8000,
+  "shop": "Chapter3_Zalmo",
+  "cat": "Robe",
+  "wotl": false
+ },
+ "204": {
+  "name": "White Robe",
+  "price": 14000,
+  "shop": "Chapter3_MeetVelius",
+  "cat": "Robe",
+  "wotl": false
+ },
+ "205": {
+  "name": "Black Robe",
+  "price": 20000,
+  "shop": "Chapter3_SaveRafa",
+  "cat": "Robe",
+  "wotl": false
+ },
+ "206": {
+  "name": "Luminous Robe",
+  "price": 30000,
+  "shop": "Chapter4_Bethla",
+  "cat": "Robe",
+  "wotl": false
+ },
+ "207": {
+  "name": "Lordly Robe",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Robe",
+  "wotl": false
+ },
+ "208": {
+  "name": "Battle Boots",
+  "price": 1000,
+  "shop": "Chapter1_EnterIgros",
+  "cat": "Shoes",
+  "wotl": false
+ },
+ "209": {
+  "name": "Spiked Boots",
+  "price": 1200,
+  "shop": "Chapter2_Start",
+  "cat": "Shoes",
+  "wotl": false
+ },
+ "210": {
+  "name": "Germinas Boots",
+  "price": 5000,
+  "shop": "Chapter3_Zalmo",
+  "cat": "Shoes",
+  "wotl": false
+ },
+ "211": {
+  "name": "Rubber Boots",
+  "price": 1500,
+  "shop": "Chapter2_MeetDraclau",
+  "cat": "Shoes",
+  "wotl": false
+ },
+ "212": {
+  "name": "Winged Boots",
+  "price": 2500,
+  "shop": "Chapter3_Start",
+  "cat": "Shoes",
+  "wotl": false
+ },
+ "213": {
+  "name": "Hermes Shoes",
+  "price": 7000,
+  "shop": "Chapter3_SaveRafa",
+  "cat": "Shoes",
+  "wotl": false
+ },
+ "214": {
+  "name": "Red Shoes",
+  "price": 10000,
+  "shop": "Chapter4_Bethla",
+  "cat": "Shoes",
+  "wotl": false
+ },
+ "215": {
+  "name": "Power Gauntlets",
+  "price": 5000,
+  "shop": "Chapter2_SaveOvelia",
+  "cat": "Armguard",
+  "wotl": false
+ },
+ "216": {
+  "name": "Genji Gloves",
+  "price": 60000,
+  "shop": "Chapter4_KillElmdor",
+  "cat": "Armguard",
+  "wotl": false
+ },
+ "217": {
+  "name": "Magepower Gloves",
+  "price": 20000,
+  "shop": "Chapter3_Start",
+  "cat": "Armguard",
+  "wotl": false
+ },
+ "218": {
+  "name": "Bracers",
+  "price": 30000,
+  "shop": "Chapter3_SaveRafa",
+  "cat": "Armguard",
+  "wotl": false
+ },
+ "219": {
+  "name": "Reflect Ring",
+  "price": 10000,
+  "shop": "Chapter3_Start",
+  "cat": "Ring",
+  "wotl": false
+ },
+ "220": {
+  "name": "Protect Ring",
+  "price": 5000,
+  "shop": "Chapter2_MeetDraclau",
+  "cat": "Ring",
+  "wotl": false
+ },
+ "221": {
+  "name": "Magick Ring",
+  "price": 10000,
+  "shop": "Chapter3_MeetVelius",
+  "cat": "Ring",
+  "wotl": false
+ },
+ "222": {
+  "name": "Cursed Ring",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Ring",
+  "wotl": false
+ },
+ "223": {
+  "name": "Angel Ring",
+  "price": 20000,
+  "shop": "Chapter4_Start",
+  "cat": "Ring",
+  "wotl": false
+ },
+ "224": {
+  "name": "Diamond Bracelet",
+  "price": 5000,
+  "shop": "Chapter2_SaveAgrias",
+  "cat": "Armlet",
+  "wotl": false
+ },
+ "225": {
+  "name": "Jade Armlet",
+  "price": 10000,
+  "shop": "Chapter3_Zalmo",
+  "cat": "Armlet",
+  "wotl": false
+ },
+ "226": {
+  "name": "Japa Mala",
+  "price": 15000,
+  "shop": "Chapter3_MeetVelius",
+  "cat": "Armlet",
+  "wotl": false
+ },
+ "227": {
+  "name": "Nu Khai Armband",
+  "price": 10000,
+  "shop": "Chapter3_Start",
+  "cat": "Armlet",
+  "wotl": false
+ },
+ "228": {
+  "name": "Guardian Bracelet",
+  "price": 7000,
+  "shop": "Chapter2_MeetDraclau",
+  "cat": "Armlet",
+  "wotl": false
+ },
+ "229": {
+  "name": "Shoulder Cape",
+  "price": 300,
+  "shop": "Chapter1_SaveElmdor",
+  "cat": "Cloak",
+  "wotl": false
+ },
+ "230": {
+  "name": "Leather Cloak",
+  "price": 800,
+  "shop": "Chapter2_Start",
+  "cat": "Cloak",
+  "wotl": false
+ },
+ "231": {
+  "name": "Mage's Cloak",
+  "price": 2000,
+  "shop": "Chapter2_MeetDraclau",
+  "cat": "Cloak",
+  "wotl": false
+ },
+ "232": {
+  "name": "Elven Cloak",
+  "price": 8000,
+  "shop": "Chapter3_Zalmo",
+  "cat": "Cloak",
+  "wotl": false
+ },
+ "233": {
+  "name": "Vampire Cape",
+  "price": 15000,
+  "shop": "Chapter3_SaveRafa",
+  "cat": "Cloak",
+  "wotl": false
+ },
+ "234": {
+  "name": "Featherweave Cloak",
+  "price": 20000,
+  "shop": "Chapter4_Bethla",
+  "cat": "Cloak",
+  "wotl": false
+ },
+ "235": {
+  "name": "Invisibility Cloak",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Cloak",
+  "wotl": false
+ },
+ "236": {
+  "name": "Chantage",
+  "price": 60000,
+  "shop": "Unknown20",
+  "cat": "Perfume",
+  "wotl": false
+ },
+ "237": {
+  "name": "Envoûtement",
+  "price": 60000,
+  "shop": "Unknown20",
+  "cat": "Perfume",
+  "wotl": false
+ },
+ "238": {
+  "name": "Septième Sens",
+  "price": 60000,
+  "shop": "Unknown20",
+  "cat": "Perfume",
+  "wotl": false
+ },
+ "239": {
+  "name": "Sortilège",
+  "price": 60000,
+  "shop": "Unknown20",
+  "cat": "Perfume",
+  "wotl": false
+ },
+ "240": {
+  "name": "Potion",
+  "price": 50,
+  "shop": "Chapter1_Start",
+  "cat": "Item",
+  "wotl": false
+ },
+ "241": {
+  "name": "High Potion",
+  "price": 200,
+  "shop": "Chapter2_Start",
+  "cat": "Item",
+  "wotl": false
+ },
+ "242": {
+  "name": "X-Potion",
+  "price": 700,
+  "shop": "Chapter3_Start",
+  "cat": "Item",
+  "wotl": false
+ },
+ "243": {
+  "name": "Ether",
+  "price": 150,
+  "shop": "Chapter1_Start",
+  "cat": "Item",
+  "wotl": false
+ },
+ "244": {
+  "name": "High Ether",
+  "price": 400,
+  "shop": "Chapter3_MeetVelius",
+  "cat": "Item",
+  "wotl": false
+ },
+ "245": {
+  "name": "Elixir",
+  "price": 5000,
+  "shop": "Chapter4_Start",
+  "cat": "Item",
+  "wotl": false
+ },
+ "246": {
+  "name": "Antidote",
+  "price": 50,
+  "shop": "Chapter1_Start",
+  "cat": "Item",
+  "wotl": false
+ },
+ "247": {
+  "name": "Eye Drops",
+  "price": 50,
+  "shop": "Chapter1_Start",
+  "cat": "Item",
+  "wotl": false
+ },
+ "248": {
+  "name": "Echo Herbs",
+  "price": 50,
+  "shop": "Chapter1_EnterIgros",
+  "cat": "Item",
+  "wotl": false
+ },
+ "249": {
+  "name": "Maiden's Kiss",
+  "price": 50,
+  "shop": "Chapter1_EnterIgros",
+  "cat": "Item",
+  "wotl": false
+ },
+ "250": {
+  "name": "Gold Needle",
+  "price": 100,
+  "shop": "Chapter1_EnterIgros",
+  "cat": "Item",
+  "wotl": false
+ },
+ "251": {
+  "name": "Holy Water",
+  "price": 2000,
+  "shop": "Chapter2_Start",
+  "cat": "Item",
+  "wotl": false
+ },
+ "252": {
+  "name": "Remedy",
+  "price": 350,
+  "shop": "Chapter2_MeetDraclau",
+  "cat": "Item",
+  "wotl": false
+ },
+ "253": {
+  "name": "Phoenix Down",
+  "price": 300,
+  "shop": "Chapter1_Start",
+  "cat": "Item",
+  "wotl": false
+ },
+ "256": {
+  "name": "Materia Blade Plus",
+  "price": 10,
+  "shop": "Chapter1_Start",
+  "cat": "Sword",
+  "wotl": false
+ },
+ "257": {
+  "name": "Akademy Blade",
+  "price": 10,
+  "shop": "Chapter1_Start",
+  "cat": "Sword",
+  "wotl": false
+ },
+ "258": {
+  "name": "Akademy Beret",
+  "price": 10,
+  "shop": "Chapter1_Start",
+  "cat": "Hat",
+  "wotl": false
+ },
+ "259": {
+  "name": "Akademy Tunic",
+  "price": 10,
+  "shop": "Chapter1_Start",
+  "cat": "Clothing",
+  "wotl": false
+ },
+ "260": {
+  "name": "Ring of Aptitude",
+  "price": 10,
+  "shop": "Chapter1_Start",
+  "cat": "Ring",
+  "wotl": false
+ },
+ "261": {
+  "name": "Moonblade",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Sword",
+  "wotl": true,
+  "opt_Always": [
+   30000,
+   "Chapter1_Start"
+  ],
+  "opt_LateGame": [
+   30000,
+   "Chapter4_Start"
+  ]
+ },
+ "262": {
+  "name": "Onion Sword",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Sword",
+  "wotl": true,
+  "opt_Always": [
+   40000,
+   "Chapter1_Start"
+  ],
+  "opt_LateGame": [
+   40000,
+   "Chapter4_Start"
+  ]
+ },
+ "263": {
+  "name": "Ras Algethi",
+  "price": 28000,
+  "shop": "Unknown20",
+  "cat": "Gun",
+  "wotl": true,
+  "opt_Always": [
+   22500,
+   "Chapter2_MeetDraclau"
+  ],
+  "opt_LateGame": [
+   22500,
+   "Chapter4_Start"
+  ]
+ },
+ "264": {
+  "name": "Fomalhaut",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Gun",
+  "wotl": true,
+  "opt_Always": [
+   22500,
+   "Chapter2_MeetDraclau"
+  ],
+  "opt_LateGame": [
+   22500,
+   "Chapter4_Start"
+  ]
+ },
+ "265": {
+  "name": "Francisca",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Axe",
+  "wotl": true,
+  "opt_Always": [
+   18000,
+   "Chapter1_KillMiluda"
+  ],
+  "opt_LateGame": [
+   18000,
+   "Chapter4_Start"
+  ]
+ },
+ "266": {
+  "name": "Golden Axe",
+  "price": 50000,
+  "shop": "Unknown20",
+  "cat": "Axe",
+  "wotl": true,
+  "opt_Always": [
+   18000,
+   "Chapter1_KillMiluda"
+  ],
+  "opt_LateGame": [
+   18000,
+   "Chapter4_Start"
+  ]
+ },
+ "267": {
+  "name": "Orochi",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "NinjaBlade",
+  "wotl": true,
+  "opt_Always": [
+   24000,
+   "Chapter3_Start"
+  ],
+  "opt_LateGame": [
+   24000,
+   "Chapter4_Start"
+  ]
+ },
+ "268": {
+  "name": "Moonsilk Blade",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "NinjaBlade",
+  "wotl": true,
+  "opt_Always": [
+   24000,
+   "Chapter3_Start"
+  ],
+  "opt_LateGame": [
+   24000,
+   "Chapter4_Start"
+  ]
+ },
+ "269": {
+  "name": "Nirvana",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Staff",
+  "wotl": true,
+  "opt_Always": [
+   10500,
+   "Chapter1_Start"
+  ],
+  "opt_LateGame": [
+   10500,
+   "Chapter4_Start"
+  ]
+ },
+ "270": {
+  "name": "Dreamwaker",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Staff",
+  "wotl": true,
+  "opt_Always": [
+   10500,
+   "Chapter1_Start"
+  ],
+  "opt_LateGame": [
+   10500,
+   "Chapter4_Start"
+  ]
+ },
+ "271": {
+  "name": "Stardust Rod",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Rod",
+  "wotl": true,
+  "opt_Always": [
+   12000,
+   "Chapter1_Start"
+  ],
+  "opt_LateGame": [
+   12000,
+   "Chapter4_Start"
+  ]
+ },
+ "272": {
+  "name": "Crown Scepter",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Rod",
+  "wotl": true,
+  "opt_Always": [
+   12000,
+   "Chapter1_Start"
+  ],
+  "opt_LateGame": [
+   12000,
+   "Chapter4_Start"
+  ]
+ },
+ "273": {
+  "name": "Vesper",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Flail",
+  "wotl": true,
+  "opt_Always": [
+   13500,
+   "Chapter2_SaveAgrias"
+  ],
+  "opt_LateGame": [
+   13500,
+   "Chapter4_Start"
+  ]
+ },
+ "274": {
+  "name": "Sagittarius Bow",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Bow",
+  "wotl": true,
+  "opt_Always": [
+   33000,
+   "Chapter1_SaveElmdor"
+  ],
+  "opt_LateGame": [
+   33000,
+   "Chapter4_Start"
+  ]
+ },
+ "275": {
+  "name": "Durandal",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "KnightSword",
+  "wotl": true,
+  "opt_Always": [
+   30000,
+   "Chapter1_Start"
+  ],
+  "opt_LateGame": [
+   30000,
+   "Chapter4_Start"
+  ]
+ },
+ "276": {
+  "name": "Gae Bolg",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Polearm",
+  "wotl": true,
+  "opt_Always": [
+   15000,
+   "Chapter2_Start"
+  ],
+  "opt_LateGame": [
+   15000,
+   "Chapter4_Start"
+  ]
+ },
+ "277": {
+  "name": "Gungnir",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Polearm",
+  "wotl": true,
+  "opt_Always": [
+   15000,
+   "Chapter2_Start"
+  ],
+  "opt_LateGame": [
+   15000,
+   "Chapter4_Start"
+  ]
+ },
+ "278": {
+  "name": "Chaosbringer",
+  "price": 15000,
+  "shop": "Unknown20",
+  "cat": "FellSword",
+  "wotl": true,
+  "opt_Always": [
+   30000,
+   "Chapter1_Start"
+  ],
+  "opt_LateGame": [
+   30000,
+   "Chapter4_Start"
+  ]
+ },
+ "279": {
+  "name": "Deathbringer",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "FellSword",
+  "wotl": true,
+  "opt_Always": [
+   30000,
+   "Chapter1_Start"
+  ],
+  "opt_LateGame": [
+   30000,
+   "Chapter4_Start"
+  ]
+ },
+ "280": {
+  "name": "Arondight",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "FellSword",
+  "wotl": true,
+  "opt_Always": [
+   30000,
+   "Chapter1_Start"
+  ],
+  "opt_LateGame": [
+   30000,
+   "Chapter4_Start"
+  ]
+ },
+ "281": {
+  "name": "Balmung",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "FellSword",
+  "wotl": true,
+  "opt_Always": [
+   30000,
+   "Chapter1_Start"
+  ],
+  "opt_LateGame": [
+   30000,
+   "Chapter4_Start"
+  ]
+ },
+ "282": {
+  "name": "Valhalla",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "FellSword",
+  "wotl": true,
+  "opt_Always": [
+   30000,
+   "Chapter1_Start"
+  ],
+  "opt_LateGame": [
+   30000,
+   "Chapter4_Start"
+  ]
+ },
+ "288": {
+  "name": "Onion Shield",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Shield",
+  "wotl": true,
+  "opt_Always": [
+   65000,
+   "Chapter1_Start"
+  ],
+  "opt_LateGame": [
+   65000,
+   "Chapter4_Start"
+  ]
+ },
+ "289": {
+  "name": "Reverie Shield",
+  "price": 60000,
+  "shop": "Unknown20",
+  "cat": "Shield",
+  "wotl": true,
+  "opt_Always": [
+   65000,
+   "Chapter1_Start"
+  ],
+  "opt_LateGame": [
+   65000,
+   "Chapter4_Start"
+  ]
+ },
+ "292": {
+  "name": "Vanguard Helm",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Helmet",
+  "wotl": true,
+  "opt_Always": [
+   30000,
+   "Chapter1_Start"
+  ],
+  "opt_LateGame": [
+   30000,
+   "Chapter4_Start"
+  ]
+ },
+ "293": {
+  "name": "Onion Helm",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Helmet",
+  "wotl": true,
+  "opt_Always": [
+   40000,
+   "Chapter1_Start"
+  ],
+  "opt_LateGame": [
+   40000,
+   "Chapter4_Start"
+  ]
+ },
+ "294": {
+  "name": "Acacia Hat",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Hat",
+  "wotl": true,
+  "opt_Always": [
+   18000,
+   "Chapter1_Start"
+  ],
+  "opt_LateGame": [
+   18000,
+   "Chapter4_Start"
+  ]
+ },
+ "295": {
+  "name": "Brass Coronet",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Hat",
+  "wotl": true,
+  "opt_Always": [
+   18000,
+   "Chapter1_Start"
+  ],
+  "opt_LateGame": [
+   18000,
+   "Chapter4_Start"
+  ]
+ },
+ "300": {
+  "name": "Grand Armor",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Armor",
+  "wotl": true,
+  "opt_Always": [
+   60000,
+   "Chapter1_Start"
+  ],
+  "opt_LateGame": [
+   60000,
+   "Chapter4_Start"
+  ]
+ },
+ "301": {
+  "name": "Onion Armor",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Armor",
+  "wotl": true,
+  "opt_Always": [
+   65000,
+   "Chapter1_Start"
+  ],
+  "opt_LateGame": [
+   65000,
+   "Chapter4_Start"
+  ]
+ },
+ "302": {
+  "name": "Minerva Bustier",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Clothing",
+  "wotl": true,
+  "opt_Always": [
+   30000,
+   "Chapter1_Start"
+  ],
+  "opt_LateGame": [
+   30000,
+   "Chapter4_Start"
+  ]
+ },
+ "303": {
+  "name": "Mirage Vest",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Clothing",
+  "wotl": true,
+  "opt_Always": [
+   30000,
+   "Chapter1_Start"
+  ],
+  "opt_LateGame": [
+   30000,
+   "Chapter4_Start"
+  ]
+ },
+ "304": {
+  "name": "Brave Suit",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Clothing",
+  "wotl": true,
+  "opt_Always": [
+   30000,
+   "Chapter1_Start"
+  ],
+  "opt_LateGame": [
+   30000,
+   "Chapter4_Start"
+  ]
+ },
+ "305": {
+  "name": "Sage's Robe",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Robe",
+  "wotl": true,
+  "opt_Always": [
+   45000,
+   "Chapter1_SaveElmdor"
+  ],
+  "opt_LateGame": [
+   45000,
+   "Chapter4_Start"
+  ]
+ },
+ "308": {
+  "name": "Gaius Caligae",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Shoes",
+  "wotl": true,
+  "opt_Always": [
+   15000,
+   "Chapter1_EnterIgros"
+  ],
+  "opt_LateGame": [
+   15000,
+   "Chapter4_Start"
+  ]
+ },
+ "309": {
+  "name": "Brigand's Gloves",
+  "price": 30000,
+  "shop": "Unknown20",
+  "cat": "Armguard",
+  "wotl": true,
+  "opt_Always": [
+   65000,
+   "Chapter2_SaveOvelia"
+  ],
+  "opt_LateGame": [
+   65000,
+   "Chapter4_Start"
+  ]
+ },
+ "310": {
+  "name": "Onion Gloves",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Armguard",
+  "wotl": true,
+  "opt_Always": [
+   65000,
+   "Chapter2_SaveOvelia"
+  ],
+  "opt_LateGame": [
+   65000,
+   "Chapter4_Start"
+  ]
+ },
+ "311": {
+  "name": "Empyreal Armband",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Armlet",
+  "wotl": true,
+  "opt_Always": [
+   22500,
+   "Chapter2_MeetDraclau"
+  ],
+  "opt_LateGame": [
+   22500,
+   "Chapter4_Start"
+  ]
+ },
+ "312": {
+  "name": "Tynar Rouge",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Perfume",
+  "wotl": true,
+  "opt_Always": [
+   30000,
+   "Chapter1_Start"
+  ],
+  "opt_LateGame": [
+   30000,
+   "Chapter4_Start"
+  ]
+ },
+ "313": {
+  "name": "Sage's Ring",
+  "price": 10,
+  "shop": "Unknown20",
+  "cat": "Ring",
+  "wotl": true,
+  "opt_Always": [
+   30000,
+   "Chapter1_Start"
+  ],
+  "opt_LateGame": [
+   30000,
+   "Chapter4_Start"
+  ]
+ }
+}
