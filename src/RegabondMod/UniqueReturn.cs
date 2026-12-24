@@ -65,6 +65,7 @@ internal static unsafe class UniqueReturn
     public static (int id, byte[] rec)? Pick(Random rng, byte* roster, int rosterCount, int rosterSize)
     {
         ReturningIndex = ReturningId = -1;
+        _roster = roster; _rosterCount = rosterCount; _rosterSize = rosterSize; _pendingName = null;
         if (TestMode)
         {
             var mine = new List<(int, byte[])>();
@@ -136,6 +137,50 @@ internal static unsafe class UniqueReturn
         try { return (System.Text.Encoding.UTF8.GetString(p, n), false); } catch { return null; }
     }
 
+    private const int CandidateBytes = 0x234;
+    /// <summary>2.22.0: the candidate's name text isn't at the roster's +0xDC (2.21.0 run). Looks for it: the record's
+    /// first run of 3-15 letters (UTF-16 or UTF-8) that starts with a capital, +0xDC first.</summary>
+    private static int FindName(byte* rec, int size)
+    {
+        if (Plausible(rec + RName)) return RName;
+        for (int o = 0; o + NameBytes <= size; o++) if (Plausible(rec + o)) return o;
+        return -1;
+    }
+    private static bool Plausible(byte* p)
+    {
+        var n = ReadName(p);
+        if (n == null) return false;
+        string t = n.Value.text;
+        if (t.Length < 3 || t.Length > MaxNameChars || !char.IsUpper(t[0])) return false;
+        foreach (char c in t) if (!char.IsLetter(c) && c != ' ' && c != '\'') return false;
+        return true;
+    }
+
+    // 2.22.0 fallback: after a hire, the roster slot that just filled gets the returning name (checked each UI tick
+    // until it appears, at most ~30 s).
+    private static string? _pendingName; private static bool[]? _occupied; private static int _pendingTicks;
+    private static byte* _roster; private static int _rosterCount, _rosterSize;
+    public static void Tick()
+    {
+        if (_occupied == null || _roster == null) return;
+        try
+        {
+            if (++_pendingTicks > 1800) { BattleLog.Write("guild: returning name not written (no new roster entry seen)"); _occupied = null; return; }
+            for (int i = 0; i < _rosterCount; i++)
+            {
+                byte* r = _roster + i * _rosterSize;
+                if (_occupied[i] || r[RSlot] == 0xFF) continue;
+                var cur = ReadName(r + RName);
+                if (cur == null) continue; // not copied yet
+                string name = _pendingName!;
+                bool ok = WriteName(r + RName, name, cur.Value.utf16);
+                BattleLog.Write(ok ? $"guild: roster slot {i} renamed \"{cur.Value.text}\" -> \"{name}\"" : $"guild: roster slot {i} name too long for {name}");
+                _occupied = null; return;
+            }
+        }
+        catch { _occupied = null; }
+    }
+
     private static bool WriteName(byte* p, string name, bool utf16)
     {
         byte[] b = utf16 ? System.Text.Encoding.Unicode.GetBytes(name) : System.Text.Encoding.UTF8.GetBytes(name);
@@ -151,11 +196,14 @@ internal static unsafe class UniqueReturn
         ReturningGen = (hired.TryGetValue(id, out int g) ? g : 1) + 1;
         why = "";
         if (!BaseName.TryGetValue(id, out string? bn)) { why = "no base name for this id"; return null; }
-        var cur = ReadName(rec + RName);
-        if (cur == null) { why = "candidate name field not recognized"; return null; }
         string suffix = " " + Roman(ReturningGen);
         string name = (bn.Length + suffix.Length > MaxNameChars ? bn[..(MaxNameChars - suffix.Length)] : bn) + suffix;
-        if (!WriteName(rec + RName, name, cur.Value.utf16)) { why = "name too long for the field"; return null; }
+        _pendingName = name; // 2.22.0: also written into the roster after the hire, if the candidate has no name text
+        int at = FindName(rec, CandidateBytes);
+        if (at < 0) { why = "candidate name field not recognized; the name goes on after the hire"; return null; }
+        var cur = ReadName(rec + at)!;
+        if (!WriteName(rec + at, name, cur.Value.utf16)) { why = "name too long for the field"; return null; }
+        if (at != RName) BattleLog.Write($"guild: candidate name text found at +0x{at:X} (\"{cur.Value.text}\")");
         return name;
     }
 
@@ -199,6 +247,12 @@ internal static unsafe class UniqueReturn
     public static void Hired(int index)
     {
         if (index != ReturningIndex || ReturningId < 0) return;
+        if (ReturningName == null && _pendingName != null && _roster != null)
+        {
+            _occupied = new bool[_rosterCount]; _pendingTicks = 0;
+            for (int i = 0; i < _rosterCount; i++) _occupied[i] = _roster[i * _rosterSize + RSlot] != 0xFF;
+            ReturningName = _pendingName;
+        }
         if (!TestMode) try { Directory.CreateDirectory(Dir); File.AppendAllText(Path.Combine(Dir, "returned.txt"), $"hired {ReturningId} {ReturningGen} {ReturningName ?? "?"}" + Environment.NewLine); } catch { }
         BattleLog.Write($"guild: returning unique 0x{ReturningId:X2} hired ({ReturningName ?? "generic name"}, generation {ReturningGen})");
         ReturningIndex = ReturningId = -1;

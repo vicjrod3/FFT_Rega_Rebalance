@@ -1,3 +1,7 @@
+using Reloaded.Hooks.Definitions;
+using Reloaded.Hooks.Definitions.X64;
+using IReloadedHooks = Reloaded.Hooks.ReloadedII.Interfaces.IReloadedHooks;
+
 namespace FFT.Regabonds.Rebalance;
 
 /// <summary>
@@ -25,10 +29,68 @@ internal static unsafe class AreaPreview
     private static int _logs, _dumps;
     private static byte* _units;
 
+    // 2.22.0 step 2 (research/test_run_2_21.md): the records aren't filled while aiming, so on each aim change the
+    // probe runs the AI's whole-area forecast for the aimed action once: the action routine 0x281CE8 (unit index, out
+    // list) with the "auto" flag 0x186AF80 = 1 (no random rolls), as the AI scorer 0x38ABA4 does. The unit's action
+    // record (+0x1A0) gets the aimed record for the call; it, the flag and every unit's result bytes are put back
+    // afterwards. The listed units' records are logged. Re-entry (the routine runs the area code again) is skipped.
+    private const string ActionSig = "48 89 5C 24 18 55 56 57 41 54 41 55 41 56 41 57 48 8B EC 48 83 EC 50 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 F0 66 0F 6F 05 ?? ?? ?? ?? 45 33 ED";
+    private const string AutoFlagSig = "C7 05 ?? ?? ?? ?? 01 00 00 00 4C 8D 05 ?? ?? ?? ?? 89 35 ?? ?? ?? ?? 49 8B D7";
+    [Function(CallingConventions.Microsoft)] public delegate long ActionFn(int unit, byte* list);
+    private static ActionFn? _action; private static int* _autoFlag; private static bool _inside;
+    public static void Install(ExeImage exe, IReloadedHooks hooks, Action<string, bool> log)
+    {
+        if (!On) return;
+        nint a = exe.Find(ActionSig), f = exe.Find(AutoFlagSig);
+        if (a == 0 || f == 0) { log("area preview: AI forecast routine not found (probe logs records only).", true); return; }
+        _action = hooks.CreateWrapper<ActionFn>((long)a, out _);
+        _autoFlag = (int*)(f + 10 + *(int*)(f + 2));
+        log("area preview probe: runs the AI's whole-area forecast on each aim change (TEST).", false);
+    }
+
+    private static void Forecast(byte* rec, byte* units)
+    {
+        int unit = rec[0];
+        if (_action == null || _inside || unit >= Units) return;
+        byte* u = units + unit * UnitSize;
+        bool own = rec == u + 0x1A0;
+        byte* saveRec = stackalloc byte[20];
+        byte* saveRes = stackalloc byte[Units * RecLen];
+        byte* list = stackalloc byte[0x100];
+        for (int k = 0; k < 0x100; k++) list[k] = 0xFF;
+        for (int k = 0; k < 20; k++) saveRec[k] = u[0x1A0 + k];
+        for (int i = 0; i < Units; i++) for (int k = 0; k < RecLen; k++) saveRes[i * RecLen + k] = units[i * UnitSize + RecFrom + k];
+        int flag = *_autoFlag;
+        long r;
+        _inside = true;
+        try
+        {
+            if (!own) for (int k = 0; k < 20; k++) u[0x1A0 + k] = rec[k];
+            *_autoFlag = 1;
+            r = _action(unit, list);
+            var sb = new System.Text.StringBuilder($"area preview: AI forecast (record {(own ? "is the unit's own" : "copied in")}) returned {r}; list:");
+            for (int k = 2; k < 0x40 && list[k] != 0xFF; k++)
+            {
+                int t = list[k];
+                if (t >= Units) break;
+                byte* o = units + t * UnitSize;
+                sb.Append($"\n  {BattleLog.Unit(o)} HP {*(ushort*)(o + 0x30)}: {Rec(o)}");
+            }
+            BattleLog.Write(sb.ToString()); _logs++;
+        }
+        finally
+        {
+            *_autoFlag = flag;
+            for (int k = 0; k < 20; k++) u[0x1A0 + k] = saveRec[k];
+            for (int i = 0; i < Units; i++) for (int k = 0; k < RecLen; k++) units[i * UnitSize + RecFrom + k] = saveRes[i * RecLen + k];
+            _inside = false;
+        }
+    }
+
     /// <summary>After the game's targeting area routine: rec is its 20-byte action record, result what it returned.</summary>
     public static void Seen(byte* rec, int result, byte* units, byte* tiles, byte* width)
     {
-        if (_logs >= MaxLogs) return;
+        if (_logs >= MaxLogs || _inside) return;
         bool same = true;
         for (int k = 0; k < 20; k++) if (_key[k] != rec[k]) { same = false; break; }
         if (same) return;
@@ -55,6 +117,7 @@ internal static unsafe class AreaPreview
                 $"area result {result}; {_prev.Count} unit(s) on marked tiles");
             foreach (int i in _prev) s.Append($"\n  {BattleLog.Unit(units + i * UnitSize)} HP {*(ushort*)(units + i * UnitSize + 0x30)}: {Rec(units + i * UnitSize)}");
             BattleLog.Write(s.ToString()); _logs++;
+            if (_prev.Count >= 1 && result != -1) Forecast(rec, units);
             if (_prev.Count >= 2 && _dumps < MaxDumps) { _dumps++; UiTextProbe.RequestDump($"area target {_dumps} (battle HUD included)", hud: true); }
         }
         catch (Exception e) { _logs = MaxLogs; BattleLog.Write($"area preview: off ({e.Message})"); }
