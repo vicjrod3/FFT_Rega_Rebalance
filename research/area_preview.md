@@ -39,3 +39,38 @@ hit/damage box:
   anyway, or fall back to the help line.
 
 **Effort:** step 2 is one to two builds after the log. **Risk:** low for (b) with copied pieces; medium for (a).
+
+## Step 1b (2.20.0, 2026-12-24): what the code shows, and the probe
+
+**What the game code shows (static, read-only):**
+- Each unit has its own result record at unit +0x1BE. The routine that runs an action (0x281CE8) and the one-target
+  forecast 0x283C00 clear it (0x30A410) and fill it through the pointer at 0x186AF70.
+  - 0x283C00(attacker, target, action record) copies the action into the attacker, computes the action's area
+    (0x281C24), checks that the target's tile is marked, then runs the damage gathering (0x3099B0) for that target
+    with the "auto" flag 0x186AF80 = 2 (no random rolls). That's exactly a single-target forecast.
+  - It has no direct caller in the exe (only its .pdata entry), so it's reached through a pointer built at runtime
+    or from the AI. Its existence still means "forecast this action on unit X" is one call.
+- The player's cursor forecast path isn't identified yet. The writers of the auto flag are 0x283C00 (2), the AI
+  turn routine 0x31F130 (1), and two reaction routines (0x30D1CC, 0x30FE60: 2).
+- The targeting area routine 0x27FFE8 marks tiles (+5 bit 0x80); AxeCleave already hooks it, and every action's
+  targeting passes there, so it's the natural place to notice "the player is aiming at an area".
+- Our earlier HUD layout log (hudwatch) never saw the battle HUD: the only "hud layout" lines (2026-12-23 02:24)
+  are the party roster UI. The battle HUD is skipped by the normal UI dumps (over 1,000 widgets).
+
+**The probe (Tests\areapreview.txt, with Logs\enable.txt):**
+- From the area hook, when the aimed action or tile changes: the units on marked tiles, their HP and their record
+  bytes (unit +0x1B8..+0x1EF); then, at the next change, the same records again (the forecast is written after the
+  area).
+- The first two areas with 2+ units ask for one UI dump that includes the battle HUD's number pieces.
+- Off: one bool test per area call. On: a 20-byte compare per call, work only on change, at most 80 lines.
+
+**What the log answers:**
+1. Does the game already fill a forecast for every unit in the area, or only the one under the cursor? If every
+   unit's record holds numbers, the data is there and only the display is new. If only the cursor unit's, the build
+   calls the one-target forecast (0x283C00's logic) per unit in the area with the auto flag set.
+2. Which HUD pieces hold the forecast's hit % and damage, so a build can feed the same box (copy of the game's own
+   pieces, never a new widget).
+
+**Plan after the log:** show the forecast of the unit under the cursor as today, plus a short "area: N foes, total
+X damage" line in the same box, or let the cursor-unit box cycle through the units in the area. Victor picks once
+the data is known.

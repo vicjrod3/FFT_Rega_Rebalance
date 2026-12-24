@@ -42,3 +42,10 @@ procstack.txt (2.18.0) - spell + status on one weapon (Victor's P8 question), ne
   inflict Oil, using the Flail of Flame's status record. Check that Oil lands on some hits, that Fire is still cast,
   that the damage number is unchanged and the hit isn't counted twice. The battle log shows "extra status record
   101 (19%) landed/missed" after each Flame Rod hit. The item text doesn't mention Oil yet. Delete the file to go back.
+
+areapreview.txt (2.20.0) - area-damage preview research, read-only, needs Logs\enable.txt:
+  logs what the game has ready while you aim an area attack, so the preview can reuse the game's own forecast box.
+  In a battle: aim an area spell (Fire, Cure...) so 2 or more units are inside the area, hold the cursor 2 seconds,
+  move it one tile, hold again. Do the same with an axe Attack with foes beside the target. Then back out.
+  The log gets "area preview:" lines (the units in the area and their forecast data) and up to two
+  "ui text (area target ...)" dumps of the numbers on screen. Delete the file afterwards.

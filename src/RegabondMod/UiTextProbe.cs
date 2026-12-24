@@ -253,11 +253,12 @@ internal static unsafe class UiTextProbe
         _setText(n, (byte*)_buffer);
     }
 
-    public static void RequestDump(string screen)
+    public static void RequestDump(string screen, bool hud = false)
     {
         if (_off || _registry == null || _dumps >= MaxDumps || _dumpDue != DateTime.MaxValue) return;
-        _dumpScreen = screen; _dumpDue = DateTime.Now.AddSeconds(1.5);
+        _dumpScreen = screen; _dumpHud = hud; _dumpDue = DateTime.Now.AddSeconds(hud ? 0.5 : 1.5);
     }
+    private static bool _dumpHud; // 2.20.0 (area preview probe): this dump walks the battle HUD's number pieces too
 
     // 2.10.7 (Victor): no UI work every frame. The UI pieces are only looked at after something that can change a
     // screen - an input (the action state the frame update fills in, the mouse), a menu state change or a new selected
@@ -385,7 +386,7 @@ internal static unsafe class UiTextProbe
                 {
                     DateTime now = DateTime.Now;
                     if (now >= _locateDue) { _locateDue = DateTime.MaxValue; Locate(); LocateValues(); }
-                    if (now >= _dumpDue) { _dumpDue = DateTime.MaxValue; _digitsOnly = true; Dump(_dumpScreen); }
+                    if (now >= _dumpDue) { _dumpDue = DateTime.MaxValue; _digitsOnly = true; Dump(_dumpScreen); _dumpHud = false; }
                     if (now >= _guildDue) { _guildDue = DateTime.MaxValue; // 2.11.6: the values pass runs on the confirm's look too - it makes the recruit page's gJP line (2.11.5 skipped it)
                         bool conf = _confirmLook, detail = _detailLook && !conf; _detailLook = false;
                         _active = SettleFrames; // 2.11.10: write the new pieces' text now, not at the next input
@@ -1413,7 +1414,7 @@ internal static unsafe class UiTextProbe
         byte** b = *(byte***)(p + UiWidgets), e = *(byte***)(p + UiWidgetsEnd);
         // 2.8.11: the battle HUD (~1400 widgets, kept "shown" in the menus) ate 2.8.10's whole budget; skip it, and give
         // each other UI at most 60 text lines so every shown UI gets listed.
-        if (e - b > 1000) { sb.Append($" ui 0x{p:X}: {e - b} widgets, skipped (battle HUD)\n"); return true; }
+        if (e - b > 1000 && !_dumpHud) { sb.Append($" ui 0x{p:X}: {e - b} widgets, skipped (battle HUD)\n"); return true; }
         _uiStart = lines;
         sb.Append($" ui 0x{p:X} (agent +0x{agent * 8:X} field +0x{field * 8:X}), {e - b} widgets\n");
         var names = new StringBuilder();
