@@ -318,6 +318,11 @@ internal sealed unsafe class WeaponHooks
     {
         ushort* flags = (ushort*)(*(byte**)_result + 0x12);
         int bypass = *(int*)_bypass;
+        // Wizard's Rod (Victor, 2.17.0): casts Firaga, Thundaga or Blizzaga. Formula 2 reads the spell from the weapon
+        // option byte ([0x7B077D], ability id + 5) after this check, so the pick goes there; it comes from the hit's
+        // damage, not a new random draw, so the game's own draws stay as they were.
+        if (*(byte*)_formula == 2 && *(ushort*)_weaponId == WizardsRod)
+            *(byte*)(_abilityId + 5) = WizardsRodSpells[Math.Max(0, Damage()) % WizardsRodSpells.Length];
         if (bypass == 0)
         {
             int chance;
@@ -343,7 +348,8 @@ internal sealed unsafe class WeaponHooks
 
     public const int FistBraveAdd = 40, FistDivisor = 30;
     public const int ProcPaFactor = 5, ProcCap = 80, AxeFlailProc = 50, RodStaffCast = 100, GoldenStaffCast = 25;
-    private const ushort GoldenStaff = 64;
+    private const ushort GoldenStaff = 64, WizardsRod = 56;
+    private static readonly byte[] WizardsRodSpells = { 18, 22, 26 }; // Firaga, Thundaga, Blizzaga
 
     private int Damage() { byte* r = *(byte**)_result; return r == null ? -1 : *(short*)(r + 6); }
 

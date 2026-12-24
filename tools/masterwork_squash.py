@@ -1,9 +1,11 @@
-"""Masterwork squash draft (research/equipment_audit.md, round 2 section 8). Prints the proposal table; changes nothing.
+"""Masterwork squash (research/equipment_audit.md, round 3 section 4; Victor approved 2026-12-24, applied in 2.17.0).
 
 Rule per weapon line (Masterwork tier only, Common and Legendary untouched):
-  T = the highest WP among the line's shop-sold Masterwork pieces (the late-game ceiling, unchanged)
-  band = [ceil(0.85 x T), T]; unsold (rare) Masterwork may go to T + 1
-  in lines with T >= 10, a piece with a strong feature (feature score >= 2.5) sits 1 WP lower (floor - 1 at least)
+  anchor = round((median WP of the line's shop-sold Masterwork + WP that kills a typical Lv33 target in 5 hits) / 2)
+  band = [floor(0.9 x anchor), ceil(1.1 x anchor)]; unsold (rare) Masterwork may go 1 above the band
+  a piece above the band with a strong feature (feature score >= 2.5) keeps its WP: a price-lever candidate for the
+  currency pass (marked "price")
+With --apply it writes the new WP into ItemWeaponData.xml (live and Options/Base).
 Rods and staves are left out (they are judged by the spell they cast every hit), as are throwing items and bombs.
 Run: /e/Dev/FFT/.re-venv/Scripts/python.exe -I -X utf8 tools/masterwork_squash.py
 """
@@ -33,25 +35,49 @@ lines = defaultdict(list)
 for r in A.rows:
     if r['kind'] == 'Weapon' and r['source'] == 'vanilla' and r['cat'] in A.USER and r['cat'] not in SKIP and TIER[r['id']] == 'Masterwork':
         lines[r['cat']].append(r)
-print('| Line (ceiling) | Item (tier) | WP now → proposed | Hits at its tier | Features / identity |')
+import statistics
+APPLY = '--apply' in sys.argv
+changes = {}
+
+
+def wp_for_hits(fam, lv, hits):
+    t = A.typical(lv) / hits
+    w = 1
+    while A.weapon_damage(fam, w, {}, lv) < t and w < 40:
+        w += 1
+    return w
+
+
+print('| Line (anchor, band) | Item (tier) | WP now → new | Hits at its tier | Features / identity |')
 print('|---|---|---|---|---|')
 for fam, its in lines.items():
     sold = [r for r in its if r['chapter'] != 'rare']
-    T = max(r['wp'] for r in (sold or its))
-    floor = math.ceil(0.85 * T)
+    med = statistics.median(r['wp'] for r in (sold or its))
+    anchor = round((med + wp_for_hits(fam, 33, 5)) / 2)
+    lo, hi = math.floor(0.9 * anchor), math.ceil(1.1 * anchor)
     first = True
     for r in sorted(its, key=lambda r: (r['lv'], r['wp'])):
-        top = T + 1 if r['chapter'] == 'rare' and sold else T
-        new = min(max(r['wp'], floor), top)
-        if r['feat_score'] >= 2.5 and T >= 10 and sold:
-            new = max(floor - 1, min(new, top - 1))
+        top = hi + 1 if r['chapter'] == 'rare' else hi
+        new = min(max(r['wp'], lo), top)
+        price = r['wp'] > top and r['feat_score'] >= 2.5
+        if price:
+            new = r['wp']
+        if new != r['wp']:
+            changes[r['id']] = new
         h1 = round(A.typical(r['lv']) / max(1, A.weapon_damage(fam, new, r['nums'], r['lv'])), 1)
         feat = r['abilities'].split('; range')[0] if '; range' in r['abilities'] else ('' if r['abilities'].startswith('range') else r['abilities'])
         feat = re.sub(r' \((?:19|50|100)%[^)]*\)', '', feat.replace('on hit: AllOrNothing: ', 'inflicts ').replace('on hit: ', ''))
         idea = IDEA.get(r['name'], '')
-        if not feat and not idea:
-            idea = 'needs an identity'
+        if price:
+            feat = (feat + '; ' if feat else '') + '**price** (above the band for its feature)'
         wp = f"{r['wp']} → **{new}**" if new != r['wp'] else f"{r['wp']}"
         h = f"{r['htk_tier']} → {h1}" if new != r['wp'] else f"{r['htk_tier']}"
-        print(f"| {fam + f' ({T})' if first else ''} | {r['name']} ({r['chapter']}) | {wp} | {h} | {feat}{(' / idea: ' if feat else 'idea: ') + idea if idea else ''} |")
+        print(f"| {fam + f' ({anchor}, {lo}-{hi})' if first else ''} | {r['name']} ({r['chapter']}) | {wp} | {h} | {feat}{(' / idea: ' if feat else 'idea: ') + idea if idea else ''} |")
         first = False
+if APPLY:
+    from apply_2_14 import set_value, LIVE, BASE
+    for d_ in (LIVE, BASE):
+        for i, v in changes.items():
+            sub = int(A.ITEMS[i].get('AdditionalDataId', i))
+            set_value(os.path.join(d_, 'ItemWeaponData.xml'), 'ItemWeapon', sub, 'Power', v)
+    print(f'applied {len(changes)} WP changes')

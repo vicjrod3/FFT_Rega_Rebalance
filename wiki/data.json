@@ -1,6 +1,6 @@
 {
  "mod": "Regabond's Rebalance",
- "version": "2.16.0",
+ "version": "2.17.0",
  "notes": "Effective data with every Configure Mod option at its default. Chapters: Ch1..Ch4 by shop unlock; \"rare\" = not sold.",
  "chapter_levels": {
   "Ch1": 1,
@@ -357,7 +357,7 @@
    "unlock_level": 18,
    "price": 1800,
    "wotl": false,
-   "wp": 5,
+   "wp": 6,
    "parry": 15,
    "formula": 1,
    "element": null,
@@ -367,11 +367,11 @@
    "natural_user": "Thief",
    "damage": {
     "lv10": null,
-    "lv20": 30,
-    "lv35": 35,
-    "lv50": 40
+    "lv20": 36,
+    "lv35": 42,
+    "lv50": 48
    },
-   "hits_to_ko_at_tier": 6.0,
+   "hits_to_ko_at_tier": 5.0,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -399,7 +399,7 @@
    "unlock_level": 30,
    "price": 3000,
    "wotl": false,
-   "wp": 5,
+   "wp": 6,
    "parry": 40,
    "formula": 1,
    "element": null,
@@ -410,10 +410,10 @@
    "damage": {
     "lv10": null,
     "lv20": null,
-    "lv35": 35,
-    "lv50": 40
+    "lv35": 42,
+    "lv50": 48
    },
-   "hits_to_ko_at_tier": 7.0,
+   "hits_to_ko_at_tier": 5.9,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -1126,7 +1126,7 @@
    "unlock_level": 15,
    "price": 2500,
    "wotl": false,
-   "wp": 6,
+   "wp": 7,
    "parry": 15,
    "formula": 6,
    "element": null,
@@ -1135,12 +1135,12 @@
    "on_hit": "drains HP",
    "natural_user": "Knight",
    "damage": {
-    "lv10": 30,
-    "lv20": 36,
-    "lv35": 42,
-    "lv50": 54
+    "lv10": 35,
+    "lv20": 42,
+    "lv35": 49,
+    "lv50": 63
    },
-   "hits_to_ko_at_tier": 5.3,
+   "hits_to_ko_at_tier": 4.6,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -1380,7 +1380,7 @@
    "unlock_level": 40,
    "price": 14000,
    "wotl": false,
-   "wp": 10,
+   "wp": 9,
    "parry": 15,
    "formula": 1,
    "element": "Ice",
@@ -1391,10 +1391,10 @@
    "damage": {
     "lv10": null,
     "lv20": null,
-    "lv35": 70,
-    "lv50": 90
+    "lv35": 63,
+    "lv50": 81
    },
-   "hits_to_ko_at_tier": 3.7,
+   "hits_to_ko_at_tier": 4.1,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -1424,7 +1424,7 @@
    "unlock_level": 44,
    "price": 20000,
    "wotl": false,
-   "wp": 10,
+   "wp": 9,
    "parry": 15,
    "formula": 1,
    "element": null,
@@ -1436,9 +1436,9 @@
     "lv10": null,
     "lv20": null,
     "lv35": null,
-    "lv50": 90
+    "lv50": 81
    },
-   "hits_to_ko_at_tier": 4.0,
+   "hits_to_ko_at_tier": 4.5,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -1468,7 +1468,7 @@
    "unlock_level": null,
    "price": 10,
    "wotl": false,
-   "wp": 4,
+   "wp": 7,
    "parry": 50,
    "formula": 1,
    "element": null,
@@ -1480,9 +1480,9 @@
     "lv10": null,
     "lv20": null,
     "lv35": null,
-    "lv50": 36
+    "lv50": 63
    },
-   "hits_to_ko_at_tier": 9.7,
+   "hits_to_ko_at_tier": 5.5,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -1785,7 +1785,7 @@
    "unlock_level": 21,
    "price": 1600,
    "wotl": false,
-   "wp": 8,
+   "wp": 10,
    "parry": 5,
    "formula": 1,
    "element": null,
@@ -1795,11 +1795,11 @@
    "natural_user": "Samurai",
    "damage": {
     "lv10": null,
-    "lv20": 32,
-    "lv35": 32,
-    "lv50": 40
+    "lv20": 40,
+    "lv35": 40,
+    "lv50": 50
    },
-   "hits_to_ko_at_tier": 6.2,
+   "hits_to_ko_at_tier": 5.0,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -1827,7 +1827,7 @@
    "unlock_level": 21,
    "price": 3000,
    "wotl": false,
-   "wp": 8,
+   "wp": 10,
    "parry": 5,
    "formula": 1,
    "element": "Dark",
@@ -1837,11 +1837,11 @@
    "natural_user": "Samurai",
    "damage": {
     "lv10": null,
-    "lv20": 32,
-    "lv35": 32,
-    "lv50": 40
+    "lv20": 40,
+    "lv35": 40,
+    "lv50": 50
    },
-   "hits_to_ko_at_tier": 6.2,
+   "hits_to_ko_at_tier": 5.0,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -1871,7 +1871,7 @@
    "unlock_level": 24,
    "price": 5000,
    "wotl": false,
-   "wp": 9,
+   "wp": 10,
    "parry": 5,
    "formula": 2,
    "element": null,
@@ -1881,11 +1881,11 @@
    "natural_user": "Samurai",
    "damage": {
     "lv10": null,
-    "lv20": 36,
-    "lv35": 36,
-    "lv50": 45
+    "lv20": 40,
+    "lv35": 40,
+    "lv50": 50
    },
-   "hits_to_ko_at_tier": 5.8,
+   "hits_to_ko_at_tier": 5.3,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -2087,7 +2087,7 @@
    "unlock_level": 44,
    "price": 22000,
    "wotl": false,
-   "wp": 15,
+   "wp": 14,
    "parry": 5,
    "formula": 1,
    "element": null,
@@ -2099,9 +2099,9 @@
     "lv10": null,
     "lv20": null,
     "lv35": null,
-    "lv50": 75
+    "lv50": 70
    },
-   "hits_to_ko_at_tier": 4.3,
+   "hits_to_ko_at_tier": 4.6,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -2260,7 +2260,7 @@
    "unlock_level": 21,
    "price": 4000,
    "wotl": false,
-   "wp": 6,
+   "wp": 7,
    "parry": 0,
    "formula": 2,
    "element": null,
@@ -2270,11 +2270,11 @@
    "natural_user": "Geomancer",
    "damage": {
     "lv10": null,
-    "lv20": 31,
-    "lv35": 36,
-    "lv50": 47
+    "lv20": 36,
+    "lv35": 42,
+    "lv50": 55
    },
-   "hits_to_ko_at_tier": 6.4,
+   "hits_to_ko_at_tier": 5.5,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -2364,13 +2364,16 @@
    "shield_evasion": null,
    "accessory_evasion": null,
    "item_evasion": null,
-   "bonuses": {},
-   "abilities": "range 1 (melee); Doublehand-able, dual-wield; parry 5",
-   "feature_score": 0.0,
+   "bonuses": {
+    "MA": 1
+   },
+   "abilities": "MA +1; range 1 (melee); Doublehand-able, dual-wield; parry 5",
+   "feature_score": 1.0,
    "effective_hp": null,
-   "description": "A rod fashioned from evergreen wood.\nTier: Common\nScaling: PA",
+   "description": "A rod fashioned from evergreen wood.\nEquipped: MA +1\nTier: Common\nScaling: PA",
    "keywords": [
     "Doublehand-able",
+    "MA",
     "dual-wield"
    ]
   },
@@ -2565,11 +2568,11 @@
    "wotl": false,
    "wp": 2,
    "parry": 5,
-   "formula": 1,
+   "formula": 2,
    "element": null,
    "range": "1",
    "attack_flags": "TwoHands, TwoSwords, Striking",
-   "on_hit": null,
+   "on_hit": "casts Firaga (100%, wielder's MA)",
    "natural_user": "Black Mage",
    "damage": {
     "lv10": null,
@@ -2586,10 +2589,10 @@
    "bonuses": {
     "MA": 2
    },
-   "abilities": "MA +2; range 1 (melee); Doublehand-able, dual-wield; parry 5",
-   "feature_score": 2.0,
+   "abilities": "MA +2; on hit: casts Firaga (100%, wielder's MA); range 1 (melee); Doublehand-able, dual-wield; parry 5",
+   "feature_score": 3.5,
    "effective_hp": null,
-   "description": "A rod that enhances the mystical prowess of its wielder.\nEquipped: MA +2\nTier: Masterwork\nScaling: PA",
+   "description": "A rod that enhances the mystical prowess of its wielder.\nOn hit: always casts Firaga, Thundaga or Blizzaga\nEquipped: MA +2\nTier: Masterwork\nScaling: PA",
    "keywords": [
     "Doublehand-able",
     "MA",
@@ -2870,11 +2873,11 @@
    "wotl": false,
    "wp": 3,
    "parry": 20,
-   "formula": 1,
+   "formula": 2,
    "element": null,
    "range": "1",
    "attack_flags": "TwoHands, TwoSwords, Striking",
-   "on_hit": null,
+   "on_hit": "casts Syphon (100%, wielder's MA)",
    "natural_user": "White Mage",
    "damage": {
     "lv10": null,
@@ -2891,10 +2894,10 @@
    "bonuses": {
     "MA": 2
    },
-   "abilities": "MA +2; range 1 (melee); Doublehand-able, dual-wield; parry 20; XA = MA",
-   "feature_score": 2.0,
+   "abilities": "MA +2; on hit: casts Syphon (100%, wielder's MA); range 1 (melee); Doublehand-able, dual-wield; parry 20; XA = MA",
+   "feature_score": 3.5,
    "effective_hp": null,
-   "description": "This cypress staff increases the mystical prowess of its wielder.\nEquipped: MA +2\nTier: Masterwork\nScaling: MA",
+   "description": "This cypress staff increases the mystical prowess of its wielder.\nOn hit: always casts Syphon\nEquipped: MA +2\nTier: Masterwork\nScaling: MA",
    "keywords": [
     "Doublehand-able",
     "MA",
@@ -3046,7 +3049,7 @@
    "unlock_level": 24,
    "price": 1200,
    "wotl": false,
-   "wp": 7,
+   "wp": 9,
    "parry": 0,
    "formula": 2,
    "element": null,
@@ -3056,11 +3059,11 @@
    "natural_user": "Geomancer",
    "damage": {
     "lv10": null,
-    "lv20": 31,
-    "lv35": 36,
-    "lv50": 47
+    "lv20": 40,
+    "lv35": 47,
+    "lv50": 60
    },
-   "hits_to_ko_at_tier": 6.8,
+   "hits_to_ko_at_tier": 5.3,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -3219,7 +3222,7 @@
    "unlock_level": 21,
    "price": 5000,
    "wotl": false,
-   "wp": 4,
+   "wp": 5,
    "parry": 5,
    "formula": 3,
    "element": null,
@@ -3229,11 +3232,11 @@
    "natural_user": "Chemist",
    "damage": {
     "lv10": null,
-    "lv20": 28,
-    "lv35": 28,
-    "lv50": 32
+    "lv20": 35,
+    "lv35": 35,
+    "lv50": 40
    },
-   "hits_to_ko_at_tier": 7.1,
+   "hits_to_ko_at_tier": 5.7,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -3672,7 +3675,7 @@
    "unlock_level": 44,
    "price": 20000,
    "wotl": false,
-   "wp": 9,
+   "wp": 8,
    "parry": 5,
    "formula": 1,
    "element": null,
@@ -3684,9 +3687,9 @@
     "lv10": null,
     "lv20": null,
     "lv35": null,
-    "lv50": 72
+    "lv50": 64
    },
-   "hits_to_ko_at_tier": 4.5,
+   "hits_to_ko_at_tier": 5.1,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -3789,7 +3792,7 @@
    "unlock_level": 15,
    "price": 2000,
    "wotl": false,
-   "wp": 5,
+   "wp": 6,
    "parry": 0,
    "formula": 1,
    "element": "Ice",
@@ -3798,12 +3801,12 @@
    "on_hit": null,
    "natural_user": "Archer",
    "damage": {
-    "lv10": 25,
-    "lv20": 30,
-    "lv35": 35,
-    "lv50": 40
+    "lv10": 30,
+    "lv20": 36,
+    "lv35": 42,
+    "lv50": 48
    },
-   "hits_to_ko_at_tier": 6.4,
+   "hits_to_ko_at_tier": 5.3,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -3830,7 +3833,7 @@
    "unlock_level": 21,
    "price": 3000,
    "wotl": false,
-   "wp": 5,
+   "wp": 6,
    "parry": 0,
    "formula": 1,
    "element": "Lightning",
@@ -3840,11 +3843,11 @@
    "natural_user": "Archer",
    "damage": {
     "lv10": null,
-    "lv20": 30,
-    "lv35": 35,
-    "lv50": 40
+    "lv20": 36,
+    "lv35": 42,
+    "lv50": 48
    },
-   "hits_to_ko_at_tier": 6.6,
+   "hits_to_ko_at_tier": 5.5,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -4200,7 +4203,7 @@
    "unlock_level": 21,
    "price": 3000,
    "wotl": false,
-   "wp": 5,
+   "wp": 6,
    "parry": 15,
    "formula": 2,
    "element": null,
@@ -4210,11 +4213,11 @@
    "natural_user": "Mystic",
    "damage": {
     "lv10": null,
-    "lv20": 25,
-    "lv35": 35,
-    "lv50": 40
+    "lv20": 30,
+    "lv35": 42,
+    "lv50": 48
    },
-   "hits_to_ko_at_tier": 7.9,
+   "hits_to_ko_at_tier": 6.6,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -4241,7 +4244,7 @@
    "unlock_level": 30,
    "price": 6000,
    "wotl": false,
-   "wp": 5,
+   "wp": 6,
    "parry": 15,
    "formula": 2,
    "element": null,
@@ -4252,10 +4255,10 @@
    "damage": {
     "lv10": null,
     "lv20": null,
-    "lv35": 35,
-    "lv50": 40
+    "lv35": 42,
+    "lv50": 48
    },
-   "hits_to_ko_at_tier": 8.2,
+   "hits_to_ko_at_tier": 6.9,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -4364,7 +4367,7 @@
    "unlock_level": 15,
    "price": 1000,
    "wotl": false,
-   "wp": 6,
+   "wp": 7,
    "parry": 10,
    "formula": 1,
    "element": null,
@@ -4373,12 +4376,12 @@
    "on_hit": null,
    "natural_user": "Dragoon",
    "damage": {
-    "lv10": 30,
-    "lv20": 36,
-    "lv35": 42,
-    "lv50": 54
+    "lv10": 35,
+    "lv20": 42,
+    "lv35": 49,
+    "lv50": 63
    },
-   "hits_to_ko_at_tier": 4.5,
+   "hits_to_ko_at_tier": 3.8,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -4406,7 +4409,7 @@
    "unlock_level": 21,
    "price": 2000,
    "wotl": false,
-   "wp": 6,
+   "wp": 7,
    "parry": 10,
    "formula": 1,
    "element": null,
@@ -4416,11 +4419,11 @@
    "natural_user": "Dragoon",
    "damage": {
     "lv10": null,
-    "lv20": 36,
-    "lv35": 42,
-    "lv50": 54
+    "lv20": 42,
+    "lv35": 49,
+    "lv50": 63
    },
-   "hits_to_ko_at_tier": 5.5,
+   "hits_to_ko_at_tier": 4.7,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -4624,7 +4627,7 @@
    "unlock_level": null,
    "price": 44000,
    "wotl": false,
-   "wp": 12,
+   "wp": 10,
    "parry": 10,
    "formula": 1,
    "element": null,
@@ -4636,9 +4639,9 @@
     "lv10": null,
     "lv20": null,
     "lv35": null,
-    "lv50": 108
+    "lv50": 90
    },
-   "hits_to_ko_at_tier": 3.2,
+   "hits_to_ko_at_tier": 3.9,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -4666,7 +4669,7 @@
    "unlock_level": null,
    "price": 1000,
    "wotl": false,
-   "wp": 16,
+   "wp": 10,
    "parry": 10,
    "formula": 1,
    "element": null,
@@ -4678,9 +4681,9 @@
     "lv10": null,
     "lv20": null,
     "lv35": null,
-    "lv50": 144
+    "lv50": 90
    },
-   "hits_to_ko_at_tier": 2.4,
+   "hits_to_ko_at_tier": 3.9,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -4708,7 +4711,7 @@
    "unlock_level": 18,
    "price": 1000,
    "wotl": false,
-   "wp": 4,
+   "wp": 5,
    "parry": 20,
    "formula": 1,
    "element": null,
@@ -4718,11 +4721,11 @@
    "natural_user": "Mystic",
    "damage": {
     "lv10": null,
-    "lv20": 28,
-    "lv35": 36,
-    "lv50": 40
+    "lv20": 35,
+    "lv35": 45,
+    "lv50": 50
    },
-   "hits_to_ko_at_tier": 6.4,
+   "hits_to_ko_at_tier": 5.1,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -4749,7 +4752,7 @@
    "unlock_level": 21,
    "price": 1400,
    "wotl": false,
-   "wp": 4,
+   "wp": 5,
    "parry": 20,
    "formula": 2,
    "element": null,
@@ -4759,11 +4762,11 @@
    "natural_user": "Mystic",
    "damage": {
     "lv10": null,
-    "lv20": 28,
-    "lv35": 36,
-    "lv50": 40
+    "lv20": 35,
+    "lv35": 45,
+    "lv50": 50
    },
-   "hits_to_ko_at_tier": 7.1,
+   "hits_to_ko_at_tier": 5.7,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -4959,7 +4962,7 @@
    "unlock_level": 44,
    "price": 20000,
    "wotl": false,
-   "wp": 8,
+   "wp": 7,
    "parry": 20,
    "formula": 1,
    "element": null,
@@ -4971,9 +4974,9 @@
     "lv10": null,
     "lv20": null,
     "lv35": null,
-    "lv50": 80
+    "lv50": 70
    },
-   "hits_to_ko_at_tier": 4.0,
+   "hits_to_ko_at_tier": 4.6,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -5009,7 +5012,7 @@
    "unlock_level": null,
    "price": 37000,
    "wotl": false,
-   "wp": 12,
+   "wp": 8,
    "parry": 20,
    "formula": 1,
    "element": null,
@@ -5021,9 +5024,9 @@
     "lv10": null,
     "lv20": null,
     "lv35": null,
-    "lv50": 120
+    "lv50": 80
    },
-   "hits_to_ko_at_tier": 2.9,
+   "hits_to_ko_at_tier": 4.4,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -5050,7 +5053,7 @@
    "unlock_level": 27,
    "price": 10000,
    "wotl": false,
-   "wp": 7,
+   "wp": 9,
    "parry": 0,
    "formula": 1,
    "element": "Earth",
@@ -5061,10 +5064,10 @@
    "damage": {
     "lv10": null,
     "lv20": null,
-    "lv35": 31,
-    "lv50": 36
+    "lv35": 40,
+    "lv50": 47
    },
-   "hits_to_ko_at_tier": 8.5,
+   "hits_to_ko_at_tier": 6.7,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -5094,7 +5097,7 @@
    "unlock_level": null,
    "price": 20000,
    "wotl": false,
-   "wp": 14,
+   "wp": 12,
    "parry": 0,
    "formula": 1,
    "element": "Earth",
@@ -5106,9 +5109,9 @@
     "lv10": null,
     "lv20": null,
     "lv35": null,
-    "lv50": 73
+    "lv50": 63
    },
-   "hits_to_ko_at_tier": 4.8,
+   "hits_to_ko_at_tier": 5.5,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -5135,7 +5138,7 @@
    "unlock_level": 33,
    "price": 30000,
    "wotl": false,
-   "wp": 8,
+   "wp": 9,
    "parry": 0,
    "formula": 1,
    "element": "Earth",
@@ -5146,10 +5149,10 @@
    "damage": {
     "lv10": null,
     "lv20": null,
-    "lv35": 36,
-    "lv50": 42
+    "lv35": 40,
+    "lv50": 47
    },
-   "hits_to_ko_at_tier": 7.2,
+   "hits_to_ko_at_tier": 6.5,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -5223,7 +5226,7 @@
    "unlock_level": 30,
    "price": 7000,
    "wotl": false,
-   "wp": 6,
+   "wp": 7,
    "parry": 50,
    "formula": 1,
    "element": null,
@@ -5234,10 +5237,10 @@
    "damage": {
     "lv10": null,
     "lv20": null,
-    "lv35": 36,
-    "lv50": 48
+    "lv35": 42,
+    "lv50": 56
    },
-   "hits_to_ko_at_tier": 6.9,
+   "hits_to_ko_at_tier": 5.9,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -12989,11 +12992,11 @@
    ],
    "item_evasion": null,
    "bonuses": {
-    "Absorb": "Dark, Holy, Water, Earth, Wind, Ice, Lightning, Fire",
+    "Half": "Dark, Holy, Water, Earth, Wind, Ice, Lightning, Fire",
     "Boost": "Dark, Holy, Water, Earth, Wind, Ice, Lightning, Fire"
    },
-   "abilities": "absorbs Dark, Holy, Water, Earth, Wind, Ice, Lightning, Fire; boosts Dark, Holy, Water, Earth, Wind, Ice, Lightning, Fire",
-   "feature_score": 12.0,
+   "abilities": "halves Dark, Holy, Water, Earth, Wind, Ice, Lightning, Fire; boosts Dark, Holy, Water, Earth, Wind, Ice, Lightning, Fire",
+   "feature_score": 8.0,
    "effective_hp": {
     "front": "x1.00",
     "side": "x1.00",

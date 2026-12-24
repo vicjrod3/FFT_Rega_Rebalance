@@ -819,5 +819,9 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <Id>43</Id>
       <EquipBonusId>82</EquipBonusId>
     </Item>
+    <Item>
+      <Id>51</Id>
+      <EquipBonusId>79</EquipBonusId>
+    </Item>
   </Entries>
 </ItemTable>
