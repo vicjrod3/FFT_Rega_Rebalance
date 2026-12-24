@@ -49,3 +49,15 @@ areapreview.txt (2.20.0) - area-damage preview research, read-only, needs Logs\e
   move it one tile, hold again. Do the same with an axe Attack with foes beside the target. Then back out.
   The log gets "area preview:" lines (the units in the area and their forecast data) and up to two
   "ui text (area target ...)" dumps of the numbers on screen. Delete the file afterwards.
+
+guildafford.txt (2.21.0) - Guild can't-afford check (TEST), works best with Logs\enable.txt:
+  a hire whose scaled fee is above your gil is refused before any gil is taken (the menu goes back a step).
+  Try one recruit you can't afford, then one you can. The log lists every Guild menu state change.
+  If the confirm box stays up or the menu stops answering after a refusal, press Cancel; the log tells me why.
+
+uniquetest.txt (2.21.0) - returning-unique test: every Guild list offers one story character from your roster
+  as a returning copy ("Agrias II" etc., 3x fee, the unique's Brave/Faith), with nobody lost. Look, don't hire it.
+
+denprobe.txt (2.21.0) - Poachers' Den research, read-only, needs Logs\enable.txt: at every shop or Guild payment
+  the log lists which save bytes changed. Buy two items at the Poachers' Den, then delete the file.
+

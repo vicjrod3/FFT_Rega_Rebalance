@@ -57,9 +57,26 @@ internal static unsafe class UniqueReturn
     private static string Dir => Path.Combine(FallenHooks.Dir ?? "", "Fallen");
 
     /// <summary>Picks a remembered unique to offer, or null.</summary>
+    /// <summary>2.21.0 Tests\uniquetest.txt: every Guild list offers a returning unique, picked from the uniques now in
+    /// the roster (as if one had fallen), so the offer, name, Brave/Faith and 3x fee can be checked in one visit with no
+    /// story character lost. Nothing is written to Fallen/ for such an offer; don't hire it (that copy would be real).</summary>
+    public static bool TestMode;
+
     public static (int id, byte[] rec)? Pick(Random rng, byte* roster, int rosterCount, int rosterSize)
     {
         ReturningIndex = ReturningId = -1;
+        if (TestMode)
+        {
+            var mine = new List<(int, byte[])>();
+            for (int i = 0; i < rosterCount; i++)
+            {
+                byte* r = roster + i * rosterSize;
+                if (r[RSlot] == 0xFF || r[RId] == 0 || r[RId] >= 0x80 || Never.Contains(r[RId]) || JobFor(r[RJob]) < 0) continue;
+                var b = new byte[rosterSize]; for (int k = 0; k < rosterSize; k++) b[k] = r[k];
+                mine.Add((r[RId], b));
+            }
+            if (mine.Count > 0) return mine[rng.Next(mine.Count)];
+        }
         string file = Path.Combine(Dir, "uniques.jsonl");
         if (FallenHooks.Dir == null || !File.Exists(file) || rng.Next(OfferOneIn) != 0) return null;
         var (hired, fell) = History();
@@ -182,7 +199,7 @@ internal static unsafe class UniqueReturn
     public static void Hired(int index)
     {
         if (index != ReturningIndex || ReturningId < 0) return;
-        try { Directory.CreateDirectory(Dir); File.AppendAllText(Path.Combine(Dir, "returned.txt"), $"hired {ReturningId} {ReturningGen} {ReturningName ?? "?"}" + Environment.NewLine); } catch { }
+        if (!TestMode) try { Directory.CreateDirectory(Dir); File.AppendAllText(Path.Combine(Dir, "returned.txt"), $"hired {ReturningId} {ReturningGen} {ReturningName ?? "?"}" + Environment.NewLine); } catch { }
         BattleLog.Write($"guild: returning unique 0x{ReturningId:X2} hired ({ReturningName ?? "generic name"}, generation {ReturningGen})");
         ReturningIndex = ReturningId = -1;
     }

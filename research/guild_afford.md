@@ -34,3 +34,15 @@ Fix options:
 - A real fix means a mid-function patch on that dispatch: if gil < the selected recruit's fee, show 0xB811 the way
   the entry gate does and take GuildFrame's cancel path instead of 0x2EF5A8. The cancel path's state values aren't
   known without a live look, so it is not built blind.
+
+## 2.21.0 (2026-12-24): built behind Tests\guildafford.txt
+- GuildFrame is 0x2EEE30 and switches on the menu state word 0x1848BB0. State 0x30 jumps straight to the hire
+  (result code 0x18 → 0x2EF5A8: fee, AddGil, sound 0x2C4880, 0x2C40BC, roster copy). States 0x18/0x1D, 0x31, 0x32,
+  0x35 have their own branches; 0x14 is the recruit list (the hire paths test for it).
+- The hook runs at GuildFrame's entry: when the state is 0x30 and gil < the selected recruit's scaled fee, it puts
+  the state back before the hire code runs. First refusal: the state seen just before 0x30; later ones: 0x14. Every
+  Guild state change is logged ("guild afford: state A -> B") so one run shows which return works.
+- Not done: the "not enough gil" message (0xB811 through 0x2D541C(msg, -1), as the entry gate shows it). It needs the
+  frame's message step, which the state log will show. The fee board already shows the scaled fee.
+- If the confirm window stays up or the menu stops answering after a refusal, that's the wrong return state: back
+  out with Cancel, and the log says which state it was.
