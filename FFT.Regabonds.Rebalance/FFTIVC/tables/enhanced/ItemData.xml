@@ -804,10 +804,12 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>258</Id> <!-- Akademy Beret / あかてみーへれー / beret de lacademie / akademiebarett -->
+      <AdditionalDataId>13</AdditionalDataId> <!-- 2.19.1: own HP row (Leather Cap's), was shared with Headgear -->
       <EquipBonusId>49</EquipBonusId>
     </Item>
     <Item>
       <Id>259</Id> <!-- Akademy Tunic / あかてみーこーと / manteau de lacademie / akademiejacke -->
+      <AdditionalDataId>42</AdditionalDataId> <!-- 2.19.1: own HP row (Clothing's), was shared with Chainmail -->
       <EquipBonusId>46</EquipBonusId>
     </Item>
     <Item>

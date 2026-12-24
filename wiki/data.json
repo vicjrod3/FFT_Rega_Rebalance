@@ -1,6 +1,6 @@
 {
  "mod": "Regabond's Rebalance",
- "version": "2.19.0",
+ "version": "2.19.1",
  "notes": "Effective data with every Configure Mod option at its default. Chapters: Ch1..Ch4 by shop unlock; \"rare\" = not sold.",
  "chapter_levels": {
   "Ch1": 1,
@@ -330,7 +330,7 @@
     "lv35": 28,
     "lv50": 32
    },
-   "hits_to_ko_at_tier": 7.1,
+   "hits_to_ko_at_tier": 7.2,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -1096,7 +1096,7 @@
     "lv35": 28,
     "lv50": 36
    },
-   "hits_to_ko_at_tier": 7.1,
+   "hits_to_ko_at_tier": 7.2,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -1140,7 +1140,7 @@
     "lv35": 49,
     "lv50": 63
    },
-   "hits_to_ko_at_tier": 4.6,
+   "hits_to_ko_at_tier": 4.7,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -2232,7 +2232,7 @@
     "lv35": 18,
     "lv50": 23
    },
-   "hits_to_ko_at_tier": 10.9,
+   "hits_to_ko_at_tier": 11.2,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -2796,7 +2796,7 @@
     "lv35": 36,
     "lv50": 44
    },
-   "hits_to_ko_at_tier": 5.1,
+   "hits_to_ko_at_tier": 5.2,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -3532,7 +3532,7 @@
     "lv35": 35,
     "lv50": 40
    },
-   "hits_to_ko_at_tier": 5.7,
+   "hits_to_ko_at_tier": 5.8,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -3765,7 +3765,7 @@
     "lv35": 28,
     "lv50": 32
    },
-   "hits_to_ko_at_tier": 7.1,
+   "hits_to_ko_at_tier": 7.2,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -3805,7 +3805,7 @@
     "lv35": 42,
     "lv50": 48
    },
-   "hits_to_ko_at_tier": 5.3,
+   "hits_to_ko_at_tier": 5.5,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -4380,7 +4380,7 @@
     "lv35": 49,
     "lv50": 63
    },
-   "hits_to_ko_at_tier": 3.8,
+   "hits_to_ko_at_tier": 3.9,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -5361,7 +5361,7 @@
     "lv35": 36,
     "lv50": 40
    },
-   "hits_to_ko_at_tier": 5.0,
+   "hits_to_ko_at_tier": 5.1,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -7073,7 +7073,7 @@
     "lv50": null
    },
    "hits_to_ko_at_tier": null,
-   "hp": 12,
+   "hp": 22,
    "mp": 0,
    "shield_evasion": null,
    "accessory_evasion": null,
@@ -7081,13 +7081,13 @@
    "bonuses": {
     "PA": 1
    },
-   "abilities": "HP +12; PA +1",
+   "abilities": "HP +22; PA +1",
    "feature_score": 1.0,
    "effective_hp": {
-    "front": 105,
-    "side": 58,
-    "back": 58,
-    "mag": 58
+    "front": 124,
+    "side": 68,
+    "back": 68,
+    "mag": 68
    },
    "description": "A leather covering that protects the wearer's head and ears. Designed with fighters in mind.\nEquipped: PA +1\nTier: Masterwork",
    "keywords": [
@@ -7793,19 +7793,19 @@
     "lv50": null
    },
    "hits_to_ko_at_tier": null,
-   "hp": 24,
+   "hp": 80,
    "mp": 0,
    "shield_evasion": null,
    "accessory_evasion": null,
    "item_evasion": null,
    "bonuses": {},
-   "abilities": "HP +24",
+   "abilities": "HP +80",
    "feature_score": 0.0,
    "effective_hp": {
-    "front": 111,
-    "side": 78,
-    "back": 78,
-    "mag": 78
+    "front": 191,
+    "side": 134,
+    "back": 134,
+    "mag": 134
    },
    "description": "Armor fashioned from countless interlocking metal rings.\nTier: Common",
    "keywords": []
@@ -11105,7 +11105,7 @@
     "lv50": null
    },
    "hits_to_ko_at_tier": null,
-   "hp": 24,
+   "hp": 26,
    "mp": 0,
    "shield_evasion": null,
    "accessory_evasion": null,
@@ -11113,13 +11113,13 @@
    "bonuses": {
     "Always": "Shell"
    },
-   "abilities": "HP +24; always Shell",
+   "abilities": "HP +26; always Shell",
    "feature_score": 2.0,
    "effective_hp": {
-    "front": 82,
-    "side": 45,
-    "back": 45,
-    "mag": 68
+    "front": 85,
+    "side": 47,
+    "back": 47,
+    "mag": 70
    },
    "description": "This durable tunic is awarded to Akademy students who score well in their tests.\nGrants: Shell\n(Bonus item)\nTier: Common",
    "keywords": [
