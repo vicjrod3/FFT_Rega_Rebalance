@@ -74,3 +74,23 @@ hit/damage box:
 **Plan after the log:** show the forecast of the unit under the cursor as today, plus a short "area: N foes, total
 X damage" line in the same box, or let the cursor-unit box cycle through the units in the area. Victor picks once
 the data is known.
+
+## Step 1c (2026-12-24, static): the AI already forecasts every unit in an area
+- The AI's action scorer 0x38ABA4 runs the action routine 0x281CE8 (after 0x28198C sets the unit's action), which
+  marks the area and fills **every** affected unit's result record. It then walks the returned unit list (stack
+  buffer +0x32, 0xFF-terminated) and adds each unit's unit +0x1EA (result +0x2C, the hit chance; 0x283C00 clears
+  the same word) into its score (0x1872358). The AI turn routine 0x31F130 sets the "auto" flag 0x186AF80 = 1 around
+  this (no random rolls), then 0 for the real action.
+- So the game has a ready "forecast this action on everyone in its area" path: flag 1, 0x28198C + 0x281CE8 for the
+  acting unit, read each listed unit's record, flag back. That's the game's own numbers for an area preview (no
+  formulas of ours), which is what Victor asked for (reuse the game's forecast).
+- Still unknown: whether the player's cursor box uses the same path (then every unit's record is already filled
+  while aiming, and only the display is new), and which HUD pieces show hit % and damage. The 2.20.0 probe answers
+  both on the next run.
+- Build plan after the run:
+  1. If the records are filled while aiming: read them on the aim-change event (the area hook), nothing to compute.
+  2. If not: on aim change, run the AI's path once for the aimed action (flag 1, then restore), on the game's thread
+     inside the area hook, never per frame.
+  3. Display: feed the existing forecast box with the unit under the cursor (vanilla) and add one line "Area: N
+     targets, ~X total damage, lowest hit Y%" in the same box's text piece (copy of the game's piece, like the GJP
+     line), or let L/R cycle through the units in the area if the box can be refilled. Victor picks.
