@@ -17,6 +17,10 @@ namespace FFT.Regabonds.Rebalance;
 /// <item>So for an axe Attack the hook runs 0x280B40 on a copy of the record whose ability is Tri-Attack (340: range 1,
 /// area 1, 3 directions), then clears the area mark (tile +5 bit 0x80) on tiles that hold the attacker's allies
 /// (same team bits, unit +0x1EE and 0x30).</item>
+/// <item>2.18.1: that hook only drives the targeting screen. When the attack runs (0x281CE8, also the AI's forecast
+/// 0x283C00), the area comes from 0x281C24, which sends class-8 attacks to 0x280170 (one tile) instead of 0x27FFE8;
+/// its unit list (0x282754) then takes every unit on a marked tile. The 2.18.0 test hit only the target for that
+/// reason. So 0x281C24 is hooked too, with the same Tri-Attack area, and every foe on the 3 tiles is hit.</item>
 /// </list>
 /// The proc that axes had (Ashura at 50%) is off while this is on (WeaponHooks.ProcChance).
 /// </summary>
@@ -34,19 +38,24 @@ internal sealed unsafe class AxeCleave
                                           "44 0F B6 6C 24 20 0F BF 4C 24 22";
     private const string TileSig = "48 83 EC 48 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 38 BA 14 00 00 00 4C 8B C1 44 8B CA " +
                                    "48 8D 4C 24 20 E8 ?? ?? ?? ?? 0F B6 0D ?? ?? ?? ?? 38 4C 24 2C 73";
+    private const string ExecAreaSig = "48 89 5C 24 08 48 89 74 24 10 48 89 7C 24 18 41 56 48 83 EC 20 0F B6 41 01 48 8B F9 " +
+                                       "48 8D 0D ?? ?? ?? ?? C6 02 00 45 32 C0 40 32 F6 4C 8B F2";
     private const string ItemDataSig = "0F B7 C1 BA 00 01 00 00 66 3B CA 48 8D 0D ?? ?? ?? ?? 48 8D 04 40 73 0A";
 
     [Function(CallingConventions.Microsoft)] public delegate int AreaFn(byte* record);
+    [Function(CallingConventions.Microsoft)] public delegate int ExecAreaFn(byte* record, byte* flags);
     [Function(CallingConventions.Microsoft)] public delegate nint ItemDataFn(ushort itemId);
 
+    private IHook<ExecAreaFn>? _execHook; private ExecAreaFn? _execFn;
     private IHook<AreaFn>? _hook; private AreaFn? _fn, _abilityArea; private ItemDataFn? _itemData;
     private byte* _units, _kindClass, _width, _tiles;
 
     public static void Install(ExeImage exe, IReloadedHooks hooks, nint baseAddress, Action<string, bool> log, List<object> keep)
     {
         if (!On) return;
-        nint a = exe.Find(AreaSig), b = exe.Find(AbilityAreaSig), t = exe.Find(TileSig), i = exe.Find(ItemDataSig);
-        if (a == 0 || b == 0 || t == 0 || i == 0) { log("axe cleave: area code not found - axes hit one tile.", true); return; }
+        nint a = exe.Find(AreaSig), b = exe.Find(AbilityAreaSig), t = exe.Find(TileSig), i = exe.Find(ItemDataSig),
+             x = exe.Find(ExecAreaSig);
+        if (a == 0 || b == 0 || t == 0 || i == 0 || x == 0) { log("axe cleave: area code not found - axes hit one tile.", true); return; }
         var h = new AxeCleave
         {
             _units = (byte*)(baseAddress + *(int*)(a + 0x46) - 1),   // cmp byte [rdx+r8+units+1], 0xFF
@@ -57,8 +66,9 @@ internal sealed unsafe class AxeCleave
         h._abilityArea = hooks.CreateWrapper<AreaFn>((long)b, out _);
         h._itemData = hooks.CreateWrapper<ItemDataFn>((long)i, out _);
         h._hook = hooks.CreateHook<AreaFn>(h._fn = h.OnArea, (long)a).Activate();
+        h._execHook = hooks.CreateHook<ExecAreaFn>(h._execFn = h.OnExecArea, (long)x).Activate();
         keep.Add(h);
-        log($"axe cleave TEST ON: axe attacks hit front and both sides, never allies (area hook at 0x{a - baseAddress:X}).", false);
+        log($"axe cleave TEST ON: axe attacks hit every foe in front and on both sides, never allies (area hooks at 0x{a - baseAddress:X}, 0x{x - baseAddress:X}).", false);
     }
 
     private bool HoldsAxe(byte* u)
@@ -68,18 +78,24 @@ internal sealed unsafe class AxeCleave
 
     private bool IsAxe(ushort id) => id != 0 && id < 0x100 && *(byte*)(_itemData!(id) + 5) == TypeAxe;
 
-    private int OnArea(byte* rec)
+    /// <summary>The unit of an axe weapon Attack, or null.</summary>
+    private byte* AxeAttacker(byte* rec)
     {
         int unit = rec[0];
-        if (unit >= Units || _kindClass[rec[1]] != ClassWeaponAttack) return _hook!.OriginalFunction(rec);
+        if (unit >= Units || _kindClass[rec[1]] != ClassWeaponAttack) return null;
         byte* u = _units + unit * UnitSize;
-        if (u[1] == 0xFF || !HoldsAxe(u)) return _hook!.OriginalFunction(rec);
+        return u[1] == 0xFF || !HoldsAxe(u) ? null : u;
+    }
+
+    /// <summary>Marks Tri-Attack's area for the record and unmarks allies' tiles; 0x280B40's result (-1: out of reach).</summary>
+    private int Cleave(byte* rec, byte* u, string where)
+    {
         byte* copy = stackalloc byte[20];
         for (int k = 0; k < 20; k++) copy[k] = rec[k];
         *(ushort*)(copy + 2) = TriAttack;
         int r = _abilityArea!(copy);
-        if (r == -1) return _hook!.OriginalFunction(rec); // not a place Tri-Attack can reach: plain one-tile attack
-        int team = u[UTeam] & 0x30, cleared = 0, hit = 0;
+        if (r == -1) return r;
+        int unit = rec[0], team = u[UTeam] & 0x30, cleared = 0, hit = 0;
         for (int k = 0; k < Units; k++)
         {
             byte* o = _units + k * UnitSize;
@@ -90,7 +106,27 @@ internal sealed unsafe class AxeCleave
             if (k != unit && (o[UTeam] & 0x30) != team) { hit++; continue; }
             *mark &= 0x7F; cleared++;
         }
-        if (BattleLog.On) BattleLog.Write($"axe cleave: {BattleLog.Unit(u)} attacks 3 tiles, {hit} foe(s) in the area, {cleared} ally tile(s) left out");
+        if (BattleLog.On) BattleLog.Write($"axe cleave ({where}): {BattleLog.Unit(u)} attacks 3 tiles, {hit} foe(s) in the area, {cleared} ally tile(s) left out");
+        return r;
+    }
+
+    private int OnArea(byte* rec)
+    {
+        byte* u = AxeAttacker(rec);
+        if (u == null) return _hook!.OriginalFunction(rec);
+        int r = Cleave(rec, u, "target");
+        if (r == -1) return _hook!.OriginalFunction(rec); // not a place Tri-Attack can reach: plain one-tile attack
         return r == 0 ? 1 : 0; // as the game's area routine maps its sub-routines' results
+    }
+
+    /// <summary>0x281C24 (the area when an action runs): for an axe Attack the same area instead of 0x280170's one tile.
+    /// It returns -1 for "no area" and otherwise what the area routine gave; class 8 leaves *flags 0.</summary>
+    private int OnExecArea(byte* rec, byte* flags)
+    {
+        byte* u = AxeAttacker(rec);
+        if (u == null) return _execHook!.OriginalFunction(rec, flags);
+        *flags = 0;
+        int r = Cleave(rec, u, "hit");
+        return r == -1 ? _execHook!.OriginalFunction(rec, flags) : 0;
     }
 }
