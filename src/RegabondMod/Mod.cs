@@ -73,6 +73,7 @@ public class Mod : IMod
         try { PotionHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"hybrid potions failed: {e.Message}", true); }
         try { AxeCleave.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"axe cleave failed: {e.Message}", true); }
         try { MoveHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"after-move hooks failed: {e.Message}", true); }
+        try { DenReturns.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"Den returns failed: {e.Message}", true); }
         try { GilLog.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"gil log failed: {e.Message}", true); }
         try { ReactionHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"reaction hooks failed: {e.Message}", true); }
         GeomancerInnate.On = config.GenericInnates == OnOff.On;
@@ -89,6 +90,7 @@ public class Mod : IMod
         ReactionHooks.TestCounter = File.Exists(Path.Combine(modDir, "Tests", "secondreaction.txt")); // 2.11.0 fall-through test
         ReactionHooks.TestNature = File.Exists(Path.Combine(modDir, "Tests", "naturewrath.txt")); // 2.12.0: Nature's Wrath also answers weapon hits (probe)
         UiTextProbe.GateOff = File.Exists(Path.Combine(modDir, "Tests", "uigate-off.txt")); // 2.10.7 A/B timing switch
+        GilLog.DenProbe = BattleLog.On && File.Exists(Path.Combine(modDir, "Tests", "denprobe.txt")); // 2.21.0 probe
         AreaPreview.On = BattleLog.On && File.Exists(Path.Combine(modDir, "Tests", "areapreview.txt")); // 2.20.0 probe
         UiTextProbe.HudOn = File.Exists(Path.Combine(modDir, "Tests", "hudwatch.txt")); // 2.11.4: the HUD layout log cost up to 16 ms a look
         try { MenuProbe.Init(exeBase, modDir); } catch (Exception e) { log($"menu probe failed: {e.Message}", true); }
