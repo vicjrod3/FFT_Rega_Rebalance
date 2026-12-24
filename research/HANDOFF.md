@@ -8,6 +8,8 @@
   "extra status record 101 (19%) landed" and Oil on the target. A run with the chance at 100% would settle it fast.
 - **HP cap test (Tests\hpcap.txt):** confirmed (first player unit 1500/1500). Turn it off (rename to hpcap.off.txt)
   once nothing else needs it.
+- Area preview probe (2.20.0): make Tests\areapreview.txt, aim an area spell at 2+ units and an axe Attack with
+  foes beside the target, hold 2 s each; the "area preview:" lines and "ui text (area target" dumps feed the build.
 
 ## Older notes (2026-12-22, overnight)
 
