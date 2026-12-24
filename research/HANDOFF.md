@@ -1,4 +1,15 @@
-# Handoff (2026-12-22, overnight)
+# Handoff
+
+## Pending in-game checks (Victor, 2026-12-24: keep as reminders)
+- **Axe cleave (2.19.0):** one swing with two foes in the three tiles (front + both sides). Both should take damage and
+  the battle log line should read "axe cleave (hit): ... 2 foe(s) in the area". Side-tile hits and ally skipping are
+  already confirmed (2.18.1 test).
+- **Flame Rod + Oil (Tests\procstack.txt on):** Oil has never landed yet (3 rolls at 19%, all missed). Look for
+  "extra status record 101 (19%) landed" and Oil on the target. A run with the chance at 100% would settle it fast.
+- **HP cap test (Tests\hpcap.txt):** confirmed (first player unit 1500/1500). Turn it off (rename to hpcap.off.txt)
+  once nothing else needs it.
+
+## Older notes (2026-12-22, overnight)
 
 **Installed: 2.9.18 (pending install)** (check ModVersion in C:\Reloaded-II\Mods\FFT.Regabonds.Rebalance\ModConfig.json).
 
