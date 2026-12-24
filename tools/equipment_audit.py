@@ -112,7 +112,7 @@ def bonus_text(b):
     for k, lab in (('InnateStatus', 'Always'), ('StartingStatus', 'Starts'), ('ImmuneStatus', 'Immune'),
                    ('AbsorbElements', 'Absorb'), ('NullifyElements', 'Null'), ('HalveElements', 'Half'),
                    ('WeakElements', 'Weak'), ('StrongElements', 'Boost')):
-        v = b.get(k, 'None')
+        v = (b.get(k, 'None') or 'None').replace('\xa0', ' ').replace(',  ', ', ')
         if v and v != 'None':
             parts.append(f'{lab}: {v}'); nums[lab] = v
     if b.get('BoostJP') == 'true':
@@ -232,16 +232,25 @@ for i in sorted(k for k in ITEMS if isinstance(k, int)):
         a = sub(ACC, i, it) or {}
         r.update(kind='Accessory', pev_acc=int(a.get('PhysicalEvasion', 0)), mev_acc=int(a.get('MagicalEvasion', 0)))
     r['pev'], r['mev'] = pev, mev
+    if it.get('_wotl'):
+        r['desc'] = it.get('_desc', '')
     rows.append(r)
 
+import equipment_abilities as AB   # abilities column, feature score, effective HP (round 2)
+for r in rows:
+    AB.enrich(r, sys.modules[__name__])
+
 # ---------------------------------------------------------------- outputs
-COLS = [('id', 'Id'), ('name', 'Name'), ('source', 'Source'), ('kind', 'Kind'), ('cat', 'Category'), ('chapter', 'Tier/when'),
+COLS = [('id', 'Id'), ('chapter', 'Chapter'), ('name', 'Name'), ('source', 'Source'), ('kind', 'Kind'), ('cat', 'Category'),
         ('shop', 'Shop'), ('lv', 'Judged at Lv'), ('price', 'Price'), ('wp', 'WP'), ('wev', 'Parry Ev'), ('formula', 'Formula'),
         ('element', 'Element'), ('proc', 'On hit'), ('user', 'Natural user'), ('dmg10', 'Dmg Lv10'), ('dmg20', 'Dmg Lv20'),
         ('dmg35', 'Dmg Lv35'), ('dmg50', 'Dmg Lv50'), ('dmg_tier', 'Dmg at tier'), ('htk_tier', 'Hits to KO at tier'),
         ('hpb', 'HP'), ('mpb', 'MP'), ('wearer', 'Wearer'), ('basehp_tier', 'Wearer base HP at tier'), ('hp_share', 'HP % of base'),
         ('hp_target', 'HP target (P2)'), ('basemp_tier', 'Base MP at tier'), ('pev_sh', 'Shield P-Ev'), ('mev_sh', 'Shield M-Ev'), ('pev_acc', 'Acc P-Ev'),
         ('mev_acc', 'Acc M-Ev'), ('pev', 'Item P-Ev (hook)'), ('mev', 'Item M-Ev (hook)'), ('bonus', 'Bonuses/status/elements'),
+        ('abilities', 'Abilities (everything the item does)'), ('feat_score', 'Feature score'), ('feat_note', 'Redeeming / damning'),
+        ('ehp_front', 'EHP front (phys)'), ('ehp_side', 'EHP side (phys)'), ('ehp_back', 'EHP back (phys)'), ('ehp_mag', 'EHP vs magic'),
+        ('ehp_note', 'EHP basis'),
         ('changed', 'Regabond changes vs vanilla'), ('role', 'Role'), ('flag', 'Flag'), ('proposal', 'Proposal')]
 
 
@@ -266,8 +275,8 @@ if __name__ == '__main__':
         ws.append([h for _, h in COLS])
         for c in ws[1]: c.font = Font(bold=True); c.fill = PatternFill('solid', fgColor='DDE4EE'); c.alignment = Alignment(wrap_text=True, vertical='top')
         for r in rows: ws.append([cell(r, k) for k, _ in COLS])
-        ws.freeze_panes = 'C2'; ws.auto_filter.ref = ws.dimensions
-        widths = {'Name': 22, 'On hit': 30, 'Bonuses/status/elements': 40, 'Regabond changes vs vanilla': 40, 'Role': 40, 'Flag': 30, 'Proposal': 45, 'Shop': 20}
+        ws.freeze_panes = 'D2'; ws.auto_filter.ref = ws.dimensions
+        widths = {'Abilities (everything the item does)': 60, 'Redeeming / damning': 40, 'EHP basis': 30, 'Name': 22, 'On hit': 30, 'Bonuses/status/elements': 40, 'Regabond changes vs vanilla': 40, 'Role': 40, 'Flag': 30, 'Proposal': 45, 'Shop': 20}
         for n, (_, h) in enumerate(COLS, 1):
             ws.column_dimensions[openpyxl.utils.get_column_letter(n)].width = widths.get(h, 10)
         t = wb.create_sheet('Targets')
