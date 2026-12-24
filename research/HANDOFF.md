@@ -1,6 +1,7 @@
 # Handoff
 
 ## Pending in-game checks (Victor, 2026-12-24: keep as reminders)
+The one ordered script for the next launch is research/NEXT_TEST_RUN.md (covers everything below and 2.21.0).
 - **Axe cleave (2.19.0):** one swing with two foes in the three tiles (front + both sides). Both should take damage and
   the battle log line should read "axe cleave (hit): ... 2 foe(s) in the area". Side-tile hits and ally skipping are
   already confirmed (2.18.1 test).

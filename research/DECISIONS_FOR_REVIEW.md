@@ -48,3 +48,13 @@ Each entry: the question, what I chose, why. Everything here can be changed with
   needs a live look. Left as is for now.
 - The Guild still rolls at most 8 of each gender per list (harmless; kept).
 
+## 7. Encounters plan
+- research/encounters_plan.md, plan only. Its section 7 has 5 questions with my defaults: story floor rule
+  max(fixed, party − 2); no above-party story enemies outside bosses; bosses halve disabling statuses instead of
+  immunity; generic enemy jobs in story battles may change; pilot bosses Wiegraf (Ch1) and Gaffgarion.
+
+## 8. Area-damage preview
+- Found that the AI already forecasts every unit in an area with the game's own code; the preview will use that
+  path. Display choice for you after the test run: one "Area: N targets, ~X damage" line in the box, or cycling the
+  box through the units.
+
