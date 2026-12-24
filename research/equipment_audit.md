@@ -140,7 +140,7 @@ Best on-tier gear, now → round 2 (DLC items left out):
   Poison Rod, Golden Staff (Holy!), Zeus Mace (Thundara). Item text says "always casts".
 - Item descriptions were rebuilt from the tables (16 items).
 
-### 9. Masterwork squash (P5-P7, draft; nothing built)
+### 8. Masterwork squash (P5-P7, draft; nothing built)
 
 **Goal (Victor):** narrow the stat gap between early and late Masterwork gear, so older pieces stay a real pick. Damage
 type, range, statuses and spells tell them apart.
@@ -258,13 +258,13 @@ type, range, statuses and spells tell them apart.
     staff), Mage's Staff casts Protect.
   - Needs your call, since every hit now casts.
 
-### 8. Open
+### 10. Open
 
 1. P2: A or B?
 2. Magic evasion: (a), (b) or (c)?
 3. Axes: build the cleave? Hit allies too?
 4. Second proc hook (spell + status): want it?
-5. Masterwork squash (section 9): approve the rule (85% band, ceiling unchanged)? 75% floor instead? Price as the Ch2
+5. Masterwork squash (section 8): approve the rule (85% band, ceiling unchanged)? 75% floor instead? Price as the Ch2
    gate? Approve or edit the identity ideas.
 6. Sage's Ring (absorb all elements): trim?
 7. Golden Staff now casts Holy on every hit: keep, or give it a weaker spell?

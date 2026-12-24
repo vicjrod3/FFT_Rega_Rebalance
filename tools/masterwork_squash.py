@@ -1,4 +1,4 @@
-"""Masterwork squash draft (research/equipment_audit.md, round 2 section 9). Prints the proposal table; changes nothing.
+"""Masterwork squash draft (research/equipment_audit.md, round 2 section 8). Prints the proposal table; changes nothing.
 
 Rule per weapon line (Masterwork tier only, Common and Legendary untouched):
   T = the highest WP among the line's shop-sold Masterwork pieces (the late-game ceiling, unchanged)
