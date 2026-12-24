@@ -197,6 +197,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <ItemWeapon>
       <Id>33</Id> <!-- Defender -->
       <Power>11</Power>
+      <Evasion>45</Evasion>
     </ItemWeapon>
     <ItemWeapon>
       <Id>34</Id> <!-- Save the Queen -->

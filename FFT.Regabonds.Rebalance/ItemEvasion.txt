@@ -49,22 +49,22 @@
 187 5 0  # Leather Clothing
 188 5 0  # Leather Plate
 189 5 0  # Ringmail
-190 5 0  # Mythril Vest
+190 8 0  # Mythril Vest
 191 8 0  # Adamant Vest
 192 8 0  # Wizard Clothing
 193 8 0  # Brigandine
-194 8 0  # Jujitsu Gi
-195 8 0  # Power Garb
-196 8 0  # Gaia Gear
-197 12 0  # Ninja Gear
+194 10 0  # Jujitsu Gi
+195 10 0  # Power Garb
+196 12 0  # Gaia Gear
+197 15 0  # Ninja Gear
 198 12 0  # Black Garb
-199 12 0  # Rubber Suit
+199 15 0  # Rubber Suit
 200 0 5  # Hempen Robe
 201 0 5  # Silken Robe
 202 0 8  # Wizard's Robe
-203 0 8  # Chameleon Robe
-204 0 8  # White Robe
-205 0 12  # Black Robe
+203 0 10  # Chameleon Robe
+204 0 10  # White Robe
+205 0 10  # Black Robe
 206 0 12  # Luminous Robe
-207 0 12  # Lordly Robe
+207 0 15  # Lordly Robe
 27 0 10  # Platinum Sword (magic evasion: the Knight who fears mages)

@@ -37,6 +37,27 @@ Delete `enable.txt` to turn it off.
 6. **Bosses scale too, and their fights are engaging in new, unique ways.**
 7. **Monsters feel fresh.** They get new abilities that use the game's unique systems (already started in v2).
 
+## Equipment rules (Victor, 2026-12-24)
+
+- **Everything an item does counts.** Auto-statuses, immunities, elements, procs, range and hand flags are part of its
+  value. An item may sit off the stat curve when a redeeming or damning feature explains it (audit column "Redeeming /
+  damning", tools/equipment_abilities.py).
+- **Family roles.** Armor: HP, MP and defensive traits. Weapons: damage, statuses, spells. Legendary items may break
+  their family's role: raw stats near late Masterwork, their power is a new mechanic or combination.
+- **Masterwork squash.** Narrow the stat gap between early and late Masterwork gear so older gear stays a real pick.
+  Damage type, range, statuses and abilities tell pieces apart, not raw numbers.
+- **HP from gear.** Gear is a hefty chunk of a unit's HP, generally at least 60%. Heavy armor gives the largest share,
+  clothing low-to-middle, robes the least. Evasion and HP are compared together as effective HP
+  (EHP = HP x Protect/Shell / product of (1 - each evasion layer that applies)).
+- **MP.** Robes and a very few other items grant MP. Base MP was raised so many abilities can cost a little MP without
+  robes. If nearly every ability gets an MP cost, raise base MP and lower item MP to match.
+- **Evasion.** Front evasion is the highest (easiest to get around); reaching the back takes positioning. Several attack
+  types bypass evasion (abilities without the Evadeable flag).
+- **Shields** are physical, magic or split. Every item is tagged with its chapter.
+- **Rods and staves** always cast their spell on hit (2.14.0).
+- **Axes** should be area melee weapons (front and both sides) rather than proc weapons (researching). No gear-break
+  procs on axes: Knights already break gear.
+
 ## Already in v2.3 (summary)
 
 - All humans start equal; growth is the same for every human job (HP 11, MP 12, PA/MA 60); each job has its own multipliers,

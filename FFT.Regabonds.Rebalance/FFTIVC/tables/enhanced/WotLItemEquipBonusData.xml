@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Regabond: WotL Restoration equip bonus rows (read by WotL Restoration; ignored without it). 2.14.0 P11: Tynar Rouge PA/MA +1 and Haste only; Brigand's Gloves and Empyreal Armband lose Speed +1. -->
+<ItemEquipBonusTable>
+  <Version>1</Version>
+  <Entries>
+    <ItemEquipBonus>
+      <Id>104</Id>
+      <PABonus>1</PABonus>
+      <MABonus>1</MABonus>
+      <InnateStatus>Haste</InnateStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>101</Id>
+      <SpeedBonus>0</SpeedBonus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>103</Id>
+      <SpeedBonus>0</SpeedBonus>
+    </ItemEquipBonus>
+  </Entries>
+</ItemEquipBonusTable>

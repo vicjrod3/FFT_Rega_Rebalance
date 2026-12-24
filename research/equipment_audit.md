@@ -1,4 +1,159 @@
-# Equipment audit (2026-12-23; nothing applied)
+# Equipment audit (2026-12-23, round 2 on 2026-12-24)
+
+## Round 2 (2026-12-24): Victor's review
+
+**What Victor said:** the first pass missed part of what makes an item (Ninja Gear's Invisible, for one). Items may be
+off the curve when they have a redeeming or damning feature. Picks: P1 yes once abilities are checked, P2 yes if the
+formula counts evasion and abilities, P3 yes, P4 yes, P5-P7 as a Masterwork squash, P8 asks whether procs can stack,
+P9 careful, P10 no (axes should be area melee instead), P11 yes, P12 yes, P13 yes. The rules he gave are now in
+DESIGN.md ("Equipment rules").
+
+### 1. The abilities re-check
+
+- **New spreadsheet columns** (`balance/equipment_audit.xlsx`, chapter is now the second column):
+  - *Abilities*: everything the item does in one cell: stats, always-on and battle-start statuses, immunities,
+    absorb/null/half/weak/boost elements, on-hit proc with its chance, element, range, hand flags (Doublehand,
+    dual-wield, Throw-able, two-handed only), parry, evasion, women-only, and our code rules (axe/flail/bag rolls, guns,
+    magic guns, Brave-scaled swords).
+  - *Feature score* and *Redeeming / damning*: a rough value of the non-stat features (1 point ≈ PA/MA +1; always
+    Haste/Reraise/Invisible 4, starting Invisible 2.5, Speed +1 2.5, Protect 2.5, a Stone/KO proc 3...). Code:
+    `tools/equipment_abilities.py`.
+  - *EHP front / side / back / vs magic* (see 3).
+- **What changed in the verdicts:**
+
+  | Item | First pass | With its abilities |
+  |---|---|---|
+  | Ninja Gear | dead (HP 18) | Speed +1 and Invisible at battle start: strong. P9 becomes "a little HP (~90-100), keep it under the curve" |
+  | Zeus Mace | weak (8 hits) | PA +2, Thundara proc, Lightning half/boost: justified, keep |
+  | White Staff | weak | immune Doom/Sleep, cures Doom: a support stick, keep |
+  | Chaos Blade, Chirijiraden | strong | strong AND carry Stone / Fira procs: the trim stands |
+  | Javelin II, Dragon Whisker, Whale Whisker | strong | no features at all: the trim stands |
+  | Battle Axe, bags, books | weak | small features only (Ashura, MA +1, Fervor): still weak |
+  | Robes, hats with MA/MP | HP low | the HP target is now lowered for their features (see 2) |
+- **P1 re-check (WotL items):** nothing in their abilities justifies the original numbers. Notes for the rescale:
+  - Most WotL weapons have **no** feature at all (Onion Sword, Francisca, Golden Axe, Moonsilk Blade, Vesper,
+    Sagittarius, Gae Bolg, Gungnir): pure stat sticks, so they get the Legendary-squash treatment hardest.
+  - Moonblade (always Haste), Durandal (always Protect + Shell), Orochi (drains HP), the Fell Swords (Doom/Stop/KO
+    procs) carry features: keep the features, cut WP more.
+  - Onion gear is the Onion Knight's only strength (that job has no skillset): it may sit ~20% above other Legendary.
+  - Fell Swords are Dark Knight gear and feed its skills; Valhalla's KO proc → Stop stays proposed.
+  - Tynar Rouge (15 points: PA/MA +3, Haste, Protect, Shell) and Sage's Ring (absorbs all 8 elements) are the
+    strongest accessories in the game. Tynar Rouge is trimmed in 2.14.0 (P11); Sage's Ring needs a call (absorb all →
+    halve all?).
+
+### 2. HP formula (P2, round 2): gear ≥ 60% of HP
+
+**Rule:** item HP = k × the wearer's base HP at the item's tier × 1.2 if rare × (1 − 3% per feature point, at most
+−40%). MP and the armor type's own evasion are not counted as features.
+
+| Slot | k | Gear share with both pieces |
+|---|---|---|
+| Heavy armor + helmet | 1.5 + 0.65 | 68% of a Knight's HP |
+| Clothing + hat | 1.2 + 0.5 | 63% of a Thief's |
+| Robe + hat | 1.0 + 0.5 | 60% of a Black Mage's |
+
+Best on-tier gear, now → round 2 (DLC items left out):
+
+| Level | Unit | HP now (gear %) | HP round 2 (gear %) | EHP front | EHP back | vs spells |
+|---|---|---|---|---|---|---|
+| 10 | Knight | 129 (55%) | 169 (66%) | 184 → 241 | 129 → 169 | 129 → 169 |
+| 10 | Thief | 91 (48%) | 117 (59%) | 174 → 224 | 96 → 123 | 91 → 117 |
+| 10 | Black Mage | 65 (35%) | 98 (57%) | 81 → 122 | 65 → 98 | 65 → 98 |
+| 20 | Knight | 213 (60%) | 249 (65%) | 304 → 356 | 213 → 249 | 213 → 249 |
+| 20 | Thief | 145 (52%) | 175 (60%) | 287 → 346 | 158 → 190 | 145 → 175 |
+| 20 | Black Mage | 98 (36%) | 134 (53%) | 122 → 168 | 98 → 134 | 98 → 134 |
+| 35 | Knight | 302 (58%) | 350 (64%) | 539 → 625 | 378 → 438 | 302 → 350 |
+| 35 | Thief | 237 (56%) | 267 (61%) | 479 → 539 | 263 → 297 | 237 → 267 |
+| 35 | Black Mage | 170 (45%) | 222 (58%) | 212 → 278 | 170 → 222 | 170 → 222 |
+| 50 | Knight | 447 (62%) | 507 (67%) | 639 → 724 | 447 → 507 | 447 → 507 |
+| 50 | Thief | 295 (53%) | 339 (59%) | 610 → 700 | 335 → 385 | 295 → 339 |
+| 50 | Black Mage | 225 (45%) | 284 (57%) | 281 → 355 | 225 → 284 | 225 → 284 |
+
+- (The Black Mage lands a little under 60% because hats are sized for the Thief.)
+- **The catch: units get 15-45% more HP, so fights get longer.** Two ways to take the rule:
+  - **A. Raise gear** (the table above). Hits to KO go from ~5 to ~6 for Knights and Thieves, more for mages.
+  - **B. Same totals as today:** cut job base HP (heavy jobs about −15%, mages about −25%) and scale item HP to match.
+    Gear share is the same as A; fight length doesn't change. Naked units become fragile.
+- Recommendation: **B**, because fight length is already tuned (5-6 hits). Your call.
+- Per-item targets (A) are in the spreadsheet column "HP target (P2)".
+
+### 3. Effective HP, and which attacks skip evasion
+
+- **EHP** = HP × Protect/Shell factor (×1.5 always on, ×1.25 battle-start) ÷ the product of (1 − evasion) for every
+  layer that applies from that side. Class evasion counts from the front, shields from the front and sides, the
+  accessory slot (cloaks + our armor evasion) from every side.
+- **Code finding (fft_enhanced.exe 0x30588C):** for anything but the plain Attack, the evasion roll only happens when
+  the ability carries the **Evadeable** flag. By the ability table:
+  - 63 of 95 physical abilities can be evaded. **Not evadeable:** the Holy Sword skills, Crush Armor/Helm/Weapon/
+    Accessory, Shockwave, Doom Fist, Duskblade, Shadowblade, Leg/Arm Shot, Seal Evil, Braver, Omnislash, Spin Punch,
+    Featherbomb, Feral Spin, Earthsplitter, Steal Gil/EXP.
+  - **Only 9 of 154 magical abilities can be evaded:** Flame Attack, Blaster, Dread Gaze, Peck, Breathe Fire and the
+    four breaths. **Magic evasion does nothing against spells.**
+- So today **M-Ev on shields, cloaks and robes only works against a few monster attacks.** That's why EHP vs magic
+  counts HP and Shell only.
+- **This changes P13.** A magic shield that trades physical evasion for magic evasion would just get worse. In 2.14.0 I
+  only applied P13's raises (no item lost evasion). To make magic shields real, pick one:
+  - **(a)** Data: mark the spell families that should be dodgeable as Evadeable in our AbilityData (needs one in-game
+    test that the flag is what the game reads). Then cut the magic line's P-Ev as P13 proposed.
+  - **(b)** Code: let magic evasion count against every magical ability (one small hook on the same check).
+  - **(c)** Leave it: magic shields stay anti-breath, and their identity comes from Shell, element halving and
+    immunities instead.
+
+### 4. Can procs stack? (P8)
+
+- **Several statuses on one weapon: yes, already, with data.** A weapon's on-hit row (ItemOptions) can list several
+  statuses: *Separate* rolls each one on its own, *AllOrNothing* lands all of them together, *Random* picks one. No
+  code needed.
+- **A spell cast plus a status on the same weapon: needs code.** A weapon has one proc field, used either as a status
+  row (formula 1) or as a spell (formula 2). A second proc would be a hook after the first one (same place as our
+  19%/50% proc hook). Effort: medium; risk: low-medium. Worth it only if you want combos like "casts Fire and inflicts
+  Oil".
+
+### 5. Axes as area melee (replaces P10)
+
+- **The game already has this shape:** the Hydra family's Tri-Attack is flagged *Melee3Directions*: it hits the tiles
+  in front and to both sides of the attacker.
+- **Plan:** when the attacker holds an axe, give the plain Attack Tri-Attack's area flag. The targeting preview and the
+  hits then come from the game's own code, as for Tri-Attack (copy-vanilla rule).
+- **Feasibility:** likely, but it needs the routine that builds the Attack's area from the weapon (not mapped yet) and
+  one in-game test. Effort: medium-high. The Ashura proc would go away (and with it the mage-axe issue).
+- Question for you: should a cleave hit allies on those tiles too (Tri-Attack does)?
+
+### 6. Broken gear at the Poachers' Den
+
+- **Not done yet.** `research/poachers_den.md` has the plan only: find the Den's stock array, then add 1 to it for
+  every item a party member loses to Rend/Steal. Effort: medium.
+
+### 7. What 2.14.0 changes (built from the picks)
+
+- **P3:** clothing P-Ev and robe M-Ev on the ladder 5 / 8 / 10 / 12 / 15 (Ch1-Ch4, rare). Changes: Mythril Vest 5 → 8,
+  Jujitsu Gi and Power Garb 8 → 10, Gaia Gear 8 → 12, Ninja Gear and Rubber Suit 12 → 15, Chameleon and White Robe
+  8 → 10, Black Robe 12 → 10, Lordly Robe 12 → 15. Escutcheon II 50/40 → 45/35. Defender parry 60 → 45.
+- **P13 (raises only, see 3):** shields Buckler 15/5, Round 20/5, Bronze 15/10, Mythril 15/20, Golden 20/20, Ice and
+  Flame 30/5, Diamond 30/25, Platinum 38/10, Crystal 35/30, Genji 40/10, Kaiser 35/35, Venetian 40/38. Cloaks Leather
+  18/15, Mage's 15/20, Elven 28/25, Vampire 30/35.
+- **P11:** Tynar Rouge PA/MA +1 and Haste only; Brigand's Gloves and Empyreal Armband lose Speed +1 (our
+  `WotLItemEquipBonusData.xml`, read by WotL Restoration).
+- **P12:** every equip-bonus row in our table now names the items that use it; stale comments fixed (Dagger "+1
+  Speed", Crystal Mail "Protect" on a row Carabineer Mail uses).
+- **Rods and staves always cast** their spell on hit (code: `WeaponHooks.RodStaffCast`). Affects Thunder/Flame/Ice/
+  Poison Rod, Golden Staff (Holy!), Zeus Mace (Thundara). Item text says "always casts".
+- Item descriptions were rebuilt from the tables (16 items).
+
+### 8. Open
+
+1. P2: A or B?
+2. Magic evasion: (a), (b) or (c)?
+3. Axes: build the cleave? Hit allies too?
+4. Second proc hook (spell + status): want it?
+5. Masterwork squash (P5-P7): I'll draft per-line bands (every Masterwork piece within ±15% of its line's median
+   damage at its tier) next, with features doing the differentiating.
+6. Sage's Ring (absorb all elements): trim?
+7. Golden Staff now casts Holy on every hit: keep, or give it a weaker spell?
+
+---
+
+## Round 1 (2026-12-23)
 
 Victor: "double check ALL equipment and make sure everything has a reason for existing, their hp/mp numbers need to be
 roughly set with our stat/lvl progression, and that damage numbers, procs, and buffs/debuffs are balanced correctly".

@@ -24,92 +24,92 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
   <Version>1</Version>
   <Entries>
     <ItemEquipBonus>
-      <Id>1</Id>
+      <Id>1</Id> <!-- Mythril Sword, Mythril Gun, Mythril Bow, Catskin Bag, Wizard's Hat, Mythril Vest, Wizard Clothing, Hempen Robe, Silken Robe, Luminous Robe, Mage's Cloak -->
       <MABonus>1</MABonus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>2</Id>
+      <Id>2</Id> <!-- Holy Lance, Golden Armor -->
       <MABonus>0</MABonus>
       <SpeedBonus>0</SpeedBonus>
       <InnateStatus>None</InnateStatus>
       <StrongElements>Holy</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>3</Id>
+      <Id>3</Id> <!-- Black Robe -->
       <MABonus>1</MABonus>
       <InnateStatus>None</InnateStatus>
       <AbsorbElements>None</AbsorbElements>
       <StrongElements>Fire, Ice, Lightning</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>4</Id>
+      <Id>4</Id> <!-- Septième Sens -->
       <MABonus>1</MABonus>
       <InnateStatus>Haste</InnateStatus>
       <StartingStatus>Invisible</StartingStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>5</Id>
+      <Id>5</Id> <!-- White Robe -->
       <MABonus>1</MABonus>
       <InnateStatus>None</InnateStatus>
       <HalveElements>Fire, Ice, Lightning</HalveElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>6</Id>
+      <Id>6</Id> <!-- Iga Blade, Battle Boots -->
       <MoveBonus>1</MoveBonus>
       <StrongElements>None</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>7</Id>
+      <Id>7</Id> <!-- Germinas Boots -->
       <MoveBonus>1</MoveBonus>
       <JumpBonus>1</JumpBonus>
       <StrongElements>None</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>8</Id>
+      <Id>8</Id> <!-- Red Shoes -->
       <MABonus>1</MABonus>
       <MoveBonus>1</MoveBonus>
       <StrongElements>None</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>9</Id>
+      <Id>9</Id> <!-- Circlet, Headgear, Headband, Jujitsu Gi, Power Garb, Power Gauntlets -->
       <PABonus>1</PABonus>
       <MABonus>0</MABonus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>10</Id>
+      <Id>10</Id> <!-- Diamond Bracelet -->
       <PABonus>1</PABonus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>11</Id>
+      <Id>11</Id> <!-- Hardscale Bag, Green Beret, Lambent Hat, Akademy Blade -->
       <PABonus>0</PABonus>
       <MABonus>0</MABonus>
       <SpeedBonus>1</SpeedBonus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>12</Id>
+      <Id>12</Id> <!-- Hermes Shoes -->
       <MABonus>0</MABonus>
       <SpeedBonus>1</SpeedBonus>
       <ImmuneStatus>Slow</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>13</Id>
+      <Id>13</Id> <!-- Spiked Boots -->
       <JumpBonus>2</JumpBonus>
       <InnateStatus>None</InnateStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>14</Id>
+      <Id>14</Id> <!-- Runeblade, Wizard's Rod, Mage's Staff, Celebrant's Miter, Wizard's Robe, Magepower Gloves -->
       <MABonus>2</MABonus>
       <SpeedBonus>0</SpeedBonus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>15</Id>
+      <Id>15</Id> <!-- Bracers -->
       <PABonus>2</PABonus>
       <AbsorbElements>None</AbsorbElements>
       <HalveElements>None</HalveElements>
       <WeakElements>None</WeakElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>16</Id>
+      <Id>16</Id> <!-- Zeus Mace -->
       <PABonus>2</PABonus>
       <AbsorbElements>None</AbsorbElements>
       <HalveElements>Lightning</HalveElements>
@@ -117,173 +117,173 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <StrongElements>Lightning</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>17</Id>
+      <Id>17</Id> <!-- Lordly Robe -->
       <PABonus>2</PABonus>
       <InnateStatus>Protect, Shell</InnateStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>18</Id>
+      <Id>18</Id> <!-- Genji Gloves -->
       <PABonus>2</PABonus>
       <MABonus>2</MABonus>
       <StrongElements>None</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>19</Id>
+      <Id>19</Id> <!-- Sasuke's Blade -->
       <SpeedBonus>0</SpeedBonus>
       <StartingStatus>Haste</StartingStatus>
       <HalveElements>None</HalveElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>20</Id>
+      <Id>20</Id> <!-- Stoneshooter -->
       <SpeedBonus>0</SpeedBonus>
       <ImmuneStatus>None</ImmuneStatus>
       <StartingStatus>Immobilize</StartingStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>21</Id>
+      <Id>21</Id> <!-- Staff of the Magi, Materia Blade Plus -->
       <PABonus>0</PABonus>
       <MABonus>3</MABonus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>22</Id>
+      <Id>22</Id> <!-- Chaos Blade -->
       <MABonus>0</MABonus>
       <AbsorbElements>Dark</AbsorbElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>23</Id>
+      <Id>23</Id> <!-- Gaia Gear -->
       <SpeedBonus>0</SpeedBonus>
       <AbsorbElements>Earth</AbsorbElements>
       <StrongElements>Earth</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>24</Id>
+      <Id>24</Id> <!-- Flame Shield -->
       <PABonus>0</PABonus>
       <AbsorbElements>Fire</AbsorbElements>
       <WeakElements>Ice, Water</WeakElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>25</Id>
+      <Id>25</Id> <!-- Ice Shield -->
       <MABonus>0</MABonus>
       <AbsorbElements>Ice</AbsorbElements>
       <WeakElements>Earth, Lightning</WeakElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>26</Id>
+      <Id>26</Id> <!-- Kaiser Shield -->
       <ImmuneStatus>None</ImmuneStatus>
       <StrongElements>Fire, Ice, Lightning</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>27</Id>
+      <Id>27</Id> <!-- Flame Rod -->
       <MABonus>0</MABonus>
       <SpeedBonus>0</SpeedBonus>
       <HalveElements>Fire</HalveElements>
       <StrongElements>Fire</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>28</Id>
+      <Id>28</Id> <!-- Golden Staff -->
       <SpeedBonus>0</SpeedBonus>
       <ImmuneStatus>None</ImmuneStatus>
       <HalveElements>Holy</HalveElements>
       <StrongElements>Holy</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>29</Id>
+      <Id>29</Id> <!-- Icebrand -->
       <InnateStatus>None</InnateStatus>
       <StrongElements>Ice</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>30</Id>
+      <Id>30</Id> <!-- Ice Rod -->
       <PABonus>0</PABonus>
       <ImmuneStatus>None</ImmuneStatus>
       <HalveElements>Ice</HalveElements>
       <StrongElements>Ice</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>31</Id>
+      <Id>31</Id> <!-- Thunder Rod -->
       <PABonus>0</PABonus>
       <HalveElements>Lightning</HalveElements>
       <StrongElements>Lightning</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>32</Id>
+      <Id>32</Id> <!-- Coral Sword -->
       <AbsorbElements>None</AbsorbElements>
       <StrongElements>None</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>33</Id>
+      <Id>33</Id> <!-- Air Knife -->
       <SpeedBonus>0</SpeedBonus>
       <StartingStatus>None</StartingStatus>
       <StrongElements>Wind</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>34</Id>
+      <Id>34</Id> <!-- Ivory Pole -->
       <InnateStatus>Atheist</InnateStatus>
       <ImmuneStatus>None</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>35</Id>
+      <Id>35</Id> <!-- Rod of Faith -->
       <InnateStatus>Faith</InnateStatus>
       <NullifyElements>None</NullifyElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>36</Id>
+      <Id>36</Id> <!-- Envoûtement -->
       <MABonus>0</MABonus>
       <InnateStatus>Float, Reflect</InnateStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>37</Id>
+      <Id>37</Id> <!-- Excalibur -->
       <InnateStatus>Haste</InnateStatus>
       <ImmuneStatus>None</ImmuneStatus>
       <StrongElements>Holy</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>38</Id>
+      <Id>38</Id> <!-- Chameleon Robe, Invisibility Cloak -->
       <StartingStatus>Invisible</StartingStatus>
       <HalveElements>None</HalveElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>39</Id>
+      <Id>39</Id> <!-- Ring of Aptitude -->
       <StrongElements>None</StrongElements>
       <BoostJP>true</BoostJP>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>40</Id>
+      <Id>40</Id> <!-- Save the Queen -->
       <InnateStatus>Protect</InnateStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>41</Id>
+      <Id>41</Id> <!-- Sortilège -->
       <PABonus>0</PABonus>
       <MABonus>0</MABonus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>42</Id>
+      <Id>42</Id> <!-- Mirror Mail -->
       <MoveBonus>0</MoveBonus>
       <InnateStatus>Reflect</InnateStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>43</Id>
+      <Id>43</Id> <!-- Defender, Masamune, Healing Staff, Proudhide Bag -->
       <JumpBonus>0</JumpBonus>
       <InnateStatus>Regen</InnateStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>44</Id>
+      <Id>44</Id> <!-- Dragon Rod, Chantage -->
       <MoveBonus>0</MoveBonus>
       <JumpBonus>0</JumpBonus>
       <InnateStatus>Regen</InnateStatus>
       <StartingStatus>Reraise</StartingStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>45</Id>
+      <Id>45</Id> <!-- Angel Ring -->
       <ImmuneStatus>Blind, KO</ImmuneStatus>
       <StartingStatus>Reraise</StartingStatus>
       <NullifyElements>None</NullifyElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>46</Id>
+      <Id>46</Id> <!-- Ragnarok, Aegis Shield, Akademy Tunic -->
       <InnateStatus>Shell</InnateStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>47</Id>
+      <Id>47</Id> <!-- Cursed Ring -->
       <SpeedBonus>1</SpeedBonus>
       <StartingStatus>None</StartingStatus>
       <PABonus>1</PABonus>
@@ -292,44 +292,44 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <ImmuneStatus>Traitor</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>48</Id>
+      <Id>48</Id> <!-- Grand Helm -->
       <MABonus>0</MABonus>
       <MoveBonus>0</MoveBonus>
       <ImmuneStatus>Blind, Sleep</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>49</Id>
+      <Id>49</Id> <!-- Plumed Hat, Akademy Beret -->
       <PABonus>0</PABonus>
       <ImmuneStatus>Charm</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>50</Id>
+      <Id>50</Id> <!-- Lamia's Harp, Diamond Helm -->
       <PABonus>0</PABonus>
       <MABonus>0</MABonus>
       <ImmuneStatus>Confuse</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>51</Id>
+      <Id>51</Id> <!-- Nu Khai Armband -->
       <MABonus>0</MABonus>
       <ImmuneStatus>Confuse, Charm</ImmuneStatus>
       <HalveElements>Dark, Holy</HalveElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>52</Id>
+      <Id>52</Id> <!-- Brigandine -->
       <PABonus>0</PABonus>
       <ImmuneStatus>Disable</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>53</Id>
+      <Id>53</Id> <!-- Golden Helm, Black Cowl -->
       <InnateStatus>None</InnateStatus>
       <ImmuneStatus>Doom</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>55</Id>
+      <Id>55</Id> <!-- Guardian Bracelet -->
       <ImmuneStatus>Disable, Immobilize</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>56</Id>
+      <Id>56</Id> <!-- Rubber Boots -->
       <PABonus>0</PABonus>
       <MABonus>0</MABonus>
       <SpeedBonus>0</SpeedBonus>
@@ -338,138 +338,138 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <NullifyElements>Lightning</NullifyElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>57</Id>
+      <Id>57</Id> <!-- Ringmail -->
       <ImmuneStatus>Oil</ImmuneStatus>
       <StartingStatus>None</StartingStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>58</Id>
+      <Id>58</Id> <!-- Poison Rod, Serpent Staff, Adamant Vest -->
       <PABonus>0</PABonus>
       <MABonus>0</MABonus>
       <ImmuneStatus>Poison</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>59</Id>
+      <Id>59</Id> <!-- Mythril Spear, Mythril Shield, Gold Hairpin -->
       <ImmuneStatus>Silence</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>60</Id>
+      <Id>60</Id> <!-- Magick Ring -->
       <InnateStatus>Shell</InnateStatus>
       <ImmuneStatus>Silence, Berserk</ImmuneStatus>
       <StrongElements>None</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>61</Id>
+      <Id>61</Id> <!-- Sleep Blade -->
       <ImmuneStatus>Sleep</ImmuneStatus>
       <HalveElements>None</HalveElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>62</Id>
+      <Id>62</Id> <!-- Protect Ring -->
       <ImmuneStatus>Sleep</ImmuneStatus>
       <InnateStatus>Protect</InnateStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>63</Id>
+      <Id>63</Id> <!-- Crystal Helm -->
       <MABonus>0</MABonus>
       <ImmuneStatus>Stone</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>64</Id>
+      <Id>64</Id> <!-- Jade Armlet -->
       <InnateStatus>None</InnateStatus>
       <ImmuneStatus>Stone, Stop</ImmuneStatus>
       <StartingStatus>None</StartingStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>65</Id>
+      <Id>65</Id> <!-- Black Garb -->
       <InnateStatus>None</InnateStatus>
       <ImmuneStatus>Stop</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>66</Id>
+      <Id>66</Id> <!-- Japa Mala -->
       <InnateStatus>None</InnateStatus>
       <ImmuneStatus>Undead, Vampire, Toad, Poison</ImmuneStatus>
       <StrongElements>Dark, Holy, Water, Earth, Wind, Ice, Lightning, Fire</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>67</Id>
+      <Id>67</Id> <!-- Red Hood, Vampire Cape -->
       <MABonus>0</MABonus>
       <InnateStatus>None</InnateStatus>
       <ImmuneStatus>Vampire</ImmuneStatus>
       <StartingStatus>None</StartingStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>68</Id>
+      <Id>68</Id> <!-- Hairband -->
       <InnateStatus>None</InnateStatus>
       <ImmuneStatus>Doom, Undead, Blind, Silence, Toad, Poison, Slow, Immobilize, Disable</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>69</Id>
+      <Id>69</Id> <!-- Ribbon -->
       <ImmuneStatus>KO, Undead, Stone, Traitor, Blind, Confuse, Silence, Vampire, Berserk, Toad, Poison, Slow, Stop, Charm, Sleep, Immobilize, Doom, Disable</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>71</Id>
+      <Id>71</Id> <!-- Venetian Shield -->
       <ImmuneStatus>None</ImmuneStatus>
       <HalveElements>Fire, Ice, Lightning</HalveElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>72</Id>
+      <Id>72</Id> <!-- Golden Shield -->
       <StartingStatus>None</StartingStatus>
       <HalveElements>Dark</HalveElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>73</Id>
+      <Id>73</Id> <!-- Rubber Suit -->
       <InnateStatus>None</InnateStatus>
       <NullifyElements>Lightning</NullifyElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>74</Id>
+      <Id>74</Id> <!-- Winged Boots -->
       <InnateStatus>Float</InnateStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>75</Id>
+      <Id>75</Id> <!-- Reflect Ring -->
       <InnateStatus>Reflect</InnateStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>76</Id>
+      <Id>76</Id> <!-- Close Helmet -->
       <InnateStatus>None</InnateStatus>
       <ImmuneStatus>Blind</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>77</Id> <!-- Platinum Armor: Shell (Regabond 2.4.5) -->
+      <Id>77</Id> <!-- Platinum Armor -->
       <InnateStatus>Shell</InnateStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>78</Id> <!-- Crystal Mail: Protect (Regabond 2.4.5) -->
+      <Id>78</Id> <!-- Carabineer Mail -->
       <InnateStatus>None</InnateStatus>
       <ImmuneStatus>Immobilize</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>79</Id> <!-- Dagger: +1 Speed (Regabond 2.4.6) -->
+      <Id>79</Id> <!-- unused -->
       <SpeedBonus>1</SpeedBonus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>80</Id>
+      <Id>80</Id> <!-- Thief's Cap -->
       <BoostJP>false</BoostJP>
       <SpeedBonus>1</SpeedBonus>
       <ImmuneStatus>Disable, Immobilize</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>81</Id>
+      <Id>81</Id> <!-- Ninja Gear -->
       <SpeedBonus>1</SpeedBonus>
       <StartingStatus>Invisible</StartingStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>82</Id>
+      <Id>82</Id> <!-- Kiyomori, Diamond Armor -->
       <ImmuneStatus>None</ImmuneStatus>
       <StartingStatus>Protect</StartingStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>83</Id>
+      <Id>83</Id> <!-- Diamond Shield -->
       <InnateStatus>None</InnateStatus>
       <HalveElements>Earth</HalveElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>84</Id>
+      <Id>84</Id> <!-- Crystal Mail -->
       <MABonus>0</MABonus>
       <StartingStatus>Shell</StartingStatus>
     </ItemEquipBonus>

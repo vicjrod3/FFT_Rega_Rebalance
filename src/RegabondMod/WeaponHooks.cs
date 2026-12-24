@@ -10,6 +10,7 @@ namespace FFT.Regabonds.Rebalance;
 /// <list type="bullet">
 /// <item>Guns (weapon formula 3): damage = WP x (GunBase + attacker level / GunLevelDivisor) instead of WP x WP.</item>
 /// <item>Axes, flails and bags: the game's random 1..PA roll is narrowed to 75-100% (axes) or 50-100% (flails, bags) of PA.</item>
+/// <item>Rods and staves with a spell (weapon formula 2) cast it on every hit (the game: 19%).</item>
 /// <item>Status procs on damaging abilities (the game's fixed 19%): an ability with formula 36 (Geomancy) and a
 /// non-zero X gets min(80, X + 5 x PA) as its proc chance. X is otherwise unused by that formula.</item>
 /// <item>Talk skills: Insult and Condemn use the caster's Brave / 5 in place of MA; Entice uses (100 - Brave) / 5.</item>
@@ -341,7 +342,7 @@ internal sealed unsafe class WeaponHooks
     }
 
     public const int FistBraveAdd = 40, FistDivisor = 30;
-    public const int ProcPaFactor = 5, ProcCap = 80, AxeFlailProc = 50;
+    public const int ProcPaFactor = 5, ProcCap = 80, AxeFlailProc = 50, RodStaffCast = 100;
 
     private int Damage() { byte* r = *(byte**)_result; return r == null ? -1 : *(short*)(r + 6); }
 
@@ -363,7 +364,7 @@ internal sealed unsafe class WeaponHooks
         return true;
     }
 
-    /// <summary>Axe/flail weapon attacks: 50%. Formula 36 (Geomancy) with X set: min(ProcCap, X + ProcPaFactor x PA). Otherwise the game's 19%.</summary>
+    /// <summary>Axe/flail weapon attacks: 50%. Rod/staff spell casts (formula 2): 100%. Formula 36 (Geomancy) with X set: min(ProcCap, X + ProcPaFactor x PA). Otherwise the game's 19%.</summary>
     private int ProcChance()
     {
         byte f = *(byte*)_formula;
@@ -371,6 +372,7 @@ internal sealed unsafe class WeaponHooks
         {
             byte type = *(byte*)(_itemData((ushort)*(ushort*)_weaponId) + 5);
             if (type == 6 || type == 9) return AxeFlailProc; // axes cast Ashura, flails Rush (Victor: 50%)
+            if (f == 2 && (type == 7 || type == 8)) return RodStaffCast; // rods and staves always cast their spell (Victor, 2.14.0)
         }
         byte x = *(byte*)_x;
         if (x == 0 || !ProcFromX.Contains(f)) return DefaultProc;
