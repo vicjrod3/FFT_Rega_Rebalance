@@ -42,3 +42,9 @@ axecleave.txt (2.16.0) - axe cleave test (Victor's P10):
   Tri-Attack shape), never the attacker's allies. While it's on, axes don't cast Ashura. Check that the targeting
   shows 3 tiles, that every foe in them takes the hit, and that an ally beside the attacker is left out. With
   Logs\enable.txt present the battle log has an "axe cleave:" line per attack. Delete the file to go back.
+
+procstack.txt (2.18.0) - spell + status on one weapon (Victor's P8 question), needs Logs\enable.txt:
+  the Flame Rod still casts Fire on every hit, and now also has a 19% chance (scaled by the target's Brave rules) to
+  inflict Oil, using the Flail of Flame's status record. Check that Oil lands on some hits, that Fire is still cast,
+  that the damage number is unchanged and the hit isn't counted twice. The battle log shows "extra status record
+  101 (19%) landed/missed" after each Flame Rod hit. The item text doesn't mention Oil yet. Delete the file to go back.

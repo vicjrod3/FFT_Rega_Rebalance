@@ -103,15 +103,20 @@ Oak Staff C (MP +10), Mage's Staff A (Syphon: fits the MP-cost plan, P4).
 - To check in game: that the hit step strikes every unit on the marked tiles (the preview uses the same routine; I
   couldn't prove the hit step reads the marks), and that AI enemies with axes cleave too.
 
-### 8. Spell + status on one weapon: not built yet
+### 8. Spell + status on one weapon (2.18.0, test switch Tests\procstack.txt)
 
-What I found: the hit routine copies the weapon's option id to [0x7B077D] and its 6-byte status record (table
-0x80FBA0 + 6 x id: type byte, 5 status bytes) to 0x7B07B0. Formula 1 applies that record in its tail (element,
-finalize, the 19% roll at 0x306C10, clear on a failed roll at 0x306944); formula 2 uses the option id as the spell to
-cast. A weapon with both needs a second record: run formula 1's tail with a second status record after formula 2's
-damage, as the Stoneshooter already does on top of the gun routine. The open question is whether "finalize" is safe to
-run a second time after formula 2 (it may commit the hit twice); that needs a test build with logging, so I left it
-for the next batch rather than ship a guess.
+- Formula 1 (weapon + status) = 0x306C90 (evasion), 0x306EF0 (weapon damage, ends with the proc check 0x306C10),
+  then 0x306944 when the proc landed. 0x306944 saves result bytes 0/2/+0x2C and calls 0x30698C, which writes the
+  hit's 6-byte status record at 0x7B07B0 (type byte + 5 status bytes, loaded from the table at 0x80FBA0 + 6 x id)
+  into the result: AllOrNothing ORs the bytes into result +0x1D, Random/Separate/Cancel have their own paths.
+- Formula 2 (weapon + spell) = 0x306C90, 0x306EF0, then, when the proc flag 0x7B0790 bit 0x80 is set, it queues the
+  weapon option byte [0x7B077D] as a spell ([0x7B0768] = spell, [0x7B076A] = 1).
+- 0x306224 ("finalize", inside 0x306EF0) moves damage to healing on absorb, so it must not run twice; the status step
+  doesn't touch damage, so running it once more is safe.
+- The hook: in the proc check, for a formula-2 weapon listed in WeaponHooks.ExtraStatus, roll the extra chance
+  (Brave rules apply); on a hit, swap the listed status record into 0x7B07B0, run 0x306944, put the old record back.
+  The spell decision is untouched. This roll is one extra random draw, only on those weapons' hits.
+- Test pairing: Flame Rod (Fire every hit) + Oil 19% (record 101, the Flail of Flame's).
 
 ### 9. What 2.15.0 changed
 

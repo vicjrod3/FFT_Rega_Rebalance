@@ -58,6 +58,15 @@ internal sealed unsafe class WeaponHooks
     /// <summary>Guns with an on-hit status (Victor, 2026-12-21: Stoneshooter, Stone at 19%). Guns have no proc step in the
     /// game; for these the gun hook runs formula 1's tail: element, result, proc check, clear on a failed proc.</summary>
     private static readonly HashSet<ushort> ProcGuns = new() { 73 };
+    /// <summary>Spell + status on one weapon (2.18.0 test, Tests\procstack.txt): a formula-2 weapon (it casts a spell)
+    /// also rolls a status from a second status record: weapon id -> (status record id, chance). The game's status step
+    /// (0x306944, which formula 1 runs after a landed proc) is run with that record in the hit's status slot (0x7B07B0),
+    /// then the slot is put back. Test pairing: Flame Rod (casts Fire) + Oil (the Flail of Flame's record 101) at 19%.</summary>
+    public static bool ProcStackOn;
+    private static readonly Dictionary<ushort, (byte rec, int chance)> ExtraStatus = new() { [53] = (101, 19) };
+    // The hit routine loads the weapon's 6-byte status record from this table (lea r8, [base + table]).
+    private const string StatusTableSig = "3C 69 44 88 3D ?? ?? ?? ?? 0F B6 05 ?? ?? ?? ?? 4D 8D 84 24 ?? ?? ?? ?? 0F 47 FB";
+    private byte* _statusTable, _statusSlot;
     /// <summary>Spellblades (Victor, 2026-12-21): Coral Sword and Icebrand hit with (PA + MA) / 2 x WP, like books.</summary>
     private static readonly HashSet<ushort> Spellblades = new() { 24, 29 };
     [Function(CallingConventions.Microsoft)] public delegate void ByteFn(byte b);
@@ -120,6 +129,7 @@ internal sealed unsafe class WeaponHooks
         nint h = exe.Find(HitRollSig);
         if (h != 0) InstallHitRoll(h); else _log("hit roll not found - target Brave doesn't change status chances.", true);
         InstallGunProc(exe, p);
+        if (ProcStackOn) InstallProcStack(exe);
         nint bst = exe.Find(BoostSig);
         if (bst != 0) InstallBoost(bst); else _log("damage boost step not found - Brawler stays x1.5, Doublehand x2.", true);
         nint z = exe.Find(HitSumSig);
@@ -174,6 +184,32 @@ internal sealed unsafe class WeaponHooks
             _log($"Geomancy procs: min({ProcCap}, X + {ProcPaFactor} x PA) (hook at 0x{p - _base:X}).", false);
         }
         catch (Exception e) { _log($"proc hook failed ({e.Message}) - status procs stay 19%.", true); }
+    }
+
+    private void InstallProcStack(ExeImage exe)
+    {
+        nint t = exe.Find(StatusTableSig);
+        if (t == 0 || _procClear == null || _procHook == null) { _log("spell + status test: status table not found - off.", true); return; }
+        _statusTable = (byte*)(_base + *(int*)(t + 20));
+        _statusSlot = (byte*)(_abilityId + 0x38); // 0x7B0778 + 0x38 = 0x7B07B0, the hit's status record
+        _log($"spell + status TEST ON: {string.Join(", ", ExtraStatus.Select(e => $"weapon {e.Key} + status record {e.Value.rec} at {e.Value.chance}%"))}.", false);
+    }
+
+    /// <summary>After a formula-2 weapon's hit (its spell decision is separate), rolls the weapon's extra status.</summary>
+    private void ExtraStatusRoll()
+    {
+        if (_statusTable == null || *(byte*)_formula != 2) return;
+        ushort w = *(ushort*)_weaponId;
+        if (!ExtraStatus.TryGetValue(w, out var e)) return;
+        bool landed = _roll!(100, ScaleByTargetBrave(e.chance)) == 0;
+        if (landed)
+        {
+            byte* save = stackalloc byte[6];
+            for (int k = 0; k < 6; k++) { save[k] = _statusSlot[k]; _statusSlot[k] = _statusTable[e.rec * 6 + k]; }
+            try { _procClear!(); }
+            finally { for (int k = 0; k < 6; k++) _statusSlot[k] = save[k]; }
+        }
+        if (BattleLog.On) LogAction($"extra status record {e.rec} ({e.chance}%) {(landed ? "landed" : "missed")}");
     }
 
     private void InstallGunProc(ExeImage exe, nint p)
@@ -343,6 +379,7 @@ internal sealed unsafe class WeaponHooks
         }
         else if (BattleLog.On) LogAction(bypass == 2 ? "proc skipped" : "no proc roll");
         if (bypass == 2) return 0;
+        if (bypass == 0 && ProcStackOn) ExtraStatusRoll();
         return (*flags & 0x200) != 0 ? 0 : 1;
     }
 
