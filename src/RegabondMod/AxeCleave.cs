@@ -110,6 +110,13 @@ internal sealed unsafe class AxeCleave
 
     private int OnArea(byte* rec)
     {
+        int res = Area(rec);
+        if (AreaPreview.On) AreaPreview.Seen(rec, res, _units, _tiles, _width); // 2.20.0 probe (Tests\areapreview.txt)
+        return res;
+    }
+
+    private int Area(byte* rec)
+    {
         byte* u = AxeAttacker(rec);
         if (u == null) return _hook!.OriginalFunction(rec);
         int r = Cleave(rec, u, "target");
