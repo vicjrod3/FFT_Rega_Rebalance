@@ -35,7 +35,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemShield>
     <ItemShield>
       <Id>2</Id> <!-- Bronze Shield / ふろんすしーると / bouclier de bronze / bronzeschild -->
-      <PhysicalEvasion>15</PhysicalEvasion>
+      <PhysicalEvasion>10</PhysicalEvasion>
       <MagicalEvasion>10</MagicalEvasion>
     </ItemShield>
     <ItemShield>
@@ -45,58 +45,63 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemShield>
     <ItemShield>
       <Id>4</Id> <!-- Mythril Shield / みすりるしーると / bouclier de mithril / mithril-schild -->
-      <PhysicalEvasion>15</PhysicalEvasion>
+      <PhysicalEvasion>10</PhysicalEvasion>
       <MagicalEvasion>20</MagicalEvasion>
     </ItemShield>
     <ItemShield>
       <Id>5</Id> <!-- Golden Shield / こーるとしーると / bouclier dor / goldschild -->
-      <PhysicalEvasion>20</PhysicalEvasion>
+      <PhysicalEvasion>12</PhysicalEvasion>
       <MagicalEvasion>20</MagicalEvasion>
     </ItemShield>
     <ItemShield>
       <Id>6</Id> <!-- Ice Shield / あいすしーると / bouclier de glace / eisschild -->
-      <PhysicalEvasion>30</PhysicalEvasion>
+      <PhysicalEvasion>28</PhysicalEvasion>
       <MagicalEvasion>5</MagicalEvasion>
     </ItemShield>
     <ItemShield>
       <Id>7</Id> <!-- Flame Shield / ふれいむしーると / bouclier de feu / flammenschild -->
-      <PhysicalEvasion>30</PhysicalEvasion>
+      <PhysicalEvasion>28</PhysicalEvasion>
       <MagicalEvasion>5</MagicalEvasion>
     </ItemShield>
     <ItemShield>
       <Id>9</Id> <!-- Diamond Shield / たいあしーると / bouclier de diamant / diamantschild -->
-      <PhysicalEvasion>30</PhysicalEvasion>
+      <PhysicalEvasion>20</PhysicalEvasion>
       <MagicalEvasion>25</MagicalEvasion>
     </ItemShield>
     <ItemShield>
       <Id>10</Id> <!-- Platinum Shield / ふらちなしーると / bouclier de platine / platinschild -->
       <PhysicalEvasion>38</PhysicalEvasion>
-      <MagicalEvasion>10</MagicalEvasion>
+      <MagicalEvasion>5</MagicalEvasion>
     </ItemShield>
     <ItemShield>
       <Id>11</Id> <!-- Crystal Shield -->
-      <PhysicalEvasion>35</PhysicalEvasion>
+      <PhysicalEvasion>22</PhysicalEvasion>
       <MagicalEvasion>30</MagicalEvasion>
     </ItemShield>
     <ItemShield>
       <Id>12</Id> <!-- Genji Shield / けんしのたて / bouclier genji / genji-schild -->
       <PhysicalEvasion>40</PhysicalEvasion>
-      <MagicalEvasion>10</MagicalEvasion>
+      <MagicalEvasion>5</MagicalEvasion>
     </ItemShield>
     <ItemShield>
       <Id>13</Id> <!-- Kaiser Shield / かえさるふれーと / bouclier de cesar / kaiserschild -->
-      <PhysicalEvasion>35</PhysicalEvasion>
+      <PhysicalEvasion>20</PhysicalEvasion>
       <MagicalEvasion>35</MagicalEvasion>
     </ItemShield>
     <ItemShield>
       <Id>14</Id> <!-- Venetian Shield -->
-      <PhysicalEvasion>40</PhysicalEvasion>
+      <PhysicalEvasion>25</PhysicalEvasion>
       <MagicalEvasion>38</MagicalEvasion>
     </ItemShield>
     <ItemShield>
       <Id>15</Id> <!-- Escutcheon (item 143) -->
       <PhysicalEvasion>45</PhysicalEvasion>
       <MagicalEvasion>35</MagicalEvasion>
+    </ItemShield>
+    <ItemShield>
+      <Id>8</Id>
+      <PhysicalEvasion>5</PhysicalEvasion>
+      <MagicalEvasion>40</MagicalEvasion>
     </ItemShield>
   </Entries>
 </ItemShieldTable>

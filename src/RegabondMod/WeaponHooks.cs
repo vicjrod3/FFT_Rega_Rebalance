@@ -342,7 +342,8 @@ internal sealed unsafe class WeaponHooks
     }
 
     public const int FistBraveAdd = 40, FistDivisor = 30;
-    public const int ProcPaFactor = 5, ProcCap = 80, AxeFlailProc = 50, RodStaffCast = 100;
+    public const int ProcPaFactor = 5, ProcCap = 80, AxeFlailProc = 50, RodStaffCast = 100, GoldenStaffCast = 25;
+    private const ushort GoldenStaff = 64;
 
     private int Damage() { byte* r = *(byte**)_result; return r == null ? -1 : *(short*)(r + 6); }
 
@@ -372,6 +373,7 @@ internal sealed unsafe class WeaponHooks
         {
             byte type = *(byte*)(_itemData((ushort)*(ushort*)_weaponId) + 5);
             if (type == 6 || type == 9) return AxeFlailProc; // axes cast Ashura, flails Rush (Victor: 50%)
+            if (f == 2 && *(ushort*)_weaponId == GoldenStaff) return GoldenStaffCast; // Holy stays a chance (Victor, 2.15.0)
             if (f == 2 && (type == 7 || type == 8)) return RodStaffCast; // rods and staves always cast their spell (Victor, 2.14.0)
         }
         byte x = *(byte*)_x;

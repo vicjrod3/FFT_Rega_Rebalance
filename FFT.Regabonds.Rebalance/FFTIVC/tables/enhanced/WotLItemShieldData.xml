@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Regabond: WotL Restoration overrides (read by WotL Restoration; ignored without it). Ids are item ids. 2.15.0 P1: WotL items brought in line with Regabond's numbers. -->
+<ItemShieldTable>
+  <Version>1</Version>
+  <Entries>
+    <ItemShield>
+      <Id>288</Id>
+      <PhysicalEvasion>50</PhysicalEvasion>
+      <MagicalEvasion>40</MagicalEvasion>
+    </ItemShield>
+  </Entries>
+</ItemShieldTable>

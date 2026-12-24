@@ -1,4 +1,105 @@
-# Equipment audit (2026-12-23, round 2 on 2026-12-24)
+# Equipment audit (2026-12-23; rounds 2 and 3 on 2026-12-24)
+
+## Round 3 (2026-12-24): Victor's answers and what 2.15.0 did
+
+### 1. Magic evasion: Victor was right, M-Ev works on most spells
+
+My round-2 reading was wrong about which flag the gate tests. The facts, from fft_enhanced.exe:
+
+- The hit routine starts at 0x309B6A: it stores the ability id in [0x7B0778], then copies that ability's 20-byte
+  action row (0x2BB060 returns 0x78B2E0 + 20 x id; the table is AbilityActionData, filled at 0x2BAE24) into 0x7B0794.
+  So 0x7B0794 + 6 = [0x7B079A] is the action row's **Flags4** byte, not the AI flags.
+- The evasion gate at 0x30588C: `cmp word [0x7B0778],0` (ability 0 = the plain Attack always rolls), else
+  `test byte [0x7B079A],2` - **Flags4 bit 0x02** - and skip to 0x305A30 when clear.
+- Which evasion is rolled comes from the formula: physical formulas call the physical gather (0x3055F0: class, shield,
+  accessory P-Ev), magic formulas the magical gather (0x306D70: shield and accessory M-Ev, no class evasion).
+- My round-2 count used the AI flag "Evadeable" from AbilityData, which is a different field (AI hints). Counting
+  Flags4 bit 0x02 instead: **72 of 157 magic-formula abilities can be magically evaded**: all black magick (Fire to
+  Firaja, Thunder, Blizzard lines, Flare, Bio), Time magick (Slow, Stop, Immobilize, Gravity), status magick (Poison,
+  Toad, Death, Blind, Silence, Berserk, Confuse, Sleep, Zombie, Doubt/Faith, Disable, Dispel, Break...), Mystic arts,
+  Drain/Syphon, and the breaths. **Not evadeable:** Holy, Meteor, Ultima, summons, Geomancy, the -ja status spells,
+  Holy Sword skills, Saps, Unholy Darkness. Physical: 52 roll P-Ev (Attack, Steal, Rend, monster attacks, Aurablast,
+  Pummel, Tri-Attack); Shockwave, Crush, Duskblade, Judgment Blade and the like skip evasion.
+- So the "Evadeable" pair in the data is just the AI hint; Victor's guess (Evadeable = physical evasion) is close:
+  the physical/magic choice is the formula's, and evadeable-or-not is Flags4 bit 0x02.
+
+What changed: the wiki export now reads Flags4 and lists each ability's evasion (physical / magic / none);
+equipment_abilities.py counts M-Ev in EHP vs magic; the glossary text is fixed. With magic evasion confirmed, 2.15.0
+applies **full P13** (the magic shields keep their M-Ev identity; physical shields trade M-Ev for P-Ev).
+
+Not checked yet: whether Faith or Reflect change the magic roll (they come later in the formula, not at the gate).
+
+### 2. Sage's Ring (WotL accessory): pick one
+
+It gives Absorb all 8 elements + Boost all 8. Absorb-all makes the wearer heal from every elemental spell and most
+monster attacks; Boost-all is a mage's damage ring. Together they are two Legendary items in one slot.
+
+**My pick: drop Absorb, keep Boost, and add Half all elements.** It stays the best mage accessory (Boost everything)
+and a good defensive one, but enemies can't be healed by your own Firaja anymore, and AI won't avoid hitting it.
+A "massive physical weakness" isn't something the game has as a flag (only elemental Weak); faking it would need code.
+Dropping Boost instead leaves an absorb-all ring that breaks elemental fights - the worst of the three.
+
+### 3. Golden Staff
+
+Holy is now a **25%** chance (WeaponHooks GoldenStaffCast; text "casts Holy (25%)"). 25% is a bit above the 19%
+standard proc because Holy is the staff's whole identity and the staff swings for little.
+
+### 4. Masterwork squash: a new anchor
+
+The top sold piece is often a late Ch3/Ch4 piece that outclasses the rest (Katana 15, Sword 10). Proposed anchor:
+**the mean of the line's median sold Masterwork and the WP that kills a typical Lv33 (Ch3) target in 5 hits**
+(5 hits = the target fight length after 2.4's 2-3x pacing). Masterwork pieces sit within +-10% of it; Legendary and
+rare pieces go above, from features.
+
+| Line | Top sold WP | Median WP | WP for 5 hits at Lv33 | Proposed anchor | Band |
+|---|---|---|---|---|---|
+| Knife | 6 | 6 | 8 | 7 | 6-8 |
+| NinjaBlade | 8 | 7 | 7 | 7 | 6-8 |
+| Sword | 10 | 8.5 | 8 | 8 | 7-9 |
+| KnightSword | 11 | 11 | 13 | 12 | 10-14 |
+| Katana | 15 | 11 | 13 | 12 | 10-14 |
+| Axe | 8 | 7 | 9 | 8 | 7-9 |
+| Flail | 10 | 9 | 10 | 10 | 9-11 |
+| Gun | 5 | 4.5 | 8 | 6 | 5-7 |
+| Crossbow | 9 | 6.5 | 8 | 7 | 6-8 |
+| Bow | 8 | 6 | 8 | 7 | 6-8 |
+| Instrument | 8 | 7.5 | 9 | 8 | 7-9 |
+| Book | 6 | 5 | 9 | 7 | 6-8 |
+| Polearm | 8 | 7 | 8 | 8 | 7-9 |
+| Pole | 8 | 6 | 7 | 6 | 5-7 |
+| Bag | 9 | 8 | 12 | 10 | 9-11 |
+| Cloth | 7 | 6.5 | 9 | 8 | 7-9 |
+
+Price as a lever (for the currency pass): pieces that stay above the band because of a feature keep it but cost
+more - Kiku-ichimonji/Masamune line katanas, Sword's top piece, Ninja blades with a proc, Flails with Ashura-style
+area, Cloth with Haste-type features. I'll mark them "price" in the squash table when currency starts.
+
+Identities (Victor: undecided) stay as ideas in tools/masterwork_squash.py.
+
+### 5. Rods and staves with no spell
+
+| Item | Option A | Option B | Option C |
+|---|---|---|---|
+| Rod (Ch1) | casts Fire, Thunder or Blizzard at random | Slow proc (19%) | no spell, MA +1 (the plain starter) |
+| Wizard's Rod (Ch3) | casts Firaga, Thundaga or Blizzaga at random | casts Flare at 25% | Silence proc + MA +2 (anti-mage) |
+| Oak Staff (Ch1) | casts Protect on the target (support) | Slow proc (19%) | no spell, MP +10 |
+| Mage's Staff (Ch2) | casts Syphon (drains MP) | Berserk proc | casts Faith on the target |
+
+My picks: Rod C (keep it the plain starter, MA +1), Wizard's Rod A (random -aga, it's the late black-magick rod),
+Oak Staff C (MP +10), Mage's Staff A (Syphon: fits the MP-cost plan, P4).
+
+### 6. What 2.15.0 changed
+
+- **P2 option B:** every human job's HP multiplier x0.85 (armor jobs) or x0.80 (the rest), live and Options/Base;
+  every helmet/armor/hat/clothing/robe's HP set to its round-2 target (k x the wearer's base HP at the item's tier,
+  x1.2 rare, minus features) x the same factor. Gear is now 60-68% of a unit's HP; totals at Lv50 with best gear:
+  Knight 441 (was 447), Thief 273 (295), Black Mage 229 (225). Monsters and gear-less bosses unchanged.
+- **P1 WotL items:** our WotLItemWeaponData/ArmorData/ShieldData overlays: weapons at the line's ceiling +1/+2
+  (Onion Sword 14, Fell Swords 11-15, Durandal 14...), Valhalla's KO proc -> Stop, Onion Shield 50/40, WotL armor HP
+  by the same formula, Brass Coronet and Sage's Robe MP 100 -> 60.
+- **Full P13** evasion (shields and cloaks, physical vs magic identities).
+- **Golden Staff** Holy 25%.
+- Not built yet: axe cleave, the spell + status proc hook (code research, next).
 
 ## Round 2 (2026-12-24): Victor's review
 

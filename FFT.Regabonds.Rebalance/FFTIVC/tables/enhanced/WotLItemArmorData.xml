@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Regabond: WotL Restoration overrides (read by WotL Restoration; ignored without it). Ids are item ids. 2.15.0 P1: WotL items brought in line with Regabond's numbers. -->
+<ItemArmorTable>
+  <Version>1</Version>
+  <Entries>
+    <ItemArmor>
+      <Id>292</Id>
+      <HPBonus>110</HPBonus>
+    </ItemArmor>
+    <ItemArmor>
+      <Id>293</Id>
+      <HPBonus>110</HPBonus>
+    </ItemArmor>
+    <ItemArmor>
+      <Id>294</Id>
+      <HPBonus>52</HPBonus>
+    </ItemArmor>
+    <ItemArmor>
+      <Id>295</Id>
+      <HPBonus>60</HPBonus>
+      <MPBonus>60</MPBonus>
+    </ItemArmor>
+    <ItemArmor>
+      <Id>300</Id>
+      <HPBonus>206</HPBonus>
+    </ItemArmor>
+    <ItemArmor>
+      <Id>301</Id>
+      <HPBonus>172</HPBonus>
+    </ItemArmor>
+    <ItemArmor>
+      <Id>302</Id>
+      <HPBonus>134</HPBonus>
+    </ItemArmor>
+    <ItemArmor>
+      <Id>303</Id>
+      <HPBonus>140</HPBonus>
+    </ItemArmor>
+    <ItemArmor>
+      <Id>304</Id>
+      <HPBonus>126</HPBonus>
+    </ItemArmor>
+    <ItemArmor>
+      <Id>305</Id>
+      <HPBonus>102</HPBonus>
+      <MPBonus>60</MPBonus>
+    </ItemArmor>
+  </Entries>
+</ItemArmorTable>
