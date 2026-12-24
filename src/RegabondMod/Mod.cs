@@ -80,6 +80,7 @@ public class Mod : IMod
         try { GeomancerInnate.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Geomancer innate failed: {e.Message}", true); }
         try { HpCapTest.Install(exe, hooks, exeBase, modDir, log); } catch (Exception e) { log($"HP cap test failed: {e.Message}", true); }
         try { CrystalTimer.Install(exe, exeBase, log); } catch (Exception e) { log($"crystal timer failed: {e.Message}", true); }
+        try { GenderLocks.Install(exe, exeBase, log); } catch (Exception e) { log($"gender locks failed: {e.Message}", true); }
         FallenHooks.Dir = modDir;
         try { _fallenHooks = new FallenHooks(exe, hooks, exeBase, log); } catch (Exception e) { log($"fallen units failed: {e.Message}", true); }
         GuildHooks.AffordCheck = File.Exists(Path.Combine(modDir, "Tests", "guildafford.txt")); // 2.21.0 test

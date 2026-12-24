@@ -39,3 +39,12 @@ Each entry: the question, what I chose, why. Everything here can be changed with
 - Built behind a test switch (Tests\guildafford.txt): the hire is refused before any gil moves. No "not enough gil"
   message yet (needs the menu's message step from the test log). Turned on for everyone once the test passes.
 
+## 5. Gender locks
+- Charm-type abilities (Steal Heart, Charm, Snort, Plunder Heart) now work on either gender (one-byte code patch).
+- Bard/Dancer: kept as the 2.9.11 Performer (one job for play, two ids so each gender keeps its own sprite). Freeing
+  one id for a new job needs sprite work I can't do without a live session. Question for you: is "one job in play"
+  enough, or do you want the freed slot?
+- Female-only gear (hair adornments, perfumes, Minerva Bustier): the lock isn't findable from the code alone; it
+  needs a live look. Left as is for now.
+- The Guild still rolls at most 8 of each gender per list (harmless; kept).
+
