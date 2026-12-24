@@ -94,7 +94,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemArmor>
     <ItemArmor>
       <Id>16</Id> <!-- Headgear / へっときあ / protege tete / kopfschutz -->
-      <HPBonus>12</HPBonus>
+      <HPBonus>22</HPBonus>
     </ItemArmor>
     <ItemArmor>
       <Id>17</Id> <!-- Wizard's Hat / さんかくほうし / chapeau pointu / spitzhut -->
@@ -150,7 +150,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemArmor>
     <ItemArmor>
       <Id>31</Id> <!-- Chainmail / ちぇいんめいる / cotte de mailles / kettenhemd -->
-      <HPBonus>24</HPBonus>
+      <HPBonus>80</HPBonus>
     </ItemArmor>
     <ItemArmor>
       <Id>32</Id> <!-- Mythril Armor / みすりるあーまー / armure de mithril / mithril-rustung -->

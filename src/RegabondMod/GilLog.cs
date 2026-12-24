@@ -20,6 +20,18 @@ internal sealed class GilLog
     private static unsafe delegate* unmanaged<int, int> _getVar;
     public static unsafe int Current => _getVar == null ? -1 : _getVar(0x2C);
 
+    // 2.19.1 (currency plan, proposal 1): one line at each battle's end. The roster update 0x2C60E4 runs once when a
+    // battle ends (it writes the party back, research/code_features.md). Installed only with the battle log on, so it
+    // costs nothing otherwise. The line gives the total, the change since this battle's first JP and the part of it
+    // that went through AddGil (shops, Guild, bag overflow, Gil Snapper); the rest was set by the game's scripts.
+    private const string BattleEndSig = "48 89 5C 24 18 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 20 33 F6 4C 8D 3D ?? ?? ?? ?? 89 35 ?? ?? ?? ?? 8B EE 89 74 24 68 41 B9 FF 00 00 00 66 89 35 ?? ?? ?? ?? 4C 8D 25 ?? ?? ?? ?? 44 8D 76 01";
+    [Function(CallingConventions.Microsoft)] public delegate nint PassFn(nint a, nint b, nint c, nint d);
+    private IHook<PassFn>? _endHook; private PassFn? _endFn;
+    private static int _start = -1; private static long _viaAddGil;
+
+    /// <summary>Called with the total at this battle's first JP (JpPool): the start point for the battle-end line.</summary>
+    public static void MarkStart(int total) { _start = total; _viaAddGil = 0; }
+
     public static void Install(ExeImage exe, IReloadedHooks hooks, nint baseAddress, Action<string, bool> log, List<object> keep)
     {
         nint a = exe.Find(AddGilSig);
@@ -28,13 +40,30 @@ internal sealed class GilLog
         var g = new GilLog();
         g._hook = hooks.CreateHook<AddGilFn>(g._fn = g.OnAddGil, (long)a).Activate();
         keep.Add(g);
-        log($"gil log on (battle log only; AddGil at 0x{a - baseAddress:X}).", false);
+        nint e = BattleLog.On ? exe.Find(BattleEndSig) : 0;
+        if (e != 0) g._endHook = hooks.CreateHook<PassFn>(g._endFn = g.OnBattleEnd, (long)e).Activate();
+        log($"gil log on (battle log only; AddGil at 0x{a - baseAddress:X}" +
+            (e != 0 ? $", battle end at 0x{e - baseAddress:X})." : BattleLog.On ? "; battle end not found)." : ")."), false);
     }
 
     private long OnAddGil(int amount)
     {
         long total = _hook!.OriginalFunction(amount);
-        try { if (BattleLog.On && amount != 0) BattleLog.Write($"gil: {(amount > 0 ? "+" : "")}{amount} -> {total}"); } catch { }
+        try { if (BattleLog.On && amount != 0) { _viaAddGil += amount; BattleLog.Write($"gil: {(amount > 0 ? "+" : "")}{amount} -> {total}"); } } catch { }
         return total;
+    }
+
+    private nint OnBattleEnd(nint a, nint b, nint c, nint d)
+    {
+        try
+        {
+            int now = Current;
+            string since = _start < 0 ? "no first JP seen this battle" :
+                $"{(now - _start >= 0 ? "+" : "")}{now - _start} since this battle's first JP ({(_viaAddGil >= 0 ? "+" : "")}{_viaAddGil} through AddGil, {(now - _start - _viaAddGil >= 0 ? "+" : "")}{now - _start - _viaAddGil} set by the game)";
+            BattleLog.Write($"gil: battle end, total {now}; {since}");
+            _start = -1; _viaAddGil = 0;
+        }
+        catch { }
+        return _endHook!.OriginalFunction(a, b, c, d);
     }
 }

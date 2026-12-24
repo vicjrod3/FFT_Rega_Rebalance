@@ -82,6 +82,10 @@ Party kit = five units, each buying the newest piece per slot at the chapter's l
    - Tag each AddGil call by caller (shop, Guild, overflow sale, battle).
    - Then one normal play session gives income by chapter, and proposals 6-8 can be sized from real numbers.
    - We already have a "total at first JP" line, so this is a second read of the same variable.
+   - **Built in 2.19.1** (GilLog.cs, only with Logs\enable.txt): at each battle's end (the roster update 0x2C60E4)
+     the log writes "gil: battle end, total T; +D since this battle's first JP (+A through AddGil, +S set by the
+     game)". Every AddGil change is already its own line. Gil set after that point (post-battle scripts) shows as the
+     gap between this end total and the next battle's first-JP total, minus the AddGil lines in between.
 2. **Ch2/early Masterwork price bumps** (squash lever: the numbers stay, the price is the gate).
    - Rule: if a Ch1/Ch2 piece does at least 85% of its line's top damage at Lv50, its price rises to 35% of the top
      piece's price (rounded to 500, never lower).
@@ -139,6 +143,10 @@ Party kit = five units, each buying the newest piece per slot at the chapter's l
 - The 2.15 HP pass set the value per record, so the later item won.
 - Fix: give the two Akademy pieces their own armor record (free record ids needed), or let them share the Ch1 value
   on purpose. A data-only fix.
+- **Fixed in 2.19.1.** The armor table has no free rows (64, all used by vanilla armor), so the Akademy pieces now
+  point to the rows of the Ch1 pieces they match. Akademy Beret uses Leather Cap's row (12 HP, unchanged). Akademy
+  Tunic uses Clothing's row (26 HP, was 24; no row has 24). Chainmail is back to its planned 80 HP and Headgear to 22
+  (the values the 2.15 pass computed).
 
 ## Next steps
 1. Victor picks from proposals 2-7.
