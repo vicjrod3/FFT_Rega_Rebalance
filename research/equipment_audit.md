@@ -88,7 +88,32 @@ Identities (Victor: undecided) stay as ideas in tools/masterwork_squash.py.
 My picks: Rod C (keep it the plain starter, MA +1), Wizard's Rod A (random -aga, it's the late black-magick rod),
 Oak Staff C (MP +10), Mage's Staff A (Syphon: fits the MP-cost plan, P4).
 
-### 6. What 2.15.0 changed
+### 7. Axe cleave (2.16.0, test switch Tests\axecleave.txt)
+
+- The game's area routine 0x27FFE8 takes a 20-byte action record (+0 unit, +1 action kind, +2 ability id, +0xA
+  target kind, +0xC/+0xE/+0x10 target x/level/y). The action kind maps through a byte table to a class; class 8 is the
+  weapon Attack (the hit routine's class-8 branch at 0x309ED1 reads the attacker's right-hand weapon at unit +0x20),
+  and its area is the target tile only (0x280A98).
+- Abilities go through 0x280B40, which reads the ability's action row (0 Range, 1 Area, 2 Vertical, 3-6 Flags1-4).
+  Flags2 0x02 = "3 directions" (only Tri-Attack and Tri-Breath), Flags2 0x04 = linear; both start the area at the
+  caster. Flags2 0x40 = hits enemies only (summons, damaging katanas), 0x80 = allies only (songs, Moogle).
+- The hook (AxeCleave.cs): for a class-8 record whose unit holds an axe in either hand, run 0x280B40 on a copy of the
+  record with ability 340 (Tri-Attack), then clear the area mark (tile +5 bit 0x80) on tiles holding the attacker's
+  allies (team bits, unit +0x1EE & 0x30). Axes' Ashura is off while the switch is on.
+- To check in game: that the hit step strikes every unit on the marked tiles (the preview uses the same routine; I
+  couldn't prove the hit step reads the marks), and that AI enemies with axes cleave too.
+
+### 8. Spell + status on one weapon: not built yet
+
+What I found: the hit routine copies the weapon's option id to [0x7B077D] and its 6-byte status record (table
+0x80FBA0 + 6 x id: type byte, 5 status bytes) to 0x7B07B0. Formula 1 applies that record in its tail (element,
+finalize, the 19% roll at 0x306C10, clear on a failed roll at 0x306944); formula 2 uses the option id as the spell to
+cast. A weapon with both needs a second record: run formula 1's tail with a second status record after formula 2's
+damage, as the Stoneshooter already does on top of the gun routine. The open question is whether "finalize" is safe to
+run a second time after formula 2 (it may commit the hit twice); that needs a test build with logging, so I left it
+for the next batch rather than ship a guess.
+
+### 9. What 2.15.0 changed
 
 - **P2 option B:** every human job's HP multiplier x0.85 (armor jobs) or x0.80 (the rest), live and Options/Base;
   every helmet/armor/hat/clothing/robe's HP set to its round-2 target (k x the wearer's base HP at the item's tier,

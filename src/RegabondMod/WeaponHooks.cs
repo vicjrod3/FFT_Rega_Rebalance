@@ -1,4 +1,4 @@
-using Reloaded.Hooks.Definitions;
+﻿using Reloaded.Hooks.Definitions;
 using Reloaded.Hooks.Definitions.X64;
 using IReloadedHooks = Reloaded.Hooks.ReloadedII.Interfaces.IReloadedHooks;
 using Reloaded.Memory.SigScan.ReloadedII.Interfaces;
@@ -372,6 +372,7 @@ internal sealed unsafe class WeaponHooks
         if ((f == 1 || f == 2) && _itemData != null)
         {
             byte type = *(byte*)(_itemData((ushort)*(ushort*)_weaponId) + 5);
+            if (type == 6 && AxeCleave.On) return 0; // the cleave replaces the axes' Ashura (Victor, 2.16.0 test)
             if (type == 6 || type == 9) return AxeFlailProc; // axes cast Ashura, flails Rush (Victor: 50%)
             if (f == 2 && *(ushort*)_weaponId == GoldenStaff) return GoldenStaffCast; // Holy stays a chance (Victor, 2.15.0)
             if (f == 2 && (type == 7 || type == 8)) return RodStaffCast; // rods and staves always cast their spell (Victor, 2.14.0)

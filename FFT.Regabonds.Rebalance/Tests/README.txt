@@ -36,3 +36,9 @@ hudwatch.txt      - logs the battle HUD layout (research only; costs up to 16 ms
 naturewrath.txt   - Nature's Wrath also answers weapon hits (probe for the Geomancer innate; off = vanilla).
 
 
+
+axecleave.txt (2.16.0) - axe cleave test (Victor's P10):
+  a weapon Attack with an axe hits the tile in front of the attacker and the tiles on both sides (the Hydras'
+  Tri-Attack shape), never the attacker's allies. While it's on, axes don't cast Ashura. Check that the targeting
+  shows 3 tiles, that every foe in them takes the hit, and that an ally beside the attacker is left out. With
+  Logs\enable.txt present the battle log has an "axe cleave:" line per attack. Delete the file to go back.
