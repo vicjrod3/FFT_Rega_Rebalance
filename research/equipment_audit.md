@@ -174,7 +174,7 @@ moves the pacing proposal's tables.
 | Black Mage vs magic: Ch4 robe 20 + a magic cloak 35 (P13, slot 55) | 45% hit | |
 
 - Every slot stays under the 80 cap.
-- HP drops a little: a Lv50 Thief has 260 HP (P3: 269, now: 295); a Lv50 Black Mage 205 (P3: 212).
+- HP drops a little: a Lv50 Thief has 251 HP (P3: 269, now: 295); a Lv50 Black Mage 206 (P3: 212).
 - The trade-off: fights against Thieves and Ninjas swing more on luck. P3 as written keeps that small.
 - Physical/magic shields and cloaks: see P13.
 
