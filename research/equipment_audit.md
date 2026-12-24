@@ -140,14 +140,132 @@ Best on-tier gear, now → round 2 (DLC items left out):
   Poison Rod, Golden Staff (Holy!), Zeus Mace (Thundara). Item text says "always casts".
 - Item descriptions were rebuilt from the tables (16 items).
 
+### 9. Masterwork squash (P5-P7, draft; nothing built)
+
+**Goal (Victor):** narrow the stat gap between early and late Masterwork gear, so older pieces stay a real pick. Damage
+type, range, statuses and spells tell them apart.
+
+**Rule, per weapon line** (Masterwork tier only; Common and Legendary untouched; `tools/masterwork_squash.py`):
+- **Ceiling T** = the highest WP among the line's shop-sold Masterwork pieces. It doesn't change, so late-game fight
+  length stays where it is.
+- **Band** = 85% of T up to T. Pieces below the band come up to its floor.
+- **Unsold (rare) Masterwork** may sit at T + 1. Above that they come down (the old P7 trims: Javelin II 16 → 9, the
+  Whiskers 12 → 9, Fallingstar Bag 14 → 10, Wyrmweave Silk 10 → 8, Omnilex 8 → 7).
+- **In lines with T ≥ 10, a strong feature costs 1 WP** (feature score ≥ 2.5).
+- Rods and staves are left out: they're judged by the spell they now cast every hit.
+- Every piece with no feature gets an identity idea from its family's role (element, status, range, spell).
+
+**What it does:**
+- 39 pieces change WP, nearly all upward.
+- After the squash, a Ch2 Masterwork piece does 85-100% of the Ch4 piece's damage at Lv50 (today: 50-70% in katanas,
+  poles and swords).
+- **The cost:** Ch2 Masterwork become strong in Ch2. Blood Sword goes to 3.6 hits, the Ch2 katanas to 3.8, Cypress Pole
+  to 3.6 (target 5-6).
+- Two levers if that's too much:
+  - lower the band floor to 75%;
+  - keep the floor and push Ch2 Masterwork prices up in the currency pass (my recommendation: price is the gate, the
+    numbers stay flat).
+
+| Line (ceiling) | Item (tier) | WP now → proposed | Hits at its tier | Features / identity |
+|---|---|---|---|---|
+| Knife (6) | Platinum Dagger (Ch2) | 5 → **6** | 5.9 → 4.9 | inflicts Oil |
+|  | Main Gauche (Ch3) | 5 → **6** | 7.0 → 5.8 | inflicts Poison |
+|  | Orichalcum Dirk (Ch3) | 6 | 6.2 | inflicts Immobilize |
+|  | Assassin's Dagger (Ch3) | 6 | 6.7 | inflicts Doom |
+|  | Air Knife (Ch4) | 6 | 6.9 | boosts Wind; Wind element; inflicts Slow |
+|  | Zwill Straightblade (rare) | 7 | 6.3 | inflicts Sleep |
+| NinjaBlade (8) | Ninja Blade (Ch3) | 6 → **7** | 5.4 → 4.6 | idea: Speed +1 (the plain fast blade) |
+|  | Kunai (Ch3) | 6 → **7** | 5.8 → 5.0 | inflicts Immobilize |
+|  | Kodachi (Ch3) | 7 | 4.7 | idea: keep parry 20 as its identity; add "immune Slow" |
+|  | Ninja Longblade (Ch3) | 8 | 4.4 | Dark element; inflicts Blind |
+|  | Spellbinder (Ch4) | 8 | 4.7 | inflicts Silence |
+| Sword (10) | Blood Sword (Ch2) | 6 → **9** | 5.3 → 3.6 | drains HP |
+|  | Coral Sword (Ch2) | 8 → **9** | 3.7 → 3.3 | Lightning element |
+|  | Ancient Sword (Ch3) | 7 → **9** | 5.4 → 4.2 | inflicts Immobilize |
+|  | Sleep Blade (Ch3) | 7 → **9** | 5.0 → 3.9 | immune Sleep; inflicts Sleep |
+|  | Diamond Sword (Ch3) | 9 | 4.2 | idea: half Earth (stone-hard blade) |
+|  | Platinum Sword (Ch3) | 9 | 4.5 | idea: keeps M-Ev 10; add Holy element |
+|  | Icebrand (Ch4) | 10 | 3.8 | boosts Ice; Ice element |
+|  | Runeblade (Ch4) | 10 | 4.1 | MA +2 |
+|  | Nagnarok (rare) | 4 → **9** | 9.9 → 4.4 | inflicts Toad |
+| KnightSword (11) | Defender (rare) | 11 | 5.4 | always Regen |
+| Katana (15) | Ashura (Ch2) | 8 → **13** | 6.2 → 3.8 | idea: Fire element |
+|  | Kotetsu (Ch2) | 8 → **13** | 6.2 → 3.8 | Dark element; inflicts Blind |
+|  | Bizen Osafune (Ch2) | 9 → **13** | 5.9 → 4.1 | casts Empowerment |
+|  | Murasame (Ch3) | 11 → **13** | 5.1 → 4.3 | drains HP |
+|  | Ame-no-Murakumo (Ch3) | 11 → **13** | 5.5 → 4.7 | inflicts Slow |
+|  | Kiyomori (Ch3) | 12 → **13** | 5.9 → 5.4 | starts with Protect |
+|  | Muramasa (Ch4) | 14 | 5.4 | inflicts Confuse |
+|  | Kiku-ichimonji (Ch4) | 15 | 4.4 | idea: Wind element + boosts Wind |
+| Axe (8) | Giant's Axe (Ch2) | 6 → **7** | 6.4 → 5.5 | casts Ashura |
+|  | Slasher (Ch3) | 8 | 5.0 | casts Ashura |
+| Flail (10) | Iron Flail (Ch2) | 7 → **9** | 6.9 → 5.3 | casts Rush |
+|  | Flail of Flame (Ch3) | 9 | 5.2 | Fire element; inflicts Oil |
+|  | Morning Star (Ch3) | 10 | 5.4 | casts Rush |
+|  | Scorpion Tail (rare) | 10 | 5.3 | inflicts Poison |
+| Gun (5) | Romandan Pistol (Ch2) | 4 → **5** | 7.1 → 5.7 | idea: range 8 (sniper pistol) |
+|  | Mythril Gun (Ch3) | 5 | 7.0 | MA +1 |
+|  | Stoneshooter (rare) | 6 | 7.4 | starts with Immobilize; Earth element; inflicts Stone |
+|  | Glacial Gun (rare) | 6 | 7.4 | Ice element; casts Blizzara (Faith/3, wielder's MA) |
+|  | Blaze Gun (rare) | 6 | 7.4 | Fire element; casts Fira (Faith/3, wielder's MA) |
+|  | Blaster (rare) | 6 | 7.4 | Lightning element; casts Thundara (Faith/3, wielder's MA) |
+| Crossbow (9) | Crossbow (Ch2) | 6 → **8** | 5.5 → 4.1 | inflicts Oil |
+|  | Poison Crossbow (Ch3) | 6 → **8** | 6.2 → 4.7 | inflicts Poison |
+|  | Hunting Crossbow (Ch3) | 7 → **8** | 5.4 → 4.7 | inflicts Slow |
+|  | Gastrophetes (Ch4) | 9 | 4.6 | idea: range 5 (siege bow: longest crossbow) |
+| Bow (8) | Ice Bow (Ch2) | 5 → **7** | 6.4 → 4.6 | Ice element / idea: Ice + Slow proc |
+|  | Lightning Bow (Ch2) | 5 → **7** | 6.6 → 4.7 | Lightning element / idea: Lightning + Immobilize proc |
+|  | Mythril Bow (Ch3) | 6 → **7** | 6.2 → 5.4 | MA +1 |
+|  | Windslash Bow (Ch3) | 7 | 5.4 | Wind element / idea: Wind + boosts Wind |
+|  | Artemis Bow (Ch4) | 8 | 5.2 | idea: Holy element |
+| Instrument (8) | Lamia's Harp (Ch2) | 7 | 5.7 | immune Confuse; Wind element; inflicts Confuse |
+|  | Bloodstring Harp (Ch3) | 8 | 5.5 | drains HP |
+|  | Faerie Harp (rare) | 7 | 6.3 | heals the target |
+| Book (6) | Battle Folio (Ch2) | 5 → **6** | 8.0 → 6.6 | casts Trepidation |
+|  | Bestiary (Ch3) | 5 → **6** | 8.1 → 6.8 | casts Fervor |
+|  | Papyrus Codex (Ch3) | 6 | 7.3 | casts Induration |
+|  | Omnilex (rare) | 8 → **7** | 5.6 → 6.3 | casts Harmony |
+| Polearm (8) | Javelin (Ch2) | 6 → **7** | 4.5 → 3.8 | idea: Throw-able ammo already; add Wind element |
+|  | Spear (Ch2) | 6 → **7** | 5.5 → 4.7 | idea: Immobilize proc moves here from Obelisk |
+|  | Mythril Spear (Ch3) | 7 | 4.6 | immune Silence / idea: MA +1 (Mythril rule) |
+|  | Partisan (Ch3) | 8 | 4.7 | inflicts Immobilize |
+|  | Obelisk (Ch4) | 8 | 5.2 | inflicts Immobilize |
+|  | Holy Lance (rare) | 9 | 4.4 | boosts Holy; Holy element |
+|  | Dragon Whisker (rare) | 12 → **9** | 3.3 → 4.4 | idea: Dragon-slayer: Disable proc |
+|  | Javelin (rare) | 16 → **9** | 2.5 → 4.4 | idea: Throw-able ammo already; add Wind element |
+| Pole (8) | Cypress Pole (Ch2) | 4 → **7** | 6.3 → 3.6 | idea: Water element |
+|  | Battle Bamboo (Ch2) | 4 → **7** | 7.1 → 4.1 | casts Intimidate |
+|  | Musk Pole (Ch3) | 6 → **7** | 4.7 → 4.0 | inflicts Oil |
+|  | Iron Fan (Ch3) | 6 → **7** | 5.1 → 4.3 | Wind element; casts Wind Slash |
+|  | Gokuu's Pole (Ch3) | 7 | 4.7 | idea: range 3 is its identity (keep) |
+|  | Eight-fluted Pole (Ch4) | 8 | 4.1 | Cancel: Disable, Immobilize, Stop, Slow, Poison, Toad, Oil, Silence, Blind |
+|  | Ivory Pole (rare) | 8 | 4.4 | always Atheist; inflicts Atheist |
+|  | Whale Whisker (rare) | 12 → **9** | 3.0 → 4.0 | idea: Water element + casts Torrent (Geomancy) |
+| Bag (9) | Catskin Bag (Ch3) | 7 → **8** | 8.7 → 7.5 | MA +1; Earth element |
+|  | Proudhide Bag (Ch3) | 8 | 7.3 | always Regen; Earth element |
+|  | Hardscale Bag (Ch4) | 9 | 7.0 | Speed +1; Earth element |
+|  | Fallingstar Bag (rare) | 14 → **10** | 4.9 → 6.8 | Earth element / idea: casts Meteor-lite? or Speed +1 |
+| Cloth (7) | Damask Cloth (Ch3) | 6 | 6.8 | inflicts Oil |
+|  | Cashmere (Ch3) | 7 | 5.7 | inflicts Charm |
+|  | Wyrmweave Silk (rare) | 10 → **8** | 4.4 → 5.6 | idea: parry 50 + reach 2 (keep) |
+
+**Also part of the squash:**
+- **Duplicate procs (P8):** Mythril Knife → Slow, Kunai → Silence, Obelisk → Disable, Crossbow → Blind. These stay
+  proposed; the identity column above uses the freed statuses.
+- **Rods and staves:**
+  - Plain Rod, Wizard's Rod, Oak Staff and Mage's Staff cast nothing.
+  - Ideas: Rod casts Fire? (Flame Rod's job), Wizard's Rod keeps MA +2 only, Oak Staff casts Cure (Medicine's healing
+    staff), Mage's Staff casts Protect.
+  - Needs your call, since every hit now casts.
+
 ### 8. Open
 
 1. P2: A or B?
 2. Magic evasion: (a), (b) or (c)?
 3. Axes: build the cleave? Hit allies too?
 4. Second proc hook (spell + status): want it?
-5. Masterwork squash (P5-P7): I'll draft per-line bands (every Masterwork piece within ±15% of its line's median
-   damage at its tier) next, with features doing the differentiating.
+5. Masterwork squash (section 9): approve the rule (85% band, ceiling unchanged)? 75% floor instead? Price as the Ch2
+   gate? Approve or edit the identity ideas.
 6. Sage's Ring (absorb all elements): trim?
 7. Golden Staff now casts Holy on every hit: keep, or give it a weaker spell?
 
