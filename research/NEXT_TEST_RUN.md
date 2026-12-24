@@ -27,7 +27,9 @@ as few battles as possible; the logs do the checking, so each step is "do it and
 7. **Flame Rod + Oil (procstack):** a few Flame Rod hits. Log: "extra status record 101 (19%) landed".
 8. **Steal/break:** let a foe steal or break a piece if one can (otherwise skip). At battle end the log says
    "Den returns: N broken or stolen item(s) kept" and Fallen/den.txt lists them.
-9. **Gil log:** at the battle's end, "gil: battle end, total ...". After the battle, back in town, nothing to do.
+9. **Charm on the same gender:** if anyone has Charm / Steal Heart, use it on a unit of the same gender. It should
+   roll a hit chance instead of always missing (2.21.0).
+10. **Gil log:** at the battle's end, "gil: battle end, total ...". After the battle, back in town, nothing to do.
 
 ## After
 - Delete Tests\areapreview.txt and denprobe.txt; rename hpcap.txt to hpcap.off.txt.
