@@ -8,8 +8,9 @@
 "shop": "Chapter1_Start",
 "lv": 1,
 "chapter": "Ch1",
-"price": 100,
+"price": 50,
 "changed": [
+"Price 100->50",
 "Evasion 5->15",
 "OptionsAbilityId 0->22"
 ],
@@ -47,8 +48,9 @@
 "shop": "Chapter1_EnterIgros",
 "lv": 5,
 "chapter": "Ch1",
-"price": 500,
+"price": 150,
 "changed": [
+"Price 500->150",
 "Power 4->3",
 "Evasion 5->15",
 "OptionsAbilityId 0->22"
@@ -87,8 +89,9 @@
 "shop": "Chapter1_SaveElmdor",
 "lv": 8,
 "chapter": "Ch1",
-"price": 800,
+"price": 220,
 "changed": [
+"Price 800->220",
 "Evasion 5->15"
 ],
 "bonus": "",
@@ -125,8 +128,9 @@
 "shop": "Chapter1_KillMiluda",
 "lv": 12,
 "chapter": "Ch1",
-"price": 1500,
+"price": 320,
 "changed": [
+"Price 1500->320",
 "Evasion 5->15",
 "Formula 1->47",
 "OptionsAbilityId 10->0"
@@ -165,8 +169,9 @@
 "shop": "Chapter2_SaveOvelia",
 "lv": 18,
 "chapter": "Ch2",
-"price": 1800,
+"price": 1350,
 "changed": [
+"Price 1800->1350",
 "Power 5->6",
 "Evasion 10->15",
 "OptionsAbilityId 0->101"
@@ -205,8 +210,9 @@
 "shop": "Chapter3_Zalmo",
 "lv": 30,
 "chapter": "Ch3",
-"price": 3000,
+"price": 1000,
 "changed": [
+"Price 3000->1000",
 "OptionsAbilityId 0->22"
 ],
 "bonus": "",
@@ -243,8 +249,9 @@
 "shop": "Chapter3_MeetVelius",
 "lv": 33,
 "chapter": "Ch3",
-"price": 4000,
+"price": 1500,
 "changed": [
+"Price 4000->1500",
 "Power 7->6",
 "Evasion 5->15",
 "OptionsAbilityId 0->14"
@@ -283,8 +290,9 @@
 "shop": "Chapter3_SaveRafa",
 "lv": 36,
 "chapter": "Ch3",
-"price": 5000,
+"price": 2100,
 "changed": [
+"Price 5000->2100",
 "Power 7->6",
 "Evasion 5->15"
 ],
@@ -322,8 +330,9 @@
 "shop": "Chapter4_Bethla",
 "lv": 44,
 "chapter": "Ch4",
-"price": 8000,
+"price": 3900,
 "changed": [
+"Price 8000->3900",
 "EquipBonusId 0->33",
 "bonus [-]->[Boost: Wind]",
 "Power 10->6",
@@ -366,8 +375,9 @@
 "shop": "not sold",
 "lv": 50,
 "chapter": "rare",
-"price": 12000,
+"price": 6600,
 "changed": [
+"Price 12000->6600",
 "Power 12->7",
 "Evasion 10->15"
 ],
@@ -405,8 +415,9 @@
 "shop": "Chapter3_Start",
 "lv": 27,
 "chapter": "Ch3",
-"price": 3000,
+"price": 960,
 "changed": [
+"Price 3000->960",
 "Power 8->6"
 ],
 "bonus": "",
@@ -443,8 +454,9 @@
 "shop": "Chapter3_Zalmo",
 "lv": 30,
 "chapter": "Ch3",
-"price": 5000,
+"price": 1700,
 "changed": [
+"Price 5000->1700",
 "Power 9->6",
 "Evasion 5->10",
 "OptionsAbilityId 0->14"
@@ -483,8 +495,9 @@
 "shop": "Chapter3_MeetVelius",
 "lv": 33,
 "chapter": "Ch3",
-"price": 7000,
+"price": 2650,
 "changed": [
+"Price 7000->2650",
 "Power 10->7",
 "Evasion 5->20"
 ],
@@ -522,8 +535,9 @@
 "shop": "Chapter3_SaveRafa",
 "lv": 36,
 "chapter": "Ch3",
-"price": 10000,
+"price": 4150,
 "changed": [
+"Price 10000->4150",
 "Power 12->8",
 "Evasion 5->10",
 "Elements None->Dark",
@@ -563,8 +577,9 @@
 "shop": "Chapter4_Start",
 "lv": 40,
 "chapter": "Ch4",
-"price": 16000,
+"price": 6400,
 "changed": [
+"Price 16000->6400",
 "Power 13->8",
 "OptionsAbilityId 13->10"
 ],
@@ -725,8 +740,9 @@
 "shop": "Chapter1_Start",
 "lv": 1,
 "chapter": "Ch1",
-"price": 200,
+"price": 100,
 "changed": [
+"Price 200->100",
 "Power 4->3",
 "Evasion 5->15"
 ],
@@ -764,8 +780,9 @@
 "shop": "Chapter1_EnterIgros",
 "lv": 5,
 "chapter": "Ch1",
-"price": 500,
+"price": 150,
 "changed": [
+"Price 500->150",
 "Power 5->4",
 "Evasion 10->15"
 ],
@@ -803,8 +820,9 @@
 "shop": "Chapter1_SaveElmdor",
 "lv": 8,
 "chapter": "Ch1",
-"price": 900,
+"price": 250,
 "changed": [
+"Price 900->250",
 "Power 6->5",
 "Evasion 5->15"
 ],
@@ -842,8 +860,9 @@
 "shop": "Chapter1_KillMiluda",
 "lv": 12,
 "chapter": "Ch1",
-"price": 1600,
+"price": 250,
 "changed": [
+"Price 1600->250",
 "EquipBonusId 0->1",
 "bonus [-]->[MA +1]",
 "Power 7->4",
@@ -885,8 +904,9 @@
 "shop": "Chapter2_Start",
 "lv": 15,
 "chapter": "Ch2",
-"price": 2500,
+"price": 890,
 "changed": [
+"Price 2500->890",
 "Power 8->7",
 "Evasion 5->15"
 ],
@@ -924,8 +944,9 @@
 "shop": "Chapter2_SaveOvelia",
 "lv": 18,
 "chapter": "Ch2",
-"price": 3300,
+"price": 1850,
 "changed": [
+"Price 3300->1850",
 "EquipBonusId 0->32",
 "Evasion 5->15"
 ],
@@ -963,8 +984,9 @@
 "shop": "Chapter3_Start",
 "lv": 27,
 "chapter": "Ch3",
-"price": 5000,
+"price": 1600,
 "changed": [
+"Price 5000->1600",
 "Power 9->7",
 "Evasion 5->15"
 ],
@@ -1002,8 +1024,9 @@
 "shop": "Chapter3_Zalmo",
 "lv": 30,
 "chapter": "Ch3",
-"price": 5000,
+"price": 1700,
 "changed": [
+"Price 5000->1700",
 "EquipBonusId 0->61",
 "bonus [-]->[Immune: Sleep]",
 "Power 9->7",
@@ -1045,8 +1068,9 @@
 "shop": "Chapter3_SaveRafa",
 "lv": 36,
 "chapter": "Ch3",
-"price": 11000,
+"price": 4600,
 "changed": [
+"Price 11000->4600",
 "Power 12->9",
 "Evasion 10->15"
 ],
@@ -1084,8 +1108,9 @@
 "shop": "Chapter3_MeetVelius",
 "lv": 33,
 "chapter": "Ch3",
-"price": 8000,
+"price": 3050,
 "changed": [
+"Price 8000->3050",
 "Power 10->9",
 "Evasion 10->15"
 ],
@@ -1123,8 +1148,9 @@
 "shop": "Chapter4_Start",
 "lv": 40,
 "chapter": "Ch4",
-"price": 14000,
+"price": 5600,
 "changed": [
+"Price 14000->5600",
 "EquipBonusId 0->29",
 "bonus [-]->[Boost: Ice]",
 "Power 13->9",
@@ -1168,8 +1194,9 @@
 "shop": "Chapter4_Bethla",
 "lv": 44,
 "chapter": "Ch4",
-"price": 20000,
+"price": 9800,
 "changed": [
+"Price 20000->9800",
 "EquipBonusId 1->14",
 "Power 14->9"
 ],
@@ -1286,8 +1313,9 @@
 "shop": "not sold",
 "lv": 50,
 "chapter": "rare",
-"price": 40000,
+"price": 20000,
 "changed": [
+"Price 40000->20000",
 "EquipBonusId 0->43",
 "bonus [-]->[Always: Regen]",
 "Power 16->11",
@@ -1497,8 +1525,9 @@
 "shop": "Chapter2_MeetDraclau",
 "lv": 21,
 "chapter": "Ch2",
-"price": 1600,
+"price": 450,
 "changed": [
+"Price 1600->450",
 "Power 7->10",
 "Evasion 15->5"
 ],
@@ -1536,8 +1565,9 @@
 "shop": "Chapter2_MeetDraclau",
 "lv": 21,
 "chapter": "Ch2",
-"price": 3000,
+"price": 840,
 "changed": [
+"Price 3000->840",
 "Power 8->10",
 "Evasion 15->5",
 "Elements None->Dark",
@@ -1577,8 +1607,9 @@
 "shop": "Chapter2_SaveAgrias",
 "lv": 24,
 "chapter": "Ch2",
-"price": 5000,
+"price": 1300,
 "changed": [
+"Price 5000->1300",
 "Power 9->10",
 "Evasion 15->5",
 "Formula 1->2",
@@ -1618,8 +1649,9 @@
 "shop": "Chapter3_Start",
 "lv": 27,
 "chapter": "Ch3",
-"price": 7000,
+"price": 2250,
 "changed": [
+"Price 7000->2250",
 "Power 10->11",
 "Evasion 15->5",
 "Formula 1->6"
@@ -1658,8 +1690,9 @@
 "shop": "Chapter3_Zalmo",
 "lv": 30,
 "chapter": "Ch3",
-"price": 8000,
+"price": 2700,
 "changed": [
+"Price 8000->2700",
 "Evasion 15->5",
 "OptionsAbilityId 0->18"
 ],
@@ -1697,8 +1730,9 @@
 "shop": "Chapter3_SaveRafa",
 "lv": 36,
 "chapter": "Ch3",
-"price": 10000,
+"price": 4150,
 "changed": [
+"Price 10000->4150",
 "EquipBonusId 0->82",
 "bonus [-]->[Starts: Protect]",
 "Evasion 15->5"
@@ -1739,8 +1773,9 @@
 "shop": "Chapter4_Start",
 "lv": 40,
 "chapter": "Ch4",
-"price": 15000,
+"price": 6000,
 "changed": [
+"Price 15000->6000",
 "Evasion 15->5",
 "OptionsAbilityId 0->23"
 ],
@@ -1778,8 +1813,9 @@
 "shop": "Chapter4_Bethla",
 "lv": 44,
 "chapter": "Ch4",
-"price": 22000,
+"price": 11000,
 "changed": [
+"Price 22000->11000",
 "Power 15->14",
 "Evasion 15->5"
 ],
@@ -1817,9 +1853,9 @@
 "shop": "not sold",
 "lv": 50,
 "chapter": "rare",
-"price": 40000,
+"price": 20000,
 "changed": [
-"Price 10->40000",
+"Price 10->20000",
 "EquipBonusId 0->43",
 "bonus [-]->[Always: Regen]",
 "Evasion 15->5"
@@ -1860,9 +1896,9 @@
 "shop": "not sold",
 "lv": 50,
 "chapter": "rare",
-"price": 40000,
+"price": 20000,
 "changed": [
-"Price 10->40000",
+"Price 10->20000",
 "Power 25->22",
 "Evasion 15->5",
 "Formula 1->2",
@@ -1903,8 +1939,9 @@
 "shop": "Chapter1_KillMiluda",
 "lv": 12,
 "chapter": "Ch1",
-"price": 1500,
+"price": 320,
 "changed": [
+"Price 1500->320",
 "Power 9->3"
 ],
 "bonus": "",
@@ -1941,8 +1978,9 @@
 "shop": "Chapter2_MeetDraclau",
 "lv": 21,
 "chapter": "Ch2",
-"price": 4000,
+"price": 1400,
 "changed": [
+"Price 4000->1400",
 "Power 12->7"
 ],
 "bonus": "",
@@ -1979,8 +2017,9 @@
 "shop": "Chapter3_Zalmo",
 "lv": 30,
 "chapter": "Ch3",
-"price": 12000,
+"price": 4050,
 "changed": [
+"Price 12000->4050",
 "Power 16->8",
 "OptionsAbilityId 18->0"
 ],
@@ -2018,8 +2057,9 @@
 "shop": "Chapter1_Start",
 "lv": 1,
 "chapter": "Ch1",
-"price": 200,
+"price": 100,
 "changed": [
+"Price 200->100",
 "EquipBonusId 0->79",
 "bonus [-]->[MA +1]",
 "Power 3->2",
@@ -2061,8 +2101,9 @@
 "shop": "Chapter1_SaveElmdor",
 "lv": 8,
 "chapter": "Ch1",
-"price": 400,
+"price": 110,
 "changed": [
+"Price 400->110",
 "EquipBonusId 6->31",
 "bonus [Boost: Lightning]->[Half: Lightning; Boost: Lightning]",
 "Power 3->2",
@@ -2105,8 +2146,9 @@
 "shop": "Chapter1_SaveElmdor",
 "lv": 8,
 "chapter": "Ch1",
-"price": 400,
+"price": 110,
 "changed": [
+"Price 400->110",
 "EquipBonusId 7->27",
 "bonus [Boost: Fire]->[Half: Fire; Boost: Fire]",
 "Power 3->2",
@@ -2149,8 +2191,9 @@
 "shop": "Chapter1_SaveElmdor",
 "lv": 8,
 "chapter": "Ch1",
-"price": 400,
+"price": 110,
 "changed": [
+"Price 400->110",
 "EquipBonusId 8->30",
 "bonus [Boost: Ice]->[Half: Ice; Boost: Ice]",
 "Power 3->2",
@@ -2193,8 +2236,9 @@
 "shop": "Chapter2_SaveOvelia",
 "lv": 18,
 "chapter": "Ch2",
-"price": 500,
+"price": 240,
 "changed": [
+"Price 500->240",
 "EquipBonusId 0->58",
 "bonus [-]->[Immune: Poison]",
 "Evasion 20->5",
@@ -2237,8 +2281,9 @@
 "shop": "Chapter3_MeetVelius",
 "lv": 33,
 "chapter": "Ch3",
-"price": 8000,
+"price": 3050,
 "changed": [
+"Price 8000->3050",
 "EquipBonusId 9->14",
 "Power 4->2",
 "Evasion 20->5",
@@ -2281,8 +2326,9 @@
 "shop": "not sold",
 "lv": 50,
 "chapter": "rare",
-"price": 12000,
+"price": 6600,
 "changed": [
+"Price 12000->6600",
 "EquipBonusId 0->44",
 "bonus [-]->[Always: Regen; Starts: Reraise]",
 "Power 5->4",
@@ -2367,8 +2413,9 @@
 "shop": "Chapter1_Start",
 "lv": 1,
 "chapter": "Ch1",
-"price": 120,
+"price": 60,
 "changed": [
+"Price 120->60",
 "EquipBonusId 0->79",
 "bonus [-]->[MA +1]",
 "Power 3->2",
@@ -2410,8 +2457,9 @@
 "shop": "Chapter1_SaveElmdor",
 "lv": 8,
 "chapter": "Ch1",
-"price": 800,
+"price": 220,
 "changed": [
+"Price 800->220",
 "EquipBonusId 0->54",
 "bonus [-]->[Immune: Doom, Sleep]",
 "Power 3->2",
@@ -2453,8 +2501,9 @@
 "shop": "Chapter1_KillMiluda",
 "lv": 12,
 "chapter": "Ch1",
-"price": 4000,
+"price": 930,
 "changed": [
+"Price 4000->930",
 "EquipBonusId 0->43",
 "bonus [-]->[Always: Regen]",
 "Evasion 15->20"
@@ -2495,8 +2544,9 @@
 "shop": "Chapter2_SaveOvelia",
 "lv": 18,
 "chapter": "Ch2",
-"price": 2200,
+"price": 930,
 "changed": [
+"Price 2200->930",
 "EquipBonusId 0->58",
 "bonus [-]->[Immune: Poison]",
 "Power 5->4",
@@ -2539,8 +2589,9 @@
 "shop": "Chapter2_SaveAgrias",
 "lv": 24,
 "chapter": "Ch2",
-"price": 4000,
+"price": 1050,
 "changed": [
+"Price 4000->1050",
 "EquipBonusId 10->14",
 "bonus [MA +1]->[MA +2]",
 "Power 4->3",
@@ -2584,8 +2635,9 @@
 "shop": "Chapter3_MeetVelius",
 "lv": 33,
 "chapter": "Ch3",
-"price": 7000,
+"price": 2650,
 "changed": [
+"Price 7000->2650",
 "EquipBonusId 0->28",
 "bonus [-]->[Half: Holy; Boost: Holy]",
 "Power 6->4",
@@ -2720,8 +2772,9 @@
 "shop": "Chapter2_SaveAgrias",
 "lv": 24,
 "chapter": "Ch2",
-"price": 1200,
+"price": 1300,
 "changed": [
+"Price 1200->1300",
 "Formula 1->2",
 "OptionsAbilityId 0->147"
 ],
@@ -2759,8 +2812,9 @@
 "shop": "Chapter3_Zalmo",
 "lv": 30,
 "chapter": "Ch3",
-"price": 4000,
+"price": 1350,
 "changed": [
+"Price 4000->1350",
 "Power 11->9",
 "Formula 2->1",
 "OptionsAbilityId 17->101"
@@ -2799,8 +2853,9 @@
 "shop": "Chapter3_SaveRafa",
 "lv": 36,
 "chapter": "Ch3",
-"price": 9000,
+"price": 3750,
 "changed": [
+"Price 9000->3750",
 "Power 16->10",
 "Formula 1->2",
 "OptionsAbilityId 0->147"
@@ -2839,8 +2894,9 @@
 "shop": "not sold",
 "lv": 50,
 "chapter": "rare",
-"price": 40000,
+"price": 20000,
 "changed": [
+"Price 40000->20000",
 "Power 23->10",
 "OptionsAbilityId 0->22"
 ],
@@ -2878,8 +2934,9 @@
 "shop": "Chapter2_MeetDraclau",
 "lv": 21,
 "chapter": "Ch2",
-"price": 5000,
+"price": 1550,
 "changed": [
+"Price 5000->1550",
 "Power 6->5",
 "Range 8->6"
 ],
@@ -2917,8 +2974,9 @@
 "shop": "Chapter3_Zalmo",
 "lv": 30,
 "chapter": "Ch3",
-"price": 15000,
+"price": 4400,
 "changed": [
+"Price 15000->4400",
 "EquipBonusId 0->1",
 "bonus [-]->[MA +1]",
 "Power 8->5",
@@ -3128,8 +3186,10 @@
 "shop": "Chapter1_Start",
 "lv": 1,
 "chapter": "Ch1",
-"price": 400,
-"changed": [],
+"price": 200,
+"changed": [
+"Price 400->200"
+],
 "bonus": "",
 "nums": {},
 "kind": "Weapon",
@@ -3164,8 +3224,9 @@
 "shop": "Chapter1_KillMiluda",
 "lv": 12,
 "chapter": "Ch1",
-"price": 1500,
+"price": 320,
 "changed": [
+"Price 1500->320",
 "Power 3->5"
 ],
 "bonus": "",
@@ -3202,8 +3263,9 @@
 "shop": "Chapter2_MeetDraclau",
 "lv": 21,
 "chapter": "Ch2",
-"price": 2000,
+"price": 560,
 "changed": [
+"Price 2000->560",
 "Power 4->6",
 "OptionsAbilityId 0->101"
 ],
@@ -3241,8 +3303,9 @@
 "shop": "Chapter3_Start",
 "lv": 27,
 "chapter": "Ch3",
-"price": 4000,
+"price": 1300,
 "changed": [
+"Price 4000->1300",
 "Power 4->6"
 ],
 "bonus": "",
@@ -3279,8 +3342,9 @@
 "shop": "Chapter3_MeetVelius",
 "lv": 33,
 "chapter": "Ch3",
-"price": 8000,
+"price": 3050,
 "changed": [
+"Price 8000->3050",
 "Power 6->7",
 "OptionsAbilityId 0->18"
 ],
@@ -3318,8 +3382,9 @@
 "shop": "Chapter4_Bethla",
 "lv": 44,
 "chapter": "Ch4",
-"price": 20000,
+"price": 9800,
 "changed": [
+"Price 20000->9800",
 "Power 10->8"
 ],
 "bonus": "",
@@ -3356,8 +3421,9 @@
 "shop": "Chapter1_SaveElmdor",
 "lv": 8,
 "chapter": "Ch1",
-"price": 800,
+"price": 220,
 "changed": [
+"Price 800->220",
 "Power 4->3"
 ],
 "bonus": "",
@@ -3394,8 +3460,9 @@
 "shop": "Chapter1_KillMiluda",
 "lv": 12,
 "chapter": "Ch1",
-"price": 1500,
+"price": 320,
 "changed": [
+"Price 1500->320",
 "Power 5->4"
 ],
 "bonus": "",
@@ -3432,8 +3499,9 @@
 "shop": "Chapter2_Start",
 "lv": 15,
 "chapter": "Ch2",
-"price": 2000,
+"price": 740,
 "changed": [
+"Price 2000->740",
 "Power 5->6"
 ],
 "bonus": "",
@@ -3470,8 +3538,9 @@
 "shop": "Chapter2_MeetDraclau",
 "lv": 21,
 "chapter": "Ch2",
-"price": 3000,
+"price": 840,
 "changed": [
+"Price 3000->840",
 "Formula 2->1",
 "OptionsAbilityId 21->0"
 ],
@@ -3509,8 +3578,9 @@
 "shop": "Chapter3_MeetVelius",
 "lv": 33,
 "chapter": "Ch3",
-"price": 8000,
+"price": 3050,
 "changed": [
+"Price 8000->3050",
 "Power 8->7"
 ],
 "bonus": "",
@@ -3547,8 +3617,9 @@
 "shop": "Chapter3_Start",
 "lv": 27,
 "chapter": "Ch3",
-"price": 5000,
+"price": 1600,
 "changed": [
+"Price 5000->1600",
 "EquipBonusId 0->1",
 "bonus [-]->[MA +1]",
 "Power 7->6"
@@ -3589,8 +3660,9 @@
 "shop": "Chapter4_Bethla",
 "lv": 44,
 "chapter": "Ch4",
-"price": 22000,
+"price": 11000,
 "changed": [
+"Price 22000->11000",
 "Power 10->8"
 ],
 "bonus": "",
@@ -3706,8 +3778,9 @@
 "shop": "Chapter2_MeetDraclau",
 "lv": 21,
 "chapter": "Ch2",
-"price": 5000,
+"price": 1400,
 "changed": [
+"Price 5000->1400",
 "EquipBonusId 0->50",
 "bonus [-]->[Immune: Confuse]",
 "Power 10->7",
@@ -3749,8 +3822,9 @@
 "shop": "Chapter3_MeetVelius",
 "lv": 33,
 "chapter": "Ch3",
-"price": 10000,
+"price": 3800,
 "changed": [
+"Price 10000->3800",
 "Power 13->8"
 ],
 "bonus": "",
@@ -3787,8 +3861,9 @@
 "shop": "not sold",
 "lv": 50,
 "chapter": "rare",
-"price": 30000,
+"price": 16500,
 "changed": [
+"Price 30000->16500",
 "Power 15->7",
 "Formula 1->7",
 "OptionsAbilityId 24->0"
@@ -3827,8 +3902,9 @@
 "shop": "Chapter2_MeetDraclau",
 "lv": 21,
 "chapter": "Ch2",
-"price": 3000,
+"price": 1350,
 "changed": [
+"Price 3000->1350",
 "Power 7->6",
 "Formula 1->2",
 "OptionsAbilityId 0->54"
@@ -3867,8 +3943,9 @@
 "shop": "Chapter3_Zalmo",
 "lv": 30,
 "chapter": "Ch3",
-"price": 6000,
+"price": 2050,
 "changed": [
+"Price 6000->2050",
 "Power 8->6",
 "Formula 1->2",
 "OptionsAbilityId 0->53"
@@ -3907,8 +3984,9 @@
 "shop": "Chapter3_MeetVelius",
 "lv": 33,
 "chapter": "Ch3",
-"price": 10000,
+"price": 3800,
 "changed": [
+"Price 10000->3800",
 "Power 9->6",
 "Formula 1->2",
 "OptionsAbilityId 0->59"
@@ -3947,8 +4025,9 @@
 "shop": "not sold",
 "lv": 50,
 "chapter": "rare",
-"price": 30000,
+"price": 16500,
 "changed": [
+"Price 30000->16500",
 "Power 11->8",
 "Formula 1->2",
 "OptionsAbilityId 0->56"
@@ -3987,8 +4066,9 @@
 "shop": "Chapter2_Start",
 "lv": 15,
 "chapter": "Ch2",
-"price": 1000,
+"price": 1350,
 "changed": [
+"Price 1000->1350",
 "Power 8->7"
 ],
 "bonus": "",
@@ -4025,8 +4105,9 @@
 "shop": "Chapter2_MeetDraclau",
 "lv": 21,
 "chapter": "Ch2",
-"price": 2000,
+"price": 1700,
 "changed": [
+"Price 2000->1700",
 "Power 9->7"
 ],
 "bonus": "",
@@ -4063,8 +4144,9 @@
 "shop": "Chapter3_Start",
 "lv": 27,
 "chapter": "Ch3",
-"price": 4500,
+"price": 1450,
 "changed": [
+"Price 4500->1450",
 "EquipBonusId 0->59",
 "bonus [-]->[Immune: Silence]",
 "Power 10->7"
@@ -4105,8 +4187,9 @@
 "shop": "Chapter3_MeetVelius",
 "lv": 33,
 "chapter": "Ch3",
-"price": 7000,
+"price": 2650,
 "changed": [
+"Price 7000->2650",
 "Power 11->8",
 "OptionsAbilityId 0->14"
 ],
@@ -4144,8 +4227,9 @@
 "shop": "Chapter4_Bethla",
 "lv": 44,
 "chapter": "Ch4",
-"price": 10000,
+"price": 4900,
 "changed": [
+"Price 10000->4900",
 "Power 12->8",
 "OptionsAbilityId 0->14"
 ],
@@ -4183,8 +4267,9 @@
 "shop": "not sold",
 "lv": 50,
 "chapter": "rare",
-"price": 36000,
+"price": 20000,
 "changed": [
+"Price 36000->20000",
 "EquipBonusId 0->2",
 "bonus [-]->[Boost: Holy]",
 "Power 14->9",
@@ -4227,8 +4312,9 @@
 "shop": "not sold",
 "lv": 50,
 "chapter": "rare",
-"price": 44000,
+"price": 20000,
 "changed": [
+"Price 44000->20000",
 "Power 17->10"
 ],
 "bonus": "",
@@ -4265,8 +4351,9 @@
 "shop": "not sold",
 "lv": 50,
 "chapter": "rare",
-"price": 1000,
+"price": 550,
 "changed": [
+"Price 1000->550",
 "Power 30->10"
 ],
 "bonus": "",
@@ -4303,8 +4390,9 @@
 "shop": "Chapter2_SaveOvelia",
 "lv": 18,
 "chapter": "Ch2",
-"price": 1000,
+"price": 280,
 "changed": [
+"Price 1000->280",
 "Power 6->5"
 ],
 "bonus": "",
@@ -4341,8 +4429,9 @@
 "shop": "Chapter2_MeetDraclau",
 "lv": 21,
 "chapter": "Ch2",
-"price": 1400,
+"price": 390,
 "changed": [
+"Price 1400->390",
 "Power 7->5",
 "Formula 1->2",
 "OptionsAbilityId 0->119"
@@ -4381,8 +4470,9 @@
 "shop": "Chapter3_Start",
 "lv": 27,
 "chapter": "Ch3",
-"price": 2400,
+"price": 770,
 "changed": [
+"Price 2400->770",
 "Power 8->6",
 "OptionsAbilityId 0->101"
 ],
@@ -4420,8 +4510,9 @@
 "shop": "Chapter3_Zalmo",
 "lv": 30,
 "chapter": "Ch3",
-"price": 4000,
+"price": 1350,
 "changed": [
+"Price 4000->1350",
 "Power 9->6",
 "Formula 1->2",
 "Elements None->Wind",
@@ -4461,8 +4552,9 @@
 "shop": "Chapter3_MeetVelius",
 "lv": 33,
 "chapter": "Ch3",
-"price": 7500,
+"price": 2850,
 "changed": [
+"Price 7500->2850",
 "Power 10->7",
 "OptionsAbilityId 25->0",
 "Range 2->3"
@@ -4501,8 +4593,9 @@
 "shop": "not sold",
 "lv": 50,
 "chapter": "rare",
-"price": 10000,
+"price": 5500,
 "changed": [
+"Price 10000->5500",
 "EquipBonusId 0->34",
 "bonus [-]->[Always: Atheist]",
 "Power 11->8",
@@ -4544,8 +4637,9 @@
 "shop": "Chapter4_Bethla",
 "lv": 44,
 "chapter": "Ch4",
-"price": 20000,
+"price": 9800,
 "changed": [
+"Price 20000->9800",
 "Power 12->7"
 ],
 "bonus": "",
@@ -4582,8 +4676,9 @@
 "shop": "not sold",
 "lv": 50,
 "chapter": "rare",
-"price": 37000,
+"price": 20000,
 "changed": [
+"Price 37000->20000",
 "Power 16->8"
 ],
 "bonus": "",
@@ -4620,9 +4715,9 @@
 "shop": "Chapter3_Start",
 "lv": 27,
 "chapter": "Ch3",
-"price": 10000,
+"price": 3200,
 "changed": [
-"Price 53000->10000",
+"Price 53000->3200",
 "EquipBonusId 12->1",
 "Power 10->9",
 "Elements None->Earth"
@@ -4663,9 +4758,9 @@
 "shop": "not sold",
 "lv": 50,
 "chapter": "rare",
-"price": 20000,
+"price": 11000,
 "changed": [
-"Price 60000->20000",
+"Price 60000->11000",
 "Power 20->12",
 "Elements None->Earth"
 ],
@@ -4703,9 +4798,9 @@
 "shop": "Chapter3_MeetVelius",
 "lv": 33,
 "chapter": "Ch3",
-"price": 30000,
+"price": 6050,
 "changed": [
-"Price 52000->30000",
+"Price 52000->6050",
 "EquipBonusId 13->43",
 "Power 12->9",
 "Elements None->Earth"
@@ -4746,9 +4841,9 @@
 "shop": "Chapter4_Bethla",
 "lv": 44,
 "chapter": "Ch4",
-"price": 40000,
+"price": 19500,
 "changed": [
-"Price 58000->40000",
+"Price 58000->19500",
 "EquipBonusId 14->11",
 "Power 14->9",
 "Elements None->Earth"
@@ -4789,8 +4884,9 @@
 "shop": "Chapter3_Zalmo",
 "lv": 30,
 "chapter": "Ch3",
-"price": 7000,
+"price": 2350,
 "changed": [
+"Price 7000->2350",
 "Power 8->7",
 "OptionsAbilityId 0->101"
 ],
@@ -4828,8 +4924,9 @@
 "shop": "Chapter3_SaveRafa",
 "lv": 36,
 "chapter": "Ch3",
-"price": 15000,
+"price": 6250,
 "changed": [
+"Price 15000->6250",
 "Power 10->7",
 "OptionsAbilityId 0->24"
 ],
@@ -4867,8 +4964,9 @@
 "shop": "not sold",
 "lv": 50,
 "chapter": "rare",
-"price": 40000,
+"price": 20000,
 "changed": [
+"Price 40000->20000",
 "Power 15->10"
 ],
 "bonus": "",
@@ -4905,8 +5003,10 @@
 "shop": "Chapter2_Start",
 "lv": 15,
 "chapter": "Ch2",
-"price": 50,
-"changed": [],
+"price": 180,
+"changed": [
+"Price 50->180"
+],
 "bonus": "",
 "nums": {},
 "kind": "Weapon",
@@ -4941,8 +5041,9 @@
 "shop": "Chapter3_Zalmo",
 "lv": 30,
 "chapter": "Ch3",
-"price": 300,
+"price": 880,
 "changed": [
+"Price 300->880",
 "Power 7->6"
 ],
 "bonus": "",
@@ -4979,8 +5080,9 @@
 "shop": "Chapter4_Start",
 "lv": 40,
 "chapter": "Ch4",
-"price": 1000,
+"price": 2550,
 "changed": [
+"Price 1000->2550",
 "Power 10->8",
 "Elements None->Dark"
 ],
@@ -5018,8 +5120,9 @@
 "shop": "Chapter2_MeetDraclau",
 "lv": 21,
 "chapter": "Ch2",
-"price": 250,
+"price": 340,
 "changed": [
+"Price 250->340",
 "Power 8->6"
 ],
 "bonus": "",
@@ -5056,8 +5159,9 @@
 "shop": "Chapter2_MeetDraclau",
 "lv": 21,
 "chapter": "Ch2",
-"price": 250,
+"price": 340,
 "changed": [
+"Price 250->340",
 "Power 8->6"
 ],
 "bonus": "",
@@ -5094,8 +5198,9 @@
 "shop": "Chapter2_MeetDraclau",
 "lv": 21,
 "chapter": "Ch2",
-"price": 250,
+"price": 340,
 "changed": [
+"Price 250->340",
 "Power 8->6"
 ],
 "bonus": "",
@@ -5132,8 +5237,10 @@
 "shop": "Chapter1_Start",
 "lv": 1,
 "chapter": "Ch1",
-"price": 400,
-"changed": [],
+"price": 200,
+"changed": [
+"Price 400->200"
+],
 "bonus": "",
 "nums": {},
 "kind": "Shield",
@@ -5161,8 +5268,10 @@
 "shop": "Chapter1_SaveElmdor",
 "lv": 8,
 "chapter": "Ch1",
-"price": 700,
-"changed": [],
+"price": 200,
+"changed": [
+"Price 700->200"
+],
 "bonus": "",
 "nums": {},
 "kind": "Shield",
@@ -5190,8 +5299,10 @@
 "shop": "Chapter1_KillMiluda",
 "lv": 12,
 "chapter": "Ch1",
-"price": 1200,
-"changed": [],
+"price": 260,
+"changed": [
+"Price 1200->260"
+],
 "bonus": "",
 "nums": {},
 "kind": "Shield",
@@ -5219,8 +5330,10 @@
 "shop": "Chapter2_Start",
 "lv": 15,
 "chapter": "Ch2",
-"price": 1600,
-"changed": [],
+"price": 590,
+"changed": [
+"Price 1600->590"
+],
 "bonus": "",
 "nums": {},
 "kind": "Shield",
@@ -5248,8 +5361,9 @@
 "shop": "Chapter2_SaveOvelia",
 "lv": 18,
 "chapter": "Ch2",
-"price": 2500,
+"price": 700,
 "changed": [
+"Price 2500->700",
 "EquipBonusId 0->59",
 "bonus [-]->[Immune: Silence]"
 ],
@@ -5282,8 +5396,9 @@
 "shop": "Chapter2_MeetDraclau",
 "lv": 21,
 "chapter": "Ch2",
-"price": 3500,
+"price": 980,
 "changed": [
+"Price 3500->980",
 "EquipBonusId 0->72",
 "bonus [-]->[Half: Dark]"
 ],
@@ -5316,8 +5431,9 @@
 "shop": "Chapter3_Start",
 "lv": 27,
 "chapter": "Ch3",
-"price": 6000,
+"price": 1900,
 "changed": [
+"Price 6000->1900",
 "EquipBonusId 15->25",
 "bonus [Absorb: Ice; Half: Fire; Weak: Lightning]->[Absorb: Ice; Weak: Earth, Lightning]"
 ],
@@ -5351,9 +5467,9 @@
 "shop": "Chapter3_Start",
 "lv": 27,
 "chapter": "Ch3",
-"price": 6000,
+"price": 1900,
 "changed": [
-"Price 6500->6000",
+"Price 6500->1900",
 "EquipBonusId 16->24",
 "bonus [Absorb: Fire; Half: Ice; Weak: Water]->[Absorb: Fire; Weak: Ice, Water]"
 ],
@@ -5387,8 +5503,9 @@
 "shop": "Chapter3_Zalmo",
 "lv": 30,
 "chapter": "Ch3",
-"price": 10000,
+"price": 3400,
 "changed": [
+"Price 10000->3400",
 "EquipBonusId 17->46",
 "bonus [MA +1]->[Always: Shell]"
 ],
@@ -5421,8 +5538,9 @@
 "shop": "Chapter3_MeetVelius",
 "lv": 33,
 "chapter": "Ch3",
-"price": 12000,
+"price": 4550,
 "changed": [
+"Price 12000->4550",
 "EquipBonusId 0->83",
 "bonus [-]->[Half: Earth]"
 ],
@@ -5455,8 +5573,10 @@
 "shop": "Chapter4_Start",
 "lv": 40,
 "chapter": "Ch4",
-"price": 16000,
-"changed": [],
+"price": 6400,
+"changed": [
+"Price 16000->6400"
+],
 "bonus": "",
 "nums": {},
 "kind": "Shield",
@@ -5484,8 +5604,10 @@
 "shop": "Chapter4_Bethla",
 "lv": 44,
 "chapter": "Ch4",
-"price": 21000,
-"changed": [],
+"price": 10500,
+"changed": [
+"Price 21000->10500"
+],
 "bonus": "",
 "nums": {},
 "kind": "Shield",
@@ -5513,9 +5635,9 @@
 "shop": "Chapter4_KillElmdor",
 "lv": 48,
 "chapter": "Ch4",
-"price": 60000,
+"price": 30000,
 "changed": [
-"Price 10->60000",
+"Price 10->30000",
 "ShopAvailability Unknown20->Chapter4_KillElmdor"
 ],
 "bonus": "",
@@ -5613,8 +5735,10 @@
 "shop": "not sold",
 "lv": 50,
 "chapter": "rare",
-"price": 400,
-"changed": [],
+"price": 220,
+"changed": [
+"Price 400->220"
+],
 "bonus": "",
 "nums": {},
 "kind": "Shield",
@@ -5642,9 +5766,9 @@
 "shop": "Chapter1_Start",
 "lv": 1,
 "chapter": "Ch1",
-"price": 150,
+"price": 80,
 "changed": [
-"Price 200->150",
+"Price 200->80",
 "HPBonus 10->18"
 ],
 "bonus": "",
@@ -5679,9 +5803,9 @@
 "shop": "Chapter1_EnterIgros",
 "lv": 5,
 "chapter": "Ch1",
-"price": 300,
+"price": 90,
 "changed": [
-"Price 500->300",
+"Price 500->90",
 "HPBonus 20->24"
 ],
 "bonus": "",
@@ -5716,9 +5840,9 @@
 "shop": "Chapter1_SaveElmdor",
 "lv": 8,
 "chapter": "Ch1",
-"price": 600,
+"price": 170,
 "changed": [
-"Price 1000->600",
+"Price 1000->170",
 "HPBonus 30->28"
 ],
 "bonus": "",
@@ -5753,9 +5877,9 @@
 "shop": "Chapter2_Start",
 "lv": 15,
 "chapter": "Ch2",
-"price": 900,
+"price": 330,
 "changed": [
-"Price 1500->900"
+"Price 1500->330"
 ],
 "bonus": "",
 "nums": {},
@@ -5789,9 +5913,9 @@
 "shop": "Chapter2_SaveOvelia",
 "lv": 18,
 "chapter": "Ch2",
-"price": 1200,
+"price": 330,
 "changed": [
-"Price 2100->1200",
+"Price 2100->330",
 "HPBonus 50->44",
 "MPBonus 0->10"
 ],
@@ -5827,9 +5951,9 @@
 "shop": "Chapter2_MeetDraclau",
 "lv": 21,
 "chapter": "Ch2",
-"price": 1500,
+"price": 420,
 "changed": [
-"Price 2800->1500",
+"Price 2800->420",
 "EquipBonusId 0->53",
 "bonus [-]->[Immune: Doom]",
 "HPBonus 60->48"
@@ -5868,9 +5992,9 @@
 "shop": "Chapter2_SaveAgrias",
 "lv": 24,
 "chapter": "Ch2",
-"price": 2000,
+"price": 520,
 "changed": [
-"Price 4000->2000",
+"Price 4000->520",
 "EquipBonusId 0->76",
 "bonus [-]->[Immune: Blind]",
 "HPBonus 70->52"
@@ -5909,9 +6033,9 @@
 "shop": "Chapter3_Zalmo",
 "lv": 30,
 "chapter": "Ch3",
-"price": 5000,
+"price": 1700,
 "changed": [
-"Price 6000->5000",
+"Price 6000->1700",
 "EquipBonusId 0->50",
 "bonus [-]->[Immune: Confuse]",
 "HPBonus 80->62"
@@ -5950,9 +6074,9 @@
 "shop": "Chapter3_SaveRafa",
 "lv": 36,
 "chapter": "Ch3",
-"price": 4000,
+"price": 1650,
 "changed": [
-"Price 8000->4000",
+"Price 8000->1650",
 "HPBonus 90->72"
 ],
 "bonus": "",
@@ -5987,9 +6111,9 @@
 "shop": "Chapter3_SaveRafa",
 "lv": 36,
 "chapter": "Ch3",
-"price": 5000,
+"price": 2100,
 "changed": [
-"Price 10000->5000",
+"Price 10000->2100",
 "EquipBonusId 0->9",
 "bonus [-]->[PA +1]",
 "HPBonus 100->70"
@@ -6028,9 +6152,9 @@
 "shop": "Chapter4_Bethla",
 "lv": 44,
 "chapter": "Ch4",
-"price": 7000,
+"price": 3900,
 "changed": [
-"Price 14000->7000",
+"Price 14000->3900",
 "EquipBonusId 0->63",
 "bonus [-]->[Immune: Stone]",
 "HPBonus 120->82"
@@ -6069,9 +6193,9 @@
 "shop": "Chapter4_KillElmdor",
 "lv": 48,
 "chapter": "Ch4",
-"price": 20000,
+"price": 11000,
 "changed": [
-"Price 10->20000",
+"Price 10->11000",
 "ShopAvailability Unknown20->Chapter4_KillElmdor",
 "HPBonus 130->90"
 ],
@@ -6148,9 +6272,9 @@
 "shop": "Chapter1_Start",
 "lv": 1,
 "chapter": "Ch1",
-"price": 100,
+"price": 50,
 "changed": [
-"Price 150->100",
+"Price 150->50",
 "HPBonus 8->12"
 ],
 "bonus": "",
@@ -6185,9 +6309,9 @@
 "shop": "Chapter1_EnterIgros",
 "lv": 5,
 "chapter": "Ch1",
-"price": 200,
+"price": 60,
 "changed": [
-"Price 350->200",
+"Price 350->60",
 "EquipBonusId 0->49",
 "bonus [-]->[Immune: Charm]",
 "HPBonus 16->14",
@@ -6227,9 +6351,9 @@
 "shop": "Chapter1_SaveElmdor",
 "lv": 8,
 "chapter": "Ch1",
-"price": 400,
+"price": 110,
 "changed": [
-"Price 800->400",
+"Price 800->110",
 "EquipBonusId 0->67",
 "bonus [-]->[Immune: Vampire]",
 "HPBonus 24->16",
@@ -6269,9 +6393,9 @@
 "shop": "Chapter2_Start",
 "lv": 15,
 "chapter": "Ch2",
-"price": 600,
+"price": 220,
 "changed": [
-"Price 1200->600",
+"Price 1200->220",
 "EquipBonusId 21->9",
 "HPBonus 32->22"
 ],
@@ -6309,9 +6433,9 @@
 "shop": "Chapter2_SaveOvelia",
 "lv": 18,
 "chapter": "Ch2",
-"price": 1000,
+"price": 280,
 "changed": [
-"Price 1800->1000",
+"Price 1800->280",
 "EquipBonusId 22->1",
 "HPBonus 40->26",
 "MPBonus 12->0"
@@ -6350,9 +6474,9 @@
 "shop": "Chapter2_MeetDraclau",
 "lv": 21,
 "chapter": "Ch2",
-"price": 1500,
+"price": 420,
 "changed": [
-"Price 3000->1500",
+"Price 3000->420",
 "EquipBonusId 23->11",
 "HPBonus 48->28"
 ],
@@ -6390,9 +6514,9 @@
 "shop": "Chapter3_Start",
 "lv": 27,
 "chapter": "Ch3",
-"price": 2500,
+"price": 800,
 "changed": [
-"Price 5000->2500",
+"Price 5000->800",
 "EquipBonusId 24->9",
 "bonus [PA +2]->[PA +1]",
 "HPBonus 56->34"
@@ -6431,9 +6555,9 @@
 "shop": "Chapter3_Zalmo",
 "lv": 30,
 "chapter": "Ch3",
-"price": 3000,
+"price": 1000,
 "changed": [
-"Price 6000->3000",
+"Price 6000->1000",
 "EquipBonusId 25->14",
 "bonus [MA +1]->[MA +2]",
 "HPBonus 64->36",
@@ -6473,9 +6597,9 @@
 "shop": "Chapter3_MeetVelius",
 "lv": 33,
 "chapter": "Ch3",
-"price": 3500,
+"price": 1350,
 "changed": [
-"Price 7000->3500",
+"Price 7000->1350",
 "EquipBonusId 0->53",
 "bonus [-]->[Immune: Doom]",
 "HPBonus 72->38"
@@ -6514,9 +6638,9 @@
 "shop": "Chapter3_SaveRafa",
 "lv": 36,
 "chapter": "Ch3",
-"price": 6000,
+"price": 2500,
 "changed": [
-"Price 12000->6000",
+"Price 12000->2500",
 "EquipBonusId 26->59",
 "HPBonus 80->42",
 "MPBonus 50->0"
@@ -6555,9 +6679,9 @@
 "shop": "Chapter4_Bethla",
 "lv": 44,
 "chapter": "Ch4",
-"price": 8000,
+"price": 3900,
 "changed": [
-"Price 16000->8000",
+"Price 16000->3900",
 "EquipBonusId 27->11",
 "bonus [MA +1; Sp +1]->[Sp +1]",
 "HPBonus 88->44",
@@ -6597,9 +6721,9 @@
 "shop": "Chapter4_KillElmdor",
 "lv": 48,
 "chapter": "Ch4",
-"price": 12000,
+"price": 6550,
 "changed": [
-"Price 35000->12000",
+"Price 35000->6550",
 "EquipBonusId 28->80",
 "bonus [Sp +2; Immune: Disable, Immobilize]->[Sp +1; Immune: Disable, Immobilize]",
 "HPBonus 100->48"
@@ -6639,9 +6763,9 @@
 "shop": "Chapter4_KillElmdor",
 "lv": 48,
 "chapter": "Ch4",
-"price": 15000,
+"price": 8200,
 "changed": [
-"Price 20000->15000",
+"Price 20000->8200",
 "ShopAvailability Unknown20->Chapter4_KillElmdor",
 "EquipBonusId 69->68",
 "bonus [Immune: Doom, Disable, Immobilize, Slow, Poison, Toad, Silence, Blind, Undead]->[Immune: Doom, Undead, Blind, Silence, Toad, Poison, Slow, Immobilize, Disable]",
@@ -6681,9 +6805,9 @@
 "shop": "Chapter4_KillElmdor",
 "lv": 48,
 "chapter": "Ch4",
-"price": 15000,
+"price": 8200,
 "changed": [
-"Price 20000->15000",
+"Price 20000->8200",
 "ShopAvailability Unknown20->Chapter4_KillElmdor",
 "HPBonus 20->22"
 ],
@@ -6721,9 +6845,9 @@
 "shop": "Chapter4_KillElmdor",
 "lv": 48,
 "chapter": "Ch4",
-"price": 35000,
+"price": 19000,
 "changed": [
-"Price 60000->35000",
+"Price 60000->19000",
 "ShopAvailability Unknown20->Chapter4_KillElmdor",
 "EquipBonusId 71->69",
 "bonus [Immune: Doom, Disable, Immobilize, Sleep, Charm, Stop, Slow, Poison, Toad, Berserk, Vampire, Silence, Confuse, Blind, Traitor, Stone, Undead, KO]->[Immune: KO, Undead, Stone, Traitor, Blind, Confuse, Silence, Vampire, Berserk, Toad, Poison, Slow, Stop, Charm, Sleep, Immobilize, Doom, Disable]",
@@ -6763,9 +6887,9 @@
 "shop": "Chapter1_Start",
 "lv": 1,
 "chapter": "Ch1",
-"price": 300,
+"price": 150,
 "changed": [
-"Price 200->300",
+"Price 200->150",
 "HPBonus 10->42"
 ],
 "bonus": "",
@@ -6800,9 +6924,9 @@
 "shop": "Chapter1_EnterIgros",
 "lv": 5,
 "chapter": "Ch1",
-"price": 800,
+"price": 250,
 "changed": [
-"Price 600->800",
+"Price 600->250",
 "HPBonus 20->56"
 ],
 "bonus": "",
@@ -6837,9 +6961,9 @@
 "shop": "Chapter1_SaveElmdor",
 "lv": 8,
 "chapter": "Ch1",
-"price": 1200,
+"price": 340,
 "changed": [
-"Price 800->1200",
+"Price 800->340",
 "HPBonus 30->66"
 ],
 "bonus": "",
@@ -6874,9 +6998,9 @@
 "shop": "Chapter1_KillMiluda",
 "lv": 12,
 "chapter": "Ch1",
-"price": 2000,
+"price": 430,
 "changed": [
-"Price 1300->2000",
+"Price 1300->430",
 "HPBonus 40->80"
 ],
 "bonus": "",
@@ -6911,9 +7035,9 @@
 "shop": "Chapter2_Start",
 "lv": 15,
 "chapter": "Ch2",
-"price": 3200,
+"price": 890,
 "changed": [
-"Price 2000->3200",
+"Price 2000->890",
 "HPBonus 50->90",
 "MPBonus 0->10"
 ],
@@ -6949,9 +7073,9 @@
 "shop": "Chapter2_SaveOvelia",
 "lv": 18,
 "chapter": "Ch2",
-"price": 4200,
+"price": 1150,
 "changed": [
-"Price 3000->4200",
+"Price 3000->1150",
 "HPBonus 60->100"
 ],
 "bonus": "",
@@ -6986,9 +7110,9 @@
 "shop": "Chapter2_MeetDraclau",
 "lv": 21,
 "chapter": "Ch2",
-"price": 7000,
+"price": 1700,
 "changed": [
-"Price 3600->7000",
+"Price 3600->1700",
 "EquipBonusId 0->2",
 "bonus [-]->[Boost: Holy]",
 "HPBonus 70->110"
@@ -7027,9 +7151,9 @@
 "shop": "Chapter3_Zalmo",
 "lv": 30,
 "chapter": "Ch3",
-"price": 10000,
+"price": 3400,
 "changed": [
-"Price 6000->10000",
+"Price 6000->3400",
 "EquipBonusId 0->82",
 "bonus [-]->[Starts: Protect]",
 "HPBonus 80->138"
@@ -7068,9 +7192,9 @@
 "shop": "Chapter3_SaveRafa",
 "lv": 36,
 "chapter": "Ch3",
-"price": 13000,
+"price": 5450,
 "changed": [
-"Price 9000->13000",
+"Price 9000->5450",
 "EquipBonusId 0->77",
 "bonus [-]->[Always: Shell]",
 "HPBonus 90->154"
@@ -7109,9 +7233,9 @@
 "shop": "Chapter4_Start",
 "lv": 40,
 "chapter": "Ch4",
-"price": 18000,
+"price": 7200,
 "changed": [
-"Price 13000->18000",
+"Price 13000->7200",
 "EquipBonusId 0->78",
 "bonus [-]->[Immune: Immobilize]",
 "HPBonus 100->176"
@@ -7150,9 +7274,9 @@
 "shop": "Chapter4_Bethla",
 "lv": 44,
 "chapter": "Ch4",
-"price": 26000,
+"price": 12500,
 "changed": [
-"Price 19000->26000",
+"Price 19000->12500",
 "EquipBonusId 0->84",
 "bonus [-]->[Starts: Shell]",
 "HPBonus 110->188"
@@ -7191,9 +7315,9 @@
 "shop": "Chapter4_KillElmdor",
 "lv": 48,
 "chapter": "Ch4",
-"price": 40000,
+"price": 22000,
 "changed": [
-"Price 10->40000",
+"Price 10->22000",
 "ShopAvailability Unknown20->Chapter4_KillElmdor",
 "HPBonus 150->208",
 "MPBonus 0->20"
@@ -7230,9 +7354,9 @@
 "shop": "Chapter4_Bethla",
 "lv": 44,
 "chapter": "Ch4",
-"price": 32000,
+"price": 15500,
 "changed": [
-"Price 18000->32000",
+"Price 18000->15500",
 "EquipBonusId 29->42",
 "HPBonus 130->188"
 ],
@@ -7307,9 +7431,9 @@
 "shop": "Chapter1_Start",
 "lv": 1,
 "chapter": "Ch1",
-"price": 250,
+"price": 120,
 "changed": [
-"Price 150->250",
+"Price 150->120",
 "HPBonus 5->26"
 ],
 "bonus": "",
@@ -7344,9 +7468,9 @@
 "shop": "Chapter1_EnterIgros",
 "lv": 5,
 "chapter": "Ch1",
-"price": 500,
+"price": 150,
 "changed": [
-"Price 300->500",
+"Price 300->150",
 "HPBonus 10->36"
 ],
 "bonus": "",
@@ -7381,9 +7505,9 @@
 "shop": "Chapter1_SaveElmdor",
 "lv": 8,
 "chapter": "Ch1",
-"price": 1000,
+"price": 280,
 "changed": [
-"Price 500->1000",
+"Price 500->280",
 "HPBonus 18->40"
 ],
 "bonus": "",
@@ -7418,9 +7542,9 @@
 "shop": "Chapter1_KillMiluda",
 "lv": 12,
 "chapter": "Ch1",
-"price": 1500,
+"price": 320,
 "changed": [
-"Price 900->1500",
+"Price 900->320",
 "EquipBonusId 0->57",
 "bonus [-]->[Immune: Oil]",
 "HPBonus 24->48"
@@ -7459,9 +7583,9 @@
 "shop": "Chapter2_Start",
 "lv": 15,
 "chapter": "Ch2",
-"price": 2500,
+"price": 890,
 "changed": [
-"Price 1500->2500",
+"Price 1500->890",
 "EquipBonusId 0->1",
 "bonus [-]->[MA +1]",
 "HPBonus 30->54",
@@ -7501,9 +7625,9 @@
 "shop": "Chapter2_SaveOvelia",
 "lv": 18,
 "chapter": "Ch2",
-"price": 3500,
+"price": 970,
 "changed": [
-"Price 1600->3500",
+"Price 1600->970",
 "EquipBonusId 0->58",
 "bonus [-]->[Immune: Poison]",
 "HPBonus 36->62"
@@ -7542,9 +7666,9 @@
 "shop": "Chapter2_MeetDraclau",
 "lv": 21,
 "chapter": "Ch2",
-"price": 3500,
+"price": 980,
 "changed": [
-"Price 1900->3500",
+"Price 1900->980",
 "EquipBonusId 0->1",
 "bonus [-]->[MA +1]",
 "HPBonus 42->68",
@@ -7584,9 +7708,9 @@
 "shop": "Chapter2_SaveAgrias",
 "lv": 24,
 "chapter": "Ch2",
-"price": 5000,
+"price": 1300,
 "changed": [
-"Price 2500->5000",
+"Price 2500->1300",
 "EquipBonusId 0->52",
 "bonus [-]->[Immune: Disable]",
 "HPBonus 50->76"
@@ -7625,9 +7749,9 @@
 "shop": "Chapter3_Zalmo",
 "lv": 30,
 "chapter": "Ch3",
-"price": 7000,
+"price": 2350,
 "changed": [
-"Price 4000->7000",
+"Price 4000->2350",
 "EquipBonusId 30->9",
 "bonus [PA +1; Immune: KO]->[PA +1]",
 "HPBonus 60->86"
@@ -7666,9 +7790,9 @@
 "shop": "Chapter3_MeetVelius",
 "lv": 33,
 "chapter": "Ch3",
-"price": 11000,
+"price": 4150,
 "changed": [
-"Price 7000->11000",
+"Price 7000->4150",
 "EquipBonusId 31->9",
 "bonus [PA +2]->[PA +1]",
 "HPBonus 70->92"
@@ -7707,9 +7831,9 @@
 "shop": "Chapter4_Start",
 "lv": 40,
 "chapter": "Ch4",
-"price": 16000,
+"price": 6400,
 "changed": [
-"Price 10000->16000",
+"Price 10000->6400",
 "EquipBonusId 32->23",
 "HPBonus 85->104"
 ],
@@ -7789,9 +7913,9 @@
 "shop": "Chapter4_Bethla",
 "lv": 44,
 "chapter": "Ch4",
-"price": 20000,
+"price": 9800,
 "changed": [
-"Price 12000->20000",
+"Price 12000->9800",
 "EquipBonusId 34->65",
 "HPBonus 100->116"
 ],
@@ -7829,9 +7953,9 @@
 "shop": "not sold",
 "lv": 50,
 "chapter": "rare",
-"price": 40000,
+"price": 20000,
 "changed": [
-"Price 48000->40000",
+"Price 48000->20000",
 "EquipBonusId 35->73",
 "HPBonus 150->154"
 ],
@@ -7869,9 +7993,9 @@
 "shop": "Chapter1_SaveElmdor",
 "lv": 8,
 "chapter": "Ch1",
-"price": 2000,
+"price": 420,
 "changed": [
-"Price 1200->2000",
+"Price 1200->420",
 "EquipBonusId 0->1",
 "bonus [-]->[MA +1]",
 "HPBonus 10->28",
@@ -7911,9 +8035,9 @@
 "shop": "Chapter1_KillMiluda",
 "lv": 12,
 "chapter": "Ch1",
-"price": 3500,
+"price": 650,
 "changed": [
-"Price 2400->3500",
+"Price 2400->650",
 "EquipBonusId 0->1",
 "bonus [-]->[MA +1]",
 "HPBonus 20->36",
@@ -7953,9 +8077,9 @@
 "shop": "Chapter2_MeetDraclau",
 "lv": 21,
 "chapter": "Ch2",
-"price": 6000,
+"price": 1700,
 "changed": [
-"Price 4000->6000",
+"Price 4000->1700",
 "EquipBonusId 36->14",
 "HPBonus 30->48",
 "MPBonus 22->36"
@@ -7994,9 +8118,9 @@
 "shop": "Chapter3_Zalmo",
 "lv": 30,
 "chapter": "Ch3",
-"price": 8000,
+"price": 2700,
 "changed": [
-"Price 5000->8000",
+"Price 5000->2700",
 "EquipBonusId 37->38",
 "bonus [Immune: KO; Absorb: Holy]->[Starts: Invisible]",
 "HPBonus 40->60",
@@ -8036,9 +8160,9 @@
 "shop": "Chapter3_MeetVelius",
 "lv": 33,
 "chapter": "Ch3",
-"price": 14000,
+"price": 5300,
 "changed": [
-"Price 9000->14000",
+"Price 9000->5300",
 "EquipBonusId 38->5",
 "bonus [Half: Ice, Lightning, Fire]->[MA +1; Half: Fire, Ice, Lightning]",
 "HPBonus 50->66",
@@ -8079,9 +8203,9 @@
 "shop": "Chapter3_SaveRafa",
 "lv": 36,
 "chapter": "Ch3",
-"price": 20000,
+"price": 8350,
 "changed": [
-"Price 13000->20000",
+"Price 13000->8350",
 "EquipBonusId 39->3",
 "bonus [Boost: Ice, Lightning, Fire]->[MA +1; Boost: Fire, Ice, Lightning]",
 "HPBonus 60->68",
@@ -8122,8 +8246,9 @@
 "shop": "Chapter4_Bethla",
 "lv": 44,
 "chapter": "Ch4",
-"price": 30000,
+"price": 14500,
 "changed": [
+"Price 30000->14500",
 "EquipBonusId 40->1",
 "bonus [-]->[MA +1]",
 "HPBonus 75->84",
@@ -8206,8 +8331,9 @@
 "shop": "Chapter1_EnterIgros",
 "lv": 5,
 "chapter": "Ch1",
-"price": 1000,
+"price": 310,
 "changed": [
+"Price 1000->310",
 "EquipBonusId 42->6"
 ],
 "bonus": "Move +1",
@@ -8239,8 +8365,9 @@
 "shop": "Chapter2_Start",
 "lv": 15,
 "chapter": "Ch2",
-"price": 1200,
+"price": 440,
 "changed": [
+"Price 1200->440",
 "EquipBonusId 43->13",
 "bonus [Jump +1]->[Jump +2]"
 ],
@@ -8273,8 +8400,9 @@
 "shop": "Chapter3_Zalmo",
 "lv": 30,
 "chapter": "Ch3",
-"price": 5000,
+"price": 1700,
 "changed": [
+"Price 5000->1700",
 "EquipBonusId 44->7"
 ],
 "bonus": "Move +1; Jump +1",
@@ -8307,8 +8435,9 @@
 "shop": "Chapter2_MeetDraclau",
 "lv": 21,
 "chapter": "Ch2",
-"price": 1500,
+"price": 420,
 "changed": [
+"Price 1500->420",
 "EquipBonusId 45->56"
 ],
 "bonus": "Immune: Immobilize; Null: Lightning",
@@ -8341,8 +8470,9 @@
 "shop": "Chapter3_Start",
 "lv": 27,
 "chapter": "Ch3",
-"price": 2500,
+"price": 800,
 "changed": [
+"Price 2500->800",
 "EquipBonusId 46->74"
 ],
 "bonus": "Always: Float",
@@ -8374,8 +8504,9 @@
 "shop": "Chapter3_SaveRafa",
 "lv": 36,
 "chapter": "Ch3",
-"price": 7000,
+"price": 2900,
 "changed": [
+"Price 7000->2900",
 "EquipBonusId 47->12",
 "bonus [Sp +1]->[Sp +1; Immune: Slow]"
 ],
@@ -8409,8 +8540,9 @@
 "shop": "Chapter4_Bethla",
 "lv": 44,
 "chapter": "Ch4",
-"price": 10000,
+"price": 4900,
 "changed": [
+"Price 10000->4900",
 "EquipBonusId 48->8"
 ],
 "bonus": "MA +1; Move +1",
@@ -8443,8 +8575,9 @@
 "shop": "Chapter2_SaveOvelia",
 "lv": 18,
 "chapter": "Ch2",
-"price": 5000,
+"price": 1200,
 "changed": [
+"Price 5000->1200",
 "EquipBonusId 49->9"
 ],
 "bonus": "PA +1",
@@ -8476,9 +8609,9 @@
 "shop": "Chapter4_KillElmdor",
 "lv": 48,
 "chapter": "Ch4",
-"price": 60000,
+"price": 30000,
 "changed": [
-"Price 10->60000",
+"Price 10->30000",
 "ShopAvailability Unknown20->Chapter4_KillElmdor",
 "EquipBonusId 50->18"
 ],
@@ -8512,8 +8645,9 @@
 "shop": "Chapter3_Start",
 "lv": 27,
 "chapter": "Ch3",
-"price": 20000,
+"price": 3200,
 "changed": [
+"Price 20000->3200",
 "EquipBonusId 51->14"
 ],
 "bonus": "MA +2",
@@ -8545,9 +8679,9 @@
 "shop": "Chapter3_SaveRafa",
 "lv": 36,
 "chapter": "Ch3",
-"price": 30000,
+"price": 8350,
 "changed": [
-"Price 50000->30000",
+"Price 50000->8350",
 "EquipBonusId 52->15",
 "bonus [PA +3]->[PA +2]"
 ],
@@ -8580,8 +8714,9 @@
 "shop": "Chapter3_Start",
 "lv": 27,
 "chapter": "Ch3",
-"price": 10000,
+"price": 3200,
 "changed": [
+"Price 10000->3200",
 "EquipBonusId 53->75"
 ],
 "bonus": "Always: Reflect",
@@ -8613,8 +8748,9 @@
 "shop": "Chapter2_MeetDraclau",
 "lv": 21,
 "chapter": "Ch2",
-"price": 5000,
+"price": 1400,
 "changed": [
+"Price 5000->1400",
 "EquipBonusId 54->62",
 "bonus [Immune: Doom, Sleep]->[Always: Protect; Immune: Sleep]"
 ],
@@ -8648,8 +8784,9 @@
 "shop": "Chapter3_MeetVelius",
 "lv": 33,
 "chapter": "Ch3",
-"price": 10000,
+"price": 3800,
 "changed": [
+"Price 10000->3800",
 "EquipBonusId 55->60",
 "bonus [Immune: Berserk, Silence]->[Always: Shell; Immune: Silence, Berserk]"
 ],
@@ -8720,8 +8857,9 @@
 "shop": "Chapter4_Start",
 "lv": 40,
 "chapter": "Ch4",
-"price": 20000,
+"price": 8000,
 "changed": [
+"Price 20000->8000",
 "EquipBonusId 57->45"
 ],
 "bonus": "Starts: Reraise; Immune: Blind, KO",
@@ -8754,8 +8892,9 @@
 "shop": "Chapter2_SaveAgrias",
 "lv": 24,
 "chapter": "Ch2",
-"price": 5000,
+"price": 1300,
 "changed": [
+"Price 5000->1300",
 "EquipBonusId 58->10",
 "bonus [PA +1; MA +1; Immune: Slow]->[PA +1; MA +1]"
 ],
@@ -8789,8 +8928,9 @@
 "shop": "Chapter3_Zalmo",
 "lv": 30,
 "chapter": "Ch3",
-"price": 10000,
+"price": 3400,
 "changed": [
+"Price 10000->3400",
 "EquipBonusId 59->64",
 "bonus [Immune: Stop, Stone]->[Immune: Stone, Stop]"
 ],
@@ -8823,8 +8963,9 @@
 "shop": "Chapter3_MeetVelius",
 "lv": 33,
 "chapter": "Ch3",
-"price": 15000,
+"price": 5700,
 "changed": [
+"Price 15000->5700",
 "EquipBonusId 60->66",
 "bonus [Immune: Poison, Toad, Vampire, Undead; Boost: Dark, Holy, Water, Earth, Wind, Ice, Lightning, Fire]->[Immune: Undead, Vampire, Toad, Poison; Boost: Dark, Holy, Water, Earth, Wind, Ice, Lightning, Fire]"
 ],
@@ -8858,8 +8999,9 @@
 "shop": "Chapter3_Start",
 "lv": 27,
 "chapter": "Ch3",
-"price": 10000,
+"price": 3200,
 "changed": [
+"Price 10000->3200",
 "EquipBonusId 61->51",
 "bonus [Immune: Charm, Confuse; Half: Dark]->[Immune: Confuse, Charm; Half: Dark, Holy]"
 ],
@@ -8893,8 +9035,9 @@
 "shop": "Chapter2_MeetDraclau",
 "lv": 21,
 "chapter": "Ch2",
-"price": 7000,
+"price": 1700,
 "changed": [
+"Price 7000->1700",
 "EquipBonusId 62->55"
 ],
 "bonus": "Immune: Disable, Immobilize",
@@ -8926,8 +9069,10 @@
 "shop": "Chapter1_SaveElmdor",
 "lv": 8,
 "chapter": "Ch1",
-"price": 300,
-"changed": [],
+"price": 80,
+"changed": [
+"Price 300->80"
+],
 "bonus": "",
 "nums": {},
 "kind": "Accessory",
@@ -8955,8 +9100,10 @@
 "shop": "Chapter2_Start",
 "lv": 15,
 "chapter": "Ch2",
-"price": 800,
-"changed": [],
+"price": 300,
+"changed": [
+"Price 800->300"
+],
 "bonus": "",
 "nums": {},
 "kind": "Accessory",
@@ -8984,8 +9131,9 @@
 "shop": "Chapter2_MeetDraclau",
 "lv": 21,
 "chapter": "Ch2",
-"price": 2000,
+"price": 560,
 "changed": [
+"Price 2000->560",
 "EquipBonusId 63->1"
 ],
 "bonus": "MA +1",
@@ -9017,8 +9165,10 @@
 "shop": "Chapter3_Zalmo",
 "lv": 30,
 "chapter": "Ch3",
-"price": 8000,
-"changed": [],
+"price": 2700,
+"changed": [
+"Price 8000->2700"
+],
 "bonus": "",
 "nums": {},
 "kind": "Accessory",
@@ -9046,8 +9196,9 @@
 "shop": "Chapter3_SaveRafa",
 "lv": 36,
 "chapter": "Ch3",
-"price": 15000,
+"price": 6250,
 "changed": [
+"Price 15000->6250",
 "EquipBonusId 0->67",
 "bonus [-]->[Immune: Vampire]"
 ],
@@ -9080,8 +9231,10 @@
 "shop": "Chapter4_Bethla",
 "lv": 44,
 "chapter": "Ch4",
-"price": 20000,
-"changed": [],
+"price": 9800,
+"changed": [
+"Price 20000->9800"
+],
 "bonus": "",
 "nums": {},
 "kind": "Accessory",
@@ -9142,8 +9295,9 @@
 "shop": "not sold",
 "lv": 50,
 "chapter": "rare",
-"price": 60000,
+"price": 20000,
 "changed": [
+"Price 60000->20000",
 "EquipBonusId 65->44",
 "bonus [Always: Regen, Reraise]->[Always: Regen; Starts: Reraise]"
 ],
@@ -9177,8 +9331,9 @@
 "shop": "not sold",
 "lv": 50,
 "chapter": "rare",
-"price": 60000,
+"price": 20000,
 "changed": [
+"Price 60000->20000",
 "EquipBonusId 66->36",
 "bonus [Always: Reflect, Float]->[Always: Float, Reflect]"
 ],
@@ -9211,8 +9366,9 @@
 "shop": "not sold",
 "lv": 50,
 "chapter": "rare",
-"price": 60000,
+"price": 20000,
 "changed": [
+"Price 60000->20000",
 "EquipBonusId 67->4"
 ],
 "bonus": "MA +1; Always: Haste; Starts: Invisible",
@@ -9246,8 +9402,9 @@
 "shop": "not sold",
 "lv": 50,
 "chapter": "rare",
-"price": 60000,
+"price": 20000,
 "changed": [
+"Price 60000->20000",
 "EquipBonusId 68->41"
 ],
 "bonus": "Always: Shell, Protect",
