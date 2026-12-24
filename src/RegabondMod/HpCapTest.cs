@@ -9,7 +9,7 @@ namespace FFT.Regabonds.Rebalance;
 /// 2.10.1 test (Victor, via research/hp_cap.md): raises the 999 HP/MP cap to 9,999 at the three code sites that apply it -
 /// the max HP/MP calculation, the equipment bonus, and the copy into the screen data. Off unless Tests/hpcap.txt exists in
 /// the mod folder (a file flag, not a Configure Mod option); delete or rename the file and restart to undo. 2.10.6: the damage cap
-/// (999 per hit) is raised too, and a status-screen probe logs where shown 999s come from. The file may hold a number (default 1500, 0 = none): the first unit in the battle table
+/// (999 per hit) is raised too, and a status-screen probe logs where shown 999s come from. The file may hold a number (default 1500, 0 = none): the first player unit in the battle table
 /// gets that much max HP and HP when a battle loads, so a 4-digit value shows on the screens. Saves are not affected:
 /// they keep the raw growth value and max HP is recalculated each battle.
 /// </summary>
@@ -69,7 +69,7 @@ internal static unsafe class HpCapTest
         BattleLog.Write($"HP cap test: status screen copies {Cap} at {stat.Count} of {StatusSigs.Length} sites ({string.Join(", ", stat)})");
         log($"HP cap TEST ON: max HP/MP cap {Cap} (sites 0x{st - baseAddress:X}, 0x{eq - baseAddress:X}, 0x{sh - baseAddress:X}); " +
             $"damage cap {Cap} at {dmg.Count} of {DamageSigs.Length} sites ({string.Join(", ", dmg)}). Delete Tests\\hpcap.txt to turn it off." +
-            (boost > 999 ? $" The first battle unit gets {boost} HP." : ""), true);
+            (boost > 999 ? $" The first player unit in battle gets {boost} HP." : ""), true);
         try { ProbeText(exe, hooks, baseAddress); } catch (Exception e) { BattleLog.Write($"HP cap test: text probe off ({e.Message})"); }
         if (boost > 999) new Thread(() => Boost(boost, log)) { IsBackground = true, Name = "Regabond HP cap test" }.Start();
     }
@@ -128,7 +128,8 @@ internal static unsafe class HpCapTest
         return true;
     }
 
-    /// <summary>Unit slot 0 of the battle table: when its max HP is a normal 1..999 (a battle just loaded), set it to the test value.</summary>
+    /// <summary>The first player unit of the battle table (team bits clear, a roster slot; 2.18.1 - slot 0 can be an
+    /// enemy): when its max HP is a normal 1..999 (a battle just loaded), set it to the test value.</summary>
     private static void Boost(int hp, Action<string, bool> log)
     {
         while (true)
@@ -136,13 +137,21 @@ internal static unsafe class HpCapTest
             Thread.Sleep(500);
             try
             {
-                byte* u = ReactionHooks.Units;
+                byte* units = ReactionHooks.Units;
+                if (units == null) continue;
+                byte* u = null; int slot = -1;
+                for (int k = 0; k < 21; k++)
+                {
+                    byte* o = units + k * 0x200;
+                    if (o[1] == 0xFF || (o[0x1EE] & 0x30) != 0 || o[2] >= 0x32) continue;
+                    u = o; slot = k; break;
+                }
                 if (u == null) continue;
                 ushort max = *(ushort*)(u + 0x32), cur = *(ushort*)(u + 0x30);
                 if (max == 0 || max > 999 || cur > max) continue;
                 *(ushort*)(u + 0x32) = (ushort)hp;
                 if (cur == max) *(ushort*)(u + 0x30) = (ushort)hp; // full HP (a fresh battle) fills up; a hurt unit isn't healed
-                log($"HP cap test: battle unit 0 (level {u[0x29]}) max HP {max} -> {hp}.", false);
+                log($"HP cap test: battle unit {slot}, the first player unit (roster {u[2]}, level {u[0x29]}), max HP {max} -> {hp}.", false);
             }
             catch { }
         }

@@ -100,8 +100,16 @@ Oak Staff C (MP +10), Mage's Staff A (Syphon: fits the MP-cost plan, P4).
 - The hook (AxeCleave.cs): for a class-8 record whose unit holds an axe in either hand, run 0x280B40 on a copy of the
   record with ability 340 (Tri-Attack), then clear the area mark (tile +5 bit 0x80) on tiles holding the attacker's
   allies (team bits, unit +0x1EE & 0x30). Axes' Ashura is off while the switch is on.
-- To check in game: that the hit step strikes every unit on the marked tiles (the preview uses the same routine; I
-  couldn't prove the hit step reads the marks), and that AI enemies with axes cleave too.
+- In-game test (2.18.0, 2026-12-24): the targeting screen marked 3 tiles with 2 foes, but only the target was hit.
+  Why: when an action runs (0x281CE8; the AI forecast 0x283C00 too), its area comes from 0x281C24, which sends
+  class-8 attacks (class bitmask 0x506) to 0x280170, a one-tile routine, not to 0x27FFE8. The unit list 0x282754
+  then takes every unit on a marked tile, so the fix is the area alone.
+- 2.18.1: 0x281C24 hooked too: for an axe Attack, the same Tri-Attack area plus ally unmarking; returns 0 (what
+  0x280170 gives on success), -1 only when Tri-Attack can't reach (then the original runs). The log line says
+  "axe cleave (target)" for the targeting screen and "axe cleave (hit)" for the attack.
+- Side effect to watch: 0x282BDC (a reaction check on single-target attacks, ability 0x1C5) also uses 0x280170 and
+  wants exactly one unit. It isn't hooked, so it still sees one tile.
+- Still to check in game: every foe in the 3 tiles takes damage, allies beside the attacker don't, AI axe users.
 
 ### 8. Spell + status on one weapon (2.18.0, test switch Tests\procstack.txt)
 
