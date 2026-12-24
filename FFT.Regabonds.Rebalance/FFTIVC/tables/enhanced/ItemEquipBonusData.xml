@@ -444,8 +444,9 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <ImmuneStatus>Immobilize</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>79</Id> <!-- unused -->
-      <SpeedBonus>1</SpeedBonus>
+      <Id>79</Id> <!-- Rod (2.17.0) -->
+      <SpeedBonus>0</SpeedBonus>
+      <MABonus>1</MABonus>
     </ItemEquipBonus>
     <ItemEquipBonus>
       <Id>80</Id> <!-- Thief's Cap -->

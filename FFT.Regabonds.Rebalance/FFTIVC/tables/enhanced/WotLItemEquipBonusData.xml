@@ -17,5 +17,11 @@
       <Id>103</Id>
       <SpeedBonus>0</SpeedBonus>
     </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>105</Id>
+      <AbsorbElements>None</AbsorbElements>
+      <HalveElements>Dark, Holy, Water, Earth, Wind, Ice, Lightning, Fire</HalveElements>
+      <StrongElements>Dark, Holy, Water, Earth, Wind, Ice, Lightning, Fire</StrongElements>
+    </ItemEquipBonus>
   </Entries>
 </ItemEquipBonusTable>
