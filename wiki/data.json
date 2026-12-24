@@ -11181,7 +11181,7 @@
    "unlock_level": null,
    "price": 10,
    "wotl": true,
-   "wp": 20,
+   "wp": 11,
    "parry": 15,
    "formula": 1,
    "element": null,
@@ -11193,9 +11193,9 @@
     "lv10": null,
     "lv20": null,
     "lv35": null,
-    "lv50": 180
+    "lv50": 99
    },
-   "hits_to_ko_at_tier": 1.9,
+   "hits_to_ko_at_tier": 3.5,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -11225,7 +11225,7 @@
    "unlock_level": null,
    "price": 10,
    "wotl": true,
-   "wp": 50,
+   "wp": 14,
    "parry": 15,
    "formula": 1,
    "element": null,
@@ -11237,9 +11237,9 @@
     "lv10": null,
     "lv20": null,
     "lv35": null,
-    "lv50": 450
+    "lv50": 126
    },
-   "hits_to_ko_at_tier": 0.8,
+   "hits_to_ko_at_tier": 2.8,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -11264,7 +11264,7 @@
    "unlock_level": null,
    "price": 28000,
    "wotl": true,
-   "wp": 12,
+   "wp": 7,
    "parry": 5,
    "formula": 3,
    "element": null,
@@ -11276,9 +11276,9 @@
     "lv10": null,
     "lv20": null,
     "lv35": null,
-    "lv50": 96
+    "lv50": 56
    },
-   "hits_to_ko_at_tier": 3.6,
+   "hits_to_ko_at_tier": 6.2,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -11305,7 +11305,7 @@
    "unlock_level": null,
    "price": 10,
    "wotl": true,
-   "wp": 18,
+   "wp": 8,
    "parry": 5,
    "formula": 3,
    "element": null,
@@ -11317,9 +11317,9 @@
     "lv10": null,
     "lv20": null,
     "lv35": null,
-    "lv50": 144
+    "lv50": 64
    },
-   "hits_to_ko_at_tier": 2.4,
+   "hits_to_ko_at_tier": 5.5,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -11346,7 +11346,7 @@
    "unlock_level": null,
    "price": 10,
    "wotl": true,
-   "wp": 24,
+   "wp": 10,
    "parry": 0,
    "formula": 1,
    "element": null,
@@ -11358,9 +11358,9 @@
     "lv10": null,
     "lv20": null,
     "lv35": null,
-    "lv50": 189
+    "lv50": 78
    },
-   "hits_to_ko_at_tier": 1.8,
+   "hits_to_ko_at_tier": 4.5,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -11387,7 +11387,7 @@
    "unlock_level": null,
    "price": 50000,
    "wotl": true,
-   "wp": 30,
+   "wp": 11,
    "parry": 0,
    "formula": 1,
    "element": null,
@@ -11399,9 +11399,9 @@
     "lv10": null,
     "lv20": null,
     "lv35": null,
-    "lv50": 236
+    "lv50": 86
    },
-   "hits_to_ko_at_tier": 1.5,
+   "hits_to_ko_at_tier": 4.1,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -11428,7 +11428,7 @@
    "unlock_level": null,
    "price": 10,
    "wotl": true,
-   "wp": 20,
+   "wp": 9,
    "parry": 5,
    "formula": 6,
    "element": "Dark",
@@ -11440,9 +11440,9 @@
     "lv10": null,
     "lv20": null,
     "lv35": null,
-    "lv50": 180
+    "lv50": 81
    },
-   "hits_to_ko_at_tier": 1.9,
+   "hits_to_ko_at_tier": 4.3,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -11471,7 +11471,7 @@
    "unlock_level": null,
    "price": 10,
    "wotl": true,
-   "wp": 26,
+   "wp": 10,
    "parry": 5,
    "formula": 1,
    "element": null,
@@ -11483,9 +11483,9 @@
     "lv10": null,
     "lv20": null,
     "lv35": null,
-    "lv50": 234
+    "lv50": 90
    },
-   "hits_to_ko_at_tier": 1.5,
+   "hits_to_ko_at_tier": 3.9,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -11686,7 +11686,7 @@
    "unlock_level": null,
    "price": 10,
    "wotl": true,
-   "wp": 36,
+   "wp": 12,
    "parry": 0,
    "formula": 1,
    "element": null,
@@ -11698,9 +11698,9 @@
     "lv10": null,
     "lv20": null,
     "lv35": null,
-    "lv50": 243
+    "lv50": 81
    },
-   "hits_to_ko_at_tier": 1.4,
+   "hits_to_ko_at_tier": 4.3,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -11728,7 +11728,7 @@
    "unlock_level": null,
    "price": 10,
    "wotl": true,
-   "wp": 24,
+   "wp": 10,
    "parry": 0,
    "formula": 1,
    "element": null,
@@ -11740,9 +11740,9 @@
     "lv10": null,
     "lv20": null,
     "lv35": null,
-    "lv50": 192
+    "lv50": 80
    },
-   "hits_to_ko_at_tier": 1.8,
+   "hits_to_ko_at_tier": 4.4,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -11768,7 +11768,7 @@
    "unlock_level": null,
    "price": 10,
    "wotl": true,
-   "wp": 26,
+   "wp": 14,
    "parry": 40,
    "formula": 1,
    "element": "Holy",
@@ -11780,9 +11780,9 @@
     "lv10": null,
     "lv20": null,
     "lv35": null,
-    "lv50": 156
+    "lv50": 84
    },
-   "hits_to_ko_at_tier": 2.2,
+   "hits_to_ko_at_tier": 4.2,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -11816,7 +11816,7 @@
    "unlock_level": null,
    "price": 10,
    "wotl": true,
-   "wp": 24,
+   "wp": 10,
    "parry": 15,
    "formula": 1,
    "element": null,
@@ -11828,9 +11828,9 @@
     "lv10": null,
     "lv20": null,
     "lv35": null,
-    "lv50": 216
+    "lv50": 90
    },
-   "hits_to_ko_at_tier": 1.6,
+   "hits_to_ko_at_tier": 3.9,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -11858,7 +11858,7 @@
    "unlock_level": null,
    "price": 10,
    "wotl": true,
-   "wp": 29,
+   "wp": 11,
    "parry": 15,
    "formula": 1,
    "element": "Lightning",
@@ -11870,9 +11870,9 @@
     "lv10": null,
     "lv20": null,
     "lv35": null,
-    "lv50": 261
+    "lv50": 99
    },
-   "hits_to_ko_at_tier": 1.3,
+   "hits_to_ko_at_tier": 3.5,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -11901,7 +11901,7 @@
    "unlock_level": null,
    "price": 15000,
    "wotl": true,
-   "wp": 16,
+   "wp": 11,
    "parry": 0,
    "formula": 1,
    "element": "Dark",
@@ -11913,9 +11913,9 @@
     "lv10": null,
     "lv20": null,
     "lv35": null,
-    "lv50": 96
+    "lv50": 66
    },
-   "hits_to_ko_at_tier": 3.6,
+   "hits_to_ko_at_tier": 5.3,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -11943,7 +11943,7 @@
    "unlock_level": null,
    "price": 10,
    "wotl": true,
-   "wp": 20,
+   "wp": 12,
    "parry": 0,
    "formula": 1,
    "element": "Dark",
@@ -11955,9 +11955,9 @@
     "lv10": null,
     "lv20": null,
     "lv35": null,
-    "lv50": 120
+    "lv50": 72
    },
-   "hits_to_ko_at_tier": 2.9,
+   "hits_to_ko_at_tier": 4.9,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -11985,7 +11985,7 @@
    "unlock_level": null,
    "price": 10,
    "wotl": true,
-   "wp": 24,
+   "wp": 13,
    "parry": 0,
    "formula": 1,
    "element": "Dark",
@@ -11997,9 +11997,9 @@
     "lv10": null,
     "lv20": null,
     "lv35": null,
-    "lv50": 144
+    "lv50": 78
    },
-   "hits_to_ko_at_tier": 2.4,
+   "hits_to_ko_at_tier": 4.5,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -12027,7 +12027,7 @@
    "unlock_level": null,
    "price": 10,
    "wotl": true,
-   "wp": 32,
+   "wp": 14,
    "parry": 0,
    "formula": 1,
    "element": "Dark",
@@ -12039,9 +12039,9 @@
     "lv10": null,
     "lv20": null,
     "lv35": null,
-    "lv50": 192
+    "lv50": 84
    },
-   "hits_to_ko_at_tier": 1.8,
+   "hits_to_ko_at_tier": 4.2,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
@@ -12069,35 +12069,35 @@
    "unlock_level": null,
    "price": 10,
    "wotl": true,
-   "wp": 40,
+   "wp": 15,
    "parry": 0,
    "formula": 1,
    "element": "Dark",
    "range": "1",
    "attack_flags": "ForcedTwoHands, TwoHands, Striking",
-   "on_hit": "AllOrNothing: KO (19%)",
+   "on_hit": "AllOrNothing: Stop (19%)",
    "natural_user": "Knight",
    "damage": {
     "lv10": null,
     "lv20": null,
     "lv35": null,
-    "lv50": 240
+    "lv50": 90
    },
-   "hits_to_ko_at_tier": 1.5,
+   "hits_to_ko_at_tier": 3.9,
    "hp": null,
    "mp": null,
    "shield_evasion": null,
    "accessory_evasion": null,
    "item_evasion": null,
    "bonuses": {},
-   "abilities": "Dark element; on hit: AllOrNothing: KO (19%); range 1 (melee); two-handed only (no shield); damage scales with Brave",
-   "feature_score": 3.5,
+   "abilities": "Dark element; on hit: AllOrNothing: Stop (19%); range 1 (melee); two-handed only (no shield); damage scales with Brave",
+   "feature_score": 3.0,
    "effective_hp": null,
    "description": "The mightiest of the fell swords, which sends those it strikes to the hall of the fallen.\nWhen attacking, has a chance of inflicting KO.\nTier: Legendary",
    "keywords": [
     "Brave",
     "Dark",
-    "KO",
+    "Stop",
     "two-handed only (no shield)"
    ]
   },
@@ -12129,19 +12129,19 @@
    "hp": null,
    "mp": null,
    "shield_evasion": [
-    80,
-    75
+    50,
+    40
    ],
    "accessory_evasion": null,
    "item_evasion": null,
    "bonuses": {},
-   "abilities": "shield evasion 80/75 (front+side)",
+   "abilities": "shield evasion 50/40 (front+side)",
    "feature_score": 0.0,
    "effective_hp": {
-    "front": "x5.00",
-    "side": "x5.00",
+    "front": "x2.00",
+    "side": "x2.00",
     "back": "x1.00",
-    "mag": "x4.00"
+    "mag": "x1.67"
    },
    "description": "A shield of legendary might that only a true Onion Knight can bear.\nTier: Legendary",
    "keywords": []
@@ -12227,19 +12227,19 @@
     "lv50": null
    },
    "hits_to_ko_at_tier": null,
-   "hp": 150,
+   "hp": 110,
    "mp": 20,
    "shield_evasion": null,
    "accessory_evasion": null,
    "item_evasion": null,
    "bonuses": {},
-   "abilities": "HP +150; MP +20",
+   "abilities": "HP +110; MP +20",
    "feature_score": 1.0,
    "effective_hp": {
-    "front": 419,
-    "side": 293,
-    "back": 293,
-    "mag": 293
+    "front": 361,
+    "side": 253,
+    "back": 253,
+    "mag": 253
    },
    "description": "A sturdy helm worn by those who lead the charge into battle.\nTier: Legendary",
    "keywords": []
@@ -12269,19 +12269,19 @@
     "lv50": null
    },
    "hits_to_ko_at_tier": null,
-   "hp": 200,
+   "hp": 110,
    "mp": 0,
    "shield_evasion": null,
    "accessory_evasion": null,
    "item_evasion": null,
    "bonuses": {},
-   "abilities": "HP +200",
+   "abilities": "HP +110",
    "feature_score": 0.0,
    "effective_hp": {
-    "front": 490,
-    "side": 343,
-    "back": 343,
-    "mag": 343
+    "front": 361,
+    "side": 253,
+    "back": 253,
+    "mag": 253
    },
    "description": "A helm of legendary might that only a true Onion Knight can wear.\nTier: Legendary",
    "keywords": []
@@ -12311,7 +12311,7 @@
     "lv50": null
    },
    "hits_to_ko_at_tier": null,
-   "hp": 120,
+   "hp": 52,
    "mp": 20,
    "shield_evasion": null,
    "accessory_evasion": null,
@@ -12320,13 +12320,13 @@
     "Sp": 2,
     "Immune": "Charm, Berserk, Confuse"
    },
-   "abilities": "HP +120; Speed +2; immune Charm, Berserk, Confuse; MP +20",
+   "abilities": "HP +52; Speed +2; immune Charm, Berserk, Confuse; MP +20",
    "feature_score": 7.5,
    "effective_hp": {
-    "front": 416,
-    "side": 229,
-    "back": 229,
-    "mag": 229
+    "front": 293,
+    "side": 161,
+    "back": 161,
+    "mag": 161
    },
    "description": "A hat woven from acacia fibres that keeps the mind of its wearer clear.\nWhile equipped, raises speed and grants immunity to Confusion, Berserk and Charmed.\nTier: Legendary",
    "keywords": [
@@ -12362,7 +12362,7 @@
    },
    "hits_to_ko_at_tier": null,
    "hp": 60,
-   "mp": 100,
+   "mp": 60,
    "shield_evasion": null,
    "accessory_evasion": null,
    "item_evasion": null,
@@ -12370,8 +12370,8 @@
     "MA": 3,
     "Immune": "Silence"
    },
-   "abilities": "HP +60; MA +3; immune Silence; MP +100",
-   "feature_score": 6.2,
+   "abilities": "HP +60; MA +3; immune Silence; MP +60",
+   "feature_score": 5.2,
    "effective_hp": {
     "front": 307,
     "side": 169,
@@ -12409,7 +12409,7 @@
     "lv50": null
    },
    "hits_to_ko_at_tier": null,
-   "hp": 170,
+   "hp": 206,
    "mp": 0,
    "shield_evasion": null,
    "accessory_evasion": null,
@@ -12417,13 +12417,13 @@
    "bonuses": {
     "Always": "Regen, Reraise"
    },
-   "abilities": "HP +170; always Regen; always Reraise",
+   "abilities": "HP +206; always Regen; always Reraise",
    "feature_score": 6.5,
    "effective_hp": {
-    "front": 447,
-    "side": 313,
-    "back": 313,
-    "mag": 313
+    "front": 499,
+    "side": 349,
+    "back": 349,
+    "mag": 349
    },
    "description": "Massive armor forged for the greatest of knights.\nWhile equipped, grants Reraise and Regen.\nTier: Legendary",
    "keywords": [
@@ -12456,7 +12456,7 @@
     "lv50": null
    },
    "hits_to_ko_at_tier": null,
-   "hp": 250,
+   "hp": 172,
    "mp": 0,
    "shield_evasion": null,
    "accessory_evasion": null,
@@ -12464,13 +12464,13 @@
    "bonuses": {
     "Always": "Shell, Protect, Regen, Reraise"
    },
-   "abilities": "HP +250; always Shell; always Protect; always Regen; always Reraise",
+   "abilities": "HP +172; always Shell; always Protect; always Regen; always Reraise",
    "feature_score": 11.0,
    "effective_hp": {
-    "front": 842,
-    "side": 590,
-    "back": 590,
-    "mag": 590
+    "front": 675,
+    "side": 472,
+    "back": 472,
+    "mag": 472
    },
    "description": "Armor of legendary might that only a true Onion Knight can wear.\nWhile equipped, grants Reraise, Regen, Protect and Shell.\nTier: Legendary",
    "keywords": [
@@ -12505,7 +12505,7 @@
     "lv50": null
    },
    "hits_to_ko_at_tier": null,
-   "hp": 120,
+   "hp": 134,
    "mp": 0,
    "shield_evasion": null,
    "accessory_evasion": null,
@@ -12514,13 +12514,13 @@
     "Null": "Dark, Wind, Lightning, Fire",
     "Half": "Holy, Water, Earth, Ice"
    },
-   "abilities": "HP +120; nullifies Dark, Wind, Lightning, Fire; halves Holy, Water, Earth, Ice",
+   "abilities": "HP +134; nullifies Dark, Wind, Lightning, Fire; halves Holy, Water, Earth, Ice",
    "feature_score": 5.0,
    "effective_hp": {
-    "front": 416,
-    "side": 229,
-    "back": 229,
-    "mag": 229
+    "front": 442,
+    "side": 243,
+    "back": 243,
+    "mag": 243
    },
    "description": "A bustier said to have belonged to a goddess of wisdom, which turns aside the elements. Only women can wear it, in any job.\nWhile equipped, nullifies damage from fire, lightning, wind and dark and halves damage from ice, earth, water and holy.\nTier: Legendary",
    "keywords": [
@@ -12559,7 +12559,7 @@
     "lv50": null
    },
    "hits_to_ko_at_tier": null,
-   "hp": 120,
+   "hp": 140,
    "mp": 0,
    "shield_evasion": null,
    "accessory_evasion": null,
@@ -12568,13 +12568,13 @@
     "Sp": 1,
     "Immune": "Sleep, Poison, Stone"
    },
-   "abilities": "HP +120; Speed +1; immune Sleep, Poison, Stone",
+   "abilities": "HP +140; Speed +1; immune Sleep, Poison, Stone",
    "feature_score": 3.8,
    "effective_hp": {
-    "front": 416,
-    "side": 229,
-    "back": 229,
-    "mag": 229
+    "front": 453,
+    "side": 249,
+    "back": 249,
+    "mag": 249
    },
    "description": "A vest woven from threads that bend the light around the one who wears it.\nWhile equipped, raises speed and grants immunity to Stone, Poison and Sleep.\nTier: Legendary",
    "keywords": [
@@ -12609,7 +12609,7 @@
     "lv50": null
    },
    "hits_to_ko_at_tier": null,
-   "hp": 160,
+   "hp": 126,
    "mp": 40,
    "shield_evasion": null,
    "accessory_evasion": null,
@@ -12617,13 +12617,13 @@
    "bonuses": {
     "Always": "Regen, Reraise"
    },
-   "abilities": "HP +160; always Regen; always Reraise; MP +40",
+   "abilities": "HP +126; always Regen; always Reraise; MP +40",
    "feature_score": 8.0,
    "effective_hp": {
-    "front": 489,
-    "side": 269,
-    "back": 269,
-    "mag": 269
+    "front": 427,
+    "side": 235,
+    "back": 235,
+    "mag": 235
    },
    "description": "Clothing that fills the one who wears it with courage.\nWhile equipped, grants Reraise and Regen.\nTier: Legendary",
    "keywords": [
@@ -12656,21 +12656,21 @@
     "lv50": null
    },
    "hits_to_ko_at_tier": null,
-   "hp": 120,
-   "mp": 100,
+   "hp": 102,
+   "mp": 60,
    "shield_evasion": null,
    "accessory_evasion": null,
    "item_evasion": null,
    "bonuses": {
     "Half": "Dark, Holy, Water, Earth, Wind, Ice, Lightning, Fire"
    },
-   "abilities": "HP +120; halves Dark, Holy, Water, Earth, Wind, Ice, Lightning, Fire; MP +100",
-   "feature_score": 7.0,
+   "abilities": "HP +102; halves Dark, Holy, Water, Earth, Wind, Ice, Lightning, Fire; MP +60",
+   "feature_score": 6.0,
    "effective_hp": {
-    "front": 271,
-    "side": 217,
-    "back": 217,
-    "mag": 217
+    "front": 249,
+    "side": 199,
+    "back": 199,
+    "mag": 199
    },
    "description": "A robe worn by sages, woven with wards against every element.\nWhile equipped, halves damage from all elements.\nTier: Legendary",
    "keywords": [
@@ -12767,11 +12767,10 @@
    ],
    "item_evasion": null,
    "bonuses": {
-    "Sp": 1,
     "Always": "Haste"
    },
-   "abilities": "Speed +1; always Haste",
-   "feature_score": 6.5,
+   "abilities": "always Haste",
+   "feature_score": 4.0,
    "effective_hp": {
     "front": "x1.00",
     "side": "x1.00",
@@ -12780,8 +12779,7 @@
    },
    "description": "Gloves favoured by bandits for quick hands and quicker escapes.\nWhile equipped, raises speed and grants Haste.\nTier: Legendary",
    "keywords": [
-    "Haste",
-    "Speed"
+    "Haste"
    ]
   },
   {
@@ -12884,11 +12882,10 @@
    ],
    "item_evasion": null,
    "bonuses": {
-    "Sp": 1,
     "Immune": "Immobilize, Stop, Slow"
    },
-   "abilities": "Speed +1; immune Immobilize, Stop, Slow",
-   "feature_score": 3.5,
+   "abilities": "immune Immobilize, Stop, Slow",
+   "feature_score": 1.0,
    "effective_hp": {
     "front": "x1.00",
     "side": "x1.00",
@@ -12899,7 +12896,6 @@
    "keywords": [
     "Immobilize",
     "Slow",
-    "Speed",
     "Stop"
    ]
   },
@@ -12937,18 +12933,18 @@
    ],
    "item_evasion": null,
    "bonuses": {
-    "PA": 3,
-    "MA": 3,
-    "Always": "Haste, Shell, Protect",
+    "PA": 1,
+    "MA": 1,
+    "Always": "Haste",
     "Boost": "Holy"
    },
-   "abilities": "PA +3; MA +3; always Haste; always Shell; always Protect; boosts Holy; women only",
-   "feature_score": 15.0,
+   "abilities": "PA +1; MA +1; always Haste; boosts Holy; women only",
+   "feature_score": 6.5,
    "effective_hp": {
-    "front": "x1.50",
-    "side": "x1.50",
-    "back": "x1.50",
-    "mag": "x1.50"
+    "front": "x1.00",
+    "side": "x1.00",
+    "back": "x1.00",
+    "mag": "x1.00"
    },
    "description": "A lip rouge made from the petals of the tynar flower, treasured by the noblewomen of Ivalice.\nWhile equipped, raises physical and magick attack power, grants Protect, Shell and Haste and strengthens holy attacks.\nTier: Legendary",
    "keywords": [
@@ -12956,8 +12952,6 @@
     "Holy",
     "MA",
     "PA",
-    "Protect",
-    "Shell",
     "women only"
    ]
   },
