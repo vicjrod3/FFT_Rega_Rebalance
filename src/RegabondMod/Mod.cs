@@ -82,6 +82,7 @@ public class Mod : IMod
         try { CrystalTimer.Install(exe, exeBase, log); } catch (Exception e) { log($"crystal timer failed: {e.Message}", true); }
         FallenHooks.Dir = modDir;
         try { _fallenHooks = new FallenHooks(exe, hooks, exeBase, log); } catch (Exception e) { log($"fallen units failed: {e.Message}", true); }
+        GuildHooks.AffordCheck = File.Exists(Path.Combine(modDir, "Tests", "guildafford.txt")); // 2.21.0 test
         try { _guildHooks = new GuildHooks(exe, hooks, exeBase, log); } catch (Exception e) { log($"Guild recruits failed: {e.Message}", true); }
         bool sharedJp = false;
         try { sharedJp = loader.GetActiveMods().Any(m => m.Generic.ModId.Equals("fftivc.mechanics.sharedjp", StringComparison.OrdinalIgnoreCase)); } catch { }
@@ -91,6 +92,7 @@ public class Mod : IMod
         ReactionHooks.TestNature = File.Exists(Path.Combine(modDir, "Tests", "naturewrath.txt")); // 2.12.0: Nature's Wrath also answers weapon hits (probe)
         UiTextProbe.GateOff = File.Exists(Path.Combine(modDir, "Tests", "uigate-off.txt")); // 2.10.7 A/B timing switch
         GilLog.DenProbe = BattleLog.On && File.Exists(Path.Combine(modDir, "Tests", "denprobe.txt")); // 2.21.0 probe
+        UniqueReturn.TestMode = File.Exists(Path.Combine(modDir, "Tests", "uniquetest.txt")); // 2.21.0
         AreaPreview.On = BattleLog.On && File.Exists(Path.Combine(modDir, "Tests", "areapreview.txt")); // 2.20.0 probe
         UiTextProbe.HudOn = File.Exists(Path.Combine(modDir, "Tests", "hudwatch.txt")); // 2.11.4: the HUD layout log cost up to 16 ms a look
         try { MenuProbe.Init(exeBase, modDir); } catch (Exception e) { log($"menu probe failed: {e.Message}", true); }

@@ -25,3 +25,17 @@ Each entry: the question, what I chose, why. Everything here can be changed with
   Echo Herbs/Maiden's Kiss 30, Gold Needle 60, Holy Water 600, Remedy 200, Phoenix Down 150.
 - Why: about 40-60% of vanilla, so a Potion is ~1/3 of a Ch1 weapon and a Phoenix Down about half a Ch1 armor piece:
   affordable, but a stack of 10 still costs a gear piece of the same chapter. Elixir stays the expensive choice.
+
+## 2. Poachers' Den
+- The Den's stock array isn't findable from the code alone, so 2.21.0 keeps broken/stolen items in Fallen/den.txt
+  and the next run's den probe finds the stock; the next build feeds them in. Chosen: one shared list (not per
+  save file), since the mod can't tell saves apart yet. Each item caps at 99.
+
+## 3. Returning uniques
+- Already built (2.9.15/2.9.16, option A: generic copy named "Mustadio II", 3× fee, 1 in 3 lists). Added a test
+  switch so it can be checked without losing anyone. No change to the design.
+
+## 4. Guild can't-afford
+- Built behind a test switch (Tests\guildafford.txt): the hire is refused before any gil moves. No "not enough gil"
+  message yet (needs the menu's message step from the test log). Turned on for everyone once the test passes.
+

@@ -5,8 +5,8 @@ as few battles as possible; the logs do the checking, so each step is "do it and
 
 ## Before the launch
 1. Logs\enable.txt present (battle log).
-2. Test switches to create in Tests\: areapreview.txt, denprobe.txt, procstack.txt (already there), and
-   guildafford.txt (the can't-afford check, if it's still behind a switch when the build is done).
+2. Test switches to create in Tests\: areapreview.txt, denprobe.txt, guildafford.txt, uniquetest.txt;
+   procstack.txt is already there.
 3. A save with: enough gil for one Den purchase but NOT enough for a high-level recruit, a unit with an axe, a
    caster with an area spell (Fire/Cure), a Flame Rod user, and a foe with Steal or Rend (or Mandalia random battle
    with Tests\testbattle.txt for fixed foes).
@@ -14,10 +14,10 @@ as few battles as possible; the logs do the checking, so each step is "do it and
 ## In town (no battle)
 1. **Poachers' Den:** buy one item, then buy a second one. (den probe: two AddGil diffs; one shows the stock count.)
 2. **Warriors' Guild, can't-afford check:** open the recruit list, pick a recruit whose fee is above your gil and
-   try to hire. Expect the game's own "not enough gil" message and no hire; gil unchanged. Then hire one you can
-   afford: the fee shown is the one taken.
-3. **Guild, returning uniques:** if a remembered fallen unique is in Fallen/uniques.jsonl, look for "<name> II" in
-   the list (1 in 3 rolls); the fee is 3×.
+   confirm the hire. Expect no hire and gil unchanged (the menu steps back; no message yet). Try a second time
+   (the second refusal uses another way back). Then hire one you can afford: the fee shown is the one taken.
+3. **Guild, returning uniques (uniquetest.txt):** the list offers one story character from your roster as
+   "<name> II" with a 3× fee and the unique's Brave/Faith. Look only, don't hire it.
 4. Outfitter: glance at a few prices (2.21.0 curve: Ch1 weapons ~50-400, Potion 30, Phoenix Down 150).
 
 ## One battle
