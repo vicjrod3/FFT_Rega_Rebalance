@@ -55,16 +55,26 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <ItemAccessory>
       <Id>23</Id> <!-- Mage's Cloak / まとうしのまんと / cape de mage / zaubermantel -->
       <PhysicalEvasion>15</PhysicalEvasion>
-      <MagicalEvasion>15</MagicalEvasion>
+      <MagicalEvasion>20</MagicalEvasion>
     </ItemAccessory>
     <ItemAccessory>
       <Id>25</Id> <!-- Vampire Cape / とらきゅらまんと / cape de dracula / vampirmantel -->
       <PhysicalEvasion>30</PhysicalEvasion>
-      <MagicalEvasion>30</MagicalEvasion>
+      <MagicalEvasion>35</MagicalEvasion>
     </ItemAccessory>
     <ItemAccessory>
       <Id>27</Id> <!-- Invisibility Cloak / きえるまんと / cape invisible / tarnmantel -->
       <MagicalEvasion>10</MagicalEvasion>
+    </ItemAccessory>
+    <ItemAccessory>
+      <Id>22</Id>
+      <PhysicalEvasion>18</PhysicalEvasion>
+      <MagicalEvasion>15</MagicalEvasion>
+    </ItemAccessory>
+    <ItemAccessory>
+      <Id>24</Id>
+      <PhysicalEvasion>28</PhysicalEvasion>
+      <MagicalEvasion>25</MagicalEvasion>
     </ItemAccessory>
   </Entries>
 </ItemAccessoryTable>
