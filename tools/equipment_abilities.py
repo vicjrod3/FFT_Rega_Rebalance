@@ -14,9 +14,9 @@ For every row built by tools/equipment_audit.py this adds:
 Evasion layers (research/evasion_code.md, fft_enhanced.exe): class evasion front only; shields front and side; the
 accessory slot (mantles + Regabond's item evasion) every side. Each layer rolls separately, so they multiply.
 Code read 2026-12-24 (0x30588C): for any ability other than the plain Attack the evasion roll only happens when the
-ability carries the Evadeable flag. 9 of 154 magical abilities have it (breaths and a few monster attacks), so M-Ev
-does nothing against spells; 63 of 95 physical abilities have it (Holy Sword skills, Crush, Braver, Shockwave, Leg/Arm
-Shot... ignore all evasion). EHP vs magic therefore counts HP and Shell only.
+ability's Flags4 has 0x02 (Evadeable). Physical formulas roll P-Ev, magic formulas M-Ev. 72 of 157 magic abilities
+can be dodged (black magick, Time/status magick, breaths); Holy, Meteor, summons, Geomancy, the -ja spells cannot.
+EHP vs magic = HP x Shell / (1 - M-Ev), i.e. against an evadeable spell.
 """
 
 PROTECT_ALWAYS, PROTECT_START = 1.5, 1.25   # Protect/Shell: damage x2/3 (always) / for the opening turns
@@ -145,7 +145,7 @@ def enrich(r, E):
         hp = r['basehp_tier'] + r['hpb']
         r['ehp_front'] = round(hp * prot / ((1 - cev) * (1 - pev)))
         r['ehp_side'] = r['ehp_back'] = round(hp * prot / (1 - pev))
-        r['ehp_mag'] = round(hp * shell)
+        r['ehp_mag'] = round(hp * shell / (1 - mev))
         r['ehp_note'] = f"{r['wearer']} Lv{r['lv']} base {r['basehp_tier']} + item; class Ev {int(cev*100)} front only"
     elif r['kind'] in ('Shield', 'Accessory'):
         ps = (r.get('pev_sh') or 0) / 100
@@ -153,5 +153,7 @@ def enrich(r, E):
         r['ehp_front'] = f"x{prot / ((1 - ps) * (1 - pa)):.2f}"
         r['ehp_side'] = r['ehp_front']
         r['ehp_back'] = f"x{prot / (1 - pa):.2f}"
-        r['ehp_mag'] = f"x{shell:.2f}"
-        r['ehp_note'] = 'multiplier on the wearer; M-Ev only vs Evadeable magic (breaths)'
+        ms = (r.get('mev_sh') or 0) / 100
+        ma = min(0.8, (r.get('mev_acc') or 0) / 100 + mev)
+        r['ehp_mag'] = f"x{shell / ((1 - ms) * (1 - ma)):.2f}"
+        r['ehp_note'] = 'multiplier on the wearer; magic: vs evadeable spells (not Holy, summons, Geomancy)'

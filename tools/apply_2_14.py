@@ -15,13 +15,14 @@ import equipment_audit as A  # noqa: E402
 
 CH_EV = {'Ch1': 5, 'Ch2': 8, 'Ch3': 10, 'Ch4': 12, 'rare': 15}   # P3: clothing P-Ev / robe M-Ev by chapter
 
-# P13 (raises only until magic evasion is settled, see research/equipment_audit.md "Magic evasion"): shield id -> P/M
-SHIELDS = {'Buckler': (15, 5), 'Round Shield': (20, 5), 'Bronze Shield': (15, 10), 'Mythril Shield': (15, 20),
-           'Golden Shield': (20, 20), 'Ice Shield': (30, 5), 'Flame Shield': (30, 5), 'Diamond Shield': (30, 25),
-           'Platinum Shield': (38, 10), 'Crystal Shield': (35, 30), 'Genji Shield': (40, 10), 'Kaiser Shield': (35, 35),
-           'Venetian Shield': (40, 38)}
+# P13: shield name -> P/M evasion
+SHIELDS = {'Buckler': (15, 5), 'Round Shield': (20, 5), 'Bronze Shield': (10, 10), 'Mythril Shield': (10, 20),
+           'Golden Shield': (12, 20), 'Ice Shield': (28, 5), 'Flame Shield': (28, 5), 'Diamond Shield': (20, 25),
+           'Platinum Shield': (38, 5), 'Crystal Shield': (22, 30), 'Genji Shield': (40, 5), 'Kaiser Shield': (20, 35),
+           'Venetian Shield': (25, 38), 'Aegis Shield': (5, 40)}   # 2.15.0: full P13 (magic evasion confirmed to work on spells)
 ESCUTCHEON_II = 143                      # P3 trim: 50/40 -> 45/35
-CLOAKS = {'Leather Cloak': (18, 15), "Mage's Cloak": (15, 20), 'Elven Cloak': (28, 25), 'Vampire Cape': (30, 35)}
+CLOAKS = {'Leather Cloak': (18, 8), "Mage's Cloak": (8, 20), 'Elven Cloak': (28, 12), 'Vampire Cape': (15, 35),
+          'Featherweave Cloak': (40, 15)}
 DEFENDER, DEFENDER_PARRY = 33, 45        # P3 trim: parry 60 -> 45
 # P11: WotL Restoration's accessory bonus rows (read by WotL Restoration from our WotLItemEquipBonusData.xml)
 WOTL_BONUS = {104: {'PABonus': 1, 'MABonus': 1, 'InnateStatus': 'Haste'},      # Tynar Rouge (was PA/MA +3, Haste+Shell+Protect)

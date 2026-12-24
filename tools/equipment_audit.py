@@ -54,6 +54,15 @@ for k, tbl, dst in (('Weapon', ww, WEAP), ('Shield', ws, SHLD), ('Accessory', wc
         dst[('w', i)] = tbl[n]
 for n, i in enumerate(kinds['Head'] + kinds['Body']):
     ARM[('w', i)] = wa[n]
+# Regabond's own WotL overlays (WotL Restoration applies them on top; Ids are item ids, equip bonus Ids are rows)
+for file, tag, dst in (('WotLItemWeaponData.xml', 'ItemWeapon', WEAP), ('WotLItemArmorData.xml', 'ItemArmor', ARM),
+                       ('WotLItemShieldData.xml', 'ItemShield', SHLD), ('WotLItemAccessoryData.xml', 'ItemAccessory', ACC)):
+    if os.path.exists(os.path.join(MOD, file)):
+        for i, v in P.load(os.path.join(MOD, file), tag).items():
+            dst.setdefault(('w', i), {}).update({k: x for k, x in v.items() if not k.startswith('_')})
+if os.path.exists(os.path.join(MOD, 'WotLItemEquipBonusData.xml')):
+    for i, v in P.load(os.path.join(MOD, 'WotLItemEquipBonusData.xml'), 'ItemEquipBonus').items():
+        BON.setdefault(i, {}).update({k: x for k, x in v.items() if not k.startswith('_')})
 
 EVA = {}
 for line in open(os.path.join(ROOT, 'FFT.Regabonds.Rebalance', 'ItemEvasion.txt'), encoding='utf-8'):
@@ -189,7 +198,7 @@ for i in sorted(k for k in ITEMS if isinstance(k, int)):
                  range=w.get('Range', ''))
         o = int(w.get('OptionsAbilityId', 0) or 0)
         if f == 2 and o:
-            ch = '50%' if cat in ('Axe', 'Flail') else '100%' if cat in ('Rod', 'Staff') else ('Faith/3' if i in (74, 75, 76) else '19%')
+            ch = '50%' if cat in ('Axe', 'Flail') else '25%' if i == 64 else '100%' if cat in ('Rod', 'Staff') else ('Faith/3' if i in (74, 75, 76) else '19%')
             r['proc'] = f"casts {ABIL.get(o, {}).get('_name', o)} ({ch}, wielder's MA)"
         elif o and o in OPT and OPT[o].get('OptionType') != 'None':
             t = OPT[o]

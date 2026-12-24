@@ -55,9 +55,10 @@ RULES = [
     'Berserk/Doom/Confuse land more on brave targets, Charm/Traitor/Sleep less (x60%..x100%).',
     'Geomancy: status chance = min(80, X + 5 x PA), not scaled by Brave.',
     'Talk skills: Insult and Condemn use Brave/5 in place of MA; Entice uses (100 - Brave)/5.',
-    'Evasion: class evasion counts from the front only, shields from front and sides, the accessory slot (cloaks, and '
-    'Regabond\'s armor evasion) from every side; each layer rolls separately. Abilities without the Evadeable flag '
-    '(nearly all spells, Holy Sword skills, Crush, Braver, ...) ignore evasion entirely.',
+    'Evasion: class evasion counts from the front only (physical), shields from front and sides, the accessory slot '
+    '(cloaks, and Regabond\'s armor evasion) from every side; each layer rolls separately. Physical attacks roll P-Ev, '
+    'magic formulas roll M-Ev (no class evasion). Abilities without the Evadeable flag skip evasion entirely: Holy, '
+    'Meteor, summons, Geomancy, the -ja spells, Holy Sword skills, Crush, Shockwave, Duskblade...',
     'Armor evasion (ItemEvasion.txt) is added to the accessory slot, capped at 80%.',
     'Spell power: x1.3 on damage spells (Configure Mod: Spell power).',
 ]
@@ -139,12 +140,19 @@ for cid, c in sorted(CMDS.items()):
         if name:
             skillset_of.setdefault(a, []).append(name)
 
+# Which evasion a formula rolls (fft_enhanced.exe: formula routines reaching 0x3055F0 = physical, 0x306D70 = magical);
+# the roll only happens when the ability's Flags4 has 0x02 (Evadeable; 0x30588C tests [0x7B079A] = Flags4).
+EV_PATH = {f: 'physical' for f in (1, 2, 5, 6, 37, 38, 39, 40, 43, 44, 45, 46, 47, 48, 49, 50, 55, 77, 79, 80, 99, 101, 102, 104)}
+EV_PATH.update({f: 'magic' for f in (8, 9, 10, 14, 15, 16, 21, 22, 23, 26, 27, 30, 31, 36, 61, 78, 83, 85, 86, 89, 94, 95, 97, 98)})
 abilities = []
 for aid in sorted(set(ABIL) | set(defaults)):
     a, d, o = ABIL.get(aid, {}), dict(defaults.get(aid, {})), over.get(aid, {})
     for k in ('Range', 'EffectArea', 'Vertical', 'Element', 'Formula', 'X', 'Y', 'InflictStatus', 'CT', 'MPCost'):
         if o.get(k, -1) not in (-1, None):
             d[k] = o[k]
+    for col, names in (('Flags12', ('Flags1', 'Flags2')), ('Flags34', ('Flags3', 'Flags4'))):
+        for n, v in zip(names, json.loads(o.get(col) or '[]')):
+            if v != -1: d[n] = v
     t = ABIL_T.get(aid, ['', ''])
     name = t[0] or a.get('_name', '')
     if not name:
@@ -158,7 +166,8 @@ for aid in sorted(set(ABIL) | set(defaults)):
         'formula': d.get('Formula'), 'formula_text': FORM.get(d.get('Formula'), ''), 'x': d.get('X'), 'y': d.get('Y'),
         'element': elements(d.get('Element', 0) or 0),
         'status': f"{st['OptionType']}: {st['Effects']}" if st and st.get('OptionType') != 'None' else None,
-        'flags': a.get('AIBehaviorFlags', ''), 'evadeable': 'Evadeable' in a.get('AIBehaviorFlags', ''),
+        'flags': a.get('AIBehaviorFlags', ''), 'evadeable': bool(d.get('Flags4', 0) & 2),
+        'evasion': ('none' if not d.get('Flags4', 0) & 2 else EV_PATH.get(d.get('Formula'), 'none')),
         'description': t[1] if len(t) > 1 else '',
     })
 
@@ -249,7 +258,7 @@ GLOSSARY = {
              'Speed': 'How fast CT fills; also knives, bows and Throw.', 'Brave': 'Reaction chance; knight swords, katanas and bare hands scale with it.',
              'Faith': 'Spell power and hit chance, given and received.', 'Move': 'Tiles per move.', 'Jump': 'Height a unit can climb.',
              'WP': 'Weapon power.', 'Parry': 'Weapon evasion, used with the Parry reaction (innate on Knights).',
-             'P-Ev': 'Physical evasion %.', 'M-Ev': 'Magic evasion %: only against Evadeable magic (breaths), not spells.',
+             'P-Ev': 'Physical evasion %.', 'M-Ev': 'Magic evasion %: dodges Evadeable magic (black magick, status magick, breaths); not Holy, summons, Geomancy.',
              'EHP': 'Effective HP: HP x Protect/Shell / product of (1 - evasion) for each layer that applies from that side.'},
     'flag': {'Doublehand-able': 'Can be held in both hands with Doublehand: damage x1.5.', 'dual-wield': 'Can be used with Dual Wield: two strikes.',
              'Throw-able': 'Ninjas can Throw it.', 'two-handed only (no shield)': 'Always takes both hands; no shield.',
