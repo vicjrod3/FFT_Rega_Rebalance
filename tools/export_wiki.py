@@ -228,11 +228,46 @@ for m in re.finditer(r'\[DisplayName\("([^"]+)"\)\](.*?)public (\w+) (\w+) \{ ge
     desc = ' '.join(re.findall(r'"((?:[^"\\]|\\.)*)"', re.search(r'Description\((.*?)\)\]', m[2], re.S)[1])) if 'Description(' in m[2] else ''
     opts.append({'name': m[1], 'default': m[5].split('.')[-1], 'description': desc.replace('\\"', '"')})
 
+
+# ------------------------------------------------------------------ glossary (keywords the page can link / tooltip)
+GLOSSARY = {
+    'status': {
+        'KO': 'Knocked out; crystallizes after 3 turns unless revived.', 'Undead': 'Healing hurts, Phoenix Down/Raise can kill; revives on its own.',
+        'Stone': 'Petrified: out of the fight until cured.', 'Doom': 'KO when its counter reaches 0.', 'Stop': 'Cannot act or move; evasion gone.',
+        'Sleep': 'Cannot act; wakes when hit. Evasion gone.', 'Charm': 'Fights for the other side.', 'Traitor': 'Switches sides for the battle.',
+        'Confuse': 'Acts at random.', 'Berserk': 'Attacks the nearest enemy automatically; PA x1.5.', 'Toad': 'Turned into a frog: only Attack.',
+        'Chicken': 'Flees; Brave below 10.', 'Blind': 'Physical attacks miss more.', 'Silence': 'Cannot use spells or songs.',
+        'Disable': 'Cannot act (can move).', 'Immobilize': 'Cannot move (can act).', 'Slow': 'CT fills at half speed.', 'Poison': 'Loses HP each turn.',
+        'Oil': 'Takes double Fire damage.', 'Vampire': 'Becomes a vampire under AI control.', 'Haste': 'CT fills 1.5x faster.',
+        'Protect': 'Physical damage x2/3.', 'Shell': 'Magic damage x2/3.', 'Regen': 'Regains HP each turn.', 'Reraise': 'Revives automatically when KO.',
+        'Float': 'Immune to Earth; hovers over water and traps.', 'Reflect': 'Reflectable spells bounce back.', 'Faith': 'Faith 100: spells hit and heal harder, both ways.',
+        'Atheist': 'Faith 0: immune to most spells, including healing.', 'Invisible': 'Untargetable by most attacks until it acts; enemies ignore it.',
+    },
+    'element': {e: f'{e} element. Absorb heals, Null blocks, Half halves, Weak doubles, Boost raises the wielder\'s {e} damage by 25%.'
+                for e in ('Fire', 'Ice', 'Lightning', 'Wind', 'Earth', 'Water', 'Holy', 'Dark')},
+    'stat': {'PA': 'Physical Attack: most weapons and physical skills.', 'MA': 'Magick Attack: spells, staves, poles, cast procs.',
+             'Speed': 'How fast CT fills; also knives, bows and Throw.', 'Brave': 'Reaction chance; knight swords, katanas and bare hands scale with it.',
+             'Faith': 'Spell power and hit chance, given and received.', 'Move': 'Tiles per move.', 'Jump': 'Height a unit can climb.',
+             'WP': 'Weapon power.', 'Parry': 'Weapon evasion, used with the Parry reaction (innate on Knights).',
+             'P-Ev': 'Physical evasion %.', 'M-Ev': 'Magic evasion %: only against Evadeable magic (breaths), not spells.',
+             'EHP': 'Effective HP: HP x Protect/Shell / product of (1 - evasion) for each layer that applies from that side.'},
+    'flag': {'Doublehand-able': 'Can be held in both hands with Doublehand: damage x1.5.', 'dual-wield': 'Can be used with Dual Wield: two strikes.',
+             'Throw-able': 'Ninjas can Throw it.', 'two-handed only (no shield)': 'Always takes both hands; no shield.',
+             'Evadeable': 'The ability can be dodged. Abilities without it ignore evasion entirely.',
+             'women only': 'Only female units can equip it.'},
+    'tier': {'Common': 'Early/normal shop gear.', 'Masterwork': 'Normal gear with a role (marked with a hollow star).',
+             'Legendary': 'Rare gear with unique features (filled star).', 'rare': 'Not sold: found, stolen, poached or story reward.'},
+}
+KEYWORDS = sorted({k for g in GLOSSARY.values() for k in g}, key=len, reverse=True)
+for it in items:
+    txt = ' '.join(str(it.get(k) or '') for k in ('abilities', 'on_hit', 'element')).replace('Holy Sword', '')
+    it['keywords'] = sorted({k for k in KEYWORDS if re.search(r'(?<![A-Za-z])' + re.escape(k) + r'(?![a-z])', txt)})
+
 version = json.load(open(os.path.join(ROOT, 'FFT.Regabonds.Rebalance', 'ModConfig.json'), encoding='utf-8-sig'))['ModVersion']
 out = {'mod': "Regabond's Rebalance", 'version': version,
        'notes': 'Effective data with every Configure Mod option at its default. Chapters: Ch1..Ch4 by shop unlock; "rare" = not sold.',
        'chapter_levels': {'Ch1': 1, 'Ch2': 15, 'Ch3': 27, 'Ch4': 40, 'rare': A.RARE_LV},
-       'rules': RULES, 'options': opts, 'items': items, 'shops': {'by_unlock': by_unlock, 'towns_by_shop_row': towns},
+       'rules': RULES, 'glossary': GLOSSARY, 'options': opts, 'items': items, 'shops': {'by_unlock': by_unlock, 'towns_by_shop_row': towns},
        'jobs': jobs, 'commands': commands, 'abilities': abilities, 'monsters': monsters, 'statuses': statuses}
 os.makedirs(os.path.join(ROOT, 'wiki'), exist_ok=True)
 path = os.path.join(ROOT, 'wiki', 'data.json')

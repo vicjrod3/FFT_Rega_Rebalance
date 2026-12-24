@@ -20,6 +20,78 @@
   "Armor evasion (ItemEvasion.txt) is added to the accessory slot, capped at 80%.",
   "Spell power: x1.3 on damage spells (Configure Mod: Spell power)."
  ],
+ "glossary": {
+  "status": {
+   "KO": "Knocked out; crystallizes after 3 turns unless revived.",
+   "Undead": "Healing hurts, Phoenix Down/Raise can kill; revives on its own.",
+   "Stone": "Petrified: out of the fight until cured.",
+   "Doom": "KO when its counter reaches 0.",
+   "Stop": "Cannot act or move; evasion gone.",
+   "Sleep": "Cannot act; wakes when hit. Evasion gone.",
+   "Charm": "Fights for the other side.",
+   "Traitor": "Switches sides for the battle.",
+   "Confuse": "Acts at random.",
+   "Berserk": "Attacks the nearest enemy automatically; PA x1.5.",
+   "Toad": "Turned into a frog: only Attack.",
+   "Chicken": "Flees; Brave below 10.",
+   "Blind": "Physical attacks miss more.",
+   "Silence": "Cannot use spells or songs.",
+   "Disable": "Cannot act (can move).",
+   "Immobilize": "Cannot move (can act).",
+   "Slow": "CT fills at half speed.",
+   "Poison": "Loses HP each turn.",
+   "Oil": "Takes double Fire damage.",
+   "Vampire": "Becomes a vampire under AI control.",
+   "Haste": "CT fills 1.5x faster.",
+   "Protect": "Physical damage x2/3.",
+   "Shell": "Magic damage x2/3.",
+   "Regen": "Regains HP each turn.",
+   "Reraise": "Revives automatically when KO.",
+   "Float": "Immune to Earth; hovers over water and traps.",
+   "Reflect": "Reflectable spells bounce back.",
+   "Faith": "Faith 100: spells hit and heal harder, both ways.",
+   "Atheist": "Faith 0: immune to most spells, including healing.",
+   "Invisible": "Untargetable by most attacks until it acts; enemies ignore it."
+  },
+  "element": {
+   "Fire": "Fire element. Absorb heals, Null blocks, Half halves, Weak doubles, Boost raises the wielder's Fire damage by 25%.",
+   "Ice": "Ice element. Absorb heals, Null blocks, Half halves, Weak doubles, Boost raises the wielder's Ice damage by 25%.",
+   "Lightning": "Lightning element. Absorb heals, Null blocks, Half halves, Weak doubles, Boost raises the wielder's Lightning damage by 25%.",
+   "Wind": "Wind element. Absorb heals, Null blocks, Half halves, Weak doubles, Boost raises the wielder's Wind damage by 25%.",
+   "Earth": "Earth element. Absorb heals, Null blocks, Half halves, Weak doubles, Boost raises the wielder's Earth damage by 25%.",
+   "Water": "Water element. Absorb heals, Null blocks, Half halves, Weak doubles, Boost raises the wielder's Water damage by 25%.",
+   "Holy": "Holy element. Absorb heals, Null blocks, Half halves, Weak doubles, Boost raises the wielder's Holy damage by 25%.",
+   "Dark": "Dark element. Absorb heals, Null blocks, Half halves, Weak doubles, Boost raises the wielder's Dark damage by 25%."
+  },
+  "stat": {
+   "PA": "Physical Attack: most weapons and physical skills.",
+   "MA": "Magick Attack: spells, staves, poles, cast procs.",
+   "Speed": "How fast CT fills; also knives, bows and Throw.",
+   "Brave": "Reaction chance; knight swords, katanas and bare hands scale with it.",
+   "Faith": "Spell power and hit chance, given and received.",
+   "Move": "Tiles per move.",
+   "Jump": "Height a unit can climb.",
+   "WP": "Weapon power.",
+   "Parry": "Weapon evasion, used with the Parry reaction (innate on Knights).",
+   "P-Ev": "Physical evasion %.",
+   "M-Ev": "Magic evasion %: only against Evadeable magic (breaths), not spells.",
+   "EHP": "Effective HP: HP x Protect/Shell / product of (1 - evasion) for each layer that applies from that side."
+  },
+  "flag": {
+   "Doublehand-able": "Can be held in both hands with Doublehand: damage x1.5.",
+   "dual-wield": "Can be used with Dual Wield: two strikes.",
+   "Throw-able": "Ninjas can Throw it.",
+   "two-handed only (no shield)": "Always takes both hands; no shield.",
+   "Evadeable": "The ability can be dodged. Abilities without it ignore evasion entirely.",
+   "women only": "Only female units can equip it."
+  },
+  "tier": {
+   "Common": "Early/normal shop gear.",
+   "Masterwork": "Normal gear with a role (marked with a hollow star).",
+   "Legendary": "Rare gear with unique features (filled star).",
+   "rare": "Not sold: found, stolen, poached or story reward."
+  }
+ },
  "options": [
   {
    "name": "Status durations",
@@ -142,7 +214,13 @@
    "abilities": "on hit: AllOrNothing: Poison (19%); range 1 (melee); Throw-able, dual-wield; parry 15; XA (PA+Sp)/2",
    "feature_score": 0.8,
    "effective_hp": null,
-   "description": "A light blade for self-defense, quick in the hand.\nOn hit: 19% Poison\nTier: Common\nScaling: PA and Speed"
+   "description": "A light blade for self-defense, quick in the hand.\nOn hit: 19% Poison\nTier: Common\nScaling: PA and Speed",
+   "keywords": [
+    "PA",
+    "Poison",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 2,
@@ -178,7 +256,13 @@
    "abilities": "on hit: AllOrNothing: Poison (19%); range 1 (melee); Throw-able, dual-wield; parry 15; XA (PA+Sp)/2",
    "feature_score": 0.8,
    "effective_hp": null,
-   "description": "A sturdy, well-balanced knife forged from the feather-light metal known as mythril.\nOn hit: 19% Poison\nTier: Common\nScaling: PA and Speed"
+   "description": "A sturdy, well-balanced knife forged from the feather-light metal known as mythril.\nOn hit: 19% Poison\nTier: Common\nScaling: PA and Speed",
+   "keywords": [
+    "PA",
+    "Poison",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 3,
@@ -214,7 +298,13 @@
    "abilities": "on hit: AllOrNothing: Blind (19%); range 1 (melee); Throw-able, dual-wield; parry 15; XA (PA+Sp)/2",
    "feature_score": 1.0,
    "effective_hp": null,
-   "description": "A knife quenched in an insidious poison that robs its victim of sight.\nOn hit: 19% Blind\nTier: Common\nScaling: PA and Speed"
+   "description": "A knife quenched in an insidious poison that robs its victim of sight.\nOn hit: 19% Blind\nTier: Common\nScaling: PA and Speed",
+   "keywords": [
+    "Blind",
+    "PA",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 4,
@@ -250,7 +340,12 @@
    "abilities": "range 1 (melee); Throw-able, dual-wield; parry 15; XA (PA+Sp)/2",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "Created especially for the purpose of fighting mages, this knife has the power to rob its victims of mana.\nTier: Common\nScaling: PA, absorbs MP"
+   "description": "Created especially for the purpose of fighting mages, this knife has the power to rob its victims of mana.\nTier: Common\nScaling: PA, absorbs MP",
+   "keywords": [
+    "PA",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 5,
@@ -286,7 +381,13 @@
    "abilities": "on hit: AllOrNothing: Oil (19%); range 1 (melee); Throw-able, dual-wield; parry 15; XA (PA+Sp)/2",
    "feature_score": 0.8,
    "effective_hp": null,
-   "description": "A knife with a blade made of a lustrous white alloy of platinum and mythril.\nOn hit: 19% Oil\nTier: Masterwork\nScaling: PA and Speed"
+   "description": "A knife with a blade made of a lustrous white alloy of platinum and mythril.\nOn hit: 19% Oil\nTier: Masterwork\nScaling: PA and Speed",
+   "keywords": [
+    "Oil",
+    "PA",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 6,
@@ -322,7 +423,13 @@
    "abilities": "on hit: AllOrNothing: Poison (19%); range 1 (melee); Throw-able, dual-wield; parry 40; XA (PA+Sp)/2",
    "feature_score": 0.8,
    "effective_hp": null,
-   "description": "This knife is designed with defense and parrying in mind.\nOn hit: 19% Poison\nTier: Masterwork\nScaling: PA and Speed"
+   "description": "This knife is designed with defense and parrying in mind.\nOn hit: 19% Poison\nTier: Masterwork\nScaling: PA and Speed",
+   "keywords": [
+    "PA",
+    "Poison",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 7,
@@ -358,7 +465,13 @@
    "abilities": "on hit: AllOrNothing: Immobilize (19%); range 1 (melee); Throw-able, dual-wield; parry 15; XA (PA+Sp)/2",
    "feature_score": 1.0,
    "effective_hp": null,
-   "description": "Light and sharp, this knife is made of an exceedingly hard metal.\nOn hit: 19% Immobilize\nTier: Masterwork\nScaling: PA and Speed"
+   "description": "Light and sharp, this knife is made of an exceedingly hard metal.\nOn hit: 19% Immobilize\nTier: Masterwork\nScaling: PA and Speed",
+   "keywords": [
+    "Immobilize",
+    "PA",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 8,
@@ -394,7 +507,13 @@
    "abilities": "on hit: AllOrNothing: Doom (19%); range 1 (melee); Throw-able, dual-wield; parry 15; XA (PA+Sp)/2",
    "feature_score": 2.5,
    "effective_hp": null,
-   "description": "Popular among assassins, this dagger has the power to consign its victims to certain death.\nOn hit: 19% Doom\nTier: Masterwork\nScaling: PA and Speed"
+   "description": "Popular among assassins, this dagger has the power to consign its victims to certain death.\nOn hit: 19% Doom\nTier: Masterwork\nScaling: PA and Speed",
+   "keywords": [
+    "Doom",
+    "PA",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 9,
@@ -432,7 +551,14 @@
    "abilities": "boosts Wind; Wind element; on hit: AllOrNothing: Slow (19%); range 1 (melee); Throw-able, dual-wield; parry 15; XA (PA+Sp)/2",
    "feature_score": 2.5,
    "effective_hp": null,
-   "description": "This knife's special waved blade is imbued with the power of the wind, making it even more deadly.\nOn hit: 19% Slow\nElement: Wind\nBoosts: Wind\nTier: Masterwork\nScaling: PA and Speed"
+   "description": "This knife's special waved blade is imbued with the power of the wind, making it even more deadly.\nOn hit: 19% Slow\nElement: Wind\nBoosts: Wind\nTier: Masterwork\nScaling: PA and Speed",
+   "keywords": [
+    "PA",
+    "Slow",
+    "Throw-able",
+    "Wind",
+    "dual-wield"
+   ]
   },
   {
    "id": 10,
@@ -468,7 +594,13 @@
    "abilities": "on hit: AllOrNothing: Sleep (19%); range 1 (melee); Throw-able, dual-wield; parry 15; XA (PA+Sp)/2",
    "feature_score": 1.5,
    "effective_hp": null,
-   "description": "A knife manufactured in a region renowned for its blades.\nOn hit: 19% Sleep\nTier: Masterwork\nScaling: PA and Speed"
+   "description": "A knife manufactured in a region renowned for its blades.\nOn hit: 19% Sleep\nTier: Masterwork\nScaling: PA and Speed",
+   "keywords": [
+    "PA",
+    "Sleep",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 11,
@@ -504,7 +636,13 @@
    "abilities": "range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 5; XA (PA+Sp)/2",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A sword specially tailored to the needs of ninjas.\nTier: Masterwork\nScaling: PA and Speed"
+   "description": "A sword specially tailored to the needs of ninjas.\nTier: Masterwork\nScaling: PA and Speed",
+   "keywords": [
+    "Doublehand-able",
+    "PA",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 12,
@@ -540,7 +678,14 @@
    "abilities": "on hit: AllOrNothing: Immobilize (19%); range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 10; XA (PA+Sp)/2",
    "feature_score": 1.0,
    "effective_hp": null,
-   "description": "Designed for ninjas, blades such as this are often used in Ivalice as handheld weapons.\nOn hit: 19% Immobilize\nTier: Masterwork\nScaling: PA and Speed"
+   "description": "Designed for ninjas, blades such as this are often used in Ivalice as handheld weapons.\nOn hit: 19% Immobilize\nTier: Masterwork\nScaling: PA and Speed",
+   "keywords": [
+    "Doublehand-able",
+    "Immobilize",
+    "PA",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 13,
@@ -576,7 +721,13 @@
    "abilities": "range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 20; XA (PA+Sp)/2",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A lightweight blade favored by ninjas for its compact size and ease of concealment.\nTier: Masterwork\nScaling: PA and Speed"
+   "description": "A lightweight blade favored by ninjas for its compact size and ease of concealment.\nTier: Masterwork\nScaling: PA and Speed",
+   "keywords": [
+    "Doublehand-able",
+    "PA",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 14,
@@ -612,7 +763,15 @@
    "abilities": "Dark element; on hit: AllOrNothing: Blind (19%); range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 10; XA (PA+Sp)/2",
    "feature_score": 1.5,
    "effective_hp": null,
-   "description": "A sword with a longer blade than that of a normal ninja sword, making it more suitable for use on the battlefield.\nOn hit: 19% Blind\nElement: Dark\nTier: Masterwork\nScaling: PA and Speed"
+   "description": "A sword with a longer blade than that of a normal ninja sword, making it more suitable for use on the battlefield.\nOn hit: 19% Blind\nElement: Dark\nTier: Masterwork\nScaling: PA and Speed",
+   "keywords": [
+    "Blind",
+    "Dark",
+    "Doublehand-able",
+    "PA",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 15,
@@ -648,7 +807,14 @@
    "abilities": "on hit: AllOrNothing: Silence (19%); range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 5; XA (PA+Sp)/2",
    "feature_score": 1.0,
    "effective_hp": null,
-   "description": "A sword with the power to render its victim unable to cast Magick.\nOn hit: 19% Silence\nTier: Masterwork\nScaling: PA and Speed"
+   "description": "A sword with the power to render its victim unable to cast Magick.\nOn hit: 19% Silence\nTier: Masterwork\nScaling: PA and Speed",
+   "keywords": [
+    "Doublehand-able",
+    "PA",
+    "Silence",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 16,
@@ -686,7 +852,14 @@
    "abilities": "starts with Haste; range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 15; XA (PA+Sp)/2",
    "feature_score": 2.0,
    "effective_hp": null,
-   "description": "A legendary ninja's sword.\nGrants: Haste (battle start)\nTier: Legendary\nScaling: PA and Speed"
+   "description": "A legendary ninja's sword.\nGrants: Haste (battle start)\nTier: Legendary\nScaling: PA and Speed",
+   "keywords": [
+    "Doublehand-able",
+    "Haste",
+    "PA",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 17,
@@ -724,7 +897,14 @@
    "abilities": "Move +1; range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 10; XA (PA+Sp)/2",
    "feature_score": 1.5,
    "effective_hp": null,
-   "description": "An exquisitely crafted ninja sword that was once used by a secret society.\nEquipped: Move +1\nTier: Legendary\nScaling: PA and Speed"
+   "description": "An exquisitely crafted ninja sword that was once used by a secret society.\nEquipped: Move +1\nTier: Legendary\nScaling: PA and Speed",
+   "keywords": [
+    "Doublehand-able",
+    "Move",
+    "PA",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 18,
@@ -760,7 +940,14 @@
    "abilities": "on hit: AllOrNothing: Undead (19%); range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 5; XA (PA+Sp)/2",
    "feature_score": 0.5,
    "effective_hp": null,
-   "description": "A powerful ninja sword that was once used by a secret society.\nOn hit: 19% Undead\nTier: Legendary\nScaling: PA and Speed"
+   "description": "A powerful ninja sword that was once used by a secret society.\nOn hit: 19% Undead\nTier: Legendary\nScaling: PA and Speed",
+   "keywords": [
+    "Doublehand-able",
+    "PA",
+    "Throw-able",
+    "Undead",
+    "dual-wield"
+   ]
   },
   {
    "id": 19,
@@ -796,7 +983,12 @@
    "abilities": "range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 15",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "An inexpensive and widely used sword.\nTier: Common\nScaling: PA"
+   "description": "An inexpensive and widely used sword.\nTier: Common\nScaling: PA",
+   "keywords": [
+    "Doublehand-able",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 20,
@@ -832,7 +1024,12 @@
    "abilities": "range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 15",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A sword with a sharp point, forged for the battlefield.\nTier: Common\nScaling: PA"
+   "description": "A sword with a sharp point, forged for the battlefield.\nTier: Common\nScaling: PA",
+   "keywords": [
+    "Doublehand-able",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 21,
@@ -868,7 +1065,12 @@
    "abilities": "range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 15",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "This sword has a broad and sturdy blade, but is very heavy to wield.\nTier: Common\nScaling: PA"
+   "description": "This sword has a broad and sturdy blade, but is very heavy to wield.\nTier: Common\nScaling: PA",
+   "keywords": [
+    "Doublehand-able",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 22,
@@ -906,7 +1108,13 @@
    "abilities": "MA +1; range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 15",
    "feature_score": 1.0,
    "effective_hp": null,
-   "description": "A sword forged from the metal known as mythril. Its brilliant blade is incredibly lightweight.\nEquipped: MA +1\nTier: Common\nScaling: PA"
+   "description": "A sword forged from the metal known as mythril. Its brilliant blade is incredibly lightweight.\nEquipped: MA +1\nTier: Common\nScaling: PA",
+   "keywords": [
+    "Doublehand-able",
+    "MA",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 23,
@@ -942,7 +1150,12 @@
    "abilities": "on hit: drains HP; range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 15",
    "feature_score": 1.5,
    "effective_hp": null,
-   "description": "The blade of this sword is a deep crimson, and is said to drink the blood of its victims.\nTier: Masterwork\nScaling: PA, absorbs HP"
+   "description": "The blade of this sword is a deep crimson, and is said to drink the blood of its victims.\nTier: Masterwork\nScaling: PA, absorbs HP",
+   "keywords": [
+    "Doublehand-able",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 24,
@@ -978,7 +1191,13 @@
    "abilities": "Lightning element; range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 15",
    "feature_score": 0.5,
    "effective_hp": null,
-   "description": "The handle of this single-edged sword has been decorated with intricate coral piecework. The blade is imbued with the power of lightning.\nElement: Lightning\nTier: Masterwork\nScaling: PA and MA"
+   "description": "The handle of this single-edged sword has been decorated with intricate coral piecework. The blade is imbued with the power of lightning.\nElement: Lightning\nTier: Masterwork\nScaling: PA and MA",
+   "keywords": [
+    "Doublehand-able",
+    "Lightning",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 25,
@@ -1014,7 +1233,13 @@
    "abilities": "on hit: AllOrNothing: Immobilize (19%); range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 15",
    "feature_score": 1.0,
    "effective_hp": null,
-   "description": "A sword constructed using ancient techniques. It has the power to stop an opponent in their tracks.\nOn hit: 19% Immobilize\nTier: Masterwork\nScaling: PA"
+   "description": "A sword constructed using ancient techniques. It has the power to stop an opponent in their tracks.\nOn hit: 19% Immobilize\nTier: Masterwork\nScaling: PA",
+   "keywords": [
+    "Doublehand-able",
+    "Immobilize",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 26,
@@ -1052,7 +1277,13 @@
    "abilities": "immune Sleep; on hit: AllOrNothing: Sleep (19%); range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 15",
    "feature_score": 2.0,
    "effective_hp": null,
-   "description": "A wide-bladed sword with a midnight blue handle. It has the power to put the opponent into a deep slumber.\nOn hit: 19% Sleep\nImmune: Sleep\nTier: Masterwork\nScaling: PA"
+   "description": "A wide-bladed sword with a midnight blue handle. It has the power to put the opponent into a deep slumber.\nOn hit: 19% Sleep\nImmune: Sleep\nTier: Masterwork\nScaling: PA",
+   "keywords": [
+    "Doublehand-able",
+    "Sleep",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 27,
@@ -1091,7 +1322,12 @@
    "abilities": "range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 15; item evasion 0/10 (all sides)",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A shining sword made of a lustrous white alloy of platinum and mythril.\nEquipped: Magic evasion +10%\nTier: Masterwork\nScaling: PA"
+   "description": "A shining sword made of a lustrous white alloy of platinum and mythril.\nEquipped: Magic evasion +10%\nTier: Masterwork\nScaling: PA",
+   "keywords": [
+    "Doublehand-able",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 28,
@@ -1127,7 +1363,12 @@
    "abilities": "range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 15",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "An extremely hard mineral is incorporated into the blade, making it far more lethal than most swords.\nTier: Masterwork\nScaling: PA"
+   "description": "An extremely hard mineral is incorporated into the blade, making it far more lethal than most swords.\nTier: Masterwork\nScaling: PA",
+   "keywords": [
+    "Doublehand-able",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 29,
@@ -1165,7 +1406,13 @@
    "abilities": "boosts Ice; Ice element; range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 15",
    "feature_score": 1.0,
    "effective_hp": null,
-   "description": "This magickal sword is infused with the power of ice, granting it a mystical shimmer.\nElement: Ice\nBoosts: Ice\nTier: Masterwork\nScaling: PA and MA"
+   "description": "This magickal sword is infused with the power of ice, granting it a mystical shimmer.\nElement: Ice\nBoosts: Ice\nTier: Masterwork\nScaling: PA and MA",
+   "keywords": [
+    "Doublehand-able",
+    "Ice",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 30,
@@ -1203,7 +1450,13 @@
    "abilities": "MA +2; range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 15",
    "feature_score": 2.0,
    "effective_hp": null,
-   "description": "A sword inscribed with ancient runes.\nEquipped: MA +2\nTier: Masterwork\nScaling: PA"
+   "description": "A sword inscribed with ancient runes.\nEquipped: MA +2\nTier: Masterwork\nScaling: PA",
+   "keywords": [
+    "Doublehand-able",
+    "MA",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 31,
@@ -1239,7 +1492,13 @@
    "abilities": "on hit: AllOrNothing: Toad (19%); range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 50",
    "feature_score": 1.5,
    "effective_hp": null,
-   "description": "This dark blade is mentioned in legends about the end of the world. It has the power to inflict a terrible curse.\nOn hit: 19% Toad\nTier: Masterwork\nScaling: PA"
+   "description": "This dark blade is mentioned in legends about the end of the world. It has the power to inflict a terrible curse.\nOn hit: 19% Toad\nTier: Masterwork\nScaling: PA",
+   "keywords": [
+    "Doublehand-able",
+    "Throw-able",
+    "Toad",
+    "dual-wield"
+   ]
   },
   {
    "id": 32,
@@ -1275,7 +1534,12 @@
    "abilities": "range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 30; required for Cloud's Limit skills",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "The sword belonging to Cloud, the extraplanar wanderer. It was designed for members of SOLDIER, allowing them to fight to their full potential.\nTier: Legendary\nScaling: PA"
+   "description": "The sword belonging to Cloud, the extraplanar wanderer. It was designed for members of SOLDIER, allowing them to fight to their full potential.\nTier: Legendary\nScaling: PA",
+   "keywords": [
+    "Doublehand-able",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 33,
@@ -1313,7 +1577,15 @@
    "abilities": "always Regen; range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 45; damage scales with Brave; Holy Sword skills scale with its WP",
    "feature_score": 2.5,
    "effective_hp": null,
-   "description": "A broad-bladed knight's sword with jewels embedded in its pommel.\nGrants: Regen\nTier: Masterwork\nScaling: PA and Brave"
+   "description": "A broad-bladed knight's sword with jewels embedded in its pommel.\nGrants: Regen\nTier: Masterwork\nScaling: PA and Brave",
+   "keywords": [
+    "Brave",
+    "Doublehand-able",
+    "Regen",
+    "Throw-able",
+    "WP",
+    "dual-wield"
+   ]
   },
   {
    "id": 34,
@@ -1351,7 +1623,15 @@
    "abilities": "always Protect; range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 30; damage scales with Brave; Holy Sword skills scale with its WP",
    "feature_score": 2.5,
    "effective_hp": null,
-   "description": "A knight's sword given as a symbol of an oath of fealty. It has been blessed with a ward of protection.\nGrants: Protect\nTier: Legendary\nScaling: PA and Brave"
+   "description": "A knight's sword given as a symbol of an oath of fealty. It has been blessed with a ward of protection.\nGrants: Protect\nTier: Legendary\nScaling: PA and Brave",
+   "keywords": [
+    "Brave",
+    "Doublehand-able",
+    "Protect",
+    "Throw-able",
+    "WP",
+    "dual-wield"
+   ]
   },
   {
    "id": 35,
@@ -1391,7 +1671,16 @@
    "abilities": "always Haste; absorbs Holy; boosts Holy; Holy element; range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 35; damage scales with Brave; Holy Sword skills scale with its WP",
    "feature_score": 6.0,
    "effective_hp": null,
-   "description": "It is said that only the true heir to the throne can wield this legendary knight's sword.\nElement: Holy\nGrants: Haste\nAbsorbs: Holy\nBoosts: Holy\nTier: Legendary\nScaling: PA and Brave"
+   "description": "It is said that only the true heir to the throne can wield this legendary knight's sword.\nElement: Holy\nGrants: Haste\nAbsorbs: Holy\nBoosts: Holy\nTier: Legendary\nScaling: PA and Brave",
+   "keywords": [
+    "Brave",
+    "Doublehand-able",
+    "Haste",
+    "Holy",
+    "Throw-able",
+    "WP",
+    "dual-wield"
+   ]
   },
   {
    "id": 36,
@@ -1429,7 +1718,15 @@
    "abilities": "always Shell; range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 20; damage scales with Brave; Holy Sword skills scale with its WP",
    "feature_score": 2.0,
    "effective_hp": null,
-   "description": "This knight's sword is mentioned in tales about the end of the world. It provides defense against spellcraft.\nGrants: Shell\nTier: Legendary\nScaling: PA and Brave"
+   "description": "This knight's sword is mentioned in tales about the end of the world. It provides defense against spellcraft.\nGrants: Shell\nTier: Legendary\nScaling: PA and Brave",
+   "keywords": [
+    "Brave",
+    "Doublehand-able",
+    "Shell",
+    "Throw-able",
+    "WP",
+    "dual-wield"
+   ]
   },
   {
    "id": 37,
@@ -1467,7 +1764,16 @@
    "abilities": "absorbs Dark; on hit: AllOrNothing: Stone (19%); range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 20; damage scales with Brave; Holy Sword skills scale with its WP",
    "feature_score": 4.0,
    "effective_hp": null,
-   "description": "This holy knight's sword is said to have been a gift from the gods themselves, and possesses mystical powers.\nOn hit: 19% Stone\nAbsorbs: Dark\nTier: Legendary\nScaling: PA and Brave"
+   "description": "This holy knight's sword is said to have been a gift from the gods themselves, and possesses mystical powers.\nOn hit: 19% Stone\nAbsorbs: Dark\nTier: Legendary\nScaling: PA and Brave",
+   "keywords": [
+    "Brave",
+    "Dark",
+    "Doublehand-able",
+    "Stone",
+    "Throw-able",
+    "WP",
+    "dual-wield"
+   ]
   },
   {
    "id": 38,
@@ -1503,7 +1809,13 @@
    "abilities": "range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 5; damage scales with Brave; Draw Out",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A katana with a brilliant white blade.\nTier: Masterwork\nScaling: PA and Brave"
+   "description": "A katana with a brilliant white blade.\nTier: Masterwork\nScaling: PA and Brave",
+   "keywords": [
+    "Brave",
+    "Doublehand-able",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 39,
@@ -1539,7 +1851,15 @@
    "abilities": "Dark element; on hit: AllOrNothing: Blind (19%); range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 5; damage scales with Brave; Draw Out",
    "feature_score": 1.5,
    "effective_hp": null,
-   "description": "A katana whose blade is adorned with a breathtaking carving of a tiger.\nOn hit: 19% Blind\nElement: Dark\nTier: Masterwork\nScaling: PA and Brave"
+   "description": "A katana whose blade is adorned with a breathtaking carving of a tiger.\nOn hit: 19% Blind\nElement: Dark\nTier: Masterwork\nScaling: PA and Brave",
+   "keywords": [
+    "Blind",
+    "Brave",
+    "Dark",
+    "Doublehand-able",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 40,
@@ -1575,7 +1895,14 @@
    "abilities": "on hit: casts Empowerment (19%, wielder's MA); range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 5; damage scales with Brave; Draw Out",
    "feature_score": 1.5,
    "effective_hp": null,
-   "description": "A katana with a blade forged of the finest iron sand by master swordsmith Nagamitsu Osafune, of the eastern land of Bizen.\nOn hit: 19% casts Empowerment\nTier: Masterwork\nScaling: PA and Brave"
+   "description": "A katana with a blade forged of the finest iron sand by master swordsmith Nagamitsu Osafune, of the eastern land of Bizen.\nOn hit: 19% casts Empowerment\nTier: Masterwork\nScaling: PA and Brave",
+   "keywords": [
+    "Brave",
+    "Doublehand-able",
+    "MA",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 41,
@@ -1611,7 +1938,13 @@
    "abilities": "on hit: drains HP; range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 5; damage scales with Brave; Draw Out",
    "feature_score": 1.5,
    "effective_hp": null,
-   "description": "Referred to as a demon sword, this katana's keen blade showers blood upon the battlefield.\nTier: Masterwork\nScaling: PA and Brave, absorbs HP"
+   "description": "Referred to as a demon sword, this katana's keen blade showers blood upon the battlefield.\nTier: Masterwork\nScaling: PA and Brave, absorbs HP",
+   "keywords": [
+    "Brave",
+    "Doublehand-able",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 42,
@@ -1647,7 +1980,14 @@
    "abilities": "on hit: AllOrNothing: Slow (19%); range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 5; damage scales with Brave; Draw Out",
    "feature_score": 1.5,
    "effective_hp": null,
-   "description": "This katana's design was inspired by a legendary blade said to have been plucked from the tail of a dragon that marauded eastern lands.\nOn hit: 19% Slow\nTier: Masterwork\nScaling: PA and Brave"
+   "description": "This katana's design was inspired by a legendary blade said to have been plucked from the tail of a dragon that marauded eastern lands.\nOn hit: 19% Slow\nTier: Masterwork\nScaling: PA and Brave",
+   "keywords": [
+    "Brave",
+    "Doublehand-able",
+    "Slow",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 43,
@@ -1685,7 +2025,14 @@
    "abilities": "starts with Protect; range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 5; damage scales with Brave; Draw Out",
    "feature_score": 1.2,
    "effective_hp": null,
-   "description": "This exquisitely crafted katana has a beautifully patterned blade and an incredible cutting edge.\nGrants: Protect (battle start)\nTier: Masterwork\nScaling: PA and Brave"
+   "description": "This exquisitely crafted katana has a beautifully patterned blade and an incredible cutting edge.\nGrants: Protect (battle start)\nTier: Masterwork\nScaling: PA and Brave",
+   "keywords": [
+    "Brave",
+    "Doublehand-able",
+    "Protect",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 44,
@@ -1721,7 +2068,14 @@
    "abilities": "on hit: AllOrNothing: Confuse (19%); range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 5; damage scales with Brave; Draw Out",
    "feature_score": 1.5,
    "effective_hp": null,
-   "description": "This katana is said to have drunk the blood of countless enemies.\nOn hit: 19% Confuse\nTier: Masterwork\nScaling: PA and Brave"
+   "description": "This katana is said to have drunk the blood of countless enemies.\nOn hit: 19% Confuse\nTier: Masterwork\nScaling: PA and Brave",
+   "keywords": [
+    "Brave",
+    "Confuse",
+    "Doublehand-able",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 45,
@@ -1757,7 +2111,13 @@
    "abilities": "range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 5; damage scales with Brave; Draw Out",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A katana with a hilt in the shape of a chrysanthemum.\nTier: Masterwork\nScaling: PA and Brave"
+   "description": "A katana with a hilt in the shape of a chrysanthemum.\nTier: Masterwork\nScaling: PA and Brave",
+   "keywords": [
+    "Brave",
+    "Doublehand-able",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 46,
@@ -1795,7 +2155,14 @@
    "abilities": "always Regen; range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 5; damage scales with Brave; Draw Out",
    "feature_score": 2.5,
    "effective_hp": null,
-   "description": "This katana was forged by a master swordsmith, and its sheath is inlaid with beautiful patterns.\nGrants: Regen\nTier: Legendary\nScaling: PA and Brave"
+   "description": "This katana was forged by a master swordsmith, and its sheath is inlaid with beautiful patterns.\nGrants: Regen\nTier: Legendary\nScaling: PA and Brave",
+   "keywords": [
+    "Brave",
+    "Doublehand-able",
+    "Regen",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 47,
@@ -1831,7 +2198,15 @@
    "abilities": "Fire element; on hit: casts Fira (19%, wielder's MA); range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 5; damage scales with Brave; Draw Out",
    "feature_score": 2.0,
    "effective_hp": null,
-   "description": "This katana is decorated with intricate designs and boasts a wickedly sharp edge.\nOn hit: 19% casts Fira\nElement: Fire\nTier: Legendary\nScaling: PA and Brave"
+   "description": "This katana is decorated with intricate designs and boasts a wickedly sharp edge.\nOn hit: 19% casts Fira\nElement: Fire\nTier: Legendary\nScaling: PA and Brave",
+   "keywords": [
+    "Brave",
+    "Doublehand-able",
+    "Fire",
+    "MA",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 48,
@@ -1867,7 +2242,13 @@
    "abilities": "on hit: casts Ashura (50%, wielder's MA); range 1 (melee); two-handed only (no shield), Throw-able; damage rolls 75-100% of PA (Regabond)",
    "feature_score": 2.0,
    "effective_hp": null,
-   "description": "An axe with a long handle. Designed for two-handed use, it can easily chop off an enemy's limbs.\nOn hit: 50% casts Ashura\nTier: Common\nScaling: PA (75-100%)"
+   "description": "An axe with a long handle. Designed for two-handed use, it can easily chop off an enemy's limbs.\nOn hit: 50% casts Ashura\nTier: Common\nScaling: PA (75-100%)",
+   "keywords": [
+    "MA",
+    "PA",
+    "Throw-able",
+    "two-handed only (no shield)"
+   ]
   },
   {
    "id": 49,
@@ -1903,7 +2284,13 @@
    "abilities": "on hit: casts Ashura (50%, wielder's MA); range 1 (melee); two-handed only (no shield), Throw-able; damage rolls 75-100% of PA (Regabond)",
    "feature_score": 2.0,
    "effective_hp": null,
-   "description": "An axe with a large head, making it appear as a weapon used by the creatures to which it owes its name.\nOn hit: 50% casts Ashura\nTier: Masterwork\nScaling: PA (75-100%)"
+   "description": "An axe with a large head, making it appear as a weapon used by the creatures to which it owes its name.\nOn hit: 50% casts Ashura\nTier: Masterwork\nScaling: PA (75-100%)",
+   "keywords": [
+    "MA",
+    "PA",
+    "Throw-able",
+    "two-handed only (no shield)"
+   ]
   },
   {
    "id": 50,
@@ -1939,7 +2326,13 @@
    "abilities": "on hit: casts Ashura (50%, wielder's MA); range 1 (melee); two-handed only (no shield), Throw-able; damage rolls 75-100% of PA (Regabond)",
    "feature_score": 2.0,
    "effective_hp": null,
-   "description": "This axe not only has impressive destructive power, but can also slow the actions of its target.\nOn hit: 50% casts Ashura\nTier: Masterwork\nScaling: PA (75-100%)"
+   "description": "This axe not only has impressive destructive power, but can also slow the actions of its target.\nOn hit: 50% casts Ashura\nTier: Masterwork\nScaling: PA (75-100%)",
+   "keywords": [
+    "MA",
+    "PA",
+    "Throw-able",
+    "two-handed only (no shield)"
+   ]
   },
   {
    "id": 51,
@@ -1975,7 +2368,11 @@
    "abilities": "range 1 (melee); Doublehand-able, dual-wield; parry 5",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A rod fashioned from evergreen wood.\nTier: Common\nScaling: PA"
+   "description": "A rod fashioned from evergreen wood.\nTier: Common\nScaling: PA",
+   "keywords": [
+    "Doublehand-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 52,
@@ -2014,7 +2411,13 @@
    "abilities": "halves Lightning; boosts Lightning; Lightning element; on hit: casts Thunder (100%, wielder's MA); range 1 (melee); Doublehand-able, dual-wield; parry 5",
    "feature_score": 3.0,
    "effective_hp": null,
-   "description": "A rod imbued with the power of thunder.\nOn hit: always casts Thunder\nElement: Lightning\nHalves: Lightning\nBoosts: Lightning\nTier: Common\nScaling: PA"
+   "description": "A rod imbued with the power of thunder.\nOn hit: always casts Thunder\nElement: Lightning\nHalves: Lightning\nBoosts: Lightning\nTier: Common\nScaling: PA",
+   "keywords": [
+    "Doublehand-able",
+    "Lightning",
+    "MA",
+    "dual-wield"
+   ]
   },
   {
    "id": 53,
@@ -2053,7 +2456,13 @@
    "abilities": "halves Fire; boosts Fire; Fire element; on hit: casts Fire (100%, wielder's MA); range 1 (melee); Doublehand-able, dual-wield; parry 5",
    "feature_score": 3.0,
    "effective_hp": null,
-   "description": "A rod imbued with the power of fire.\nOn hit: always casts Fire\nElement: Fire\nHalves: Fire\nBoosts: Fire\nTier: Common\nScaling: PA"
+   "description": "A rod imbued with the power of fire.\nOn hit: always casts Fire\nElement: Fire\nHalves: Fire\nBoosts: Fire\nTier: Common\nScaling: PA",
+   "keywords": [
+    "Doublehand-able",
+    "Fire",
+    "MA",
+    "dual-wield"
+   ]
   },
   {
    "id": 54,
@@ -2092,7 +2501,13 @@
    "abilities": "halves Ice; boosts Ice; Ice element; on hit: casts Blizzard (100%, wielder's MA); range 1 (melee); Doublehand-able, dual-wield; parry 5",
    "feature_score": 3.0,
    "effective_hp": null,
-   "description": "A rod imbued with the power of ice.\nOn hit: always casts Blizzard\nElement: Ice\nHalves: Ice\nBoosts: Ice\nTier: Common\nScaling: PA"
+   "description": "A rod imbued with the power of ice.\nOn hit: always casts Blizzard\nElement: Ice\nHalves: Ice\nBoosts: Ice\nTier: Common\nScaling: PA",
+   "keywords": [
+    "Doublehand-able",
+    "Ice",
+    "MA",
+    "dual-wield"
+   ]
   },
   {
    "id": 55,
@@ -2130,7 +2545,13 @@
    "abilities": "immune Poison; on hit: casts Poison (100%, wielder's MA); range 1 (melee); Doublehand-able, dual-wield; parry 5",
    "feature_score": 1.8,
    "effective_hp": null,
-   "description": "A rod with a crystalline tip imbued with poison.\nOn hit: always casts Poison\nImmune: Poison\nTier: Masterwork\nScaling: PA"
+   "description": "A rod with a crystalline tip imbued with poison.\nOn hit: always casts Poison\nImmune: Poison\nTier: Masterwork\nScaling: PA",
+   "keywords": [
+    "Doublehand-able",
+    "MA",
+    "Poison",
+    "dual-wield"
+   ]
   },
   {
    "id": 56,
@@ -2168,7 +2589,12 @@
    "abilities": "MA +2; range 1 (melee); Doublehand-able, dual-wield; parry 5",
    "feature_score": 2.0,
    "effective_hp": null,
-   "description": "A rod that enhances the mystical prowess of its wielder.\nEquipped: MA +2\nTier: Masterwork\nScaling: PA"
+   "description": "A rod that enhances the mystical prowess of its wielder.\nEquipped: MA +2\nTier: Masterwork\nScaling: PA",
+   "keywords": [
+    "Doublehand-able",
+    "MA",
+    "dual-wield"
+   ]
   },
   {
    "id": 57,
@@ -2207,7 +2633,13 @@
    "abilities": "always Regen; starts with Reraise; range 1 (melee); Doublehand-able, dual-wield; parry 5",
    "feature_score": 5.5,
    "effective_hp": null,
-   "description": "A rod wielded by a dragon master. Its tip is made from carved dragon bone.\nGrants: Regen, Reraise (battle start)\nTier: Masterwork\nScaling: PA"
+   "description": "A rod wielded by a dragon master. Its tip is made from carved dragon bone.\nGrants: Regen, Reraise (battle start)\nTier: Masterwork\nScaling: PA",
+   "keywords": [
+    "Doublehand-able",
+    "Regen",
+    "Reraise",
+    "dual-wield"
+   ]
   },
   {
    "id": 58,
@@ -2245,7 +2677,12 @@
    "abilities": "always Faith; on hit: AllOrNothing: Faith (19%); range 1 (melee); Doublehand-able, dual-wield; parry 5",
    "feature_score": 1.2,
    "effective_hp": null,
-   "description": "This rod purges doubt from those it touches, turning them into pillars of faith.\nOn hit: 19% gives Faith\nGrants: Faith\nTier: Masterwork\nScaling: PA"
+   "description": "This rod purges doubt from those it touches, turning them into pillars of faith.\nOn hit: 19% gives Faith\nGrants: Faith\nTier: Masterwork\nScaling: PA",
+   "keywords": [
+    "Doublehand-able",
+    "Faith",
+    "dual-wield"
+   ]
   },
   {
    "id": 59,
@@ -2281,7 +2718,12 @@
    "abilities": "range 1 (melee); Doublehand-able, dual-wield; parry 20; XA = MA",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A staff made from sturdy oak.\nTier: Common\nScaling: MA"
+   "description": "A staff made from sturdy oak.\nTier: Common\nScaling: MA",
+   "keywords": [
+    "Doublehand-able",
+    "MA",
+    "dual-wield"
+   ]
   },
   {
    "id": 60,
@@ -2319,7 +2761,14 @@
    "abilities": "immune Doom, Sleep; on hit: Cancel: Doom (19%); range 1 (melee); Doublehand-able, dual-wield; parry 20; XA = MA",
    "feature_score": 1.5,
    "effective_hp": null,
-   "description": "A staff carried by members of the clergy. It can stop death's slow creep.\nOn hit: 19% removes Doom\nImmune: Doom, Sleep\nTier: Common\nScaling: MA"
+   "description": "A staff carried by members of the clergy. It can stop death's slow creep.\nOn hit: 19% removes Doom\nImmune: Doom, Sleep\nTier: Common\nScaling: MA",
+   "keywords": [
+    "Doom",
+    "Doublehand-able",
+    "MA",
+    "Sleep",
+    "dual-wield"
+   ]
   },
   {
    "id": 61,
@@ -2357,7 +2806,13 @@
    "abilities": "always Regen; on hit: heals the target; range 1 (melee); Doublehand-able, dual-wield; parry 20; XA = MA",
    "feature_score": 0.5,
    "effective_hp": null,
-   "description": "A staff imbued with the power of the spirits.\nGrants: Regen\nTier: Common\nScaling: MA (heals the target)"
+   "description": "A staff imbued with the power of the spirits.\nGrants: Regen\nTier: Common\nScaling: MA (heals the target)",
+   "keywords": [
+    "Doublehand-able",
+    "MA",
+    "Regen",
+    "dual-wield"
+   ]
   },
   {
    "id": 62,
@@ -2395,7 +2850,13 @@
    "abilities": "immune Poison; on hit: AllOrNothing: Poison (19%); range 1 (melee); Doublehand-able, dual-wield; parry 20; XA = MA",
    "feature_score": 1.0,
    "effective_hp": null,
-   "description": "A staff with a giant serpent's scale embedded in its tip.\nOn hit: 19% Poison\nImmune: Poison\nTier: Masterwork\nScaling: MA"
+   "description": "A staff with a giant serpent's scale embedded in its tip.\nOn hit: 19% Poison\nImmune: Poison\nTier: Masterwork\nScaling: MA",
+   "keywords": [
+    "Doublehand-able",
+    "MA",
+    "Poison",
+    "dual-wield"
+   ]
   },
   {
    "id": 63,
@@ -2433,7 +2894,12 @@
    "abilities": "MA +2; range 1 (melee); Doublehand-able, dual-wield; parry 20; XA = MA",
    "feature_score": 2.0,
    "effective_hp": null,
-   "description": "This cypress staff increases the mystical prowess of its wielder.\nEquipped: MA +2\nTier: Masterwork\nScaling: MA"
+   "description": "This cypress staff increases the mystical prowess of its wielder.\nEquipped: MA +2\nTier: Masterwork\nScaling: MA",
+   "keywords": [
+    "Doublehand-able",
+    "MA",
+    "dual-wield"
+   ]
   },
   {
    "id": 64,
@@ -2472,7 +2938,13 @@
    "abilities": "halves Holy; boosts Holy; Holy element; on hit: casts Holy (100%, wielder's MA); range 1 (melee); Doublehand-able, dual-wield; parry 20; XA = MA",
    "feature_score": 3.0,
    "effective_hp": null,
-   "description": "A stately staff decorated with gold.\nOn hit: always casts Holy\nElement: Holy\nHalves: Holy\nBoosts: Holy\nTier: Masterwork\nScaling: MA"
+   "description": "A stately staff decorated with gold.\nOn hit: always casts Holy\nElement: Holy\nHalves: Holy\nBoosts: Holy\nTier: Masterwork\nScaling: MA",
+   "keywords": [
+    "Doublehand-able",
+    "Holy",
+    "MA",
+    "dual-wield"
+   ]
   },
   {
    "id": 65,
@@ -2512,7 +2984,14 @@
    "abilities": "PA +2; halves Lightning; boosts Lightning; Lightning element; on hit: casts Thundara (100%, wielder's MA); range 1 (melee); Doublehand-able, dual-wield; parry 15; XA = MA",
    "feature_score": 5.0,
    "effective_hp": null,
-   "description": "A staff that increases the might of its user.\nOn hit: always casts Thundara\nElement: Lightning\nEquipped: PA +2\nHalves: Lightning\nBoosts: Lightning\nTier: Legendary\nScaling: MA"
+   "description": "A staff that increases the might of its user.\nOn hit: always casts Thundara\nElement: Lightning\nEquipped: PA +2\nHalves: Lightning\nBoosts: Lightning\nTier: Legendary\nScaling: MA",
+   "keywords": [
+    "Doublehand-able",
+    "Lightning",
+    "MA",
+    "PA",
+    "dual-wield"
+   ]
   },
   {
    "id": 66,
@@ -2550,7 +3029,12 @@
    "abilities": "MA +3; range 1 (melee); Doublehand-able, dual-wield; parry 15; XA = MA",
    "feature_score": 3.0,
    "effective_hp": null,
-   "description": "An ordinary-looking wooden stick with a curious stone embedded in its tip.\nEquipped: MA +3\nTier: Legendary\nScaling: MA"
+   "description": "An ordinary-looking wooden stick with a curious stone embedded in its tip.\nEquipped: MA +3\nTier: Legendary\nScaling: MA",
+   "keywords": [
+    "Doublehand-able",
+    "MA",
+    "dual-wield"
+   ]
   },
   {
    "id": 67,
@@ -2586,7 +3070,14 @@
    "abilities": "on hit: casts Rush (50%, wielder's MA); range 1 (melee); Throw-able, Doublehand-able, dual-wield; damage rolls 50-100% of PA (Regabond)",
    "feature_score": 2.0,
    "effective_hp": null,
-   "description": "A weapon comprised of a spiked iron ball attached by chain to a wooden handle.\nOn hit: 50% casts Rush\nTier: Masterwork\nScaling: PA (50-100%)"
+   "description": "A weapon comprised of a spiked iron ball attached by chain to a wooden handle.\nOn hit: 50% casts Rush\nTier: Masterwork\nScaling: PA (50-100%)",
+   "keywords": [
+    "Doublehand-able",
+    "MA",
+    "PA",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 68,
@@ -2622,7 +3113,15 @@
    "abilities": "Fire element; on hit: AllOrNothing: Oil (19%); range 1 (melee); Throw-able, Doublehand-able, dual-wield; damage rolls 50-100% of PA (Regabond)",
    "feature_score": 1.2,
    "effective_hp": null,
-   "description": "The head of this mace is loaded with gunpowder, and may spew flames when used to attack.\nOn hit: 50% Oil\nElement: Fire\nTier: Masterwork\nScaling: PA (50-100%)"
+   "description": "The head of this mace is loaded with gunpowder, and may spew flames when used to attack.\nOn hit: 50% Oil\nElement: Fire\nTier: Masterwork\nScaling: PA (50-100%)",
+   "keywords": [
+    "Doublehand-able",
+    "Fire",
+    "Oil",
+    "PA",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 69,
@@ -2658,7 +3157,14 @@
    "abilities": "on hit: casts Rush (50%, wielder's MA); range 1 (melee); Throw-able, Doublehand-able, dual-wield; damage rolls 50-100% of PA (Regabond)",
    "feature_score": 2.0,
    "effective_hp": null,
-   "description": "Unlike more traditional designs, the spiked metal ball is attached by a chain rather than fixed directly to the wooden handle.\nOn hit: 50% casts Rush\nTier: Masterwork\nScaling: PA (50-100%)"
+   "description": "Unlike more traditional designs, the spiked metal ball is attached by a chain rather than fixed directly to the wooden handle.\nOn hit: 50% casts Rush\nTier: Masterwork\nScaling: PA (50-100%)",
+   "keywords": [
+    "Doublehand-able",
+    "MA",
+    "PA",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 70,
@@ -2694,7 +3200,14 @@
    "abilities": "on hit: AllOrNothing: Poison (19%); range 1 (melee); Throw-able, Doublehand-able, dual-wield; damage rolls 50-100% of PA (Regabond)",
    "feature_score": 0.8,
    "effective_hp": null,
-   "description": "The metal ball is covered with large, sharpened spikes.\nOn hit: 50% Poison\nTier: Masterwork\nScaling: PA (50-100%)"
+   "description": "The metal ball is covered with large, sharpened spikes.\nOn hit: 50% Poison\nTier: Masterwork\nScaling: PA (50-100%)",
+   "keywords": [
+    "Doublehand-able",
+    "PA",
+    "Poison",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 71,
@@ -2730,7 +3243,12 @@
    "abilities": "range 6 (ranged, straight line); parry 5; damage WP x (6 + Lv/20): ignores stats, Brave, Faith",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A firearm commonly used in the northern nation of Romanda.\nTier: Masterwork\nScaling: WP (+ level)\nRange: 6"
+   "description": "A firearm commonly used in the northern nation of Romanda.\nTier: Masterwork\nScaling: WP (+ level)\nRange: 6",
+   "keywords": [
+    "Brave",
+    "Faith",
+    "WP"
+   ]
   },
   {
    "id": 72,
@@ -2768,7 +3286,13 @@
    "abilities": "MA +1; range 6 (ranged, straight line); parry 5; damage WP x (6 + Lv/20): ignores stats, Brave, Faith",
    "feature_score": 1.0,
    "effective_hp": null,
-   "description": "The barrel of this firearm has been fashioned from mythril.\nEquipped: MA +1\nTier: Masterwork\nScaling: WP (+ level)\nRange: 6"
+   "description": "The barrel of this firearm has been fashioned from mythril.\nEquipped: MA +1\nTier: Masterwork\nScaling: WP (+ level)\nRange: 6",
+   "keywords": [
+    "Brave",
+    "Faith",
+    "MA",
+    "WP"
+   ]
   },
   {
    "id": 73,
@@ -2806,7 +3330,15 @@
    "abilities": "starts with Immobilize; Earth element; on hit: AllOrNothing: Stone (19%); range 6 (ranged, straight line); parry 5; damage WP x (6 + Lv/20): ignores stats, Brave, Faith",
    "feature_score": 2.5,
    "effective_hp": null,
-   "description": "Merely holding this weapon may cause the user to feel heavy as stone.\nOn hit: 19% Stone\nElement: Earth\nGrants: Immobilize (battle start)\nTier: Masterwork\nScaling: WP (+ level)\nRange: 6"
+   "description": "Merely holding this weapon may cause the user to feel heavy as stone.\nOn hit: 19% Stone\nElement: Earth\nGrants: Immobilize (battle start)\nTier: Masterwork\nScaling: WP (+ level)\nRange: 6",
+   "keywords": [
+    "Brave",
+    "Earth",
+    "Faith",
+    "Immobilize",
+    "Stone",
+    "WP"
+   ]
   },
   {
    "id": 74,
@@ -2842,7 +3374,14 @@
    "abilities": "Ice element; on hit: casts Blizzara (Faith/3, wielder's MA); range 6 (ranged, straight line); parry 5; damage WP x (6 + Lv/20): ignores stats, Brave, Faith; magic gun: casts at Faith/3 %",
    "feature_score": 2.0,
    "effective_hp": null,
-   "description": "A magickal firearm that shoots freezing bullets.\nOn hit: Faith/3% casts Blizzara\nElement: Ice\nTier: Masterwork\nScaling: WP (+ level)\nRange: 6"
+   "description": "A magickal firearm that shoots freezing bullets.\nOn hit: Faith/3% casts Blizzara\nElement: Ice\nTier: Masterwork\nScaling: WP (+ level)\nRange: 6",
+   "keywords": [
+    "Brave",
+    "Faith",
+    "Ice",
+    "MA",
+    "WP"
+   ]
   },
   {
    "id": 75,
@@ -2878,7 +3417,14 @@
    "abilities": "Fire element; on hit: casts Fira (Faith/3, wielder's MA); range 6 (ranged, straight line); parry 5; damage WP x (6 + Lv/20): ignores stats, Brave, Faith; magic gun: casts at Faith/3 %",
    "feature_score": 2.0,
    "effective_hp": null,
-   "description": "A magickal firearm that shoots flaming bullets.\nOn hit: Faith/3% casts Fira\nElement: Fire\nTier: Masterwork\nScaling: WP (+ level)\nRange: 6"
+   "description": "A magickal firearm that shoots flaming bullets.\nOn hit: Faith/3% casts Fira\nElement: Fire\nTier: Masterwork\nScaling: WP (+ level)\nRange: 6",
+   "keywords": [
+    "Brave",
+    "Faith",
+    "Fire",
+    "MA",
+    "WP"
+   ]
   },
   {
    "id": 76,
@@ -2914,7 +3460,14 @@
    "abilities": "Lightning element; on hit: casts Thundara (Faith/3, wielder's MA); range 6 (ranged, straight line); parry 5; damage WP x (6 + Lv/20): ignores stats, Brave, Faith; magic gun: casts at Faith/3 %",
    "feature_score": 2.0,
    "effective_hp": null,
-   "description": "A magickal firearm that shoots electrically charged bullets.\nOn hit: Faith/3% casts Thundara\nElement: Lightning\nTier: Masterwork\nScaling: WP (+ level)\nRange: 6"
+   "description": "A magickal firearm that shoots electrically charged bullets.\nOn hit: Faith/3% casts Thundara\nElement: Lightning\nTier: Masterwork\nScaling: WP (+ level)\nRange: 6",
+   "keywords": [
+    "Brave",
+    "Faith",
+    "Lightning",
+    "MA",
+    "WP"
+   ]
   },
   {
    "id": 77,
@@ -2950,7 +3503,8 @@
    "abilities": "range 4 (ranged, straight line); parry 5",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A crossbow that can be shot with one hand. Uses shorter bolts than a traditional crossbow.\nTier: Common\nScaling: PA\nRange: 4"
+   "description": "A crossbow that can be shot with one hand. Uses shorter bolts than a traditional crossbow.\nTier: Common\nScaling: PA\nRange: 4",
+   "keywords": []
   },
   {
    "id": 78,
@@ -2986,7 +3540,10 @@
    "abilities": "on hit: AllOrNothing: Blind (19%); range 4 (ranged, straight line); parry 5",
    "feature_score": 1.0,
    "effective_hp": null,
-   "description": "This crossbow shoots specially fashioned bolts that contain a dose of blinding poison.\nOn hit: 19% Blind\nTier: Common\nScaling: PA\nRange: 4"
+   "description": "This crossbow shoots specially fashioned bolts that contain a dose of blinding poison.\nOn hit: 19% Blind\nTier: Common\nScaling: PA\nRange: 4",
+   "keywords": [
+    "Blind"
+   ]
   },
   {
    "id": 79,
@@ -3022,7 +3579,10 @@
    "abilities": "on hit: AllOrNothing: Oil (19%); range 4 (ranged, straight line); parry 5",
    "feature_score": 0.8,
    "effective_hp": null,
-   "description": "This crossbow uses an improved cocking mechanism that increases its attack power.\nOn hit: 19% Oil\nTier: Masterwork\nScaling: PA\nRange: 4"
+   "description": "This crossbow uses an improved cocking mechanism that increases its attack power.\nOn hit: 19% Oil\nTier: Masterwork\nScaling: PA\nRange: 4",
+   "keywords": [
+    "Oil"
+   ]
   },
   {
    "id": 80,
@@ -3058,7 +3618,10 @@
    "abilities": "on hit: AllOrNothing: Poison (19%); range 4 (ranged, straight line); parry 5",
    "feature_score": 0.8,
    "effective_hp": null,
-   "description": "A crossbow specially designed to shoot poisoned bolts.\nOn hit: 19% Poison\nTier: Masterwork\nScaling: PA\nRange: 4"
+   "description": "A crossbow specially designed to shoot poisoned bolts.\nOn hit: 19% Poison\nTier: Masterwork\nScaling: PA\nRange: 4",
+   "keywords": [
+    "Poison"
+   ]
   },
   {
    "id": 81,
@@ -3094,7 +3657,10 @@
    "abilities": "on hit: AllOrNothing: Slow (19%); range 4 (ranged, straight line); parry 5",
    "feature_score": 1.5,
    "effective_hp": null,
-   "description": "A crossbow mainly employed for hunting monsters.\nOn hit: 19% Slow\nTier: Masterwork\nScaling: PA\nRange: 4"
+   "description": "A crossbow mainly employed for hunting monsters.\nOn hit: 19% Slow\nTier: Masterwork\nScaling: PA\nRange: 4",
+   "keywords": [
+    "Slow"
+   ]
   },
   {
    "id": 82,
@@ -3130,7 +3696,8 @@
    "abilities": "range 4 (ranged, straight line); parry 5",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "The most powerful crossbow ever created. Its large size and extreme power generate heavy recoil.\nTier: Masterwork\nScaling: PA\nRange: 4"
+   "description": "The most powerful crossbow ever created. Its large size and extreme power generate heavy recoil.\nTier: Masterwork\nScaling: PA\nRange: 4",
+   "keywords": []
   },
   {
    "id": 83,
@@ -3166,7 +3733,11 @@
    "abilities": "range 5 (ranged arc); two-handed only (no shield); XA (PA+Sp)/2",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A common type of bow that has a long range.\nTier: Common\nScaling: PA and Speed\nRange: 5"
+   "description": "A common type of bow that has a long range.\nTier: Common\nScaling: PA and Speed\nRange: 5",
+   "keywords": [
+    "PA",
+    "two-handed only (no shield)"
+   ]
   },
   {
    "id": 84,
@@ -3202,7 +3773,11 @@
    "abilities": "range 5 (ranged arc); two-handed only (no shield); XA (PA+Sp)/2",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A bow adorned with silver decorations, and strengthened by additional wooden components and thin plates of animal horn.\nTier: Common\nScaling: PA and Speed\nRange: 5"
+   "description": "A bow adorned with silver decorations, and strengthened by additional wooden components and thin plates of animal horn.\nTier: Common\nScaling: PA and Speed\nRange: 5",
+   "keywords": [
+    "PA",
+    "two-handed only (no shield)"
+   ]
   },
   {
    "id": 85,
@@ -3238,7 +3813,12 @@
    "abilities": "Ice element; range 5 (ranged arc); two-handed only (no shield); XA (PA+Sp)/2",
    "feature_score": 0.5,
    "effective_hp": null,
-   "description": "A bow that shoots freezing arrows.\nElement: Ice\nTier: Masterwork\nScaling: PA and Speed\nRange: 5"
+   "description": "A bow that shoots freezing arrows.\nElement: Ice\nTier: Masterwork\nScaling: PA and Speed\nRange: 5",
+   "keywords": [
+    "Ice",
+    "PA",
+    "two-handed only (no shield)"
+   ]
   },
   {
    "id": 86,
@@ -3274,7 +3854,12 @@
    "abilities": "Lightning element; range 5 (ranged arc); two-handed only (no shield); XA (PA+Sp)/2",
    "feature_score": 0.5,
    "effective_hp": null,
-   "description": "This bow imbues arrows with the power and speed of lightning.\nElement: Lightning\nTier: Masterwork\nScaling: PA and Speed\nRange: 5"
+   "description": "This bow imbues arrows with the power and speed of lightning.\nElement: Lightning\nTier: Masterwork\nScaling: PA and Speed\nRange: 5",
+   "keywords": [
+    "Lightning",
+    "PA",
+    "two-handed only (no shield)"
+   ]
   },
   {
    "id": 87,
@@ -3310,7 +3895,12 @@
    "abilities": "Wind element; range 5 (ranged arc); two-handed only (no shield); XA (PA+Sp)/2",
    "feature_score": 0.5,
    "effective_hp": null,
-   "description": "A powerful bow capable of releasing arrows imbued with the power of wind.\nElement: Wind\nTier: Masterwork\nScaling: PA and Speed\nRange: 5"
+   "description": "A powerful bow capable of releasing arrows imbued with the power of wind.\nElement: Wind\nTier: Masterwork\nScaling: PA and Speed\nRange: 5",
+   "keywords": [
+    "PA",
+    "Wind",
+    "two-handed only (no shield)"
+   ]
   },
   {
    "id": 88,
@@ -3348,7 +3938,12 @@
    "abilities": "MA +1; range 5 (ranged arc); two-handed only (no shield); XA (PA+Sp)/2",
    "feature_score": 1.0,
    "effective_hp": null,
-   "description": "A bow strengthened by thin plates of mythril.\nEquipped: MA +1\nTier: Masterwork\nScaling: PA and Speed\nRange: 5"
+   "description": "A bow strengthened by thin plates of mythril.\nEquipped: MA +1\nTier: Masterwork\nScaling: PA and Speed\nRange: 5",
+   "keywords": [
+    "MA",
+    "PA",
+    "two-handed only (no shield)"
+   ]
   },
   {
    "id": 89,
@@ -3384,7 +3979,11 @@
    "abilities": "range 5 (ranged arc); two-handed only (no shield); XA (PA+Sp)/2",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "The bow of the goddess of the hunt.\nTier: Masterwork\nScaling: PA and Speed\nRange: 5"
+   "description": "The bow of the goddess of the hunt.\nTier: Masterwork\nScaling: PA and Speed\nRange: 5",
+   "keywords": [
+    "PA",
+    "two-handed only (no shield)"
+   ]
   },
   {
    "id": 90,
@@ -3420,7 +4019,12 @@
    "abilities": "on hit: AllOrNothing: Immobilize (19%); range 6 (ranged arc); two-handed only (no shield); XA (PA+Sp)/2",
    "feature_score": 1.0,
    "effective_hp": null,
-   "description": "The bow of a legendary archer. Its great size allows it to generate incredible power.\nOn hit: 19% Immobilize\nTier: Legendary\nScaling: PA and Speed\nRange: 6"
+   "description": "The bow of a legendary archer. Its great size allows it to generate incredible power.\nOn hit: 19% Immobilize\nTier: Legendary\nScaling: PA and Speed\nRange: 6",
+   "keywords": [
+    "Immobilize",
+    "PA",
+    "two-handed only (no shield)"
+   ]
   },
   {
    "id": 91,
@@ -3456,7 +4060,11 @@
    "abilities": "range 6 (ranged arc); two-handed only (no shield); XA (PA+Sp)/2",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "The bow of a mythical hero. It is constructed entirely of metal and requires great strength to draw.\nTier: Legendary\nScaling: PA and Speed\nRange: 6"
+   "description": "The bow of a mythical hero. It is constructed entirely of metal and requires great strength to draw.\nTier: Legendary\nScaling: PA and Speed\nRange: 6",
+   "keywords": [
+    "PA",
+    "two-handed only (no shield)"
+   ]
   },
   {
    "id": 92,
@@ -3494,7 +4102,13 @@
    "abilities": "immune Confuse; Wind element; on hit: AllOrNothing: Confuse (19%); range 3 (ranged, straight line); parry 10; XA (PA+MA)/2",
    "feature_score": 2.5,
    "effective_hp": null,
-   "description": "The alluring notes produced by this harp may bewitch and beguile those who hear them.\nOn hit: 19% Confuse\nElement: Wind\nImmune: Confuse\nTier: Masterwork\nScaling: PA and MA\nRange: 3"
+   "description": "The alluring notes produced by this harp may bewitch and beguile those who hear them.\nOn hit: 19% Confuse\nElement: Wind\nImmune: Confuse\nTier: Masterwork\nScaling: PA and MA\nRange: 3",
+   "keywords": [
+    "Confuse",
+    "MA",
+    "PA",
+    "Wind"
+   ]
   },
   {
    "id": 93,
@@ -3530,7 +4144,11 @@
    "abilities": "on hit: drains HP; range 3 (ranged, straight line); parry 10; XA (PA+MA)/2",
    "feature_score": 1.5,
    "effective_hp": null,
-   "description": "A harp with a rich timbre and wide tonal range, but whose notes may drain an opponent's life force.\nTier: Masterwork\nScaling: PA and MA, absorbs HP\nRange: 3"
+   "description": "A harp with a rich timbre and wide tonal range, but whose notes may drain an opponent's life force.\nTier: Masterwork\nScaling: PA and MA, absorbs HP\nRange: 3",
+   "keywords": [
+    "MA",
+    "PA"
+   ]
   },
   {
    "id": 94,
@@ -3566,7 +4184,11 @@
    "abilities": "on hit: heals the target; range 3 (ranged, straight line); parry 10; XA (PA+MA)/2",
    "feature_score": -2.0,
    "effective_hp": null,
-   "description": "The pure sound of this harp can charm those who hear it played.\nTier: Masterwork\nScaling: MA (heals the target)\nRange: 3"
+   "description": "The pure sound of this harp can charm those who hear it played.\nTier: Masterwork\nScaling: MA (heals the target)\nRange: 3",
+   "keywords": [
+    "MA",
+    "PA"
+   ]
   },
   {
    "id": 95,
@@ -3602,7 +4224,12 @@
    "abilities": "on hit: casts Trepidation (19%, wielder's MA); range 3 (ranged, straight line); Throw-able; parry 15; XA (PA+MA)/2",
    "feature_score": 1.5,
    "effective_hp": null,
-   "description": "A book made for battle.\nOn hit: 19% casts Trepidation\nTier: Masterwork\nScaling: PA and MA\nRange: 3"
+   "description": "A book made for battle.\nOn hit: 19% casts Trepidation\nTier: Masterwork\nScaling: PA and MA\nRange: 3",
+   "keywords": [
+    "MA",
+    "PA",
+    "Throw-able"
+   ]
   },
   {
    "id": 96,
@@ -3638,7 +4265,12 @@
    "abilities": "on hit: casts Fervor (19%, wielder's MA); range 3 (ranged, straight line); Throw-able; parry 15; XA (PA+MA)/2",
    "feature_score": 1.5,
    "effective_hp": null,
-   "description": "A thick book describing every known beast.\nOn hit: 19% casts Fervor\nTier: Masterwork\nScaling: PA and MA\nRange: 3"
+   "description": "A thick book describing every known beast.\nOn hit: 19% casts Fervor\nTier: Masterwork\nScaling: PA and MA\nRange: 3",
+   "keywords": [
+    "MA",
+    "PA",
+    "Throw-able"
+   ]
   },
   {
    "id": 97,
@@ -3674,7 +4306,12 @@
    "abilities": "on hit: casts Induration (19%, wielder's MA); range 3 (ranged, straight line); Throw-able; parry 15; XA (PA+MA)/2",
    "feature_score": 1.5,
    "effective_hp": null,
-   "description": "An ancient text bound with slabs of a priceless mineral ore.\nOn hit: 19% casts Induration\nTier: Masterwork\nScaling: PA and MA\nRange: 3"
+   "description": "An ancient text bound with slabs of a priceless mineral ore.\nOn hit: 19% casts Induration\nTier: Masterwork\nScaling: PA and MA\nRange: 3",
+   "keywords": [
+    "MA",
+    "PA",
+    "Throw-able"
+   ]
   },
   {
    "id": 98,
@@ -3710,7 +4347,12 @@
    "abilities": "on hit: casts Harmony (19%, wielder's MA); range 3 (ranged, straight line); Throw-able; parry 15; XA (PA+MA)/2",
    "feature_score": 1.5,
    "effective_hp": null,
-   "description": "A book said to contain every word of every known language.\nOn hit: 19% casts Harmony\nTier: Masterwork\nScaling: PA and MA\nRange: 3"
+   "description": "A book said to contain every word of every known language.\nOn hit: 19% casts Harmony\nTier: Masterwork\nScaling: PA and MA\nRange: 3",
+   "keywords": [
+    "MA",
+    "PA",
+    "Throw-able"
+   ]
   },
   {
    "id": 99,
@@ -3746,7 +4388,13 @@
    "abilities": "range 2 (reach 2 (hits 2 tiles in line)); Throw-able, Doublehand-able; parry 10; Jump uses its WP",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A light and inexpensive spear.\nTier: Masterwork\nScaling: PA\nRange: 2"
+   "description": "A light and inexpensive spear.\nTier: Masterwork\nScaling: PA\nRange: 2",
+   "keywords": [
+    "Doublehand-able",
+    "Jump",
+    "Throw-able",
+    "WP"
+   ]
   },
   {
    "id": 100,
@@ -3782,7 +4430,13 @@
    "abilities": "range 2 (reach 2 (hits 2 tiles in line)); Throw-able, Doublehand-able; parry 10; Jump uses its WP",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A commonly used type of polearm.\nTier: Masterwork\nScaling: PA\nRange: 2"
+   "description": "A commonly used type of polearm.\nTier: Masterwork\nScaling: PA\nRange: 2",
+   "keywords": [
+    "Doublehand-able",
+    "Jump",
+    "Throw-able",
+    "WP"
+   ]
   },
   {
    "id": 101,
@@ -3820,7 +4474,14 @@
    "abilities": "immune Silence; range 2 (reach 2 (hits 2 tiles in line)); Throw-able, Doublehand-able; parry 10; Jump uses its WP",
    "feature_score": 0.2,
    "effective_hp": null,
-   "description": "The tip of this spear is made from the valuable metal called mythril.\nImmune: Silence\nTier: Masterwork\nScaling: PA\nRange: 2"
+   "description": "The tip of this spear is made from the valuable metal called mythril.\nImmune: Silence\nTier: Masterwork\nScaling: PA\nRange: 2",
+   "keywords": [
+    "Doublehand-able",
+    "Jump",
+    "Silence",
+    "Throw-able",
+    "WP"
+   ]
   },
   {
    "id": 102,
@@ -3856,7 +4517,14 @@
    "abilities": "on hit: AllOrNothing: Immobilize (19%); range 2 (reach 2 (hits 2 tiles in line)); Throw-able, Doublehand-able; parry 10; Jump uses its WP",
    "feature_score": 1.0,
    "effective_hp": null,
-   "description": "A polearm tipped with a broad, double-edged blade for inflicting increased damage.\nOn hit: 19% Immobilize\nTier: Masterwork\nScaling: PA\nRange: 2"
+   "description": "A polearm tipped with a broad, double-edged blade for inflicting increased damage.\nOn hit: 19% Immobilize\nTier: Masterwork\nScaling: PA\nRange: 2",
+   "keywords": [
+    "Doublehand-able",
+    "Immobilize",
+    "Jump",
+    "Throw-able",
+    "WP"
+   ]
   },
   {
    "id": 103,
@@ -3892,7 +4560,14 @@
    "abilities": "on hit: AllOrNothing: Immobilize (19%); range 2 (reach 2 (hits 2 tiles in line)); Throw-able, Doublehand-able; parry 10; Jump uses its WP",
    "feature_score": 1.0,
    "effective_hp": null,
-   "description": "A hefty spear fitted with a head shaped like an obelisk.\nOn hit: 19% Immobilize\nTier: Masterwork\nScaling: PA\nRange: 2"
+   "description": "A hefty spear fitted with a head shaped like an obelisk.\nOn hit: 19% Immobilize\nTier: Masterwork\nScaling: PA\nRange: 2",
+   "keywords": [
+    "Doublehand-able",
+    "Immobilize",
+    "Jump",
+    "Throw-able",
+    "WP"
+   ]
   },
   {
    "id": 104,
@@ -3930,7 +4605,14 @@
    "abilities": "boosts Holy; Holy element; range 2 (reach 2 (hits 2 tiles in line)); Throw-able, Doublehand-able; parry 10; Jump uses its WP",
    "feature_score": 1.0,
    "effective_hp": null,
-   "description": "This sacred weapon shines with a pure and brilliant light.\nElement: Holy\nBoosts: Holy\nTier: Masterwork\nScaling: PA\nRange: 2"
+   "description": "This sacred weapon shines with a pure and brilliant light.\nElement: Holy\nBoosts: Holy\nTier: Masterwork\nScaling: PA\nRange: 2",
+   "keywords": [
+    "Doublehand-able",
+    "Holy",
+    "Jump",
+    "Throw-able",
+    "WP"
+   ]
   },
   {
    "id": 105,
@@ -3966,7 +4648,13 @@
    "abilities": "range 2 (reach 2 (hits 2 tiles in line)); Throw-able, Doublehand-able; parry 10; Jump uses its WP",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A spear made from a mysterious material that some say is the whisker of a dragon.\nTier: Masterwork\nScaling: PA\nRange: 2"
+   "description": "A spear made from a mysterious material that some say is the whisker of a dragon.\nTier: Masterwork\nScaling: PA\nRange: 2",
+   "keywords": [
+    "Doublehand-able",
+    "Jump",
+    "Throw-able",
+    "WP"
+   ]
   },
   {
    "id": 106,
@@ -4002,7 +4690,13 @@
    "abilities": "range 2 (reach 2 (hits 2 tiles in line)); Throw-able, Doublehand-able; parry 10; Jump uses its WP",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A spear of unmatched attacking power.\nTier: Masterwork\nScaling: PA\nRange: 2"
+   "description": "A spear of unmatched attacking power.\nTier: Masterwork\nScaling: PA\nRange: 2",
+   "keywords": [
+    "Doublehand-able",
+    "Jump",
+    "Throw-able",
+    "WP"
+   ]
   },
   {
    "id": 107,
@@ -4038,7 +4732,12 @@
    "abilities": "range 2 (reach 2 (hits 2 tiles in line)); Throw-able, Doublehand-able; parry 20; XA = MA",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A pole carved from the wood of a cypress.\nTier: Masterwork\nScaling: MA\nRange: 2"
+   "description": "A pole carved from the wood of a cypress.\nTier: Masterwork\nScaling: MA\nRange: 2",
+   "keywords": [
+    "Doublehand-able",
+    "MA",
+    "Throw-able"
+   ]
   },
   {
    "id": 108,
@@ -4074,7 +4773,12 @@
    "abilities": "on hit: casts Intimidate (19%, wielder's MA); range 2 (reach 2 (hits 2 tiles in line)); Throw-able, Doublehand-able; parry 20; XA = MA",
    "feature_score": 1.5,
    "effective_hp": null,
-   "description": "A thin and lithe bamboo pole that bends when swung.\nOn hit: 19% casts Intimidate\nTier: Masterwork\nScaling: MA\nRange: 2"
+   "description": "A thin and lithe bamboo pole that bends when swung.\nOn hit: 19% casts Intimidate\nTier: Masterwork\nScaling: MA\nRange: 2",
+   "keywords": [
+    "Doublehand-able",
+    "MA",
+    "Throw-able"
+   ]
   },
   {
    "id": 109,
@@ -4110,7 +4814,13 @@
    "abilities": "on hit: AllOrNothing: Oil (19%); range 2 (reach 2 (hits 2 tiles in line)); Throw-able, Doublehand-able; parry 20; XA = MA",
    "feature_score": 0.8,
    "effective_hp": null,
-   "description": "A pole crafted from wood that exudes a musky scent.\nOn hit: 19% Oil\nTier: Masterwork\nScaling: MA\nRange: 2"
+   "description": "A pole crafted from wood that exudes a musky scent.\nOn hit: 19% Oil\nTier: Masterwork\nScaling: MA\nRange: 2",
+   "keywords": [
+    "Doublehand-able",
+    "MA",
+    "Oil",
+    "Throw-able"
+   ]
   },
   {
    "id": 110,
@@ -4146,7 +4856,13 @@
    "abilities": "Wind element; on hit: casts Wind Slash (19%, wielder's MA); range 2 (reach 2 (hits 2 tiles in line)); Throw-able, Doublehand-able; parry 20; XA = MA",
    "feature_score": 2.0,
    "effective_hp": null,
-   "description": "When folded up, this enormous fan with its iron ribs doubles as a fighting pole.\nOn hit: 19% casts Wind Slash\nElement: Wind\nTier: Masterwork\nScaling: MA\nRange: 2"
+   "description": "When folded up, this enormous fan with its iron ribs doubles as a fighting pole.\nOn hit: 19% casts Wind Slash\nElement: Wind\nTier: Masterwork\nScaling: MA\nRange: 2",
+   "keywords": [
+    "Doublehand-able",
+    "MA",
+    "Throw-able",
+    "Wind"
+   ]
   },
   {
    "id": 111,
@@ -4182,7 +4898,12 @@
    "abilities": "range 3 (reach 2 (hits 2 tiles in line)); Throw-able, Doublehand-able; parry 20; XA = MA",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "This unique pole can extend to strike at further range.\nTier: Masterwork\nScaling: MA\nRange: 3"
+   "description": "This unique pole can extend to strike at further range.\nTier: Masterwork\nScaling: MA\nRange: 3",
+   "keywords": [
+    "Doublehand-able",
+    "MA",
+    "Throw-able"
+   ]
   },
   {
    "id": 112,
@@ -4220,7 +4941,13 @@
    "abilities": "always Atheist; on hit: AllOrNothing: Atheist (19%); range 2 (reach 2 (hits 2 tiles in line)); Throw-able, Doublehand-able; parry 20; XA = MA",
    "feature_score": -0.5,
    "effective_hp": null,
-   "description": "One strike from this Ivory battle pole can cause the target to lose their faith.\nOn hit: 19% Atheist\nGrants: Atheist\nTier: Masterwork\nScaling: MA\nRange: 2"
+   "description": "One strike from this Ivory battle pole can cause the target to lose their faith.\nOn hit: 19% Atheist\nGrants: Atheist\nTier: Masterwork\nScaling: MA\nRange: 2",
+   "keywords": [
+    "Atheist",
+    "Doublehand-able",
+    "MA",
+    "Throw-able"
+   ]
   },
   {
    "id": 113,
@@ -4256,7 +4983,21 @@
    "abilities": "on hit: Cancel: Disable, Immobilize, Stop, Slow, Poison, Toad, Oil, Silence, Blind (19%); range 2 (reach 2 (hits 2 tiles in line)); Throw-able, Doublehand-able; parry 20; XA = MA",
    "feature_score": 0.5,
    "effective_hp": null,
-   "description": "A shaft of boxwood carved into an octagonal shape.\nOn hit: 19% removes Disable, Immobilize, Stop, Slow, Poison, Toad, Oil, Silence, Blind\nTier: Masterwork\nScaling: MA\nRange: 2"
+   "description": "A shaft of boxwood carved into an octagonal shape.\nOn hit: 19% removes Disable, Immobilize, Stop, Slow, Poison, Toad, Oil, Silence, Blind\nTier: Masterwork\nScaling: MA\nRange: 2",
+   "keywords": [
+    "Blind",
+    "Disable",
+    "Doublehand-able",
+    "Immobilize",
+    "MA",
+    "Oil",
+    "Poison",
+    "Silence",
+    "Slow",
+    "Stop",
+    "Throw-able",
+    "Toad"
+   ]
   },
   {
    "id": 114,
@@ -4292,7 +5033,12 @@
    "abilities": "range 2 (reach 2 (hits 2 tiles in line)); Throw-able, Doublehand-able; parry 20; XA = MA",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A pole made from an unidentified material that some say is a whale's whisker.\nTier: Masterwork\nScaling: MA\nRange: 2"
+   "description": "A pole made from an unidentified material that some say is a whale's whisker.\nTier: Masterwork\nScaling: MA\nRange: 2",
+   "keywords": [
+    "Doublehand-able",
+    "MA",
+    "Throw-able"
+   ]
   },
   {
    "id": 115,
@@ -4330,7 +5076,13 @@
    "abilities": "MA +1; Earth element; range 1 (melee); damage rolls 50-100% of PA (Regabond); women only",
    "feature_score": 1.5,
    "effective_hp": null,
-   "description": "An expensive designer handbag that raises its holder's mystical prowess.\nElement: Earth\nEquipped: MA +1\nTier: Masterwork\nScaling: PA (50-100%)"
+   "description": "An expensive designer handbag that raises its holder's mystical prowess.\nElement: Earth\nEquipped: MA +1\nTier: Masterwork\nScaling: PA (50-100%)",
+   "keywords": [
+    "Earth",
+    "MA",
+    "PA",
+    "women only"
+   ]
   },
   {
    "id": 116,
@@ -4366,7 +5118,12 @@
    "abilities": "Earth element; range 1 (melee); damage rolls 50-100% of PA (Regabond); women only",
    "feature_score": 0.5,
    "effective_hp": null,
-   "description": "A custom-made handbag designed for battle.\nElement: Earth\nTier: Masterwork\nScaling: PA (50-100%)"
+   "description": "A custom-made handbag designed for battle.\nElement: Earth\nTier: Masterwork\nScaling: PA (50-100%)",
+   "keywords": [
+    "Earth",
+    "PA",
+    "women only"
+   ]
   },
   {
    "id": 117,
@@ -4404,7 +5161,13 @@
    "abilities": "always Regen; Earth element; range 1 (melee); damage rolls 50-100% of PA (Regabond); women only",
    "feature_score": 3.0,
    "effective_hp": null,
-   "description": "A handbag of simple yet fashionable design.\nElement: Earth\nGrants: Regen\nTier: Masterwork\nScaling: PA (50-100%)"
+   "description": "A handbag of simple yet fashionable design.\nElement: Earth\nGrants: Regen\nTier: Masterwork\nScaling: PA (50-100%)",
+   "keywords": [
+    "Earth",
+    "PA",
+    "Regen",
+    "women only"
+   ]
   },
   {
    "id": 118,
@@ -4442,7 +5205,13 @@
    "abilities": "Speed +1; Earth element; range 1 (melee); damage rolls 50-100% of PA (Regabond); women only",
    "feature_score": 3.0,
    "effective_hp": null,
-   "description": "A handbag that puts a spring in its holder's step, but is produced in very limited quantities.\nElement: Earth\nEquipped: Speed +1\nTier: Masterwork\nScaling: PA (50-100%)"
+   "description": "A handbag that puts a spring in its holder's step, but is produced in very limited quantities.\nElement: Earth\nEquipped: Speed +1\nTier: Masterwork\nScaling: PA (50-100%)",
+   "keywords": [
+    "Earth",
+    "PA",
+    "Speed",
+    "women only"
+   ]
   },
   {
    "id": 119,
@@ -4478,7 +5247,12 @@
    "abilities": "on hit: AllOrNothing: Oil (19%); range 2 (reach 2 (hits 2 tiles in line)); parry 50; XA (PA+MA)/2",
    "feature_score": 0.8,
    "effective_hp": null,
-   "description": "A brilliantly colored cloth with luxuriant weight of hidden oils.\nOn hit: 19% Oil\nTier: Masterwork\nScaling: PA\nRange: 2"
+   "description": "A brilliantly colored cloth with luxuriant weight of hidden oils.\nOn hit: 19% Oil\nTier: Masterwork\nScaling: PA\nRange: 2",
+   "keywords": [
+    "MA",
+    "Oil",
+    "PA"
+   ]
   },
   {
    "id": 120,
@@ -4514,7 +5288,12 @@
    "abilities": "on hit: AllOrNothing: Charm (19%); range 2 (reach 2 (hits 2 tiles in line)); parry 50; XA (PA+MA)/2",
    "feature_score": 2.0,
    "effective_hp": null,
-   "description": "This warm and flexible woolen fabric is exquisitely soft to the touch.\nOn hit: 19% Charm\nTier: Masterwork\nScaling: PA\nRange: 2"
+   "description": "This warm and flexible woolen fabric is exquisitely soft to the touch.\nOn hit: 19% Charm\nTier: Masterwork\nScaling: PA\nRange: 2",
+   "keywords": [
+    "Charm",
+    "MA",
+    "PA"
+   ]
   },
   {
    "id": 121,
@@ -4550,7 +5329,11 @@
    "abilities": "range 2 (reach 2 (hits 2 tiles in line)); parry 50; XA (PA+MA)/2",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A special weaving process gives this silk the perfect balance of elegance and durability.\nTier: Masterwork\nScaling: PA\nRange: 2"
+   "description": "A special weaving process gives this silk the perfect balance of elegance and durability.\nTier: Masterwork\nScaling: PA\nRange: 2",
+   "keywords": [
+    "MA",
+    "PA"
+   ]
   },
   {
    "id": 122,
@@ -4586,7 +5369,11 @@
    "abilities": "range 0 (ranged, straight line); Throw-able; Throw ammo (Sp x WP)",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "Throwing weapon. A weapon originating from the distant east. It spins in the air before hitting its target.\nAttack Power: 4\nScaling: Speed"
+   "description": "Throwing weapon. A weapon originating from the distant east. It spins in the air before hitting its target.\nAttack Power: 4\nScaling: Speed",
+   "keywords": [
+    "Throw-able",
+    "WP"
+   ]
   },
   {
    "id": 123,
@@ -4622,7 +5409,11 @@
    "abilities": "range 0 (ranged, straight line); Throw-able; Throw ammo (Sp x WP)",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "Throwing weapon. A pinwheel-shaped throwing star that spins at great speed.\nAttack Power: 7\nScaling: Speed"
+   "description": "Throwing weapon. A pinwheel-shaped throwing star that spins at great speed.\nAttack Power: 7\nScaling: Speed",
+   "keywords": [
+    "Throw-able",
+    "WP"
+   ]
   },
   {
    "id": 124,
@@ -4658,7 +5449,12 @@
    "abilities": "Dark element; range 0 (ranged, straight line); Throw-able; Throw ammo (Sp x WP)",
    "feature_score": 0.5,
    "effective_hp": null,
-   "description": "Throwing weapon. A cross-shaped throwing star with hooked points for inflicting maximum damage.\nElement: Dark\nScaling: Speed"
+   "description": "Throwing weapon. A cross-shaped throwing star with hooked points for inflicting maximum damage.\nElement: Dark\nScaling: Speed",
+   "keywords": [
+    "Dark",
+    "Throw-able",
+    "WP"
+   ]
   },
   {
    "id": 125,
@@ -4694,7 +5490,12 @@
    "abilities": "Fire element; range 0 (ranged, straight line); Throw-able; Throw ammo (Sp x WP)",
    "feature_score": 0.5,
    "effective_hp": null,
-   "description": "Throwing weapon. An explosive sphere that showers its target with flame.\nElement: Fire\nScaling: Speed"
+   "description": "Throwing weapon. An explosive sphere that showers its target with flame.\nElement: Fire\nScaling: Speed",
+   "keywords": [
+    "Fire",
+    "Throw-able",
+    "WP"
+   ]
   },
   {
    "id": 126,
@@ -4730,7 +5531,12 @@
    "abilities": "Water element; range 0 (ranged, straight line); Throw-able; Throw ammo (Sp x WP)",
    "feature_score": 0.5,
    "effective_hp": null,
-   "description": "Throwing weapon. An explosive sphere that drenches its target with water.\nElement: Water\nScaling: Speed"
+   "description": "Throwing weapon. An explosive sphere that drenches its target with water.\nElement: Water\nScaling: Speed",
+   "keywords": [
+    "Throw-able",
+    "WP",
+    "Water"
+   ]
   },
   {
    "id": 127,
@@ -4766,7 +5572,12 @@
    "abilities": "Lightning element; range 0 (ranged, straight line); Throw-able; Throw ammo (Sp x WP)",
    "feature_score": 0.5,
    "effective_hp": null,
-   "description": "Throwing weapon. An explosive sphere that electrifies its target with lightning.\nElement: Lightning\nScaling: Speed"
+   "description": "Throwing weapon. An explosive sphere that electrifies its target with lightning.\nElement: Lightning\nScaling: Speed",
+   "keywords": [
+    "Lightning",
+    "Throw-able",
+    "WP"
+   ]
   },
   {
    "id": 128,
@@ -4810,7 +5621,8 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "A shield made from inexpensive materials.\nTier: Common"
+   "description": "A shield made from inexpensive materials.\nTier: Common",
+   "keywords": []
   },
   {
    "id": 129,
@@ -4854,7 +5666,8 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "A small shield designed for ease of use when engaging foes at close-quarters.\nTier: Common"
+   "description": "A small shield designed for ease of use when engaging foes at close-quarters.\nTier: Common",
+   "keywords": []
   },
   {
    "id": 130,
@@ -4898,7 +5711,8 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "A shield of beaten bronze. Can easily parry incoming attacks.\nTier: Common"
+   "description": "A shield of beaten bronze. Can easily parry incoming attacks.\nTier: Common",
+   "keywords": []
   },
   {
    "id": 131,
@@ -4942,7 +5756,8 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "A sturdy shield inlaid with a complex ornamental design.\nTier: Masterwork"
+   "description": "A sturdy shield inlaid with a complex ornamental design.\nTier: Masterwork",
+   "keywords": []
   },
   {
    "id": 132,
@@ -4988,7 +5803,10 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "A shield constructed of the featherlight metal known as mythril.\nImmune: Silence\nTier: Masterwork"
+   "description": "A shield constructed of the featherlight metal known as mythril.\nImmune: Silence\nTier: Masterwork",
+   "keywords": [
+    "Silence"
+   ]
   },
   {
    "id": 133,
@@ -5034,7 +5852,10 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "A heavy shield adorned with gold ornamentation, said to ward off the powers of darkness.\nHalves: Dark\nTier: Masterwork"
+   "description": "A heavy shield adorned with gold ornamentation, said to ward off the powers of darkness.\nHalves: Dark\nTier: Masterwork",
+   "keywords": [
+    "Dark"
+   ]
   },
   {
    "id": 134,
@@ -5081,7 +5902,12 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "Decorated with azure jewels, this shield provides excellent protection against Ice magicks.\nAbsorbs: Ice\nWeak: Lightning, Earth\nTier: Masterwork"
+   "description": "Decorated with azure jewels, this shield provides excellent protection against Ice magicks.\nAbsorbs: Ice\nWeak: Lightning, Earth\nTier: Masterwork",
+   "keywords": [
+    "Earth",
+    "Ice",
+    "Lightning"
+   ]
   },
   {
    "id": 135,
@@ -5128,7 +5954,12 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "Decorated with crimson jewels, this shield provides excellent protection against Fire magicks.\nAbsorbs: Fire\nWeak: Ice, Water\nTier: Masterwork"
+   "description": "Decorated with crimson jewels, this shield provides excellent protection against Fire magicks.\nAbsorbs: Fire\nWeak: Ice, Water\nTier: Masterwork",
+   "keywords": [
+    "Fire",
+    "Ice",
+    "Water"
+   ]
   },
   {
    "id": 136,
@@ -5174,7 +6005,10 @@
     "back": "x1.00",
     "mag": "x1.50"
    },
-   "description": "A shield resembling the breastplate worn by a god. Enhances the wearer's arcane resistance.\nGrants: Shell\nTier: Masterwork"
+   "description": "A shield resembling the breastplate worn by a god. Enhances the wearer's arcane resistance.\nGrants: Shell\nTier: Masterwork",
+   "keywords": [
+    "Shell"
+   ]
   },
   {
    "id": 137,
@@ -5220,7 +6054,10 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "A shield made from an extremely hard mineral that provides excellent protection against physical attacks.\nHalves: Earth\nTier: Masterwork"
+   "description": "A shield made from an extremely hard mineral that provides excellent protection against physical attacks.\nHalves: Earth\nTier: Masterwork",
+   "keywords": [
+    "Earth"
+   ]
   },
   {
    "id": 138,
@@ -5264,7 +6101,8 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "A shield forged from a lustrous white alloy of platinum and mythril.\nTier: Masterwork"
+   "description": "A shield forged from a lustrous white alloy of platinum and mythril.\nTier: Masterwork",
+   "keywords": []
   },
   {
    "id": 139,
@@ -5308,7 +6146,8 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "A reinforced shield inlaid with crystalline jewels.\nTier: Masterwork"
+   "description": "A reinforced shield inlaid with crystalline jewels.\nTier: Masterwork",
+   "keywords": []
   },
   {
    "id": 140,
@@ -5352,7 +6191,8 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "An unusually shaped, pitch-black shield forged from iron using the techniques of a distant land.\nTier: Masterwork"
+   "description": "An unusually shaped, pitch-black shield forged from iron using the techniques of a distant land.\nTier: Masterwork",
+   "keywords": []
   },
   {
    "id": 141,
@@ -5398,7 +6238,12 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "A shield named after a title used by emperors of eld. Increases the power of certain elemental magicks.\nBoosts: Fire, Ice, Lightning\nTier: Legendary"
+   "description": "A shield named after a title used by emperors of eld. Increases the power of certain elemental magicks.\nBoosts: Fire, Ice, Lightning\nTier: Legendary",
+   "keywords": [
+    "Fire",
+    "Ice",
+    "Lightning"
+   ]
   },
   {
    "id": 142,
@@ -5444,7 +6289,12 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "A shield that has been ostentatiously colored using special dyes and pigments. Resistant to certain elemental magicks.\nHalves: Fire, Ice, Lightning\nTier: Legendary"
+   "description": "A shield that has been ostentatiously colored using special dyes and pigments. Resistant to certain elemental magicks.\nHalves: Fire, Ice, Lightning\nTier: Legendary",
+   "keywords": [
+    "Fire",
+    "Ice",
+    "Lightning"
+   ]
   },
   {
    "id": 143,
@@ -5488,7 +6338,8 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "A shield with unrivaled blocking capabilities.\nTier: Common"
+   "description": "A shield with unrivaled blocking capabilities.\nTier: Common",
+   "keywords": []
   },
   {
    "id": 144,
@@ -5529,7 +6380,8 @@
     "back": 41,
     "mag": 41
    },
-   "description": "A pliant helm formed from several layers of leather.\nTier: Common"
+   "description": "A pliant helm formed from several layers of leather.\nTier: Common",
+   "keywords": []
   },
   {
    "id": 145,
@@ -5570,7 +6422,8 @@
     "back": 60,
     "mag": 60
    },
-   "description": "An ordinary bronze helm.\nTier: Common"
+   "description": "An ordinary bronze helm.\nTier: Common",
+   "keywords": []
   },
   {
    "id": 146,
@@ -5611,7 +6464,8 @@
     "back": 76,
     "mag": 76
    },
-   "description": "A sturdy iron helm.\nTier: Common"
+   "description": "A sturdy iron helm.\nTier: Common",
+   "keywords": []
   },
   {
    "id": 147,
@@ -5652,7 +6506,8 @@
     "back": 103,
     "mag": 103
    },
-   "description": "A helm that covers the entire head, save an opening for the eyes and mouth.\nTier: Masterwork"
+   "description": "A helm that covers the entire head, save an opening for the eyes and mouth.\nTier: Masterwork",
+   "keywords": []
   },
   {
    "id": 148,
@@ -5693,7 +6548,8 @@
     "back": 111,
     "mag": 111
    },
-   "description": "Sturdy yet lightweight, this helm is made from the valuable metal known as mythril.\nTier: Masterwork"
+   "description": "Sturdy yet lightweight, this helm is made from the valuable metal known as mythril.\nTier: Masterwork",
+   "keywords": []
   },
   {
    "id": 149,
@@ -5736,7 +6592,10 @@
     "back": 128,
     "mag": 128
    },
-   "description": "A weighty helm adorned with gold ornamentation.\nImmune: Doom\nTier: Masterwork"
+   "description": "A weighty helm adorned with gold ornamentation.\nImmune: Doom\nTier: Masterwork",
+   "keywords": [
+    "Doom"
+   ]
   },
   {
    "id": 150,
@@ -5779,7 +6638,10 @@
     "back": 144,
     "mag": 144
    },
-   "description": "Provides complete protection for head and neck, with an additional faceguard.\nImmune: Blind\nTier: Masterwork"
+   "description": "Provides complete protection for head and neck, with an additional faceguard.\nImmune: Blind\nTier: Masterwork",
+   "keywords": [
+    "Blind"
+   ]
   },
   {
    "id": 151,
@@ -5822,7 +6684,10 @@
     "back": 160,
     "mag": 160
    },
-   "description": "A helmet adorned with magickal jewels of extraordinary hardness.\nImmune: Confuse\nTier: Masterwork"
+   "description": "A helmet adorned with magickal jewels of extraordinary hardness.\nImmune: Confuse\nTier: Masterwork",
+   "keywords": [
+    "Confuse"
+   ]
   },
   {
    "id": 152,
@@ -5863,7 +6728,8 @@
     "back": 193,
     "mag": 193
    },
-   "description": "A brilliant helm forged from a lustrous white alloy of platinum and mythril.\nTier: Masterwork"
+   "description": "A brilliant helm forged from a lustrous white alloy of platinum and mythril.\nTier: Masterwork",
+   "keywords": []
   },
   {
    "id": 153,
@@ -5906,7 +6772,10 @@
     "back": 193,
     "mag": 193
    },
-   "description": "Decorated with jewels and extremely lightweight, though the ears are left exposed.\nEquipped: PA +1\nTier: Masterwork"
+   "description": "Decorated with jewels and extremely lightweight, though the ears are left exposed.\nEquipped: PA +1\nTier: Masterwork",
+   "keywords": [
+    "PA"
+   ]
   },
   {
    "id": 154,
@@ -5949,7 +6818,10 @@
     "back": 231,
     "mag": 231
    },
-   "description": "A reinforced helm inlaid with crystalline jewels.\nImmune: Stone\nTier: Masterwork"
+   "description": "A reinforced helm inlaid with crystalline jewels.\nImmune: Stone\nTier: Masterwork",
+   "keywords": [
+    "Stone"
+   ]
   },
   {
    "id": 155,
@@ -5990,7 +6862,8 @@
     "back": 242,
     "mag": 242
    },
-   "description": "An unusually shaped, vermilion helm forged from iron using the techniques of a distant land.\nTier: Masterwork"
+   "description": "An unusually shaped, vermilion helm forged from iron using the techniques of a distant land.\nTier: Masterwork",
+   "keywords": []
   },
   {
    "id": 156,
@@ -6033,7 +6906,11 @@
     "back": 267,
     "mag": 267
    },
-   "description": "This warrior's helm offers an excellent field of vision, and may protect the wearer from misfortune.\nImmune: Blind, Sleep\nTier: Legendary"
+   "description": "This warrior's helm offers an excellent field of vision, and may protect the wearer from misfortune.\nImmune: Blind, Sleep\nTier: Legendary",
+   "keywords": [
+    "Blind",
+    "Sleep"
+   ]
   },
   {
    "id": 157,
@@ -6074,7 +6951,8 @@
     "back": 32,
     "mag": 32
    },
-   "description": "A hat crafted from tanned leather.\nTier: Common"
+   "description": "A hat crafted from tanned leather.\nTier: Common",
+   "keywords": []
   },
   {
    "id": 158,
@@ -6117,7 +6995,10 @@
     "back": 46,
     "mag": 46
    },
-   "description": "A sturdy hat adorned with a fluffy white feather.\nImmune: Charm\nTier: Common"
+   "description": "A sturdy hat adorned with a fluffy white feather.\nImmune: Charm\nTier: Common",
+   "keywords": [
+    "Charm"
+   ]
   },
   {
    "id": 159,
@@ -6160,7 +7041,10 @@
     "back": 57,
     "mag": 57
    },
-   "description": "A hat made from cloth dyed a deep red.\nImmune: Vampire\nTier: Common"
+   "description": "A hat made from cloth dyed a deep red.\nImmune: Vampire\nTier: Common",
+   "keywords": [
+    "Vampire"
+   ]
   },
   {
    "id": 160,
@@ -6203,7 +7087,10 @@
     "back": 78,
     "mag": 78
    },
-   "description": "A leather covering that protects the wearer's head and ears. Designed with fighters in mind.\nEquipped: PA +1\nTier: Masterwork"
+   "description": "A leather covering that protects the wearer's head and ears. Designed with fighters in mind.\nEquipped: PA +1\nTier: Masterwork",
+   "keywords": [
+    "PA"
+   ]
   },
   {
    "id": 161,
@@ -6246,7 +7133,10 @@
     "back": 85,
     "mag": 85
    },
-   "description": "A hat adorned with an arcane symbol that boosts the wearer's arcane prowess.\nEquipped: MA +1\nTier: Masterwork"
+   "description": "A hat adorned with an arcane symbol that boosts the wearer's arcane prowess.\nEquipped: MA +1\nTier: Masterwork",
+   "keywords": [
+    "MA"
+   ]
   },
   {
    "id": 162,
@@ -6289,7 +7179,10 @@
     "back": 97,
     "mag": 97
    },
-   "description": "A beret for those with little time to waste. Ideal for special missions.\nEquipped: Speed +1\nTier: Masterwork"
+   "description": "A beret for those with little time to waste. Ideal for special missions.\nEquipped: Speed +1\nTier: Masterwork",
+   "keywords": [
+    "Speed"
+   ]
   },
   {
    "id": 163,
@@ -6332,7 +7225,10 @@
     "back": 115,
     "mag": 115
    },
-   "description": "Headgear made from a twisted towel that strengthens one's resolve and increases might.\nEquipped: PA +1\nTier: Masterwork"
+   "description": "Headgear made from a twisted towel that strengthens one's resolve and increases might.\nEquipped: PA +1\nTier: Masterwork",
+   "keywords": [
+    "PA"
+   ]
   },
   {
    "id": 164,
@@ -6375,7 +7271,10 @@
     "back": 122,
     "mag": 122
    },
-   "description": "A hat employed by the clergy in religious ceremonies. Possesses mystical properties.\nEquipped: MA +2\nTier: Masterwork"
+   "description": "A hat employed by the clergy in religious ceremonies. Possesses mystical properties.\nEquipped: MA +2\nTier: Masterwork",
+   "keywords": [
+    "MA"
+   ]
   },
   {
    "id": 165,
@@ -6418,7 +7317,10 @@
     "back": 139,
     "mag": 139
    },
-   "description": "Headwear made from cloth dyed pitch-black.\nImmune: Doom\nTier: Masterwork"
+   "description": "Headwear made from cloth dyed pitch-black.\nImmune: Doom\nTier: Masterwork",
+   "keywords": [
+    "Doom"
+   ]
   },
   {
    "id": 166,
@@ -6461,7 +7363,10 @@
     "back": 145,
     "mag": 145
    },
-   "description": "A hairpin beautifully decorated with gold inlay.\nImmune: Silence\nTier: Masterwork"
+   "description": "A hairpin beautifully decorated with gold inlay.\nImmune: Silence\nTier: Masterwork",
+   "keywords": [
+    "Silence"
+   ]
   },
   {
    "id": 167,
@@ -6504,7 +7409,10 @@
     "back": 173,
     "mag": 173
    },
-   "description": "The crystals decorating this hat increase the wearer's agility.\nEquipped: Speed +1\nTier: Masterwork"
+   "description": "The crystals decorating this hat increase the wearer's agility.\nEquipped: Speed +1\nTier: Masterwork",
+   "keywords": [
+    "Speed"
+   ]
   },
   {
    "id": 168,
@@ -6551,7 +7459,12 @@
     "back": 202,
     "mag": 182
    },
-   "description": "A hat that increases agility and stimulates the feet.\nEquipped: Speed +1, Evasion +10%\nImmune: Disable, Immobilize\nTier: Masterwork"
+   "description": "A hat that increases agility and stimulates the feet.\nEquipped: Speed +1, Evasion +10%\nImmune: Disable, Immobilize\nTier: Masterwork",
+   "keywords": [
+    "Disable",
+    "Immobilize",
+    "Speed"
+   ]
   },
   {
    "id": 169,
@@ -6594,7 +7507,19 @@
     "back": 152,
     "mag": 152
    },
-   "description": "A finely crafted hair accessory.\nImmune: most status ailments\nTier: Masterwork"
+   "description": "A finely crafted hair accessory.\nImmune: most status ailments\nTier: Masterwork",
+   "keywords": [
+    "Blind",
+    "Disable",
+    "Doom",
+    "Immobilize",
+    "Poison",
+    "Silence",
+    "Slow",
+    "Toad",
+    "Undead",
+    "women only"
+   ]
   },
   {
    "id": 170,
@@ -6637,7 +7562,19 @@
     "back": 152,
     "mag": 152
    },
-   "description": "A hairpin adorned with a crimson gem.\nImmune: most status ailments\nTier: Masterwork"
+   "description": "A hairpin adorned with a crimson gem.\nImmune: most status ailments\nTier: Masterwork",
+   "keywords": [
+    "Berserk",
+    "Charm",
+    "Confuse",
+    "KO",
+    "Sleep",
+    "Stone",
+    "Stop",
+    "Traitor",
+    "Vampire",
+    "women only"
+   ]
   },
   {
    "id": 171,
@@ -6680,7 +7617,28 @@
     "back": 152,
     "mag": 152
    },
-   "description": "A hair accessory made from cloth imbued with mystical energies.\nImmune: most status ailments\nTier: Masterwork"
+   "description": "A hair accessory made from cloth imbued with mystical energies.\nImmune: most status ailments\nTier: Masterwork",
+   "keywords": [
+    "Berserk",
+    "Blind",
+    "Charm",
+    "Confuse",
+    "Disable",
+    "Doom",
+    "Immobilize",
+    "KO",
+    "Poison",
+    "Silence",
+    "Sleep",
+    "Slow",
+    "Stone",
+    "Stop",
+    "Toad",
+    "Traitor",
+    "Undead",
+    "Vampire",
+    "women only"
+   ]
   },
   {
    "id": 172,
@@ -6721,7 +7679,8 @@
     "back": 49,
     "mag": 49
    },
-   "description": "Armor made from layers of tanned leather.\nTier: Common"
+   "description": "Armor made from layers of tanned leather.\nTier: Common",
+   "keywords": []
   },
   {
    "id": 173,
@@ -6762,7 +7721,8 @@
     "back": 76,
     "mag": 76
    },
-   "description": "A bronze breastplate affixed to a woven tunic.\nTier: Common"
+   "description": "A bronze breastplate affixed to a woven tunic.\nTier: Common",
+   "keywords": []
   },
   {
    "id": 174,
@@ -6803,7 +7763,8 @@
     "back": 100,
     "mag": 100
    },
-   "description": "Simple armor fashioned from bronze.\nTier: Common"
+   "description": "Simple armor fashioned from bronze.\nTier: Common",
+   "keywords": []
   },
   {
    "id": 175,
@@ -6844,7 +7805,8 @@
     "back": 127,
     "mag": 127
    },
-   "description": "Armor fashioned from countless interlocking metal rings.\nTier: Common"
+   "description": "Armor fashioned from countless interlocking metal rings.\nTier: Common",
+   "keywords": []
   },
   {
    "id": 176,
@@ -6885,7 +7847,8 @@
     "back": 151,
     "mag": 151
    },
-   "description": "Armor made from the valuable metal known as mythril. Surprisingly light and sturdy.\nTier: Masterwork"
+   "description": "Armor made from the valuable metal known as mythril. Surprisingly light and sturdy.\nTier: Masterwork",
+   "keywords": []
   },
   {
    "id": 177,
@@ -6926,7 +7889,8 @@
     "back": 175,
     "mag": 175
    },
-   "description": "Mythril armor with a special design that increases its protective capabilities.\nTier: Masterwork"
+   "description": "Mythril armor with a special design that increases its protective capabilities.\nTier: Masterwork",
+   "keywords": []
   },
   {
    "id": 178,
@@ -6969,7 +7933,10 @@
     "back": 200,
     "mag": 200
    },
-   "description": "Heavy plate armor that has been adorned with gold decoration.\nBoosts: Holy\nTier: Masterwork"
+   "description": "Heavy plate armor that has been adorned with gold decoration.\nBoosts: Holy\nTier: Masterwork",
+   "keywords": [
+    "Holy"
+   ]
   },
   {
    "id": 179,
@@ -7012,7 +7979,10 @@
     "back": 300,
     "mag": 240
    },
-   "description": "Armor that has been studded with incredibly hard gemstones.\nGrants: Protect (battle start)\nTier: Masterwork"
+   "description": "Armor that has been studded with incredibly hard gemstones.\nGrants: Protect (battle start)\nTier: Masterwork",
+   "keywords": [
+    "Protect"
+   ]
   },
   {
    "id": 180,
@@ -7055,7 +8025,10 @@
     "back": 273,
     "mag": 410
    },
-   "description": "Brilliantly shining armor made of a lustrous white alloy of platinum and mythril.\nGrants: Shell\nTier: Masterwork"
+   "description": "Brilliantly shining armor made of a lustrous white alloy of platinum and mythril.\nGrants: Shell\nTier: Masterwork",
+   "keywords": [
+    "Shell"
+   ]
   },
   {
    "id": 181,
@@ -7098,7 +8071,10 @@
     "back": 300,
     "mag": 300
    },
-   "description": "Thick mythril armor designed to withstand the heaviest of blows.\nImmune: Immobilize\nTier: Masterwork"
+   "description": "Thick mythril armor designed to withstand the heaviest of blows.\nImmune: Immobilize\nTier: Masterwork",
+   "keywords": [
+    "Immobilize"
+   ]
   },
   {
    "id": 182,
@@ -7141,7 +8117,10 @@
     "back": 327,
     "mag": 409
    },
-   "description": "Reinforced armor inlaid with crystalline jewels.\nGrants: Shell (battle start)\nTier: Masterwork"
+   "description": "Reinforced armor inlaid with crystalline jewels.\nGrants: Shell (battle start)\nTier: Masterwork",
+   "keywords": [
+    "Shell"
+   ]
   },
   {
    "id": 183,
@@ -7182,7 +8161,8 @@
     "back": 362,
     "mag": 362
    },
-   "description": "Crimson enameled armor made using the techniques of a distant land. Provides complete protection for torso and hips.\nTier: Masterwork"
+   "description": "Crimson enameled armor made using the techniques of a distant land. Provides complete protection for torso and hips.\nTier: Masterwork",
+   "keywords": []
   },
   {
    "id": 184,
@@ -7225,7 +8205,10 @@
     "back": 327,
     "mag": 327
    },
-   "description": "Specially crafted armor with the power to reflect magicks cast on its wearer.\nGrants: Reflect\nTier: Masterwork"
+   "description": "Specially crafted armor with the power to reflect magicks cast on its wearer.\nGrants: Reflect\nTier: Masterwork",
+   "keywords": [
+    "Reflect"
+   ]
   },
   {
    "id": 185,
@@ -7266,7 +8249,8 @@
     "back": 387,
     "mag": 387
    },
-   "description": "Top-grade armor made using the finest materials and advanced techniques for unmatched strength.\nTier: Legendary"
+   "description": "Top-grade armor made using the finest materials and advanced techniques for unmatched strength.\nTier: Legendary",
+   "keywords": []
   },
   {
    "id": 186,
@@ -7310,7 +8294,8 @@
     "back": 39,
     "mag": 37
    },
-   "description": "Regular attire that can also be worn in battle.\nEquipped: Evasion +5%\nTier: Common"
+   "description": "Regular attire that can also be worn in battle.\nEquipped: Evasion +5%\nTier: Common",
+   "keywords": []
   },
   {
    "id": 187,
@@ -7354,7 +8339,8 @@
     "back": 58,
     "mag": 55
    },
-   "description": "Leather attire made to be worn in battle.\nEquipped: Evasion +5%\nTier: Common"
+   "description": "Leather attire made to be worn in battle.\nEquipped: Evasion +5%\nTier: Common",
+   "keywords": []
   },
   {
    "id": 188,
@@ -7398,7 +8384,8 @@
     "back": 75,
     "mag": 71
    },
-   "description": "Thick and sturdy battle armor made from layered leather.\nEquipped: Evasion +5%\nTier: Common"
+   "description": "Thick and sturdy battle armor made from layered leather.\nEquipped: Evasion +5%\nTier: Common",
+   "keywords": []
   },
   {
    "id": 189,
@@ -7444,7 +8431,10 @@
     "back": 94,
     "mag": 89
    },
-   "description": "A shirt made of countless interlocking metal rings.\nEquipped: Evasion +5%\nImmune: Oil\nTier: Common"
+   "description": "A shirt made of countless interlocking metal rings.\nEquipped: Evasion +5%\nImmune: Oil\nTier: Common",
+   "keywords": [
+    "Oil"
+   ]
   },
   {
    "id": 190,
@@ -7490,7 +8480,10 @@
     "back": 115,
     "mag": 106
    },
-   "description": "A vest with many small mythril plates sewn into the chest area.\nEquipped: MA +1, Evasion +8%\nTier: Masterwork"
+   "description": "A vest with many small mythril plates sewn into the chest area.\nEquipped: MA +1, Evasion +8%\nTier: Masterwork",
+   "keywords": [
+    "MA"
+   ]
   },
   {
    "id": 191,
@@ -7536,7 +8529,10 @@
     "back": 132,
     "mag": 121
    },
-   "description": "A vest with plates of an incredibly hard metal sewn into it.\nEquipped: Evasion +8%\nImmune: Poison\nTier: Masterwork"
+   "description": "A vest with plates of an incredibly hard metal sewn into it.\nEquipped: Evasion +8%\nImmune: Poison\nTier: Masterwork",
+   "keywords": [
+    "Poison"
+   ]
   },
   {
    "id": 192,
@@ -7582,7 +8578,10 @@
     "back": 150,
     "mag": 138
    },
-   "description": "A hooded outfit often worn by mages.\nEquipped: MA +1, Evasion +8%\nTier: Masterwork"
+   "description": "A hooded outfit often worn by mages.\nEquipped: MA +1, Evasion +8%\nTier: Masterwork",
+   "keywords": [
+    "MA"
+   ]
   },
   {
    "id": 193,
@@ -7628,7 +8627,10 @@
     "back": 166,
     "mag": 153
    },
-   "description": "A cloth garment with plates of an alloy of platinum and mythril sewn in for reinforcement.\nEquipped: Evasion +8%\nImmune: Disable\nTier: Masterwork"
+   "description": "A cloth garment with plates of an alloy of platinum and mythril sewn in for reinforcement.\nEquipped: Evasion +8%\nImmune: Disable\nTier: Masterwork",
+   "keywords": [
+    "Disable"
+   ]
   },
   {
    "id": 194,
@@ -7674,7 +8676,10 @@
     "back": 197,
     "mag": 177
    },
-   "description": "A singlet woven in a distant land that is favored by martial arts practitioners.\nEquipped: PA +1, Evasion +10%\nTier: Masterwork"
+   "description": "A singlet woven in a distant land that is favored by martial arts practitioners.\nEquipped: PA +1, Evasion +10%\nTier: Masterwork",
+   "keywords": [
+    "PA"
+   ]
   },
   {
    "id": 195,
@@ -7720,7 +8725,10 @@
     "back": 214,
     "mag": 193
    },
-   "description": "Strength surges in those who don this garment. Drawstrings can be used to tuck the sleeves away.\nEquipped: PA +1, Evasion +10%\nTier: Masterwork"
+   "description": "Strength surges in those who don this garment. Drawstrings can be used to tuck the sleeves away.\nEquipped: PA +1, Evasion +10%\nTier: Masterwork",
+   "keywords": [
+    "PA"
+   ]
   },
   {
    "id": 196,
@@ -7767,7 +8775,10 @@
     "back": 247,
     "mag": 217
    },
-   "description": "Clothing woven from a brightly patterned material imbued with the power of the earth.\nEquipped: Evasion +12%\nAbsorbs: Earth\nBoosts: Earth\nTier: Masterwork"
+   "description": "Clothing woven from a brightly patterned material imbued with the power of the earth.\nEquipped: Evasion +12%\nAbsorbs: Earth\nBoosts: Earth\nTier: Masterwork",
+   "keywords": [
+    "Earth"
+   ]
   },
   {
    "id": 197,
@@ -7814,7 +8825,11 @@
     "back": 182,
     "mag": 155
    },
-   "description": "Lightweight clothing that allows the wearer to blend into their surroundings. Ideal for covert missions.\nEquipped: Speed +1, Evasion +15%\nGrants: Invisible (battle start)\nTier: Masterwork"
+   "description": "Lightweight clothing that allows the wearer to blend into their surroundings. Ideal for covert missions.\nEquipped: Speed +1, Evasion +15%\nGrants: Invisible (battle start)\nTier: Masterwork",
+   "keywords": [
+    "Invisible",
+    "Speed"
+   ]
   },
   {
    "id": 198,
@@ -7860,7 +8875,10 @@
     "back": 262,
     "mag": 231
    },
-   "description": "Pitch-black clothing that is immune to changes in the passage of time.\nEquipped: Evasion +12%\nImmune: Stop\nTier: Masterwork"
+   "description": "Pitch-black clothing that is immune to changes in the passage of time.\nEquipped: Evasion +12%\nImmune: Stop\nTier: Masterwork",
+   "keywords": [
+    "Stop"
+   ]
   },
   {
    "id": 199,
@@ -7906,7 +8924,10 @@
     "back": 299,
     "mag": 254
    },
-   "description": "Electrically insulated clothing made from a special resin that molds to the contours of the wearer's body.\nEquipped: Evasion +15%\nNullifies: Lightning\nTier: Masterwork"
+   "description": "Electrically insulated clothing made from a special resin that molds to the contours of the wearer's body.\nEquipped: Evasion +15%\nNullifies: Lightning\nTier: Masterwork",
+   "keywords": [
+    "Lightning"
+   ]
   },
   {
    "id": 200,
@@ -7952,7 +8973,10 @@
     "back": 46,
     "mag": 46
    },
-   "description": "A simple robe made from a single length of linen cloth.\nEquipped: MA +1, Magic evasion +5%\nTier: Common"
+   "description": "A simple robe made from a single length of linen cloth.\nEquipped: MA +1, Magic evasion +5%\nTier: Common",
+   "keywords": [
+    "MA"
+   ]
   },
   {
    "id": 201,
@@ -7998,7 +9022,10 @@
     "back": 62,
     "mag": 62
    },
-   "description": "A robe made from layers of fine silk cloth.\nEquipped: MA +1, Magic evasion +5%\nTier: Common"
+   "description": "A robe made from layers of fine silk cloth.\nEquipped: MA +1, Magic evasion +5%\nTier: Common",
+   "keywords": [
+    "MA"
+   ]
   },
   {
    "id": 202,
@@ -8044,7 +9071,10 @@
     "back": 87,
     "mag": 87
    },
-   "description": "A hooded robe that completely covers the wearer's body.\nEquipped: MA +2, Magic evasion +8%\nTier: Masterwork"
+   "description": "A hooded robe that completely covers the wearer's body.\nEquipped: MA +2, Magic evasion +8%\nTier: Masterwork",
+   "keywords": [
+    "MA"
+   ]
   },
   {
    "id": 203,
@@ -8090,7 +9120,10 @@
     "back": 113,
     "mag": 113
    },
-   "description": "A robe dyed with pigments extracted from shining green stones, and blessed with a sacred power.\nEquipped: Magic evasion +10%\nGrants: Invisible (battle start)\nTier: Masterwork"
+   "description": "A robe dyed with pigments extracted from shining green stones, and blessed with a sacred power.\nEquipped: Magic evasion +10%\nGrants: Invisible (battle start)\nTier: Masterwork",
+   "keywords": [
+    "Invisible"
+   ]
   },
   {
    "id": 204,
@@ -8137,7 +9170,13 @@
     "back": 126,
     "mag": 126
    },
-   "description": "Pure white vestments that provide some protection against elemental magicks.\nEquipped: MA +1, Magic evasion +10%\nHalves: Fire, Ice, Lightning\nTier: Masterwork"
+   "description": "Pure white vestments that provide some protection against elemental magicks.\nEquipped: MA +1, Magic evasion +10%\nHalves: Fire, Ice, Lightning\nTier: Masterwork",
+   "keywords": [
+    "Fire",
+    "Ice",
+    "Lightning",
+    "MA"
+   ]
   },
   {
    "id": 205,
@@ -8184,7 +9223,13 @@
     "back": 139,
     "mag": 139
    },
-   "description": "Pitch-black vestments that increase the strength of some elemental magicks.\nEquipped: MA +1, Magic evasion +10%\nBoosts: Fire, Ice, Lightning\nTier: Masterwork"
+   "description": "Pitch-black vestments that increase the strength of some elemental magicks.\nEquipped: MA +1, Magic evasion +10%\nBoosts: Fire, Ice, Lightning\nTier: Masterwork",
+   "keywords": [
+    "Fire",
+    "Ice",
+    "Lightning",
+    "MA"
+   ]
   },
   {
    "id": 206,
@@ -8230,7 +9275,10 @@
     "back": 163,
     "mag": 163
    },
-   "description": "The material in this robe has been woven from threads that glow faintly with magick.\nEquipped: MA +1, Magic evasion +12%\nTier: Masterwork"
+   "description": "The material in this robe has been woven from threads that glow faintly with magick.\nEquipped: MA +1, Magic evasion +12%\nTier: Masterwork",
+   "keywords": [
+    "MA"
+   ]
   },
   {
    "id": 207,
@@ -8278,7 +9326,13 @@
     "back": 273,
     "mag": 273
    },
-   "description": "A luxurious robe worn by high-ranking nobles. Enchanted with protective magick.\nEquipped: PA +2, MA +1, Magic evasion +15%\nGrants: Protect, Shell\nTier: Legendary"
+   "description": "A luxurious robe worn by high-ranking nobles. Enchanted with protective magick.\nEquipped: PA +2, MA +1, Magic evasion +15%\nGrants: Protect, Shell\nTier: Legendary",
+   "keywords": [
+    "MA",
+    "PA",
+    "Protect",
+    "Shell"
+   ]
   },
   {
    "id": 208,
@@ -8324,7 +9378,10 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "Battle-ready boots made from layers of leather for ease of movement.\nEquipped: Move +1\nTier: Common"
+   "description": "Battle-ready boots made from layers of leather for ease of movement.\nEquipped: Move +1\nTier: Common",
+   "keywords": [
+    "Move"
+   ]
   },
   {
    "id": 209,
@@ -8370,7 +9427,10 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "The spiked soles of these boots improve one's footing.\nEquipped: Jump +2\nTier: Masterwork"
+   "description": "The spiked soles of these boots improve one's footing.\nEquipped: Jump +2\nTier: Masterwork",
+   "keywords": [
+    "Jump"
+   ]
   },
   {
    "id": 210,
@@ -8417,7 +9477,11 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "Boots with a snug fit that greatly increases the wearer's mobility.\nEquipped: Move +1, Jump +1\nTier: Masterwork"
+   "description": "Boots with a snug fit that greatly increases the wearer's mobility.\nEquipped: Move +1, Jump +1\nTier: Masterwork",
+   "keywords": [
+    "Jump",
+    "Move"
+   ]
   },
   {
    "id": 211,
@@ -8464,7 +9528,11 @@
     "back": "x1.05",
     "mag": "x1.00"
    },
-   "description": "Electrically resistant boots that have been treated with a special resin.\nImmune: Immobilize\nNullifies: Lightning\nTier: Masterwork"
+   "description": "Electrically resistant boots that have been treated with a special resin.\nImmune: Immobilize\nNullifies: Lightning\nTier: Masterwork",
+   "keywords": [
+    "Immobilize",
+    "Lightning"
+   ]
   },
   {
    "id": 212,
@@ -8510,7 +9578,10 @@
     "back": "x1.11",
     "mag": "x1.00"
    },
-   "description": "Boots that give the sensation of walking on air.\nGrants: Float\nTier: Masterwork"
+   "description": "Boots that give the sensation of walking on air.\nGrants: Float\nTier: Masterwork",
+   "keywords": [
+    "Float"
+   ]
   },
   {
    "id": 213,
@@ -8557,7 +9628,11 @@
     "back": "x1.05",
     "mag": "x1.00"
    },
-   "description": "Lightweight footwear made by a famous cobbler.\nEquipped: Speed +1\nImmune: Slow\nTier: Masterwork"
+   "description": "Lightweight footwear made by a famous cobbler.\nEquipped: Speed +1\nImmune: Slow\nTier: Masterwork",
+   "keywords": [
+    "Slow",
+    "Speed"
+   ]
   },
   {
    "id": 214,
@@ -8604,7 +9679,11 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "Comfortable shoes fashioned from crimson leather with magickal properties.\nEquipped: MA +1, Move +1\nTier: Masterwork"
+   "description": "Comfortable shoes fashioned from crimson leather with magickal properties.\nEquipped: MA +1, Move +1\nTier: Masterwork",
+   "keywords": [
+    "MA",
+    "Move"
+   ]
   },
   {
    "id": 215,
@@ -8650,7 +9729,10 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "Leather gauntlets that allow for a firm grip.\nEquipped: PA +1\nTier: Masterwork"
+   "description": "Leather gauntlets that allow for a firm grip.\nEquipped: PA +1\nTier: Masterwork",
+   "keywords": [
+    "PA"
+   ]
   },
   {
    "id": 216,
@@ -8697,7 +9779,11 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "Vermilion gloves that boost physical and magickal prowess, made using techniques from a distant land.\nEquipped: PA +2, MA +2\nTier: Masterwork"
+   "description": "Vermilion gloves that boost physical and magickal prowess, made using techniques from a distant land.\nEquipped: PA +2, MA +2\nTier: Masterwork",
+   "keywords": [
+    "MA",
+    "PA"
+   ]
   },
   {
    "id": 217,
@@ -8743,7 +9829,10 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "Sturdy gloves imbued with magickal power.\nEquipped: MA +2\nTier: Masterwork"
+   "description": "Sturdy gloves imbued with magickal power.\nEquipped: MA +2\nTier: Masterwork",
+   "keywords": [
+    "MA"
+   ]
   },
   {
    "id": 218,
@@ -8789,7 +9878,10 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "Gloves of thin leather that enhance the wearer's strength.\nEquipped: PA +2\nTier: Masterwork"
+   "description": "Gloves of thin leather that enhance the wearer's strength.\nEquipped: PA +2\nTier: Masterwork",
+   "keywords": [
+    "PA"
+   ]
   },
   {
    "id": 219,
@@ -8835,7 +9927,10 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "A ring engraved with arcane symbols that reflects magicks cast upon the wearer.\nGrants: Reflect\nTier: Masterwork"
+   "description": "A ring engraved with arcane symbols that reflects magicks cast upon the wearer.\nGrants: Reflect\nTier: Masterwork",
+   "keywords": [
+    "Reflect"
+   ]
   },
   {
    "id": 220,
@@ -8882,7 +9977,11 @@
     "back": "x1.50",
     "mag": "x1.00"
    },
-   "description": "A ring forged from metal imbued with magick that prevents the wearer falling into a deep slumber.\nGrants: Protect\nImmune: Sleep\nTier: Masterwork"
+   "description": "A ring forged from metal imbued with magick that prevents the wearer falling into a deep slumber.\nGrants: Protect\nImmune: Sleep\nTier: Masterwork",
+   "keywords": [
+    "Protect",
+    "Sleep"
+   ]
   },
   {
    "id": 221,
@@ -8929,7 +10028,12 @@
     "back": "x1.00",
     "mag": "x1.50"
    },
-   "description": "A protective ring inlaid with a magickal gemstone.\nGrants: Shell\nImmune: Silence, Berserk\nTier: Masterwork"
+   "description": "A protective ring inlaid with a magickal gemstone.\nGrants: Shell\nImmune: Silence, Berserk\nTier: Masterwork",
+   "keywords": [
+    "Berserk",
+    "Shell",
+    "Silence"
+   ]
   },
   {
    "id": 222,
@@ -8979,7 +10083,14 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "A ring inhabited by evil spirits that transforms the wearer into the living dead.\nEquipped: PA +1, MA +1, Speed +1\nGrants: Undead\nImmune: Traitor\nTier: Masterwork"
+   "description": "A ring inhabited by evil spirits that transforms the wearer into the living dead.\nEquipped: PA +1, MA +1, Speed +1\nGrants: Undead\nImmune: Traitor\nTier: Masterwork",
+   "keywords": [
+    "MA",
+    "PA",
+    "Speed",
+    "Traitor",
+    "Undead"
+   ]
   },
   {
    "id": 223,
@@ -9026,7 +10137,12 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "A ring that grants the wearer enhanced vision and divine protection.\nGrants: Reraise (battle start)\nImmune: Blind, KO\nTier: Masterwork"
+   "description": "A ring that grants the wearer enhanced vision and divine protection.\nGrants: Reraise (battle start)\nImmune: Blind, KO\nTier: Masterwork",
+   "keywords": [
+    "Blind",
+    "KO",
+    "Reraise"
+   ]
   },
   {
    "id": 224,
@@ -9073,7 +10189,11 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "A bracelet embedded with shining jewels to enhance physicality.\nEquipped: PA +1, MA +1\nTier: Masterwork"
+   "description": "A bracelet embedded with shining jewels to enhance physicality.\nEquipped: PA +1, MA +1\nTier: Masterwork",
+   "keywords": [
+    "MA",
+    "PA"
+   ]
   },
   {
    "id": 225,
@@ -9119,7 +10239,11 @@
     "back": "x1.11",
     "mag": "x1.00"
    },
-   "description": "A bracelet cut from precious stone and carefully polished. Helps maintain the wearer's sense of time.\nImmune: Stone, Stop\nTier: Masterwork"
+   "description": "A bracelet cut from precious stone and carefully polished. Helps maintain the wearer's sense of time.\nImmune: Stone, Stop\nTier: Masterwork",
+   "keywords": [
+    "Stone",
+    "Stop"
+   ]
   },
   {
    "id": 226,
@@ -9166,7 +10290,21 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "A string of 108 prayer beads made from the seeds of a sacred tree. Protects against a range of maladies and enhances the wearer's magicks.\nImmune: Undead, Vampire, Toad, Poison\nBoosts: all elements\nTier: Masterwork"
+   "description": "A string of 108 prayer beads made from the seeds of a sacred tree. Protects against a range of maladies and enhances the wearer's magicks.\nImmune: Undead, Vampire, Toad, Poison\nBoosts: all elements\nTier: Masterwork",
+   "keywords": [
+    "Dark",
+    "Earth",
+    "Fire",
+    "Holy",
+    "Ice",
+    "Lightning",
+    "Poison",
+    "Toad",
+    "Undead",
+    "Vampire",
+    "Water",
+    "Wind"
+   ]
   },
   {
    "id": 227,
@@ -9213,7 +10351,13 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "An armband worn during a ceremony to venerate gods of darkness. Protects against dark magicks.\nImmune: Confuse, Charm\nHalves: Holy, Dark\nTier: Masterwork"
+   "description": "An armband worn during a ceremony to venerate gods of darkness. Protects against dark magicks.\nImmune: Confuse, Charm\nHalves: Holy, Dark\nTier: Masterwork",
+   "keywords": [
+    "Charm",
+    "Confuse",
+    "Dark",
+    "Holy"
+   ]
   },
   {
    "id": 228,
@@ -9259,7 +10403,11 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "A bracelet inlaid with crimson jewels that maintains the wearer's mobility.\nImmune: Disable, Immobilize\nTier: Masterwork"
+   "description": "A bracelet inlaid with crimson jewels that maintains the wearer's mobility.\nImmune: Disable, Immobilize\nTier: Masterwork",
+   "keywords": [
+    "Disable",
+    "Immobilize"
+   ]
   },
   {
    "id": 229,
@@ -9303,7 +10451,8 @@
     "back": "x1.11",
     "mag": "x1.00"
    },
-   "description": "A small woolen cape.\nTier: Common"
+   "description": "A small woolen cape.\nTier: Common",
+   "keywords": []
   },
   {
    "id": 230,
@@ -9347,7 +10496,8 @@
     "back": "x1.22",
     "mag": "x1.00"
    },
-   "description": "A sturdy leather cloak.\nTier: Masterwork"
+   "description": "A sturdy leather cloak.\nTier: Masterwork",
+   "keywords": []
   },
   {
    "id": 231,
@@ -9393,7 +10543,10 @@
     "back": "x1.18",
     "mag": "x1.00"
    },
-   "description": "A hooded cloak often worn by mages to elevate their magicks.\nEquipped: MA +1\nTier: Masterwork"
+   "description": "A hooded cloak often worn by mages to elevate their magicks.\nEquipped: MA +1\nTier: Masterwork",
+   "keywords": [
+    "MA"
+   ]
   },
   {
    "id": 232,
@@ -9437,7 +10590,8 @@
     "back": "x1.39",
     "mag": "x1.00"
    },
-   "description": "A short cloak made of an especially thin fabric.\nTier: Masterwork"
+   "description": "A short cloak made of an especially thin fabric.\nTier: Masterwork",
+   "keywords": []
   },
   {
    "id": 233,
@@ -9483,7 +10637,10 @@
     "back": "x1.43",
     "mag": "x1.00"
    },
-   "description": "A stylish cloak with an inner lining of a different color fabric than the exterior.\nImmune: Vampire\nTier: Masterwork"
+   "description": "A stylish cloak with an inner lining of a different color fabric than the exterior.\nImmune: Vampire\nTier: Masterwork",
+   "keywords": [
+    "Vampire"
+   ]
   },
   {
    "id": 234,
@@ -9527,7 +10684,8 @@
     "back": "x1.67",
     "mag": "x1.00"
    },
-   "description": "A cloak that is as light and soft as featherdown.\nTier: Masterwork"
+   "description": "A cloak that is as light and soft as featherdown.\nTier: Masterwork",
+   "keywords": []
   },
   {
    "id": 235,
@@ -9573,7 +10731,10 @@
     "back": "x1.54",
     "mag": "x1.00"
    },
-   "description": "This cloak allows the wearer to blend in perfectly with their surroundings.\nGrants: Invisible (battle start)\nTier: Legendary"
+   "description": "This cloak allows the wearer to blend in perfectly with their surroundings.\nGrants: Invisible (battle start)\nTier: Legendary",
+   "keywords": [
+    "Invisible"
+   ]
   },
   {
    "id": 236,
@@ -9620,7 +10781,12 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "The soothing scent of this perfume gives a sensation of endless vitality.\nGrants: Regen, Reraise (battle start)\nTier: Masterwork"
+   "description": "The soothing scent of this perfume gives a sensation of endless vitality.\nGrants: Regen, Reraise (battle start)\nTier: Masterwork",
+   "keywords": [
+    "Regen",
+    "Reraise",
+    "women only"
+   ]
   },
   {
    "id": 237,
@@ -9666,7 +10832,12 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "The refreshing fragrance of this perfume makes one feel light as air, and able to repel even the mightiest of magicks.\nGrants: Float, Reflect\nTier: Masterwork"
+   "description": "The refreshing fragrance of this perfume makes one feel light as air, and able to repel even the mightiest of magicks.\nGrants: Float, Reflect\nTier: Masterwork",
+   "keywords": [
+    "Float",
+    "Reflect",
+    "women only"
+   ]
   },
   {
    "id": 238,
@@ -9714,7 +10885,13 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "A perfume with an otherworldly aroma that grants a sense of unbound celerity.\nEquipped: MA +1\nGrants: Haste, Invisible (battle start)\nTier: Masterwork"
+   "description": "A perfume with an otherworldly aroma that grants a sense of unbound celerity.\nEquipped: MA +1\nGrants: Haste, Invisible (battle start)\nTier: Masterwork",
+   "keywords": [
+    "Haste",
+    "Invisible",
+    "MA",
+    "women only"
+   ]
   },
   {
    "id": 239,
@@ -9760,7 +10937,12 @@
     "back": "x1.50",
     "mag": "x1.50"
    },
-   "description": "A perfume with a rich redolence that gives a sensation of being enveloped by potent blessings.\nGrants: Shell, Protect\nTier: Masterwork"
+   "description": "A perfume with a rich redolence that gives a sensation of being enveloped by potent blessings.\nGrants: Shell, Protect\nTier: Masterwork",
+   "keywords": [
+    "Protect",
+    "Shell",
+    "women only"
+   ]
   },
   {
    "id": 256,
@@ -9798,7 +10980,13 @@
    "abilities": "MA +3; range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 30; counts as a Materia Blade?",
    "feature_score": 3.0,
    "effective_hp": null,
-   "description": "This materia blade has undergone augmentation to further enhance the prowess of SOLDIER members.\nEquipped: MA +3\nTier: Common"
+   "description": "This materia blade has undergone augmentation to further enhance the prowess of SOLDIER members.\nEquipped: MA +3\nTier: Common",
+   "keywords": [
+    "Doublehand-able",
+    "MA",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 257,
@@ -9836,7 +11024,13 @@
    "abilities": "Speed +1; range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 15",
    "feature_score": 2.5,
    "effective_hp": null,
-   "description": "This highly practical sword is awarded to Akademy students who score well in their tests.\nEquipped: Speed +1\n(Bonus item)\nTier: Common"
+   "description": "This highly practical sword is awarded to Akademy students who score well in their tests.\nEquipped: Speed +1\n(Bonus item)\nTier: Common",
+   "keywords": [
+    "Doublehand-able",
+    "Speed",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 258,
@@ -9879,7 +11073,10 @@
     "back": 47,
     "mag": 47
    },
-   "description": "This fine beret is awarded to Akademy students who score well in their tests.\nImmune: Charm\n(Bonus item)\nTier: Common"
+   "description": "This fine beret is awarded to Akademy students who score well in their tests.\nImmune: Charm\n(Bonus item)\nTier: Common",
+   "keywords": [
+    "Charm"
+   ]
   },
   {
    "id": 259,
@@ -9922,7 +11119,10 @@
     "back": 91,
     "mag": 136
    },
-   "description": "This durable tunic is awarded to Akademy students who score well in their tests.\nGrants: Shell\n(Bonus item)\nTier: Common"
+   "description": "This durable tunic is awarded to Akademy students who score well in their tests.\nGrants: Shell\n(Bonus item)\nTier: Common",
+   "keywords": [
+    "Shell"
+   ]
   },
   {
    "id": 260,
@@ -9968,7 +11168,8 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "A mysterious ring that increases the amount of JP and Job EXP earned during battle, allowing the wearer to master their chosen job more easily.\nEquipped: more JP\n(Bonus item)\nTier: Common"
+   "description": "A mysterious ring that increases the amount of JP and Job EXP earned during battle, allowing the wearer to master their chosen job more easily.\nEquipped: more JP\n(Bonus item)\nTier: Common",
+   "keywords": []
   },
   {
    "id": 261,
@@ -10006,7 +11207,13 @@
    "abilities": "always Haste; range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 15",
    "feature_score": 4.0,
    "effective_hp": null,
-   "description": "A sword whose blade shines with the pale light of the full moon.\nWhile equipped, grants Haste.\nTier: Legendary"
+   "description": "A sword whose blade shines with the pale light of the full moon.\nWhile equipped, grants Haste.\nTier: Legendary",
+   "keywords": [
+    "Doublehand-able",
+    "Haste",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 262,
@@ -10042,7 +11249,10 @@
    "abilities": "range 1 (melee); Throw-able; parry 15",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A sword of legendary might that only a true Onion Knight can wield.\nTier: Legendary"
+   "description": "A sword of legendary might that only a true Onion Knight can wield.\nTier: Legendary",
+   "keywords": [
+    "Throw-able"
+   ]
   },
   {
    "id": 263,
@@ -10078,7 +11288,12 @@
    "abilities": "range 8 (ranged, straight line); parry 5; damage WP x (6 + Lv/20): ignores stats, Brave, Faith",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A finely crafted pistol favoured by a certain sky pirate, named for a star that shines in the northern sky.\nRange: 8\nTier: Legendary"
+   "description": "A finely crafted pistol favoured by a certain sky pirate, named for a star that shines in the northern sky.\nRange: 8\nTier: Legendary",
+   "keywords": [
+    "Brave",
+    "Faith",
+    "WP"
+   ]
   },
   {
    "id": 264,
@@ -10114,7 +11329,12 @@
    "abilities": "range 8 (ranged, straight line); parry 5; damage WP x (6 + Lv/20): ignores stats, Brave, Faith",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A pistol of exquisite make, named for the brightest star of the southern autumn sky.\nRange: 8\nTier: Legendary"
+   "description": "A pistol of exquisite make, named for the brightest star of the southern autumn sky.\nRange: 8\nTier: Legendary",
+   "keywords": [
+    "Brave",
+    "Faith",
+    "WP"
+   ]
   },
   {
    "id": 265,
@@ -10150,7 +11370,12 @@
    "abilities": "range 1 (melee); two-handed only (no shield), Throw-able; damage rolls 75-100% of PA (Regabond)",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A throwing axe of antique design, balanced to fly true.\nTier: Legendary"
+   "description": "A throwing axe of antique design, balanced to fly true.\nTier: Legendary",
+   "keywords": [
+    "PA",
+    "Throw-able",
+    "two-handed only (no shield)"
+   ]
   },
   {
    "id": 266,
@@ -10186,7 +11411,12 @@
    "abilities": "range 1 (melee); two-handed only (no shield), Throw-able; damage rolls 75-100% of PA (Regabond)",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "An axe forged from gold, as heavy as it is dazzling.\nTier: Legendary"
+   "description": "An axe forged from gold, as heavy as it is dazzling.\nTier: Legendary",
+   "keywords": [
+    "PA",
+    "Throw-able",
+    "two-handed only (no shield)"
+   ]
   },
   {
    "id": 267,
@@ -10222,7 +11452,14 @@
    "abilities": "Dark element; on hit: drains HP; range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 5; XA (PA+Sp)/2",
    "feature_score": 2.0,
    "effective_hp": null,
-   "description": "A ninja blade named for an eight-headed serpent, its edge wreathed in shadow.\nTier: Legendary"
+   "description": "A ninja blade named for an eight-headed serpent, its edge wreathed in shadow.\nTier: Legendary",
+   "keywords": [
+    "Dark",
+    "Doublehand-able",
+    "PA",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 268,
@@ -10258,7 +11495,13 @@
    "abilities": "range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 5; XA (PA+Sp)/2",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A ninja blade as fine as spun silk, which glints like moonlight.\nTier: Legendary"
+   "description": "A ninja blade as fine as spun silk, which glints like moonlight.\nTier: Legendary",
+   "keywords": [
+    "Doublehand-able",
+    "PA",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 269,
@@ -10296,7 +11539,13 @@
    "abilities": "MA +3; Holy element; range 1 (melee); Doublehand-able, dual-wield; parry 15; XA = MA",
    "feature_score": 3.5,
    "effective_hp": null,
-   "description": "A staff imbued with holy light, said to lead those who wield it to enlightenment.\nWhile equipped, raises magick attack power.\nTier: Legendary"
+   "description": "A staff imbued with holy light, said to lead those who wield it to enlightenment.\nWhile equipped, raises magick attack power.\nTier: Legendary",
+   "keywords": [
+    "Doublehand-able",
+    "Holy",
+    "MA",
+    "dual-wield"
+   ]
   },
   {
    "id": 270,
@@ -10334,7 +11583,12 @@
    "abilities": "MA +4; range 1 (melee); Doublehand-able, dual-wield; parry 15; XA = MA",
    "feature_score": 4.0,
    "effective_hp": null,
-   "description": "A staff carved from a tree said to grow where all dreams come to an end.\nWhile equipped, raises magick attack power.\nTier: Legendary"
+   "description": "A staff carved from a tree said to grow where all dreams come to an end.\nWhile equipped, raises magick attack power.\nTier: Legendary",
+   "keywords": [
+    "Doublehand-able",
+    "MA",
+    "dual-wield"
+   ]
   },
   {
    "id": 271,
@@ -10372,7 +11626,12 @@
    "abilities": "MA +3; on hit: casts Gravity (100%, wielder's MA); range 3 (melee); Doublehand-able, dual-wield; parry 20",
    "feature_score": 4.5,
    "effective_hp": null,
-   "description": "A rod whose tip glitters with the dust of fallen stars.\nWhen attacking, has a chance of casting Gravity.\nWhile equipped, raises magick attack power.\nTier: Legendary"
+   "description": "A rod whose tip glitters with the dust of fallen stars.\nWhen attacking, has a chance of casting Gravity.\nWhile equipped, raises magick attack power.\nTier: Legendary",
+   "keywords": [
+    "Doublehand-able",
+    "MA",
+    "dual-wield"
+   ]
   },
   {
    "id": 272,
@@ -10410,7 +11669,12 @@
    "abilities": "MA +4; range 1 (melee); Doublehand-able, dual-wield; parry 20",
    "feature_score": 4.0,
    "effective_hp": null,
-   "description": "A royal scepter set with jewels, the symbol of a sovereign's authority.\nWhile equipped, raises magick attack power.\nTier: Legendary"
+   "description": "A royal scepter set with jewels, the symbol of a sovereign's authority.\nWhile equipped, raises magick attack power.\nTier: Legendary",
+   "keywords": [
+    "Doublehand-able",
+    "MA",
+    "dual-wield"
+   ]
   },
   {
    "id": 273,
@@ -10446,7 +11710,13 @@
    "abilities": "range 1 (melee); Throw-able, Doublehand-able, dual-wield; damage rolls 50-100% of PA (Regabond)",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A flail named for the evening star, its spiked head forged from blackened iron.\nTier: Legendary"
+   "description": "A flail named for the evening star, its spiked head forged from blackened iron.\nTier: Legendary",
+   "keywords": [
+    "Doublehand-able",
+    "PA",
+    "Throw-able",
+    "dual-wield"
+   ]
   },
   {
    "id": 274,
@@ -10482,7 +11752,11 @@
    "abilities": "range 5 (ranged arc); two-handed only (no shield); XA (PA+Sp)/2",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A bow named for the archer among the constellations.\nBasic range: 5\nTier: Legendary"
+   "description": "A bow named for the archer among the constellations.\nBasic range: 5\nTier: Legendary",
+   "keywords": [
+    "PA",
+    "two-handed only (no shield)"
+   ]
   },
   {
    "id": 275,
@@ -10520,7 +11794,17 @@
    "abilities": "always Shell; always Protect; Holy element; range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 40; damage scales with Brave; Holy Sword skills scale with its WP",
    "feature_score": 5.0,
    "effective_hp": null,
-   "description": "A knight's sword blessed with holy light, said to be impossible to break.\nWhile equipped, grants Protect and Shell.\nTier: Legendary"
+   "description": "A knight's sword blessed with holy light, said to be impossible to break.\nWhile equipped, grants Protect and Shell.\nTier: Legendary",
+   "keywords": [
+    "Brave",
+    "Doublehand-able",
+    "Holy",
+    "Protect",
+    "Shell",
+    "Throw-able",
+    "WP",
+    "dual-wield"
+   ]
   },
   {
    "id": 276,
@@ -10556,7 +11840,13 @@
    "abilities": "range 2 (reach 2 (hits 2 tiles in line)); Throw-able, Doublehand-able; parry 15; Jump uses its WP",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A barbed spear of legend whose wounds are said never to heal.\nRange: 2\nTier: Legendary"
+   "description": "A barbed spear of legend whose wounds are said never to heal.\nRange: 2\nTier: Legendary",
+   "keywords": [
+    "Doublehand-able",
+    "Jump",
+    "Throw-able",
+    "WP"
+   ]
   },
   {
    "id": 277,
@@ -10592,7 +11882,14 @@
    "abilities": "Lightning element; range 2 (reach 2 (hits 2 tiles in line)); Throw-able, Doublehand-able; parry 15; Jump uses its WP",
    "feature_score": 0.5,
    "effective_hp": null,
-   "description": "The spear of a god of war, crackling with the power of lightning.\nRange: 2\nTier: Legendary"
+   "description": "The spear of a god of war, crackling with the power of lightning.\nRange: 2\nTier: Legendary",
+   "keywords": [
+    "Doublehand-able",
+    "Jump",
+    "Lightning",
+    "Throw-able",
+    "WP"
+   ]
   },
   {
    "id": 278,
@@ -10628,7 +11925,13 @@
    "abilities": "Dark element; on hit: AllOrNothing: Blind (19%); range 1 (melee); two-handed only (no shield); damage scales with Brave",
    "feature_score": 1.5,
    "effective_hp": null,
-   "description": "A fell sword steeped in darkness, whose blade seems to drink in the light around it.\nWhen attacking, has a chance of inflicting Blindness.\nTier: Legendary"
+   "description": "A fell sword steeped in darkness, whose blade seems to drink in the light around it.\nWhen attacking, has a chance of inflicting Blindness.\nTier: Legendary",
+   "keywords": [
+    "Blind",
+    "Brave",
+    "Dark",
+    "two-handed only (no shield)"
+   ]
   },
   {
    "id": 279,
@@ -10664,7 +11967,13 @@
    "abilities": "Dark element; on hit: AllOrNothing: Doom (19%); range 1 (melee); two-handed only (no shield); damage scales with Brave",
    "feature_score": 3.0,
    "effective_hp": null,
-   "description": "A fell sword steeped in darkness. It is said to toll the knell of any foe it wounds.\nWhen attacking, has a chance of inflicting Doom.\nTier: Legendary"
+   "description": "A fell sword steeped in darkness. It is said to toll the knell of any foe it wounds.\nWhen attacking, has a chance of inflicting Doom.\nTier: Legendary",
+   "keywords": [
+    "Brave",
+    "Dark",
+    "Doom",
+    "two-handed only (no shield)"
+   ]
   },
   {
    "id": 280,
@@ -10700,7 +12009,13 @@
    "abilities": "Dark element; on hit: AllOrNothing: Slow (19%); range 1 (melee); two-handed only (no shield); damage scales with Brave",
    "feature_score": 2.0,
    "effective_hp": null,
-   "description": "The fell sword of a knight who betrayed his liege, its blade tarnished by his sins.\nWhen attacking, has a chance of inflicting Slow.\nTier: Legendary"
+   "description": "The fell sword of a knight who betrayed his liege, its blade tarnished by his sins.\nWhen attacking, has a chance of inflicting Slow.\nTier: Legendary",
+   "keywords": [
+    "Brave",
+    "Dark",
+    "Slow",
+    "two-handed only (no shield)"
+   ]
   },
   {
    "id": 281,
@@ -10736,7 +12051,13 @@
    "abilities": "Dark element; on hit: AllOrNothing: Stop (19%); range 1 (melee); two-handed only (no shield); damage scales with Brave",
    "feature_score": 3.0,
    "effective_hp": null,
-   "description": "A fell sword of legend, said to have slain a dragon that once plagued the northern lands.\nWhen attacking, has a chance of inflicting Stop.\nTier: Legendary"
+   "description": "A fell sword of legend, said to have slain a dragon that once plagued the northern lands.\nWhen attacking, has a chance of inflicting Stop.\nTier: Legendary",
+   "keywords": [
+    "Brave",
+    "Dark",
+    "Stop",
+    "two-handed only (no shield)"
+   ]
   },
   {
    "id": 282,
@@ -10772,7 +12093,13 @@
    "abilities": "Dark element; on hit: AllOrNothing: KO (19%); range 1 (melee); two-handed only (no shield); damage scales with Brave",
    "feature_score": 3.5,
    "effective_hp": null,
-   "description": "The mightiest of the fell swords, which sends those it strikes to the hall of the fallen.\nWhen attacking, has a chance of inflicting KO.\nTier: Legendary"
+   "description": "The mightiest of the fell swords, which sends those it strikes to the hall of the fallen.\nWhen attacking, has a chance of inflicting KO.\nTier: Legendary",
+   "keywords": [
+    "Brave",
+    "Dark",
+    "KO",
+    "two-handed only (no shield)"
+   ]
   },
   {
    "id": 288,
@@ -10816,7 +12143,8 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "A shield of legendary might that only a true Onion Knight can bear.\nTier: Legendary"
+   "description": "A shield of legendary might that only a true Onion Knight can bear.\nTier: Legendary",
+   "keywords": []
   },
   {
    "id": 289,
@@ -10862,7 +12190,17 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "A shield that shimmers like a daydream, warding off elemental magicks.\nWhile equipped, halves damage from all elements.\nTier: Legendary"
+   "description": "A shield that shimmers like a daydream, warding off elemental magicks.\nWhile equipped, halves damage from all elements.\nTier: Legendary",
+   "keywords": [
+    "Dark",
+    "Earth",
+    "Fire",
+    "Holy",
+    "Ice",
+    "Lightning",
+    "Water",
+    "Wind"
+   ]
   },
   {
    "id": 292,
@@ -10903,7 +12241,8 @@
     "back": 317,
     "mag": 317
    },
-   "description": "A sturdy helm worn by those who lead the charge into battle.\nTier: Legendary"
+   "description": "A sturdy helm worn by those who lead the charge into battle.\nTier: Legendary",
+   "keywords": []
   },
   {
    "id": 293,
@@ -10944,7 +12283,8 @@
     "back": 367,
     "mag": 367
    },
-   "description": "A helm of legendary might that only a true Onion Knight can wear.\nTier: Legendary"
+   "description": "A helm of legendary might that only a true Onion Knight can wear.\nTier: Legendary",
+   "keywords": []
   },
   {
    "id": 294,
@@ -10988,7 +12328,13 @@
     "back": 257,
     "mag": 257
    },
-   "description": "A hat woven from acacia fibres that keeps the mind of its wearer clear.\nWhile equipped, raises speed and grants immunity to Confusion, Berserk and Charmed.\nTier: Legendary"
+   "description": "A hat woven from acacia fibres that keeps the mind of its wearer clear.\nWhile equipped, raises speed and grants immunity to Confusion, Berserk and Charmed.\nTier: Legendary",
+   "keywords": [
+    "Berserk",
+    "Charm",
+    "Confuse",
+    "Speed"
+   ]
   },
   {
    "id": 295,
@@ -11032,7 +12378,11 @@
     "back": 197,
     "mag": 197
    },
-   "description": "A simple coronet of brass that sharpens the wearer's magickal focus.\nWhile equipped, raises magick attack power and grants immunity to Silence.\nTier: Legendary"
+   "description": "A simple coronet of brass that sharpens the wearer's magickal focus.\nWhile equipped, raises magick attack power and grants immunity to Silence.\nTier: Legendary",
+   "keywords": [
+    "MA",
+    "Silence"
+   ]
   },
   {
    "id": 300,
@@ -11075,7 +12425,11 @@
     "back": 337,
     "mag": 337
    },
-   "description": "Massive armor forged for the greatest of knights.\nWhile equipped, grants Reraise and Regen.\nTier: Legendary"
+   "description": "Massive armor forged for the greatest of knights.\nWhile equipped, grants Reraise and Regen.\nTier: Legendary",
+   "keywords": [
+    "Regen",
+    "Reraise"
+   ]
   },
   {
    "id": 301,
@@ -11118,7 +12472,13 @@
     "back": 626,
     "mag": 626
    },
-   "description": "Armor of legendary might that only a true Onion Knight can wear.\nWhile equipped, grants Reraise, Regen, Protect and Shell.\nTier: Legendary"
+   "description": "Armor of legendary might that only a true Onion Knight can wear.\nWhile equipped, grants Reraise, Regen, Protect and Shell.\nTier: Legendary",
+   "keywords": [
+    "Protect",
+    "Regen",
+    "Reraise",
+    "Shell"
+   ]
   },
   {
    "id": 302,
@@ -11162,7 +12522,17 @@
     "back": 257,
     "mag": 257
    },
-   "description": "A bustier said to have belonged to a goddess of wisdom, which turns aside the elements. Only women can wear it, in any job.\nWhile equipped, nullifies damage from fire, lightning, wind and dark and halves damage from ice, earth, water and holy.\nTier: Legendary"
+   "description": "A bustier said to have belonged to a goddess of wisdom, which turns aside the elements. Only women can wear it, in any job.\nWhile equipped, nullifies damage from fire, lightning, wind and dark and halves damage from ice, earth, water and holy.\nTier: Legendary",
+   "keywords": [
+    "Dark",
+    "Earth",
+    "Fire",
+    "Holy",
+    "Ice",
+    "Lightning",
+    "Water",
+    "Wind"
+   ]
   },
   {
    "id": 303,
@@ -11206,7 +12576,13 @@
     "back": 257,
     "mag": 257
    },
-   "description": "A vest woven from threads that bend the light around the one who wears it.\nWhile equipped, raises speed and grants immunity to Stone, Poison and Sleep.\nTier: Legendary"
+   "description": "A vest woven from threads that bend the light around the one who wears it.\nWhile equipped, raises speed and grants immunity to Stone, Poison and Sleep.\nTier: Legendary",
+   "keywords": [
+    "Poison",
+    "Sleep",
+    "Speed",
+    "Stone"
+   ]
   },
   {
    "id": 304,
@@ -11249,7 +12625,11 @@
     "back": 297,
     "mag": 297
    },
-   "description": "Clothing that fills the one who wears it with courage.\nWhile equipped, grants Reraise and Regen.\nTier: Legendary"
+   "description": "Clothing that fills the one who wears it with courage.\nWhile equipped, grants Reraise and Regen.\nTier: Legendary",
+   "keywords": [
+    "Regen",
+    "Reraise"
+   ]
   },
   {
    "id": 305,
@@ -11292,7 +12672,17 @@
     "back": 242,
     "mag": 242
    },
-   "description": "A robe worn by sages, woven with wards against every element.\nWhile equipped, halves damage from all elements.\nTier: Legendary"
+   "description": "A robe worn by sages, woven with wards against every element.\nWhile equipped, halves damage from all elements.\nTier: Legendary",
+   "keywords": [
+    "Dark",
+    "Earth",
+    "Fire",
+    "Holy",
+    "Ice",
+    "Lightning",
+    "Water",
+    "Wind"
+   ]
   },
   {
    "id": 308,
@@ -11338,7 +12728,10 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "Hobnailed sandals once worn by the soldiers of an ancient empire.\nWhile equipped, raises movement.\nTier: Legendary"
+   "description": "Hobnailed sandals once worn by the soldiers of an ancient empire.\nWhile equipped, raises movement.\nTier: Legendary",
+   "keywords": [
+    "Move"
+   ]
   },
   {
    "id": 309,
@@ -11385,7 +12778,11 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "Gloves favoured by bandits for quick hands and quicker escapes.\nWhile equipped, raises speed and grants Haste.\nTier: Legendary"
+   "description": "Gloves favoured by bandits for quick hands and quicker escapes.\nWhile equipped, raises speed and grants Haste.\nTier: Legendary",
+   "keywords": [
+    "Haste",
+    "Speed"
+   ]
   },
   {
    "id": 310,
@@ -11431,7 +12828,27 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "Gloves of legendary might that only a true Onion Knight can wear.\nWhile equipped, grants immunity to most status ailments.\nTier: Legendary"
+   "description": "Gloves of legendary might that only a true Onion Knight can wear.\nWhile equipped, grants immunity to most status ailments.\nTier: Legendary",
+   "keywords": [
+    "Berserk",
+    "Blind",
+    "Charm",
+    "Confuse",
+    "Disable",
+    "Doom",
+    "Immobilize",
+    "KO",
+    "Poison",
+    "Silence",
+    "Sleep",
+    "Slow",
+    "Stone",
+    "Stop",
+    "Toad",
+    "Traitor",
+    "Undead",
+    "Vampire"
+   ]
   },
   {
    "id": 311,
@@ -11478,7 +12895,13 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "An armband blessed by the heavens that keeps its wearer's steps unhindered.\nWhile equipped, raises speed and grants immunity to Slow, Stop and Immobilize.\nTier: Legendary"
+   "description": "An armband blessed by the heavens that keeps its wearer's steps unhindered.\nWhile equipped, raises speed and grants immunity to Slow, Stop and Immobilize.\nTier: Legendary",
+   "keywords": [
+    "Immobilize",
+    "Slow",
+    "Speed",
+    "Stop"
+   ]
   },
   {
    "id": 312,
@@ -11527,7 +12950,16 @@
     "back": "x1.50",
     "mag": "x1.50"
    },
-   "description": "A lip rouge made from the petals of the tynar flower, treasured by the noblewomen of Ivalice.\nWhile equipped, raises physical and magick attack power, grants Protect, Shell and Haste and strengthens holy attacks.\nTier: Legendary"
+   "description": "A lip rouge made from the petals of the tynar flower, treasured by the noblewomen of Ivalice.\nWhile equipped, raises physical and magick attack power, grants Protect, Shell and Haste and strengthens holy attacks.\nTier: Legendary",
+   "keywords": [
+    "Haste",
+    "Holy",
+    "MA",
+    "PA",
+    "Protect",
+    "Shell",
+    "women only"
+   ]
   },
   {
    "id": 313,
@@ -11574,7 +13006,17 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "A ring worn by sages that commands the power of every element.\nWhile equipped, absorbs damage from all elements and strengthens all elemental attacks.\nTier: Legendary"
+   "description": "A ring worn by sages that commands the power of every element.\nWhile equipped, absorbs damage from all elements and strengthens all elemental attacks.\nTier: Legendary",
+   "keywords": [
+    "Dark",
+    "Earth",
+    "Fire",
+    "Holy",
+    "Ice",
+    "Lightning",
+    "Water",
+    "Wind"
+   ]
   }
  ],
  "shops": {
