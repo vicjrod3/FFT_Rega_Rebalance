@@ -32,12 +32,41 @@ internal sealed class GilLog
     /// <summary>Called with the total at this battle's first JP (JpPool): the start point for the battle-end line.</summary>
     public static void MarkStart(int total) { _start = total; _viaAddGil = 0; }
 
+    // 2.21.0 Poachers' Den probe (Tests\denprobe.txt, research/poachers_den.md): the Den's stock isn't found in the
+    // code yet. Buying at the Den lowers its stock and passes AddGil, so at every AddGil the save block around the bag
+    // (0x11A7C00) is compared with its copy from the previous AddGil and the changed bytes are logged (outside the bag
+    // and the gil). Only on AddGil calls (shop and Guild actions), only with the file present.
+    public static bool DenProbe;
+    private const int DenFrom = 0x1190000, DenLen = 0x30000, BagFrom = 0x11A7C00, BagLen = 0x105;
+    private static byte[]? _denCopy;
+    private static nint _base;
+    private static int _denLogs;
+
+    private static unsafe void DenDiff(int amount)
+    {
+        if (_denLogs >= 40) return;
+        byte* p = (byte*)(_base + DenFrom);
+        if (_denCopy == null) { _denCopy = new byte[DenLen]; for (int i = 0; i < DenLen; i++) _denCopy[i] = p[i]; BattleLog.Write("den probe: first copy taken"); return; }
+        var sb = new System.Text.StringBuilder($"den probe: gil {amount:+#;-#;0}; changed bytes (rva: old->new):");
+        int n = 0;
+        for (int i = 0; i < DenLen; i++)
+        {
+            if (p[i] == _denCopy[i]) continue;
+            int rva = DenFrom + i;
+            if (rva < BagFrom + BagLen && rva >= BagFrom) { if (n < 120) sb.Append($" bag[{rva - BagFrom}] {_denCopy[i]}->{p[i]}"); }
+            else if (n < 120) sb.Append($" 0x{rva:X}: {_denCopy[i]}->{p[i]}");
+            n++; _denCopy[i] = p[i];
+        }
+        sb.Append($" ({n} byte(s))");
+        BattleLog.Write(sb.ToString()); _denLogs++;
+    }
+
     public static void Install(ExeImage exe, IReloadedHooks hooks, nint baseAddress, Action<string, bool> log, List<object> keep)
     {
         nint a = exe.Find(AddGilSig);
         if (a == 0) { log("AddGil not found - no gil log.", true); return; }
         unsafe { if (exe.ByteAt(a + 13) == 0xE8) _getVar = (delegate* unmanaged<int, int>)(a + 18 + exe.Int32At(a + 14)); }
-        var g = new GilLog();
+        var g = new GilLog(); _base = baseAddress;
         g._hook = hooks.CreateHook<AddGilFn>(g._fn = g.OnAddGil, (long)a).Activate();
         keep.Add(g);
         nint e = BattleLog.On ? exe.Find(BattleEndSig) : 0;
@@ -50,6 +79,7 @@ internal sealed class GilLog
     {
         long total = _hook!.OriginalFunction(amount);
         try { if (BattleLog.On && amount != 0) { _viaAddGil += amount; BattleLog.Write($"gil: {(amount > 0 ? "+" : "")}{amount} -> {total}"); } } catch { }
+        try { if (DenProbe && BattleLog.On) DenDiff(amount); } catch (Exception e) { DenProbe = false; BattleLog.Write($"den probe: off ({e.Message})"); }
         return total;
     }
 
