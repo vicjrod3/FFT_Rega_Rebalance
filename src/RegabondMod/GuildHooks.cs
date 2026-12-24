@@ -167,18 +167,22 @@ internal sealed unsafe class GuildHooks
         catch { return vanilla; }
     }
 
-    // 2.21.0 can't-afford check (Tests\guildafford.txt; research/guild_afford.md). GuildFrame (0x2EEE30) switches on the
-    // menu state word (0x1848BB0); state 0x30 runs the hire (fee, AddGil, roster copy) with no gil check, because
-    // vanilla's only check is the Recruit command's entry gate. With the file present, the hook looks at the state on
-    // entry: when it is 0x30 and gil is below the selected recruit's scaled fee, the state is put back before the hire
-    // runs. Which state to go back to isn't known without a live look, so the first refused hire uses the state seen
-    // just before 0x30 (the confirm step), and later ones use 0x14 (the recruit list, which the hire paths test for).
+    // Can't-afford check (Tests\guildafford.txt; research/guild_afford.md, research/test_run_2_21.md). GuildFrame
+    // (0x2EEE30) switches on the menu state word (0x1848BB0). The 2.21.0 run showed the flow: 0x14 list, 0x2B grid,
+    // 0x15 recruit page, 0x2C confirm box, 0x2E hire (fee taken ~170 ms later), 0x18 "Alliance Forged". Vanilla's only
+    // gil check is the Recruit command's entry gate (0x2EDEB5: gil var 0x2C against the check value, message 0xB811
+    // through 0x2D541C). 2.22.0: when the state turns 0x2E and gil is below the selected recruit's scaled fee, the
+    // state goes back to the recruit page (0x15) before the hire runs, and the gate's own message is requested.
     // Every Guild state change is logged while the file is there. Cost: one word compare per Guild frame.
     public static bool AffordCheck;
     private const string GuildFrameSig = "48 8B C4 48 89 58 08 48 89 70 10 48 89 78 18 4C 89 68 20 55 41 56 41 57 48 8D 68 D8 48 81 EC 10 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 00 0F BF 15 ?? ?? ?? ?? 33 DB 8B CA 44 8D 6B 1A 41 2B CD 74 25 83 E9 11";
+    private const string MessageSig = "4C 8B 0D ?? ?? ?? ?? 8D 41 01 F7 D8 48 1B C0 45 8B 81 08 70 00 00 83 E0 19 49 83 A1 10 70 00 00 00 49 89 81 00 70 00 00";
+    private const int HireState = 0x2E, PageState = 0x15, NoGilMessage = 0xB811;
     [Function(CallingConventions.Microsoft)] public delegate nint PassFn(nint a, nint b, nint c, nint d);
+    [Function(CallingConventions.Microsoft)] public delegate void MessageFn(int id, int b);
     private IHook<PassFn>? _frameHook; private PassFn? _frameFn;
-    private int _lastState = -1, _beforeHire = -1, _refused;
+    private MessageFn? _message;
+    private int _lastState = -1;
 
     private nint OnGuildFrame(nint a, nint b, nint c, nint d)
     {
@@ -188,23 +192,22 @@ internal sealed unsafe class GuildHooks
             if (st != _lastState)
             {
                 if (BattleLog.On) BattleLog.Write($"guild afford: state 0x{_lastState & 0xFFFF:X} -> 0x{st & 0xFFFF:X}");
-                if (st == 0x30) _beforeHire = _lastState;
-                _lastState = st;
-            }
-            if (st == 0x30 && _selected != null && _feeOriginal != null)
-            {
-                int i = *_selected;
-                if (i >= 0 && i < Candidates && _candidates[i * CandidateSize + RSlot] != 0xFF)
+                if (st == HireState && _selected != null && _feeOriginal != null)
                 {
-                    int fee = Scaled(i, _feeOriginal(i)), gil = _getVar(0x2C);
-                    if (gil < fee)
+                    int i = *_selected;
+                    if (i >= 0 && i < Candidates && _candidates[i * CandidateSize + RSlot] != 0xFF)
                     {
-                        int back = _refused++ == 0 && _beforeHire >= 0 && _beforeHire != 0x30 ? _beforeHire : 0x14;
-                        *_menuState = (short)back; _lastState = back;
-                        string m = $"guild afford: hire refused (fee {fee}, gil {gil}, recruit {i}); state 0x30 -> 0x{back:X}";
-                        _log(m, false); if (BattleLog.On) BattleLog.Write(m);
+                        int fee = Scaled(i, _feeOriginal(i)), gil = _getVar(0x2C);
+                        if (gil < fee)
+                        {
+                            *_menuState = PageState; st = PageState;
+                            string m = $"guild afford: hire refused (fee {fee}, gil {gil}, recruit {i}); state 0x{HireState:X} -> 0x{PageState:X}";
+                            try { _message?.Invoke(NoGilMessage, -1); m += ", message 0xB811 requested"; } catch { }
+                            _log(m, false); if (BattleLog.On) BattleLog.Write(m);
+                        }
                     }
                 }
+                _lastState = st;
             }
         }
         catch { }
@@ -301,6 +304,7 @@ internal sealed unsafe class GuildHooks
             nint ms = exe.Find(MenuStateSig);
             if (ms != 0) { _menuState = (short*)(ms + 7 + *(int*)(ms + 3)); UiTextProbe.MenuState = () => *_menuState; }
             nint gf = AffordCheck && _menuState != null && _feeOriginal != null ? exe.Find(GuildFrameSig) : 0;
+            if (gf != 0) { nint mf = exe.Find(MessageSig); if (mf != 0) _message = hooks.CreateWrapper<MessageFn>((long)mf, out _); }
             if (gf != 0) { _frameHook = hooks.CreateHook<PassFn>(_frameFn = OnGuildFrame, (long)gf).Activate(); log($"Guild can't-afford check on (TEST; GuildFrame at 0x{gf - exeBase:X}).", false); }
             else if (AffordCheck) log("Guild can't-afford check: GuildFrame not found.", true);
             nint gate = exe.Find(GateSig);
@@ -309,6 +313,7 @@ internal sealed unsafe class GuildHooks
                 _gate = (int*)(gate + 16 + *(int*)(gate + 12));
                 _gateVanilla = *_gate;
                 UiTextProbe.FrameTick += SyncGate;
+                UiTextProbe.FrameTick += UniqueReturn.Tick;
                 log($"Guild fee value at 0x{(nint)_gate - exeBase:X} ({_gateVanilla}) follows the selected recruit (title, fee board, gil check).", false);
             }
             // 2.10.2: the fee the Guild's screens show (the confirm screen's "Fee" board) comes from a getter that returns a

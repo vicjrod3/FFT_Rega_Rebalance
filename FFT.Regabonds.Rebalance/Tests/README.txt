@@ -47,11 +47,13 @@ areapreview.txt (2.20.0) - area-damage preview research, read-only, needs Logs\e
   logs what the game has ready while you aim an area attack, so the preview can reuse the game's own forecast box.
   In a battle: aim an area spell (Fire, Cure...) so 2 or more units are inside the area, hold the cursor 2 seconds,
   move it one tile, hold again. Do the same with an axe Attack with foes beside the target. Then back out.
+  2.22.0: on each aim change it also runs the game's AI forecast for the whole area once ("AI forecast" lines).
   The log gets "area preview:" lines (the units in the area and their forecast data) and up to two
   "ui text (area target ...)" dumps of the numbers on screen. Delete the file afterwards.
 
-guildafford.txt (2.21.0) - Guild can't-afford check (TEST), works best with Logs\enable.txt:
-  a hire whose scaled fee is above your gil is refused before any gil is taken (the menu goes back a step).
+guildafford.txt (2.22.0) - Guild can't-afford check (TEST), works best with Logs\enable.txt:
+  a hire whose scaled fee is above your gil is refused before any gil is taken (back to the recruit page, and the
+  Guild's own "not enough gil" message is requested).
   Try one recruit you can't afford, then one you can. The log lists every Guild menu state change.
   If the confirm box stays up or the menu stops answering after a refusal, press Cancel; the log tells me why.
 

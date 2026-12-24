@@ -58,3 +58,9 @@ Each entry: the question, what I chose, why. Everything here can be changed with
   path. Display choice for you after the test run: one "Area: N targets, ~X damage" line in the box, or cycling the
   box through the units.
 
+## 9. Poachers' Den (after the 2.21.0 run)
+- This game's Den has no shop (only processing and buying carcasses). Decided (Victor's overnight rule): lost gear
+  comes back to the inventory 3 battles after it's broken or stolen ("the poachers found it"), built in 2.22.0.
+  Later, once the carcass list is read, lost gear could instead be an extra Process Carcasses entry sold at its
+  price (my first pick; it needs more reverse engineering).
+

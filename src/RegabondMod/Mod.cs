@@ -71,6 +71,8 @@ public class Mod : IMod
         EvasionHooks.KnightParry = config.GenericInnates == OnOff.On;
         try { EvasionHooks.Install(exe, hooks, exeBase, Path.Combine(modDir, "ItemEvasion.txt"), log, _keep); } catch (Exception e) { log($"item evasion failed: {e.Message}", true); }
         try { PotionHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"hybrid potions failed: {e.Message}", true); }
+        AreaPreview.On = BattleLog.On && File.Exists(Path.Combine(modDir, "Tests", "areapreview.txt")); // 2.20.0 probe
+        try { AreaPreview.Install(exe, hooks, log); } catch (Exception e) { log($"area preview failed: {e.Message}", true); }
         try { AxeCleave.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"axe cleave failed: {e.Message}", true); }
         try { MoveHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"after-move hooks failed: {e.Message}", true); }
         try { DenReturns.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"Den returns failed: {e.Message}", true); }
@@ -94,7 +96,6 @@ public class Mod : IMod
         UiTextProbe.GateOff = File.Exists(Path.Combine(modDir, "Tests", "uigate-off.txt")); // 2.10.7 A/B timing switch
         GilLog.DenProbe = BattleLog.On && File.Exists(Path.Combine(modDir, "Tests", "denprobe.txt")); // 2.21.0 probe
         UniqueReturn.TestMode = File.Exists(Path.Combine(modDir, "Tests", "uniquetest.txt")); // 2.21.0
-        AreaPreview.On = BattleLog.On && File.Exists(Path.Combine(modDir, "Tests", "areapreview.txt")); // 2.20.0 probe
         UiTextProbe.HudOn = File.Exists(Path.Combine(modDir, "Tests", "hudwatch.txt")); // 2.11.4: the HUD layout log cost up to 16 ms a look
         try { MenuProbe.Init(exeBase, modDir); } catch (Exception e) { log($"menu probe failed: {e.Message}", true); }
         try { _jpPool = new JpPool(exe, hooks, exeBase, modDir, sharedJp, log); } catch (Exception e) { log($"JP pool failed: {e.Message}", true); }
