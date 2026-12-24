@@ -22,3 +22,15 @@ Fix options:
 3. Simplest stopgap: none in code; the fee board already shows the scaled fee (UiTextProbe), so players see the real price.
 
 2.9.13 logs the value at each hire (`guild: hire fee ...; menu gil check value N`). Blocked on that test.
+
+## 2026-12-24: static follow-up (no build)
+- 0x2EDCC0's check (0x2EDEB5) is the **Recruit command's entry gate**: first a free roster slot (0x2EE37C over 0x32
+  slots, else message 0xB822), then gil (var 0x2C) >= 0xD49460, else message 0xB811 via 0x2D541C(msg, -1), menu
+  step [rbx+0xC] = 3. Vanilla has no per-recruit check because every recruit cost the same.
+- The other gil readers (0x2D04B8, 0x345FE4, 0x370EDC, AddGil 0x284684) aren't in the hire flow; the confirm
+  window doesn't check gil either.
+- The hire runs from GuildFrame's result dispatch: 0x2EF390 `sub ecx, 0x18; je 0x2EF5A8` (fee 0x2EEC2C, AddGil,
+  then 0x2C4880 adds the unit), and a second path at 0x2EF28B.
+- A real fix means a mid-function patch on that dispatch: if gil < the selected recruit's fee, show 0xB811 the way
+  the entry gate does and take GuildFrame's cancel path instead of 0x2EF5A8. The cancel path's state values aren't
+  known without a live look, so it is not built blind.
