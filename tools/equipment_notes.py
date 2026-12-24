@@ -1,9 +1,14 @@
 """Role / flag / proposal text per item for tools/equipment_audit.py (research/equipment_audit.md).
 Rule-based notes first, then hand-written ones (MANUAL) that win. Proposal numbers (P1...) match the audit."""
 
-# body-slot HP as a share of the wearer's own base HP at the item's tier (proposal P2)
-HP_K = {'Armor': 1.0, 'Helmet': 0.4, 'Clothing': 0.75, 'Hat': 0.3, 'Robe': 0.45, 'HairAdornment': 0.15}
+# body-slot HP as a share of the wearer's own base HP at the item's tier (proposal P2, round 2: gear >= 60% of HP).
+# Body + head: heavy 1.5 + 0.65 = 2.15 x base (gear 68% of the total), clothing 1.2 + 0.5 = 1.7 (63%),
+# robe 1.0 + 0.5 = 1.5 (60%).
+HP_K = {'Armor': 1.5, 'Helmet': 0.65, 'Clothing': 1.2, 'Hat': 0.5, 'Robe': 1.0, 'HairAdornment': 0.25}
 RARE_X = 1.2
+# Features buy down HP: each feature point (equipment_abilities.VALUE; MP and the type's own evasion not counted)
+# takes 3% off the HP target, to at most 40% off. So a piece can sit under the curve when it does something else.
+FEAT_STEP, FEAT_FLOOR = 0.03, 0.6
 # evasion tiers (P3): Ch1 / Ch2 / Ch3 / Ch4 / rare
 EV_TIER = {'Ch1': 5, 'Ch2': 8, 'Ch3': 10, 'Ch4': 12, 'rare': 15}
 
@@ -45,7 +50,8 @@ MANUAL = {
     115: ('', '8.7 hits', 'P6: WP 9'), 117: ('', '7.3 hits', 'P6: WP 10'), 118: ('', '7 hits', 'P6: WP 11'),
     143: ('Escutcheon II (rare)', '50/40: strongest shield, the evasion-stack centerpiece', 'P3: 45/35'),
     185: ('', '', 'P2'),
-    197: ('Ninja set body', 'HP 18 at its tier (13%): dead item', 'P9: HP ~100, keep Sp +1 / Invisible start, P-Ev 15'),
+    197: ('Ninja set body: Speed +1 and starts Invisible', 'HP 18 is low, but Invisible at battle start + Speed +1 is a rare combo',
+          'P9 (careful): HP to the feature-adjusted target only; keep Invisible + Sp +1; P-Ev 15'),
     222: ('Risk/reward ring (Undead)', '', 'Keep (vanilla stats restored per review)'),
     256: ('DLC bonus sword', 'WP 8 + MA +3 from Lv1: 2.3 hits in Ch1', 'P7: WP 5, MA +2'),
     257: ('DLC bonus sword, Sp +1', '', 'Keep'),
@@ -61,20 +67,24 @@ def annotate(r, E):
     extras = [x for x in (r.get('element') if r.get('element') not in (None, 'None') else '', r.get('proc'), r.get('bonus')) if x]
     r['role'] = f"{r['chapter']} {role}" + (f"; {'; '.join(extras)}" if extras else '')
     flags, props = [], []
+    fs = r.get('feat_score', 0) or 0
+    fs_hp = fs - ((0.5 + r['mpb'] / 40) if r.get('mpb') else 0)
+    why = r.get('feat_note', '')
     if r['kind'] == 'Weapon' and 'htk_tier' in r:
         h = r['htk_tier']
         if src == 'WotL':
-            flags.append(f'WotL numbers unscaled: {h} hits at Lv50'); props.append('P1')
+            flags.append(f'WotL numbers unscaled: {h} hits at Lv50' + (f' (features {fs}: {why})' if why else ''))
+            props.append('P1')
         elif h < 3.5:
-            flags.append(f'strong: {h} hits at its tier')
+            flags.append(f'strong: {h} hits at its tier' + (f', AND features {fs} ({why}): trim' if fs >= 2 else ''))
         elif h > 8 and cat not in ('Rod',):
-            flags.append(f'weak: {h} hits at its tier')
+            flags.append(f'weak: {h} hits at its tier' + (f', but justified by {why}' if fs >= 2.5 else ': nothing redeeming'))
     if r['kind'] in ('Head', 'Body') and cat in HP_K:
-        k = HP_K[cat] * (RARE_X if rare else 1)
+        k = HP_K[cat] * (RARE_X if rare else 1) * max(FEAT_FLOOR, 1 - FEAT_STEP * max(0, fs_hp))
         t = max(2, round(k * r['basehp_tier'] / 2) * 2)
         r['hp_target'] = t
         if abs(r['hpb'] - t) > max(6, 0.2 * t):
-            flags.append(f"HP {r['hpb']} vs target {t}")
+            flags.append(f"HP {r['hpb']} vs target {t}" + (f" (target already lowered for: {why})" if fs_hp >= 1 else ''))
             props.append('P1' if src == 'WotL' else 'P2')
     if cat in ('Clothing', 'Robe'):
         want = EV_TIER[r['chapter']]
