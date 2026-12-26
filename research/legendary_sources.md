@@ -52,8 +52,8 @@ table, the game's poach table poachitem.en.nxd). Full per-item table: research/i
 ### Unique only (no star, "Tier: Unique")
 | Item | Copies | Sources |
 |---|---|---|
-| Rod of Faith | 1 | Move-Find (Deep Dungeon) |
-| Ninja Gear | 1 | Move-Find (Deep Dungeon) |
+| Rod of Faith | 1 | Move-Find |
+| Ninja Gear | 1 | Move-Find |
 | Cursed Ring | 2 | War trophy; Move-Find |
 
 Left out on purpose: the unsold second Javelin and Escutcheon (same item as the shop ones by name).
