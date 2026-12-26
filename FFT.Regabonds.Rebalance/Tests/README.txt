@@ -63,3 +63,9 @@ uniquetest.txt (2.21.0) - returning-unique test: every Guild list offers one sto
 denprobe.txt (2.21.0) - Poachers' Den research, read-only, needs Logs\enable.txt: at every shop or Guild payment
   the log lists which save bytes changed. Buy two items at the Poachers' Den, then delete the file.
 
+
+repairtest.txt (2.23.0) - shop Repair rows (TEST), works best with Logs\enable.txt: when the repair list
+  (Fallen\repair.txt) is empty, it puts one Dagger (35%) and one Mythril Knife (100%) on it at launch.
+  Open an Outfitter's Buy > weapons tab: both should show as extra rows marked new, the Dagger at 35% of its price
+  and the Mythril Knife at its full price. Buy each once: the rows should go away and the log says "repair: bought".
+  Delete the file afterwards (and Fallen\repair.txt if anything is left on it).

@@ -75,6 +75,7 @@ public class Mod : IMod
         try { AreaPreview.Install(exe, hooks, log); } catch (Exception e) { log($"area preview failed: {e.Message}", true); }
         try { AxeCleave.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"axe cleave failed: {e.Message}", true); }
         try { MoveHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"after-move hooks failed: {e.Message}", true); }
+        try { ShopRepair.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"Repair failed: {e.Message}", true); }
         try { DenReturns.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"Den returns failed: {e.Message}", true); }
         try { GilLog.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"gil log failed: {e.Message}", true); }
         try { ReactionHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"reaction hooks failed: {e.Message}", true); }
