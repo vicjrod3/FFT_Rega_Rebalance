@@ -149,7 +149,7 @@ internal sealed unsafe class FallenHooks
                 }
                 _log($"a fallen ally's {returned} equipped item(s) went back to the inventory.", false);
                 RememberUnique(u);
-                if (u[UCharacter] >= 0x80) UniqueReturn.CopyFell(u);
+                if (u[UCharacter] >= 0x80) UniqueReturn.CopyFell(u); else UniqueReturn.RealFell(u[UCharacter]);
                 if (BattleLog.On) BattleLog.Write($"fallen gear: {BattleLog.Unit(u)} returned {returned} item(s)");
             }
         }

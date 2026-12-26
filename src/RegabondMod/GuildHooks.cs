@@ -456,9 +456,11 @@ internal sealed unsafe class GuildHooks
                         string path;
                         if (ret != null && UniqueReturn.GenderMatches(rec, ret.Value.rec))
                         {
-                            int target = UniqueReturn.Prepare(rec, ret.Value.rec, i, ret.Value.id);
+                            byte* jobs = _jobs;
+                            int target = UniqueReturn.Prepare(rec, ret.Value.rec, i, ret.Value.id, (j, st) => j >= 0 && j < 0xA0 ? jobs[j * JobSize + JGrowth + 2 * st] : 0);
                             path = $"returning unique 0x{ret.Value.id:X2} (was job {ret.Value.rec[2]}), fee x{UniqueReturn.FeeMultiplier}: " + _careers.Apply(rec, level, target, learn: false);
-                            _log($"Guild: fallen unique 0x{ret.Value.id:X2} offered as candidate {i} (generic copy).", false);
+                            if (UniqueReturn.NativeJob >= 0) { rec[RJob] = (byte)UniqueReturn.NativeJob; path += $"; joins as job {UniqueReturn.NativeJob}"; }
+                            _log($"Guild: fallen unique 0x{ret.Value.id:X2} offered as candidate {i} ({(UniqueReturn.NativeJob >= 0 ? "as itself" : "generic copy")}).", false);
                             ret = null;
                         }
                         else path = _careers.Apply(rec, level);
