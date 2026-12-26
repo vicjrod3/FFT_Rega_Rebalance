@@ -259,6 +259,92 @@ internal static unsafe class UiTextProbe
         _setText(n, (byte*)_buffer);
     }
 
+    // 2.24.0 area damage in the game's forecast box (AreaPreview.Wanted): the box's damage text piece
+    // (AttackInfo/.../TextDamage) is found once (a walk of the battle HUD, then cached) and, while it shows one of the
+    // area's forecast numbers (the game's own write for the cursor unit), gets the whole list instead.
+    public static void Poke() => _active = SettleFrames;
+    private static byte* _dmgNode; private static long _dmgLook; private static bool _dmgLogged;
+    private static void AreaBox()
+    {
+        if (Environment.TickCount64 - AreaPreview.WantedAt > 60000) { AreaPreview.Wanted = null; return; }
+        string want = AreaPreview.Wanted!;
+        if (_dmgNode != null && (!Readable((nint)_dmgNode, 0x140) || *(int*)(_dmgNode + NodeType) != TextNode || Str(*(byte**)(_dmgNode + NodeName)) != "TextDamage")) _dmgNode = null;
+        if (_dmgNode == null)
+        {
+            if (Environment.TickCount64 - _dmgLook < 2000) return;
+            _dmgLook = Environment.TickCount64;
+            _dmgNode = FindHudText("AttackInfo", "TextDamage");
+            if (BattleLog.On && !_dmgLogged) { _dmgLogged = true; BattleLog.Write(_dmgNode != null ? $"area box: forecast damage piece found (0x{(nint)_dmgNode:X})" : "area box: forecast damage piece not found"); }
+            if (_dmgNode == null) return;
+        }
+        if (_dmgNode[NodeVisible] == 0) return;
+        string cur = TextOf(_dmgNode);
+        if (cur == want) return;
+        if (!int.TryParse(cur.Trim(), out int v) || AreaPreview.WantedValues == null || !AreaPreview.WantedValues.Contains(v)) return;
+        Write(_dmgNode, want);
+        if (BattleLog.On) BattleLog.Write($"area box: \"{cur}\" -> \"{Printable(want)}\"");
+    }
+
+    private static byte* FindHudText(string widget, string node)
+    {
+        nint reg = Readable((nint)_registry, 8) ? *_registry : 0;
+        nint agents = Readable(reg + RegistryAgents, 8) ? *(nint*)(reg + RegistryAgents) : 0;
+        if (agents == 0) return null;
+        var seen = new HashSet<nint>();
+        for (int k = 0; k < AgentSlots; k++)
+        {
+            nint ag = Readable(agents + k * 8, 8) ? *(nint*)(agents + k * 8) : 0;
+            if (ag == 0 || !Readable(ag, Fields * 8)) continue;
+            for (int f = 0; f < Fields; f++)
+            {
+                nint p = *(nint*)(ag + f * 8);
+                byte* r = FindInUi(p, seen, widget, node);
+                if (r != null) return r;
+                if (!Readable(p, Fields * 8)) continue;
+                for (int g = 0; g < Fields; g++) { r = FindInUi(*(nint*)(p + g * 8), seen, widget, node); if (r != null) return r; }
+            }
+        }
+        return null;
+    }
+
+    private static byte* FindInUi(nint p, HashSet<nint> seen, string widget, string node)
+    {
+        if (!IsUi(p) || !seen.Add(p)) return null;
+        byte** b = *(byte***)(p + UiWidgets), e = *(byte***)(p + UiWidgetsEnd);
+        for (byte** w = b; w < e && w - b < 2048; w++)
+        {
+            if (!Readable((nint)w, 8)) break;
+            byte* wd = *w;
+            if (wd == null || !Readable((nint)wd, 0x220)) continue;
+            string name = Str(*(byte**)(wd + WidgetName));
+            byte* r = FindNode(wd + WidgetRoot, name == widget, widget, node, 0);
+            if (r != null) return r;
+        }
+        return null;
+    }
+
+    private static byte* FindNode(byte* layer, bool inside, string widget, string node, int depth)
+    {
+        if (depth > 10 || !Readable((nint)layer, LayerFirst + 8)) return null;
+        int guard = 0;
+        for (byte* n = *(byte**)(layer + LayerFirst); n != null && guard++ < 256 && Readable((nint)n, 0x140); n = *(byte**)(n + NodeNext))
+        {
+            int type = *(int*)(n + NodeType);
+            if (type == TextNode) { if (inside && Str(*(byte**)(n + NodeName)) == node) return n; }
+            else if (type == LayerNode) { byte* r = FindNode(n, inside, widget, node, depth + 1); if (r != null) return r; }
+            else if (type == RefNode)
+            {
+                byte* c = *(byte**)(n + RefCache);
+                if (c != null && Readable((nint)c, 0x220))
+                {
+                    byte* r = FindNode(c + WidgetRoot, inside || Str(*(byte**)(c + WidgetName)) == widget, widget, node, depth + 1);
+                    if (r != null) return r;
+                }
+            }
+        }
+        return null;
+    }
+
     public static void RequestDump(string screen, bool hud = false)
     {
         if (_off || _registry == null || _dumps >= MaxDumps || _dumpDue != DateTime.MaxValue) return;
@@ -406,6 +492,7 @@ internal static unsafe class UiTextProbe
                 if (_helpNode != null) PoolLine();
                 if (_copies.Count > 0) ValueLines();
                 long s2 = _profClock.ElapsedTicks;
+                if (AreaPreview.Wanted != null) try { AreaBox(); } catch (Exception e) { AreaPreview.Wanted = null; _dmgNode = null; BattleLog.Write($"area box: {e.Message}"); }
                 if (HudOn && BattleLog.On && _hudLogs < HudLogLimit)
                     try { HudWatch(); } catch (Exception e) { _hudLogs = HudLogLimit; BattleLog.Write($"hud layout: off ({e.Message})"); }
                 long s3 = _profClock.ElapsedTicks;

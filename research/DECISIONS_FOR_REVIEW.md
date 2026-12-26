@@ -102,3 +102,24 @@ Each entry: the question, what I chose, why. Everything here can be changed with
   that keeps the generic character id, so story events stay safe.
 - Victor: area preview shows each unit's base forecast damage, with no hit chance, ideally all at once (for example
   through the game's own damage numbers over each unit). Cycling the box is the fallback (slow for big areas).
+
+## 12. Returning uniques as themselves; area damage in the forecast box (2026-12-26, 2.24.0)
+- Victor: real portrait, sprite and scaled stats, no generic placeholder ("they only show up after the story points
+  have been passed"). Built: the copy takes the unique's character id, gender, birthday bytes, name id, Brave/Faith,
+  its own job (story job id = character id) and its raw stats from when it fell, grown or shrunk to the party level
+  with that job's growth (the game's level-up rule). No gear, no learned abilities; generic job levels earned as before.
+- Story safety, as built: offered only after the original fell (so after it joined the party), never while that id
+  is in the roster, never Ramza/guests/Reis's dragon id. With the copy in the party the game sees the same thing as a
+  vanilla game where that character never fell, so side quests that need the character (Mustadio and Worker 8, Beowulf
+  and Reis, Rapha/Marach at Nelveska) work as in vanilla; their flags stop repeats.
+- Risk to watch: a copy of a character whose story still adds them again later (none known among the offered ids:
+  Rapha/Marach/Mustadio join once). If one shows up twice, the "Never" list gets that id.
+- The name: story units' names come from the name table by id, so the copy may show "Agrias" rather than "Agrias II";
+  the "II" text is still written. Generations still count in Fallen/returned.txt (a fallen copy now closes its
+  generation through its unique id).
+- Fallback: a job with no growth values keeps the 2.23 generic copy.
+- Area preview display: with 2+ units in the aimed area, the game's forecast box (AttackInfo TextDamage) lists every
+  unit's forecast HP damage ("37, 61, 50"), no hit chance. Numbers come from the game's own whole-area forecast (the
+  AI's routine, auto flag on, state restored). Skipped while the AI scores (auto flag set). Text written only over the
+  game's own number on the UI pass after input. Damage numbers over each unit's head (Victor's "ideal") would need the
+  battle's world-to-screen popups: not attempted; the box is the first step. Behind Tests\areapreview.txt for now.

@@ -23,6 +23,12 @@ namespace FFT.Regabonds.Rebalance;
 internal static unsafe class AreaPreview
 {
     public static bool On;
+    // 2.24.0 display (Victor, 2026-12-26: "just having the base damage with no hit chance ... would be great"): when
+    // the aimed area holds 2+ units, the game's own forecast box (AttackInfo .../TextDamage, which shows the cursor
+    // unit's damage) lists every unit's forecast HP damage, e.g. "37, 61, 50". The numbers are the game's own
+    // whole-area forecast (below); the text is written by UiTextProbe on its gated UI frames, only over the number the
+    // game wrote. Logging is separate (Logs\enable.txt).
+    public static string? Wanted; public static int[]? WantedValues; public static long WantedAt;
     private const int UnitSize = 0x200, Units = 21, RecFrom = 0x1B8, RecLen = 0x38, MaxLogs = 80, MaxDumps = 2;
     private static readonly byte[] _key = new byte[20];
     private static readonly List<int> _prev = new();
@@ -69,16 +75,27 @@ internal static unsafe class AreaPreview
             *_autoFlag = 1;
             r = _action(unit, list);
             var sb = new System.Text.StringBuilder($"area preview: AI forecast (record {(own ? "is the unit's own" : "copied in")}) returned {r}; list:");
+            var dmg = new List<int>();
             for (int k = 2; k < 0x40 && list[k] != 0xFF; k++)
             {
                 int t = list[k];
                 if (t >= Units) break;
                 byte* o = units + t * UnitSize;
+                dmg.Add(*(ushort*)(o + 0x1C4));
                 // 2.23.3: decoded from the 2.23.1 run: HP damage is the u16 at unit +0x1C4 (result +0x0C), the hit
                 // chance the byte at +0x1EA (result +0x2C, what the AI adds to its score).
                 sb.Append($"\n  {BattleLog.Unit(o)} HP {*(ushort*)(o + 0x30)}: damage {*(ushort*)(o + 0x1C4)}, hit {o[0x1EA]}%; {Rec(o)}");
             }
-            BattleLog.Write(sb.ToString()); _logs++;
+            if (BattleLog.On && _logs < MaxLogs) { BattleLog.Write(sb.ToString()); _logs++; }
+            if (dmg.Count >= 2 && dmg.Any(d => d > 0))
+            {
+                var shown = dmg.Take(6).Select(d => d.ToString()).ToList();
+                if (dmg.Count > 6) shown.Add($"+{dmg.Count - 6}");
+                Wanted = (dmg.Count > 2 ? "\U000F00C0" : "") + string.Join(", ", shown);
+                WantedValues = dmg.ToArray(); WantedAt = Environment.TickCount64;
+                UiTextProbe.Poke();
+            }
+            else Wanted = null;
         }
         finally
         {
@@ -92,7 +109,11 @@ internal static unsafe class AreaPreview
     /// <summary>After the game's targeting area routine: rec is its 20-byte action record, result what it returned.</summary>
     public static void Seen(byte* rec, int result, byte* units, byte* tiles, byte* width)
     {
-        if (_logs >= MaxLogs || _inside) return;
+        if (_inside) return;
+        // 2.24.0: not while the AI scores its options (it sets the auto flag around its own whole-area forecasts, many
+        // per turn); only the aim the game shows (player aiming, and the moment an action runs).
+        if (_autoFlag != null && *_autoFlag != 0) return;
+        bool log = BattleLog.On && _logs < MaxLogs;
         bool same = true;
         for (int k = 0; k < 20; k++) if (_key[k] != rec[k]) { same = false; break; }
         if (same) return;
@@ -100,7 +121,8 @@ internal static unsafe class AreaPreview
         {
             for (int k = 0; k < 20; k++) _key[k] = rec[k];
             _units = units;
-            if (_prev.Count > 0)
+            Wanted = null;
+            if (_prev.Count > 0 && log)
             {
                 var sb = new System.Text.StringBuilder("area preview: previous area's records now:");
                 foreach (int i in _prev) sb.Append($"\n  unit {i}: {Rec(units + i * UnitSize)}");
@@ -118,13 +140,13 @@ internal static unsafe class AreaPreview
                 $"target kind {rec[0xA]} at {*(short*)(rec + 0xC)},{*(short*)(rec + 0x10)} level {*(short*)(rec + 0xE)}; " +
                 $"area result {result}; {_prev.Count} unit(s) on marked tiles");
             foreach (int i in _prev) s.Append($"\n  {BattleLog.Unit(units + i * UnitSize)} HP {*(ushort*)(units + i * UnitSize + 0x30)}: {Rec(units + i * UnitSize)}");
-            BattleLog.Write(s.ToString()); _logs++;
-            if (_prev.Count >= 1 && result != -1) Forecast(rec, units);
+            if (log) { BattleLog.Write(s.ToString()); _logs++; }
+            if (_prev.Count >= 2 && result != -1) Forecast(rec, units);
             // 2.23.3: one target is enough (the 2.23.1 run never had 2 in an area): the dump shows which HUD pieces
             // carry the cursor box's damage and hit %, which the display will feed.
-            if (_prev.Count >= 1 && _dumps < MaxDumps) { _dumps++; UiTextProbe.RequestDump($"area target {_dumps} (battle HUD included)", hud: true); }
+            if (log && _prev.Count >= 2 && _dumps < MaxDumps) { _dumps++; UiTextProbe.RequestDump($"area target {_dumps} (battle HUD included)", hud: true); }
         }
-        catch (Exception e) { _logs = MaxLogs; BattleLog.Write($"area preview: off ({e.Message})"); }
+        catch (Exception e) { _logs = MaxLogs; On = false; Wanted = null; BattleLog.Write($"area preview: off ({e.Message})"); }
     }
 
     private static string Rec(byte* u)

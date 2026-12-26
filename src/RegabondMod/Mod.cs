@@ -71,7 +71,7 @@ public class Mod : IMod
         EvasionHooks.KnightParry = config.GenericInnates == OnOff.On;
         try { EvasionHooks.Install(exe, hooks, exeBase, Path.Combine(modDir, "ItemEvasion.txt"), log, _keep); } catch (Exception e) { log($"item evasion failed: {e.Message}", true); }
         try { PotionHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"hybrid potions failed: {e.Message}", true); }
-        AreaPreview.On = BattleLog.On && File.Exists(Path.Combine(modDir, "Tests", "areapreview.txt")); // 2.20.0 probe
+        AreaPreview.On = File.Exists(Path.Combine(modDir, "Tests", "areapreview.txt")); // 2.20.0 probe; 2.24.0 area damage in the forecast box (logs need Logs\enable.txt)
         try { AreaPreview.Install(exe, hooks, log); } catch (Exception e) { log($"area preview failed: {e.Message}", true); }
         try { AxeCleave.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"axe cleave failed: {e.Message}", true); }
         try { MoveHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"after-move hooks failed: {e.Message}", true); }

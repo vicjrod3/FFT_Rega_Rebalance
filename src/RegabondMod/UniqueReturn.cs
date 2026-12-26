@@ -238,18 +238,70 @@ internal static unsafe class UniqueReturn
         catch { }
     }
 
+    // 2.24.0 (Victor, 2026-12-26: "the actual character portrait and sprite and their actual scaled stats, no
+    // placeholder generics"): the returning copy is the real character again. It takes the unique's character id
+    // (portrait, sprite, name and story identity all follow it), gender, birthday bytes (+0x05/+0x06), name id
+    // (+0x230), Brave/Faith, its own job (story jobs: job id = character id), and its raw stats as they were when it
+    // fell, grown (or shrunk) to the party's level with that job's growth by the game's level-up rule. No gear, no
+    // learned abilities; the generic job levels its career needs are earned as before. Story safety: it is offered only
+    // after the original fell (so after it joined), never while that id is in the roster, never for the "Never" ids;
+    // with the copy in the party the game sees what vanilla sees when that character never fell.
+    public static bool RealCopy = true;
+    public static int NativeJob = -1;
+    private const int RLevelAt = 0x1D, RRawAt = 0x20, RNameId = 0x230;
+
+    /// <summary>The unique's own job: story jobs have the character's id; otherwise the job it had.</summary>
+    private static int OwnJob(int id, int job) => JobFor(id) >= 0 && id < 0x4A ? id : job;
+
     /// <summary>Turns candidate rec into the returning copy (before the career runs). Returns the target job index.</summary>
-    public static int Prepare(byte* rec, byte[] u, int index, int id)
+    public static int Prepare(byte* rec, byte[] u, int index, int id, Func<int, int, int>? growth = null)
     {
         rec[RBrave] = u[RBrave]; rec[RFaith] = u[RFaith];
         for (int s = 0; s < 7; s++) *(ushort*)(rec + REquip + 2 * s) = 0;
-        ReturningIndex = index; ReturningId = id;
+        ReturningIndex = index; ReturningId = id; NativeJob = -1;
+        if (RealCopy && growth != null && u.Length >= RNameId + 2)
+        {
+            int job = OwnJob(id, u[RJob]), from = Math.Max(1, (int)u[RLevelAt]), to = Math.Max(1, (int)rec[RLevelAt]);
+            var st = new System.Text.StringBuilder();
+            for (int s = 0; s < 5; s++)
+            {
+                int g = growth(job, s);
+                if (g < 2) { st.Clear(); break; }
+                long raw = u[RRawAt + 3 * s] | u[RRawAt + 3 * s + 1] << 8 | u[RRawAt + 3 * s + 2] << 16;
+                if (to > from) for (int l = from; l < to; l++) raw = Math.Min(0xFFFFFF, raw + raw / (g + l));
+                else for (int l = from - 1; l >= to; l--) raw = raw * (g + l) / (g + l + 1);
+                byte* p = rec + RRawAt + 3 * s; p[0] = (byte)raw; p[1] = (byte)(raw >> 8); p[2] = (byte)(raw >> 16);
+                st.Append(s == 0 ? "" : "/").Append(raw);
+            }
+            if (st.Length > 0)
+            {
+                rec[RId] = u[RId]; rec[RGender] = u[RGender]; rec[5] = u[5]; rec[6] = u[6];
+                *(ushort*)(rec + RNameId) = (ushort)(u[RNameId] | u[RNameId + 1] << 8);
+                NativeJob = job;
+                BattleLog.Write($"guild: returning unique 0x{id:X2} as itself: job {job}, raw HP/MP/Sp/PA/MA {st} (Lv{from} -> Lv{to}), name id 0x{*(ushort*)(rec + RNameId):X}");
+            }
+            else BattleLog.Write($"guild: returning unique 0x{id:X2}: job {job} has no growth values; generic copy instead");
+        }
         ReturningName = Name(rec, id, out string why);
         BattleLog.Write(ReturningName != null ? $"guild: returning unique 0x{id:X2} named {ReturningName}" : $"guild: returning unique 0x{id:X2} keeps its generic name ({why})");
         return JobFor(u[RJob]);
     }
 
     public static bool GenderMatches(byte* rec, byte[] u) => (rec[RGender] & 0xC0) == (u[RGender] & 0xC0);
+
+    /// <summary>2.24.0: a returned copy carries the unique's id, so it falls as that unique: its generation is closed.</summary>
+    public static void RealFell(int id)
+    {
+        try
+        {
+            if (FallenHooks.Dir == null) return;
+            var (hired, fell) = History();
+            if (!hired.TryGetValue(id, out int g) || (fell.TryGetValue(id, out int f) && f >= g)) return;
+            File.AppendAllText(Path.Combine(Dir, "returned.txt"), $"fallen {id} {g}" + Environment.NewLine);
+            BattleLog.Write($"fallen unique copy: 0x{id:X2} (generation {g}) fell; the next return is generation {g + 1}");
+        }
+        catch { }
+    }
 
     /// <summary>Called at the hire of candidate index: records the id so it isn't offered again.</summary>
     public static void Hired(int index)
