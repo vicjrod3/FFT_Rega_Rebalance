@@ -1,0 +1,293 @@
+1	Dagger	Knife	repeatable	8	shop Chapter1_Start x1; story enemy x6; move-find rare x2
+2	Mythril Knife	Knife	repeatable	6	shop Chapter1_EnterIgros x1; unplaced enemy x1; story trophy x2; move-find rare x3; move-find common x1
+3	Blind Knife	Knife	repeatable	2	shop Chapter1_SaveElmdor x1; story trophy x1; move-find rare x1
+4	Mage Masher	Knife	repeatable	3	shop Chapter1_KillMiluda x1; poach gobbledygook x1; story enemy x1; story trophy x1; move-find rare x1
+5	Platinum Dagger	Knife	repeatable	1	shop Chapter2_SaveOvelia x1; poach rare floating eye x1; poach malboro x1; move-find rare x1
+6	Main Gauche	Knife	repeatable	1	shop Chapter3_Zalmo x1; poach rare ghast x1; move-find rare x1
+7	Orichalcum Dirk	Knife	repeatable	2	shop Chapter3_MeetVelius x1; story enemy x1; move-find rare x1
+8	Assassin's Dagger	Knife	repeatable	1	shop Chapter3_SaveRafa x1; random enemy x1; unplaced enemy x3; move-find rare x1
+9	Air Knife	Knife	repeatable	1	shop Chapter4_Bethla x1; poach rare ahriman x1; unplaced enemy x2; move-find rare x1
+10	Zwill Straightblade	Knife	repeatable	0	poach rare plague horror x1; unplaced enemy x2
+11	Ninja Blade	NinjaBlade	repeatable	1	shop Chapter3_Start x1; unplaced enemy x2; move-find rare x1
+12	Kunai	NinjaBlade	repeatable	1	shop Chapter3_Zalmo x1; poach rare ghoul x1; unplaced enemy x4; move-find rare x1
+13	Kodachi	NinjaBlade	repeatable	1	shop Chapter3_MeetVelius x1; unplaced enemy x4; move-find rare x1
+14	Ninja Longblade	NinjaBlade	repeatable	1	shop Chapter3_SaveRafa x1; unplaced enemy x2; move-find rare x1
+15	Spellbinder	NinjaBlade	repeatable	1	shop Chapter4_Start x1; unplaced enemy x7; move-find rare x1
+16	Sasuke's Blade	NinjaBlade	unique	1	unplaced enemy x3; move-find rare x1
+17	Iga Blade	NinjaBlade	unique	1	move-find rare x1
+18	Koga Blade	NinjaBlade	unique	1	move-find rare x1
+19	Broadsword	Sword	repeatable	3	shop Chapter1_Start x1; random enemy x6; unplaced enemy x9; story enemy x2; move-find rare x1
+20	Longsword	Sword	repeatable	8	shop Chapter1_EnterIgros x1; story team0 x2; story enemy x4; move-find rare x1; move-find common x1
+21	Iron Sword	Sword	repeatable	4	shop Chapter1_SaveElmdor x1; story trophy x2; unplaced enemy x1; story enemy x1; move-find rare x1
+22	Mythril Sword	Sword	repeatable	8	shop Chapter1_KillMiluda x1; story enemy x3; story trophy x2; move-find rare x3
+23	Blood Sword	Sword	repeatable	3	shop Chapter2_Start x1; poach hydra x1; unplaced enemy x1; story enemy x1; move-find rare x2
+24	Coral Sword	Sword	repeatable	3	shop Chapter2_SaveOvelia x1; poach minotaur x1; story team0 x2; move-find rare x1
+25	Ancient Sword	Sword	repeatable	3	shop Chapter3_Start x1; poach rare gobbledygook x1; unplaced enemy x3; story enemy x1; move-find rare x2
+26	Sleep Blade	Sword	repeatable	1	shop Chapter3_Zalmo x1; poach rare squidraken x1; unplaced enemy x2; move-find rare x1
+27	Platinum Sword	Sword	repeatable	4	shop Chapter3_SaveRafa x1; story enemy x3; unplaced enemy x3; move-find rare x1
+28	Diamond Sword	Sword	repeatable	4	shop Chapter3_MeetVelius x1; story enemy x3; unplaced enemy x3; move-find rare x1
+29	Icebrand	Sword	repeatable	3	shop Chapter4_Start x1; story enemy x2; unplaced enemy x5; move-find rare x1
+30	Runeblade	Sword	repeatable	6	shop Chapter4_Bethla x1; story team0 x2; story enemy x3; unplaced enemy x4; move-find rare x1
+31	Nagnarok	Sword	repeatable	1	poach rare swine x1; unplaced enemy x2; move-find rare x1
+32	Materia Blade	Sword	no source in data	0	unplaced enemy x3
+33	Defender	KnightSword	repeatable	3	poach rare elder treant x1; story enemy x3; unplaced enemy x4
+34	Save the Queen	KnightSword	limited	4	unplaced enemy x39; story enemy x2; story team0 x1; move-find rare x1
+35	Excalibur	KnightSword	unique	1	unplaced enemy x8; move-find rare x1
+36	Ragnarok	KnightSword	unique	2	story trophy x1; unplaced enemy x16; move-find rare x1
+37	Chaos Blade	KnightSword	unique	1	unplaced enemy x1; move-find rare x1
+38	Ashura	Katana	repeatable	2	shop Chapter2_MeetDraclau x1; random enemy x3; move-find rare x2
+39	Kotetsu	Katana	repeatable	2	shop Chapter2_MeetDraclau x1; random enemy x2; move-find rare x2
+40	Bizen Osafune	Katana	repeatable	2	shop Chapter2_SaveAgrias x1; random enemy x2; move-find rare x2
+41	Murasame	Katana	repeatable	2	shop Chapter3_Start x1; random enemy x3; unplaced enemy x2; move-find rare x2
+42	Ame-no-Murakumo	Katana	repeatable	1	shop Chapter3_Zalmo x1; random enemy x1; unplaced enemy x2; move-find rare x1
+43	Kiyomori	Katana	repeatable	1	shop Chapter3_SaveRafa x1; random enemy x1; unplaced enemy x2; move-find rare x1
+44	Muramasa	Katana	repeatable	2	shop Chapter4_Start x1; random enemy x1; story enemy x1; unplaced enemy x2; move-find rare x1
+45	Kiku-ichimonji	Katana	repeatable	1	shop Chapter4_Bethla x1; random enemy x1; unplaced enemy x3; move-find rare x1
+46	Masamune	Katana	unique	1	story enemy x1; unplaced enemy x4
+47	Chirijiraden	Katana	unique	1	unplaced enemy x2; move-find rare x1
+48	Battle Axe	Axe	repeatable	1	shop Chapter1_KillMiluda x1; poach wisenkin x1; unplaced enemy x2; move-find rare x1
+49	Giant's Axe	Axe	repeatable	1	shop Chapter2_MeetDraclau x1; poach rare wisenkin x1; move-find rare x1
+50	Slasher	Axe	repeatable	1	shop Chapter3_Zalmo x1; poach rare minotaur x1; move-find rare x1
+51	Rod	Rod	repeatable	1	shop Chapter1_Start x1; random enemy x1; move-find rare x1
+52	Thunder Rod	Rod	repeatable	2	shop Chapter1_SaveElmdor x1; story trophy x1; move-find rare x1
+53	Flame Rod	Rod	repeatable	2	shop Chapter1_SaveElmdor x1; poach rare bomb x1; story trophy x1; move-find rare x1
+54	Ice Rod	Rod	repeatable	1	shop Chapter1_SaveElmdor x1; move-find rare x1
+55	Poison Rod	Rod	repeatable	1	shop Chapter2_SaveOvelia x1; move-find rare x1
+56	Wizard's Rod	Rod	repeatable	2	shop Chapter3_MeetVelius x1; poach dark behemoth x1; story enemy x1; unplaced enemy x5; move-find rare x1
+57	Dragon Rod	Rod	repeatable	2	poach rare blue dragon x1; story enemy x2; unplaced enemy x3; unplaced trophy x1
+58	Rod of Faith	Rod	unique	1	unplaced enemy x2; move-find rare x1
+59	Oak Staff	Staff	repeatable	2	shop Chapter1_Start x1; story enemy x1; unplaced enemy x2; move-find rare x1
+60	White Staff	Staff	repeatable	3	shop Chapter1_SaveElmdor x1; story team0 x1; story enemy x1; unplaced enemy x2; move-find rare x1
+61	Healing Staff	Staff	repeatable	4	shop Chapter1_KillMiluda x1; poach rare dryad x1; story team0 x3; unplaced enemy x2; move-find rare x1
+62	Serpent Staff	Staff	repeatable	1	shop Chapter2_SaveOvelia x1; unplaced enemy x2; move-find rare x1
+63	Mage's Staff	Staff	repeatable	1	shop Chapter2_SaveAgrias x1; unplaced enemy x5; move-find rare x1
+64	Golden Staff	Staff	repeatable	2	shop Chapter3_MeetVelius x1; poach treant x1; story enemy x1; unplaced enemy x6; move-find rare x1
+65	Zeus Mace	Staff	unique	2	story enemy x1; unplaced enemy x4; unplaced trophy x1; move-find rare x1
+66	Staff of the Magi	Staff	unique	1	move-find rare x1
+67	Iron Flail	Flail	repeatable	1	shop Chapter2_SaveAgrias x1; move-find rare x1
+68	Flail of Flame	Flail	repeatable	1	shop Chapter3_Zalmo x1; poach rare grenade x1; move-find rare x1
+69	Morning Star	Flail	repeatable	1	shop Chapter3_SaveRafa x1; unplaced enemy x2; move-find rare x1
+70	Scorpion Tail	Flail	repeatable	0	poach rare hydra x1
+71	Romandan Pistol	Gun	repeatable	2	shop Chapter2_MeetDraclau x1; random enemy x3; story team0 x1; move-find rare x1
+72	Mythril Gun	Gun	repeatable	17	shop Chapter3_Zalmo x1; poach rare revenant x1; random enemy x3; story enemy x13; story trophy x1; unplaced enemy x13; move-find rare x3
+73	Stoneshooter	Gun	repeatable	0	poach rare dark behemoth x1; random enemy x1; unplaced enemy x2
+74	Glacial Gun	Gun	repeatable	3	random enemy x1; story enemy x2; unplaced enemy x5; move-find rare x1
+75	Blaze Gun	Gun	repeatable	2	random enemy x1; unplaced enemy x8; story enemy x1; move-find rare x1
+76	Blaster	Gun	repeatable	2	random enemy x1; story enemy x1; unplaced enemy x5; move-find rare x1
+77	Bowgun	Crossbow	repeatable	3	shop Chapter1_Start x1; story enemy x2; unplaced enemy x2; move-find rare x1
+78	Knightslayer	Crossbow	repeatable	2	shop Chapter1_KillMiluda x1; story enemy x1; unplaced enemy x2; move-find rare x1
+79	Crossbow	Crossbow	repeatable	2	shop Chapter2_MeetDraclau x1; story enemy x1; unplaced enemy x2; move-find rare x1
+80	Poison Crossbow	Crossbow	repeatable	1	shop Chapter3_Start x1; unplaced enemy x2; move-find rare x1
+81	Hunting Crossbow	Crossbow	repeatable	1	shop Chapter3_MeetVelius x1; poach rare steelhawk x1; move-find rare x1
+82	Gastrophetes	Crossbow	repeatable	1	shop Chapter4_Bethla x1; random enemy x1; unplaced enemy x5; move-find rare x1
+83	Longbow	Bow	repeatable	3	shop Chapter1_SaveElmdor x1; story enemy x2; unplaced enemy x3; move-find rare x1
+84	Silver Bow	Bow	repeatable	1	shop Chapter1_KillMiluda x1; move-find rare x1
+85	Ice Bow	Bow	repeatable	2	shop Chapter2_Start x1; story enemy x1; move-find rare x1
+86	Lightning Bow	Bow	repeatable	1	shop Chapter2_MeetDraclau x1; move-find rare x1
+87	Windslash Bow	Bow	repeatable	1	shop Chapter3_MeetVelius x1; unplaced enemy x1; move-find rare x1
+88	Mythril Bow	Bow	repeatable	4	shop Chapter3_Start x1; story trophy x1; move-find rare x3
+89	Artemis Bow	Bow	repeatable	0	shop Chapter4_Bethla x1; poach rare behemoth king x1; random enemy x1; unplaced enemy x5
+90	Yoichi Bow	Bow	repeatable	2	random enemy x1; story enemy x1; unplaced enemy x3; move-find rare x1
+91	Perseus Bow	Bow	unique	1	unplaced enemy x4; move-find rare x1
+92	Lamia's Harp	Instrument	repeatable	1	shop Chapter2_MeetDraclau x1; unplaced enemy x3; move-find rare x1
+93	Bloodstring Harp	Instrument	repeatable	1	shop Chapter3_MeetVelius x1; unplaced enemy x3; move-find rare x1
+94	Faerie Harp	Instrument	repeatable	1	poach rare treant x1; unplaced enemy x3; move-find rare x1
+95	Battle Folio	Book	repeatable	3	shop Chapter2_MeetDraclau x1; story trophy x2; unplaced enemy x3; move-find rare x1
+96	Bestiary	Book	repeatable	2	shop Chapter3_Zalmo x1; story team0 x1; unplaced enemy x3; move-find rare x1
+97	Papyrus Codex	Book	repeatable	1	shop Chapter3_MeetVelius x1; move-find rare x1
+98	Omnilex	Book	repeatable	0	poach rare greater malboro x1; unplaced enemy x1
+99	Javelin	Polearm	repeatable	2	shop Chapter2_Start x1; move-find common x1; move-find rare x1
+100	Spear	Polearm	repeatable	1	shop Chapter2_MeetDraclau x1; move-find rare x1
+101	Mythril Spear	Polearm	repeatable	2	shop Chapter3_Start x1; story trophy x1; move-find rare x1
+102	Partisan	Polearm	repeatable	1	shop Chapter3_MeetVelius x1; poach rare bonesnatch x1; move-find rare x1
+103	Obelisk	Polearm	repeatable	1	shop Chapter4_Bethla x1; unplaced enemy x3; move-find rare x1
+104	Holy Lance	Polearm	repeatable	0	poach sekhret x1; unplaced enemy x3
+105	Dragon Whisker	Polearm	repeatable	0	poach rare red dragon x1; unplaced enemy x4
+106	Javelin	Polearm	unique	1	unplaced enemy x3; move-find rare x1
+107	Cypress Pole	Pole	repeatable	1	shop Chapter2_SaveOvelia x1; random enemy x1; unplaced enemy x3; move-find rare x1
+108	Battle Bamboo	Pole	repeatable	1	shop Chapter2_MeetDraclau x1; unplaced enemy x3; move-find rare x1
+109	Musk Pole	Pole	repeatable	4	shop Chapter3_Start x1; story enemy x1; story team0 x2; unplaced enemy x3; move-find rare x1
+110	Iron Fan	Pole	repeatable	1	shop Chapter3_Zalmo x1; unplaced enemy x3; move-find rare x1
+111	Gokuu's Pole	Pole	repeatable	4	shop Chapter3_MeetVelius x1; story enemy x3; unplaced enemy x3; move-find rare x1
+112	Ivory Pole	Pole	repeatable	0	poach rare sekhret x1; unplaced enemy x3
+113	Eight-fluted Pole	Pole	repeatable	1	shop Chapter4_Bethla x1; unplaced enemy x4; move-find rare x1
+114	Whale Whisker	Pole	repeatable	0	poach rare tiamat x1
+115	Catskin Bag	Bag	repeatable	1	shop Chapter3_Start x1; poach rare vampire cat x1; unplaced enemy x1; move-find rare x1
+116	Fallingstar Bag	Bag	repeatable	0	poach rare wild boar x1
+117	Proudhide Bag	Bag	repeatable	1	shop Chapter3_MeetVelius x1; poach rare behemoth x1; move-find rare x1
+118	Hardscale Bag	Bag	repeatable	1	shop Chapter4_Bethla x1; poach rare dragon x1; unplaced enemy x1; unplaced trophy x1; move-find rare x1
+119	Damask Cloth	Cloth	repeatable	1	shop Chapter3_Zalmo x1; move-find rare x1
+120	Cashmere	Cloth	repeatable	1	shop Chapter3_SaveRafa x1; poach blue dragon x1; move-find rare x1
+121	Wyrmweave Silk	Cloth	repeatable	0	poach tiamat x1; unplaced enemy x4
+128	Escutcheon	Shield	repeatable	3	shop Chapter1_Start x1; random enemy x1; story enemy x1; unplaced enemy x3; move-find common x1; move-find rare x1
+129	Buckler	Shield	repeatable	2	shop Chapter1_SaveElmdor x1; move-find rare x2
+130	Bronze Shield	Shield	repeatable	4	shop Chapter1_KillMiluda x1; story enemy x2; story trophy x1; move-find rare x1
+131	Round Shield	Shield	repeatable	2	shop Chapter2_Start x1; story enemy x1; unplaced enemy x1; move-find rare x1
+132	Mythril Shield	Shield	repeatable	7	shop Chapter2_SaveOvelia x1; unplaced enemy x1; story team0 x2; story enemy x1; story trophy x1; move-find rare x3
+133	Golden Shield	Shield	repeatable	2	shop Chapter2_MeetDraclau x1; story enemy x1; move-find rare x1
+134	Ice Shield	Shield	repeatable	1	shop Chapter3_Start x1; poach rare malboro x1; move-find rare x1
+135	Flame Shield	Shield	repeatable	1	shop Chapter3_Start x1; poach rare exploder x1; move-find rare x1
+136	Aegis Shield	Shield	repeatable	4	shop Chapter3_Zalmo x1; story enemy x2; story team0 x1; unplaced enemy x1; move-find rare x1
+137	Diamond Shield	Shield	repeatable	2	shop Chapter3_MeetVelius x1; story enemy x1; unplaced enemy x1; move-find rare x1
+138	Platinum Shield	Shield	repeatable	4	shop Chapter4_Start x1; story enemy x2; story team0 x1; unplaced enemy x1; move-find rare x1
+139	Crystal Shield	Shield	repeatable	5	shop Chapter4_Bethla x1; story enemy x3; story team0 x1; unplaced enemy x18; move-find rare x1
+140	Genji Shield	Shield	repeatable	1	shop Chapter4_KillElmdor x1; story enemy x1; unplaced enemy x2
+141	Kaiser Shield	Shield	unique	2	story enemy x1; unplaced enemy x3; move-find rare x1
+142	Venetian Shield	Shield	unique	1	unplaced enemy x3; move-find rare x1
+143	Escutcheon	Shield	unique	1	unplaced enemy x11; move-find rare x1
+144	Leather Helm	Helmet	repeatable	1	shop Chapter1_Start x1; random enemy x2; move-find rare x1
+145	Bronze Helm	Helmet	repeatable	1	shop Chapter1_EnterIgros x1; move-find rare x1
+146	Iron Helm	Helmet	repeatable	2	shop Chapter1_SaveElmdor x1; unplaced enemy x3; story enemy x1; move-find rare x1
+147	Barbut	Helmet	repeatable	4	shop Chapter2_Start x1; story enemy x3; move-find rare x1
+148	Mythril Helm	Helmet	repeatable	4	shop Chapter2_SaveOvelia x1; story trophy x1; move-find rare x3
+149	Golden Helm	Helmet	repeatable	2	shop Chapter2_MeetDraclau x1; story team0 x1; move-find rare x1
+150	Close Helmet	Helmet	repeatable	2	shop Chapter2_SaveAgrias x1; move-find rare x2
+151	Diamond Helm	Helmet	repeatable	2	shop Chapter3_Zalmo x1; story enemy x1; unplaced enemy x1; move-find rare x1
+152	Platinum Helm	Helmet	repeatable	3	shop Chapter3_SaveRafa x1; story enemy x2; unplaced enemy x2; move-find rare x1
+153	Circlet	Helmet	repeatable	6	shop Chapter3_SaveRafa x1; story enemy x2; story team0 x2; story trophy x1; unplaced enemy x1; move-find rare x1
+154	Crystal Helm	Helmet	repeatable	6	shop Chapter4_Bethla x1; story enemy x4; story team0 x1; unplaced enemy x20; move-find rare x1
+155	Genji Helm	Helmet	repeatable	1	shop Chapter4_KillElmdor x1; story enemy x1; unplaced enemy x155
+156	Grand Helm	Helmet	unique	1	unplaced enemy x13; move-find rare x1
+157	Leather Cap	Hat	repeatable	2	shop Chapter1_Start x1; random enemy x5; unplaced enemy x2; story enemy x1; move-find rare x1
+158	Plumed Hat	Hat	repeatable	1	shop Chapter1_EnterIgros x1; unplaced enemy x1; move-find rare x1
+159	Red Hood	Hat	repeatable	1	shop Chapter1_SaveElmdor x1; unplaced enemy x1; move-find rare x1
+160	Headgear	Hat	repeatable	2	shop Chapter2_Start x1; story team0 x1; unplaced enemy x1; move-find rare x1
+161	Wizard's Hat	Hat	repeatable	4	shop Chapter2_SaveOvelia x1; story team0 x2; story enemy x1; move-find rare x1
+162	Green Beret	Hat	repeatable	1	shop Chapter2_MeetDraclau x1; move-find rare x1
+163	Headband	Hat	repeatable	1	shop Chapter3_Start x1; move-find rare x1
+164	Celebrant's Miter	Hat	repeatable	4	shop Chapter3_Zalmo x1; story team0 x2; story enemy x1; unplaced enemy x2; move-find rare x1
+165	Black Cowl	Hat	repeatable	3	shop Chapter3_MeetVelius x1; story enemy x2; unplaced enemy x5; move-find rare x1
+166	Gold Hairpin	Hat	repeatable	2	shop Chapter3_SaveRafa x1; story enemy x1; unplaced enemy x9; unplaced trophy x1; move-find rare x1
+167	Lambent Hat	Hat	repeatable	3	shop Chapter4_Bethla x1; story enemy x2; unplaced enemy x6; move-find rare x1
+168	Thief's Cap	Hat	repeatable	3	shop Chapter4_KillElmdor x1; story team0 x1; story enemy x1; unplaced enemy x7; move-find rare x1
+169	Hairband	HairAdornment	repeatable	1	shop Chapter4_KillElmdor x1; poach rare pig x1; story enemy x1; unplaced trophy x1; unplaced enemy x5
+170	Barrette	HairAdornment	repeatable	2	shop Chapter4_KillElmdor x1; poach rare red chocobo x1; story team0 x1; story enemy x1; unplaced enemy x4
+171	Ribbon	HairAdornment	repeatable	2	shop Chapter4_KillElmdor x1; poach wild boar x1; story team0 x2; unplaced enemy x20
+172	Leather Armor	Armor	repeatable	1	shop Chapter1_Start x1; random enemy x2; move-find rare x1
+173	Linen Cuirass	Armor	repeatable	1	shop Chapter1_EnterIgros x1; move-find rare x1
+174	Bronze Armor	Armor	repeatable	1	shop Chapter1_SaveElmdor x1; move-find rare x1
+175	Chainmail	Armor	repeatable	5	shop Chapter1_KillMiluda x1; unplaced enemy x1; story enemy x4; move-find rare x1
+176	Mythril Armor	Armor	repeatable	4	shop Chapter2_Start x1; story trophy x1; move-find rare x3
+177	Plate Mail	Armor	repeatable	2	shop Chapter2_SaveOvelia x1; story team0 x1; move-find rare x1
+178	Golden Armor	Armor	repeatable	2	shop Chapter2_MeetDraclau x1; story team0 x1; move-find rare x1
+179	Diamond Armor	Armor	repeatable	3	shop Chapter3_Zalmo x1; story enemy x1; story trophy x1; unplaced enemy x1; move-find rare x1
+180	Platinum Armor	Armor	repeatable	3	shop Chapter3_SaveRafa x1; story enemy x2; unplaced enemy x2; move-find rare x1
+181	Carabineer Mail	Armor	repeatable	6	shop Chapter4_Start x1; story enemy x3; story team0 x1; story trophy x1; move-find rare x1
+182	Crystal Mail	Armor	repeatable	6	shop Chapter4_Bethla x1; story enemy x4; story team0 x1; unplaced enemy x19; move-find rare x1
+183	Genji Armor	Armor	repeatable	1	shop Chapter4_KillElmdor x1; story enemy x1; unplaced enemy x155; unplaced trophy x1
+184	Mirror Mail	Armor	repeatable	1	shop Chapter4_Bethla x1; unplaced enemy x2; move-find rare x1
+185	Maximillian	Armor	unique	1	unplaced enemy x16; move-find rare x1
+186	Clothing	Clothing	repeatable	4	shop Chapter1_Start x1; random enemy x5; story enemy x3; unplaced enemy x1; move-find rare x1
+187	Leather Clothing	Clothing	repeatable	3	shop Chapter1_EnterIgros x1; random enemy x1; unplaced enemy x3; story enemy x2; move-find rare x1
+188	Leather Plate	Clothing	repeatable	1	shop Chapter1_SaveElmdor x1; move-find rare x1
+189	Ringmail	Clothing	repeatable	1	shop Chapter1_KillMiluda x1; move-find rare x1
+190	Mythril Vest	Clothing	repeatable	4	shop Chapter2_Start x1; story team0 x1; move-find rare x3
+191	Adamant Vest	Clothing	repeatable	1	shop Chapter2_SaveOvelia x1; move-find rare x1
+192	Wizard Clothing	Clothing	repeatable	2	shop Chapter2_MeetDraclau x1; story team0 x1; unplaced enemy x3; move-find rare x1
+193	Brigandine	Clothing	repeatable	1	shop Chapter2_SaveAgrias x1; move-find rare x1
+194	Jujitsu Gi	Clothing	repeatable	1	shop Chapter3_Zalmo x1; unplaced enemy x1; move-find rare x1
+195	Power Garb	Clothing	repeatable	1	shop Chapter3_MeetVelius x1; unplaced enemy x4; move-find rare x1
+196	Gaia Gear	Clothing	repeatable	3	shop Chapter4_Start x1; story team0 x1; story enemy x1; unplaced enemy x6; move-find rare x1
+197	Ninja Gear	Clothing	unique	1	unplaced enemy x1; move-find rare x1
+198	Black Garb	Clothing	repeatable	3	shop Chapter4_Bethla x1; story team0 x1; story enemy x1; unplaced enemy x16; move-find rare x1
+199	Rubber Suit	Clothing	repeatable	0	poach rare greater hydra x1
+200	Hempen Robe	Robe	repeatable	3	shop Chapter1_SaveElmdor x1; story trophy x1; move-find rare x1; move-find common x1
+201	Silken Robe	Robe	repeatable	2	shop Chapter1_KillMiluda x1; story trophy x1; move-find rare x1
+202	Wizard's Robe	Robe	repeatable	3	shop Chapter2_MeetDraclau x1; story team0 x1; story enemy x1; move-find rare x1
+203	Chameleon Robe	Robe	repeatable	1	shop Chapter3_Zalmo x1; poach rare ochu x1; move-find rare x1
+204	White Robe	Robe	repeatable	5	shop Chapter3_MeetVelius x1; story enemy x2; story team0 x2; unplaced enemy x1; move-find rare x1
+205	Black Robe	Robe	repeatable	2	shop Chapter3_SaveRafa x1; story enemy x1; move-find rare x1
+206	Luminous Robe	Robe	repeatable	6	shop Chapter4_Bethla x1; story enemy x2; story team0 x3; unplaced enemy x3; move-find rare x1
+207	Lordly Robe	Robe	unique	1	unplaced enemy x5; move-find rare x1
+208	Battle Boots	Shoes	repeatable	5	shop Chapter1_EnterIgros x1; poach rare red panther x1; unplaced enemy x1; story team0 x2; story trophy x1; story enemy x1; move-find rare x1
+209	Spiked Boots	Shoes	repeatable	4	shop Chapter2_Start x1; story enemy x3; move-find rare x1
+210	Germinas Boots	Shoes	repeatable	7	shop Chapter3_Zalmo x1; poach rare coeurl x1; story enemy x4; story trophy x1; story team0 x1; unplaced enemy x5; move-find rare x1
+211	Rubber Boots	Shoes	repeatable	3	shop Chapter2_MeetDraclau x1; poach rare jura aevis x1; story enemy x2; unplaced enemy x1; move-find rare x1
+212	Winged Boots	Shoes	repeatable	3	shop Chapter3_Start x1; unplaced enemy x8; story enemy x1; story trophy x1; move-find rare x1
+213	Hermes Shoes	Shoes	repeatable	4	shop Chapter3_SaveRafa x1; story team0 x2; story enemy x1; unplaced enemy x2; unplaced trophy x1; move-find rare x1
+214	Red Shoes	Shoes	repeatable	2	shop Chapter4_Bethla x1; story team0 x1; unplaced enemy x2; move-find rare x1
+215	Power Gauntlets	Armguard	repeatable	5	shop Chapter2_SaveOvelia x1; story enemy x4; unplaced enemy x2; move-find rare x1
+216	Genji Gloves	Armguard	repeatable	1	shop Chapter4_KillElmdor x1; story enemy x1; unplaced enemy x2
+217	Magepower Gloves	Armguard	repeatable	1	shop Chapter3_Start x1; move-find rare x1
+218	Bracers	Armguard	repeatable	2	shop Chapter3_SaveRafa x1; story team0 x1; unplaced enemy x4; move-find rare x1
+219	Reflect Ring	Ring	repeatable	2	shop Chapter3_Start x1; unplaced enemy x1; move-find rare x2
+220	Protect Ring	Ring	repeatable	3	shop Chapter2_MeetDraclau x1; poach elder treant x1; story trophy x1; unplaced enemy x3; move-find rare x2
+221	Magick Ring	Ring	repeatable	4	shop Chapter3_MeetVelius x1; story trophy x1; story enemy x1; unplaced enemy x3; move-find rare x2
+222	Cursed Ring	Ring	unique	2	story trophy x1; move-find rare x1
+223	Angel Ring	Ring	repeatable	3	shop Chapter4_Start x1; story trophy x1; unplaced enemy x2; move-find rare x2
+224	Diamond Bracelet	Armlet	repeatable	5	shop Chapter2_SaveAgrias x1; story team0 x1; story enemy x2; unplaced enemy x7; unplaced trophy x1; move-find rare x2
+225	Jade Armlet	Armlet	repeatable	4	shop Chapter3_Zalmo x1; poach dragon x1; story enemy x1; story trophy x1; unplaced enemy x1; move-find rare x2
+226	Japa Mala	Armlet	repeatable	4	shop Chapter3_MeetVelius x1; story enemy x2; unplaced enemy x21; move-find rare x2
+227	Nu Khai Armband	Armlet	repeatable	4	shop Chapter3_Start x1; poach ochu x1; story enemy x2; unplaced enemy x1; move-find rare x2
+228	Guardian Bracelet	Armlet	repeatable	2	shop Chapter2_MeetDraclau x1; poach behemoth x1; story trophy x1; unplaced enemy x2; move-find rare x1
+229	Shoulder Cape	Cloak	repeatable	3	shop Chapter1_SaveElmdor x1; poach squidraken x1; story enemy x2; move-find rare x1
+230	Leather Cloak	Cloak	repeatable	1	shop Chapter2_Start x1; move-find rare x1
+231	Mage's Cloak	Cloak	repeatable	2	shop Chapter2_MeetDraclau x1; poach skeletal fiend x1; story enemy x1; unplaced enemy x4; move-find rare x1
+232	Elven Cloak	Cloak	repeatable	10	shop Chapter3_Zalmo x1; poach rare skeletal fiend x1; story enemy x6; story team0 x2; story trophy x1; unplaced enemy x2; move-find rare x1
+233	Vampire Cape	Cloak	repeatable	1	shop Chapter3_SaveRafa x1; poach rare mindflayer x1; move-find rare x1
+234	Featherweave Cloak	Cloak	repeatable	6	shop Chapter4_Bethla x1; poach rare cockatrice x1; story team0 x3; story enemy x2; unplaced enemy x3; move-find rare x1
+235	Invisibility Cloak	Cloak	unique	1	move-find rare x1
+236	Chantage	Perfume	repeatable	1	poach swine x1; story enemy x1; unplaced enemy x3
+237	Envoûtement	Perfume	repeatable	0	poach behemoth king x1; unplaced enemy x2
+238	Septième Sens	Perfume	repeatable	0	poach greater hydra x1; unplaced enemy x4
+239	Sortilège	Perfume	repeatable	0	poach red dragon x1; unplaced enemy x4; unplaced trophy x1
+256	Materia Blade+	Sword	repeatable	2	shop Chapter1_Start x1; move-find rare x1; move-find common x1
+257	Akademy Blade	Sword	repeatable	0	shop Chapter1_Start x1
+258	Akademy Beret	Hat	repeatable	0	shop Chapter1_Start x1
+259	Akademy Tunic	Clothing	repeatable	0	shop Chapter1_Start x1
+260	Ring of Aptitude	Ring	repeatable	0	shop Chapter1_Start x1
+261	Moonblade		no source in data	0	
+262	Onion Sword		no source in data	0	
+263	Ras Algethi		no source in data	0	
+264	Fomalhaut		no source in data	0	
+265	Francisca		no source in data	0	
+266	Golden Axe		no source in data	0	
+267	Orochi		no source in data	0	
+268	Moonsilk Blade		no source in data	0	
+269	Nirvana		no source in data	0	
+270	Dreamwaker		no source in data	0	
+271	Stardust Rod		no source in data	0	
+272	Crown Scepter		no source in data	0	
+273	Vesper		no source in data	0	
+274	Sagittarius Bow		no source in data	0	
+275	Durandal		no source in data	0	
+276	Gae Bolg		no source in data	0	
+277	Gungnir		no source in data	0	
+278	Chaosbringer		no source in data	0	
+279	Deathbringer		no source in data	0	
+280	Arondight		no source in data	0	
+281	Balmung		no source in data	0	
+282	Valhalla		no source in data	0	
+283	?		no source in data	0	
+284	?		no source in data	0	
+285	?		no source in data	0	
+286	?		no source in data	0	
+287	?		no source in data	0	
+288	Onion Shield		no source in data	0	
+289	Reverie Shield		no source in data	0	
+290	?		no source in data	0	
+291	?		no source in data	0	
+292	Vanguard Helm		no source in data	0	
+293	Onion Helm		no source in data	0	
+294	Acacia Hat		no source in data	0	
+295	Brass Coronet		no source in data	0	
+296	?		no source in data	0	
+297	?		no source in data	0	
+298	?		no source in data	0	
+299	?		no source in data	0	
+300	Grand Armor		no source in data	0	
+301	Onion Armor		no source in data	0	
+302	Minerva Bustier		no source in data	0	
+303	Mirage Vest		no source in data	0	
+304	Brave Suit		no source in data	0	
+305	Sage's Robe		no source in data	0	
+306	?		no source in data	0	
+307	?		no source in data	0	
+308	Gaius Caligae		no source in data	0	
+309	Brigand's Gloves		no source in data	0	
+310	Onion Gloves		no source in data	0	
+311	Empyreal Armband		no source in data	0	
+312	Tynar Rouge		no source in data	0	
+313	Sage's Ring		no source in data	0	
+314	?		no source in data	0	
+315	?		no source in data	0	
