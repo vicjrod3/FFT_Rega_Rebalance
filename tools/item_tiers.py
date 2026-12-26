@@ -17,6 +17,14 @@ LEGENDARY_UNSOLD = {'Excalibur', 'Ragnarok', 'Chaos Blade', 'Save the Queen', 'M
                     'Materia Blade', 'Invisibility Cloak'}
 MARK = {'Legendary': '★ '}
 LABELLED = {'Legendary'}
+# 2026-12-26 (Regabond): Unique = at most twice per playthrough, no repeatable source (research/legendary_sources.md).
+# Independent of Legendary; no marker, only the tier line. WotL items (261+) count as Unique under the default
+# "WotL legendary items in shops: Never".
+UNIQUE = {16, 17, 18, 32, 35, 36, 37, 46, 47, 58, 65, 66, 91, 141, 142, 156, 185, 197, 207, 222, 235}
+def tags(i, t):
+    out = [t] if t in LABELLED else []
+    if i in UNIQUE or i >= 261: out.append('Unique')
+    return ', '.join(out)
 TIER_LINE = '\n<color=151>Tier:</color> '
 
 def items():
@@ -32,7 +40,7 @@ def clean_name(n):
     return re.sub(r'^[☆★]\s?', '', n or '')
 
 def clean_desc(t):
-    return re.sub(r'\n<color=151>Tier:</color> [A-Za-z]+(?=\n|$)', '', t or '')
+    return re.sub(r'\n<color=151>Tier:</color> [A-Za-z, ]+(?=\n|$)', '', t or '')
 
 def tier(i, name, data):
     e = data.get(i, {})
@@ -59,11 +67,12 @@ def main():
         for k, n, dsc in rows:
             base = clean_name(n)
             t = tier(k, base, data) if n else None
-            if t not in LABELLED:
+            tg = tags(k, t) if n else ''
+            if not tg:
                 newn, newd = (base if n else n), clean_desc(dsc) if dsc else dsc
             else:
                 newn = MARK.get(t, '') + base
-                newd = dsc if (dsc or '').count(TIER_LINE + t) == 1 and (dsc or '').count('Tier:') == 1 else clean_desc(dsc) + TIER_LINE + t
+                newd = dsc if (dsc or '').count(TIER_LINE + tg) == 1 and (dsc or '').count('Tier:') == 1 else clean_desc(dsc) + TIER_LINE + tg
             if (newn, newd) != (n, dsc): c.execute('update "Item-en" set Name=?, Description=? where Key=?', (newn, newd, k))
             out.append((k, base, t, data.get(k, {}).get('ShopAvailability', ''), data.get(k, {}).get('ItemCategory', ''), len(newn or '')))
         c.commit()

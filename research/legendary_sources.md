@@ -58,3 +58,10 @@ table, the game's poach table poachitem.en.nxd). Full per-item table: research/i
 
 Left out on purpose: the unsold second Javelin and Escutcheon (same item as the shop ones by name).
 Everything else (214 items) is repeatable: shops, or Den products of poached carcasses.
+
+## Applied (2.24.3)
+tools/item_tiers.py (UNIQUE set; WotL items 261+ Unique) on all four item.en copies: 58 "Legendary, Unique",
+2 "Legendary" (Save the Queen, Yoichi Bow), 3 "Unique" (Rod of Faith, Ninja Gear, Cursed Ring).
+The "WotL legendary items in shops" option only changes WotLItemData (shop availability) and has no text copies of
+its own, so with it on the WotL items still read "Unique" although they can be bought. Logged; fix if the option is
+kept past testing (it would need its own item.en copies).

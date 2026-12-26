@@ -1,6 +1,6 @@
 {
  "mod": "Regabond's Rebalance",
- "version": "2.24.2",
+ "version": "2.24.3",
  "notes": "Effective data with every Configure Mod option at its default. Chapters: Ch1..Ch4 by shop unlock; \"rare\" = not sold.",
  "chapter_levels": {
   "Ch1": 1,
@@ -87,6 +87,7 @@
   },
   "tier": {
    "Legendary": "Rare gear that punches above the rest (marked with a star).",
+   "Unique": "Can be had at most once or twice in a playthrough (no shop, Den or random-battle source).",
    "rare": "Not sold: found, stolen, poached or story reward."
   }
  },
@@ -850,7 +851,7 @@
    "abilities": "starts with Haste; range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 15; XA (PA+Sp)/2",
    "feature_score": 2.0,
    "effective_hp": null,
-   "description": "A legendary ninja's sword.\nGrants: Haste (battle start)\nScaling: PA and Speed\nTier: Legendary",
+   "description": "A legendary ninja's sword.\nGrants: Haste (battle start)\nScaling: PA and Speed\nTier: Legendary, Unique",
    "keywords": [
     "Doublehand-able",
     "Haste",
@@ -895,7 +896,7 @@
    "abilities": "Move +1; range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 10; XA (PA+Sp)/2",
    "feature_score": 1.5,
    "effective_hp": null,
-   "description": "An exquisitely crafted ninja sword that was once used by a secret society.\nEquipped: Move +1\nScaling: PA and Speed\nTier: Legendary",
+   "description": "An exquisitely crafted ninja sword that was once used by a secret society.\nEquipped: Move +1\nScaling: PA and Speed\nTier: Legendary, Unique",
    "keywords": [
     "Doublehand-able",
     "Move",
@@ -938,7 +939,7 @@
    "abilities": "on hit: AllOrNothing: Undead (19%); range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 5; XA (PA+Sp)/2",
    "feature_score": 0.5,
    "effective_hp": null,
-   "description": "A powerful ninja sword that was once used by a secret society.\nOn hit: 19% Undead\nScaling: PA and Speed\nTier: Legendary",
+   "description": "A powerful ninja sword that was once used by a secret society.\nOn hit: 19% Undead\nScaling: PA and Speed\nTier: Legendary, Unique",
    "keywords": [
     "Doublehand-able",
     "PA",
@@ -1532,7 +1533,7 @@
    "abilities": "range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 30; required for Cloud's Limit skills",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "The sword belonging to Cloud, the extraplanar wanderer. It was designed for members of SOLDIER, allowing them to fight to their full potential.\nScaling: PA\nTier: Legendary",
+   "description": "The sword belonging to Cloud, the extraplanar wanderer. It was designed for members of SOLDIER, allowing them to fight to their full potential.\nScaling: PA\nTier: Legendary, Unique",
    "keywords": [
     "Doublehand-able",
     "Throw-able",
@@ -1669,7 +1670,7 @@
    "abilities": "always Haste; absorbs Holy; boosts Holy; Holy element; range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 35; damage scales with Brave; Holy Sword skills scale with its WP",
    "feature_score": 6.0,
    "effective_hp": null,
-   "description": "It is said that only the true heir to the throne can wield this legendary knight's sword.\nElement: Holy\nGrants: Haste\nAbsorbs: Holy\nBoosts: Holy\nScaling: PA and Brave\nTier: Legendary",
+   "description": "It is said that only the true heir to the throne can wield this legendary knight's sword.\nElement: Holy\nGrants: Haste\nAbsorbs: Holy\nBoosts: Holy\nScaling: PA and Brave\nTier: Legendary, Unique",
    "keywords": [
     "Brave",
     "Doublehand-able",
@@ -1716,7 +1717,7 @@
    "abilities": "always Shell; range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 20; damage scales with Brave; Holy Sword skills scale with its WP",
    "feature_score": 2.0,
    "effective_hp": null,
-   "description": "This knight's sword is mentioned in tales about the end of the world. It provides defense against spellcraft.\nGrants: Shell\nScaling: PA and Brave\nTier: Legendary",
+   "description": "This knight's sword is mentioned in tales about the end of the world. It provides defense against spellcraft.\nGrants: Shell\nScaling: PA and Brave\nTier: Legendary, Unique",
    "keywords": [
     "Brave",
     "Doublehand-able",
@@ -1762,7 +1763,7 @@
    "abilities": "absorbs Dark; on hit: AllOrNothing: Stone (19%); range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 20; damage scales with Brave; Holy Sword skills scale with its WP",
    "feature_score": 4.0,
    "effective_hp": null,
-   "description": "This holy knight's sword is said to have been a gift from the gods themselves, and possesses mystical powers.\nOn hit: 19% Stone\nAbsorbs: Dark\nScaling: PA and Brave\nTier: Legendary",
+   "description": "This holy knight's sword is said to have been a gift from the gods themselves, and possesses mystical powers.\nOn hit: 19% Stone\nAbsorbs: Dark\nScaling: PA and Brave\nTier: Legendary, Unique",
    "keywords": [
     "Brave",
     "Dark",
@@ -2153,7 +2154,7 @@
    "abilities": "always Regen; range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 5; damage scales with Brave; Draw Out",
    "feature_score": 2.5,
    "effective_hp": null,
-   "description": "This katana was forged by a master swordsmith, and its sheath is inlaid with beautiful patterns.\nGrants: Regen\nScaling: PA and Brave\nTier: Legendary",
+   "description": "This katana was forged by a master swordsmith, and its sheath is inlaid with beautiful patterns.\nGrants: Regen\nScaling: PA and Brave\nTier: Legendary, Unique",
    "keywords": [
     "Brave",
     "Doublehand-able",
@@ -2196,7 +2197,7 @@
    "abilities": "Fire element; on hit: casts Fira (19%, wielder's MA); range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 5; damage scales with Brave; Draw Out",
    "feature_score": 2.0,
    "effective_hp": null,
-   "description": "This katana is decorated with intricate designs and boasts a wickedly sharp edge.\nOn hit: 19% casts Fira\nElement: Fire\nScaling: PA and Brave\nTier: Legendary",
+   "description": "This katana is decorated with intricate designs and boasts a wickedly sharp edge.\nOn hit: 19% casts Fira\nElement: Fire\nScaling: PA and Brave\nTier: Legendary, Unique",
    "keywords": [
     "Brave",
     "Doublehand-able",
@@ -2675,7 +2676,7 @@
    "abilities": "always Faith; on hit: AllOrNothing: Faith (19%); range 1 (melee); Doublehand-able, dual-wield; parry 5",
    "feature_score": 1.2,
    "effective_hp": null,
-   "description": "This rod purges doubt from those it touches, turning them into pillars of faith.\nOn hit: 19% gives Faith\nGrants: Faith\nScaling: PA",
+   "description": "This rod purges doubt from those it touches, turning them into pillars of faith.\nOn hit: 19% gives Faith\nGrants: Faith\nScaling: PA\nTier: Unique",
    "keywords": [
     "Doublehand-able",
     "Faith",
@@ -2984,7 +2985,7 @@
    "abilities": "PA +2; halves Lightning; boosts Lightning; Lightning element; on hit: casts Thundara (100%, wielder's MA); range 1 (melee); Doublehand-able, dual-wield; parry 15; XA = MA",
    "feature_score": 5.0,
    "effective_hp": null,
-   "description": "A staff that increases the might of its user.\nOn hit: always casts Thundara\nElement: Lightning\nEquipped: PA +2\nHalves: Lightning\nBoosts: Lightning\nScaling: MA\nTier: Legendary",
+   "description": "A staff that increases the might of its user.\nOn hit: always casts Thundara\nElement: Lightning\nEquipped: PA +2\nHalves: Lightning\nBoosts: Lightning\nScaling: MA\nTier: Legendary, Unique",
    "keywords": [
     "Doublehand-able",
     "Lightning",
@@ -3029,7 +3030,7 @@
    "abilities": "MA +3; range 1 (melee); Doublehand-able, dual-wield; parry 15; XA = MA",
    "feature_score": 3.0,
    "effective_hp": null,
-   "description": "An ordinary-looking wooden stick with a curious stone embedded in its tip.\nEquipped: MA +3\nScaling: MA\nTier: Legendary",
+   "description": "An ordinary-looking wooden stick with a curious stone embedded in its tip.\nEquipped: MA +3\nScaling: MA\nTier: Legendary, Unique",
    "keywords": [
     "Doublehand-able",
     "MA",
@@ -4060,7 +4061,7 @@
    "abilities": "range 6 (ranged arc); two-handed only (no shield); XA (PA+Sp)/2",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "The bow of a mythical hero. It is constructed entirely of metal and requires great strength to draw.\nScaling: PA and Speed\nRange: 6\nTier: Legendary",
+   "description": "The bow of a mythical hero. It is constructed entirely of metal and requires great strength to draw.\nScaling: PA and Speed\nRange: 6\nTier: Legendary, Unique",
    "keywords": [
     "PA",
     "two-handed only (no shield)"
@@ -6238,7 +6239,7 @@
     "back": "x1.00",
     "mag": "x1.54"
    },
-   "description": "A shield named after a title used by emperors of eld. Increases the power of certain elemental magicks.\nBoosts: Fire, Ice, Lightning\nTier: Legendary",
+   "description": "A shield named after a title used by emperors of eld. Increases the power of certain elemental magicks.\nBoosts: Fire, Ice, Lightning\nTier: Legendary, Unique",
    "keywords": [
     "Fire",
     "Ice",
@@ -6289,7 +6290,7 @@
     "back": "x1.00",
     "mag": "x1.61"
    },
-   "description": "A shield that has been ostentatiously colored using special dyes and pigments. Resistant to certain elemental magicks.\nHalves: Fire, Ice, Lightning\nTier: Legendary",
+   "description": "A shield that has been ostentatiously colored using special dyes and pigments. Resistant to certain elemental magicks.\nHalves: Fire, Ice, Lightning\nTier: Legendary, Unique",
    "keywords": [
     "Fire",
     "Ice",
@@ -6906,7 +6907,7 @@
     "back": 251,
     "mag": 251
    },
-   "description": "This warrior's helm offers an excellent field of vision, and may protect the wearer from misfortune.\nImmune: Blind, Sleep\nTier: Legendary",
+   "description": "This warrior's helm offers an excellent field of vision, and may protect the wearer from misfortune.\nImmune: Blind, Sleep\nTier: Legendary, Unique",
    "keywords": [
     "Blind",
     "Sleep"
@@ -8249,7 +8250,7 @@
     "back": 399,
     "mag": 399
    },
-   "description": "Top-grade armor made using the finest materials and advanced techniques for unmatched strength.\nTier: Legendary",
+   "description": "Top-grade armor made using the finest materials and advanced techniques for unmatched strength.\nTier: Legendary, Unique",
    "keywords": []
   },
   {
@@ -8825,7 +8826,7 @@
     "back": 286,
     "mag": 243
    },
-   "description": "Lightweight clothing that allows the wearer to blend into their surroundings. Ideal for covert missions.\nEquipped: Speed +1, Evasion +15%\nGrants: Invisible (battle start)",
+   "description": "Lightweight clothing that allows the wearer to blend into their surroundings. Ideal for covert missions.\nEquipped: Speed +1, Evasion +15%\nGrants: Invisible (battle start)\nTier: Unique",
    "keywords": [
     "Invisible",
     "Speed"
@@ -9326,7 +9327,7 @@
     "back": 284,
     "mag": 334
    },
-   "description": "A luxurious robe worn by high-ranking nobles. Enchanted with protective magick.\nEquipped: PA +2, MA +1, Magic evasion +15%\nGrants: Protect, Shell\nTier: Legendary",
+   "description": "A luxurious robe worn by high-ranking nobles. Enchanted with protective magick.\nEquipped: PA +2, MA +1, Magic evasion +15%\nGrants: Protect, Shell\nTier: Legendary, Unique",
    "keywords": [
     "MA",
     "PA",
@@ -10083,7 +10084,7 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "A ring inhabited by evil spirits that transforms the wearer into the living dead.\nEquipped: PA +1, MA +1, Speed +1\nGrants: Undead\nImmune: Traitor",
+   "description": "A ring inhabited by evil spirits that transforms the wearer into the living dead.\nEquipped: PA +1, MA +1, Speed +1\nGrants: Undead\nImmune: Traitor\nTier: Unique",
    "keywords": [
     "MA",
     "PA",
@@ -10731,7 +10732,7 @@
     "back": "x1.54",
     "mag": "x1.11"
    },
-   "description": "This cloak allows the wearer to blend in perfectly with their surroundings.\nGrants: Invisible (battle start)\nTier: Legendary",
+   "description": "This cloak allows the wearer to blend in perfectly with their surroundings.\nGrants: Invisible (battle start)\nTier: Legendary, Unique",
    "keywords": [
     "Invisible"
    ]
@@ -11207,7 +11208,7 @@
    "abilities": "always Haste; range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 15",
    "feature_score": 4.0,
    "effective_hp": null,
-   "description": "A sword whose blade shines with the pale light of the full moon.\nWhile equipped, grants Haste.\nTier: Legendary",
+   "description": "A sword whose blade shines with the pale light of the full moon.\nWhile equipped, grants Haste.\nTier: Legendary, Unique",
    "keywords": [
     "Doublehand-able",
     "Haste",
@@ -11249,7 +11250,7 @@
    "abilities": "range 1 (melee); Throw-able; parry 15",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A sword of legendary might that only a true Onion Knight can wield.\nTier: Legendary",
+   "description": "A sword of legendary might that only a true Onion Knight can wield.\nTier: Legendary, Unique",
    "keywords": [
     "Throw-able"
    ]
@@ -11288,7 +11289,7 @@
    "abilities": "range 8 (ranged, straight line); parry 5; damage WP x (6 + Lv/20): ignores stats, Brave, Faith",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A finely crafted pistol favoured by a certain sky pirate, named for a star that shines in the northern sky.\nRange: 8\nTier: Legendary",
+   "description": "A finely crafted pistol favoured by a certain sky pirate, named for a star that shines in the northern sky.\nRange: 8\nTier: Legendary, Unique",
    "keywords": [
     "Brave",
     "Faith",
@@ -11329,7 +11330,7 @@
    "abilities": "range 8 (ranged, straight line); parry 5; damage WP x (6 + Lv/20): ignores stats, Brave, Faith",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A pistol of exquisite make, named for the brightest star of the southern autumn sky.\nRange: 8\nTier: Legendary",
+   "description": "A pistol of exquisite make, named for the brightest star of the southern autumn sky.\nRange: 8\nTier: Legendary, Unique",
    "keywords": [
     "Brave",
     "Faith",
@@ -11370,7 +11371,7 @@
    "abilities": "range 1 (melee); two-handed only (no shield), Throw-able; damage rolls 75-100% of PA; strikes the front and both side tiles, allies spared (Regabond)",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A throwing axe of antique design, balanced to fly true.\nTier: Legendary",
+   "description": "A throwing axe of antique design, balanced to fly true.\nTier: Legendary, Unique",
    "keywords": [
     "PA",
     "Throw-able",
@@ -11411,7 +11412,7 @@
    "abilities": "range 1 (melee); two-handed only (no shield), Throw-able; damage rolls 75-100% of PA; strikes the front and both side tiles, allies spared (Regabond)",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "An axe forged from gold, as heavy as it is dazzling.\nTier: Legendary",
+   "description": "An axe forged from gold, as heavy as it is dazzling.\nTier: Legendary, Unique",
    "keywords": [
     "PA",
     "Throw-able",
@@ -11452,7 +11453,7 @@
    "abilities": "Dark element; on hit: drains HP; range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 5; XA (PA+Sp)/2",
    "feature_score": 2.0,
    "effective_hp": null,
-   "description": "A ninja blade named for an eight-headed serpent, its edge wreathed in shadow.\nTier: Legendary",
+   "description": "A ninja blade named for an eight-headed serpent, its edge wreathed in shadow.\nTier: Legendary, Unique",
    "keywords": [
     "Dark",
     "Doublehand-able",
@@ -11495,7 +11496,7 @@
    "abilities": "range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 5; XA (PA+Sp)/2",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A ninja blade as fine as spun silk, which glints like moonlight.\nTier: Legendary",
+   "description": "A ninja blade as fine as spun silk, which glints like moonlight.\nTier: Legendary, Unique",
    "keywords": [
     "Doublehand-able",
     "PA",
@@ -11539,7 +11540,7 @@
    "abilities": "MA +3; Holy element; range 1 (melee); Doublehand-able, dual-wield; parry 15; XA = MA",
    "feature_score": 3.5,
    "effective_hp": null,
-   "description": "A staff imbued with holy light, said to lead those who wield it to enlightenment.\nWhile equipped, raises magick attack power.\nTier: Legendary",
+   "description": "A staff imbued with holy light, said to lead those who wield it to enlightenment.\nWhile equipped, raises magick attack power.\nTier: Legendary, Unique",
    "keywords": [
     "Doublehand-able",
     "Holy",
@@ -11583,7 +11584,7 @@
    "abilities": "MA +4; range 1 (melee); Doublehand-able, dual-wield; parry 15; XA = MA",
    "feature_score": 4.0,
    "effective_hp": null,
-   "description": "A staff carved from a tree said to grow where all dreams come to an end.\nWhile equipped, raises magick attack power.\nTier: Legendary",
+   "description": "A staff carved from a tree said to grow where all dreams come to an end.\nWhile equipped, raises magick attack power.\nTier: Legendary, Unique",
    "keywords": [
     "Doublehand-able",
     "MA",
@@ -11626,7 +11627,7 @@
    "abilities": "MA +3; on hit: casts Gravity (100%, wielder's MA); range 3 (melee); Doublehand-able, dual-wield; parry 20",
    "feature_score": 4.5,
    "effective_hp": null,
-   "description": "A rod whose tip glitters with the dust of fallen stars.\nWhen attacking, has a chance of casting Gravity.\nWhile equipped, raises magick attack power.\nTier: Legendary",
+   "description": "A rod whose tip glitters with the dust of fallen stars.\nWhen attacking, has a chance of casting Gravity.\nWhile equipped, raises magick attack power.\nTier: Legendary, Unique",
    "keywords": [
     "Doublehand-able",
     "MA",
@@ -11669,7 +11670,7 @@
    "abilities": "MA +4; range 1 (melee); Doublehand-able, dual-wield; parry 20",
    "feature_score": 4.0,
    "effective_hp": null,
-   "description": "A royal scepter set with jewels, the symbol of a sovereign's authority.\nWhile equipped, raises magick attack power.\nTier: Legendary",
+   "description": "A royal scepter set with jewels, the symbol of a sovereign's authority.\nWhile equipped, raises magick attack power.\nTier: Legendary, Unique",
    "keywords": [
     "Doublehand-able",
     "MA",
@@ -11710,7 +11711,7 @@
    "abilities": "range 1 (melee); Throw-able, Doublehand-able, dual-wield; damage rolls 50-100% of PA (Regabond)",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A flail named for the evening star, its spiked head forged from blackened iron.\nTier: Legendary",
+   "description": "A flail named for the evening star, its spiked head forged from blackened iron.\nTier: Legendary, Unique",
    "keywords": [
     "Doublehand-able",
     "PA",
@@ -11752,7 +11753,7 @@
    "abilities": "range 5 (ranged arc); two-handed only (no shield); XA (PA+Sp)/2",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A bow named for the archer among the constellations.\nBasic range: 5\nTier: Legendary",
+   "description": "A bow named for the archer among the constellations.\nBasic range: 5\nTier: Legendary, Unique",
    "keywords": [
     "PA",
     "two-handed only (no shield)"
@@ -11794,7 +11795,7 @@
    "abilities": "always Shell; always Protect; Holy element; range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 40; damage scales with Brave; Holy Sword skills scale with its WP",
    "feature_score": 5.0,
    "effective_hp": null,
-   "description": "A knight's sword blessed with holy light, said to be impossible to break.\nWhile equipped, grants Protect and Shell.\nTier: Legendary",
+   "description": "A knight's sword blessed with holy light, said to be impossible to break.\nWhile equipped, grants Protect and Shell.\nTier: Legendary, Unique",
    "keywords": [
     "Brave",
     "Doublehand-able",
@@ -11840,7 +11841,7 @@
    "abilities": "range 2 (reach 2 (hits 2 tiles in line)); Throw-able, Doublehand-able; parry 15; Jump uses its WP",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "A barbed spear of legend whose wounds are said never to heal.\nRange: 2\nTier: Legendary",
+   "description": "A barbed spear of legend whose wounds are said never to heal.\nRange: 2\nTier: Legendary, Unique",
    "keywords": [
     "Doublehand-able",
     "Jump",
@@ -11882,7 +11883,7 @@
    "abilities": "Lightning element; range 2 (reach 2 (hits 2 tiles in line)); Throw-able, Doublehand-able; parry 15; Jump uses its WP",
    "feature_score": 0.5,
    "effective_hp": null,
-   "description": "The spear of a god of war, crackling with the power of lightning.\nRange: 2\nTier: Legendary",
+   "description": "The spear of a god of war, crackling with the power of lightning.\nRange: 2\nTier: Legendary, Unique",
    "keywords": [
     "Doublehand-able",
     "Jump",
@@ -11925,7 +11926,7 @@
    "abilities": "Dark element; on hit: AllOrNothing: Blind (19%); range 1 (melee); two-handed only (no shield); damage scales with Brave",
    "feature_score": 1.5,
    "effective_hp": null,
-   "description": "A fell sword steeped in darkness, whose blade seems to drink in the light around it.\nWhen attacking, has a chance of inflicting Blindness.\nTier: Legendary",
+   "description": "A fell sword steeped in darkness, whose blade seems to drink in the light around it.\nWhen attacking, has a chance of inflicting Blindness.\nTier: Legendary, Unique",
    "keywords": [
     "Blind",
     "Brave",
@@ -11967,7 +11968,7 @@
    "abilities": "Dark element; on hit: AllOrNothing: Doom (19%); range 1 (melee); two-handed only (no shield); damage scales with Brave",
    "feature_score": 3.0,
    "effective_hp": null,
-   "description": "A fell sword steeped in darkness. It is said to toll the knell of any foe it wounds.\nWhen attacking, has a chance of inflicting Doom.\nTier: Legendary",
+   "description": "A fell sword steeped in darkness. It is said to toll the knell of any foe it wounds.\nWhen attacking, has a chance of inflicting Doom.\nTier: Legendary, Unique",
    "keywords": [
     "Brave",
     "Dark",
@@ -12009,7 +12010,7 @@
    "abilities": "Dark element; on hit: AllOrNothing: Slow (19%); range 1 (melee); two-handed only (no shield); damage scales with Brave",
    "feature_score": 2.0,
    "effective_hp": null,
-   "description": "The fell sword of a knight who betrayed his liege, its blade tarnished by his sins.\nWhen attacking, has a chance of inflicting Slow.\nTier: Legendary",
+   "description": "The fell sword of a knight who betrayed his liege, its blade tarnished by his sins.\nWhen attacking, has a chance of inflicting Slow.\nTier: Legendary, Unique",
    "keywords": [
     "Brave",
     "Dark",
@@ -12051,7 +12052,7 @@
    "abilities": "Dark element; on hit: AllOrNothing: Stop (19%); range 1 (melee); two-handed only (no shield); damage scales with Brave",
    "feature_score": 3.0,
    "effective_hp": null,
-   "description": "A fell sword of legend, said to have slain a dragon that once plagued the northern lands.\nWhen attacking, has a chance of inflicting Stop.\nTier: Legendary",
+   "description": "A fell sword of legend, said to have slain a dragon that once plagued the northern lands.\nWhen attacking, has a chance of inflicting Stop.\nTier: Legendary, Unique",
    "keywords": [
     "Brave",
     "Dark",
@@ -12093,7 +12094,7 @@
    "abilities": "Dark element; on hit: AllOrNothing: Stop (19%); range 1 (melee); two-handed only (no shield); damage scales with Brave",
    "feature_score": 3.0,
    "effective_hp": null,
-   "description": "The mightiest of the fell swords, which sends those it strikes to the hall of the fallen.\nWhen attacking, has a chance of inflicting KO.\nTier: Legendary",
+   "description": "The mightiest of the fell swords, which sends those it strikes to the hall of the fallen.\nWhen attacking, has a chance of inflicting KO.\nTier: Legendary, Unique",
    "keywords": [
     "Brave",
     "Dark",
@@ -12143,7 +12144,7 @@
     "back": "x1.00",
     "mag": "x1.67"
    },
-   "description": "A shield of legendary might that only a true Onion Knight can bear.\nTier: Legendary",
+   "description": "A shield of legendary might that only a true Onion Knight can bear.\nTier: Legendary, Unique",
    "keywords": []
   },
   {
@@ -12190,7 +12191,7 @@
     "back": "x1.00",
     "mag": "x1.33"
    },
-   "description": "A shield that shimmers like a daydream, warding off elemental magicks.\nWhile equipped, halves damage from all elements.\nTier: Legendary",
+   "description": "A shield that shimmers like a daydream, warding off elemental magicks.\nWhile equipped, halves damage from all elements.\nTier: Legendary, Unique",
    "keywords": [
     "Dark",
     "Earth",
@@ -12241,7 +12242,7 @@
     "back": 253,
     "mag": 253
    },
-   "description": "A sturdy helm worn by those who lead the charge into battle.\nTier: Legendary",
+   "description": "A sturdy helm worn by those who lead the charge into battle.\nTier: Legendary, Unique",
    "keywords": []
   },
   {
@@ -12283,7 +12284,7 @@
     "back": 253,
     "mag": 253
    },
-   "description": "A helm of legendary might that only a true Onion Knight can wear.\nTier: Legendary",
+   "description": "A helm of legendary might that only a true Onion Knight can wear.\nTier: Legendary, Unique",
    "keywords": []
   },
   {
@@ -12328,7 +12329,7 @@
     "back": 161,
     "mag": 161
    },
-   "description": "A hat woven from acacia fibres that keeps the mind of its wearer clear.\nWhile equipped, raises speed and grants immunity to Confusion, Berserk and Charmed.\nTier: Legendary",
+   "description": "A hat woven from acacia fibres that keeps the mind of its wearer clear.\nWhile equipped, raises speed and grants immunity to Confusion, Berserk and Charmed.\nTier: Legendary, Unique",
    "keywords": [
     "Berserk",
     "Charm",
@@ -12378,7 +12379,7 @@
     "back": 169,
     "mag": 169
    },
-   "description": "A simple coronet of brass that sharpens the wearer's magickal focus.\nWhile equipped, raises magick attack power and grants immunity to Silence.\nTier: Legendary",
+   "description": "A simple coronet of brass that sharpens the wearer's magickal focus.\nWhile equipped, raises magick attack power and grants immunity to Silence.\nTier: Legendary, Unique",
    "keywords": [
     "MA",
     "Silence"
@@ -12425,7 +12426,7 @@
     "back": 349,
     "mag": 349
    },
-   "description": "Massive armor forged for the greatest of knights.\nWhile equipped, grants Reraise and Regen.\nTier: Legendary",
+   "description": "Massive armor forged for the greatest of knights.\nWhile equipped, grants Reraise and Regen.\nTier: Legendary, Unique",
    "keywords": [
     "Regen",
     "Reraise"
@@ -12472,7 +12473,7 @@
     "back": 472,
     "mag": 472
    },
-   "description": "Armor of legendary might that only a true Onion Knight can wear.\nWhile equipped, grants Reraise, Regen, Protect and Shell.\nTier: Legendary",
+   "description": "Armor of legendary might that only a true Onion Knight can wear.\nWhile equipped, grants Reraise, Regen, Protect and Shell.\nTier: Legendary, Unique",
    "keywords": [
     "Protect",
     "Regen",
@@ -12522,7 +12523,7 @@
     "back": 243,
     "mag": 243
    },
-   "description": "A bustier said to have belonged to a goddess of wisdom, which turns aside the elements. Only women can wear it, in any job.\nWhile equipped, nullifies damage from fire, lightning, wind and dark and halves damage from ice, earth, water and holy.\nTier: Legendary",
+   "description": "A bustier said to have belonged to a goddess of wisdom, which turns aside the elements. Only women can wear it, in any job.\nWhile equipped, nullifies damage from fire, lightning, wind and dark and halves damage from ice, earth, water and holy.\nTier: Legendary, Unique",
    "keywords": [
     "Dark",
     "Earth",
@@ -12576,7 +12577,7 @@
     "back": 249,
     "mag": 249
    },
-   "description": "A vest woven from threads that bend the light around the one who wears it.\nWhile equipped, raises speed and grants immunity to Stone, Poison and Sleep.\nTier: Legendary",
+   "description": "A vest woven from threads that bend the light around the one who wears it.\nWhile equipped, raises speed and grants immunity to Stone, Poison and Sleep.\nTier: Legendary, Unique",
    "keywords": [
     "Poison",
     "Sleep",
@@ -12625,7 +12626,7 @@
     "back": 235,
     "mag": 235
    },
-   "description": "Clothing that fills the one who wears it with courage.\nWhile equipped, grants Reraise and Regen.\nTier: Legendary",
+   "description": "Clothing that fills the one who wears it with courage.\nWhile equipped, grants Reraise and Regen.\nTier: Legendary, Unique",
    "keywords": [
     "Regen",
     "Reraise"
@@ -12672,7 +12673,7 @@
     "back": 199,
     "mag": 199
    },
-   "description": "A robe worn by sages, woven with wards against every element.\nWhile equipped, halves damage from all elements.\nTier: Legendary",
+   "description": "A robe worn by sages, woven with wards against every element.\nWhile equipped, halves damage from all elements.\nTier: Legendary, Unique",
    "keywords": [
     "Dark",
     "Earth",
@@ -12728,7 +12729,7 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "Hobnailed sandals once worn by the soldiers of an ancient empire.\nWhile equipped, raises movement.\nTier: Legendary",
+   "description": "Hobnailed sandals once worn by the soldiers of an ancient empire.\nWhile equipped, raises movement.\nTier: Legendary, Unique",
    "keywords": [
     "Move"
    ]
@@ -12777,7 +12778,7 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "Gloves favoured by bandits for quick hands and quicker escapes.\nWhile equipped, raises speed and grants Haste.\nTier: Legendary",
+   "description": "Gloves favoured by bandits for quick hands and quicker escapes.\nWhile equipped, raises speed and grants Haste.\nTier: Legendary, Unique",
    "keywords": [
     "Haste"
    ]
@@ -12826,7 +12827,7 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "Gloves of legendary might that only a true Onion Knight can wear.\nWhile equipped, grants immunity to most status ailments.\nTier: Legendary",
+   "description": "Gloves of legendary might that only a true Onion Knight can wear.\nWhile equipped, grants immunity to most status ailments.\nTier: Legendary, Unique",
    "keywords": [
     "Berserk",
     "Blind",
@@ -12892,7 +12893,7 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "An armband blessed by the heavens that keeps its wearer's steps unhindered.\nWhile equipped, raises speed and grants immunity to Slow, Stop and Immobilize.\nTier: Legendary",
+   "description": "An armband blessed by the heavens that keeps its wearer's steps unhindered.\nWhile equipped, raises speed and grants immunity to Slow, Stop and Immobilize.\nTier: Legendary, Unique",
    "keywords": [
     "Immobilize",
     "Slow",
@@ -12946,7 +12947,7 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "A lip rouge made from the petals of the tynar flower, treasured by the noblewomen of Ivalice.\nWhile equipped, raises physical and magick attack power, grants Protect, Shell and Haste and strengthens holy attacks.\nTier: Legendary",
+   "description": "A lip rouge made from the petals of the tynar flower, treasured by the noblewomen of Ivalice.\nWhile equipped, raises physical and magick attack power, grants Protect, Shell and Haste and strengthens holy attacks.\nTier: Legendary, Unique",
    "keywords": [
     "Haste",
     "Holy",
@@ -13000,7 +13001,7 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "A ring worn by sages that commands the power of every element.\nWhile equipped, absorbs damage from all elements and strengthens all elemental attacks.\nTier: Legendary",
+   "description": "A ring worn by sages that commands the power of every element.\nWhile equipped, absorbs damage from all elements and strengthens all elemental attacks.\nTier: Legendary, Unique",
    "keywords": [
     "Dark",
     "Earth",

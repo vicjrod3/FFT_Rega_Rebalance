@@ -264,7 +264,9 @@ GLOSSARY = {
              'Throw-able': 'Ninjas can Throw it.', 'two-handed only (no shield)': 'Always takes both hands; no shield.',
              'Evadeable': 'The ability can be dodged. Abilities without it ignore evasion entirely.',
              'women only': 'Only female units can equip it.'},
-    'tier': {'Legendary': 'Rare gear that punches above the rest (marked with a star).', 'rare': 'Not sold: found, stolen, poached or story reward.'},
+    'tier': {'Legendary': 'Rare gear that punches above the rest (marked with a star).',
+             'Unique': 'Can be had at most once or twice in a playthrough (no shop, Den or random-battle source).',
+             'rare': 'Not sold: found, stolen, poached or story reward.'},
 }
 KEYWORDS = sorted({k for g in GLOSSARY.values() for k in g}, key=len, reverse=True)
 for it in items:
