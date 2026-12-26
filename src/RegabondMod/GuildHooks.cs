@@ -177,7 +177,10 @@ internal sealed unsafe class GuildHooks
     public static bool AffordCheck;
     private const string GuildFrameSig = "48 8B C4 48 89 58 08 48 89 70 10 48 89 78 18 4C 89 68 20 55 41 56 41 57 48 8D 68 D8 48 81 EC 10 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 00 0F BF 15 ?? ?? ?? ?? 33 DB 8B CA 44 8D 6B 1A 41 2B CD 74 25 83 E9 11";
     private const string MessageSig = "4C 8B 0D ?? ?? ?? ?? 8D 41 01 F7 D8 48 1B C0 45 8B 81 08 70 00 00 83 E0 19 49 83 A1 10 70 00 00 00 49 89 81 00 70 00 00";
-    private const int HireState = 0x2E, PageState = 0x15, NoGilMessage = 0xB811;
+    // 2.23.2: the refusal goes to the game's own message state (0x18, where a hire shows "Alliance Forged" and then
+    // returns to the list, 0x14) with the "not enough gil" message requested, instead of the recruit page (0x15),
+    // which came back blank in the 2.23.1 run.
+    private const int HireState = 0x2E, RefuseState = 0x18, NoGilMessage = 0xB811;
     [Function(CallingConventions.Microsoft)] public delegate nint PassFn(nint a, nint b, nint c, nint d);
     [Function(CallingConventions.Microsoft)] public delegate void MessageFn(int id, int b);
     private IHook<PassFn>? _frameHook; private PassFn? _frameFn;
@@ -200,10 +203,10 @@ internal sealed unsafe class GuildHooks
                         int fee = Scaled(i, _feeOriginal(i)), gil = _getVar(0x2C);
                         if (gil < fee)
                         {
-                            *_menuState = PageState; st = PageState;
-                            string m = $"guild afford: hire refused (fee {fee}, gil {gil}, recruit {i}); state 0x{HireState:X} -> 0x{PageState:X}";
-                            try { _message?.Invoke(NoGilMessage, -1); m += ", message 0xB811 requested"; } catch { }
-                            _log(m, false); if (BattleLog.On) BattleLog.Write(m);
+                            try { _message?.Invoke(NoGilMessage, -1); } catch { }
+                            *_menuState = RefuseState; st = RefuseState;
+                            string m = $"guild afford: hire refused (fee {fee}, gil {gil}, recruit {i}); state 0x{HireState:X} -> 0x{RefuseState:X}, message 0xB811 requested";
+                            if (BattleLog.On) BattleLog.Write(m); else _log(m, false);
                         }
                     }
                 }

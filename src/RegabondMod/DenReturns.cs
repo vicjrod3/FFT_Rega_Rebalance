@@ -185,8 +185,7 @@ internal sealed unsafe class DenReturns
             {
                 string msg = "Lost gear: " + (parts.Count > 0 ? string.Join("; ", parts) + ". " : "") +
                              (back.Count > 0 ? $"Back after {BattlesAway} battles: {string.Join(", ", back.Select(x => $"0x{x:X}"))}." : "");
-                _log(msg, false);
-                if (BattleLog.On) BattleLog.Write(msg);
+                if (BattleLog.On) BattleLog.Write(msg); else _log(msg, false);
             }
             _lastStanding = standing; _lastFoes = foes;
         }

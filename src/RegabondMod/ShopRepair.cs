@@ -13,9 +13,10 @@ namespace FFT.Regabonds.Rebalance;
 /// <item>Tab list (0x36C3EC(tab, buy)): it builds the Buy list's item ids into 0x1811470 (0xFFFF-terminated) with
 /// 0x288E54. After it, each repair entry whose category (0x2890C0) matches the tab is appended as id | marker
 /// (0x2000 = destroyed rate, 0x1000 = full price). Every reader masks ids with 0x3FF.</item>
-/// <item>Row fill (0x36B2D0(entry, index, mode)): it fills one 0x24-byte row from list[index] and pushes it into the
-/// list widget (vector at +0xB00/+0xB08). For a marked word, the pushed row's price (+0x18) becomes the repair price,
-/// and it's flagged new (+0x21).</item>
+/// <item>Row push (0x199BC8(widget, row)): the row fill 0x36B2D0 builds one 0x24-byte row from list[index] (+0x08 =
+/// index) and hands it to the list widget, which stores it at that index (vector +0xB00/+0xB08) and draws it. For a
+/// marked word, the row's price (+0x18) becomes the repair price and it's flagged new (+0x21) before the widget sees
+/// it. (2.23.0 changed the stored row after the push, so the first draw still showed the full price.)</item>
 /// <item>Buy (0x36B71C, states 0x3A/0x40): it charges quantity (+0xAE0) x row price and adds the items. The quantity is
 /// held to the copies waiting; the copies are taken off the list, and a used-up row is taken out of 0x1811470 before
 /// the game rebuilds the rows.</item>
@@ -29,16 +30,17 @@ internal static unsafe class ShopRepair
     private const int MaxWords = 0x90;
     private const string TabSig = "48 83 EC 38 45 33 C9 44 8B C1 84 D2 74 3A 85 C9 74 10 83 E9 01 74 0B 83 F9 04 75 0A 45 8D 41 07 EB 04 41 83 C0 05 0F B7 15 ?? ?? ?? ??";
     private const string FillSig = "48 89 5C 24 18 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 20 48 63 EA 41 8B F0 8B D5 48 8B D9 E8 ?? ?? ?? ?? 4C 8D 3D ?? ?? ?? ?? 41 B8 FF 03 00 00";
+    private const string PushSig = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 4C 63 42 08 48 8B DA 48 8B F9 45 85 C0 0F 88 ?? ?? ?? ??";
     private const string BuySig = "48 89 5C 24 10 48 89 7C 24 18 55 41 54 41 55 41 56 41 57 48 8D AC 24 D0 E1 FF FF B8 30 1F 00 00 E8 ?? ?? ?? ?? 48 2B E0 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 20 1E 00 00";
     private const string CategorySig = "48 83 EC 28 44 0F B7 D9 B8 FF 03 00 00 66 44 23 D8 33 D2 41 0F B7 CB E8 ?? ?? ?? ?? 45 33 D2 85 C0 75 7F";
     private const int ListLeaAt = 0x3A, RootMovAt = 0x176; // lea r9,[list] in the tab routine; mov r13,[ui root] in the row fill
 
     [Function(CallingConventions.Microsoft)] public delegate int TabFn(int tab, byte buy);
-    [Function(CallingConventions.Microsoft)] public delegate void FillFn(nint entry, int index, int mode);
+    [Function(CallingConventions.Microsoft)] public delegate void PushFn(nint widget, nint row);
     [Function(CallingConventions.Microsoft)] public delegate void BuyFn(nint state);
     [Function(CallingConventions.Microsoft)] public delegate int CategoryFn(int item);
-    private static IHook<TabFn>? _tab; private static IHook<FillFn>? _fill; private static IHook<BuyFn>? _buy;
-    private static TabFn? _tabFn; private static FillFn? _fillFn; private static BuyFn? _buyFn;
+    private static IHook<TabFn>? _tab; private static IHook<PushFn>? _push; private static IHook<BuyFn>? _buy;
+    private static TabFn? _tabFn; private static PushFn? _pushFn; private static BuyFn? _buyFn;
     private static CategoryFn? _category;
     private static ushort* _list; private static nint* _root;
     private static string? _file;
@@ -53,22 +55,22 @@ internal static unsafe class ShopRepair
     {
         _log = log;
         _file = Path.Combine(modDir, "Fallen", "repair.txt");
-        nint t = exe.Find(TabSig), f = exe.Find(FillSig), b = exe.Find(BuySig), c = exe.Find(CategorySig);
-        if (t == 0 || f == 0 || b == 0 || c == 0 || exe.ByteAt(t + ListLeaAt) != 0x4C || exe.ByteAt(f + RootMovAt) != 0x4C || exe.ByteAt(f + RootMovAt + 2) != 0x2D)
+        nint t = exe.Find(TabSig), f = exe.Find(FillSig), pu = exe.Find(PushSig), b = exe.Find(BuySig), c = exe.Find(CategorySig);
+        if (t == 0 || f == 0 || pu == 0 || b == 0 || c == 0 || exe.ByteAt(t + ListLeaAt) != 0x4C || exe.ByteAt(f + RootMovAt) != 0x4C || exe.ByteAt(f + RootMovAt + 2) != 0x2D)
         { log("Repair: shop list code not found - lost gear goes back after 3 battles instead.", true); return; }
         _list = (ushort*)(t + ListLeaAt + 7 + exe.Int32At(t + ListLeaAt + 3));
         _root = (nint*)(f + RootMovAt + 7 + exe.Int32At(f + RootMovAt + 3));
         _category = hooks.CreateWrapper<CategoryFn>((long)c, out _);
         _tab = hooks.CreateHook<TabFn>(_tabFn = OnTab, (long)t).Activate();
-        _fill = hooks.CreateHook<FillFn>(_fillFn = OnFill, (long)f).Activate();
+        _push = hooks.CreateHook<PushFn>(_pushFn = OnPush, (long)pu).Activate();
         _buy = hooks.CreateHook<BuyFn>(_buyFn = OnBuy, (long)b).Activate();
-        keep.Add(_tab); keep.Add(_fill); keep.Add(_buy);
+        keep.Add(_tab); keep.Add(_push); keep.Add(_buy);
         // Test switch (Tests\repairtest.txt): with an empty list, one Dagger (0x01) at 35% and one Mythril Knife (0x02)
         // at 100%, so the Outfitter's weapon tab shows both kinds of row.
         if (File.Exists(Path.Combine(modDir, "Tests", "repairtest.txt")) && Load().Count == 0)
         { Save(new() { (1, DestroyedPercent, 1), (2, RareStolenPercent, 1) }); log("Repair TEST: Dagger at 35% and Mythril Knife at 100% put on the list.", false); }
         int n = Load().Sum(e => e.n);
-        log($"Repair: lost gear shows in the shops' Buy lists ({DestroyedPercent}% destroyed, {RareStolenPercent}% rare stolen; {n} waiting; tab 0x{t - baseAddress:X}, rows 0x{f - baseAddress:X}, buy 0x{b - baseAddress:X}).", false);
+        log($"Repair: lost gear shows in the shops' Buy lists ({DestroyedPercent}% destroyed, {RareStolenPercent}% rare stolen; {n} waiting; tab 0x{t - baseAddress:X}, rows 0x{pu - baseAddress:X}, buy 0x{b - baseAddress:X}).", false);
     }
 
     public static List<(int id, int pct, int n)> Load()
@@ -144,29 +146,34 @@ internal static unsafe class ShopRepair
         catch (Exception e) { Off(e); return n; }
     }
 
-    private static void OnFill(nint entry, int index, int mode)
+    private static void OnPush(nint widget, nint rowp)
     {
-        _fill!.OriginalFunction(entry, index, mode);
-        if (_off) return;
         try
         {
-            if (index == 0) _rows.Clear();
-            if (index < 0 || index >= MaxWords) return;
-            ushort w = _list[index];
-            if (w == 0xFFFF || (w & (MarkDestroyed | MarkRare)) == 0) return;
-            int id = w & 0x3FF, pct = (w & MarkRare) != 0 ? RareStolenPercent : DestroyedPercent;
-            nint wd = Widget(); if (wd == 0) return;
-            nint beg = *(nint*)(wd + 0xB00), end = *(nint*)(wd + 0xB08);
-            if (end - beg < 0x24) return;
-            byte* row = (byte*)(end - 0x24);
-            if (*(int*)row != id) return;
-            int full = *(int*)(row + 0x18), price = Math.Max(1, full * pct / 100);
-            *(int*)(row + 0x18) = price;
-            row[0x21] = 1;
-            _rows[(int)((end - beg) / 0x24) - 1] = (id, pct);
-            if (BattleLog.On) BattleLog.Write($"repair: row {index}: item 0x{id:X} priced {price} ({pct}% of {full})");
+            if (!_off && rowp != 0)
+            {
+                byte* row = (byte*)rowp;
+                int index = *(int*)(row + 8);
+                if (index == 0) _rows.Clear();
+                if (index >= 0 && index < MaxWords && widget == Widget())
+                {
+                    ushort w = _list[index];
+                    int id = w & 0x3FF;
+                    if (w != 0xFFFF && (w & (MarkDestroyed | MarkRare)) != 0 && *(int*)row == id)
+                    {
+                        int pct = (w & MarkRare) != 0 ? RareStolenPercent : DestroyedPercent;
+                        int full = *(int*)(row + 0x18), price = Math.Max(1, full * pct / 100);
+                        *(int*)(row + 0x18) = price;
+                        row[0x21] = 1;
+                        _rows[index] = (id, pct);
+                        if (BattleLog.On) BattleLog.Write($"repair: row {index}: item 0x{id:X} priced {price} ({pct}% of {full})");
+                    }
+                    else _rows.Remove(index);
+                }
+            }
         }
         catch (Exception e) { Off(e); }
+        _push!.OriginalFunction(widget, rowp);
     }
 
     private static void OnBuy(nint state)
@@ -201,8 +208,7 @@ internal static unsafe class ShopRepair
         if (bought > 0)
         {
             string msg = $"repair: bought item 0x{id:X} x{bought} at {price} each ({pct}%)";
-            _log(msg, false);
-            if (BattleLog.On) BattleLog.Write(msg);
+            if (BattleLog.On) BattleLog.Write(msg); else _log(msg, false);
         }
     }
 
