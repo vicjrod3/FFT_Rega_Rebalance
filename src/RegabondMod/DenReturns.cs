@@ -11,10 +11,19 @@ namespace FFT.Regabonds.Rebalance;
 /// what it has now (+0x1A, same order). A slot that went from an item to empty was broken or stolen (Steal, Rend,
 /// Break, monster abilities). Equip Change swaps an item, it never empties a slot, and gear of a fallen unit is left
 /// on the unit (FallenHooks returns it), so neither counts.
-/// 2.22.0: this game's Poachers' Den has no shop (it only processes and buys carcasses), so a lost item is "found by
-/// the poachers" instead: it goes back to the inventory (the game's AddItem) after <see cref="BattlesAway"/> more
-/// battles. Fallen/den.txt keeps "id battles-left" lines across sessions. Items outside the bag (WotL ids above
-/// 0x104) stay listed. A Process Carcasses entry for lost gear is the later plan once the carcass list is read.
+/// 2.22.0: this game's Poachers' Den has no shop (it only processes and buys carcasses), so a lost item was "found by
+/// the poachers" after <see cref="BattlesAway"/> battles. Fallen/den.txt keeps "id battles-left" lines.
+/// 2.23.0 (Victor, 2026-12-26; research/lost_gear_repair.md): stolen and destroyed are told apart. The game's
+/// Steal-equipment formula (0x307FCC, formula 38) marks a successful steal in the target's result record
+/// ([0x186AF70] +0x12 = 0x10, item at +0x04, slot bit at +0x1B); a real (not forecast) steal from a unit is noted.
+/// At battle end:
+/// <list type="bullet">
+/// <item>destroyed gear goes on the shops' Repair rows at 35% (<see cref="ShopRepair"/>);</item>
+/// <item>stolen gear comes straight back on a win (any party unit still standing);</item>
+/// <item>stolen gear on a defeat or retreat: rare items (no shop availability, item data +0x0A = 0) go on the Repair
+/// rows at 100%; shop items are gone (they can be bought again).</item>
+/// </list>
+/// Items the Buy list can't show (ids 0x100 and up) keep the 3-battle return.
 /// One hook call per battle; nothing per frame.
 /// </summary>
 internal sealed unsafe class DenReturns
@@ -30,6 +39,14 @@ internal sealed unsafe class DenReturns
     private const string AddItemSig = "B8 FF 03 00 00 41 B8 03 01 00 00 66 23 C8 8D 41 FF 66 41 3B C0 77 1C";
     [Function(CallingConventions.Microsoft)] public delegate int AddItemFn(int item, int delta);
     private static AddItemFn? _addItem;
+    private const string StealSig = "48 83 EC 28 E8 ?? ?? ?? ?? 85 C0 74 37 E8 ?? ?? ?? ?? 4C 8B 05 ?? ?? ?? ?? 41 80 38 00 41 C6 40 02 07 0F 85 ?? ?? ?? ?? 83 3D ?? ?? ?? ?? 00 0F 85 ?? ?? ?? ??";
+    private const string ItemDataSig = "0F B7 C1 BA 00 01 00 00 66 3B CA 48 8D 0D ?? ?? ?? ?? 48 8D 04 40 73 0A";
+    [Function(CallingConventions.Microsoft)] public delegate void VoidFn();
+    [Function(CallingConventions.Microsoft)] public delegate nint ItemDataFn(int item);
+    private static IHook<VoidFn>? _steal; private static VoidFn? _stealFn; private static ItemDataFn? _itemData;
+    private static nint* _result, _target; private static int* _auto;
+    private static byte* _unitsS;
+    private static readonly List<(int unit, int id)> _stolen = new();
     private IHook<PassFn>? _hook; private PassFn? _fn;
     private byte* _roster, _units;
     private static string? _file;
@@ -69,8 +86,38 @@ internal sealed unsafe class DenReturns
         nint ai = exe.Find(AddItemSig);
         if (ai != 0) _addItem = hooks.CreateWrapper<AddItemFn>((long)ai, out _);
         h._hook = hooks.CreateHook<PassFn>(h._fn = h.OnBattleEnd, (long)e).Activate();
+        _unitsS = h._units;
+        nint st = exe.Find(StealSig), idt = exe.Find(ItemDataSig);
+        if (idt != 0) _itemData = hooks.CreateWrapper<ItemDataFn>((long)idt, out _);
+        if (st != 0)
+        {
+            _result = (nint*)(st + 0x12 + 7 + exe.Int32At(st + 0x15));
+            _target = _result - 1;                                // [0x186AF68], the target unit, sits just before
+            _auto = (int*)(st + 0x28 + 7 + exe.Int32At(st + 0x2A));
+            _steal = hooks.CreateHook<VoidFn>(_stealFn = OnSteal, (long)st).Activate();
+            keep.Add(_steal);
+        }
+        else log("Den returns: Steal formula not found - stolen gear counts as destroyed.", true);
         keep.Add(h);
-        log($"Den returns: broken and stolen gear is kept for the Poachers' Den and comes back {BattlesAway} battles later ({Pending().Count} item(s) on the way).", false);
+        log($"Lost gear: destroyed -> shop Repair rows, stolen -> back on a win (rare ones to Repair at 100% on a defeat); {Pending().Count} item(s) on the 3-battle return.", false);
+    }
+
+    // The Steal-equipment formula: after it, a real steal that worked is noted (target unit, item).
+    private static void OnSteal()
+    {
+        _steal!.OriginalFunction();
+        try
+        {
+            if (*_auto != 0) return;
+            byte* r = (byte*)*_result, t = (byte*)*_target;
+            if (r == null || t == null || *(ushort*)(r + 0x12) != 0x10 || r[0x1B] == 0xFE) return;
+            int id = *(ushort*)(r + 4) & 0x3FF;
+            long off = t - _unitsS;
+            if (id == 0 || off < 0 || off % UnitSize != 0 || off / UnitSize >= Units) return;
+            _stolen.Add(((int)(off / UnitSize), id));
+            if (BattleLog.On) BattleLog.Write($"steal: {BattleLog.Unit(t)} loses item 0x{id:X} (slot bit 0x{r[0x1B]:X2})");
+        }
+        catch (Exception e) { _log($"Den returns: steal note off ({e.Message})", true); }
     }
 
     private static bool Empty(int item) => item == 0 || item == 0xFE || item == 0xFF || item == 0x3FF;
@@ -79,11 +126,13 @@ internal sealed unsafe class DenReturns
     {
         try
         {
-            var lost = new List<int>();
+            var lost = new List<(int unit, int id)>();
+            bool standing = false;
             for (int k = 0; k < Units; k++)
             {
                 byte* u = _units + k * UnitSize;
                 if (u[1] == 0xFF || (u[UTeam] & 0x30) != 0) continue;
+                if ((u[0x61] & 0x60) == 0 && (u[0x62] & 0x01) == 0) standing = true;   // not KO / crystal / chest
                 int slot = u[2];
                 if (slot >= RosterCount) continue;
                 byte* rec = _roster + slot * RosterSize;
@@ -91,7 +140,7 @@ internal sealed unsafe class DenReturns
                 for (int s = 0; s < Slots; s++)
                 {
                     int was = *(ushort*)(rec + REquip + s * 2) & 0x3FF, now = *(ushort*)(u + UEquip + s * 2) & 0x3FF;
-                    if (!Empty(was) && Empty(now)) lost.Add(was);
+                    if (!Empty(was) && Empty(now)) lost.Add((k, was));
                 }
             }
             var p = Pending();
@@ -102,12 +151,38 @@ internal sealed unsafe class DenReturns
                 if (left > 1 || id > 0x104 || _addItem == null) { if (left > 1) p[i] = (id, left - 1); continue; }
                 _addItem(id, 1); back.Add(id); p.RemoveAt(i);
             }
-            foreach (int id in lost) p.Add((id, BattlesAway));
+            var parts = new List<string>();
+            bool changed = back.Count > 0;
+            foreach (var (k, id) in lost)
+            {
+                int si = _stolen.FindIndex(x => x.unit == k && x.id == id);
+                bool stolen = si >= 0;
+                if (stolen) _stolen.RemoveAt(si);
+                string what;
+                if (!stolen)
+                {
+                    if (ShopRepair.Add(id, ShopRepair.DestroyedPercent)) what = $"destroyed 0x{id:X} -> Repair at {ShopRepair.DestroyedPercent}%";
+                    else { p.Add((id, BattlesAway)); changed = true; what = $"destroyed 0x{id:X} -> back in {BattlesAway} battles"; }
+                }
+                else if (standing)
+                {
+                    if (id <= 0x104 && _addItem != null) { _addItem(id, 1); what = $"stolen 0x{id:X} -> recovered (battle won)"; }
+                    else { p.Add((id, BattlesAway)); changed = true; what = $"stolen 0x{id:X} -> back in {BattlesAway} battles"; }
+                }
+                else
+                {
+                    bool rare = _itemData != null && id < 0x100 && *(byte*)(_itemData(id) + 0x0A) == 0;
+                    if (rare && ShopRepair.Add(id, ShopRepair.RareStolenPercent)) what = $"stolen 0x{id:X} (rare) -> Repair at {ShopRepair.RareStolenPercent}% (battle lost)";
+                    else what = $"stolen 0x{id:X} -> gone (battle lost; a shop item, buy it again)";
+                }
+                parts.Add($"unit {k}: {what}");
+            }
+            _stolen.Clear();
+            if (changed) Save(p);
             if (lost.Count > 0 || back.Count > 0)
             {
-                Save(p);
-                string msg = (lost.Count > 0 ? $"Den returns: {lost.Count} broken or stolen item(s) lost, back in {BattlesAway} battles: {string.Join(", ", lost)}. " : "Den returns: ") +
-                             (back.Count > 0 ? $"The poachers found {back.Count} item(s), back in the inventory: {string.Join(", ", back)}." : "");
+                string msg = "Lost gear: " + (parts.Count > 0 ? string.Join("; ", parts) + ". " : "") +
+                             (back.Count > 0 ? $"Back after {BattlesAway} battles: {string.Join(", ", back.Select(x => $"0x{x:X}"))}." : "");
                 _log(msg, false);
                 if (BattleLog.On) BattleLog.Write(msg);
             }

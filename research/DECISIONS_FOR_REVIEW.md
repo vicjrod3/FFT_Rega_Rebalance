@@ -65,20 +65,18 @@ Each entry: the question, what I chose, why. Everything here can be changed with
   price (my first pick; it needs more reverse engineering).
 
 
-## 10. Lost gear: Repair list and stolen-item recovery (Victor, 2026-12-26)
-- Victor's plan replaces section 9 once built: destroyed gear is repaired at shops, and stolen gear comes back with
-  the victory rewards (wins only). Research: research/lost_gear_repair.md.
-- Decided:
-  - Repair rows go into the shop's own Buy list. The builder 0x36B18C and the entry price at +0x18 are found, and the
-    game's own buy path charges the price;
-  - no new Repair tab (it would be a new screen);
-  - repair price 35% of the item's price, at least 1 gil (Victor's 30–40% range; adjustable);
-  - only on the tab that matches the item's type.
-- Stolen items: until the victory-screen list is confirmed (candidate 0x1D32F00, one probe next run), they go back
-  to the inventory at battle end on a win, with a log line.
-- Kept: the 3-battle return only for items that can't be listed (WotL ids above 0x104).
-- Open for Victor:
-  - the exact %;
-  - whether repair rows appear at every shop or only from the shop's chapter onward;
-  - what happens to stolen items on a loss or retreat (my pick: they stay lost and move to the Repair list at a
-    higher %, 60%).
+## 10. Lost gear: Repair list and stolen-item recovery (Victor, 2026-12-26; built in 2.23.0, not yet tested)
+- Victor's plan replaces section 9. Research: research/lost_gear_repair.md.
+- Decided and built (ShopRepair.cs, DenReturns.cs):
+  - repair rows go into the shop's own Buy list on the matching tab, at every shop (so nothing is stranded). No new tab;
+  - destroyed gear: Repair at 35% of the item price (at least 1 gil), every item;
+  - stolen gear on a win (any party unit still standing): straight back to the inventory at battle end. Moving it onto
+    the victory screen's rewards list waits for the probe (candidate list 0x1D32F00);
+  - stolen gear on a defeat or retreat (Victor's final call, 2026-12-26): only rare items (no shop availability) get a
+    Repair row at 100% of the item price; shop items get no listing (buy them normally);
+  - stolen vs destroyed: the game's Steal-equipment formula marks a successful steal; any other emptied slot counts
+    as destroyed;
+  - items the Buy list can't show (ids 0x100 and up) keep the 3-battle return.
+- Open:
+  - whether a defeat even reaches the battle-end step (a game over reloads the save, which undoes the loss anyway);
+  - a retreat with units standing counts as a win under the "anyone standing" rule.
