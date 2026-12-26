@@ -98,3 +98,7 @@ Each entry: the question, what I chose, why. Everything here can be changed with
   codes measured from a screenshot; Victor's next screenshot decides.
 - Area preview: the forecast values are decoded (HP damage at unit +0x1C4, hit % at +0x1EA); the display waits for
   the HUD dump of the cursor box (next run) and Victor's pick (one "Area" line vs cycling the box).
+- Victor (2026-12-26 07:19): YES to the unique's own portrait (a portrait-only hook). Research a sprite-only override
+  that keeps the generic character id, so story events stay safe.
+- Victor: area preview shows each unit's base forecast damage, with no hit chance, ideally all at once (for example
+  through the game's own damage numbers over each unit). Cycling the box is the fallback (slow for big areas).
