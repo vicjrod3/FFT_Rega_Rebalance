@@ -11,6 +11,8 @@ namespace FFT.Regabonds.Rebalance;
 /// it at the unit in the counter-target index (0x186AFF4, read by 0x283280). After a real hit (the auto/preview flag
 /// is 0) by a Geomancer with ability 0, the Geomancer gets 0x1B5 queued and, while the runner handles it, the target
 /// index points at the unit it hit. Only with Generic innates On; any error turns it off for the session.
+/// 2.23.4 (Victor: an axe swing hit two foes, Nature's Wrath answered only one): every unit the swing hits is kept;
+/// after each cast the Geomancy is queued again for the next one.
 /// </summary>
 internal static unsafe class GeomancerInnate
 {
@@ -25,7 +27,9 @@ internal static unsafe class GeomancerInnate
     private static IHook<VoidFn>? _dispatch; private static IHook<RunnerFn>? _runner;
     private static VoidFn? _dispatchFn; private static RunnerFn? _runnerFn;
     private static int* _target;
-    private static int _attacker = -1, _victim = -1; private static long _at; private static bool _set, _off;
+    private static readonly List<int> _victims = new();
+    private static int _attacker = -1;
+    private static int _victim => _victims.Count > 0 ? _victims[0] : -1; private static long _at; private static bool _set, _off;
     private static Action<string, bool>? _log;
 
     public static void Install(ExeImage exe, IReloadedHooks hooks, nint baseAddress, Action<string, bool> log, List<object> keep)
@@ -60,8 +64,16 @@ internal static unsafe class GeomancerInnate
             long off = a - ReactionHooks.Units;
             if (off < 0 || off % 0x200 != 0 || off / 0x200 > 20) return;   // only units in the battle array
             int actor = (int)(off / 0x200);
-            if (_attacker >= 0) return;                          // one per attack
-            _attacker = actor; _victim = (int)((d - ReactionHooks.Units) / 0x200); _at = Environment.TickCount64; _set = false;
+            int victim = (int)((d - ReactionHooks.Units) / 0x200);
+            if (_attacker >= 0)
+            {
+                // the same swing's other targets (an axe's area): each gets its own cast
+                if (_attacker != actor || _victims.Contains(victim) || Environment.TickCount64 - _at > 2000) return;
+                _victims.Add(victim);
+                if (BattleLog.On) BattleLog.Write($"geomancer innate: {BattleLog.Unit(a)} also hit {BattleLog.Unit(d)}; another Geomancy queued");
+                return;
+            }
+            _attacker = actor; _victims.Clear(); _victims.Add(victim); _at = Environment.TickCount64; _set = false;
             if (BattleLog.On) BattleLog.Write($"geomancer innate: {BattleLog.Unit(a)} hit {BattleLog.Unit(d)} with a weapon; tile Geomancy queued");
         }
         catch (Exception e) { Off(e); }
@@ -99,7 +111,9 @@ internal static unsafe class GeomancerInnate
             {
                 byte* a = Unit(_attacker);
                 if (BattleLog.On) BattleLog.Write($"geomancer innate: {BattleLog.Unit(a)} casts ability {*(ushort*)(a + Action + 2)} (its tile's Geomancy) at {BattleLog.Unit(Unit(_victim))}");
-                _attacker = -1; _set = false;
+                _victims.RemoveAt(0);
+                if (_victims.Count > 0) { *q = NatureWrath; _at = Environment.TickCount64; }
+                else { _attacker = -1; _set = false; }
             }
         }
         catch (Exception e) { Off(e); }
@@ -110,7 +124,7 @@ internal static unsafe class GeomancerInnate
     {
         if (_set && _attacker >= 0) { ushort* q = (ushort*)(Unit(_attacker) + Queued); if (*q == NatureWrath) *q = 0; }
         if (BattleLog.On && _attacker >= 0) BattleLog.Write("geomancer innate: the queued Geomancy didn't run in 5 s - dropped");
-        _attacker = -1; _set = false;
+        _attacker = -1; _set = false; _victims.Clear();
     }
 
     private static void Off(Exception e)

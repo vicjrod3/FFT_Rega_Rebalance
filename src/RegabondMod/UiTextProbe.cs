@@ -149,8 +149,14 @@ internal static unsafe class UiTextProbe
     // character is about 16-17 px wide, so 14 at 7/8 (a comma about half).
     // 2.12.2 (Victor: still crowding the next card): right edge 300 -> 265 px from the card's text start.
     private const int ListGjpLabelX = 160, ListGjpRight = 265, ListGjpCharW = 14, ListGjpGap = 8, ListCoinSize = 28, ListLabelDrop = 2, BannerLabelW = 40, ListSmallDrop = 6, ListLabelCharW = 11;
-    private const string ListLabelScale = "\U000F00A8"; // 2.12.7: about 2/3 size, as the banner's small "JP" label
-    private const string ListScale = "\U000F00E0", ListComma = "\U000F0070,\U000F00E0";
+    // 2.23.4 (Victor, 2.23.3 screenshot): the values (fee and gJP) a little smaller (7/8 -> 25/32), the "gil" and "gJP"
+    // labels a size below them (5/8) and both grey; pieces placed from width estimates at those sizes so nothing
+    // overlaps. Full-size widths from the screenshot: digit ~19 px, comma ~9; "gJP" drew ~50 px wide, so that is
+    // kept as its room in case the label's size code isn't applied.
+    private const string ListLabelScale = "\U000F00A0";
+    private const string ListScale = "\U000F00C8", ListComma = "\U000F0064,\U000F00C8";
+    private const int ListScaleN = 0xC8, ListLabelRoom = 50, ListGilGap = 7;
+    private static int ValueW(string digits) { int w = 0; foreach (char ch in digits) w += ch == ',' ? 9 : ch >= '0' && ch <= '9' ? 19 : 0; return w * ListScaleN / 256; }
     private const int ListFeeDrop = 30, ListTextW = 260; // 2.10.2: the copies kept TextLv's narrow width, so long text was squeezed
     private static int x0(nint n) => *(int*)((byte*)n + NodeX);
     private static void GuildWatch()
@@ -630,6 +636,17 @@ internal static unsafe class UiTextProbe
                 }
                 var f = Dup(ui, (byte*)n, rowLayer, (byte*)n, fx, fy, new Copy { Kind = 'F', Original = n, Index = k, Owner = n, Fixed = coin ? "coin" : null });
                 if (f != null) { *(int*)(f + NodeW) = ListTextW; made++; }
+                if (f != null && !coin)
+                {
+                    // 2.23.4: "gil" as its own grey label piece after the amount (placed when the amount is written)
+                    var gl = Dup(ui, (byte*)n, rowLayer, (byte*)n, fx + 100, fy + ListSmallDrop, new Copy { Kind = 'H', Original = n, Index = k, Owner = n });
+                    if (gl != null)
+                    {
+                        *(int*)(gl + NodeW) = ListTextW; Grey(gl); made++;
+                        var fc = _copies.LastOrDefault(c => c.Kind == 'F' && c.Owner == n);
+                        if (fc != null) fc.Fixed = "gilpiece";
+                    }
+                }
                 if (CandidateGjp != null)
                 {
                     var g = Dup(ui, (byte*)n, rowLayer, (byte*)n, x0(n) + ListGjpRight, fy, new Copy { Kind = 'G', Original = n, Index = k, Owner = n, BaseX = x0(n) + ListGjpLabelX, Fixed = "label" });
@@ -1175,7 +1192,7 @@ internal static unsafe class UiTextProbe
                     // 2.23.2 (Victor: the number drew over "gJP"): left-aligned from a fixed label place, so the number
                     // starts after the label whatever the digits' drawn width (the old right-aligned estimate ran short).
                     _ = chars; _ = commas;
-                    int labelX = c.BaseX, labelW = ListLabelCharW * 3;
+                    int labelX = c.BaseX, labelW = ListLabelRoom;
                     foreach (var kc in _copies)
                         if (kc.Kind == 'K' && kc.Owner == c.Owner && kc.Node != 0)
                         {
@@ -1195,6 +1212,14 @@ internal static unsafe class UiTextProbe
                 if (on && c.Shown != gt && *(int*)(n + NodeType) == TextNode) { Write(n, gt); c.Shown = gt; }
                 continue;
             }
+            if (c.Kind == 'H')
+            {
+                bool on = _guildMode && Showing((byte*)c.Owner) && OwnerUiShown(c.Owner) && GuildFeeOf!(c.Index) > 0;
+                if (n[NodeVisible] != (on ? 1 : 0)) { n[NodeVisible] = (byte)(on ? 1 : 0); n[NodeDirty] = 1; }
+                string ht = ListLabelScale + "gil";
+                if (on && c.Shown != ht && *(int*)(n + NodeType) == TextNode) { Write(n, ht); Grey(n); c.Shown = ht; }
+                continue;
+            }
             if (c.Kind == 'C' || c.Kind == 'K' || c.Kind == 'B')
             {
                 bool on = _guildMode && Showing((byte*)c.Owner) && OwnerUiShown(c.Owner) && GuildFeeOf!(c.Index) > 0
@@ -1211,8 +1236,15 @@ internal static unsafe class UiTextProbe
                 int feeK = on ? GuildFeeOf!(c.Index) : -1;
                 on &= feeK > 0;
                 if (n[NodeVisible] != (on ? 1 : 0)) { n[NodeVisible] = (byte)(on ? 1 : 0); n[NodeDirty] = 1; }
-                string ft = on ? ListScale + Formatted(feeK, "1" + ListComma + (c.Fixed == "coin" ? "000" : "000 gil")) : "";
+                string ft = on ? ListScale + Formatted(feeK, "1" + ListComma + (c.Fixed == "coin" || c.Fixed == "gilpiece" ? "000" : "000 gil")) : "";
                 if (on && c.Shown != ft && *(int*)(n + NodeType) == TextNode) { Write(n, ft); c.Shown = ft; }
+                if (on && c.Fixed == "gilpiece")
+                {
+                    int hx = *(int*)(n + NodeX) + ValueW(feeK.ToString("N0", System.Globalization.CultureInfo.InvariantCulture)) + ListGilGap;
+                    foreach (var hc in _copies)
+                        if (hc.Kind == 'H' && hc.Owner == c.Owner && hc.Node != 0)
+                        { byte* hn = (byte*)hc.Node; if (*(int*)(hn + NodeX) != hx) { *(int*)(hn + NodeX) = hx; hn[NodeDirty] = 1; } }
+                }
                 continue;
             }
             bool show = pool >= 0 && (c.Panel ? Showing((byte*)c.Owner) && OwnerUiShown(c.Owner)

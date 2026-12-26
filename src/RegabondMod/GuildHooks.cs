@@ -180,7 +180,35 @@ internal sealed unsafe class GuildHooks
     // 2.23.2: the refusal goes to the game's own message state (0x18, where a hire shows "Alliance Forged" and then
     // returns to the list, 0x14) with the "not enough gil" message requested, instead of the recruit page (0x15),
     // which came back blank in the 2.23.1 run.
-    private const int HireState = 0x2E, RefuseState = 0x18, NoGilMessage = 0xB811;
+    private const int HireState = 0x2E, RefuseState = 0x18, NoGilMessage = 0xB811, ForgedMessage = 0xF821;
+    // 2.23.4: the 2.23.3 run still showed a blank box in state 0x18. 0x2D541C writes the Guild command menu's message
+    // slot (+0x7000, UI 0x148), which the recruit screens never draw. The recruit flow's box is 0x2C40BC(id, -1)
+    // (slot +0x1000, UI 0x150), and it only knows its own ids (0xF820-0xF82B; 0xF821 is "Alliance Forged"). So the
+    // refusal opens that box with 0xF821 while the text lookup 0x2DDBC8 hands back 0xB811's text (the entry gate's
+    // "not enough gil") for 0xF821, until the state leaves 0x18. Text lookups only, a bool test when off.
+    private const string ShowSig = "4C 8B 0D ?? ?? ?? ?? 48 63 C1 45 8B 81 08 10 00 00 49 83 A1 10 10 00 00 00 49 C7 81 00 10 00 00 19 00 00 00";
+    private const int TextCallAt = 0x6C2; // call 0x2DDBC8 inside the box body (0x2C477E - 0x2C40BC)
+    [Function(CallingConventions.Microsoft)] public delegate byte* TextFn(int id);
+    private MessageFn? _show;
+    private IHook<TextFn>? _textHook; private TextFn? _textFn;
+    private static bool _subst;
+    private bool _textLogged;
+    private byte* OnText(int id)
+    {
+        if (_subst && id == ForgedMessage)
+        {
+            byte* t = _textHook!.OriginalFunction(NoGilMessage);
+            if (!_textLogged && t != null)
+            {
+                _textLogged = true;
+                var sb = new System.Text.StringBuilder();
+                for (int k = 0; k < 32 && t[k] != 0xFE; k++) sb.Append($"{t[k]:X2} ");
+                if (BattleLog.On) BattleLog.Write($"guild afford: 0xB811 text bytes {sb}");
+            }
+            return t;
+        }
+        return _textHook!.OriginalFunction(id);
+    }
     [Function(CallingConventions.Microsoft)] public delegate nint PassFn(nint a, nint b, nint c, nint d);
     [Function(CallingConventions.Microsoft)] public delegate void MessageFn(int id, int b);
     private IHook<PassFn>? _frameHook; private PassFn? _frameFn;
@@ -203,13 +231,16 @@ internal sealed unsafe class GuildHooks
                         int fee = Scaled(i, _feeOriginal(i)), gil = _getVar(0x2C);
                         if (gil < fee)
                         {
-                            try { _message?.Invoke(NoGilMessage, -1); } catch { }
+                            _subst = _textHook != null;
+                            try { if (_show != null && _subst) _show(ForgedMessage, -1); else _message?.Invoke(NoGilMessage, -1); } catch { }
                             *_menuState = RefuseState; st = RefuseState;
-                            string m = $"guild afford: hire refused (fee {fee}, gil {gil}, recruit {i}); state 0x{HireState:X} -> 0x{RefuseState:X}, message 0xB811 requested";
+                            string m = $"guild afford: hire refused (fee {fee}, gil {gil}, recruit {i}); state 0x{HireState:X} -> 0x{RefuseState:X}, " +
+                                (_subst ? "recruit box with the 0xB811 text" : "message 0xB811 requested (box hook missing)");
                             if (BattleLog.On) BattleLog.Write(m); else _log(m, false);
                         }
                     }
                 }
+                if (_lastState == RefuseState && st != RefuseState) _subst = false;
                 _lastState = st;
             }
         }
@@ -308,6 +339,20 @@ internal sealed unsafe class GuildHooks
             if (ms != 0) { _menuState = (short*)(ms + 7 + *(int*)(ms + 3)); UiTextProbe.MenuState = () => *_menuState; }
             nint gf = AffordCheck && _menuState != null && _feeOriginal != null ? exe.Find(GuildFrameSig) : 0;
             if (gf != 0) { nint mf = exe.Find(MessageSig); if (mf != 0) _message = hooks.CreateWrapper<MessageFn>((long)mf, out _); }
+            if (gf != 0)
+            {
+                nint sh = exe.Find(ShowSig);
+                if (sh != 0 && exe.ByteAt(sh + TextCallAt) == 0xE8)
+                {
+                    nint tx = sh + TextCallAt + 5 + exe.Int32At(sh + TextCallAt + 1);
+                    if (exe.ByteAt(tx) == 0x40 && exe.ByteAt(tx + 1) == 0x53 && exe.ByteAt(tx + 0xF) == 0xC1)
+                    {
+                        _show = hooks.CreateWrapper<MessageFn>((long)sh, out _);
+                        _textHook = hooks.CreateHook<TextFn>(_textFn = OnText, (long)tx).Activate();
+                    }
+                }
+                if (_textHook == null) log("Guild can't-afford: recruit message box not found (refusal shows no text).", true);
+            }
             if (gf != 0) { _frameHook = hooks.CreateHook<PassFn>(_frameFn = OnGuildFrame, (long)gf).Activate(); log($"Guild can't-afford check on (TEST; GuildFrame at 0x{gf - exeBase:X}).", false); }
             else if (AffordCheck) log("Guild can't-afford check: GuildFrame not found.", true);
             nint gate = exe.Find(GateSig);
