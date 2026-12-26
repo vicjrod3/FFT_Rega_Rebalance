@@ -74,7 +74,9 @@ internal static unsafe class AreaPreview
                 int t = list[k];
                 if (t >= Units) break;
                 byte* o = units + t * UnitSize;
-                sb.Append($"\n  {BattleLog.Unit(o)} HP {*(ushort*)(o + 0x30)}: {Rec(o)}");
+                // 2.23.3: decoded from the 2.23.1 run: HP damage is the u16 at unit +0x1C4 (result +0x0C), the hit
+                // chance the byte at +0x1EA (result +0x2C, what the AI adds to its score).
+                sb.Append($"\n  {BattleLog.Unit(o)} HP {*(ushort*)(o + 0x30)}: damage {*(ushort*)(o + 0x1C4)}, hit {o[0x1EA]}%; {Rec(o)}");
             }
             BattleLog.Write(sb.ToString()); _logs++;
         }
@@ -118,7 +120,9 @@ internal static unsafe class AreaPreview
             foreach (int i in _prev) s.Append($"\n  {BattleLog.Unit(units + i * UnitSize)} HP {*(ushort*)(units + i * UnitSize + 0x30)}: {Rec(units + i * UnitSize)}");
             BattleLog.Write(s.ToString()); _logs++;
             if (_prev.Count >= 1 && result != -1) Forecast(rec, units);
-            if (_prev.Count >= 2 && _dumps < MaxDumps) { _dumps++; UiTextProbe.RequestDump($"area target {_dumps} (battle HUD included)", hud: true); }
+            // 2.23.3: one target is enough (the 2.23.1 run never had 2 in an area): the dump shows which HUD pieces
+            // carry the cursor box's damage and hit %, which the display will feed.
+            if (_prev.Count >= 1 && _dumps < MaxDumps) { _dumps++; UiTextProbe.RequestDump($"area target {_dumps} (battle HUD included)", hud: true); }
         }
         catch (Exception e) { _logs = MaxLogs; BattleLog.Write($"area preview: off ({e.Message})"); }
     }

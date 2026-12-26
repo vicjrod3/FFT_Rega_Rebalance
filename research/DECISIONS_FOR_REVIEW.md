@@ -84,3 +84,17 @@ Each entry: the question, what I chose, why. Everything here can be changed with
     (0x2F7EC8 when 0). 2.23.1 logs a "battle end probe" line (return value, party and foes still standing, game
     variables 0..0xFF changed since the first JP). The next run compares a win with a retreat (if the game offers one),
     then the rule switches from "anyone standing" to that signal.
+
+## 11. Returning uniques and the recruit grid (2026-12-26, 2.23.3)
+- Names: generic units carry a name id (+0x230) and an empty name text (+0xDC); the game shows the text instead of
+  the table name when it isn't empty (name getter 0x1E8B7C). 2.23.3 writes "<Name> II" there as UTF-8, so it shows
+  on the grid and goes into the roster with the hire.
+- Portrait: kept generic. The portrait and sprite follow the character id / job, and a story character id is what
+  lets story events fire (research/guild_uniques.md). Showing the unique's portrait alone would need a separate
+  portrait override hook; not worth the risk now. Open for Victor.
+- Grid gJP style: the bottom-left unit banner is a separate UI from the grid, and copying pieces across UIs crashed
+  the game in 2.12.6, so the grid can't use the banner's own label pieces. The grid keeps the banner's grey for the
+  label and the number after it (2.23.2 layout, no overlap). Exact banner font sizes would need the banner's scale
+  codes measured from a screenshot; Victor's next screenshot decides.
+- Area preview: the forecast values are decoded (HP damage at unit +0x1C4, hit % at +0x1EA); the display waits for
+  the HUD dump of the cursor box (next run) and Victor's pick (one "Area" line vs cycling the box).
