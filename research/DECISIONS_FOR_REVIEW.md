@@ -64,3 +64,21 @@ Each entry: the question, what I chose, why. Everything here can be changed with
   Later, once the carcass list is read, lost gear could instead be an extra Process Carcasses entry sold at its
   price (my first pick; it needs more reverse engineering).
 
+
+## 10. Lost gear: Repair list and stolen-item recovery (Victor, 2026-12-26)
+- Victor's plan replaces section 9 once built: destroyed gear is repaired at shops, and stolen gear comes back with
+  the victory rewards (wins only). Research: research/lost_gear_repair.md.
+- Decided:
+  - Repair rows go into the shop's own Buy list. The builder 0x36B18C and the entry price at +0x18 are found, and the
+    game's own buy path charges the price;
+  - no new Repair tab (it would be a new screen);
+  - repair price 35% of the item's price, at least 1 gil (Victor's 30–40% range; adjustable);
+  - only on the tab that matches the item's type.
+- Stolen items: until the victory-screen list is confirmed (candidate 0x1D32F00, one probe next run), they go back
+  to the inventory at battle end on a win, with a log line.
+- Kept: the 3-battle return only for items that can't be listed (WotL ids above 0x104).
+- Open for Victor:
+  - the exact %;
+  - whether repair rows appear at every shop or only from the shop's chapter onward;
+  - what happens to stolen items on a loss or retreat (my pick: they stay lost and move to the Repair list at a
+    higher %, 60%).
