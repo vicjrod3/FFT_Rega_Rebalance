@@ -1,4 +1,4 @@
-# Next test run: one launch (2.24.1, 2026-12-26)
+# Next test run: one launch (2.24.2, 2026-12-26)
 
 Switches: repairtest off now (passed). On: guildafford, uniquetest (+ Logs\enable.txt). Save: geo-1223, restored after.
 
@@ -11,4 +11,5 @@ Switches: repairtest off now (passed). On: guildafford, uniquetest (+ Logs\enabl
 5. Random battle: one axe swing on two foes: Nature's Wrath on each.
 6. Reload the same autosave (gil is back), recruit Agrias for real (the test save is thrown away afterwards):
    screenshot her portrait in the party roster.
-7. Close the game and Reloaded-II.
+7. Any shop: no star and no "Tier:" line on ordinary gear; a Legendary item, if one is in view, keeps "★" and "Tier: Legendary".
+8. Close the game and Reloaded-II.

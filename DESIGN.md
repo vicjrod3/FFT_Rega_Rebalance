@@ -43,9 +43,11 @@ Delete `enable.txt` to turn it off.
   value. An item may sit off the stat curve when a redeeming or damning feature explains it (audit column "Redeeming /
   damning", tools/equipment_abilities.py).
 - **Family roles.** Armor: HP, MP and defensive traits. Weapons: damage, statuses, spells. Legendary items may break
-  their family's role: raw stats near late Masterwork, their power is a new mechanic or combination.
-- **Masterwork squash.** Narrow the stat gap between early and late Masterwork gear so older gear stays a real pick.
+  their family's role: raw stats near late shop gear, their power is a new mechanic or combination.
+- **Shop-gear squash.** Narrow the stat gap between early and late shop gear so older gear stays a real pick.
   Damage type, range, statuses and abilities tell pieces apart, not raw numbers.
+- **Labels (Regabond, 2026-12-26).** Only Legendary items are labelled: a star before the name and a "Tier: Legendary"
+  line. Other gear has no tier label; it is plain that some early pieces are meant to be left behind.
 - **HP from gear.** Gear is a hefty chunk of a unit's HP, generally at least 60%. Heavy armor gives the largest share,
   clothing low-to-middle, robes the least. Evasion and HP are compared together as effective HP
   (EHP = HP x Protect/Shell / product of (1 - each evasion layer that applies)).

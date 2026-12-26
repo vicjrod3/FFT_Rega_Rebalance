@@ -1,5 +1,6 @@
-"""Item tiers (Regabond 2026-12-23): Common unmarked, Masterwork "☆ ", Legendary "★ ", and a Tier: line in every
-description. Usage: python -I -X utf8 item_tiers.py <db.sqlite>... (FF16Tools sqlite of item.en) [--list]
+"""Item tiers (Regabond 2026-12-23; 2026-12-26: "drop the stars on masterwork gear and actually drop that naming
+entirely"): only Legendary items are marked, "★ " before the name and a "Tier: Legendary" description line. Common
+and the former Masterwork tier carry no label. Usage: python -I -X utf8 item_tiers.py <db.sqlite>... (FF16Tools sqlite of item.en) [--list]
 
 Rule: Legendary = WotL items 261+ and the unsold uniques in LEGENDARY_UNSOLD; Common = sold from Chapter 1;
 Masterwork = sold from Chapter 2 on, and everything else unsold. Consumables (Item, Bomb, Throwing) get no tier.
@@ -14,7 +15,8 @@ LEGENDARY_UNSOLD = {'Excalibur', 'Ragnarok', 'Chaos Blade', 'Save the Queen', 'M
                     'Maximillian', 'Grand Helm', 'Kaiser Shield', 'Venetian Shield', 'Lordly Robe', 'Zeus Mace',
                     'Staff of the Magi', 'Yoichi Bow', 'Perseus Bow', "Sasuke's Blade", 'Iga Blade', 'Koga Blade',
                     'Materia Blade', 'Invisibility Cloak'}
-MARK = {'Masterwork': '☆ ', 'Legendary': '★ '}
+MARK = {'Legendary': '★ '}
+LABELLED = {'Legendary'}
 TIER_LINE = '\n<color=151>Tier:</color> '
 
 def items():
@@ -30,7 +32,7 @@ def clean_name(n):
     return re.sub(r'^[☆★]\s?', '', n or '')
 
 def clean_desc(t):
-    return re.sub(r'\n<color=151>Tier:</color> [A-Za-z]+$', '', t or '')
+    return re.sub(r'\n<color=151>Tier:</color> [A-Za-z]+(?=\n|$)', '', t or '')
 
 def tier(i, name, data):
     e = data.get(i, {})
@@ -57,11 +59,11 @@ def main():
         for k, n, dsc in rows:
             base = clean_name(n)
             t = tier(k, base, data) if n else None
-            if t is None:
+            if t not in LABELLED:
                 newn, newd = (base if n else n), clean_desc(dsc) if dsc else dsc
             else:
                 newn = MARK.get(t, '') + base
-                newd = clean_desc(dsc) + TIER_LINE + t
+                newd = dsc if (dsc or '').count(TIER_LINE + t) == 1 and (dsc or '').count('Tier:') == 1 else clean_desc(dsc) + TIER_LINE + t
             if (newn, newd) != (n, dsc): c.execute('update "Item-en" set Name=?, Description=? where Key=?', (newn, newd, k))
             out.append((k, base, t, data.get(k, {}).get('ShopAvailability', ''), data.get(k, {}).get('ItemCategory', ''), len(newn or '')))
         c.commit()

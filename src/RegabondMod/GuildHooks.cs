@@ -118,10 +118,10 @@ internal sealed unsafe class GuildHooks
             var sb = new System.Text.StringBuilder($"guild face probe: candidate {i} record");
             for (int k = 0; k < 8; k++) sb.Append($" {rec[k]:X2}");
             nint mu = _menuUnits != null ? _menuUnits[i] : 0;
-            if (mu != 0 && UiTextProbe.ReadableAt(mu, 0x40))
+            if (mu != 0 && UiTextProbe.ReadableAt(mu, 0x80))
             {
                 sb.Append($"; menu unit 0x{(long)mu:X}:");
-                for (int k = 0; k < 0x40; k++) sb.Append(k % 16 == 0 ? $" |{k:X2}:" : " ").Append($"{((byte*)mu)[k]:X2}");
+                for (int k = 0; k < 0x80; k++) sb.Append(k % 16 == 0 ? $" |{k:X2}:" : " ").Append($"{((byte*)mu)[k]:X2}");
             }
             BattleLog.Write(sb.ToString());
         }

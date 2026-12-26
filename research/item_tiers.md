@@ -43,3 +43,11 @@ Regabond approved the look; a space follows the star ("☆ Mythril Vest", "★ O
 all four item.en copies (idempotent; rerun it after any item text pass): 47 Common, 171 Masterwork, 60 Legendary,
 consumables none. Unsold uniques proposed as Legendary are in its LEGENDARY_UNSOLD set.
 Names over 19 characters with the marker: Zwill Straightblade (21), Featherweave Cloak (20), Invisibility Cloak (20).
+
+## Labels dropped except Legendary (Regabond, 2026-12-26; 2.24.2)
+"Let's drop the stars on masterwork gear and actually drop that naming entirely. The only unique items will be called
+Legendary and have a star next to them." tools/item_tiers.py now marks Legendary only (★ and a "Tier: Legendary"
+line); the other gear has no star and no Tier line. tools/apply_item_tiers.py runs it on all four item.en copies.
+The squash numbers (tools/masterwork_squash.py, 2.17.0) are unchanged; "Masterwork" stays only as an internal name
+in old research notes and tools.
+Counts: 60 Legendary marked, 0 other labels.
