@@ -199,6 +199,14 @@ internal static unsafe class UniqueReturn
         string suffix = " " + Roman(ReturningGen);
         string name = (bn.Length + suffix.Length > MaxNameChars ? bn[..(MaxNameChars - suffix.Length)] : bn) + suffix;
         _pendingName = name; // 2.22.0: also written into the roster after the hire, if the candidate has no name text
+        // 2.23.3: generic units carry a name id (+0x230, 0x100.. men, 0x200.. women, rolled by 0x275310) and an empty
+        // name text (+0xDC). The game's name getter (0x1E8B7C(name id, text)) shows the text instead of the table name
+        // when the text isn't empty and the name entry allows a custom name (generic names do). The text is UTF-8.
+        if (rec[RName] == 0)
+        {
+            if (!WriteName(rec + RName, name, false)) { why = "name too long for the field"; return null; }
+            return name;
+        }
         int at = FindName(rec, CandidateBytes);
         if (at < 0) { why = "candidate name field not recognized; the name goes on after the hire"; return null; }
         var cur = ReadName(rec + at)!;
