@@ -62,6 +62,7 @@ The one ordered script for the next launch is research/NEXT_TEST_RUN.md (covers 
 - Full-game currency balance; enhanced encounters (secondary objectives, dynamic loot).
 - Remove the gender locks; free the Performer slot (one id, sprite by gender).
 - Final options pass. With Text: Vanilla, our job and skillset text is removed, so the names go back to Bard/Dancer.
+- Weather effects in story missions and random encounters (Regabond, 2026-12-26). Research later; see encounters_plan.md section 8.
 
 ## 2.9.19-2.9.21 test list (2026-12-22)
 16. Crash fix: reaction rolls on any attack (the Monk crash). On an error the Reloaded log says "reactions: error in ..."

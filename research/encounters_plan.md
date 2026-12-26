@@ -110,3 +110,6 @@ scripts never see a change.
 3. Boss immunity: halve disabling statuses instead of immune? [yes]
 4. ENTD variety: OK to change generic enemy jobs in story battles (story units untouched)? [yes]
 5. Pilot bosses: Wiegraf (Ch1) and Gaffgarion? [yes]
+
+## 8. Later: weather (Regabond, 2026-12-26)
+Weather effects for story missions and random encounters. Not researched yet: find how the game stores and applies weather per map/battle (rain/snow/fog and their element modifiers), then decide whether random encounters roll weather and whether story battles get fixed or rolled weather.
