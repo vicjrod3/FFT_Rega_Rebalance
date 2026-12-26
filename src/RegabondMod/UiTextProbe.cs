@@ -148,7 +148,7 @@ internal static unsafe class UiTextProbe
     // comma code is scaled to match), gJP right-aligned near the end of the card's name area. Measured: a full-size
     // character is about 16-17 px wide, so 14 at 7/8 (a comma about half).
     // 2.12.2 (Victor: still crowding the next card): right edge 300 -> 265 px from the card's text start.
-    private const int ListGjpRight = 265, ListGjpCharW = 14, ListGjpGap = 8, ListCoinSize = 28, ListLabelDrop = 2, BannerLabelW = 40, ListSmallDrop = 6, ListLabelCharW = 11;
+    private const int ListGjpLabelX = 160, ListGjpRight = 265, ListGjpCharW = 14, ListGjpGap = 8, ListCoinSize = 28, ListLabelDrop = 2, BannerLabelW = 40, ListSmallDrop = 6, ListLabelCharW = 11;
     private const string ListLabelScale = "\U000F00A8"; // 2.12.7: about 2/3 size, as the banner's small "JP" label
     private const string ListScale = "\U000F00E0", ListComma = "\U000F0070,\U000F00E0";
     private const int ListFeeDrop = 30, ListTextW = 260; // 2.10.2: the copies kept TextLv's narrow width, so long text was squeezed
@@ -632,7 +632,7 @@ internal static unsafe class UiTextProbe
                 if (f != null) { *(int*)(f + NodeW) = ListTextW; made++; }
                 if (CandidateGjp != null)
                 {
-                    var g = Dup(ui, (byte*)n, rowLayer, (byte*)n, x0(n) + ListGjpRight, fy, new Copy { Kind = 'G', Original = n, Index = k, Owner = n, BaseX = x0(n) + ListGjpRight, Fixed = "label" });
+                    var g = Dup(ui, (byte*)n, rowLayer, (byte*)n, x0(n) + ListGjpRight, fy, new Copy { Kind = 'G', Original = n, Index = k, Owner = n, BaseX = x0(n) + ListGjpLabelX, Fixed = "label" });
                     if (g != null) { *(int*)(g + NodeW) = ListTextW; made++; }
                     // 2.12.6 (Victor): "gJP" formatted as the unit banner's "|JP 224": copies of that banner's own grey JP
                     // label and green bar (small, grey), the number at its current size. Fallback: the grid's text, tinted.
@@ -1172,17 +1172,19 @@ internal static unsafe class UiTextProbe
                 {
                     int chars = 0, commas = 0;
                     foreach (char ch in gt) { if (ch == ',') commas++; else if (ch >= 0x20 && ch < 0xD800) chars++; }
-                    int nx = c.BaseX - ListGjpCharW * chars - ListGjpCharW / 2 * commas;
-                    if (*(int*)(n + NodeX) != nx) { *(int*)(n + NodeX) = nx; n[NodeDirty] = 1; }
-                    int labelX = nx - ListLabelCharW * 3 - ListGjpGap;
+                    // 2.23.2 (Victor: the number drew over "gJP"): left-aligned from a fixed label place, so the number
+                    // starts after the label whatever the digits' drawn width (the old right-aligned estimate ran short).
+                    _ = chars; _ = commas;
+                    int labelX = c.BaseX, labelW = ListLabelCharW * 3;
                     foreach (var kc in _copies)
                         if (kc.Kind == 'K' && kc.Owner == c.Owner && kc.Node != 0)
                         {
                             byte* kn = (byte*)kc.Node;
-                            int kx = kc.Fixed == "banner" ? nx - ListGjpGap - BannerLabelW : labelX;
-                            labelX = kx;
-                            if (*(int*)(kn + NodeX) != kx) { *(int*)(kn + NodeX) = kx; kn[NodeDirty] = 1; }
+                            if (kc.Fixed == "banner") labelW = BannerLabelW;
+                            if (*(int*)(kn + NodeX) != labelX) { *(int*)(kn + NodeX) = labelX; kn[NodeDirty] = 1; }
                         }
+                    int nx = labelX + labelW + ListGjpGap;
+                    if (*(int*)(n + NodeX) != nx) { *(int*)(n + NodeX) = nx; n[NodeDirty] = 1; }
                     foreach (var bc in _copies)
                         if (bc.Kind == 'B' && bc.Owner == c.Owner && bc.Node != 0)
                         {

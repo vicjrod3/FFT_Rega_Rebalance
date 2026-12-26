@@ -52,8 +52,8 @@ areapreview.txt (2.20.0) - area-damage preview research, read-only, needs Logs\e
   "ui text (area target ...)" dumps of the numbers on screen. Delete the file afterwards.
 
 guildafford.txt (2.22.0) - Guild can't-afford check (TEST), works best with Logs\enable.txt:
-  a hire whose scaled fee is above your gil is refused before any gil is taken (back to the recruit page, and the
-  Guild's own "not enough gil" message is requested).
+  a hire whose scaled fee is above your gil is refused before any gil is taken (2.23.2: the game's own message step
+  shows "not enough gil", then the recruit list).
   Try one recruit you can't afford, then one you can. The log lists every Guild menu state change.
   If the confirm box stays up or the menu stops answering after a refusal, press Cancel; the log tells me why.
 
