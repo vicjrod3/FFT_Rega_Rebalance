@@ -1,4 +1,4 @@
-# Next test run: one launch, one script (2.23.0, 2026-12-26)
+# Next test run: one launch, one script (2.23.1, 2026-12-26)
 
 One game launch, one short battle; the logs do the checking, so each step is "do it and move on".
 Last run: research/test_run_2_21.md.
@@ -36,7 +36,12 @@ Last run: research/test_run_2_21.md.
 8. **Steal/break:** only if a foe does it. Log: "steal: unit N loses item 0x.." then at battle end "Lost gear: unit N:
    stolen 0x.. -> recovered (battle won)" or "destroyed 0x.. -> Repair at 35%".
    Victory screen probe for later (stolen items on the rewards list): not built yet; nothing to do.
-9. Finish the battle (auto-battle where it doesn't ask for a target). Log: "gil: battle end, total ...".
+9. Finish the battle (auto-battle where it doesn't ask for a target). Log: "gil: battle end, total ..." and
+   "battle end probe: roster update returned R; party standing ..; foes standing ..; game vars changed ...".
+10. **Retreat probe (2.23.1, optional, only if the game offers a way out of a battle):** in the battle menu look for a
+   retreat / escape / return-to-world-map option. If there is one, start a second random battle and use it at once.
+   The "battle end probe" line of the retreat is compared with the win's: a game variable or return value that differs
+   tells a retreat apart (Victor: a retreat counts as a loss for stolen items). If no such option exists, note it.
 
 ## After
 - Close the game and Reloaded-II, restore and verify Victor's saves, remove the test switches (leave procstack.txt) and

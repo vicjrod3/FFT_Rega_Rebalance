@@ -79,4 +79,8 @@ Each entry: the question, what I chose, why. Everything here can be changed with
   - items the Buy list can't show (ids 0x100 and up) keep the 3-battle return.
 - Open:
   - whether a defeat even reaches the battle-end step (a game over reloads the save, which undoes the loss anyway);
-  - a retreat with units standing counts as a win under the "anyone standing" rule.
+  - retreat (Victor, 2026-12-26): it must count as a loss for stolen items. Not found statically: the battle-end routine
+    (0x2C60E4, called once from 0x2C8818) takes no result code, and its return value only picks a follow-up call
+    (0x2F7EC8 when 0). 2.23.1 logs a "battle end probe" line (return value, party and foes still standing, game
+    variables 0..0xFF changed since the first JP). The next run compares a win with a retreat (if the game offers one),
+    then the rule switches from "anyone standing" to that signal.

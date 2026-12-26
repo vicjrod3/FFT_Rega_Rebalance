@@ -47,6 +47,7 @@ internal sealed unsafe class DenReturns
     private static nint* _result, _target; private static int* _auto;
     private static byte* _unitsS;
     private static readonly List<(int unit, int id)> _stolen = new();
+    private static bool _lastStanding; private static int _lastFoes;
     private IHook<PassFn>? _hook; private PassFn? _fn;
     private byte* _roster, _units;
     private static string? _file;
@@ -127,10 +128,11 @@ internal sealed unsafe class DenReturns
         try
         {
             var lost = new List<(int unit, int id)>();
-            bool standing = false;
+            bool standing = false; int foes = 0;
             for (int k = 0; k < Units; k++)
             {
                 byte* u = _units + k * UnitSize;
+                if (u[1] != 0xFF && (u[UTeam] & 0x30) != 0 && (u[0x61] & 0x60) == 0 && (u[0x62] & 0x01) == 0) foes++;
                 if (u[1] == 0xFF || (u[UTeam] & 0x30) != 0) continue;
                 if ((u[0x61] & 0x60) == 0 && (u[0x62] & 0x01) == 0) standing = true;   // not KO / crystal / chest
                 int slot = u[2];
@@ -186,8 +188,23 @@ internal sealed unsafe class DenReturns
                 _log(msg, false);
                 if (BattleLog.On) BattleLog.Write(msg);
             }
+            _lastStanding = standing; _lastFoes = foes;
         }
         catch (Exception e) { _log($"Den returns: {e.Message}", true); }
-        return _hook!.OriginalFunction(a, b, c, d);
+        nint rv = _hook!.OriginalFunction(a, b, c, d);
+        // 2.23.0 retreat probe (Victor: a retreat counts as a loss for stolen items). Logged once per battle end.
+        try
+        {
+            if (BattleLog.On)
+            {
+                var now = GilLog.ReadVars(); var was = GilLog.StartVars;
+                var diff = new List<string>();
+                if (now != null && was != null) for (int i = 0; i < now.Length; i++) if (now[i] != was[i] && i != 0x2C) diff.Add($"0x{i:X}:{was[i]}->{now[i]}");
+                BattleLog.Write($"battle end probe: roster update returned {(long)rv}; party standing {_lastStanding}; foes standing {_lastFoes}; " +
+                                $"game vars changed since the first JP ({diff.Count}): {string.Join(" ", diff.Take(40))}");
+            }
+        }
+        catch (Exception e) { BattleLog.Write($"battle end probe: off ({e.Message})"); }
+        return rv;
     }
 }

@@ -30,7 +30,19 @@ internal sealed class GilLog
     private static int _start = -1; private static long _viaAddGil;
 
     /// <summary>Called with the total at this battle's first JP (JpPool): the start point for the battle-end line.</summary>
-    public static void MarkStart(int total) { _start = total; _viaAddGil = 0; }
+    public static void MarkStart(int total) { _start = total; _viaAddGil = 0; SnapVars(); }
+
+    // 2.23.0 retreat probe (research/lost_gear_repair.md): game variables 0..0xFF at the battle's first JP, compared
+    // with battle end, to find a variable that tells a win from a retreat. Once per battle.
+    public static int[]? StartVars;
+    public static unsafe int[]? ReadVars()
+    {
+        if (_getVar == null) return null;
+        var v = new int[0x100];
+        for (int i = 0; i < v.Length; i++) v[i] = _getVar(i);
+        return v;
+    }
+    private static void SnapVars() { try { StartVars = ReadVars(); } catch { StartVars = null; } }
 
     // 2.21.0 Poachers' Den probe (Tests\denprobe.txt, research/poachers_den.md): the Den's stock isn't found in the
     // code yet. Buying at the Den lowers its stock and passes AddGil, so at every AddGil the save block around the bag
