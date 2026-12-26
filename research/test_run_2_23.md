@@ -21,3 +21,13 @@
 | Grid text | gJP grey good; "gil" should be grey too; values a bit smaller, labels a size smaller; the number still overlapped "gJP". 2.23.4: values 25/32, labels 5/8 and grey, "gil" its own piece, room for "gJP" 50 px. |
 | Axe | Hit 2 foes (passed); the box showed only the selected one. Nature's Wrath answered only the first: the innate took one victim per swing. 2.23.4 queues a cast per unit hit. |
 | Area preview | Forecast logged for every unit in the area (damage +0x1C4, hit +0x1EA); HUD dump taken. Display: Regabond wants base damage on each unit, no hit %. |
+
+## 2.24.0 run (Regabond, 2026-12-26; log research/logs/battle-20261226-1222.txt)
+| Check | Result |
+|---|---|
+| Repair rows | Passed: rows on the first open (log "list kind 5: 2 row(s)"), both bought at 35% / 100%, rows gone. |
+| Unique | Agrias sprite on the grid, Holy Knight, Lv43, scaled stats (passed). Name "Agrias" with no "II": a story name id ignores the name text. Portrait wrong: Dycedarg's face. Dycedarg is sprite 9 = job 30 x 2 - 0x33, the generic female face formula, so the recruit page reads its face as a generic (char id 0x81) somewhere. 2.24.1 keeps the candidate's generic name id (text shows) and logs the record and menu unit bytes (face probe). |
+| Grid text | Labels lower but not smaller: the inline scale codes don't size these pieces. Grey only after a recruit page (the grey was measured from the unit card). Regabond: "gil" before its value; gJP position good. 2.24.1 sets the pieces' size fields (+0x48/+0x4C), grey known up front, "gil 5,370". |
+| Can't afford | Refused, no gil taken; no box; Continue went to the Guild menu. Cause: the state word was written directly; the game changes state through 0x2C4880, which also tells the Guild UI. 2.24.1: 0x2C4880(grid) then 0x2C40BC(0xF821, grid), as the 0xF82B/0xF826 boxes do. |
+| Area preview | Forecast box listed each unit's damage ("194, 238, 26") with the cursor on a unit; empty squares show no box at all. Shelved by Regabond (switch off). |
+| Nature's Wrath | Swing hit 2 foes, both queued; one cast ran. The re-queued reaction word was cleared by the game after the first cast. 2.24.1 re-queues on the runner's next call. |

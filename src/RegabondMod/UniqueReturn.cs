@@ -276,7 +276,8 @@ internal static unsafe class UniqueReturn
             if (st.Length > 0)
             {
                 rec[RId] = u[RId]; rec[RGender] = u[RGender]; rec[5] = u[5]; rec[6] = u[6];
-                *(ushort*)(rec + RNameId) = (ushort)(u[RNameId] | u[RNameId + 1] << 8);
+                // 2.24.1: the candidate keeps its generic name id. A story name id (0x1E for Agrias) shows the table
+                // name and ignores the name text (2.24.0 run: "Agrias", no "II"); a generic id shows the text.
                 NativeJob = job;
                 BattleLog.Write($"guild: returning unique 0x{id:X2} as itself: job {job}, raw HP/MP/Sp/PA/MA {st} (Lv{from} -> Lv{to}), name id 0x{*(ushort*)(rec + RNameId):X}");
             }

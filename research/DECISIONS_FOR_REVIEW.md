@@ -123,3 +123,15 @@ Each entry: the question, what I chose, why. Everything here can be changed with
   AI's routine, auto flag on, state restored). Skipped while the AI scores (auto flag set). Text written only over the
   game's own number on the UI pass after input. Damage numbers over each unit's head (Regabond's "ideal") would need the
   battle's world-to-screen popups: not attempted; the box is the first step. Behind Tests\areapreview.txt for now.
+
+## 13. 2.24.0 run follow-ups (2026-12-26, 2.24.1)
+- Area preview shelved (Regabond: "take a lot more work and there's other things to work on"). The game shows no
+  forecast box when the cursor is on an empty square, so a one-number display there would need the box opened by
+  us: not easy. Code stays behind Tests\areapreview.txt (off).
+- Returning unique's name: the copy now keeps the candidate's generic name id, so the name text "Agrias II" shows.
+  The name id only picks the shown name; story checks use the character id (kept as the unique's).
+- Portrait: not fixed yet. The recruit page drew Dycedarg (sprite 9), which is the generic female face formula for
+  job 30. 2.24.1 logs the candidate record and its menu unit (0x37415A0 + i x 0x280) to find the field the page
+  reads. Next test also hires her on a reloaded test save (restored afterwards) to see the roster's portrait.
+- Grid font sizes: values 86% and labels 70% of the row's "Lv." text size, set in the pieces' size fields. Guess
+  from the "Next" vs number comparison; the log prints the sizes used.

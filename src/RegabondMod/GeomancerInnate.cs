@@ -112,7 +112,9 @@ internal static unsafe class GeomancerInnate
                 byte* a = Unit(_attacker);
                 if (BattleLog.On) BattleLog.Write($"geomancer innate: {BattleLog.Unit(a)} casts ability {*(ushort*)(a + Action + 2)} (its tile's Geomancy) at {BattleLog.Unit(Unit(_victim))}");
                 _victims.RemoveAt(0);
-                if (_victims.Count > 0) { *q = NatureWrath; _at = Environment.TickCount64; }
+                // 2.24.1: the next victim's cast is queued on the runner's next call, not here: the game clears the
+                // queued reaction words after this one runs (2.24.0 run: the second cast never came).
+                if (_victims.Count > 0) { _set = false; _at = Environment.TickCount64; }
                 else { _attacker = -1; _set = false; }
             }
         }

@@ -153,10 +153,24 @@ internal static unsafe class UiTextProbe
     // labels a size below them (5/8) and both grey; pieces placed from width estimates at those sizes so nothing
     // overlaps. Full-size widths from the screenshot: digit ~19 px, comma ~9; "gJP" drew ~50 px wide, so that is
     // kept as its room in case the label's size code isn't applied.
-    private const string ListLabelScale = "\U000F00A0";
-    private const string ListScale = "\U000F00C8", ListComma = "\U000F0064,\U000F00C8";
-    private const int ListScaleN = 0xC8, ListLabelRoom = 50, ListGilGap = 7;
-    private static int ValueW(string digits) { int w = 0; foreach (char ch in digits) w += ch == ',' ? 9 : ch >= '0' && ch <= '9' ? 19 : 0; return w * ListScaleN / 256; }
+    // 2.24.1 (Regabond, 2.24.0 run: "lowered the vertical alignment ... but didn't actually change the font size"): the
+    // inline scale codes only moved the text down. The pieces' own size field is set instead: +0x4C holds the text
+    // size (the game's grey "Next" label 16 vs its white number 19, matching their drawn heights), +0x48 a size that
+    // goes with it (30 vs 32). Values are ListValuePct of the row's "Lv." text size, labels ListLabelPct.
+    private const string ListLabelScale = "";
+    private const string ListScale = "", ListComma = ",";
+    private const int ListLabelRoom = 50, ListGilRoom = 36, ListValuePct = 86, ListLabelPct = 70;
+    private const int NodeSizeA = 0x48, NodeSizeB = 0x4C;
+    private static int _sizeLogs; private static bool _sizeLogged => _sizeLogs >= 4;
+    private static void SetSize(byte* node, byte* src, int pct, string what)
+    {
+        int a = *(int*)(src + NodeSizeA), b = *(int*)(src + NodeSizeB);
+        if (b < 8 || b > 64 || a < 8 || a > 96) { if (!_sizeLogged) { _sizeLogs++; BattleLog.Write($"guild list: {what} size fields look wrong ({a}, {b}); size left"); } return; }
+        int nb = Math.Max(8, (b * pct + 50) / 100), na = Math.Max(8, (a * pct + 50) / 100);
+        *(int*)(node + NodeSizeA) = na; *(int*)(node + NodeSizeB) = nb; node[NodeDirty] = 1;
+        if (!_sizeLogged) { _sizeLogs++; BattleLog.Write($"guild list: {what} size {a}/{b} -> {na}/{nb}"); }
+    }
+    private static int LabelDrop(byte* src) { int b = *(int*)(src + NodeSizeB); return b is >= 8 and <= 64 ? (b * (ListValuePct - ListLabelPct) + 50) / 100 : 3; }
     private const int ListFeeDrop = 30, ListTextW = 260; // 2.10.2: the copies kept TextLv's narrow width, so long text was squeezed
     private static int x0(nint n) => *(int*)((byte*)n + NodeX);
     private static void GuildWatch()
@@ -721,15 +735,15 @@ internal static unsafe class UiTextProbe
                     var cc = Dup(ui, _coinSrc, rowLayer, (byte*)n, fx, fy + Math.Max(0, (th - ch) / 2), new Copy { Kind = 'C', Original = n, Index = k, Owner = n });
                     if (cc != null) { *(int*)(cc + NodeW) = cw; *(int*)(cc + NodeH) = ch; coin = true; fx += cw + 6; made++; }
                 }
-                var f = Dup(ui, (byte*)n, rowLayer, (byte*)n, fx, fy, new Copy { Kind = 'F', Original = n, Index = k, Owner = n, Fixed = coin ? "coin" : null });
-                if (f != null) { *(int*)(f + NodeW) = ListTextW; made++; }
+                // 2.24.1 (Regabond): "gil" before its amount, like "gJP 1,800"; both smaller than the name line.
+                var f = Dup(ui, (byte*)n, rowLayer, (byte*)n, coin ? fx : fx + ListGilRoom, fy, new Copy { Kind = 'F', Original = n, Index = k, Owner = n, Fixed = coin ? "coin" : null });
+                if (f != null) { *(int*)(f + NodeW) = ListTextW; SetSize(f, (byte*)n, ListValuePct, "gil value"); made++; }
                 if (f != null && !coin)
                 {
-                    // 2.23.4: "gil" as its own grey label piece after the amount (placed when the amount is written)
-                    var gl = Dup(ui, (byte*)n, rowLayer, (byte*)n, fx + 100, fy + ListSmallDrop, new Copy { Kind = 'H', Original = n, Index = k, Owner = n });
+                    var gl = Dup(ui, (byte*)n, rowLayer, (byte*)n, fx, fy + LabelDrop((byte*)n), new Copy { Kind = 'H', Original = n, Index = k, Owner = n });
                     if (gl != null)
                     {
-                        *(int*)(gl + NodeW) = ListTextW; Grey(gl); made++;
+                        *(int*)(gl + NodeW) = ListTextW; SetSize(gl, (byte*)n, ListLabelPct, "gil label"); Grey(gl); made++;
                         var fc = _copies.LastOrDefault(c => c.Kind == 'F' && c.Owner == n);
                         if (fc != null) fc.Fixed = "gilpiece";
                     }
@@ -737,15 +751,15 @@ internal static unsafe class UiTextProbe
                 if (CandidateGjp != null)
                 {
                     var g = Dup(ui, (byte*)n, rowLayer, (byte*)n, x0(n) + ListGjpRight, fy, new Copy { Kind = 'G', Original = n, Index = k, Owner = n, BaseX = x0(n) + ListGjpLabelX, Fixed = "label" });
-                    if (g != null) { *(int*)(g + NodeW) = ListTextW; made++; }
+                    if (g != null) { *(int*)(g + NodeW) = ListTextW; SetSize(g, (byte*)n, ListValuePct, "gJP value"); made++; }
                     // 2.12.6 (Regabond): "gJP" formatted as the unit banner's "|JP 224": copies of that banner's own grey JP
                     // label and green bar (small, grey), the number at its current size. Fallback: the grid's text, tinted.
                     int th2 = *(int*)((byte*)n + NodeH);
                     if (_jpLabelSrc != null && _jpUi == ui && Readable((nint)_jpLabelSrc, 0x48))
                     {
                         int lh = *(int*)(_jpLabelSrc + NodeH);
-                        var kl = Dup(ui, _jpLabelSrc, rowLayer, (byte*)n, x0(n) + ListGjpRight, fy + (th2 - lh) / 2 + ListLabelDrop, new Copy { Kind = 'K', Original = n, Index = k, Owner = n, Fixed = "banner" });
-                        if (kl != null) { *(int*)(kl + NodeW) = *(int*)(_jpLabelSrc + NodeW) * 2 + 8; made++; }
+                        var kl = Dup(ui, _jpLabelSrc, rowLayer, (byte*)n, x0(n) + ListGjpRight, fy + LabelDrop((byte*)n), new Copy { Kind = 'K', Original = n, Index = k, Owner = n, Fixed = "banner" });
+                        if (kl != null) { *(int*)(kl + NodeW) = *(int*)(_jpLabelSrc + NodeW) * 2 + 8; SetSize(kl, (byte*)n, ListLabelPct, "gJP label"); made++; }
                         if (_jpBarSrc != null && Readable((nint)_jpBarSrc, 0x48))
                         {
                             int bh = *(int*)(_jpBarSrc + NodeH);
@@ -754,8 +768,8 @@ internal static unsafe class UiTextProbe
                     }
                     else
                     {
-                        var kl = Dup(ui, (byte*)n, rowLayer, (byte*)n, x0(n) + ListGjpRight, fy + ListSmallDrop, new Copy { Kind = 'K', Original = n, Index = k, Owner = n });
-                        if (kl != null) { *(int*)(kl + NodeW) = ListTextW; Grey(kl); made++; }
+                        var kl = Dup(ui, (byte*)n, rowLayer, (byte*)n, x0(n) + ListGjpRight, fy + LabelDrop((byte*)n), new Copy { Kind = 'K', Original = n, Index = k, Owner = n });
+                        if (kl != null) { *(int*)(kl + NodeW) = ListTextW; SetSize(kl, (byte*)n, ListLabelPct, "gJP label"); Grey(kl); made++; }
                     }
                 }
                 continue;
@@ -858,7 +872,9 @@ internal static unsafe class UiTextProbe
     // 2.12.5: the gil coin beside the Guild's gil total (a copy goes on each recruit card), and the grey of the unit
     // banner's labels ("Next"), found by comparing that label with the white JP number beside it.
     private static byte* _coinSrc, _jpLabelSrc, _jpBarSrc; private static nint _coinUi, _jpUi; private static bool _coinLogged;
-    private static int _greyOff = -1; private static readonly byte[] _grey = new byte[16]; private static bool _greyLogged;
+    // 2.24.1: the grey is known from the 2.12.5+ logs (+0x64 and +0xC4, FF8CA0A5), so the labels are grey on the first
+    // draw (2.24.0 run: they turned grey only after a unit card had been shown, where the colour was measured).
+    private static int _greyOff = 0x64; private static readonly byte[] _grey = { 0xA5, 0xA0, 0x8C, 0xFF, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }; private static bool _greyLogged;
     private static void FindCoinAndGrey(List<(nint node, string path, nint ui)> texts)
     {
         if (_coinSrc == null || !Readable((nint)_coinSrc, 0x48))
@@ -936,7 +952,7 @@ internal static unsafe class UiTextProbe
                 break;
             }
     }
-    private static int _greyLen, _greyOff2 = -1;
+    private static int _greyLen = 4, _greyOff2 = 0xC4;
     private static void Grey(byte* node)
     {
         if (_greyOff < 0) return;
@@ -1325,13 +1341,6 @@ internal static unsafe class UiTextProbe
                 if (n[NodeVisible] != (on ? 1 : 0)) { n[NodeVisible] = (byte)(on ? 1 : 0); n[NodeDirty] = 1; }
                 string ft = on ? ListScale + Formatted(feeK, "1" + ListComma + (c.Fixed == "coin" || c.Fixed == "gilpiece" ? "000" : "000 gil")) : "";
                 if (on && c.Shown != ft && *(int*)(n + NodeType) == TextNode) { Write(n, ft); c.Shown = ft; }
-                if (on && c.Fixed == "gilpiece")
-                {
-                    int hx = *(int*)(n + NodeX) + ValueW(feeK.ToString("N0", System.Globalization.CultureInfo.InvariantCulture)) + ListGilGap;
-                    foreach (var hc in _copies)
-                        if (hc.Kind == 'H' && hc.Owner == c.Owner && hc.Node != 0)
-                        { byte* hn = (byte*)hc.Node; if (*(int*)(hn + NodeX) != hx) { *(int*)(hn + NodeX) = hx; hn[NodeDirty] = 1; } }
-                }
                 continue;
             }
             bool show = pool >= 0 && (c.Panel ? Showing((byte*)c.Owner) && OwnerUiShown(c.Owner)
@@ -1619,6 +1628,7 @@ internal static unsafe class UiTextProbe
                 || (m.Protect & 0xCC) == 0 || (m.Protect & 0x100) != 0) return false;
         return true;
     }
+    public static bool ReadableAt(nint p, int len) => Readable(p, len);
     private static bool Readable(nint p, int len)
     {
         if (p < 0x10000 || p > 0x7FFFFFFFFFFF || len <= 0) return false;

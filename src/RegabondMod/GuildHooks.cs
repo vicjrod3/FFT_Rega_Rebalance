@@ -107,6 +107,27 @@ internal sealed unsafe class GuildHooks
         BattleLog.Write($"menu probe: state 0x{st & 0xFFFF:X4} sel {sel} unit 0x{(long)mu:X}");
     }
 
+    // 2.24.1 probe (the 2.24.0 run: the returning unique's recruit page showed Dycedarg's face, which is the generic
+    // female face formula job*2-0x33 for job 30): the record's and the menu unit's first bytes, to see which one the
+    // face is read from.
+    private void FaceProbe(byte* rec, int i)
+    {
+        try
+        {
+            if (!BattleLog.On) return;
+            var sb = new System.Text.StringBuilder($"guild face probe: candidate {i} record");
+            for (int k = 0; k < 8; k++) sb.Append($" {rec[k]:X2}");
+            nint mu = _menuUnits != null ? _menuUnits[i] : 0;
+            if (mu != 0 && UiTextProbe.ReadableAt(mu, 0x40))
+            {
+                sb.Append($"; menu unit 0x{(long)mu:X}:");
+                for (int k = 0; k < 0x40; k++) sb.Append(k % 16 == 0 ? $" |{k:X2}:" : " ").Append($"{((byte*)mu)[k]:X2}");
+            }
+            BattleLog.Write(sb.ToString());
+        }
+        catch { }
+    }
+
     /// <summary>2.9.17: the Guild's one fee value (shown in the title and the fee board, and the gil check before a hire;
     /// vanilla 1,500 for everyone) is set to the scaled fee of the selected recruit. With no recruit selected it goes
     /// back to the cheapest fee on the list, or vanilla.</summary>
@@ -188,6 +209,16 @@ internal sealed unsafe class GuildHooks
     // "not enough gil") for 0xF821, until the state leaves 0x18. Text lookups only, a bool test when off.
     private const string ShowSig = "4C 8B 0D ?? ?? ?? ?? 48 63 C1 45 8B 81 08 10 00 00 49 83 A1 10 10 00 00 00 49 C7 81 00 10 00 00 19 00 00 00";
     private const int TextCallAt = 0x6C2; // call 0x2DDBC8 inside the box body (0x2C477E - 0x2C40BC)
+    // 2.24.1: the 2.24.0 run still showed no box, and Continue went to the Guild menu. Writing the state word alone
+    // doesn't tell the screens: the game changes state through 0x2C4880(state), which also calls the Guild UI's own
+    // state change, and shows a recruit-flow message as 0x2C4880(S) then 0x2C40BC(id, S) (the 0xF82B and 0xF826 boxes,
+    // 0x2EF2A0 and 0x2EF6FD). The refusal now does the same with S = the grid (0x2B), so the box opens over the grid
+    // and Continue stays there.
+    private const string SetStateSig = "83 F9 34 0F 8D ?? ?? ?? ?? 48 89 5C 24 08 57 48 83 EC 20 0F BF 15 ?? ?? ?? ?? 33 FF 44 0F BF 05 ?? ?? ?? ?? 44 8B C9 66 44 89 0D ?? ?? ?? ??";
+    private const int GridState = 0x2B;
+    [Function(CallingConventions.Microsoft)] public delegate void StateFn(int state);
+    private StateFn? _setState;
+    private int _substState = -1; private long _substAt;
     [Function(CallingConventions.Microsoft)] public delegate byte* TextFn(int id);
     private MessageFn? _show;
     private IHook<TextFn>? _textHook; private TextFn? _textFn;
@@ -220,6 +251,7 @@ internal sealed unsafe class GuildHooks
         try
         {
             int st = *_menuState;
+            if (_subst && Environment.TickCount64 - _substAt > 20000) _subst = false;
             if (st != _lastState)
             {
                 if (BattleLog.On) BattleLog.Write($"guild afford: state 0x{_lastState & 0xFFFF:X} -> 0x{st & 0xFFFF:X}");
@@ -232,15 +264,26 @@ internal sealed unsafe class GuildHooks
                         if (gil < fee)
                         {
                             _subst = _textHook != null;
-                            try { if (_show != null && _subst) _show(ForgedMessage, -1); else _message?.Invoke(NoGilMessage, -1); } catch { }
-                            *_menuState = RefuseState; st = RefuseState;
-                            string m = $"guild afford: hire refused (fee {fee}, gil {gil}, recruit {i}); state 0x{HireState:X} -> 0x{RefuseState:X}, " +
-                                (_subst ? "recruit box with the 0xB811 text" : "message 0xB811 requested (box hook missing)");
+                            string how;
+                            if (_setState != null && _show != null && _subst)
+                            {
+                                _setState(GridState); _show(ForgedMessage, GridState);
+                                st = *_menuState; _substState = st; _substAt = Environment.TickCount64;
+                                how = $"state 0x{HireState:X} -> 0x{st & 0xFFFF:X} through the game's state change, recruit box (back to the grid) with the 0xB811 text";
+                            }
+                            else
+                            {
+                                try { if (_show != null && _subst) _show(ForgedMessage, -1); else _message?.Invoke(NoGilMessage, -1); } catch { }
+                                *_menuState = RefuseState; st = RefuseState; _substState = RefuseState; _substAt = Environment.TickCount64;
+                                how = $"state 0x{HireState:X} -> 0x{RefuseState:X} (state change routine not found), " +
+                                      (_subst ? "recruit box with the 0xB811 text" : "message 0xB811 requested (box hook missing)");
+                            }
+                            string m = $"guild afford: hire refused (fee {fee}, gil {gil}, recruit {i}); {how}";
                             if (BattleLog.On) BattleLog.Write(m); else _log(m, false);
                         }
                     }
                 }
-                if (_lastState == RefuseState && st != RefuseState) _subst = false;
+                if (_subst && st != _substState && _lastState == _substState) _subst = false;
                 _lastState = st;
             }
         }
@@ -348,6 +391,9 @@ internal sealed unsafe class GuildHooks
                     if (exe.ByteAt(tx) == 0x40 && exe.ByteAt(tx + 1) == 0x53 && exe.ByteAt(tx + 0xF) == 0xC1)
                     {
                         _show = hooks.CreateWrapper<MessageFn>((long)sh, out _);
+                        nint ss = exe.Find(SetStateSig);
+                        if (ss != 0) _setState = hooks.CreateWrapper<StateFn>((long)ss, out _);
+                        else log("Guild can't-afford: state change routine not found (old refusal path).", true);
                         _textHook = hooks.CreateHook<TextFn>(_textFn = OnText, (long)tx).Activate();
                     }
                 }
@@ -466,6 +512,7 @@ internal sealed unsafe class GuildHooks
                         else path = _careers.Apply(rec, level);
                         BattleLog.Write($"guild: candidate {i} Lv{level}: {path}");
                         _menuUnit!((nint)rec, i);
+                        if (i == 0 || i == UniqueReturn.ReturningIndex) FaceProbe(rec, i);
                         raised++;
                         continue;
                     }
