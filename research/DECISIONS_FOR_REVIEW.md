@@ -144,3 +144,10 @@ Each entry: the question, what I chose, why. Everything here can be changed with
 - Lists in research/legendary_sources.md: 18 vanilla items both (+ the WotL items, which have no repeatable source
   unless the WotL shops option is on), Save the Queen and Yoichi Bow Legendary only, Rod of Faith, Ninja Gear and
   Cursed Ring Unique only. Waiting on Regabond's OK before the item text changes.
+
+## 15. Unique retag and WotL routes (2.25.0)
+- Regabond: Rendezvous replays are repeatable. Unique kept on 15 items (list in research/wotl_item_acquisition.md).
+- The 9 sourceless WotL items placed as Move-Find tiles (rare = common). Unit routes (Balthier gear, Luso trophy,
+  Bremondt steal, Elidibus trophy) swapped for Move-Find on fitting maps: unit gear is one byte. Map picks are mine
+  (Mount Bervenia for Fomalhaut, Beddha for Sagittarius, Mullonde nave for Crown Scepter, END floor for Valhalla);
+  review in game.

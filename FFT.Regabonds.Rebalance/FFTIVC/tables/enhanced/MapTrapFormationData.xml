@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Regabond's Rebalance: one-time Move-Find sources for WotL items that WotL Restoration gives no way to get
+     (research/wotl_item_acquisition.md, Regabond 2026-12-26). Each replaces an Elixir/bomb/consumable tile; rare and
+     common are the same item so the pick can't miss it. Only the edited fields are listed. -->
+<MapTrapFormationTable>
+  <Version>1</Version>
+  <Entries>
+    <MapTrapFormation><Id>3</Id> <!-- Mullonde Cathedral Nave: Crown Scepter (Bremondt's church) -->
+      <RareItemId1>272</RareItemId1><CommonItemId1>272</CommonItemId1></MapTrapFormation>
+    <MapTrapFormation><Id>50</Id> <!-- Mullonde Cathedral: Vanguard Helm -->
+      <RareItemId1>292</RareItemId1><CommonItemId1>292</CommonItemId1></MapTrapFormation>
+    <MapTrapFormation><Id>61</Id> <!-- Monastery Vaults, Fifth Level: Sage's Ring -->
+      <RareItemId1>313</RareItemId1><CommonItemId1>313</CommonItemId1></MapTrapFormation>
+    <MapTrapFormation><Id>69</Id> <!-- The Necrohol of Mullonde: Grand Armor -->
+      <RareItemId1>300</RareItemId1><CommonItemId1>300</CommonItemId1></MapTrapFormation>
+    <MapTrapFormation><Id>75</Id> <!-- Mount Bervenia: Fomalhaut (Balthier) -->
+      <RareItemId1>264</RareItemId1><CommonItemId1>264</CommonItemId1></MapTrapFormation>
+    <MapTrapFormation><Id>82</Id> <!-- Beddha Sandwaste: Sagittarius Bow (Luso) -->
+      <RareItemId1>274</RareItemId1><CommonItemId1>274</CommonItemId1></MapTrapFormation>
+    <MapTrapFormation><Id>107</Id> <!-- Deep Dungeon NOISSIM: Dreamwaker -->
+      <RareItemId1>270</RareItemId1><CommonItemId1>270</CommonItemId1></MapTrapFormation>
+    <MapTrapFormation><Id>114</Id> <!-- Deep Dungeon END (Elidibus): Gungnir, Valhalla -->
+      <RareItemId1>277</RareItemId1><CommonItemId1>277</CommonItemId1>
+      <RareItemId4>282</RareItemId4><CommonItemId4>282</CommonItemId4></MapTrapFormation>
+  </Entries>
+</MapTrapFormationTable>

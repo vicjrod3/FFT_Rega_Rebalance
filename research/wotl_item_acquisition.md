@@ -76,3 +76,25 @@ Chirijiraden, Staff of the Magi, Rod of Faith, Cursed Ring, Tynar Rouge, plus th
 
 Open question for Regabond: count Rendezvous replays as repeatable (strict reading), or treat Rendezvous as optional
 side content and keep the Unique tags as they are in 2.24.3? Tags unchanged until he answers.
+
+## Decision and build (2.25.0)
+Regabond: Rendezvous replays count as repeatable. Unique now only on Koga Blade, Chirijiraden, Rod of Faith, Staff of
+the Magi, Cursed Ring, Tynar Rouge and the 9 routed WotL items (13 "Legendary, Unique", 2 "Unique"; Rod of Faith and
+Cursed Ring are not Legendary). Routes, all as Move-Find tiles in FFTIVC/tables/enhanced/MapTrapFormationData.xml
+(item fields are 16-bit: vanilla already uses id 256 there; WotL Restoration hooks the treasure bag add for its ids).
+Rare and common set to the same item so the pick can't miss. Each replaces a consumable tile:
+| Item | Map (tile) | Replaced |
+|---|---|---|
+| Crown Scepter | 3 Mullonde Cathedral Nave (4,0) | Elixir |
+| Vanguard Helm | 50 Mullonde Cathedral (0,5) | Elixir |
+| Sage's Ring | 61 Monastery Vaults 5th level (0,14) | Elixir |
+| Grand Armor | 69 Necrohol of Mullonde (0,3) | Elixir |
+| Fomalhaut | 75 Mount Bervenia (3,10) | Flameburst Bomb |
+| Sagittarius Bow | 82 Beddha Sandwaste (3,7) | Yagyu Darkrood |
+| Dreamwaker | 107 Deep Dungeon NOISSIM (0,6) | Elixir |
+| Gungnir | 114 Deep Dungeon END (5,10) | Elixir |
+| Valhalla | 114 Deep Dungeon END (7,12) | Elixir |
+Changed from the proposal: Fomalhaut, Sagittarius Bow, Crown Scepter, Valhalla were to come from units (joining
+gear, trophy, steal); ENTD gear and trophy fields are one byte and can't hold ids 261+, so they became Move-Find
+tiles on fitting maps instead (no hook). Sage's Ring: Move-Find instead of an errand (errand reward tables not
+researched).
