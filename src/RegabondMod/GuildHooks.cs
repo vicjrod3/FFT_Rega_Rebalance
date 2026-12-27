@@ -285,6 +285,35 @@ internal sealed unsafe class GuildHooks
     private const int ListState = 0x14;
     [Function(CallingConventions.Microsoft)] public delegate void StateFn(int state);
     private StateFn? _setState;
+    // 2.28.2 (Regabond, 2.28.1 run: message and buzzer right, but back on the Guild menu; vanilla stays on the page): the
+    // refusal now happens when the confirm box asks for the hire state (0x2C -> 0x2E): it asks for the recruit page
+    // instead, the way the box's own "No" leaves it, and the Ivalice message shows over the page. State changes are rare.
+    private IHook<StateFn>? _stateHook; private StateFn? _stateFn;
+    private const int ConfirmState = 0x2C;
+    private void OnSetState(int state)
+    {
+        try
+        {
+            if (state == HireState && AffordCheck && _menuState != null && (*_menuState & 0xFFFF) == ConfirmState && _selected != null && _feeOriginal != null && _uiMessage != null)
+            {
+                int i = *_selected;
+                if (i >= 0 && i < Candidates && _candidates[i * CandidateSize + RSlot] != 0xFF)
+                {
+                    int fee = Scaled(i, _feeOriginal(i)), gil = _getVar(0x2C);
+                    if (gil < fee)
+                    {
+                        _stateHook!.OriginalFunction(PageState);
+                        _pendingNoGil = true; _pendingAt = Environment.TickCount64;
+                        string m = $"guild afford: hire refused at the confirm box (fee {fee}, gil {gil}, recruit {i}); state 0x2C -> 0x{*_menuState & 0xFFFF:X} (the recruit page, as \"No\" does), Ivalice message after the frame";
+                        if (BattleLog.On) BattleLog.Write(m); else _log(m, false);
+                        return;
+                    }
+                }
+            }
+        }
+        catch { }
+        _stateHook!.OriginalFunction(state);
+    }
     private int _substState = -1; private long _substAt;
     [Function(CallingConventions.Microsoft)] public delegate byte* TextFn(int id);
     private MessageFn? _show;
@@ -557,7 +586,7 @@ internal sealed unsafe class GuildHooks
                     {
                         _show = hooks.CreateWrapper<MessageFn>((long)sh, out _);
                         nint ss = exe.Find(SetStateSig);
-                        if (ss != 0) _setState = hooks.CreateWrapper<StateFn>((long)ss, out _);
+                        if (ss != 0) { _stateHook = hooks.CreateHook<StateFn>(_stateFn = OnSetState, (long)ss).Activate(); _setState = _stateHook.OriginalFunction; }
                         else log("Guild can't-afford: state change routine not found (old refusal path).", true);
                         _textHook = hooks.CreateHook<TextFn>(_textFn = OnText, (long)tx).Activate();
                     }

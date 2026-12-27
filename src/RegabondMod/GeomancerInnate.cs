@@ -127,6 +127,24 @@ internal static unsafe class GeomancerInnate
         // when some unit has a reaction queued, so the word is queued here rather than inside the runner.
         ushort* q = (ushort*)(a + Queued);
         if (*q == 0) { *q = NatureWrath; _set = true; }
+        // 2.28.2 (2.28.1 run: still "didn't run in 5 s"): the game calls the runner after an action only when one of the
+        // action's targets has a reaction queued, and the caster isn't a target. So the unit just hit carries a marker
+        // word; the runner hook clears it before the game reads it, and the caster's queued bonus runs instead.
+        byte* dv = *ReactionHooks.DefenderPtr;
+        if (ReactionHooks.IsUnit(dv) && dv != a)
+        {
+            long off = dv - ReactionHooks.Units;
+            ushort* m = (ushort*)(dv + Queued);
+            if (off >= 0 && off % 0x200 == 0 && off / 0x200 <= 20 && *m == 0) { *m = NatureWrath; _marker = (int)(off / 0x200); }
+        }
+    }
+    private static int _marker = -1;
+    private static void DropMarker()
+    {
+        if (_marker < 0) return;
+        ushort* m = (ushort*)(Unit(_marker) + Queued);
+        if (*m == NatureWrath) *m = 0;
+        _marker = -1;
     }
     // A status the bonus should leave: checked after the action ran; set directly if it didn't land. Counter: >0 ticks
     // (until next turn), -1 the table's duration (left as the game set it, or 32 when set directly), 0 untimed.
@@ -207,6 +225,14 @@ internal static unsafe class GeomancerInnate
         {
             if (Environment.TickCount64 - _at > 5000) { Clear(); return _runner!.OriginalFunction(outId); }
             q = (ushort*)(Unit(_attacker) + Queued);
+            if (_marker >= 0)
+            {
+                bool hadMarker = *(ushort*)(Unit(_marker) + Queued) == NatureWrath;
+                DropMarker();
+                if (*q == 0) *q = NatureWrath;
+                _set = true;
+                if (BattleLog.On) BattleLog.Write($"geomancy bonus: runner called ({(hadMarker ? "marker" : "marker gone")}) - the caster's follow-up runs");
+            }
             if (!_set) { if (*q != 0) return _runner!.OriginalFunction(outId); *q = NatureWrath; _set = true; }
             else if (*q != NatureWrath)
             {
@@ -254,6 +280,7 @@ internal static unsafe class GeomancerInnate
     {
         if (_set && _attacker >= 0) { ushort* q = (ushort*)(Unit(_attacker) + Queued); if (*q == NatureWrath) *q = 0; }
         if (BattleLog.On && _attacker >= 0) BattleLog.Write("geomancer innate: the queued Geomancy didn't run in 5 s - dropped");
+        DropMarker();
         _attacker = -1; _set = false; _victims.Clear(); _abilities.Clear();
     }
 
