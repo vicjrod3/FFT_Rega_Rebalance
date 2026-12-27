@@ -227,3 +227,5 @@ Each entry: the question, what I chose, why. Everything here can be changed with
 - Regabond's 23:03 run on his own save (switch off): a 5,470 fee hire went through with 4,332 gil; gil dropped to 0 and
   the game autosaved. The check (refuse a hire below the scaled fee; no gil taken) is now always on. Its message is
   still being fixed (2.25.7 looks the Guild menu up on the game's menu stack).
+
+- Regabond (2.25.7 run on his own save): grid labels and the job box gJP number "all look good". Only the refusal message is left.
