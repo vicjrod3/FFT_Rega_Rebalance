@@ -35,3 +35,23 @@ Proposal sent:
   raised to min(90%, X + 6 x PA); (b) an aura for the caster: casting grants a tile buff for a turn (e.g. Protect on
   grass/stone, Shell on water, Haste on sand, Regen on forest); (c) the target becomes weak to the tile's element
   until hit by it (the on-hit casts then exploit it). Recommended (a): uses the existing proc hook, clear rule.
+
+## Numbers (our JobData: Geomancer PA 115 / MA 115; Knight PA 115; Monk PA 130)
+Rough Lv40 male, Brave/Faith ignored: raw PA ~11, MA ~9.5 at multiplier 100; sword WP 12.
+- Knight swing: PA 12.6 x 12 = ~151.
+- Geomancer today: swing 151 + on-hit Geomancy (PA + 2) / 2 x MA = 7.3 x 10.9 = ~80 -> ~231 (+53%).
+- At PA/MA 90: 119 + 51 = ~170 (+13%). At 85/85: 112 + 46 = ~158 (+5%). Proposed: 85 / 85.
+- Side effect: the Geomancer's direct cast then does ~46 (it uses the same PA and MA). That fits "the cast is for
+  its bonus"; other jobs using Geomancy as a secondary keep their own stats.
+
+## Direct-cast bonus feasibility (status slots are full, so existing statuses / hooks only)
+- (a) Double status chance on a direct cast (min(80%, 2 x (X + 5 x PA))), the on-hit cast keeps the base chance:
+  easy; the proc hook already runs, and the on-hit cast runs inside the reaction runner (the in-reaction flag).
+- (b) Terrain buff for the caster after a direct cast (e.g. grass Regen, stone Protect, water Shell, sand Haste):
+  medium; uses existing statuses, but needs the game's add-status call and a terrain -> status table.
+- (c) Target weak to the tile's element for a few turns: medium-high; no free status, so it needs our own per-unit
+  timer and an element step in the damage hook.
+- (d) Can't be evaded/reflected, no MP: weak (Geomancy already costs no MP and can't be reflected).
+- (e) Other idea: the direct cast uses the target's tile instead of the caster's, so you choose the element and
+  status by where the foe stands: medium (the runner reads the reactor's tile; the cast path needs a tile swap).
+Recommendation: 85/85 multipliers + (a); (b) as a follow-up if the cast still feels flat.
