@@ -1718,7 +1718,7 @@ internal static unsafe class UiTextProbe
     // label; the shop list's row widgets (ListItemEquipAbility*, found once per list build by a walk) are matched by
     // their TextPrice text, and the row's NameEquip text piece gets "<name> (Repair)". Rows are rechecked on the
     // screen-change frames only (scrolling reuses row widgets).
-    public static readonly List<(string price, string label)> ShopLabels = new();
+    public static readonly List<(string price, string name, string label, int rank)> ShopLabels = new();
     public static bool ShopLabelsDirty;
     private static readonly List<nint> _shopRows = new();
     private static int _shopLogs;
@@ -1763,9 +1763,11 @@ internal static unsafe class UiTextProbe
                     if (!IsUi(q) && Readable(q, Fields * 8)) for (int g = 0; g < Fields; g++) Ui(*(nint*)(q + g * 8));
                 }
             }
+            // row widgets in list order (ListItemEquipAbility#N: N follows the row index)
+            _shopRows.Sort((x, y) => Suffix((byte*)x).CompareTo(Suffix((byte*)y)));
             if (BattleLog.On) BattleLog.Write($"shop labels: {_shopRows.Count} row widgets, {ShopLabels.Count} repair row(s)");
         }
-        var used = new HashSet<int>();
+        var seenCount = new Dictionary<int, int>();
         foreach (nint w in _shopRows)
         {
             byte* wd = (byte*)w;
@@ -1773,10 +1775,19 @@ internal static unsafe class UiTextProbe
             byte* eq = Child(wd + WidgetRoot, "LayerEquip");
             byte* price = Child(Child(eq, "LayerTextPrice"), "TextPrice"), name = Child(eq, "NameEquip");
             if (price == null || name == null || *(int*)(price + NodeType) != TextNode || *(int*)(name + NodeType) != TextNode) continue;
-            string pt = TextOf(price), nt = TextOf(name);
+            string pt = Digits(TextOf(price)), nt = TextOf(name);
             if (pt.Length == 0) continue;
+            // 2.29.3: matched by price digits and item name; the same item at the same price (a 100% "Recovered" row next
+            // to the shop's own) by its rank among those rows in list order.
             int hit = -1;
-            for (int i = 0; i < ShopLabels.Count; i++) if (!used.Contains(i) && ShopLabels[i].price == pt) { hit = i; break; }
+            for (int i = 0; i < ShopLabels.Count; i++)
+            {
+                var L = ShopLabels[i];
+                if (L.price != pt || (nt != L.name && nt != L.label)) continue;
+                int key = i, c = seenCount.TryGetValue(key, out int v) ? v : 0;
+                seenCount[key] = c + 1;
+                if (c == L.rank) { hit = i; break; }
+            }
             if (_shopLogs < 12 && BattleLog.On)
             {
                 _shopLogs++;
@@ -1784,12 +1795,14 @@ internal static unsafe class UiTextProbe
                 for (int o = 0xC0; o < 0x140 && Readable((nint)(name + o), 8); o += 8) raw.Append($"{*(ulong*)(name + o):X16} ");
                 BattleLog.Write($"shop labels: row {Str(*(byte**)(wd + WidgetName))} price \"{pt}\" name \"{nt}\" key {*(int*)(name + TextKey)}{(hit >= 0 ? " <- repair" : "")}; name node {raw}");
             }
-            if (hit < 0) continue;
-            used.Add(hit);
+            if (hit < 0) { foreach (var L in ShopLabels) if (nt == L.label) Write(name, L.name); continue; } // a reused row widget
             string want = ShopLabels[hit].label;
             if (nt != want) Write(name, want);
         }
     }
+
+    private static int Suffix(byte* wd) { string n = Str(*(byte**)(wd + WidgetName)); int h = n.LastIndexOf('#'); return h >= 0 && int.TryParse(n[(h + 1)..], out int k) ? k : 0; }
+    private static string Digits(string t) { var b = new StringBuilder(); foreach (char c in t) if (c >= '0' && c <= '9') b.Append(c); return b.ToString(); }
 
     private static bool IsUi(nint p)
     {

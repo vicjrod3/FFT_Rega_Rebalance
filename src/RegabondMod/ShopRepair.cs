@@ -182,7 +182,15 @@ internal static unsafe class ShopRepair
                         _rows[index] = (id, pct);
                         // 2.29.2 (Regabond): "(Repair)" for destroyed gear, "(Recovered)" for rare gear lost on a defeat.
                         string label = $"{Name(id)} ({(pct == DestroyedPercent ? "Repair" : "Recovered")})";
-                        UiTextProbe.ShopLabels.Add((price.ToString("N0", System.Globalization.CultureInfo.InvariantCulture), label));
+                        int rank = 0; // earlier rows of the same item at the same price (the shop's own row when pct is 100)
+                        for (int j = 0; j < index; j++)
+                        {
+                            ushort wj = _list[j];
+                            if (wj == 0xFFFF || (wj & 0x3FF) != id) continue;
+                            bool mj = (wj & (MarkDestroyed | MarkRare)) != 0;
+                            if (mj ? ((wj & MarkRare) != 0) == (pct != DestroyedPercent) : pct == 100) rank++;
+                        }
+                        UiTextProbe.ShopLabels.Add((price.ToString(System.Globalization.CultureInfo.InvariantCulture), Name(id), label, rank));
                         UiTextProbe.ShopLabelsChanged();
                         if (BattleLog.On) BattleLog.Write($"repair: row {index}: item 0x{id:X} priced {price} ({pct}% of {full})");
                         // 2.28.3 (Regabond: tell repair rows apart by name, e.g. "(Repair)"): the row carries no text (the list
