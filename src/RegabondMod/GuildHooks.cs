@@ -311,6 +311,14 @@ internal sealed unsafe class GuildHooks
     [Function(CallingConventions.Microsoft)] public delegate void MessageFn(int id, int b);
     private IHook<PassFn>? _frameHook; private PassFn? _frameFn;
     private MessageFn? _message;
+    // 2.27.4: every call of the game's message routine is logged (id, second argument, Guild state), to compare
+    // vanilla's own "not enough gil" (gil below 1,500, Recruit on the Guild menu) with ours. Message calls are rare.
+    private IHook<MessageFn>? _msgHook; private MessageFn? _msgFn;
+    private void OnMessage(int id, int b)
+    {
+        if (BattleLog.On) { try { BattleLog.Write($"message routine: id 0x{id:X}, arg {b}, state 0x{(_menuState != null ? *_menuState & 0xFFFF : -1):X}"); } catch { } }
+        _msgHook!.OriginalFunction(id, b);
+    }
     private int _lastState = -1;
 
     private nint OnGuildFrame(nint a, nint b, nint c, nint d)
@@ -521,7 +529,7 @@ internal sealed unsafe class GuildHooks
             nint ms = exe.Find(MenuStateSig);
             if (ms != 0) { _menuState = (short*)(ms + 7 + *(int*)(ms + 3)); UiTextProbe.MenuState = () => *_menuState; }
             nint gf = AffordCheck && _menuState != null && _feeOriginal != null ? exe.Find(GuildFrameSig) : 0;
-            if (gf != 0) { nint mf = exe.Find(MessageSig); if (mf != 0) _message = hooks.CreateWrapper<MessageFn>((long)mf, out _); }
+            if (gf != 0) { nint mf = exe.Find(MessageSig); if (mf != 0) { _msgHook = hooks.CreateHook<MessageFn>(_msgFn = OnMessage, (long)mf).Activate(); _message = _msgHook.OriginalFunction; } }
             if (gf != 0)
             {
                 nint sh = exe.Find(ShowSig);
@@ -643,8 +651,10 @@ internal sealed unsafe class GuildHooks
             {
                 byte* rec = _candidates + i * CandidateSize;
                 if (rec[RSlot] == 0xFF || rec[RLevel] != 1) continue; // empty, or already raised
-                int spread = Math.Max(1, party * LevelSpreadPercent / 100);
-                int level = Math.Clamp(party + _rng.Next(-spread, spread + 1), 2, 99);
+                // 2.27.4 (Regabond: "lower their average levels by a few so they rarely come in at your same level"):
+                // centred party - 10% (at least 3), spread 10%: Lv40 -> 32..40 (40 one in 9), Lv20 -> 15..19.
+                int spread = Math.Max(1, party * LevelSpreadPercent / 100), below = Math.Max(3, party / 10);
+                int level = Math.Clamp(party - below + _rng.Next(-spread, spread + 1), 2, Math.Max(2, party));
                 low = Math.Min(low, level); high = Math.Max(high, level);
                 byte* job = _jobs + rec[RJob] * JobSize;
                 bool growthKnown = true;

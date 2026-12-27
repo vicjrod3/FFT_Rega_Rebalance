@@ -83,7 +83,7 @@ internal static unsafe class GeomancerInnate
     };
     private static void Bonus(int actor, int ability)
     {
-        if (_bonusActor == actor && Environment.TickCount64 - _bonusAt < 3000) return;   // one bonus per cast (area hits)
+        if (_bonusActor == actor && Environment.TickCount64 - _bonusAt < 10000) return;  // one bonus per cast (area hits ~3.7 s apart)
         _bonusActor = actor; _bonusAt = Environment.TickCount64;
         byte* a = Unit(actor);
         var queue = new List<int>(); string what;
@@ -123,6 +123,10 @@ internal static unsafe class GeomancerInnate
         _attacker = actor; _victims.Clear(); _abilities.Clear();
         foreach (int id in queue) { _victims.Add(actor); _abilities.Add(id); }
         _at = Environment.TickCount64; _set = false;
+        // 2.27.4 (2.27.3 run: every bonus "didn't run in 5 s"): after an ability the game calls the reaction runner only
+        // when some unit has a reaction queued, so the word is queued here rather than inside the runner.
+        ushort* q = (ushort*)(a + Queued);
+        if (*q == 0) { *q = NatureWrath; _set = true; }
     }
     // A status the bonus should leave: checked after the action ran; set directly if it didn't land. Counter: >0 ticks
     // (until next turn), -1 the table's duration (left as the game set it, or 32 when set directly), 0 untimed.

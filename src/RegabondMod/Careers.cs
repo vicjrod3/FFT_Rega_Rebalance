@@ -138,9 +138,20 @@ internal sealed unsafe class Careers
             jp[GjpSlot] = (ushort)Math.Min(JpCap, jp[GjpSlot] + all); total[GjpSlot] = (ushort)Math.Min(JpCap, total[GjpSlot] + all);
             return $"no career fits (budget {budget}); {all} GJP";
         }
-        int sum = options.Sum(o => 100 + o.cost / 4), pick = _rng.Next(sum);
+        // 2.27.4 (Regabond: lean to jobs a party would likely have at this level/chapter; rarer jobs less often): the
+        // weight falls with the job's unlock cost against the career share (a cheap chain for this level is common, one
+        // that barely fits is ~1/4 as likely) and with its chain depth (each prerequisite job: x4/5). Was 100 + cost/4,
+        // which made the deepest jobs the likeliest.
+        int Weight((int job, int[] chain, int cost) o)
+        {
+            int depth = 0; for (int k = 0; k < Jobs; k++) if (o.chain[k] > 0 && k != o.job && k != 0) depth++;
+            double w = 1000.0 / (100 + o.cost * 300.0 / Math.Max(1, cap));
+            for (int k = 0; k < depth; k++) w *= 0.8;
+            return Math.Max(1, (int)(w * 10));
+        }
+        int sum = options.Sum(Weight), pick = _rng.Next(sum);
         var (target, need, _) = options[0];
-        foreach (var o in options) { pick -= 100 + o.cost / 4; if (pick < 0) { (target, need, _) = o; break; } }
+        foreach (var o in options) { pick -= Weight(o); if (pick < 0) { (target, need, _) = o; break; } }
 
         int left = cap, careerSpent = 0;
         var learned = new List<string>();
