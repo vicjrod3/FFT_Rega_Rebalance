@@ -13,6 +13,8 @@ namespace FFT.Regabonds.Rebalance;
 /// index points at the unit it hit. Only with Generic innates On; any error turns it off for the session.
 /// 2.23.4 (Regabond: an axe swing hit two foes, Nature's Wrath answered only one): every unit the swing hits is kept;
 /// after each cast the Geomancy is queued again for the next one.
+/// 2.27.1 (Regabond): HP and MP on the two most common grounds (Tanglevine Potion, Sinkhole Ether), Protect/Shell moved
+/// down (Wind Slash, Torrent), cures on Contortion, CT on Tremor.
 /// 2.27.0 direct-cast bonus (Regabond; research/geomancy_two_modes.md): when a Geomancer casts Geomancy itself (not the
 /// on-hit cast, not Nature's Wrath, not another job's secondary), it also gets a bonus by the spell it cast. Heals,
 /// cures and buffs are the game's own actions queued on the Geomancer through the same Nature's Wrath route (the
@@ -88,19 +90,19 @@ internal static unsafe class GeomancerInnate
         switch (ability)
         {
             case 128: queue.Add(Potion); what = "Potion"; break;
-            case 126: queue.Add(ProtectSpell); Expect(actor, 3, 0x20, "Protect", ticks); what = $"Protect until its next turn ({ticks} ticks)"; break;
-            case 129: queue.Add(ShellSpell); Expect(actor, 3, 0x10, "Shell", ticks); what = $"Shell until its next turn ({ticks} ticks)"; break;
-            case 130:
+            case 131: queue.Add(ProtectSpell); Expect(actor, 3, 0x20, "Protect", ticks); what = $"Protect until its next turn ({ticks} ticks)"; break;
+            case 127: queue.Add(ShellSpell); Expect(actor, 3, 0x10, "Shell", ticks); what = $"Shell until its next turn ({ticks} ticks)"; break;
+            case 129:
                 if ((a[UStatus + 3] & 0x80) != 0) queue.Add(Antidote);
                 if ((a[UStatus + 1] & 0x20) != 0) queue.Add(EyeDrops);
                 if ((a[UStatus + 1] & 0x08) != 0) queue.Add(EchoHerbs);
                 what = queue.Count == 0 ? "cures (nothing to cure)" : $"cures ({queue.Count})"; break;
-            case 131:
+            case 130:
             {
                 int ct = a[UCt], nc = Math.Min(255, ct + 25); a[UCt] = (byte)nc;
                 what = $"+25 CT ({ct} -> {nc})"; break;
             }
-            case 127: queue.Add(Ether); what = "Ether"; break;
+            case 126: queue.Add(Ether); what = "Ether"; break;
             case 136: queue.Add(FloatSpell); Expect(actor, 2, 0x40, "Float", 0); what = "Float"; break;
             case 134: queue.Add(ReflectSpell); Expect(actor, 4, 0x02, "Reflect", -1); what = "Reflect"; break;
             case 132: queue.Add(RegenSpell); Expect(actor, 3, 0x40, "Regen", -1); what = "Regen"; break;

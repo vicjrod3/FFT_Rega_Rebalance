@@ -1,12 +1,12 @@
-# Next test run (2.27.0): Geomancy direct-cast bonus, plus the open 2.25.7/2.25.9 checks
+# Next test run (2.27.1): Geomancy direct-cast bonus, plus the open 2.25.7/2.25.9 checks
 
 Own save is fine. Generic innates must be On (the Geomancer innate setting).
 1. A Geomancer casts Geomancy (the ability, not a weapon attack) on any foe. Note the spell's name. You should see a
    second action on the Geomancer itself:
-   - Tanglevine: Potion heal number; Torrent: Ether MP number.
-   - Sinkhole / Contortion: Protect / Shell icon, gone by the Geomancer's next turn.
-   - Tremor: cures for Poison/Blind/Silence it has (nothing if healthy).
-   - Wind Slash: its next turn comes sooner (no animation).
+   - Tanglevine: Potion heal number; Sinkhole: Ether MP number.
+   - Wind Slash / Torrent: Protect / Shell icon, gone by the Geomancer's next turn.
+   - Contortion: cures for Poison/Blind/Silence it has (nothing if healthy).
+   - Tremor: its next turn comes sooner (no animation).
    - Will-o'-the-Wisp Regen, Sandstorm Reflect, Snowstorm Shell, Wind Blast Float, Magma Surge Berserk, Quicksand
      Remedy (if it has an ailment).
 2. A Geomancer's weapon hit still casts the tile's Geomancy at the target, with no bonus on itself.
