@@ -1660,6 +1660,7 @@ internal static unsafe class UiTextProbe
             string name = Str(*(byte**)(wd + WidgetName));
             if (names.Length < 1500) names.Append(name).Append(' ');
             if (lines - _uiStart < (_digitsOnly ? 200 : 60)) Walk(wd + WidgetRoot, name, 0, sb, ref lines);
+            if (RowDumpPrefix != null && _rowDumps < 2 && name.StartsWith(RowDumpPrefix)) { _rowDumps++; WalkAll(wd + WidgetRoot, name, 0, sb); }
         }
         sb.Append($"  shown widgets: {names}\n");
         return true;
@@ -1687,6 +1688,27 @@ internal static unsafe class UiTextProbe
             {
                 byte* c = *(byte**)(n + RefCache);
                 if (c != null && Readable((nint)c, 0x220)) Walk(c + WidgetRoot, here + "=" + Str(*(byte**)(c + WidgetName)), depth + 1, sb, ref lines);
+            }
+        }
+    }
+
+    // 2.28.4 (repair label): one shop row's whole node tree (every node, any type, shown or not), to find the name's node.
+    public static string? RowDumpPrefix; private static int _rowDumps;
+    private static void WalkAll(byte* layer, string path, int depth, StringBuilder sb)
+    {
+        if (depth > 8 || !Readable((nint)layer, LayerFirst + 8)) return;
+        int guard = 0;
+        for (byte* n = *(byte**)(layer + LayerFirst); n != null && guard++ < 64 && Readable((nint)n, 0x140); n = *(byte**)(n + NodeNext))
+        {
+            int type = *(int*)(n + NodeType);
+            string here = path + "/" + Str(*(byte**)(n + NodeName));
+            string text = type == TextNode && Readable((nint)n, TextKey + 4) ? $" key {*(int*)(n + TextKey)} \"{TextOf(n)}\"" : "";
+            sb.Append($"  row node {here} type {type} vis {n[NodeVisible]}{text} 0x{(nint)n:X}\n");
+            if (type == LayerNode) WalkAll(n, here, depth + 1, sb);
+            else if (type == RefNode)
+            {
+                byte* c = *(byte**)(n + RefCache);
+                if (c != null && Readable((nint)c, 0x220)) WalkAll(c + WidgetRoot, here + "=" + Str(*(byte**)(c + WidgetName)), depth + 1, sb);
             }
         }
     }

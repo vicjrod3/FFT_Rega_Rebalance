@@ -130,7 +130,7 @@
   {
    "name": "Generic job innate abilities",
    "default": "On",
-   "description": "On: the generic jobs have built-in abilities - Squire Reequip, Chemist Throw Items + Poach, Knight Parry,  Archer Concentration, Monk Brawler, White Mage Magick Defense Boost, Black Mage Magick Boost, Time Mage  Swiftspell, Summoner Halve MP, Thief Attack Boost + Safeguard, Orator Beast Tongue + Tame, Mystic Beastmaster,  Geomancer Ignore Terrain, Dragoon Ignore Elevation, Samurai Doublehand, Ninja Dual Wield, Arithmetician JP  Boost, Bard Magick Defense Boost, Dancer Defense Boost. Off: none (vanilla). Table: JobData rows 74-93."
+   "description": "On: the generic jobs have built-in abilities - Squire Reequip, Chemist Throw Items + Poach, Knight Parry,  Archer Concentration, Monk Brawler, White Mage Magick Defense Boost, Black Mage Magick Boost, Time Mage  Swiftspell, Summoner Halve MP, Thief Attack Boost + Safeguard, Orator Beast Tongue + Tame, Mystic Beastmaster,  Geomancer Ignore Terrain (and a landed Attack, melee or ranged, also casts its tile's Geomancy if the Geomancer has learned it), Dragoon Ignore Elevation, Samurai Doublehand, Ninja Dual Wield, Arithmetician JP  Boost, Bard Magick Defense Boost, Dancer Defense Boost. Off: none (vanilla). Table: JobData rows 74-93."
   },
   {
    "name": "Squire Reequip",
@@ -24494,7 +24494,7 @@
    "flags": "TargetEnemies, HP, MagicalAttack, UsableByAI",
    "evadeable": false,
    "evasion": "none",
-   "description": "Manifests the power harbored by the soil or wasteland at one's feet.\nScaling: PA and MA\nStatus: 40% + 5 x PA (max 80%)\nBonus (a Geomancer's own cast): Shell until its next turn"
+   "description": "Manifests the power harbored by the soil or wasteland at one's feet.\nScaling: PA and MA\nStatus: 40% + 5 x PA (max 80%)\nBonus (a Geomancer's own cast): Ether (10 + 10% of max MP)"
   },
   {
    "id": 127,
@@ -24521,7 +24521,7 @@
    "flags": "TargetEnemies, HP, MagicalAttack, UsableByAI",
    "evadeable": false,
    "evasion": "none",
-   "description": "Manifests the power harbored by the canal, river, lake, ocean, or waterfall at one's feet.\nScaling: PA and MA\nStatus: 25% + 5 x PA (max 80%)\nBonus (a Geomancer's own cast): Ether (10 + 10% of max MP)"
+   "description": "Manifests the power harbored by the canal, river, lake, ocean, or waterfall at one's feet.\nScaling: PA and MA\nStatus: 25% + 5 x PA (max 80%)\nBonus (a Geomancer's own cast): +25 CT"
   },
   {
    "id": 128,
@@ -24571,7 +24571,7 @@
    "flags": "TargetEnemies, HP, MagicalAttack, UsableByAI",
    "evadeable": false,
    "evasion": "none",
-   "description": "Manifests the power harbored by the gravel, flagstone, stone wall, earthen wall, or gravestone at one's feet.\nScaling: PA and MA\nStatus: 12% + 5 x PA (max 80%)\nBonus (a Geomancer's own cast): Shell until its next turn"
+   "description": "Manifests the power harbored by the gravel, flagstone, stone wall, earthen wall, or gravestone at one's feet.\nScaling: PA and MA\nStatus: 12% + 5 x PA (max 80%)\nBonus (a Geomancer's own cast): cures its Poison, Blind and Silence"
   },
   {
    "id": 130,
@@ -24598,7 +24598,7 @@
    "flags": "TargetEnemies, HP, MagicalAttack, UsableByAI",
    "evadeable": false,
    "evasion": "none",
-   "description": "Manifests the power harbored by the stone outcropping or basalt at one's feet.\nScaling: PA and MA\nStatus: 25% + 5 x PA (max 80%)\nBonus (a Geomancer's own cast): cures its Poison, Blind and Silence"
+   "description": "Manifests the power harbored by the stone outcropping or basalt at one's feet.\nScaling: PA and MA\nStatus: 25% + 5 x PA (max 80%)\nBonus (a Geomancer's own cast): Protect until its next turn"
   },
   {
    "id": 131,
@@ -24625,7 +24625,7 @@
    "flags": "TargetEnemies, HP, MagicalAttack, UsableByAI",
    "evadeable": false,
    "evasion": "none",
-   "description": "Manifests the power harbored by the book, tree, brick, bridge, furnishings, iron plate, moss, or coffin at one's feet.\nScaling: PA and MA\nStatus: 40% + 5 x PA (max 80%)\nBonus (a Geomancer's own cast): +25 CT"
+   "description": "Manifests the power harbored by the book, tree, brick, bridge, furnishings, iron plate, moss, or coffin at one's feet.\nScaling: PA and MA\nStatus: 40% + 5 x PA (max 80%)\nBonus (a Geomancer's own cast): Shell until its next turn"
   },
   {
    "id": 132,
@@ -24733,7 +24733,7 @@
    "flags": "TargetEnemies, HP, MagicalAttack, UsableByAI",
    "evadeable": false,
    "evasion": "none",
-   "description": "Manifests the power harbored by the snow at one's feet. Deals ice damage with multiple hits to distant units and has a chance of inflicting Silence.\nScaling: PA and MA\nStatus: 40% + 5 x PA (max 80%)\nBonus (a Geomancer's own cast): Shell"
+   "description": "Manifests the power harbored by the snow at one's feet. Deals ice damage with multiple hits to distant units and has a chance of inflicting Silence.\nScaling: PA and MA\nStatus: 40% + 5 x PA (max 80%)\nBonus (a Geomancer's own cast): Potion + Ether (HP and MP)"
   },
   {
    "id": 136,

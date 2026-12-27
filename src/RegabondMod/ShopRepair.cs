@@ -171,7 +171,7 @@ internal static unsafe class ShopRepair
                         if (BattleLog.On) BattleLog.Write($"repair: row {index}: item 0x{id:X} priced {price} ({pct}% of {full})");
                         // 2.28.3 (Regabond: tell repair rows apart by name, e.g. "(Repair)"): the row carries no text (the list
                         // draws the name from the id), so the shop screen's text nodes are dumped once to find the name's node.
-                        if (!_dumped) { _dumped = true; UiTextProbe.RequestDump("shop Buy list with a repair row"); }
+                        if (!_dumped) { _dumped = true; UiTextProbe.RowDumpPrefix = "ListItemEquipAbility"; UiTextProbe.RequestDump("shop Buy list with a repair row (2.28.4: whole row trees)"); }
                     }
                     else _rows.Remove(index);
                 }

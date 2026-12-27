@@ -52,6 +52,16 @@ internal static unsafe class GeomancerInnate
             || WeaponHooks.AttackerGlobal == null || ReactionHooks.AutoPtr == null || ReactionHooks.InReactionPtr == null)
         { log("Geomancer innate: game code not found - off.", true); return; }
         _target = (int*)(c + 0x1B + exe.Int32At(c + 0x17));
+        // 2.28.4: the runner's Nature's Wrath case (runner + 0x298) reads the tile's surface and the surface -> Geomancy
+        // table; the same reads tell which Geomancy an on-hit cast would be, to require it learned (Regabond).
+        nint k = r + 0x298;
+        if (exe.ByteAt(k) == 0x0F && exe.ByteAt(k + 3) == 0x50 && exe.ByteAt(k + 0xB) == 0x0F && exe.ByteAt(k + 0x27) == 0x0F && exe.ByteAt(k + 0x35) == 0x44)
+        {
+            _mapWidth = (byte*)(k + 0x12 + exe.Int32At(k + 0xE));
+            _tiles = (byte*)(baseAddress + exe.Int32At(k + 0x2B));
+            _surfaceGeo = (byte*)(baseAddress + exe.Int32At(k + 0x3A));
+        }
+        else log("Geomancer innate: tile reads not found - on-hit casts don't need the spell learned.", true);
         _dispatch = hooks.CreateHook<VoidFn>(_dispatchFn = OnDispatch, (long)d).Activate();
         _runner = hooks.CreateHook<RunnerFn>(_runnerFn = OnRunner, (long)r).Activate();
         _build = hooks.CreateHook<BuildFn>(_buildFn = OnBuild, (long)c).Activate();
@@ -60,12 +70,35 @@ internal static unsafe class GeomancerInnate
     }
 
     private static byte* Unit(int i) => ReactionHooks.Units + i * 0x200;
+    private static byte* _mapWidth, _tiles, _surfaceGeo;
+    private const int ULearned = 0xA2, GeoSlot = 12; // 3 learned bytes per job slot (as roster +0x32); Geomancer slot 12
+    /// <summary>The Geomancy (126-137) the unit's tile gives, or 0.</summary>
+    private static int TileGeomancy(byte* u)
+    {
+        if (_mapWidth == null) return 0;
+        int idx = u[0x50] * *_mapWidth + ((u[0x51] >> 7) << 8) + u[0x4F];
+        int surface = _tiles[idx * 8] & 0x3F;
+        return _surfaceGeo[surface];
+    }
+    /// <summary>2.28.4 (Regabond: "Require it learned"): the Geomancer knows that Geomancy (bit = ability - 126).</summary>
+    private static bool Knows(byte* u, int ability)
+    {
+        int b = ability - 126;
+        if (b < 0 || b > 15) return true;
+        return (u[ULearned + 3 * GeoSlot + (b >> 3)] & (0x80 >> (b & 7))) != 0;
+    }
 
     // 2.27.0: while a bonus entry runs, the tile's Geomancy (kind 0x11, ability id) becomes the bonus ability.
     private static int OnBuild(nint unit, int kind, int id, int flag)
     {
         int o = _overrideNow;
-        if (o != 0 && kind == 0x11 && _attacker >= 0 && unit == (nint)Unit(_attacker)) { _overrideNow = 0; id = o; }
+        if (o != 0 && kind == 0x11 && _attacker >= 0 && unit == (nint)Unit(_attacker))
+        {
+            _overrideNow = 0; id = o;
+            // 2.28.4: the bonus aims at the caster itself (the runner had a stand-in target, see OnRunner).
+            int save = *_target; *_target = _attacker;
+            try { return _build!.OriginalFunction(unit, kind, id, flag); } finally { *_target = save; }
+        }
         return _build!.OriginalFunction(unit, kind, id, flag);
     }
 
@@ -120,7 +153,7 @@ internal static unsafe class GeomancerInnate
         if (BattleLog.On) BattleLog.Write($"geomancy bonus: {BattleLog.Unit(a)} cast {AbilityName(ability)}: {what}");
         if (queue.Count == 0) return;
         if (_attacker >= 0) { if (BattleLog.On) BattleLog.Write("geomancy bonus: another follow-up is pending - bonus dropped"); return; }
-        _attacker = actor; _victims.Clear(); _abilities.Clear();
+        _attacker = actor; _stand = -1; _victims.Clear(); _abilities.Clear();
         foreach (int id in queue) { _victims.Add(actor); _abilities.Add(id); }
         _at = Environment.TickCount64; _set = false;
         // 2.27.4 (2.27.3 run: every bonus "didn't run in 5 s"): after an ability the game calls the reaction runner only
@@ -138,7 +171,7 @@ internal static unsafe class GeomancerInnate
             if (off >= 0 && off % 0x200 == 0 && off / 0x200 <= 20 && *m == 0) { *m = NatureWrath; _marker = (int)(off / 0x200); }
         }
     }
-    private static int _marker = -1;
+    private static int _marker = -1, _stand = -1; private static long _unknownAt;
     private static void DropMarker()
     {
         if (_marker < 0) return;
@@ -200,6 +233,13 @@ internal static unsafe class GeomancerInnate
             if (off < 0 || off % 0x200 != 0 || off / 0x200 > 20) return;   // only units in the battle array
             int actor = (int)(off / 0x200);
             int victim = (int)((d - ReactionHooks.Units) / 0x200);
+            int geo = TileGeomancy(a);
+            if (geo != 0 && !Knows(a, geo))
+            {
+                if (BattleLog.On && Environment.TickCount64 - _unknownAt > 2000) BattleLog.Write($"geomancer innate: {BattleLog.Unit(a)} hit, but hasn't learned its tile's Geomancy ({AbilityName(geo)}) - no cast");
+                _unknownAt = Environment.TickCount64;
+                return;
+            }
             if (_attacker >= 0)
             {
                 // the same swing's other targets (an axe's area): each gets its own cast
@@ -228,6 +268,7 @@ internal static unsafe class GeomancerInnate
             if (_marker >= 0)
             {
                 bool hadMarker = *(ushort*)(Unit(_marker) + Queued) == NatureWrath;
+                _stand = _marker;
                 DropMarker();
                 if (*q == 0) *q = NatureWrath;
                 _set = true;
@@ -248,7 +289,11 @@ internal static unsafe class GeomancerInnate
         }
         catch (Exception e) { Off(e); return _runner!.OriginalFunction(outId); }
         int save = *_target, r;
-        *_target = _victim;
+        // 2.28.4 (2.28.3 run: the runner was called but skipped the caster): the runner passes over the unit in the
+        // counter-target index (the unit being answered), so for the self bonus that index holds the unit just hit
+        // while the runner picks the caster, and the builder hook aims the action at the caster.
+        bool self = _victim == _attacker && _abilities.Count > 0 && _abilities[0] != 0;
+        *_target = self ? (_stand >= 0 && _stand != _attacker ? _stand : (_attacker == 0 ? 1 : 0)) : _victim;
         _overrideNow = _abilities.Count > 0 ? _abilities[0] : 0;
         try { r = _runner!.OriginalFunction(outId); }
         finally
@@ -276,11 +321,33 @@ internal static unsafe class GeomancerInnate
         return r;
     }
 
+    // 2.28.4: if a bonus's item/spell never ran, its effect is applied directly (no animation or number).
+    private static void Fallback()
+    {
+        byte* a = Unit(_attacker);
+        ushort* hp = (ushort*)(a + 0x30), mhp = (ushort*)(a + 0x32), mp = (ushort*)(a + 0x34), mmp = (ushort*)(a + 0x36);
+        foreach (int id in _abilities)
+        {
+            string what;
+            switch (id)
+            {
+                case Potion: { int o = *hp; *hp = (ushort)Math.Min(*mhp, o + 20 + *mhp / 10); what = $"HP {o} -> {*hp}"; break; }
+                case Ether: { int o = *mp; *mp = (ushort)Math.Min(*mmp, o + 10 + *mmp / 10); what = $"MP {o} -> {*mp}"; break; }
+                case Antidote: a[UStatus + 3] &= unchecked((byte)~0x80); what = "Poison cleared"; break;
+                case EyeDrops: a[UStatus + 1] &= unchecked((byte)~0x20); what = "Blind cleared"; break;
+                case EchoHerbs: a[UStatus + 1] &= unchecked((byte)~0x08); what = "Silence cleared"; break;
+                case Remedy: a[UStatus + 1] &= unchecked((byte)~0xB8); a[UStatus + 2] &= unchecked((byte)~0x82); a[UStatus + 3] &= unchecked((byte)~0x80); a[UStatus + 4] &= unchecked((byte)~0x10); what = "ailments cleared"; break;
+                default: continue; // statuses: Settle() sets them directly
+            }
+            if (BattleLog.On) BattleLog.Write($"geomancy bonus: {BattleLog.Unit(a)} fallback, set directly: {what}");
+        }
+    }
     private static void Clear()
     {
         if (_set && _attacker >= 0) { ushort* q = (ushort*)(Unit(_attacker) + Queued); if (*q == NatureWrath) *q = 0; }
         if (BattleLog.On && _attacker >= 0) BattleLog.Write("geomancer innate: the queued Geomancy didn't run in 5 s - dropped");
-        DropMarker();
+        if (_attacker >= 0) { try { Fallback(); } catch { } }
+        DropMarker(); _stand = -1;
         _attacker = -1; _set = false; _victims.Clear(); _abilities.Clear();
     }
 
