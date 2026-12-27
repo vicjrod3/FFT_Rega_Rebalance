@@ -450,3 +450,5 @@ Counts are in research/free_slots.md:
 - **FFT Multiplayer** (FFT Multiplayer contributors, MIT-0): the UI node layout, UI registry signature and text-setter approach used for menu text (UiTextProbe.cs, research/menu_text.md). Credit it in README and here if a published build uses this approach.
 
 - **2.25.6 returning uniques off** (Regabond): the Guild preview draws any unique with young Ramza's face (it builds faces from job/sex/variant, not the character) and that code was not found, so fallen uniques no longer return as recruits. The code is dormant (Tests\uniquetest.txt still offers one); generic recruit scaling and fees stay.
+
+- **2.26.0 Geomancer PA/MA 115 -> 85** (Regabond): its hits are weaker because every landed Attack also casts the tile's Geomancy (~158 vs a Knight's ~151 at Lv40). A direct cast will give the caster a terrain buff (being designed: research/geomancy_two_modes.md).
