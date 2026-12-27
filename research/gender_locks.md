@@ -47,3 +47,17 @@ Steps 1-2 are small byte patches but change the job list for every save, so not 
   a mask edit. The check is probably table-driven (a per-category gender list) or lives in the menu's item filter.
   Next: a live look (equip menu for a male unit, read which routine skips the Ribbon). Added to the next test run as
   a data-capture step only if a probe can be designed; for now it's open.
+
+## Female-only gear: 2026-12-27 pass (static, no hit; proposal)
+- **What's locked:** categories Bag (0x11, 4 items), Hair Adornment (0x16: Cachusha, Barette, Ribbon) and Perfume
+  (0x1F, 4 items) - by category, not per item (items carry no gender flag). Instrument/Cloth follow the Bard/Dancer jobs.
+- **Searched today, no hit:** `test [reg+4|6], 0x40/0x80/0xC0` (13 sites, none next to item categories: the +4 hits
+  are a different struct read with +5/+0xE/+0xF); category bitmask immediates (1<<0x11 | 1<<0x16 | 1<<0x1F and pairs:
+  only data or unrelated adds). So the check is neither a gender compare beside a category compare nor a category
+  bitmask. Most likely a per-gender table (e.g. a 2-entry "equippable categories" mask indexed by gender) read by the
+  equip-candidate filter.
+- **Proposal (no build):** find it live. Hook the equip menu's candidate routine (the one that walks ItemData for the
+  headgear list) with a one-shot logger, open a male unit's headgear list with a Ribbon in the inventory, and log
+  which branch drops it. Then either patch the table (Ribbon etc. for everyone) or leave the lock and rebalance
+  those items. Regabond decides which; my default is to keep the lock (it's vanilla flavour) unless an item is a
+  must-have (Ribbon), in which case make it unisex.
