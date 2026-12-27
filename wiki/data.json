@@ -24494,7 +24494,7 @@
    "flags": "TargetEnemies, HP, MagicalAttack, UsableByAI",
    "evadeable": false,
    "evasion": "none",
-   "description": "Manifests the power harbored by the soil or wasteland at one's feet.\nScaling: PA and MA\nStatus: 40% + 5 x PA (max 80%)\nBonus (a Geomancer's own cast): Potion and Ether (20 + 10% of max HP, 10 + 10% of max MP)"
+   "description": "Manifests the power harbored by the soil or wasteland at one's feet.\nScaling: PA and MA\nStatus: 40% + 5 x PA (max 80%)\nBonus (a Geomancer's own cast): Shell until its next turn"
   },
   {
    "id": 127,

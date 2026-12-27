@@ -13,6 +13,7 @@ namespace FFT.Regabonds.Rebalance;
 /// index points at the unit it hit. Only with Generic innates On; any error turns it off for the session.
 /// 2.23.4 (Regabond: an axe swing hit two foes, Nature's Wrath answered only one): every unit the swing hits is kept;
 /// after each cast the Geomancy is queued again for the next one.
+/// 2.27.3 (Regabond): rock (Tremor) Protect and wood (Wind Slash) Shell until the next turn, water (Torrent) +25 CT.
 /// 2.27.1 (Regabond): HP and MP on the two most common grounds (Tanglevine Potion, Sinkhole Ether), Protect/Shell moved
 /// down (Wind Slash, Torrent), cures on Contortion, CT on Tremor.
 /// 2.27.0 direct-cast bonus (Regabond; research/geomancy_two_modes.md): when a Geomancer casts Geomancy itself (not the
@@ -90,14 +91,14 @@ internal static unsafe class GeomancerInnate
         switch (ability)
         {
             case 128: queue.Add(Potion); what = "Potion"; break;
-            case 131: queue.Add(ProtectSpell); Expect(actor, 3, 0x20, "Protect", ticks); what = $"Protect until its next turn ({ticks} ticks)"; break;
-            case 127: queue.Add(ShellSpell); Expect(actor, 3, 0x10, "Shell", ticks); what = $"Shell until its next turn ({ticks} ticks)"; break;
+            case 130: queue.Add(ProtectSpell); Expect(actor, 3, 0x20, "Protect", ticks); what = $"Protect until its next turn ({ticks} ticks)"; break;
+            case 131: queue.Add(ShellSpell); Expect(actor, 3, 0x10, "Shell", ticks); what = $"Shell until its next turn ({ticks} ticks)"; break;
             case 129:
                 if ((a[UStatus + 3] & 0x80) != 0) queue.Add(Antidote);
                 if ((a[UStatus + 1] & 0x20) != 0) queue.Add(EyeDrops);
                 if ((a[UStatus + 1] & 0x08) != 0) queue.Add(EchoHerbs);
                 what = queue.Count == 0 ? "cures (nothing to cure)" : $"cures ({queue.Count})"; break;
-            case 130:
+            case 127:
             {
                 int ct = a[UCt], nc = Math.Min(255, ct + 25); a[UCt] = (byte)nc;
                 what = $"+25 CT ({ct} -> {nc})"; break;
