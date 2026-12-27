@@ -124,9 +124,11 @@ internal static unsafe class GeomancerInnate
         byte* a = Unit(actor);
         var queue = new List<int>(); string what;
         int ticks = Math.Max(1, (100 + Math.Max(1, (int)a[USpeed]) - 1) / Math.Max(1, (int)a[USpeed]));
+        bool hpLow = *(ushort*)(a + 0x30) < *(ushort*)(a + 0x32), mpLow = *(ushort*)(a + 0x34) < *(ushort*)(a + 0x36);
         switch (ability)
         {
-            case 128: queue.Add(Potion); what = "Potion"; break;
+            // 2.29.4 (Regabond, via the project): no Potion/Ether when that bar is already full (the game would say "no effect")
+            case 128: if (hpLow) queue.Add(Potion); what = hpLow ? "Potion" : "Potion (HP full - skipped)"; break;
             case 130: queue.Add(ProtectSpell); Expect(actor, 3, 0x20, "Protect", ticks); what = $"Protect until its next turn ({ticks} ticks)"; break;
             case 131: queue.Add(ShellSpell); Expect(actor, 3, 0x10, "Shell", ticks); what = $"Shell until its next turn ({ticks} ticks)"; break;
             case 129:
@@ -139,7 +141,7 @@ internal static unsafe class GeomancerInnate
                 int ct = a[UCt], nc = Math.Min(255, ct + 25); a[UCt] = (byte)nc;
                 what = $"+25 CT ({ct} -> {nc})"; break;
             }
-            case 126: queue.Add(Ether); what = "Ether"; break;
+            case 126: if (mpLow) queue.Add(Ether); what = mpLow ? "Ether" : "Ether (MP full - skipped)"; break;
             case 136: queue.Add(FloatSpell); Expect(actor, 2, 0x40, "Float", 0); what = "Float"; break;
             case 134: queue.Add(ReflectSpell); Expect(actor, 4, 0x02, "Reflect", -1); what = "Reflect"; break;
             case 132: queue.Add(RegenSpell); Expect(actor, 3, 0x40, "Regen", -1); what = "Regen"; break;
@@ -149,7 +151,9 @@ internal static unsafe class GeomancerInnate
                 if (any) queue.Add(Remedy);
                 what = any ? "Remedy" : "Remedy (nothing to cure)"; break;
             }
-            case 135: queue.Add(Potion); queue.Add(Ether); what = "Potion + Ether (2.27.1: Regabond, HP and MP together on a rarer ground; Chakra scales on PA, now low)"; break;
+            case 135: // 2.27.1: HP and MP together on a rarer ground; 2.29.4: only the half that isn't full
+                if (hpLow) queue.Add(Potion); if (mpLow) queue.Add(Ether);
+                what = hpLow && mpLow ? "Potion + Ether" : hpLow ? "Potion (MP full)" : mpLow ? "Ether (HP full)" : "Potion + Ether (both full - skipped)"; break;
             case 137: queue.Add(BerserkSpell); Expect(actor, 2, 0x08, "Berserk", 0); what = "Berserk"; break;
             default: return;
         }
