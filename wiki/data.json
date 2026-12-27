@@ -24494,7 +24494,7 @@
    "flags": "TargetEnemies, HP, MagicalAttack, UsableByAI",
    "evadeable": false,
    "evasion": "none",
-   "description": "Manifests the power harbored by the soil or wasteland at one's feet.\nScaling: PA and MA\nStatus: 40% + 5 x PA (max 80%)"
+   "description": "Manifests the power harbored by the soil or wasteland at one's feet.\nScaling: PA and MA\nStatus: 40% + 5 x PA (max 80%)\nBonus (a Geomancer's own cast): Protect until its next turn"
   },
   {
    "id": 127,
@@ -24521,7 +24521,7 @@
    "flags": "TargetEnemies, HP, MagicalAttack, UsableByAI",
    "evadeable": false,
    "evasion": "none",
-   "description": "Manifests the power harbored by the canal, river, lake, ocean, or waterfall at one's feet.\nScaling: PA and MA\nStatus: 25% + 5 x PA (max 80%)"
+   "description": "Manifests the power harbored by the canal, river, lake, ocean, or waterfall at one's feet.\nScaling: PA and MA\nStatus: 25% + 5 x PA (max 80%)\nBonus (a Geomancer's own cast): Ether (10 + 10% of max MP)"
   },
   {
    "id": 128,
@@ -24546,7 +24546,7 @@
    "flags": "TargetEnemies, HP, MagicalAttack, UsableByAI",
    "evadeable": false,
    "evasion": "none",
-   "description": "Manifests the power harbored by the grassland, underbrush, or tanglevine at one's feet.\nScaling: PA and MA\nStatus: 12% + 5 x PA (max 80%)"
+   "description": "Manifests the power harbored by the grassland, underbrush, or tanglevine at one's feet.\nScaling: PA and MA\nStatus: 12% + 5 x PA (max 80%)\nBonus (a Geomancer's own cast): Potion (20 + 10% of max HP)"
   },
   {
    "id": 129,
@@ -24571,7 +24571,7 @@
    "flags": "TargetEnemies, HP, MagicalAttack, UsableByAI",
    "evadeable": false,
    "evasion": "none",
-   "description": "Manifests the power harbored by the gravel, flagstone, stone wall, earthen wall, or gravestone at one's feet.\nScaling: PA and MA\nStatus: 12% + 5 x PA (max 80%)"
+   "description": "Manifests the power harbored by the gravel, flagstone, stone wall, earthen wall, or gravestone at one's feet.\nScaling: PA and MA\nStatus: 12% + 5 x PA (max 80%)\nBonus (a Geomancer's own cast): Shell until its next turn"
   },
   {
    "id": 130,
@@ -24598,7 +24598,7 @@
    "flags": "TargetEnemies, HP, MagicalAttack, UsableByAI",
    "evadeable": false,
    "evasion": "none",
-   "description": "Manifests the power harbored by the stone outcropping or basalt at one's feet.\nScaling: PA and MA\nStatus: 25% + 5 x PA (max 80%)"
+   "description": "Manifests the power harbored by the stone outcropping or basalt at one's feet.\nScaling: PA and MA\nStatus: 25% + 5 x PA (max 80%)\nBonus (a Geomancer's own cast): cures its Poison, Blind and Silence"
   },
   {
    "id": 131,
@@ -24625,7 +24625,7 @@
    "flags": "TargetEnemies, HP, MagicalAttack, UsableByAI",
    "evadeable": false,
    "evasion": "none",
-   "description": "Manifests the power harbored by the book, tree, brick, bridge, furnishings, iron plate, moss, or coffin at one's feet.\nScaling: PA and MA\nStatus: 40% + 5 x PA (max 80%)"
+   "description": "Manifests the power harbored by the book, tree, brick, bridge, furnishings, iron plate, moss, or coffin at one's feet.\nScaling: PA and MA\nStatus: 40% + 5 x PA (max 80%)\nBonus (a Geomancer's own cast): +25 CT"
   },
   {
    "id": 132,
@@ -24652,7 +24652,7 @@
    "flags": "TargetEnemies, HP, MagicalAttack, UsableByAI",
    "evadeable": false,
    "evasion": "none",
-   "description": "Manifests the power harbored by the wooden floor, carpet, coffer, stairs, or wooden deck at one's feet.\nScaling: PA and MA\nStatus: 25% + 5 x PA (max 80%)"
+   "description": "Manifests the power harbored by the wooden floor, carpet, coffer, stairs, or wooden deck at one's feet.\nScaling: PA and MA\nStatus: 25% + 5 x PA (max 80%)\nBonus (a Geomancer's own cast): Regen"
   },
   {
    "id": 133,
@@ -24679,7 +24679,7 @@
    "flags": "TargetEnemies, HP, MagicalAttack, UsableByAI",
    "evadeable": false,
    "evasion": "none",
-   "description": "Manifests the power harbored by the marsh, swamp, or poisonous fen at one's feet.\nScaling: PA and MA\nStatus: 12% + 5 x PA (max 80%)"
+   "description": "Manifests the power harbored by the marsh, swamp, or poisonous fen at one's feet.\nScaling: PA and MA\nStatus: 12% + 5 x PA (max 80%)\nBonus (a Geomancer's own cast): Remedy (cures its ailments)"
   },
   {
    "id": 134,
@@ -24706,7 +24706,7 @@
    "flags": "TargetEnemies, HP, MagicalAttack, UsableByAI",
    "evadeable": false,
    "evasion": "none",
-   "description": "Manifests the power harbored by the sand, stalactites, or salt flat at one's feet.\nScaling: PA and MA\nStatus: 40% + 5 x PA (max 80%)"
+   "description": "Manifests the power harbored by the sand, stalactites, or salt flat at one's feet.\nScaling: PA and MA\nStatus: 40% + 5 x PA (max 80%)\nBonus (a Geomancer's own cast): Reflect"
   },
   {
    "id": 135,
@@ -24733,7 +24733,7 @@
    "flags": "TargetEnemies, HP, MagicalAttack, UsableByAI",
    "evadeable": false,
    "evasion": "none",
-   "description": "Manifests the power harbored by the snow at one's feet. Deals ice damage with multiple hits to distant units and has a chance of inflicting Silence.\nScaling: PA and MA\nStatus: 40% + 5 x PA (max 80%)"
+   "description": "Manifests the power harbored by the snow at one's feet. Deals ice damage with multiple hits to distant units and has a chance of inflicting Silence.\nScaling: PA and MA\nStatus: 40% + 5 x PA (max 80%)\nBonus (a Geomancer's own cast): Shell"
   },
   {
    "id": 136,
@@ -24760,7 +24760,7 @@
    "flags": "TargetEnemies, HP, MagicalAttack, UsableByAI",
    "evadeable": false,
    "evasion": "none",
-   "description": "Manifests the power harbored by the roof or chimney at one's feet.\nScaling: PA and MA\nStatus: 40% + 5 x PA (max 80%)"
+   "description": "Manifests the power harbored by the roof or chimney at one's feet.\nScaling: PA and MA\nStatus: 40% + 5 x PA (max 80%)\nBonus (a Geomancer's own cast): Float"
   },
   {
    "id": 137,
@@ -24787,7 +24787,7 @@
    "flags": "TargetEnemies, HP, MagicalAttack, UsableByAI",
    "evadeable": false,
    "evasion": "none",
-   "description": "Manifests the power harbored by the lava or machinery at one's feet.\nScaling: PA and MA\nStatus: 12% + 5 x PA (max 80%)"
+   "description": "Manifests the power harbored by the lava or machinery at one's feet.\nScaling: PA and MA\nStatus: 12% + 5 x PA (max 80%)\nBonus (a Geomancer's own cast): Berserk"
   },
   {
    "id": 138,

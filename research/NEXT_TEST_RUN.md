@@ -1,13 +1,15 @@
-# Next test run: one launch (2.25.3, 2026-12-27)
+# Next test run (2.27.0): Geomancy direct-cast bonus, plus the open 2.25.7/2.25.9 checks
 
-Switches: guildafford, uniquetest (+ Logs\enable.txt). Save: geo-1223, restored after. Agrias has Giant's Axe on
-that save only if equipped again (the save is restored each time): Equip > weapon > Giant's Axe.
-
-1. Gariland Guild > Recruit, open a unique's page: job box reads "JP 200 |gJP 7,192", nothing drawn over JP. Note
-   the portrait (male unique vs female unique).
-2. Spend gil below that unique's fee (Orichalcum Dirks), recruit: "not enough gil" box over the grid; no gil taken.
-   Note whether the candidate list changed.
-3. Units > Agrias > Equip: Giant's Axe; Equipped/Held column shows plain "0 / 2" style counts.
-4. Mandalia random battle, Agrias alone: attack an adjacent foe on a different height; it takes damage (log
-   "target tile ... marked").
-5. Close; I read the "ui timing" lines (target: no 16 ms frames on the recruit/Status pages; "page checks" near 0).
+Own save is fine. Generic innates must be On (the Geomancer innate setting).
+1. A Geomancer casts Geomancy (the ability, not a weapon attack) on any foe. Note the spell's name. You should see a
+   second action on the Geomancer itself:
+   - Tanglevine: Potion heal number; Torrent: Ether MP number.
+   - Sinkhole / Contortion: Protect / Shell icon, gone by the Geomancer's next turn.
+   - Tremor: cures for Poison/Blind/Silence it has (nothing if healthy).
+   - Wind Slash: its next turn comes sooner (no animation).
+   - Will-o'-the-Wisp Regen, Sandstorm Reflect, Snowstorm Shell, Wind Blast Float, Magma Surge Berserk, Quicksand
+     Remedy (if it has an ailment).
+2. A Geomancer's weapon hit still casts the tile's Geomancy at the target, with no bonus on itself.
+3. Guild: with more than 1,500 gil, try to hire a recruit you can't afford: the "not enough gil" message + buzzer, gil kept.
+4. Axe: swing with an ally beside the target: the ally is hit too.
+Then send the newest log (or just say done).

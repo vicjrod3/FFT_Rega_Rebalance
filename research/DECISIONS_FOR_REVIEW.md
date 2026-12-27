@@ -229,3 +229,12 @@ Each entry: the question, what I chose, why. Everything here can be changed with
   still being fixed (2.25.7 looks the Guild menu up on the game's menu stack).
 
 - Regabond (2.25.7 run on his own save): grid labels and the job box gJP number "all look good". Only the refusal message is left.
+
+## 23. Geomancy direct-cast bonus (2.27.0, 2026-12-27; research/geomancy_two_modes.md)
+- Keyed by the Geomancy spell cast (each spell is one terrain group). Bonus abilities are queued through the Nature's
+  Wrath route: the action builder 0x283280 gets kind 0x11 + the bonus ability id (items as their ability ids 368+,
+  so no inventory use) aimed at the caster. A status that didn't land is set directly afterwards (status bytes
+  +0x61.., counters +0x66 + (id - 24)); Protect/Shell from common ground get counter = ticks to the next turn
+  (ceil(100 / Speed)). Wind Slash adds 25 CT (+0x41) at once; whether the end-of-turn CT step keeps it is logged.
+- Only with the bonus spell hitting at least one unit (the bonus runs from the landed-hit dispatch).
+- In-game descriptions not updated: tools/gen_formula_text.py needs the vanilla TableData folder, which I don't read.

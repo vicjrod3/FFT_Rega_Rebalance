@@ -13,6 +13,12 @@ namespace FFT.Regabonds.Rebalance;
 /// index points at the unit it hit. Only with Generic innates On; any error turns it off for the session.
 /// 2.23.4 (Regabond: an axe swing hit two foes, Nature's Wrath answered only one): every unit the swing hits is kept;
 /// after each cast the Geomancy is queued again for the next one.
+/// 2.27.0 direct-cast bonus (Regabond; research/geomancy_two_modes.md): when a Geomancer casts Geomancy itself (not the
+/// on-hit cast, not Nature's Wrath, not another job's secondary), it also gets a bonus by the spell it cast. Heals,
+/// cures and buffs are the game's own actions queued on the Geomancer through the same Nature's Wrath route (the
+/// action builder 0x283280 gets the bonus ability in place of the tile's Geomancy, aimed at the caster), so the game's
+/// animation and numbers show and no item is used. Protect/Shell from common ground last until the caster's next turn
+/// (counter set to the ticks until then); a status that didn't land is set directly. Wood adds 25 CT at once.
 /// </summary>
 internal static unsafe class GeomancerInnate
 {
@@ -24,10 +30,12 @@ internal static unsafe class GeomancerInnate
 
     [Function(CallingConventions.Microsoft)] public delegate void VoidFn();
     [Function(CallingConventions.Microsoft)] public delegate int RunnerFn(nint outId);
+    [Function(CallingConventions.Microsoft)] public delegate int BuildFn(nint unit, int kind, int id, int flag);
+    private static IHook<BuildFn>? _build; private static BuildFn? _buildFn; private static int _overrideNow;
     private static IHook<VoidFn>? _dispatch; private static IHook<RunnerFn>? _runner;
     private static VoidFn? _dispatchFn; private static RunnerFn? _runnerFn;
     private static int* _target;
-    private static readonly List<int> _victims = new();
+    private static readonly List<int> _victims = new(); private static readonly List<int> _abilities = new();
     private static int _attacker = -1;
     private static int _victim => _victims.Count > 0 ? _victims[0] : -1; private static long _at; private static bool _set, _off;
     private static Action<string, bool>? _log;
@@ -43,11 +51,101 @@ internal static unsafe class GeomancerInnate
         _target = (int*)(c + 0x1B + exe.Int32At(c + 0x17));
         _dispatch = hooks.CreateHook<VoidFn>(_dispatchFn = OnDispatch, (long)d).Activate();
         _runner = hooks.CreateHook<RunnerFn>(_runnerFn = OnRunner, (long)r).Activate();
-        keep.Add(_dispatch); keep.Add(_runner);
+        _build = hooks.CreateHook<BuildFn>(_buildFn = OnBuild, (long)c).Activate();
+        keep.Add(_dispatch); keep.Add(_runner); keep.Add(_build);
         log($"Geomancer innate: a weapon hit also casts the tile's Geomancy (hooks at 0x{d - baseAddress:X}, 0x{r - baseAddress:X}).", false);
     }
 
     private static byte* Unit(int i) => ReactionHooks.Units + i * 0x200;
+
+    // 2.27.0: while a bonus entry runs, the tile's Geomancy (kind 0x11, ability id) becomes the bonus ability.
+    private static int OnBuild(nint unit, int kind, int id, int flag)
+    {
+        int o = _overrideNow;
+        if (o != 0 && kind == 0x11 && _attacker >= 0 && unit == (nint)Unit(_attacker)) { _overrideNow = 0; id = o; }
+        return _build!.OriginalFunction(unit, kind, id, flag);
+    }
+
+    // ---- 2.27.0 direct-cast bonus ----
+    public const int Potion = 368, Ether = 371, Antidote = 374, EyeDrops = 375, EchoHerbs = 376, Remedy = 380;
+    public const int RegenSpell = 8, ProtectSpell = 9, ShellSpell = 11, FloatSpell = 38, ReflectSpell = 39, BerserkSpell = 241;
+    private const int UCt = 0x41, USpeed = 0x40, UStatus = 0x61, UTimers = 0x66;
+    private static int _bonusActor = -1; private static long _bonusAt;
+    private sealed class Pending { public int Actor, Byte, Mask, Counter; public string Name = ""; public long At; }
+    private static readonly List<Pending> _pending = new();
+    private static string AbilityName(int id) => id switch
+    {
+        126 => "Sinkhole", 127 => "Torrent", 128 => "Tanglevine", 129 => "Contortion", 130 => "Tremor", 131 => "Wind Slash",
+        132 => "Will-o'-the-Wisp", 133 => "Quicksand", 134 => "Sandstorm", 135 => "Snowstorm", 136 => "Wind Blast", 137 => "Magma Surge", _ => $"ability {id}",
+    };
+    private static void Bonus(int actor, int ability)
+    {
+        if (_bonusActor == actor && Environment.TickCount64 - _bonusAt < 3000) return;   // one bonus per cast (area hits)
+        _bonusActor = actor; _bonusAt = Environment.TickCount64;
+        byte* a = Unit(actor);
+        var queue = new List<int>(); string what;
+        int ticks = Math.Max(1, (100 + Math.Max(1, (int)a[USpeed]) - 1) / Math.Max(1, (int)a[USpeed]));
+        switch (ability)
+        {
+            case 128: queue.Add(Potion); what = "Potion"; break;
+            case 126: queue.Add(ProtectSpell); Expect(actor, 3, 0x20, "Protect", ticks); what = $"Protect until its next turn ({ticks} ticks)"; break;
+            case 129: queue.Add(ShellSpell); Expect(actor, 3, 0x10, "Shell", ticks); what = $"Shell until its next turn ({ticks} ticks)"; break;
+            case 130:
+                if ((a[UStatus + 3] & 0x80) != 0) queue.Add(Antidote);
+                if ((a[UStatus + 1] & 0x20) != 0) queue.Add(EyeDrops);
+                if ((a[UStatus + 1] & 0x08) != 0) queue.Add(EchoHerbs);
+                what = queue.Count == 0 ? "cures (nothing to cure)" : $"cures ({queue.Count})"; break;
+            case 131:
+            {
+                int ct = a[UCt], nc = Math.Min(255, ct + 25); a[UCt] = (byte)nc;
+                what = $"+25 CT ({ct} -> {nc})"; break;
+            }
+            case 127: queue.Add(Ether); what = "Ether"; break;
+            case 136: queue.Add(FloatSpell); Expect(actor, 2, 0x40, "Float", 0); what = "Float"; break;
+            case 134: queue.Add(ReflectSpell); Expect(actor, 4, 0x02, "Reflect", -1); what = "Reflect"; break;
+            case 132: queue.Add(RegenSpell); Expect(actor, 3, 0x40, "Regen", -1); what = "Regen"; break;
+            case 133:
+            {
+                bool any = (a[UStatus + 1] & 0xB8) != 0 || (a[UStatus + 2] & 0x82) != 0 || (a[UStatus + 3] & 0x80) != 0 || (a[UStatus + 4] & 0x10) != 0;
+                if (any) queue.Add(Remedy);
+                what = any ? "Remedy" : "Remedy (nothing to cure)"; break;
+            }
+            case 135: queue.Add(ShellSpell); Expect(actor, 3, 0x10, "Shell", -1); what = "Shell"; break;
+            case 137: queue.Add(BerserkSpell); Expect(actor, 2, 0x08, "Berserk", 0); what = "Berserk"; break;
+            default: return;
+        }
+        if (BattleLog.On) BattleLog.Write($"geomancy bonus: {BattleLog.Unit(a)} cast {AbilityName(ability)}: {what}");
+        if (queue.Count == 0) return;
+        if (_attacker >= 0) { if (BattleLog.On) BattleLog.Write("geomancy bonus: another follow-up is pending - bonus dropped"); return; }
+        _attacker = actor; _victims.Clear(); _abilities.Clear();
+        foreach (int id in queue) { _victims.Add(actor); _abilities.Add(id); }
+        _at = Environment.TickCount64; _set = false;
+    }
+    // A status the bonus should leave: checked after the action ran; set directly if it didn't land. Counter: >0 ticks
+    // (until next turn), -1 the table's duration (left as the game set it, or 32 when set directly), 0 untimed.
+    private static void Expect(int actor, int b, int mask, string name, int counter)
+        => _pending.Add(new Pending { Actor = actor, Byte = b, Mask = mask, Name = name, Counter = counter, At = Environment.TickCount64 });
+    private static readonly Dictionary<string, int> TimerIndex = new() { ["Regen"] = 1, ["Protect"] = 2, ["Shell"] = 3, ["Reflect"] = 14 };
+    private static void Settle()
+    {
+        if (_pending.Count == 0 || (_attacker >= 0 && _victims.Count > 0)) return;      // its action hasn't run yet
+        foreach (var p in _pending)
+        {
+            byte* u = Unit(p.Actor);
+            bool landed = (u[UStatus + p.Byte] & p.Mask) != 0;
+            if (!landed) u[UStatus + p.Byte] |= (byte)p.Mask;
+            string t = "";
+            if (TimerIndex.TryGetValue(p.Name, out int ti))
+            {
+                byte* c = u + UTimers + ti;
+                if (p.Counter > 0) { t = $", counter {*c} -> {p.Counter}"; *c = (byte)p.Counter; }
+                else if (!landed) { *c = 32; t = ", counter 32"; }
+                else t = $", counter {*c}";
+            }
+            if (BattleLog.On) BattleLog.Write($"geomancy bonus: {BattleLog.Unit(u)} {p.Name} {(landed ? "landed" : "missed - set directly")}{t}");
+        }
+        _pending.Clear();
+    }
 
     // After the game's hit-reaction checks for a landed hit: note a real Geomancer weapon hit.
     private static void OnDispatch()
@@ -57,7 +155,19 @@ internal static unsafe class GeomancerInnate
         try
         {
             if (*ReactionHooks.AutoPtr != 0) return;             // a preview / forecast, not the real hit
-            if (*ReactionHooks.InReactionPtr != 0 || *ReactionHooks.ActionAbility != 0) return; // plain Attack only, not a counter
+            Settle();
+            int ab = *ReactionHooks.ActionAbility;
+            if (*ReactionHooks.InReactionPtr == 0 && ab is >= 126 and <= 137)
+            {
+                byte* c = *WeaponHooks.AttackerGlobal;
+                if (ReactionHooks.IsUnit(c) && c[3] == GeomancerJob && c[1] != 0xFF)
+                {
+                    long co = c - ReactionHooks.Units;
+                    if (co >= 0 && co % 0x200 == 0 && co / 0x200 <= 20) Bonus((int)(co / 0x200), ab);
+                }
+                return;
+            }
+            if (*ReactionHooks.InReactionPtr != 0 || ab != 0) return; // plain Attack only, not a counter
             // 2.12.1: the attacker comes from the weapon routine's pointer; the 0x7B0770 byte isn't a unit index.
             byte* a = *WeaponHooks.AttackerGlobal, d = *ReactionHooks.DefenderPtr;
             if (!ReactionHooks.IsUnit(a) || !ReactionHooks.IsUnit(d) || d == a || a[3] != GeomancerJob || a[1] == 0xFF) return;
@@ -69,11 +179,11 @@ internal static unsafe class GeomancerInnate
             {
                 // the same swing's other targets (an axe's area): each gets its own cast
                 if (_attacker != actor || _victims.Contains(victim) || Environment.TickCount64 - _at > 2000) return;
-                _victims.Add(victim);
+                _victims.Add(victim); _abilities.Add(0);
                 if (BattleLog.On) BattleLog.Write($"geomancer innate: {BattleLog.Unit(a)} also hit {BattleLog.Unit(d)}; another Geomancy queued");
                 return;
             }
-            _attacker = actor; _victims.Clear(); _victims.Add(victim); _at = Environment.TickCount64; _set = false;
+            _attacker = actor; _victims.Clear(); _abilities.Clear(); _victims.Add(victim); _abilities.Add(0); _at = Environment.TickCount64; _set = false;
             if (BattleLog.On) BattleLog.Write($"geomancer innate: {BattleLog.Unit(a)} hit {BattleLog.Unit(d)} with a weapon; tile Geomancy queued");
         }
         catch (Exception e) { Off(e); }
@@ -82,6 +192,7 @@ internal static unsafe class GeomancerInnate
     // The reaction runner handles one queued reaction per call (lowest unit index first).
     private static int OnRunner(nint outId)
     {
+        if (!_off) { try { Settle(); } catch (Exception e) { Off(e); } }
         if (_attacker < 0 || _off) return _runner!.OriginalFunction(outId);
         ushort* q;
         var held = stackalloc ushort[21];
@@ -99,9 +210,11 @@ internal static unsafe class GeomancerInnate
         catch (Exception e) { Off(e); return _runner!.OriginalFunction(outId); }
         int save = *_target, r;
         *_target = _victim;
+        _overrideNow = _abilities.Count > 0 ? _abilities[0] : 0;
         try { r = _runner!.OriginalFunction(outId); }
         finally
         {
+            _overrideNow = 0;
             *_target = save;
             for (int i = _attacker + 1; i < 21; i++) if (held[i] != 0) *(ushort*)(Unit(i) + Queued) = held[i];
         }
@@ -110,8 +223,10 @@ internal static unsafe class GeomancerInnate
             if (*q == 0)
             {
                 byte* a = Unit(_attacker);
-                if (BattleLog.On) BattleLog.Write($"geomancer innate: {BattleLog.Unit(a)} casts ability {*(ushort*)(a + Action + 2)} (its tile's Geomancy) at {BattleLog.Unit(Unit(_victim))}");
-                _victims.RemoveAt(0);
+                bool bonus = _abilities.Count > 0 && _abilities[0] != 0;
+                if (BattleLog.On) BattleLog.Write(bonus ? $"geomancy bonus: {BattleLog.Unit(a)} uses ability {*(ushort*)(a + Action + 2)} on itself (kind {a[Action + 1]:X2})"
+                    : $"geomancer innate: {BattleLog.Unit(a)} casts ability {*(ushort*)(a + Action + 2)} (its tile's Geomancy) at {BattleLog.Unit(Unit(_victim))}");
+                _victims.RemoveAt(0); if (_abilities.Count > 0) _abilities.RemoveAt(0);
                 // 2.24.1: the next victim's cast is queued on the runner's next call, not here: the game clears the
                 // queued reaction words after this one runs (2.24.0 run: the second cast never came).
                 if (_victims.Count > 0) { _set = false; _at = Environment.TickCount64; }
@@ -126,7 +241,7 @@ internal static unsafe class GeomancerInnate
     {
         if (_set && _attacker >= 0) { ushort* q = (ushort*)(Unit(_attacker) + Queued); if (*q == NatureWrath) *q = 0; }
         if (BattleLog.On && _attacker >= 0) BattleLog.Write("geomancer innate: the queued Geomancy didn't run in 5 s - dropped");
-        _attacker = -1; _set = false; _victims.Clear();
+        _attacker = -1; _set = false; _victims.Clear(); _abilities.Clear();
     }
 
     private static void Off(Exception e)
