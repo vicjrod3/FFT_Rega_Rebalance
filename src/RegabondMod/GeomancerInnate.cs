@@ -112,7 +112,7 @@ internal static unsafe class GeomancerInnate
                 if (any) queue.Add(Remedy);
                 what = any ? "Remedy" : "Remedy (nothing to cure)"; break;
             }
-            case 135: queue.Add(ShellSpell); Expect(actor, 3, 0x10, "Shell", -1); what = "Shell"; break;
+            case 135: queue.Add(Potion); queue.Add(Ether); what = "Potion + Ether (2.27.1: Regabond, HP and MP together on a rarer ground; Chakra scales on PA, now low)"; break;
             case 137: queue.Add(BerserkSpell); Expect(actor, 2, 0x08, "Berserk", 0); what = "Berserk"; break;
             default: return;
         }

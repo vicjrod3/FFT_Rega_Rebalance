@@ -7,7 +7,7 @@ Own save is fine. Generic innates must be On (the Geomancer innate setting).
    - Wind Slash / Torrent: Protect / Shell icon, gone by the Geomancer's next turn.
    - Contortion: cures for Poison/Blind/Silence it has (nothing if healthy).
    - Tremor: its next turn comes sooner (no animation).
-   - Will-o'-the-Wisp Regen, Sandstorm Reflect, Snowstorm Shell, Wind Blast Float, Magma Surge Berserk, Quicksand
+   - Will-o'-the-Wisp Regen, Sandstorm Reflect, Snowstorm Potion + Ether (two actions), Wind Blast Float, Magma Surge Berserk, Quicksand
      Remedy (if it has an ailment).
 2. A Geomancer's weapon hit still casts the tile's Geomancy at the target, with no bonus on itself.
 3. Guild: with more than 1,500 gil, try to hire a recruit you can't afford: the "not enough gil" message + buzzer, gil kept.
