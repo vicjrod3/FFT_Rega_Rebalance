@@ -92,7 +92,10 @@ internal static unsafe class GeomancerInnate
     private static int OnBuild(nint unit, int kind, int id, int flag)
     {
         int o = _overrideNow;
-        if (o != 0 && kind == 0x11 && _attacker >= 0 && unit == (nint)Unit(_attacker))
+        // 2.29.1 (2.29.0 self-test: the follow-up ran as Tremor, not Protect): the unit compare never matched, so the
+        // override is keyed on the window alone (_overrideNow is only set around our own runner call) and logged.
+        if (o != 0 && BattleLog.On) BattleLog.Write($"geomancy bonus: builder unit 0x{unit:X} kind {kind:X} id {id} (caster 0x{(nint)Unit(_attacker):X}) -> {o}");
+        if (o != 0 && kind == 0x11 && _attacker >= 0)
         {
             _overrideNow = 0; id = o;
             // 2.28.4: the bonus aims at the caster itself (the runner had a stand-in target, see OnRunner).
