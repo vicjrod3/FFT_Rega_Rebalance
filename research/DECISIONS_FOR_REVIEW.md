@@ -245,3 +245,9 @@ Each entry: the question, what I chose, why. Everything here can be changed with
 - **Repair labels**: rows are matched by price digits + item name + rank among same-item rows, so a 100% Recovered row next to the shop's own copy is labelled correctly; checked while scrolling.
 - **2.29.4 (decided in the project thread)**: skip Potion/Ether at full HP/MP; Snowstorm applies only the half that isn't full; repairtest off (install: Tests/_off-20261227/repairtest.txt and repair-testrows.txt hold the test switch and its two rows - move back to restore); Speed-based until-next-turn kept for now.
 - **Description wording**: formula-text copies get a coloured "Geomancer bonus:" line; the plain-text option gets the same line uncoloured. Wording is mine - adjust freely.
+
+## 2026-12-27 — 2.29.6/2.29.7 Geomancy bonus Potion/Ether
+- The item follow-up (run as a kind-0x11 ability) still showed "The ability had no effect!" even at half HP, after setting the used-item byte (2.29.6).
+- 2.29.7: after the action, item follow-ups that didn't take effect are applied directly (Potion: +20 + 10% max HP; Ether: +10 + 10% max MP; cures clear the status). Verified in game: HP 141 -> 189.
+- Known gap: the game still shows "no effect" and no floating heal number. A real fix needs the item formula's inputs for non-item actions found; left for review.
+- Unlearned land on a basic attack: verified "hasn't learned its tile's Geomancy (Tanglevine) - no cast".
