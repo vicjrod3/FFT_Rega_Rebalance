@@ -159,7 +159,7 @@ internal static unsafe class UiTextProbe
     // goes with it (30 vs 32). Values are ListValuePct of the row's "Lv." text size, labels ListLabelPct.
     private const string ListLabelScale = "";
     private const string ListScale = "", ListComma = ",";
-    private const int ListLabelRoom = 50, ListGilRoom = 46, ListValuePct = 78, ListLabelPct = 62; // 2.25.4 (Regabond): a space after "gil", both a notch smaller (were 36 / 86% / 70%)
+    private const int ListLabelRoom = 50, ListGilRoom = 44, ListValuePct = 72, ListLabelPct = 56; // 2.25.5: one more notch (78/62); 2.25.4 (Regabond): a space after "gil", both a notch smaller (were 36 / 86% / 70%)
     private const int NodeSizeA = 0x48, NodeSizeB = 0x4C;
     private static int _sizeLogs; private static bool _sizeLogged => _sizeLogs >= 4;
     private static void SetSize(byte* node, byte* src, int pct, string what)
@@ -656,7 +656,7 @@ internal static unsafe class UiTextProbe
     private static delegate* unmanaged<byte*, byte*, byte*, void> _insertAfter;
     private const int NodeParent = 0x18, NodeX = 0x38, NodeY = 0x3C, NodeW = 0x40, NodeH = 0x44, NodeOpacity = 0x6C, NodeDirty = 0x95;
     private const int CardGjpX = 290, HeaderRow = 34;
-    private sealed class Copy { public nint Node, Parent, Original, Measure, Owner, Ui; public bool Header, Panel, Strip, RightBox; public char Kind; public int BaseX, DigitW; public string Shown = ""; public string? Fixed; public int Index; }
+    private sealed class Copy { public nint Node, Parent, Original, Measure, Owner, Ui; public bool Header, Panel, Strip, RightBox; public char Kind; public int BaseX, DigitW, SizeA, SizeB; public string Shown = ""; public string? Fixed; public int Index; }
     private static bool _makingPanel; private static nint _makingOwner;
     private static readonly Dictionary<nint, (nint node, int x)> _cardValueX = new();
     private static readonly List<Copy> _copies = new();
@@ -1008,8 +1008,19 @@ internal static unsafe class UiTextProbe
         // "6743Machinist"): both containers place their pieces themselves, whatever x is written. Only one kind of piece
         // stayed where it was put: the "Title" copy (the "gJP" label). So the number is now a copy of that label piece too,
         // in the same board, set to the JP number's size, right after "gJP".
-        var v = Dup(ui, title, layer, title, vx, *(int*)(title + NodeY), new Copy { Kind = 'V', Original = (nint)num, BaseX = vx, DigitW = EquipDigitW, RightBox = true });
-        if (v != null) { *(int*)(v + NodeW) = *(int*)(num + NodeW); *(int*)(v + NodeH) = *(int*)(num + NodeH); SetSize(v, num, 100, "job box gJP number"); }
+        // 2.25.5 (Regabond, 2.25.4: "gJ209", the number started on the label's "P", and in the label's size): one more
+        // character of room after "gJP", and the JP number's size, held each pass (the board may restyle its pieces).
+        vx += EquipDigitW + 4;
+        int na = *(int*)(num + NodeSizeA), nb = *(int*)(num + NodeSizeB);
+        var vc = new Copy { Kind = 'V', Original = (nint)num, BaseX = vx, DigitW = EquipDigitW, RightBox = true, SizeA = na, SizeB = nb };
+        var v = Dup(ui, title, layer, title, vx, *(int*)(title + NodeY), vc);
+        if (v != null)
+        {
+            *(int*)(v + NodeW) = *(int*)(num + NodeW); *(int*)(v + NodeH) = *(int*)(num + NodeH);
+            BattleLog.Write($"GJP: job box sizes: JP number {na}/{nb}, label {*(int*)(title + NodeSizeA)}/{*(int*)(title + NodeSizeB)}; gJP number set to the JP number's");
+            if (na is >= 8 and <= 96 && nb is >= 8 and <= 64) { *(int*)(v + NodeSizeA) = na; *(int*)(v + NodeSizeB) = nb; v[NodeDirty] = 1; }
+            else vc.SizeA = vc.SizeB = 0;
+        }
         if (v != null) made++;
         return made;
     }
@@ -1432,6 +1443,7 @@ internal static unsafe class UiTextProbe
                 // 2.12.6: a right-aligned number box placed so its digits start at BaseX (Equipment job box)
                 int bx = c.BaseX + text.Length * c.DigitW - *(int*)(n + NodeW);
                 if (*(int*)(n + NodeX) != bx) { *(int*)(n + NodeX) = bx; n[NodeDirty] = 1; }
+                if (c.SizeB != 0 && (*(int*)(n + NodeSizeA) != c.SizeA || *(int*)(n + NodeSizeB) != c.SizeB)) { *(int*)(n + NodeSizeA) = c.SizeA; *(int*)(n + NodeSizeB) = c.SizeB; n[NodeDirty] = 1; }
             }
             if (show && c.Kind == 'V' && c.Measure != 0)
             {

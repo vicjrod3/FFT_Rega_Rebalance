@@ -199,3 +199,12 @@ Each entry: the question, what I chose, why. Everything here can be changed with
   number, in the same board.
 - Grid: "gil" gets 10 px more room; values 78% and labels 62% of the row text (were 86% / 70%).
 - Frame cost: the pointer-check cache survives selection changes; reset only on a new screen or every 60 passes.
+
+## 19. 2.25.4 run follow-ups (2.25.5, 2026-12-27; research/test_run_2_25_4.md)
+- Portrait experiment: a returning unique's Guild menu unit gets +0x73 = 0x80 (Mustadio's working value; his char id
+  at +0x72 then gives his own face). If Rapha/Agrias still show wrong faces, the next try is reading what a roster
+  unit of theirs has there; Regabond's fallback is dropping returning uniques.
+- Refusal: the message is now shown from the Guild menu's own step routine (0x2EDCC0), replaying its Recruit gate
+  exactly: 0x2D541C(0xB811, -1), menu step 3, buzzer 0x1D80A8(sound, 0xA, 5).
+- Job box: the gJP number starts one character further right and is held at the JP number's size.
+- Grid: values 72%, labels 56%.

@@ -338,7 +338,7 @@ internal sealed unsafe class GuildHooks
                                 // (Recruit/Rename). Vanilla's own "not enough gil" lives there: the Recruit command's
                                 // entry gate shows 0xB811 through 0x2D541C(msg, -1). The refusal now goes to that menu
                                 // and, once GuildFrame has run, asks for that same message the same way.
-                                _setState(ListState); _pendingNoGil = true;
+                                _setState(ListState); _pendingNoGil = true; _pendingAt = Environment.TickCount64;
                                 st = *_menuState; _substState = st; _substAt = Environment.TickCount64;
                                 how = $"state 0x{HireState:X} -> 0x{st & 0xFFFF:X} (the Guild menu) through the game's state change; vanilla's entry-gate message 0xB811 via 0x2D541C(msg, -1) after the frame";
                             }
@@ -366,14 +366,37 @@ internal sealed unsafe class GuildHooks
         }
         catch { }
         nint ret = _frameHook!.OriginalFunction(a, b, c, d);
-        if (_pendingNoGil)
+        if (_pendingNoGil && _menuStepHook == null)
         {
             _pendingNoGil = false;
             try { _message!(NoGilMessage, -1); if (BattleLog.On) BattleLog.Write($"guild afford: 0x2D541C(0xB811, -1) after the frame, state 0x{*_menuState & 0xFFFF:X}"); } catch { }
         }
         return ret;
     }
-    private bool _pendingNoGil;
+    private bool _pendingNoGil; private long _pendingAt;
+    private const string GuildMenuSig = "48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 4C 89 60 20 41 56 48 83 EC 20 48 63 41 04 4C 8D 25 ?? ?? ?? ??";
+    [Function(CallingConventions.Microsoft)] public delegate nint SoundFn(nint obj, int a, int b);
+    private SoundFn? _sound; private nint* _soundObj;
+    private IHook<PassFn>? _menuStepHook; private PassFn? _menuStepFn;
+    private nint OnGuildMenuStep(nint menu, nint b, nint c, nint d)
+    {
+        if (_pendingNoGil)
+        {
+            _pendingNoGil = false;
+            try
+            {
+                if (Environment.TickCount64 - _pendingAt < 5000 && menu != 0)
+                {
+                    _message!(NoGilMessage, -1);
+                    *(int*)(menu + 0xC) = 3;
+                    if (_sound != null && _soundObj != null && *_soundObj != 0) _sound(*_soundObj, 0xA, 5);
+                    if (BattleLog.On) BattleLog.Write($"guild afford: Guild menu step: vanilla gate message 0xB811, step 3, buzzer (menu 0x{menu:X})");
+                }
+            }
+            catch (Exception e) { if (BattleLog.On) BattleLog.Write($"guild afford: gate message failed ({e.Message})"); }
+        }
+        return _menuStepHook!.OriginalFunction(menu, b, c, d);
+    }
 
     private const string BuildSig = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 54 41 55 41 56 41 57 48 83 EC 20 E8 ?? ?? ?? ?? 33 DB 44 8B F8 85 C0 0F 88 ?? ?? ?? ?? E8 ?? ?? ?? ?? 8B EB 4C 8D 2D ?? ?? ?? ?? 44 8B F3 48 8D 3D ?? ?? ?? ?? 44 8B E3 83 FD 08";
     private const string MenuUnitSig = "48 89 5C 24 18 55 56 57 41 56 41 57 48 81 EC 30 02 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 20 02 00 00 44 8A 41 01 48 8B E9 4C 63 F2 48 8B D1 48 8D 4C 24 20 C7 05 ?? ?? ?? ?? 01 00 00 00";
@@ -411,6 +434,25 @@ internal sealed unsafe class GuildHooks
     {
         _menuHook!.OriginalFunction(record, index);
         UiTextProbe.MenuUnitCalls++;
+        // 2.25.5 portrait experiment (Regabond: fix it or drop returning uniques). The logged menu units of the three
+        // returning uniques differ at +0x73, the byte the game's face routines switch on (0x80: male generic formula,
+        // 0x81: female, others: by job): Mustadio 0x80 (portrait right), Rapha 0x81 (young Ramza = the female formula with
+        // her job), Agrias 0x98 (Dycedarg = the by-job path). +0x72 holds the unique's char id in all three, and Mustadio
+        // shows his own face with 0x80. So a returning unique's menu unit gets 0x80 there; logged before/after.
+        try
+        {
+            byte ch = ((byte*)record)[0];
+            if (ch < 0x4A && index is >= 0 and < Candidates && _menuUnits != null)
+            {
+                byte* mu = (byte*)_menuUnits[index];
+                if (mu != null && mu[0x72] == ch && mu[0x73] != 0x80)
+                {
+                    byte was = mu[0x73]; mu[0x73] = 0x80;
+                    if (BattleLog.On) BattleLog.Write($"guild portrait: candidate {index} (char 0x{ch:X2}) menu unit +0x73 0x{was:X2} -> 0x80");
+                }
+            }
+        }
+        catch { }
         // 2.9.22: SyncGate stays idle until the Guild list has been built once; at boot the fee routine's tables are not
         // loaded yet and calling it crashed the game on launch (access violation inside SyncGate).
         _guildOpened = true;
@@ -483,6 +525,21 @@ internal sealed unsafe class GuildHooks
                     }
                 }
                 if (_textHook == null) log("Guild can't-afford: recruit message box not found (refusal shows no text).", true);
+            }
+            if (gf != 0 && _message != null)
+            {
+                // 2.25.5: the Guild menu's step routine (0x2EDCC0, rcx = its menu object), whose Recruit entry gate is
+                // vanilla's own "not enough gil": 0x2D541C(0xB811, -1), menu step [obj+0xC] = 3 (the message step), and
+                // the buzzer 0x1D80A8(sound object, 0xA, 5). The refusal replays exactly that on the menu's next step.
+                nint gm = exe.Find(GuildMenuSig);
+                if (gm != 0 && exe.ByteAt(gm + 0x221) == 0x48 && exe.ByteAt(gm + 0x222) == 0x8B && exe.ByteAt(gm + 0x223) == 0x0D && exe.ByteAt(gm + 0x22C) == 0xE8)
+                {
+                    _soundObj = (nint*)(gm + 0x228 + exe.Int32At(gm + 0x224));
+                    _sound = hooks.CreateWrapper<SoundFn>((long)(gm + 0x231 + exe.Int32At(gm + 0x22D)), out _);
+                    _menuStepHook = hooks.CreateHook<PassFn>(_menuStepFn = OnGuildMenuStep, (long)gm).Activate();
+                    log($"Guild can't-afford: vanilla's gate message replayed on the Guild menu (step at 0x{gm - exeBase:X}).", false);
+                }
+                else log("Guild can't-afford: Guild menu step not found (refusal shows no message).", true);
             }
             if (gf != 0) { _frameHook = hooks.CreateHook<PassFn>(_frameFn = OnGuildFrame, (long)gf).Activate(); log($"Guild can't-afford check on (TEST; GuildFrame at 0x{gf - exeBase:X}).", false); }
             else if (AffordCheck) log("Guild can't-afford check: GuildFrame not found.", true);
