@@ -47,7 +47,7 @@ internal static unsafe class ShopRepair
     private static CategoryFn? _category;
     private static ushort* _list; private static nint* _root;
     private static string? _file;
-    private static bool _off;
+    private static bool _off; private static bool _dumped;
     private static Action<string, bool> _log = (_, _) => { };
     // Rows of the widget that are repair rows: row index -> (item, percent).
     private static readonly Dictionary<int, (int id, int pct)> _rows = new();
@@ -169,6 +169,9 @@ internal static unsafe class ShopRepair
                         row[0x21] = 1;
                         _rows[index] = (id, pct);
                         if (BattleLog.On) BattleLog.Write($"repair: row {index}: item 0x{id:X} priced {price} ({pct}% of {full})");
+                        // 2.28.3 (Regabond: tell repair rows apart by name, e.g. "(Repair)"): the row carries no text (the list
+                        // draws the name from the id), so the shop screen's text nodes are dumped once to find the name's node.
+                        if (!_dumped) { _dumped = true; UiTextProbe.RequestDump("shop Buy list with a repair row"); }
                     }
                     else _rows.Remove(index);
                 }
