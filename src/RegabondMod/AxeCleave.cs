@@ -104,7 +104,18 @@ internal sealed unsafe class AxeCleave
             if (k != unit && (o[UTeam] & 0x30) != team) { hit++; continue; }
             *mark &= 0x7F; cleared++;
         }
-        if (BattleLog.On) BattleLog.Write($"axe cleave ({where}): {BattleLog.Unit(u)} attacks 3 tiles, {hit} foe(s) in the area, {cleared} ally tile(s) left out");
+        // 2.25.3 (2.25.2 run: two swings at an adjacent Red Panther two and three height levels below logged "0 foe(s)"
+        // and did no damage): Tri-Attack's area has a height limit, so a target on a different level got no mark and the
+        // swing hit nothing. The chosen target's tile (record +0xC x, +0xE level, +0x10 y) is always marked now, as a
+        // plain Attack's one tile would be; the side tiles keep Tri-Attack's limit.
+        int tx = *(short*)(rec + 0xC), tl = *(short*)(rec + 0xE), ty = *(short*)(rec + 0x10);
+        bool forced = false;
+        if (tx >= 0 && ty >= 0 && tx < *_width && tl is 0 or 1)
+        {
+            byte* tm = _tiles + (tx + ty * *_width + (tl << 8)) * 8 + 5;
+            if ((*tm & 0x80) == 0) { *tm |= 0x80; forced = true; }
+        }
+        if (BattleLog.On) BattleLog.Write($"axe cleave ({where}): {BattleLog.Unit(u)} attacks 3 tiles, {hit} foe(s) in the area, {cleared} ally tile(s) left out{(forced ? $"; target tile ({tx},{ty},{tl}) marked (out of the area's height reach)" : "")}");
         return r;
     }
 

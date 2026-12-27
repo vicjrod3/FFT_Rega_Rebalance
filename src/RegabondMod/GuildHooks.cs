@@ -277,6 +277,12 @@ internal sealed unsafe class GuildHooks
     // hire's own box is 0x2C4880(0x14) then (0xF821, -1). The refusal now goes back to the recruit page (0x15, still
     // built under the confirm box) and opens the box as the hire does, (0xF821, -1); Continue stays on the page.
     private const int PageState = 0x15;
+    // 2.25.3 (2.25.2 run: going to 0x15 left the recruit page without its middle panel and still no box): 0x15's screen
+    // isn't rebuilt when it's entered from the hire state. The game's own way out of the hire state is 0x14 (the
+    // Guild's in-between state: entered on the way into the grid and out of it, log 0xFFFF -> 0x14 -> 0x2B) with the
+    // "Alliance forged" box (0xF821, -1) over it, which the text hook turns into "not enough gil". The refusal now does
+    // exactly that, so the screen and box come back as after a real hire, minus the hire.
+    private const int ListState = 0x14;
     [Function(CallingConventions.Microsoft)] public delegate void StateFn(int state);
     private StateFn? _setState;
     private int _substState = -1; private long _substAt;
@@ -328,9 +334,9 @@ internal sealed unsafe class GuildHooks
                             string how;
                             if (_setState != null && _show != null && _subst)
                             {
-                                _setState(PageState); _show(ForgedMessage, -1);
+                                _setState(ListState); _show(ForgedMessage, -1);
                                 st = *_menuState; _substState = st; _substAt = Environment.TickCount64;
-                                how = $"state 0x{HireState:X} -> 0x{st & 0xFFFF:X} through the game's state change, recruit box (back on the recruit page, box as the game's own hire box: id, -1) with the 0xB811 text";
+                                how = $"state 0x{HireState:X} -> 0x{st & 0xFFFF:X} through the game's state change, recruit box (back the way the game leaves a hire: state 0x14 and its box (id, -1)) with the 0xB811 text";
                             }
                             else
                             {

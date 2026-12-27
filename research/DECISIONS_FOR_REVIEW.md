@@ -175,3 +175,18 @@ Each entry: the question, what I chose, why. Everything here can be changed with
   the fee routine). Now that work is done once per pass, and the pass (and the fee-text pass) is skipped while the
   selection, menu state, pool and copies are unchanged, with a full pass at least every 12 frames so fades still
   follow. Cost: a value can lag a changed screen by up to ~0.2 s. The next run's "ui timing" lines measure it.
+
+## 17. 2.25.2 run follow-ups (2.25.3, 2026-12-27; results in research/test_run_2_25_2.md)
+- Axe: the chosen target's tile is always marked now. Tri-Attack's area has a height limit, so a target on another
+  level got no mark and the swing hit nothing (log "0 foe(s)"). The side tiles keep that limit (my pick: like the
+  Hydras' Tri-Attack); the log says when the target tile had to be added.
+- Refusal: goes the way the game leaves a real hire, state 0x14 plus the "Alliance forged" box (id, -1), with the text
+  swapped to "not enough gil". Open question for the next run: whether 0x14 rebuilds the candidate list (a reroll).
+- Job box JP: the number copy leaves through the recorded chain of TextBoard reference nodes and goes in ButtonJob's
+  layer, at the same screen place.
+- Fee text: written only while the Guild's recruit screens are up (state word 0x10-0x3F) and forgotten otherwise
+  (the "020,400" in the equip list).
+- Frame cost: the pointer-check cache is kept between refresh passes (reset on a screen or selection change and every
+  60 passes); the help-line check no longer wipes it each frame. The timing line now counts VirtualQuery calls, to
+  confirm that was the 16 ms.
+- Tests\hpcap.txt (the 2.18 HP test) moved to Tests\_off-20261227 (coordinator: it's our switch).

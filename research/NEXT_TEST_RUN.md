@@ -1,14 +1,13 @@
-# Next test run: one launch (2.25.2, 2026-12-27)
+# Next test run: one launch (2.25.3, 2026-12-27)
 
-Switches: guildafford, uniquetest (+ Logs\enable.txt). Save: geo-1223, restored after.
+Switches: guildafford, uniquetest (+ Logs\enable.txt). Save: geo-1223, restored after. Agrias has Giant's Axe on
+that save only if equipped again (the save is restored each time): Equip > weapon > Giant's Axe.
 
-1. Load the top autosave (Ch3). Save it to a manual slot first, so later reloads have a fixed point.
-2. Warriors' Guild > Recruit: open the returning unique's recruit page. Screenshot the job bar: "JP 200 |gJP 5,373"
-   with the gJP number after its label, nothing drawn over JP.
-3. Units > Status on any party unit: same job bar check ("JP 371 |gJP 173").
-4. Spend below the unique's fee, try to recruit: a "not enough gil" box over the recruit page; Continue stays on the
-   page; no gil taken.
-5. Reload the manual save; equip an axe (from the inventory via Equip) on the Geomancer; random battle, one swing at two
-   adjacent foes: Nature's Wrath on each.
-6. Close the game. The log's "guild face probe" lines (portrait research) are read afterwards.
-7. Afterwards I check the log's "ui timing" lines on the recruit and Status pages (target: well under 1 ms a frame).
+1. Gariland Guild > Recruit, open a unique's page: job box reads "JP 200 |gJP 7,192", nothing drawn over JP. Note
+   the portrait (male unique vs female unique).
+2. Spend gil below that unique's fee (Orichalcum Dirks), recruit: "not enough gil" box over the grid; no gil taken.
+   Note whether the candidate list changed.
+3. Units > Agrias > Equip: Giant's Axe; Equipped/Held column shows plain "0 / 2" style counts.
+4. Mandalia random battle, Agrias alone: attack an adjacent foe on a different height; it takes damage (log
+   "target tile ... marked").
+5. Close; I read the "ui timing" lines (target: no 16 ms frames on the recruit/Status pages; "page checks" near 0).

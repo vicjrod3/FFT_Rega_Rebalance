@@ -247,13 +247,19 @@ internal static unsafe class UiTextProbe
     private static readonly Dictionary<nint, (string game, string written)> _feeText = new();
     private static void GuildLines()
     {
+        // 2.25.3 (2.25.2 run: Slasher's Equipped/Held column in the equip list read "020,400"): the fee pieces were kept
+        // and rewritten after the Guild closed, and the game reuses text pieces for other screens. They are only written
+        // while the Guild's recruit screens are up (its state word 0x10-0x3F) and are forgotten when it isn't.
+        int gs = MenuState == null ? 0x20 : MenuState() & 0xFFFF;
+        if (gs is < 0x10 or >= 0x40) { if (_feeAll.Count > 0) { _feeAll.Clear(); _feeText.Clear(); } return; }
         var fee = GuildFee?.Invoke();
         if (fee == null) return;
         // 2.25.2: skipped while the fee, the selection and the screen are unchanged (full pass at least every 12 frames)
         long gp = HashCode.Combine(fee.Value.scaled, SelectedIndex?.Invoke() ?? -1, MenuState?.Invoke() ?? -1, _feeAll.Count);
         if (gp == _glPrint && ++_glSkip < 12) return;
+        bool gchanged = gp != _glPrint;
         _glPrint = gp; _glSkip = 0;
-        _pages.Clear();
+        if (gchanged || ++_glPasses >= 60) { _pages.Clear(); _glPasses = 0; }
         foreach (nint a in _feeAll.ToArray())
         {
             byte* n = (byte*)a;
@@ -464,6 +470,7 @@ internal static unsafe class UiTextProbe
     private static int _profLines;
     private static long _secTick, _secLocate, _secGuild, _secValues, _secHud;
     public static int MenuUnitCalls, FeeCalls, FeeShownCalls, GateWrites;
+    private static long _vqCalls; // 2.25.3: pointer checks that went to VirtualQuery (timing line)
 
     private static void OnFrame(nint manager, nint pad)
     {
@@ -540,10 +547,10 @@ internal static unsafe class UiTextProbe
             BattleLog.Write($"ui timing: {_profFrames} frames ({(now - _profSince) * f / _profFrames:F1} ms avg, longest gap {_profGapMax * f:F0} ms), " +
                 $"UI work on {_profActive}; mod time per frame avg {_profWork * f / _profFrames:F3} ms, max {_profWorkMax * f:F1} ms; " +
                 $"max by part: tick {_secTick * f:F1}, locate {_secLocate * f:F1}, guild {_secGuild * f:F1}, values {_secValues * f:F1}, hud {_secHud * f:F1} ms; " +
-                $"gate {(GateOff ? "OFF" : "on")} (changes seen: input {_trigInput}, mouse {_trigMouse}, menu {_trigMenu}){(_guildMode ? $"; guild hooks: menu unit {MenuUnitCalls}, fee {FeeCalls}, shown fee {FeeShownCalls}, fee value writes {GateWrites}" : "")}");
+                $"page checks {_vqCalls}; gate {(GateOff ? "OFF" : "on")} (changes seen: input {_trigInput}, mouse {_trigMouse}, menu {_trigMenu}){(_guildMode ? $"; guild hooks: menu unit {MenuUnitCalls}, fee {FeeCalls}, shown fee {FeeShownCalls}, fee value writes {GateWrites}" : "")}");
         }
         _profSince = now; _profFrames = _profActive = _profWork = _profWorkMax = _profGapMax = 0;
-        _secTick = _secLocate = _secGuild = _secValues = _secHud = 0;
+        _secTick = _secLocate = _secGuild = _secValues = _secHud = 0; _vqCalls = 0;
         MenuUnitCalls = FeeCalls = FeeShownCalls = GateWrites = 0; _trigInput = _trigMouse = _trigMenu = 0;
     }
 
@@ -997,14 +1004,26 @@ internal static unsafe class UiTextProbe
         // The TextBoard lays out its own "Num" piece, so the copy now goes into the first ancestor that isn't a
         // TextBoard, at the same place on screen (x/y plus the boards' offsets). The label and bar copies drew where
         // placed and stay in the board.
+        // 2.25.3: the 2.25.2 run showed the number's layer is the TextBoardJp component's root, which has no parent
+        // pointer (the climb stopped at once). The way out is the walk's recorded chain (component, reference node,
+        // component, ...): leave through every reference node named TextBoard* and put the copy beside the last one, in
+        // the layer that holds it (ButtonJob's), with the offsets of everything passed on the way.
         byte* vParent = layer, vAfter = num; int ox = 0, oy = 0;
-        for (int d = 0; d < 4; d++)
+        if (_ancestors.TryGetValue((nint)num, out var vchain))
         {
-            byte* up = *(byte**)(vParent + NodeParent);
-            if (up == null || !Readable((nint)up, LayerFirst + 8) || !Str(*(byte**)(vParent + NodeName)).StartsWith("TextBoard", StringComparison.Ordinal)) break;
-            ox += *(int*)(vParent + NodeX); oy += *(int*)(vParent + NodeY);
-            vAfter = vParent; vParent = up;
+            int px = 0, py = 0;
+            foreach (nint e in vchain)
+            {
+                if (e < 0) { byte* root = (byte*)(-e) + WidgetRoot; px += *(int*)(root + NodeX); py += *(int*)(root + NodeY); continue; }
+                byte* rn = (byte*)e;
+                if (!Readable(e, 0x140) || !Str(*(byte**)(rn + NodeName)).StartsWith("TextBoard", StringComparison.Ordinal)) break;
+                byte* up = *(byte**)(rn + NodeParent);
+                if (up == null || !Readable((nint)up, LayerFirst + 8)) break;
+                px += *(int*)(rn + NodeX); py += *(int*)(rn + NodeY);
+                vParent = up; vAfter = rn; ox = px; oy = py;
+            }
         }
+        else BattleLog.Write("GJP: equipment job box number has no recorded chain; it stays in its board");
         if (vParent != layer) BattleLog.Write($"GJP: equipment job box number goes in {Str(*(byte**)(vParent + NodeName))} (offset {ox},{oy})");
         var v = Dup(ui, num, vParent, vAfter, vx + ox, *(int*)(num + NodeY) + oy, new Copy { Kind = 'V', Original = (nint)num, BaseX = vx + ox, DigitW = EquipDigitW, RightBox = true });
         if (v != null) made++;
@@ -1257,7 +1276,7 @@ internal static unsafe class UiTextProbe
             if (type == TextNode)
             {
                 count++; texts.Add(((nint)n, here, ui));
-                if (here.EndsWith("/GroupJp/TitleJp") || here.EndsWith("/Group04/TextLvUp") || (here.Contains("/Group04/NumLvUp=") && here.EndsWith("/TextNum")) || here.EndsWith("/TextJobJp"))
+                if (here.EndsWith(EquipJpNum) || here.EndsWith("/GroupJp/TitleJp") || here.EndsWith("/Group04/TextLvUp") || (here.Contains("/Group04/NumLvUp=") && here.EndsWith("/TextNum")) || here.EndsWith("/TextJobJp"))
                 {
                     // The same piece is reached through each component listed as a widget of its own; keep the
                     // fullest chain (2.9.2's shortest one missed the hidden card's outer reference: "card open" stuck).
@@ -1286,7 +1305,7 @@ internal static unsafe class UiTextProbe
     // passes only as long as one pass, each parent's child list, owner visibility and
     // fee/gJP are worked out once per pass, and the pass is skipped while nothing it reads has changed (with a full pass
     // at least every 12 frames, so fades still follow).
-    private static long _vlPrint, _glPrint; private static int _vlSkip, _glSkip;
+    private static long _vlPrint, _glPrint; private static int _vlSkip, _glSkip, _vlPasses, _glPasses;
     private static readonly Dictionary<nint, HashSet<nint>> _vlKids = new();
     private static readonly Dictionary<nint, bool> _vlShown = new();
     private static readonly Dictionary<int, int> _vlFee = new(), _vlGjp = new();
@@ -1319,7 +1338,12 @@ internal static unsafe class UiTextProbe
         int pool = SelectedPool?.Invoke() ?? -1;
         long vprint = HashCode.Combine(pool, SelectedIndex?.Invoke() ?? -1, MenuState?.Invoke() ?? -1, _guildMode, _copies.Count, _helpNode != null ? (nint)_helpNode : 0);
         if (vprint == _vlPrint && ++_vlSkip < 12) return;
-        _vlPrint = vprint; _vlSkip = 0; _pages.Clear(); // one pointer-check cache reset per full pass
+        // 2.25.3 (2.25.2 run: a full pass still cost ~16 ms, every 12th frame): the pointer-check cache is now reset only
+        // when the screen or selection changes (or every 60 full passes), not on every refresh pass; a refresh with a
+        // warm cache makes no VirtualQuery calls. The timing line counts the calls that were made.
+        bool changed = vprint != _vlPrint;
+        _vlPrint = vprint; _vlSkip = 0;
+        if (changed || ++_vlPasses >= 60) { _pages.Clear(); _vlPasses = 0; }
         _vlKids.Clear(); _vlShown.Clear(); _vlFee.Clear(); _vlGjp.Clear();
         bool cardUp = _cardTitles.Any(CardShowing);
         bool gridNow = OnJobGrid();
@@ -1476,8 +1500,10 @@ internal static unsafe class UiTextProbe
 
     private static void PoolLine()
     {
-        _pages.Clear();
         byte* n = _helpNode;
+        // 2.25.3: only this node's pages are checked afresh (it ran a full cache reset every active frame, so the values
+        // pass after it always started cold)
+        if (n != null) { _pages.Remove((long)n >> 12); _pages.Remove(((long)n + 0x13F) >> 12); }
         if (!Readable((nint)n, 0x140) || *(int*)(n + NodeType) != TextNode) { _helpNode = null; return; }
         string now = TextOf(n);
         string? help = null;
@@ -1692,6 +1718,7 @@ internal static unsafe class UiTextProbe
         {
             if (!_pages.TryGetValue(page, out bool ok))
             {
+                _vqCalls++;
                 ok = VirtualQuery((nint)(page << 12), out var m, Marshal.SizeOf<Mbi>()) != 0
                      && m.State == 0x1000 && (m.Protect & 0xEE) != 0 && (m.Protect & 0x100) == 0;
                 _pages[page] = ok;
