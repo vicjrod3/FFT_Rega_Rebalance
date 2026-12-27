@@ -448,3 +448,5 @@ Counts are in research/free_slots.md:
 - Multiple Abilities (masklovesmirror): inspiration for letting more than one reaction or movement ability work (our own hooks, none of its code).
 
 - **FFT Multiplayer** (FFT Multiplayer contributors, MIT-0): the UI node layout, UI registry signature and text-setter approach used for menu text (UiTextProbe.cs, research/menu_text.md). Credit it in README and here if a published build uses this approach.
+
+- **2.25.6 returning uniques off** (Regabond): the Guild preview draws any unique with young Ramza's face (it builds faces from job/sex/variant, not the character) and that code was not found, so fallen uniques no longer return as recruits. The code is dormant (Tests\uniquetest.txt still offers one); generic recruit scaling and fees stay.

@@ -66,6 +66,10 @@ internal static unsafe class UniqueReturn
     {
         ReturningIndex = ReturningId = -1;
         _roster = roster; _rosterCount = rosterCount; _rosterSize = rosterSize; _pendingName = null;
+        // 2.25.6: returning uniques are off (Regabond: the Guild preview shows young Ramza's face for any unique, and that
+        // path wasn't found; "if we can't nail that down, we'll need to abandon bringing specials back"). The code stays
+        // dormant: Tests\uniquetest.txt still offers one for testing; Fallen/ records are still kept.
+        if (!TestMode) return null;
         if (TestMode)
         {
             var mine = new List<(int, byte[])>();
