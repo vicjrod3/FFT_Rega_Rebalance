@@ -366,6 +366,7 @@ internal sealed unsafe class GuildHooks
         }
         catch { }
         nint ret = _frameHook!.OriginalFunction(a, b, c, d);
+        if (_pendingNoGil && _menuStepHook != null) { _pendingNoGil = false; if (!ReplayGate()) { try { _message!(NoGilMessage, -1); } catch { } } }
         if (_pendingNoGil && _menuStepHook == null)
         {
             _pendingNoGil = false;
@@ -378,24 +379,35 @@ internal sealed unsafe class GuildHooks
     [Function(CallingConventions.Microsoft)] public delegate nint SoundFn(nint obj, int a, int b);
     private SoundFn? _sound; private nint* _soundObj;
     private IHook<PassFn>? _menuStepHook; private PassFn? _menuStepFn;
+    private nint _guildMenu; private int _stepLogs;
     private nint OnGuildMenuStep(nint menu, nint b, nint c, nint d)
     {
-        if (_pendingNoGil)
+        // 2.25.6: the menu object is kept from the Recruit command (the step that leads to the grid), so a refusal can
+        // replay vanilla's gate at once; every call is logged (up to 80) to compare with vanilla's own refusal.
+        int cmd = 0, step = 0, st = _menuState != null ? *_menuState & 0xFFFF : -1;
+        try { if (menu != 0) { _guildMenu = menu; cmd = *(int*)(menu + 4); step = *(int*)(menu + 0xC); } } catch { }
+        nint r = _menuStepHook!.OriginalFunction(menu, b, c, d);
+        if (BattleLog.On && _stepLogs < 80)
         {
-            _pendingNoGil = false;
-            try
-            {
-                if (Environment.TickCount64 - _pendingAt < 5000 && menu != 0)
-                {
-                    _message!(NoGilMessage, -1);
-                    *(int*)(menu + 0xC) = 3;
-                    if (_sound != null && _soundObj != null && *_soundObj != 0) _sound(*_soundObj, 0xA, 5);
-                    if (BattleLog.On) BattleLog.Write($"guild afford: Guild menu step: vanilla gate message 0xB811, step 3, buzzer (menu 0x{menu:X})");
-                }
-            }
-            catch (Exception e) { if (BattleLog.On) BattleLog.Write($"guild afford: gate message failed ({e.Message})"); }
+            _stepLogs++;
+            int step2 = 0, st2 = _menuState != null ? *_menuState & 0xFFFF : -1; try { if (menu != 0) step2 = *(int*)(menu + 0xC); } catch { }
+            BattleLog.Write($"guild menu step: menu 0x{menu:X} command {cmd} step {step} -> {step2}, state 0x{st:X} -> 0x{st2:X}");
         }
-        return _menuStepHook!.OriginalFunction(menu, b, c, d);
+        return r;
+    }
+    private bool ReplayGate()
+    {
+        nint menu = _guildMenu;
+        if (menu == 0 || _message == null) return false;
+        try
+        {
+            _message(NoGilMessage, -1);
+            *(int*)(menu + 0xC) = 3;
+            if (_sound != null && _soundObj != null && *_soundObj != 0) _sound(*_soundObj, 0xA, 5);
+            if (BattleLog.On) BattleLog.Write($"guild afford: vanilla gate replayed: message 0xB811, menu 0x{menu:X} step 3, buzzer");
+            return true;
+        }
+        catch (Exception ex) { if (BattleLog.On) BattleLog.Write($"guild afford: gate replay failed ({ex.Message})"); return false; }
     }
 
     private const string BuildSig = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 54 41 55 41 56 41 57 48 83 EC 20 E8 ?? ?? ?? ?? 33 DB 44 8B F8 85 C0 0F 88 ?? ?? ?? ?? E8 ?? ?? ?? ?? 8B EB 4C 8D 2D ?? ?? ?? ?? 44 8B F3 48 8D 3D ?? ?? ?? ?? 44 8B E3 83 FD 08";
@@ -434,25 +446,6 @@ internal sealed unsafe class GuildHooks
     {
         _menuHook!.OriginalFunction(record, index);
         UiTextProbe.MenuUnitCalls++;
-        // 2.25.5 portrait experiment (Regabond: fix it or drop returning uniques). The logged menu units of the three
-        // returning uniques differ at +0x73, the byte the game's face routines switch on (0x80: male generic formula,
-        // 0x81: female, others: by job): Mustadio 0x80 (portrait right), Rapha 0x81 (young Ramza = the female formula with
-        // her job), Agrias 0x98 (Dycedarg = the by-job path). +0x72 holds the unique's char id in all three, and Mustadio
-        // shows his own face with 0x80. So a returning unique's menu unit gets 0x80 there; logged before/after.
-        try
-        {
-            byte ch = ((byte*)record)[0];
-            if (ch < 0x4A && index is >= 0 and < Candidates && _menuUnits != null)
-            {
-                byte* mu = (byte*)_menuUnits[index];
-                if (mu != null && mu[0x72] == ch && mu[0x73] != 0x80)
-                {
-                    byte was = mu[0x73]; mu[0x73] = 0x80;
-                    if (BattleLog.On) BattleLog.Write($"guild portrait: candidate {index} (char 0x{ch:X2}) menu unit +0x73 0x{was:X2} -> 0x80");
-                }
-            }
-        }
-        catch { }
         // 2.9.22: SyncGate stays idle until the Guild list has been built once; at boot the fee routine's tables are not
         // loaded yet and calling it crashed the game on launch (access violation inside SyncGate).
         _guildOpened = true;

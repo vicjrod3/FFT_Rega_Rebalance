@@ -159,8 +159,10 @@ internal static unsafe class UiTextProbe
     // goes with it (30 vs 32). Values are ListValuePct of the row's "Lv." text size, labels ListLabelPct.
     private const string ListLabelScale = "";
     private const string ListScale = "", ListComma = ",";
-    private const int ListLabelRoom = 50, ListGilRoom = 44, ListValuePct = 72, ListLabelPct = 56; // 2.25.5: one more notch (78/62); 2.25.4 (Regabond): a space after "gil", both a notch smaller (were 36 / 86% / 70%)
+    private const int ListLabelRoom = 50, ListGilRoom = 44, ListValuePct = 72, ListLabelPct = 50; // 2.25.6: labels one more notch (56); 2.25.5: one more notch (78/62); 2.25.4 (Regabond): a space after "gil", both a notch smaller (were 36 / 86% / 70%)
     private const int NodeSizeA = 0x48, NodeSizeB = 0x4C;
+    private static bool _jobBoxDumped;
+    private static string Hex(byte* p, int n) { var sb = new System.Text.StringBuilder(); for (int o = 0; o < n; o++) { if (o % 16 == 0) sb.Append($"|{o:X2}:"); sb.Append($"{p[o]:X2} "); } return sb.ToString(); }
     private static int _sizeLogs; private static bool _sizeLogged => _sizeLogs >= 4;
     private static void SetSize(byte* node, byte* src, int pct, string what)
     {
@@ -656,7 +658,7 @@ internal static unsafe class UiTextProbe
     private static delegate* unmanaged<byte*, byte*, byte*, void> _insertAfter;
     private const int NodeParent = 0x18, NodeX = 0x38, NodeY = 0x3C, NodeW = 0x40, NodeH = 0x44, NodeOpacity = 0x6C, NodeDirty = 0x95;
     private const int CardGjpX = 290, HeaderRow = 34;
-    private sealed class Copy { public nint Node, Parent, Original, Measure, Owner, Ui; public bool Header, Panel, Strip, RightBox; public char Kind; public int BaseX, DigitW, SizeA, SizeB; public string Shown = ""; public string? Fixed; public int Index; }
+    private sealed class Copy { public nint Node, Parent, Original, Measure, Owner, Ui; public bool Header, Panel, Strip, RightBox; public char Kind; public int BaseX, DigitW, SizeA, SizeB; public int[]? Style; public string Shown = ""; public string? Fixed; public int Index; }
     private static bool _makingPanel; private static nint _makingOwner;
     private static readonly Dictionary<nint, (nint node, int x)> _cardValueX = new();
     private static readonly List<Copy> _copies = new();
@@ -1012,14 +1014,22 @@ internal static unsafe class UiTextProbe
         // character of room after "gJP", and the JP number's size, held each pass (the board may restyle its pieces).
         vx += EquipDigitW + 4;
         int na = *(int*)(num + NodeSizeA), nb = *(int*)(num + NodeSizeB);
-        var vc = new Copy { Kind = 'V', Original = (nint)num, BaseX = vx, DigitW = EquipDigitW, RightBox = true, SizeA = na, SizeB = nb };
+        // 2.25.6 (Regabond, 2.25.5: Status spacing right, Recruit page "gJP   7342" too wide; number still the label's
+        // size): the number is left-aligned where it starts (the title copy's own box and alignment), so the gap no
+        // longer grows with the digit count. Size: the JP number's size fields alone changed nothing, so the node's style
+        // block (0x48..0x68) is copied from the JP number when both are text nodes; both nodes are dumped once.
+        var vc = new Copy { Kind = 'V', Original = (nint)num, BaseX = vx, DigitW = EquipDigitW };
         var v = Dup(ui, title, layer, title, vx, *(int*)(title + NodeY), vc);
         if (v != null)
         {
-            *(int*)(v + NodeW) = *(int*)(num + NodeW); *(int*)(v + NodeH) = *(int*)(num + NodeH);
-            BattleLog.Write($"GJP: job box sizes: JP number {na}/{nb}, label {*(int*)(title + NodeSizeA)}/{*(int*)(title + NodeSizeB)}; gJP number set to the JP number's");
-            if (na is >= 8 and <= 96 && nb is >= 8 and <= 64) { *(int*)(v + NodeSizeA) = na; *(int*)(v + NodeSizeB) = nb; v[NodeDirty] = 1; }
-            else vc.SizeA = vc.SizeB = 0;
+            if (!_jobBoxDumped) { _jobBoxDumped = true; BattleLog.Write("GJP: job box nodes: JP number " + Hex(num, 0xA0) + " | label " + Hex(title, 0xA0)); }
+            if (*(int*)(num + NodeType) == *(int*)(v + NodeType))
+            {
+                for (int o = 0x48; o < 0x68; o += 4) *(int*)(v + o) = *(int*)(num + o);
+                v[NodeDirty] = 1;
+                vc.Style = new int[8]; for (int o = 0; o < 8; o++) vc.Style[o] = *(int*)(v + 0x48 + 4 * o);
+            }
+            else BattleLog.Write($"GJP: job box JP number type {*(int*)(num + NodeType)} vs copy {*(int*)(v + NodeType)}; style left");
         }
         if (v != null) made++;
         return made;
@@ -1438,6 +1448,12 @@ internal static unsafe class UiTextProbe
             int width = text.Length * c.DigitW;
             if (show && c.Kind == 'V' && c.Header && pool >= 0) (text, width) = FitValue(pool, c.DigitW, HeaderValueRoom);
             if (n[NodeVisible] != (show ? 1 : 0)) { n[NodeVisible] = (byte)(show ? 1 : 0); n[NodeDirty] = 1; }
+            if (show && c.Kind == 'V' && c.Style != null)
+            {
+                bool ch = false; for (int o = 0; o < 8; o++) if (*(int*)(n + 0x48 + 4 * o) != c.Style[o]) { *(int*)(n + 0x48 + 4 * o) = c.Style[o]; ch = true; }
+                if (*(int*)(n + NodeX) != c.BaseX) { *(int*)(n + NodeX) = c.BaseX; ch = true; }
+                if (ch) n[NodeDirty] = 1;
+            }
             if (show && c.Kind == 'V' && c.RightBox && c.BaseX != 0)
             {
                 // 2.12.6: a right-aligned number box placed so its digits start at BaseX (Equipment job box)

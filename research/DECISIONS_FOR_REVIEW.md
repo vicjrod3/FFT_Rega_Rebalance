@@ -208,3 +208,11 @@ Each entry: the question, what I chose, why. Everything here can be changed with
   exactly: 0x2D541C(0xB811, -1), menu step 3, buzzer 0x1D80A8(sound, 0xA, 5).
 - Job box: the gJP number starts one character further right and is held at the JP number's size.
 - Grid: values 72%, labels 56%.
+
+## 20. 2.25.5 run follow-ups (2.25.6, 2026-12-27; research/test_run_2_25_5.md)
+- Portrait tweak removed (it did nothing). Returning uniques left as they are, pending Regabond's call to drop them.
+- Refusal: the Guild menu object is kept when the Recruit command runs; a refusal replays vanilla's gate right away
+  (message 0xB811, step 3, buzzer). Guild menu step calls are logged (80) to compare with vanilla's own refusal.
+- Job box gJP number: left-aligned at its start (gap no longer grows with digits); the JP number's style block
+  0x48..0x68 copied when both are text nodes; both nodes dumped once.
+- Grid labels 50%.
