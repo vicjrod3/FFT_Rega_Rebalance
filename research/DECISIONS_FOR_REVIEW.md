@@ -238,3 +238,8 @@ Each entry: the question, what I chose, why. Everything here can be changed with
   (ceil(100 / Speed)). Wind Slash adds 25 CT (+0x41) at once; whether the end-of-turn CT step keeps it is logged.
 - Only with the bonus spell hitting at least one unit (the bonus runs from the landed-hit dispatch).
 - In-game descriptions not updated: tools/gen_formula_text.py needs the vanilla TableData folder, which I don't read.
+
+## 2026-12-27 (self-test, 2.29.3)
+- **Protect/Shell "until next turn"**: kept as a tick count (ceil(100 / Speed)), not a turn-start hook. After a full turn (CT reset to 0) it ends right at the caster's next turn; if the caster only Waits, it can last a few ticks past it. I judged that close enough and not worth a new hook. Say if you want it exact.
+- **Bonus at full HP/MP**: a Potion/Ether bonus on a full-health Geomancer shows the game's own "The ability had no effect!" (seen on Mandalia Plain). I left it as vanilla behaviour; it could be skipped when HP/MP is full if the message bothers you.
+- **Repair labels**: rows are matched by price digits + item name + rank among same-item rows, so a 100% Recovered row next to the shop's own copy is labelled correctly; checked while scrolling.
