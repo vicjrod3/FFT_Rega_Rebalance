@@ -86,7 +86,7 @@ public class Mod : IMod
         try { GenderLocks.Install(exe, exeBase, log); } catch (Exception e) { log($"gender locks failed: {e.Message}", true); }
         FallenHooks.Dir = modDir;
         try { _fallenHooks = new FallenHooks(exe, hooks, exeBase, log); } catch (Exception e) { log($"fallen units failed: {e.Message}", true); }
-        GuildHooks.AffordCheck = File.Exists(Path.Combine(modDir, "Tests", "guildafford.txt")); // 2.21.0 test
+        GuildHooks.AffordCheck = true; // 2.25.8: always on (was Tests\guildafford.txt since 2.21.0): with it off, any hire over vanilla's 1,500 check went through and gil dropped to 0
         try { _guildHooks = new GuildHooks(exe, hooks, exeBase, log); } catch (Exception e) { log($"Guild recruits failed: {e.Message}", true); }
         bool sharedJp = false;
         try { sharedJp = loader.GetActiveMods().Any(m => m.Generic.ModId.Equals("fftivc.mechanics.sharedjp", StringComparison.OrdinalIgnoreCase)); } catch { }

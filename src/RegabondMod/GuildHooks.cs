@@ -565,7 +565,7 @@ internal sealed unsafe class GuildHooks
                 }
                 else log("Guild can't-afford: Guild menu step not found (refusal shows no message).", true);
             }
-            if (gf != 0) { _frameHook = hooks.CreateHook<PassFn>(_frameFn = OnGuildFrame, (long)gf).Activate(); log($"Guild can't-afford check on (TEST; GuildFrame at 0x{gf - exeBase:X}).", false); }
+            if (gf != 0) { _frameHook = hooks.CreateHook<PassFn>(_frameFn = OnGuildFrame, (long)gf).Activate(); log($"Guild can't-afford check on (GuildFrame at 0x{gf - exeBase:X}).", false); }
             else if (AffordCheck) log("Guild can't-afford check: GuildFrame not found.", true);
             nint gate = exe.Find(GateSig);
             if (gate != 0 && _feeOriginal != null)
