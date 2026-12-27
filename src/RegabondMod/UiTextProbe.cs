@@ -1012,7 +1012,7 @@ internal static unsafe class UiTextProbe
         // in the same board, set to the JP number's size, right after "gJP".
         // 2.25.5 (Regabond, 2.25.4: "gJ209", the number started on the label's "P", and in the label's size): one more
         // character of room after "gJP", and the JP number's size, held each pass (the board may restyle its pieces).
-        vx += EquipDigitW + 4;
+        // 2.25.7 (Regabond, 2.25.6: the gap after "gJP" a little too wide once the number was left-aligned): no extra room.
         int na = *(int*)(num + NodeSizeA), nb = *(int*)(num + NodeSizeB);
         // 2.25.6 (Regabond, 2.25.5: Status spacing right, Recruit page "gJP   7342" too wide; number still the label's
         // size): the number is left-aligned where it starts (the title copy's own box and alignment), so the gap no
@@ -1027,7 +1027,11 @@ internal static unsafe class UiTextProbe
             {
                 for (int o = 0x48; o < 0x68; o += 4) *(int*)(v + o) = *(int*)(num + o);
                 v[NodeDirty] = 1;
-                vc.Style = new int[8]; for (int o = 0; o < 8; o++) vc.Style[o] = *(int*)(v + 0x48 + 4 * o);
+                // 2.25.7: the 2.25.6 dumps differ in the float block: the JP number has 40.0 at +0x74 and 1.0 at +0x78 where
+                // the title holds FLT_MAX (unset), so those two (the text size and its scale) come along too.
+                *(int*)(v + 0x74) = *(int*)(num + 0x74); *(int*)(v + 0x78) = *(int*)(num + 0x78);
+                vc.Style = new int[10]; for (int o = 0; o < 8; o++) vc.Style[o] = *(int*)(v + 0x48 + 4 * o);
+                vc.Style[8] = *(int*)(v + 0x74); vc.Style[9] = *(int*)(v + 0x78);
             }
             else BattleLog.Write($"GJP: job box JP number type {*(int*)(num + NodeType)} vs copy {*(int*)(v + NodeType)}; style left");
         }
@@ -1407,7 +1411,7 @@ internal static unsafe class UiTextProbe
             {
                 bool on = _guildMode && OwnerShown(c.Owner) && FeeOf(c.Index) > 0;
                 if (n[NodeVisible] != (on ? 1 : 0)) { n[NodeVisible] = (byte)(on ? 1 : 0); n[NodeDirty] = 1; }
-                string ht = ListLabelScale + "gil";
+                string ht = ListLabelScale + "Gil"; // 2.25.7 (Regabond): "Gil"
                 if (on && c.Shown != ht && *(int*)(n + NodeType) == TextNode) { Write(n, ht); Grey(n); c.Shown = ht; }
                 continue;
             }
@@ -1451,6 +1455,7 @@ internal static unsafe class UiTextProbe
             if (show && c.Kind == 'V' && c.Style != null)
             {
                 bool ch = false; for (int o = 0; o < 8; o++) if (*(int*)(n + 0x48 + 4 * o) != c.Style[o]) { *(int*)(n + 0x48 + 4 * o) = c.Style[o]; ch = true; }
+                if (*(int*)(n + 0x74) != c.Style[8] || *(int*)(n + 0x78) != c.Style[9]) { *(int*)(n + 0x74) = c.Style[8]; *(int*)(n + 0x78) = c.Style[9]; ch = true; }
                 if (*(int*)(n + NodeX) != c.BaseX) { *(int*)(n + NodeX) = c.BaseX; ch = true; }
                 if (ch) n[NodeDirty] = 1;
             }

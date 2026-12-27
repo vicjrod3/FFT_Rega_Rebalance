@@ -216,3 +216,9 @@ Each entry: the question, what I chose, why. Everything here can be changed with
 - Job box gJP number: left-aligned at its start (gap no longer grows with digits); the JP number's style block
   0x48..0x68 copied when both are text nodes; both nodes dumped once.
 - Grid labels 50%.
+
+## 21. 2.25.6 run follow-ups (2.25.7, 2026-12-27; research/test_run_2_25_6.md)
+- Refusal: the Guild menu object is found on the game's menu stack (dispatcher 0x246608) and vanilla's gate is replayed
+  on it; the stack is logged.
+- Job box number: +0x74/+0x78 (text size, scale) copied from the JP number; the extra gap removed.
+- Grid label "Gil".

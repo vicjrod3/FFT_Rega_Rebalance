@@ -395,9 +395,29 @@ internal sealed unsafe class GuildHooks
         }
         return r;
     }
+    // 2.25.7: the menu step routine is called through the game's menu dispatcher (0x246608): menu objects on a stack
+    // (0x5C each, count word), each level's handler index into a handler table (0x2EDCC0 is index 10). The 2.25.6 hook
+    // never logged a call (not even for vanilla's own refusal), so the Guild menu object is looked up on that stack.
+    private const string MenuDispatchSig = "8B 05 ?? ?? ?? ?? 48 8D 15 ?? ?? ?? ?? FF C8 48 63 C8 49 63 84 8C ?? ?? ?? ?? 48 6B C9 5C 48 03 CA 41 FF 94 C4";
+    private int* _menuCount; private byte* _menuStack; private int* _menuIndex; private nint* _menuTable; private nint _menuStepAddr;
+    private nint FindGuildMenu()
+    {
+        if (_menuCount == null) return 0;
+        int cnt = *_menuCount; string seen = "";
+        nint found = 0;
+        for (int lv = cnt - 1; lv >= 0 && lv >= cnt - 8; lv--)
+        {
+            int idx = _menuIndex[lv]; nint h = idx is >= 0 and < 46 ? _menuTable[idx] : 0;
+            byte* obj = _menuStack + lv * 0x5C;
+            seen += $" [{lv}: handler {idx}{(h == _menuStepAddr ? " (Guild)" : "")}, command {*(int*)(obj + 4)}, step {*(int*)(obj + 0xC)}]";
+            if (found == 0 && h == _menuStepAddr) found = (nint)obj;
+        }
+        if (BattleLog.On) BattleLog.Write($"guild afford: menu stack {cnt} levels:{seen}");
+        return found;
+    }
     private bool ReplayGate()
     {
-        nint menu = _guildMenu;
+        nint menu = FindGuildMenu(); if (menu == 0) menu = _guildMenu;
         if (menu == 0 || _message == null) return false;
         try
         {
@@ -530,6 +550,17 @@ internal sealed unsafe class GuildHooks
                     _soundObj = (nint*)(gm + 0x228 + exe.Int32At(gm + 0x224));
                     _sound = hooks.CreateWrapper<SoundFn>((long)(gm + 0x231 + exe.Int32At(gm + 0x22D)), out _);
                     _menuStepHook = hooks.CreateHook<PassFn>(_menuStepFn = OnGuildMenuStep, (long)gm).Activate();
+                    _menuStepAddr = gm;
+                    nint md = exe.Find(MenuDispatchSig);
+                    if (md != 0)
+                    {
+                        _menuCount = (int*)(md + 6 + exe.Int32At(md + 2));
+                        _menuStack = (byte*)(md + 13 + exe.Int32At(md + 9));
+                        _menuIndex = (int*)(exeBase + exe.Int32At(md + 0x16));
+                        _menuTable = (nint*)(exeBase + exe.Int32At(md + 0x25));
+                        log($"Guild can't-afford: menu stack found (dispatcher at 0x{md - exeBase:X}).", false);
+                    }
+                    else log("Guild can't-afford: menu dispatcher not found.", true);
                     log($"Guild can't-afford: vanilla's gate message replayed on the Guild menu (step at 0x{gm - exeBase:X}).", false);
                 }
                 else log("Guild can't-afford: Guild menu step not found (refusal shows no message).", true);
