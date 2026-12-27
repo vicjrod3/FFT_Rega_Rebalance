@@ -183,6 +183,10 @@ internal static unsafe class GeomancerInnate
         if (_attacker >= 0) { if (BattleLog.On) BattleLog.Write("geomancy bonus: another follow-up is pending - bonus dropped"); return; }
         _attacker = actor; _stand = -1; _victims.Clear(); _abilities.Clear();
         foreach (int id in queue) { _victims.Add(actor); _abilities.Add(id); }
+        // 2.29.7 (2.29.6 run: the Potion follow-up still said "no effect" at half HP): item follow-ups are checked after
+        // the action; whatever didn't happen is applied directly (same amounts as the hybrid items).
+        _itemCheck.Clear(); _checkActor = actor; _hp0 = *(ushort*)(a + 0x30); _mp0 = *(ushort*)(a + 0x34);
+        foreach (int id in queue) if (id is >= Potion and <= Remedy) _itemCheck.Add(id);
         _at = Environment.TickCount64; _set = false;
         // 2.27.4 (2.27.3 run: every bonus "didn't run in 5 s"): after an ability the game calls the reaction runner only
         // when some unit has a reaction queued, so the word is queued here rather than inside the runner.
@@ -227,8 +231,33 @@ internal static unsafe class GeomancerInnate
     private static void Expect(int actor, int b, int mask, string name, int counter)
         => _pending.Add(new Pending { Actor = actor, Byte = b, Mask = mask, Name = name, Counter = counter, At = Environment.TickCount64 });
     private static readonly Dictionary<string, int> TimerIndex = new() { ["Regen"] = 1, ["Protect"] = 2, ["Shell"] = 3, ["Reflect"] = 14 };
+    private static readonly List<int> _itemCheck = new(); private static int _checkActor = -1, _hp0, _mp0;
+    private static void CheckItems()
+    {
+        if (_itemCheck.Count == 0 || _checkActor < 0 || (_attacker >= 0 && _victims.Count > 0)) return;
+        byte* a = Unit(_checkActor);
+        var missed = new List<int>();
+        foreach (int id in _itemCheck)
+        {
+            bool done = id switch
+            {
+                Potion => *(ushort*)(a + 0x30) > _hp0,
+                Ether => *(ushort*)(a + 0x34) > _mp0,
+                Antidote => (a[UStatus + 3] & 0x80) == 0,
+                EyeDrops => (a[UStatus + 1] & 0x20) == 0,
+                EchoHerbs => (a[UStatus + 1] & 0x08) == 0,
+                Remedy => (a[UStatus + 1] & 0xB8) == 0 && (a[UStatus + 2] & 0x82) == 0 && (a[UStatus + 3] & 0x80) == 0 && (a[UStatus + 4] & 0x10) == 0,
+                _ => true,
+            };
+            if (!done) missed.Add(id);
+        }
+        int actor = _checkActor; _itemCheck.Clear(); _checkActor = -1;
+        if (missed.Count > 0) Apply(actor, missed);
+        else if (BattleLog.On) BattleLog.Write($"geomancy bonus: {BattleLog.Unit(a)} item follow-up took effect");
+    }
     private static void Settle()
     {
+        CheckItems();
         if (_pending.Count == 0 || (_attacker >= 0 && _victims.Count > 0)) return;      // its action hasn't run yet
         foreach (var p in _pending)
         {
@@ -366,11 +395,12 @@ internal static unsafe class GeomancerInnate
     }
 
     // 2.28.4: if a bonus's item/spell never ran, its effect is applied directly (no animation or number).
-    private static void Fallback()
+    private static void Fallback() { _itemCheck.Clear(); _checkActor = -1; Apply(_attacker, _abilities); }
+    private static void Apply(int actor, List<int> ids)
     {
-        byte* a = Unit(_attacker);
+        byte* a = Unit(actor);
         ushort* hp = (ushort*)(a + 0x30), mhp = (ushort*)(a + 0x32), mp = (ushort*)(a + 0x34), mmp = (ushort*)(a + 0x36);
-        foreach (int id in _abilities)
+        foreach (int id in ids)
         {
             string what;
             switch (id)
