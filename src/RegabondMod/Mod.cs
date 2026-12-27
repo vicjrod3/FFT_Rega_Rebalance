@@ -66,6 +66,9 @@ public class Mod : IMod
         ExeImage exe;
         try { exe = new ExeImage(exeBase); }
         catch (Exception e) { log($"could not read the game's exe ({e.Message}) - battle code changes are off.", true); return; }
+        GeomancerInnate.TestHalf = File.Exists(Path.Combine(modDir, "Tests", "geohalf.txt"));         // 2.29.5 tests (logging only)
+        GeomancerInnate.TestUnlearned = File.Exists(Path.Combine(modDir, "Tests", "geounlearned.txt"));
+        GeomancerInnate.GenderDump = File.Exists(Path.Combine(modDir, "Tests", "genderdump.txt"));
         WeaponHooks.ProcStackOn = File.Exists(Path.Combine(modDir, "Tests", "procstack.txt")); // 2.18.0 test: spell + status on one weapon
         try { _weaponHooks = new WeaponHooks(exe, hooks, exeBase, log); } catch (Exception e) { log($"weapon hooks failed: {e.Message}", true); }
         EvasionHooks.KnightParry = config.GenericInnates == OnOff.On;

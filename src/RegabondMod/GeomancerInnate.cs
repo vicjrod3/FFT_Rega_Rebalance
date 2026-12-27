@@ -43,9 +43,15 @@ internal static unsafe class GeomancerInnate
     private static int _victim => _victims.Count > 0 ? _victims[0] : -1; private static long _at; private static bool _set, _off;
     private static Action<string, bool>? _log;
 
+    // 2.29.5 test switches (Tests\*.txt, set in Mod.cs; logging only, removed after the run):
+    // geohalf - a Geomancer at full HP/MP drops to half just before its bonus, so the heal shows;
+    // geounlearned - Tanglevine (128) counts as unlearned for the on-hit rule; genderdump - one log of every battle
+    // unit's job, gender and equip-mask bytes next to its job table row (the women-only gear check).
+    public static bool TestHalf, TestUnlearned, GenderDump;
+    private static bool _genderDumped; private static nint _base;
     public static void Install(ExeImage exe, IReloadedHooks hooks, nint baseAddress, Action<string, bool> log, List<object> keep)
     {
-        _log = log;
+        _log = log; _base = baseAddress;
         if (!On) return;
         nint d = exe.Find(DispatchSig), r = exe.Find(RunnerSig), c = exe.Find(CounterSig);
         if (d == 0 || r == 0 || c == 0 || ReactionHooks.Units == null || ReactionHooks.DefenderPtr == null || ReactionHooks.ActionAbility == null
@@ -85,6 +91,7 @@ internal static unsafe class GeomancerInnate
     {
         int b = ability - 126;
         if (b < 0 || b > 15) return true;
+        if (TestUnlearned && ability == 128) return false;
         return (u[ULearned + 3 * GeoSlot + (b >> 3)] & (0x80 >> (b & 7))) != 0;
     }
 
@@ -122,6 +129,13 @@ internal static unsafe class GeomancerInnate
         if (_bonusActor == actor && Environment.TickCount64 - _bonusAt < 10000) return;  // one bonus per cast (area hits ~3.7 s apart)
         _bonusActor = actor; _bonusAt = Environment.TickCount64;
         byte* a = Unit(actor);
+        if (TestHalf)
+        {
+            ushort* hp = (ushort*)(a + 0x30), mp = (ushort*)(a + 0x34);
+            if (*hp == *(ushort*)(a + 0x32) && *hp > 1) *hp = (ushort)(*hp / 2);
+            if (*mp == *(ushort*)(a + 0x36) && *mp > 1) *mp = (ushort)(*mp / 2);
+            if (BattleLog.On) BattleLog.Write($"geomancy bonus TEST: HP {*hp}/{*(ushort*)(a + 0x32)}, MP {*mp}/{*(ushort*)(a + 0x36)} before the bonus");
+        }
         var queue = new List<int>(); string what;
         int ticks = Math.Max(1, (100 + Math.Max(1, (int)a[USpeed]) - 1) / Math.Max(1, (int)a[USpeed]));
         bool hpLow = *(ushort*)(a + 0x30) < *(ushort*)(a + 0x32), mpLow = *(ushort*)(a + 0x34) < *(ushort*)(a + 0x36);
@@ -178,6 +192,21 @@ internal static unsafe class GeomancerInnate
             if (off >= 0 && off % 0x200 == 0 && off / 0x200 <= 20 && *m == 0) { *m = NatureWrath; _marker = (int)(off / 0x200); }
         }
     }
+    private static void DumpGender()
+    {
+        if (!BattleLog.On) return;
+        byte* jobs = (byte*)(_base + 0x785E30);
+        for (int i = 0; i <= 20; i++)
+        {
+            byte* u = Unit(i);
+            if (!ReactionHooks.IsUnit(u) || u[1] == 0xFF) continue;
+            var sb = new System.Text.StringBuilder();
+            for (int o = 0x48; o < 0x60; o++) sb.Append($"{u[o]:X2}{(o % 4 == 3 ? " " : "")}");
+            string jr = "";
+            if (UiTextProbe.ReadableAt((nint)(jobs + u[3] * 0x31), 0x31)) { var jb = new System.Text.StringBuilder(); for (int o = 0; o < 0x14; o++) jb.Append($"{jobs[u[3] * 0x31 + o]:X2}"); jr = jb.ToString(); }
+            BattleLog.Write($"gender dump: unit {i} job {u[3]} gender 0x{u[6]:X2} unit+48..5F {sb} | job row {jr}");
+        }
+    }
     private static int _marker = -1, _stand = -1; private static long _unknownAt;
     private static void DropMarker()
     {
@@ -220,6 +249,7 @@ internal static unsafe class GeomancerInnate
         try
         {
             if (*ReactionHooks.AutoPtr != 0) return;             // a preview / forecast, not the real hit
+            if (GenderDump && !_genderDumped) { _genderDumped = true; DumpGender(); }
             Settle();
             int ab = *ReactionHooks.ActionAbility;
             if (*ReactionHooks.InReactionPtr == 0 && ab is >= 126 and <= 137)
