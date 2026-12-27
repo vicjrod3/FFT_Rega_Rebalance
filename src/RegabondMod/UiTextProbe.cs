@@ -518,6 +518,7 @@ internal static unsafe class UiTextProbe
                 long s1 = _profClock.ElapsedTicks;
                 if (_helpNode != null) PoolLine();
                 if (_copies.Count > 0) ValueLines();
+                if (ShopLabels.Count > 0) try { ShopLabelPass(); } catch (Exception e) { ShopLabels.Clear(); BattleLog.Write($"shop labels: off ({e.Message})"); }
                 long s2 = _profClock.ElapsedTicks;
                 if (AreaPreview.Wanted != null) try { AreaBox(); } catch (Exception e) { AreaPreview.Wanted = null; _dmgNode = null; BattleLog.Write($"area box: {e.Message}"); }
                 if (HudOn && BattleLog.On && _hudLogs < HudLogLimit)
@@ -1710,6 +1711,83 @@ internal static unsafe class UiTextProbe
                 byte* c = *(byte**)(n + RefCache);
                 if (c != null && Readable((nint)c, 0x220)) WalkAll(c + WidgetRoot, here + "=" + Str(*(byte**)(c + WidgetName)), depth + 1, sb);
             }
+        }
+    }
+
+    // 2.29.2 (Regabond: repair rows named "(Repair)" / "(Recovered)"): ShopRepair lists each repair row's price text and
+    // label; the shop list's row widgets (ListItemEquipAbility*, found once per list build by a walk) are matched by
+    // their TextPrice text, and the row's NameEquip text piece gets "<name> (Repair)". Rows are rechecked on the
+    // screen-change frames only (scrolling reuses row widgets).
+    public static readonly List<(string price, string label)> ShopLabels = new();
+    public static bool ShopLabelsDirty;
+    private static readonly List<nint> _shopRows = new();
+    private static int _shopLogs;
+    public static void ShopLabelsChanged() { ShopLabelsDirty = true; Poke(); }
+    private static byte* Child(byte* layer, string name)
+    {
+        if (layer == null || !Readable((nint)layer, LayerFirst + 8)) return null;
+        int guard = 0;
+        for (byte* n = *(byte**)(layer + LayerFirst); n != null && guard++ < 64 && Readable((nint)n, 0x140); n = *(byte**)(n + NodeNext))
+            if (Str(*(byte**)(n + NodeName)) == name) return n;
+        return null;
+    }
+    private static void ShopLabelPass()
+    {
+        if (ShopLabelsDirty || _shopRows.Count == 0)
+        {
+            ShopLabelsDirty = false; _shopRows.Clear();
+            nint reg = Readable((nint)_registry, 8) ? *_registry : 0;
+            nint agents = Readable(reg + RegistryAgents, 8) ? *(nint*)(reg + RegistryAgents) : 0;
+            if (agents == 0) return;
+            var seen = new HashSet<nint>();
+            void Ui(nint u)
+            {
+                if (!IsUi(u) || !seen.Add(u) || ((byte*)u)[UiShown] == 0) return;
+                byte** b = *(byte***)(u + UiWidgets), e = *(byte***)(u + UiWidgetsEnd);
+                if (e - b > 1000) return;
+                for (byte** w = b; w < e; w++)
+                {
+                    byte* wd = *w;
+                    if (wd == null || !Readable((nint)wd, 0x220)) continue;
+                    if (Str(*(byte**)(wd + WidgetName)).StartsWith("ListItemEquipAbility")) _shopRows.Add((nint)wd);
+                }
+            }
+            for (int k = 0; k < AgentSlots; k++)
+            {
+                nint ag = Readable(agents + k * 8, 8) ? *(nint*)(agents + k * 8) : 0;
+                if (ag == 0 || !Readable(ag, Fields * 8)) continue;
+                for (int f = 0; f < Fields; f++)
+                {
+                    nint q = *(nint*)(ag + f * 8);
+                    Ui(q);
+                    if (!IsUi(q) && Readable(q, Fields * 8)) for (int g = 0; g < Fields; g++) Ui(*(nint*)(q + g * 8));
+                }
+            }
+            if (BattleLog.On) BattleLog.Write($"shop labels: {_shopRows.Count} row widgets, {ShopLabels.Count} repair row(s)");
+        }
+        var used = new HashSet<int>();
+        foreach (nint w in _shopRows)
+        {
+            byte* wd = (byte*)w;
+            if (!Readable(w, 0x220) || wd[WidgetShown] == 0) continue;
+            byte* eq = Child(wd + WidgetRoot, "LayerEquip");
+            byte* price = Child(Child(eq, "LayerTextPrice"), "TextPrice"), name = Child(eq, "NameEquip");
+            if (price == null || name == null || *(int*)(price + NodeType) != TextNode || *(int*)(name + NodeType) != TextNode) continue;
+            string pt = TextOf(price), nt = TextOf(name);
+            if (pt.Length == 0) continue;
+            int hit = -1;
+            for (int i = 0; i < ShopLabels.Count; i++) if (!used.Contains(i) && ShopLabels[i].price == pt) { hit = i; break; }
+            if (_shopLogs < 12 && BattleLog.On)
+            {
+                _shopLogs++;
+                var raw = new StringBuilder();
+                for (int o = 0xC0; o < 0x140 && Readable((nint)(name + o), 8); o += 8) raw.Append($"{*(ulong*)(name + o):X16} ");
+                BattleLog.Write($"shop labels: row {Str(*(byte**)(wd + WidgetName))} price \"{pt}\" name \"{nt}\" key {*(int*)(name + TextKey)}{(hit >= 0 ? " <- repair" : "")}; name node {raw}");
+            }
+            if (hit < 0) continue;
+            used.Add(hit);
+            string want = ShopLabels[hit].label;
+            if (nt != want) Write(name, want);
         }
     }
 

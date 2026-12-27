@@ -311,7 +311,7 @@ internal static unsafe class GeomancerInnate
             {
                 byte* a = Unit(_attacker);
                 bool bonus = _abilities.Count > 0 && _abilities[0] != 0;
-                if (BattleLog.On) BattleLog.Write(bonus ? $"geomancy bonus: {BattleLog.Unit(a)} uses ability {*(ushort*)(a + Action + 2)} on itself (kind {a[Action + 1]:X2})"
+                if (BattleLog.On) BattleLog.Write(bonus ? $"geomancy bonus: {BattleLog.Unit(a)} ran its bonus follow-up (the action record is put back afterwards, so it reads the cast again)"
                     : $"geomancer innate: {BattleLog.Unit(a)} casts ability {*(ushort*)(a + Action + 2)} (its tile's Geomancy) at {BattleLog.Unit(Unit(_victim))}");
                 _victims.RemoveAt(0); if (_abilities.Count > 0) _abilities.RemoveAt(0);
                 // 2.24.1: the next victim's cast is queued on the runner's next call, not here: the game clears the

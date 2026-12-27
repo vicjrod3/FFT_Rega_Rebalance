@@ -53,11 +53,23 @@ internal static unsafe class ShopRepair
     private static readonly Dictionary<int, (int id, int pct)> _rows = new();
 
     public static bool Ready => _list != null && !_off;
+    // Item names (ItemNames.txt, "id<TAB>name", from the mod's own item text) for the repair rows' labels.
+    private static Dictionary<int, string>? _names; private static string _dir = "";
+    private static string Name(int id)
+    {
+        if (_names == null)
+        {
+            _names = new();
+            try { foreach (var l in File.ReadAllLines(Path.Combine(_dir, "ItemNames.txt"))) { var t = l.Split('\t'); if (t.Length == 2 && int.TryParse(t[0], out int k)) _names[k] = t[1]; } }
+            catch { }
+        }
+        return _names.TryGetValue(id, out var n) ? n : $"Item {id}";
+    }
 
     public static void Install(ExeImage exe, IReloadedHooks hooks, nint baseAddress, string modDir, Action<string, bool> log, List<object> keep)
     {
         _log = log;
-        _file = Path.Combine(modDir, "Fallen", "repair.txt");
+        _file = Path.Combine(modDir, "Fallen", "repair.txt"); _dir = modDir;
         nint t = exe.Find(TabSig), bl = exe.Find(BuildSig), f = exe.Find(FillSig), pu = exe.Find(PushSig), b = exe.Find(BuySig), c = exe.Find(CategorySig);
         if (t == 0 || bl == 0 || f == 0 || pu == 0 || b == 0 || c == 0 || exe.ByteAt(t + ListLeaAt) != 0x4C || exe.ByteAt(f + RootMovAt) != 0x4C || exe.ByteAt(f + RootMovAt + 2) != 0x2D)
         { log("Repair: shop list code not found - lost gear goes back after 3 battles instead.", true); return; }
@@ -156,7 +168,7 @@ internal static unsafe class ShopRepair
             {
                 byte* row = (byte*)rowp;
                 int index = *(int*)(row + 8);
-                if (index == 0) _rows.Clear();
+                if (index == 0) { _rows.Clear(); if (UiTextProbe.ShopLabels.Count > 0) { UiTextProbe.ShopLabels.Clear(); UiTextProbe.ShopLabelsChanged(); } }
                 if (index >= 0 && index < MaxWords && widget == Widget())
                 {
                     ushort w = _list[index];
@@ -168,6 +180,10 @@ internal static unsafe class ShopRepair
                         *(int*)(row + 0x18) = price;
                         row[0x21] = 1;
                         _rows[index] = (id, pct);
+                        // 2.29.2 (Regabond): "(Repair)" for destroyed gear, "(Recovered)" for rare gear lost on a defeat.
+                        string label = $"{Name(id)} ({(pct == DestroyedPercent ? "Repair" : "Recovered")})";
+                        UiTextProbe.ShopLabels.Add((price.ToString("N0", System.Globalization.CultureInfo.InvariantCulture), label));
+                        UiTextProbe.ShopLabelsChanged();
                         if (BattleLog.On) BattleLog.Write($"repair: row {index}: item 0x{id:X} priced {price} ({pct}% of {full})");
                         // 2.28.3 (Regabond: tell repair rows apart by name, e.g. "(Repair)"): the row carries no text (the list
                         // draws the name from the id), so the shop screen's text nodes are dumped once to find the name's node.

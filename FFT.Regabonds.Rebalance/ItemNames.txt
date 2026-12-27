@@ -1,0 +1,299 @@
+0	Nothing Equipped
+1	Dagger
+2	Mythril Knife
+3	Blind Knife
+4	Mage Masher
+5	Platinum Dagger
+6	Main Gauche
+7	Orichalcum Dirk
+8	Assassin's Dagger
+9	Air Knife
+10	Zwill Straightblade
+11	Ninja Blade
+12	Kunai
+13	Kodachi
+14	Ninja Longblade
+15	Spellbinder
+16	Sasuke's Blade
+17	Iga Blade
+18	Koga Blade
+19	Broadsword
+20	Longsword
+21	Iron Sword
+22	Mythril Sword
+23	Blood Sword
+24	Coral Sword
+25	Ancient Sword
+26	Sleep Blade
+27	Platinum Sword
+28	Diamond Sword
+29	Icebrand
+30	Runeblade
+31	Nagnarok
+32	Materia Blade
+33	Defender
+34	Save the Queen
+35	Excalibur
+36	Ragnarok
+37	Chaos Blade
+38	Ashura
+39	Kotetsu
+40	Bizen Osafune
+41	Murasame
+42	Ame-no-Murakumo
+43	Kiyomori
+44	Muramasa
+45	Kiku-ichimonji
+46	Masamune
+47	Chirijiraden
+48	Battle Axe
+49	Giant's Axe
+50	Slasher
+51	Rod
+52	Thunder Rod
+53	Flame Rod
+54	Ice Rod
+55	Poison Rod
+56	Wizard's Rod
+57	Dragon Rod
+58	Rod of Faith
+59	Oak Staff
+60	White Staff
+61	Healing Staff
+62	Serpent Staff
+63	Mage's Staff
+64	Golden Staff
+65	Zeus Mace
+66	Staff of the Magi
+67	Iron Flail
+68	Flail of Flame
+69	Morning Star
+70	Scorpion Tail
+71	Romandan Pistol
+72	Mythril Gun
+73	Stoneshooter
+74	Glacial Gun
+75	Blaze Gun
+76	Blaster
+77	Bowgun
+78	Knightslayer
+79	Crossbow
+80	Poison Crossbow
+81	Hunting Crossbow
+82	Gastrophetes
+83	Longbow
+84	Silver Bow
+85	Ice Bow
+86	Lightning Bow
+87	Windslash Bow
+88	Mythril Bow
+89	Artemis Bow
+90	Yoichi Bow
+91	Perseus Bow
+92	Lamia's Harp
+93	Bloodstring Harp
+94	Faerie Harp
+95	Battle Folio
+96	Bestiary
+97	Papyrus Codex
+98	Omnilex
+99	Javelin
+100	Spear
+101	Mythril Spear
+102	Partisan
+103	Obelisk
+104	Holy Lance
+105	Dragon Whisker
+106	Javelin
+107	Cypress Pole
+108	Battle Bamboo
+109	Musk Pole
+110	Iron Fan
+111	Gokuu's Pole
+112	Ivory Pole
+113	Eight-fluted Pole
+114	Whale Whisker
+115	Catskin Bag
+116	Fallingstar Bag
+117	Proudhide Bag
+118	Hardscale Bag
+119	Damask Cloth
+120	Cashmere
+121	Wyrmweave Silk
+122	Shuriken
+123	Fuma Shuriken
+124	Yagyu Darkrood
+125	Flameburst Bomb
+126	Snowmelt Bomb
+127	Spark Bomb
+128	Escutcheon
+129	Buckler
+130	Bronze Shield
+131	Round Shield
+132	Mythril Shield
+133	Golden Shield
+134	Ice Shield
+135	Flame Shield
+136	Aegis Shield
+137	Diamond Shield
+138	Platinum Shield
+139	Crystal Shield
+140	Genji Shield
+141	Kaiser Shield
+142	Venetian Shield
+143	Escutcheon
+144	Leather Helm
+145	Bronze Helm
+146	Iron Helm
+147	Barbut
+148	Mythril Helm
+149	Golden Helm
+150	Close Helmet
+151	Diamond Helm
+152	Platinum Helm
+153	Circlet
+154	Crystal Helm
+155	Genji Helm
+156	Grand Helm
+157	Leather Cap
+158	Plumed Hat
+159	Red Hood
+160	Headgear
+161	Wizard's Hat
+162	Green Beret
+163	Headband
+164	Celebrant's Miter
+165	Black Cowl
+166	Gold Hairpin
+167	Lambent Hat
+168	Thief's Cap
+169	Hairband
+170	Barrette
+171	Ribbon
+172	Leather Armor
+173	Linen Cuirass
+174	Bronze Armor
+175	Chainmail
+176	Mythril Armor
+177	Plate Mail
+178	Golden Armor
+179	Diamond Armor
+180	Platinum Armor
+181	Carabineer Mail
+182	Crystal Mail
+183	Genji Armor
+184	Mirror Mail
+185	Maximillian
+186	Clothing
+187	Leather Clothing
+188	Leather Plate
+189	Ringmail
+190	Mythril Vest
+191	Adamant Vest
+192	Wizard Clothing
+193	Brigandine
+194	Jujitsu Gi
+195	Power Garb
+196	Gaia Gear
+197	Ninja Gear
+198	Black Garb
+199	Rubber Suit
+200	Hempen Robe
+201	Silken Robe
+202	Wizard's Robe
+203	Chameleon Robe
+204	White Robe
+205	Black Robe
+206	Luminous Robe
+207	Lordly Robe
+208	Battle Boots
+209	Spiked Boots
+210	Germinas Boots
+211	Rubber Boots
+212	Winged Boots
+213	Hermes Shoes
+214	Red Shoes
+215	Power Gauntlets
+216	Genji Gloves
+217	Magepower Gloves
+218	Bracers
+219	Reflect Ring
+220	Protect Ring
+221	Magick Ring
+222	Cursed Ring
+223	Angel Ring
+224	Diamond Bracelet
+225	Jade Armlet
+226	Japa Mala
+227	Nu Khai Armband
+228	Guardian Bracelet
+229	Shoulder Cape
+230	Leather Cloak
+231	Mage's Cloak
+232	Elven Cloak
+233	Vampire Cape
+234	Featherweave Cloak
+235	Invisibility Cloak
+236	Chantage
+237	Envoûtement
+238	Septième Sens
+239	Sortilège
+240	Potion
+241	High Potion
+242	X-Potion
+243	Ether
+244	High Ether
+245	Elixir
+246	Antidote
+247	Eye Drops
+248	Echo Herbs
+249	Maiden's Kiss
+250	Gold Needle
+251	Holy Water
+252	Remedy
+253	Phoenix Down
+256	Materia Blade+
+257	Akademy Blade
+258	Akademy Beret
+259	Akademy Tunic
+260	Ring of Aptitude
+261	Moonblade
+262	Onion Sword
+263	Ras Algethi
+264	Fomalhaut
+265	Francisca
+266	Golden Axe
+267	Orochi
+268	Moonsilk Blade
+269	Nirvana
+270	Dreamwaker
+271	Stardust Rod
+272	Crown Scepter
+273	Vesper
+274	Sagittarius Bow
+275	Durandal
+276	Gae Bolg
+277	Gungnir
+278	Chaosbringer
+279	Deathbringer
+280	Arondight
+281	Balmung
+282	Valhalla
+288	Onion Shield
+289	Reverie Shield
+292	Vanguard Helm
+293	Onion Helm
+294	Acacia Hat
+295	Brass Coronet
+300	Grand Armor
+301	Onion Armor
+302	Minerva Bustier
+303	Mirage Vest
+304	Brave Suit
+305	Sage's Robe
+308	Gaius Caligae
+309	Brigand's Gloves
+310	Onion Gloves
+311	Empyreal Armband
+312	Tynar Rouge
+313	Sage's Ring
