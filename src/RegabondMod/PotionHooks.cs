@@ -112,6 +112,15 @@ internal static unsafe class PotionHooks
         catch { return 0; }
     }
 
+    /// <summary>2.29.6: the item a non-menu action stands for (the Geomancy bonus's Potion/Ether/cure follow-ups run as
+    /// kind 0x11 abilities, which never set the used-item byte, so the item formulas read a stale item and did nothing).</summary>
+    public static bool SetItem(int itemId)
+    {
+        if (_itemIndex == null || itemId < 0xF0 || itemId > 0xFF) return false;
+        *_itemIndex = (byte)(itemId - 0xF0);
+        return true;
+    }
+
     private static void OnHp()
     {
         _hpHook!.OriginalFunction();

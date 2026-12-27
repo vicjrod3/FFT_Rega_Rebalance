@@ -105,6 +105,13 @@ internal static unsafe class GeomancerInnate
         if (o != 0 && kind == 0x11 && _attacker >= 0)
         {
             _overrideNow = 0; id = o;
+            // 2.29.6 (2.29.5 run: the Potion follow-up said "no effect" with the caster at half HP): item abilities
+            // 368..381 are items 0xF0..0xFD; set the used-item byte the item formulas read.
+            if (o is >= Potion and <= 381)
+            {
+                bool ok = PotionHooks.SetItem(0xF0 + o - Potion);
+                if (BattleLog.On) BattleLog.Write($"geomancy bonus: used-item byte -> 0x{0xF0 + o - Potion:X}{(ok ? "" : " (potion hooks off - not set)")}");
+            }
             // 2.28.4: the bonus aims at the caster itself (the runner had a stand-in target, see OnRunner).
             int save = *_target; *_target = _attacker;
             try { return _build!.OriginalFunction(unit, kind, id, flag); } finally { *_target = save; }
