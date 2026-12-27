@@ -23,3 +23,15 @@ stays as it is; ranged attacks keep triggering the on-hit cast.
 Option 1, with option 2's stat split for the bonus hit's damage if Regabond wants physical and magic builds apart.
 It keeps both routes useful every battle: the swing is reliable single-target damage, the spell is the area and
 status tool. It changes one routine's settings (no new mechanics), so it is the safest to build and tune.
+
+## Regabond's direction (2026-12-27 07:30)
+Lower the Geomancer job's PA/MA so its hits are weaker than other jobs' (the on-hit cast makes up for it); casting
+directly gets a bonus that is not area or damage.
+
+Proposal sent:
+- Job multipliers (vanilla Geomancer PA 110 / MA 105): PA 90, MA 90 to start. Both the weapon hit and the on-hit
+  Geomancy use them, so the pair lands near a normal job's single hit.
+- Direct-cast bonus, options: (a) status only from a direct cast (the on-hit cast never inflicts status), chance
+  raised to min(90%, X + 6 x PA); (b) an aura for the caster: casting grants a tile buff for a turn (e.g. Protect on
+  grass/stone, Shell on water, Haste on sand, Regen on forest); (c) the target becomes weak to the tile's element
+  until hit by it (the on-hit casts then exploit it). Recommended (a): uses the existing proc hook, clear rule.
