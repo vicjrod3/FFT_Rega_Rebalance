@@ -190,3 +190,12 @@ Each entry: the question, what I chose, why. Everything here can be changed with
   60 passes); the help-line check no longer wipes it each frame. The timing line now counts VirtualQuery calls, to
   confirm that was the 16 ms.
 - Tests\hpcap.txt (the 2.18 HP test) moved to Tests\_off-20261227 (coordinator: it's our switch).
+
+## 18. 2.25.3 run follow-ups (2.25.4, 2026-12-27; research/test_run_2_25_3.md)
+- Refusal (Regabond: use vanilla's own "not enough"): vanilla's only gil check is the Recruit command's entry gate on
+  the Guild menu (state 0x14), which shows 0xB811 through 0x2D541C(msg, -1). The refusal now goes to that menu and
+  calls that same routine right after the frame. No text swap.
+- Job box number: now a copy of the "gJP" label piece (the one piece that stays where it's put), sized like the JP
+  number, in the same board.
+- Grid: "gil" gets 10 px more room; values 78% and labels 62% of the row text (were 86% / 70%).
+- Frame cost: the pointer-check cache survives selection changes; reset only on a new screen or every 60 passes.

@@ -159,7 +159,7 @@ internal static unsafe class UiTextProbe
     // goes with it (30 vs 32). Values are ListValuePct of the row's "Lv." text size, labels ListLabelPct.
     private const string ListLabelScale = "";
     private const string ListScale = "", ListComma = ",";
-    private const int ListLabelRoom = 50, ListGilRoom = 36, ListValuePct = 86, ListLabelPct = 70;
+    private const int ListLabelRoom = 50, ListGilRoom = 46, ListValuePct = 78, ListLabelPct = 62; // 2.25.4 (Regabond): a space after "gil", both a notch smaller (were 36 / 86% / 70%)
     private const int NodeSizeA = 0x48, NodeSizeB = 0x4C;
     private static int _sizeLogs; private static bool _sizeLogged => _sizeLogs >= 4;
     private static void SetSize(byte* node, byte* src, int pct, string what)
@@ -257,7 +257,7 @@ internal static unsafe class UiTextProbe
         // 2.25.2: skipped while the fee, the selection and the screen are unchanged (full pass at least every 12 frames)
         long gp = HashCode.Combine(fee.Value.scaled, SelectedIndex?.Invoke() ?? -1, MenuState?.Invoke() ?? -1, _feeAll.Count);
         if (gp == _glPrint && ++_glSkip < 12) return;
-        bool gchanged = gp != _glPrint;
+        long gscreen = HashCode.Combine(gs, _feeAll.Count); bool gchanged = gscreen != _glScreen; _glScreen = gscreen;
         _glPrint = gp; _glSkip = 0;
         if (gchanged || ++_glPasses >= 60) { _pages.Clear(); _glPasses = 0; }
         foreach (nint a in _feeAll.ToArray())
@@ -1004,28 +1004,12 @@ internal static unsafe class UiTextProbe
         // The TextBoard lays out its own "Num" piece, so the copy now goes into the first ancestor that isn't a
         // TextBoard, at the same place on screen (x/y plus the boards' offsets). The label and bar copies drew where
         // placed and stay in the board.
-        // 2.25.3: the 2.25.2 run showed the number's layer is the TextBoardJp component's root, which has no parent
-        // pointer (the climb stopped at once). The way out is the walk's recorded chain (component, reference node,
-        // component, ...): leave through every reference node named TextBoard* and put the copy beside the last one, in
-        // the layer that holds it (ButtonJob's), with the offsets of everything passed on the way.
-        byte* vParent = layer, vAfter = num; int ox = 0, oy = 0;
-        if (_ancestors.TryGetValue((nint)num, out var vchain))
-        {
-            int px = 0, py = 0;
-            foreach (nint e in vchain)
-            {
-                if (e < 0) { byte* root = (byte*)(-e) + WidgetRoot; px += *(int*)(root + NodeX); py += *(int*)(root + NodeY); continue; }
-                byte* rn = (byte*)e;
-                if (!Readable(e, 0x140) || !Str(*(byte**)(rn + NodeName)).StartsWith("TextBoard", StringComparison.Ordinal)) break;
-                byte* up = *(byte**)(rn + NodeParent);
-                if (up == null || !Readable((nint)up, LayerFirst + 8)) break;
-                px += *(int*)(rn + NodeX); py += *(int*)(rn + NodeY);
-                vParent = up; vAfter = rn; ox = px; oy = py;
-            }
-        }
-        else BattleLog.Write("GJP: equipment job box number has no recorded chain; it stays in its board");
-        if (vParent != layer) BattleLog.Write($"GJP: equipment job box number goes in {Str(*(byte**)(vParent + NodeName))} (offset {ox},{oy})");
-        var v = Dup(ui, num, vParent, vAfter, vx + ox, *(int*)(num + NodeY) + oy, new Copy { Kind = 'V', Original = (nint)num, BaseX = vx + ox, DigitW = EquipDigitW, RightBox = true });
+        // 2.25.4 (Regabond, 2.25.3 run: moved out to ButtonJob's layer, the number drew at the start of the line,
+        // "6743Machinist"): both containers place their pieces themselves, whatever x is written. Only one kind of piece
+        // stayed where it was put: the "Title" copy (the "gJP" label). So the number is now a copy of that label piece too,
+        // in the same board, set to the JP number's size, right after "gJP".
+        var v = Dup(ui, title, layer, title, vx, *(int*)(title + NodeY), new Copy { Kind = 'V', Original = (nint)num, BaseX = vx, DigitW = EquipDigitW, RightBox = true });
+        if (v != null) { *(int*)(v + NodeW) = *(int*)(num + NodeW); *(int*)(v + NodeH) = *(int*)(num + NodeH); SetSize(v, num, 100, "job box gJP number"); }
         if (v != null) made++;
         return made;
     }
@@ -1305,7 +1289,7 @@ internal static unsafe class UiTextProbe
     // passes only as long as one pass, each parent's child list, owner visibility and
     // fee/gJP are worked out once per pass, and the pass is skipped while nothing it reads has changed (with a full pass
     // at least every 12 frames, so fades still follow).
-    private static long _vlPrint, _glPrint; private static int _vlSkip, _glSkip, _vlPasses, _glPasses;
+    private static long _vlPrint, _glPrint, _vlScreen, _glScreen; private static int _vlSkip, _glSkip, _vlPasses, _glPasses;
     private static readonly Dictionary<nint, HashSet<nint>> _vlKids = new();
     private static readonly Dictionary<nint, bool> _vlShown = new();
     private static readonly Dictionary<int, int> _vlFee = new(), _vlGjp = new();
@@ -1341,7 +1325,10 @@ internal static unsafe class UiTextProbe
         // 2.25.3 (2.25.2 run: a full pass still cost ~16 ms, every 12th frame): the pointer-check cache is now reset only
         // when the screen or selection changes (or every 60 full passes), not on every refresh pass; a refresh with a
         // warm cache makes no VirtualQuery calls. The timing line counts the calls that were made.
-        bool changed = vprint != _vlPrint;
+        // 2.25.4 (2.25.3 log: ~100-400 VirtualQuery calls and ~18 ms on each cursor move): a new selection no longer
+        // resets the cache, only a new screen (menu state, copies, help line) or 60 passes.
+        long screen = HashCode.Combine(MenuState?.Invoke() ?? -1, _copies.Count, _helpNode != null ? (nint)_helpNode : 0);
+        bool changed = screen != _vlScreen; _vlScreen = screen;
         _vlPrint = vprint; _vlSkip = 0;
         if (changed || ++_vlPasses >= 60) { _pages.Clear(); _vlPasses = 0; }
         _vlKids.Clear(); _vlShown.Clear(); _vlFee.Clear(); _vlGjp.Clear();

@@ -330,9 +330,19 @@ internal sealed unsafe class GuildHooks
                         int fee = Scaled(i, _feeOriginal(i)), gil = _getVar(0x2C);
                         if (gil < fee)
                         {
-                            _subst = _textHook != null;
+                            _subst = _textHook != null && _message == null;
                             string how;
-                            if (_setState != null && _show != null && _subst)
+                            if (_setState != null && _message != null)
+                            {
+                                // 2.25.4 (Regabond, 2.25.3 run: no box, back on the Guild menu): 0x14 is the Guild menu
+                                // (Recruit/Rename). Vanilla's own "not enough gil" lives there: the Recruit command's
+                                // entry gate shows 0xB811 through 0x2D541C(msg, -1). The refusal now goes to that menu
+                                // and, once GuildFrame has run, asks for that same message the same way.
+                                _setState(ListState); _pendingNoGil = true;
+                                st = *_menuState; _substState = st; _substAt = Environment.TickCount64;
+                                how = $"state 0x{HireState:X} -> 0x{st & 0xFFFF:X} (the Guild menu) through the game's state change; vanilla's entry-gate message 0xB811 via 0x2D541C(msg, -1) after the frame";
+                            }
+                            else if (_setState != null && _show != null && _subst)
                             {
                                 _setState(ListState); _show(ForgedMessage, -1);
                                 st = *_menuState; _substState = st; _substAt = Environment.TickCount64;
@@ -355,8 +365,15 @@ internal sealed unsafe class GuildHooks
             }
         }
         catch { }
-        return _frameHook!.OriginalFunction(a, b, c, d);
+        nint ret = _frameHook!.OriginalFunction(a, b, c, d);
+        if (_pendingNoGil)
+        {
+            _pendingNoGil = false;
+            try { _message!(NoGilMessage, -1); if (BattleLog.On) BattleLog.Write($"guild afford: 0x2D541C(0xB811, -1) after the frame, state 0x{*_menuState & 0xFFFF:X}"); } catch { }
+        }
+        return ret;
     }
+    private bool _pendingNoGil;
 
     private const string BuildSig = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 54 41 55 41 56 41 57 48 83 EC 20 E8 ?? ?? ?? ?? 33 DB 44 8B F8 85 C0 0F 88 ?? ?? ?? ?? E8 ?? ?? ?? ?? 8B EB 4C 8D 2D ?? ?? ?? ?? 44 8B F3 48 8D 3D ?? ?? ?? ?? 44 8B E3 83 FD 08";
     private const string MenuUnitSig = "48 89 5C 24 18 55 56 57 41 56 41 57 48 81 EC 30 02 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 20 02 00 00 44 8A 41 01 48 8B E9 4C 63 F2 48 8B D1 48 8D 4C 24 20 C7 05 ?? ?? ?? ?? 01 00 00 00";
