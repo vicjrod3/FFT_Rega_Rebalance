@@ -170,3 +170,8 @@ Each entry: the question, what I chose, why. Everything here can be changed with
   and 2.24.1 logs. That predates 2.25; on the list to look at.
 - Axe test: Regabond tested the axe cleave on this save before, so an axe is in the inventory; next run equips it from
   the Equip menu instead of the shop.
+- 2.25.2 performance (no-impact rule): the gJP values pass ran in full on every active frame and redid per-copy work
+  (a VirtualQuery per pointer check after a cache reset, a walk of the parent's children, a 24-level visibility walk,
+  the fee routine). Now that work is done once per pass, and the pass (and the fee-text pass) is skipped while the
+  selection, menu state, pool and copies are unchanged, with a full pass at least every 12 frames so fades still
+  follow. Cost: a value can lag a changed screen by up to ~0.2 s. The next run's "ui timing" lines measure it.

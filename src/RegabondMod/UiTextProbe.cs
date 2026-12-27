@@ -247,9 +247,13 @@ internal static unsafe class UiTextProbe
     private static readonly Dictionary<nint, (string game, string written)> _feeText = new();
     private static void GuildLines()
     {
-        _pages.Clear();
         var fee = GuildFee?.Invoke();
         if (fee == null) return;
+        // 2.25.2: skipped while the fee, the selection and the screen are unchanged (full pass at least every 12 frames)
+        long gp = HashCode.Combine(fee.Value.scaled, SelectedIndex?.Invoke() ?? -1, MenuState?.Invoke() ?? -1, _feeAll.Count);
+        if (gp == _glPrint && ++_glSkip < 12) return;
+        _glPrint = gp; _glSkip = 0;
+        _pages.Clear();
         foreach (nint a in _feeAll.ToArray())
         {
             byte* n = (byte*)a;
@@ -1275,10 +1279,48 @@ internal static unsafe class UiTextProbe
         }
     }
 
+    // 2.25.2 (Regabond's no-performance-impact rule; the 2.24.1 and 2.25.0 logs had this pass at up to 25 ms a frame on
+    // the recruit and Status pages, 4-8 ms average): the pass ran in full on every active frame, and each copy redid
+    // the same work: a page-cache reset (so every pointer check was a VirtualQuery again), a walk of its parent's whole
+    // child list, its owner's 24-level visibility walk, and the game's fee routine. Now the page cache is kept between
+    // passes only as long as one pass, each parent's child list, owner visibility and
+    // fee/gJP are worked out once per pass, and the pass is skipped while nothing it reads has changed (with a full pass
+    // at least every 12 frames, so fades still follow).
+    private static long _vlPrint, _glPrint; private static int _vlSkip, _glSkip;
+    private static readonly Dictionary<nint, HashSet<nint>> _vlKids = new();
+    private static readonly Dictionary<nint, bool> _vlShown = new();
+    private static readonly Dictionary<int, int> _vlFee = new(), _vlGjp = new();
+    private static bool AliveCached(Copy c)
+    {
+        if (c.Ui == 0 || !IsUi(c.Ui)) return false;
+        if (!_vlKids.TryGetValue(c.Parent, out var kids))
+        {
+            kids = new HashSet<nint>();
+            byte* parent = (byte*)c.Parent;
+            if (Readable(c.Parent, LayerFirst + 8))
+            {
+                int guard = 0;
+                for (byte* n = *(byte**)(parent + LayerFirst); n != null && guard++ < 256 && Readable((nint)n, 0x40); n = *(byte**)(n + NodeNext)) kids.Add((nint)n);
+            }
+            _vlKids[c.Parent] = kids;
+        }
+        return kids.Contains(c.Node);
+    }
+    private static bool OwnerShown(nint owner)
+    {
+        if (!_vlShown.TryGetValue(owner, out bool v)) _vlShown[owner] = v = Showing((byte*)owner) && OwnerUiShown(owner);
+        return v;
+    }
+    private static int FeeOf(int i) { if (!_vlFee.TryGetValue(i, out int v)) _vlFee[i] = v = GuildFeeOf!(i); return v; }
+    private static int GjpOf(int i) { if (!_vlGjp.TryGetValue(i, out int v)) _vlGjp[i] = v = CandidateGjp!(i); return v; }
+
     private static void ValueLines()
     {
-        _pages.Clear();
         int pool = SelectedPool?.Invoke() ?? -1;
+        long vprint = HashCode.Combine(pool, SelectedIndex?.Invoke() ?? -1, MenuState?.Invoke() ?? -1, _guildMode, _copies.Count, _helpNode != null ? (nint)_helpNode : 0);
+        if (vprint == _vlPrint && ++_vlSkip < 12) return;
+        _vlPrint = vprint; _vlSkip = 0; _pages.Clear(); // one pointer-check cache reset per full pass
+        _vlKids.Clear(); _vlShown.Clear(); _vlFee.Clear(); _vlGjp.Clear();
         bool cardUp = _cardTitles.Any(CardShowing);
         bool gridNow = OnJobGrid();
         if (gridNow != _gridRaw) { _gridRaw = gridNow; _gridSince = DateTime.Now; }
@@ -1293,12 +1335,12 @@ internal static unsafe class UiTextProbe
         }
         foreach (var c in _copies.ToArray())
         {
-            if (!Alive(c)) { _copies.Remove(c); continue; }
+            if (!AliveCached(c)) { _copies.Remove(c); continue; }
             byte* n = (byte*)c.Node;
             if (c.Kind == 'G')
             {
-                bool on = _guildMode && Showing((byte*)c.Owner) && OwnerUiShown(c.Owner) && GuildFeeOf!(c.Index) > 0;
-                int gjp = on ? CandidateGjp!(c.Index) : -1;
+                bool on = _guildMode && OwnerShown(c.Owner) && FeeOf(c.Index) > 0;
+                int gjp = on ? GjpOf(c.Index) : -1;
                 on &= gjp >= 0;
                 if (n[NodeVisible] != (on ? 1 : 0)) { n[NodeVisible] = (byte)(on ? 1 : 0); n[NodeDirty] = 1; }
                 string gt = on ? ListScale + Formatted(gjp, "1" + ListComma + "000") + (c.Fixed == "label" ? "" : " gJP") : "";
@@ -1331,7 +1373,7 @@ internal static unsafe class UiTextProbe
             }
             if (c.Kind == 'H')
             {
-                bool on = _guildMode && Showing((byte*)c.Owner) && OwnerUiShown(c.Owner) && GuildFeeOf!(c.Index) > 0;
+                bool on = _guildMode && OwnerShown(c.Owner) && FeeOf(c.Index) > 0;
                 if (n[NodeVisible] != (on ? 1 : 0)) { n[NodeVisible] = (byte)(on ? 1 : 0); n[NodeDirty] = 1; }
                 string ht = ListLabelScale + "gil";
                 if (on && c.Shown != ht && *(int*)(n + NodeType) == TextNode) { Write(n, ht); Grey(n); c.Shown = ht; }
@@ -1339,8 +1381,8 @@ internal static unsafe class UiTextProbe
             }
             if (c.Kind == 'C' || c.Kind == 'K' || c.Kind == 'B')
             {
-                bool on = _guildMode && Showing((byte*)c.Owner) && OwnerUiShown(c.Owner) && GuildFeeOf!(c.Index) > 0
-                          && (c.Kind == 'C' || (CandidateGjp!(c.Index) >= 0));
+                bool on = _guildMode && OwnerShown(c.Owner) && FeeOf(c.Index) > 0
+                          && (c.Kind == 'C' || (GjpOf(c.Index) >= 0));
                 if (c.Kind == 'K' && c.Fixed == "banner" && on && c.Shown != "gJP" && *(int*)(n + NodeType) == TextNode) { Write(n, "gJP"); c.Shown = "gJP"; }
                 if (n[NodeVisible] != (on ? 1 : 0)) { n[NodeVisible] = (byte)(on ? 1 : 0); n[NodeDirty] = 1; }
                 string kt = c.Fixed == "banner" ? "gJP" : ListLabelScale + "gJP";
@@ -1349,16 +1391,16 @@ internal static unsafe class UiTextProbe
             }
             if (c.Kind == 'F')
             {
-                bool on = _guildMode && Showing((byte*)c.Owner) && OwnerUiShown(c.Owner);
-                int feeK = on ? GuildFeeOf!(c.Index) : -1;
+                bool on = _guildMode && OwnerShown(c.Owner);
+                int feeK = on ? FeeOf(c.Index) : -1;
                 on &= feeK > 0;
                 if (n[NodeVisible] != (on ? 1 : 0)) { n[NodeVisible] = (byte)(on ? 1 : 0); n[NodeDirty] = 1; }
                 string ft = on ? ListScale + Formatted(feeK, "1" + ListComma + (c.Fixed == "coin" || c.Fixed == "gilpiece" ? "000" : "000 gil")) : "";
                 if (on && c.Shown != ft && *(int*)(n + NodeType) == TextNode) { Write(n, ft); c.Shown = ft; }
                 continue;
             }
-            bool show = pool >= 0 && (c.Panel ? Showing((byte*)c.Owner) && OwnerUiShown(c.Owner)
-                                              : !c.Header || (grid && !cardUp) || (_guildMode && Showing((byte*)c.Owner) && OwnerUiShown(c.Owner)));
+            bool show = pool >= 0 && (c.Panel ? OwnerShown(c.Owner)
+                                              : !c.Header || (grid && !cardUp) || (_guildMode && OwnerShown(c.Owner)));
             // 2.11.9: on the status pages the label piece carries the whole line, "gJP 1293", left-aligned where the
             // label sits; the separate right-aligned number overlapped the label (the copies' widths aren't measured).
             // 2.12.0: back to label + number pieces (the one-string line sat too far right: the piece's alignment isn't

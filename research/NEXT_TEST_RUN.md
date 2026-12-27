@@ -1,4 +1,4 @@
-# Next test run: one launch (2.25.1, 2026-12-27)
+# Next test run: one launch (2.25.2, 2026-12-27)
 
 Switches: guildafford, uniquetest (+ Logs\enable.txt). Save: geo-1223, restored after.
 
@@ -11,3 +11,4 @@ Switches: guildafford, uniquetest (+ Logs\enable.txt). Save: geo-1223, restored 
 5. Reload the manual save; equip an axe (from the inventory via Equip) on the Geomancer; random battle, one swing at two
    adjacent foes: Nature's Wrath on each.
 6. Close the game. The log's "guild face probe" lines (portrait research) are read afterwards.
+7. Afterwards I check the log's "ui timing" lines on the recruit and Status pages (target: well under 1 ms a frame).
