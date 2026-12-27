@@ -122,10 +122,64 @@ internal sealed unsafe class GuildHooks
             {
                 sb.Append($"; menu unit 0x{(long)mu:X}:");
                 for (int k = 0; k < 0x80; k++) sb.Append(k % 16 == 0 ? $" |{k:X2}:" : " ").Append($"{((byte*)mu)[k]:X2}");
+                // 2.25.1: every candidate's menu unit has 0x20 at +0x2C, and the game's face routines (0x2B5644 and
+                // its copies) take a roster index and read that slot's first byte (char id: <0x80 unique, 0x80/0x81
+                // generic -> job*2-0x34/-0x33) and job (+2). If the recruit page stages the candidate in roster slot
+                // +0x2C, that slot's bytes show why the face is a generic one.
+                int slot = *(short*)((byte*)mu + 0x2C);
+                if (slot is >= 0 and < RosterCount && _roster != null)
+                {
+                    byte* rs = _roster + slot * RosterSize;
+                    sb.Append($"; roster slot {slot}:");
+                    for (int k = 0; k < 8; k++) sb.Append($" {rs[k]:X2}");
+                }
             }
             BattleLog.Write(sb.ToString());
         }
         catch { }
+    }
+
+    // 2.25.1 probe (Logs\enable.txt only): which of the game's face routines the recruit page uses, with which roster
+    // index, and what face it returns. The four are the copies of the generic-face formula (job*2-0x34) that take a
+    // roster index in ecx: the two small ones, 0x2B5644 and 0x32AB3C (0x300768/0x300D74 are whole screen builders whose
+    // arguments aren't known, so they aren't hooked). Logged only while the Guild is open, 40 calls each.
+    private static readonly (string name, string sig)[] FaceSigs =
+    {
+        ("0x2B5644", "48 89 5C 24 08 48 89 74 24 10 33 D2 48 8D 35 ?? ?? ?? ?? 44 8B D2 83 F9 36"),
+        ("0x32AB3C", "48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 48 89 78 20 41 57 48 83 EC 20 45 33 DB 4C 8D 3D ?? ?? ?? ??"),
+    };
+    private readonly List<IHook<PassFn>> _faceHooks = new();
+    private readonly List<PassFn> _faceFns = new();
+    private readonly int[] _faceLogs = new int[2];
+    private void SetupFaceProbe(ExeImage exe, IReloadedHooks hooks, nint exeBase)
+    {
+        var found = new List<string>();
+        for (int k = 0; k < FaceSigs.Length; k++)
+        {
+            nint a = exe.Find(FaceSigs[k].sig);
+            if (a == 0) continue;
+            int idx = k; IHook<PassFn>? h = null;
+            PassFn fn = (p1, p2, p3, p4) =>
+            {
+                nint r = h!.OriginalFunction(p1, p2, p3, p4);
+                try
+                {
+                    if (_guildOpened && _faceLogs[idx] < 40)
+                    {
+                        _faceLogs[idx]++;
+                        int ri = (int)p1;
+                        string slot = "";
+                        if (ri is >= 0 and < RosterCount && _roster != null) { byte* rs = _roster + ri * RosterSize; slot = $" slot bytes {rs[0]:X2} {rs[1]:X2} {rs[2]:X2}"; }
+                        BattleLog.Write($"guild face probe: {FaceSigs[idx].name}(ecx {ri}, rdx 0x{(long)p2:X}) -> {(short)r}{slot}; state 0x{(_menuState != null ? *_menuState & 0xFFFF : -1):X} sel {(_selected != null ? *_selected : -1)}");
+                    }
+                }
+                catch { }
+                return r;
+            };
+            h = hooks.CreateHook(fn, (long)a).Activate();
+            _faceHooks.Add(h); _faceFns.Add(fn); found.Add($"{FaceSigs[k].name} at 0x{a - exeBase:X}");
+        }
+        BattleLog.Write($"guild face probe: hooks on {string.Join(", ", found)}");
     }
 
     /// <summary>2.9.17: the Guild's one fee value (shown in the title and the fee board, and the gil check before a hire;
@@ -216,6 +270,13 @@ internal sealed unsafe class GuildHooks
     // and Continue stays there.
     private const string SetStateSig = "83 F9 34 0F 8D ?? ?? ?? ?? 48 89 5C 24 08 57 48 83 EC 20 0F BF 15 ?? ?? ?? ?? 33 FF 44 0F BF 05 ?? ?? ?? ?? 44 8B C9 66 44 89 0D ?? ?? ?? ??";
     private const int GridState = 0x2B;
+    // 2.25.1: the 2.25.0 run: the refusal ran (log: "state 0x2E -> 0x2B ... with the 0xB811 text", the box's text was
+    // looked up) but the grid came back empty and no box showed; the next confirm went to the recruit page. Going to the
+    // grid from the hire state skips the page's own teardown, so the grid isn't rebuilt. GuildFrame (static read) applies
+    // a requested state as 0x2C4880(next) then 0x2C40BC(id, ...): the confirm box is (0xF826, current state) and the
+    // hire's own box is 0x2C4880(0x14) then (0xF821, -1). The refusal now goes back to the recruit page (0x15, still
+    // built under the confirm box) and opens the box as the hire does, (0xF821, -1); Continue stays on the page.
+    private const int PageState = 0x15;
     [Function(CallingConventions.Microsoft)] public delegate void StateFn(int state);
     private StateFn? _setState;
     private int _substState = -1; private long _substAt;
@@ -267,9 +328,9 @@ internal sealed unsafe class GuildHooks
                             string how;
                             if (_setState != null && _show != null && _subst)
                             {
-                                _setState(GridState); _show(ForgedMessage, GridState);
+                                _setState(PageState); _show(ForgedMessage, -1);
                                 st = *_menuState; _substState = st; _substAt = Environment.TickCount64;
-                                how = $"state 0x{HireState:X} -> 0x{st & 0xFFFF:X} through the game's state change, recruit box (back to the grid) with the 0xB811 text";
+                                how = $"state 0x{HireState:X} -> 0x{st & 0xFFFF:X} through the game's state change, recruit box (back on the recruit page, box as the game's own hire box: id, -1) with the 0xB811 text";
                             }
                             else
                             {
@@ -354,6 +415,7 @@ internal sealed unsafe class GuildHooks
             _menuHook = hooks.CreateHook<MenuUnitFn>(_menuFn = OnMenuUnit, (long)menu).Activate();
             _menuUnit = _menuHook.OriginalFunction;
             _hook = hooks.CreateHook(_fn = OnBuild, (long)build).Activate();
+            if (BattleLog.On) SetupFaceProbe(exe, hooks, exeBase);
             nint fee = exe.Find(FeeSig), hire = exe.Find(HireSig);
             // Hire site: movsx ecx, [selected]; call fee; neg eax; mov ecx, eax; call AddGil (whose +0x0D calls GetVar).
             nint addGil = hire == 0 ? 0 : hire + 0x15 + exe.Int32At(hire + 0x11);

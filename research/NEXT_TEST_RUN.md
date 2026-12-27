@@ -1,15 +1,13 @@
-# Next test run: one launch (2.24.2, 2026-12-26)
+# Next test run: one launch (2.25.1, 2026-12-27)
 
-Switches: repairtest off now (passed). On: guildafford, uniquetest (+ Logs\enable.txt). Save: geo-1223, restored after.
+Switches: guildafford, uniquetest (+ Logs\enable.txt). Save: geo-1223, restored after.
 
-1. Load the top autosave (Ch3, Mandalia Plain, 12/23 14:19).
-2. Warriors' Guild > Recruit grid: screenshot. "gil 5,370" (label first) and "gJP 980": numbers a bit smaller
-   than the name line, labels smaller still and grey from the first look.
-3. Agrias's recruit page: screenshot (name should read "Agrias II"; the portrait is still being traced).
-4. Spend down below her fee (about 10,000 gil), try to recruit her: a "not enough gil" box over the grid, Continue
-   stays on the grid. No gil taken.
-5. Random battle: one axe swing on two foes: Nature's Wrath on each.
-6. Reload the same autosave (gil is back), recruit Agrias for real (the test save is thrown away afterwards):
-   screenshot her portrait in the party roster.
-7. Any shop: no star and no "Tier:" line on ordinary gear; a Legendary item, if one is in view, keeps "★" and "Tier: Legendary".
-8. Close the game and Reloaded-II.
+1. Load the top autosave (Ch3). Save it to a manual slot first, so later reloads have a fixed point.
+2. Warriors' Guild > Recruit: open the returning unique's recruit page. Screenshot the job bar: "JP 200 |gJP 5,373"
+   with the gJP number after its label, nothing drawn over JP.
+3. Units > Status on any party unit: same job bar check ("JP 371 |gJP 173").
+4. Spend below the unique's fee, try to recruit: a "not enough gil" box over the recruit page; Continue stays on the
+   page; no gil taken.
+5. Reload the manual save; equip an axe (from the inventory via Equip) on the Geomancer; random battle, one swing at two
+   adjacent foes: Nature's Wrath on each.
+6. Close the game. The log's "guild face probe" lines (portrait research) are read afterwards.

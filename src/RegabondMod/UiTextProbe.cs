@@ -988,7 +988,21 @@ internal static unsafe class UiTextProbe
         if (l != null) { *(int*)(l + NodeW) = *(int*)(title + NodeW) + EquipDigitW; made++; }  // "gJP" is a letter longer than "JP"
         // the number starts after "gJP" (the label box is the JP label's width plus a letter)
         int vx = *(int*)(title + NodeX) + shift + *(int*)(title + NodeW) + EquipDigitW + 6;
-        var v = Dup(ui, num, layer, num, vx, *(int*)(num + NodeY), new Copy { Kind = 'V', Original = (nint)num, BaseX = vx, DigitW = EquipDigitW, RightBox = true });
+        // 2.25.1 (2.25.0 run: "JP 8803" and an empty "gJP" on the recruit and Status pages; 371 and 173 drawn over each
+        // other): the number copy was drawn on the JP number's own spot, right-aligned in the same box, whatever its x.
+        // The TextBoard lays out its own "Num" piece, so the copy now goes into the first ancestor that isn't a
+        // TextBoard, at the same place on screen (x/y plus the boards' offsets). The label and bar copies drew where
+        // placed and stay in the board.
+        byte* vParent = layer, vAfter = num; int ox = 0, oy = 0;
+        for (int d = 0; d < 4; d++)
+        {
+            byte* up = *(byte**)(vParent + NodeParent);
+            if (up == null || !Readable((nint)up, LayerFirst + 8) || !Str(*(byte**)(vParent + NodeName)).StartsWith("TextBoard", StringComparison.Ordinal)) break;
+            ox += *(int*)(vParent + NodeX); oy += *(int*)(vParent + NodeY);
+            vAfter = vParent; vParent = up;
+        }
+        if (vParent != layer) BattleLog.Write($"GJP: equipment job box number goes in {Str(*(byte**)(vParent + NodeName))} (offset {ox},{oy})");
+        var v = Dup(ui, num, vParent, vAfter, vx + ox, *(int*)(num + NodeY) + oy, new Copy { Kind = 'V', Original = (nint)num, BaseX = vx + ox, DigitW = EquipDigitW, RightBox = true });
         if (v != null) made++;
         return made;
     }

@@ -151,3 +151,22 @@ Each entry: the question, what I chose, why. Everything here can be changed with
   Bremondt steal, Elidibus trophy) swapped for Move-Find on fitting maps: unit gear is one byte. Map picks are mine
   (Mount Bervenia for Fomalhaut, Beddha for Sagittarius, Mullonde nave for Crown Scepter, END floor for Valhalla);
   review in game.
+
+## 16. 2.25.0 run follow-ups (2.25.1, 2026-12-27)
+- Results file: research/test_run_2_25.md.
+- Refusal: it did run in 2.25.0 (the log has "hire refused" and the box's text lookup), but going to the grid (0x2B)
+  from the hire state left an empty grid and no box. 2.25.1 goes back to the recruit page (0x15) through the game's
+  state change and opens the box the way the game's own hire box opens ((0xF821, -1), read from GuildFrame).
+  Continue should stay on the recruit page instead of the grid: my pick, since the page is still built under the
+  confirm box. Regabond's earlier wording was "stays on the grid"; easy to revisit once a box shows at all.
+- Job-box gJP number: it was drawn on top of the JP number. My read is that the TextBoard lays out its "Num" piece
+  itself; 2.25.1 puts the copy in the first ancestor that isn't a TextBoard, at the same place on screen. Not confirmed
+  in game.
+- Portrait: not fixed. The game's face routines (0x2B5644 and 4 copies, static read) take a roster index and use the
+  slot's char byte (<0x80 unique, 0x80/0x81 generic: job*2-0x34/-0x33), which explains Dycedarg for Agrias (job 30)
+  but not where the page gets its generic byte. 2.25.1 adds a probe (Logs only): it logs the two small face routines'
+  calls while the Guild is open, plus the roster slot at the menu unit's +0x2C (0x20 for every candidate).
+- Performance note: the recruit and Status pages cost 4-8 ms of mod time per frame ("values" ~17 ms max) in the 2.25.0
+  and 2.24.1 logs. That predates 2.25; on the list to look at.
+- Axe test: Regabond tested the axe cleave on this save before, so an axe is in the inventory; next run equips it from
+  the Equip menu instead of the shop.
