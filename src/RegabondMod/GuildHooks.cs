@@ -374,6 +374,20 @@ internal sealed unsafe class GuildHooks
         }
         catch { }
         nint ret = _frameHook!.OriginalFunction(a, b, c, d);
+        if (_pendingNoGil && _uiMessage != null && _uiMessageObj != null)
+        {
+            // 2.28.1: the Ivalice Chronicles Guild menu's own gate (0x1AE6D5: gil var 0x2C < 1,500 -> 0x152494(UI object,
+            // 0x21D)) shows "not enough gil" through the new UI, not the old message routine (2.28.0 log: vanilla's
+            // refusal never called 0x2D541C). The refusal calls the same thing once it is back on the Guild menu.
+            _pendingNoGil = false;
+            try
+            {
+                nint g = *_uiMessageObj; nint o = g != 0 ? *(nint*)(g + 0x10) : 0; nint ui = o != 0 ? *(nint*)(o + 0x98) : 0;
+                if (ui != 0) { _uiMessage(ui, 0x21D); if (BattleLog.On) BattleLog.Write($"guild afford: Ivalice UI message 0x21D shown (UI 0x{ui:X})"); }
+                else if (BattleLog.On) BattleLog.Write("guild afford: Ivalice UI object not ready - no message");
+            }
+            catch (Exception e) { if (BattleLog.On) BattleLog.Write($"guild afford: UI message failed ({e.Message})"); }
+        }
         if (_pendingNoGil && _menuStepHook != null) { _pendingNoGil = false; if (!ReplayGate()) { try { _message!(NoGilMessage, -1); } catch { } } }
         if (_pendingNoGil && _menuStepHook == null)
         {
@@ -383,6 +397,9 @@ internal sealed unsafe class GuildHooks
         return ret;
     }
     private bool _pendingNoGil; private long _pendingAt;
+    private const string UiGateSig = "BF 2C 00 00 00 8B CF E8 ?? ?? ?? ?? 3D DC 05 00 00 7D ?? 48 8B 05 ?? ?? ?? ?? BA 1D 02 00 00 48 8B 48 10 48 8B 89 98 00 00 00 E8";
+    [Function(CallingConventions.Microsoft)] public delegate void UiMessageFn(nint ui, int id);
+    private UiMessageFn? _uiMessage; private nint* _uiMessageObj;
     private const string GuildMenuSig = "48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 4C 89 60 20 41 56 48 83 EC 20 48 63 41 04 4C 8D 25 ?? ?? ?? ??";
     [Function(CallingConventions.Microsoft)] public delegate nint SoundFn(nint obj, int a, int b);
     private SoundFn? _sound; private nint* _soundObj;
@@ -572,6 +589,16 @@ internal sealed unsafe class GuildHooks
                     log($"Guild can't-afford: vanilla's gate message replayed on the Guild menu (step at 0x{gm - exeBase:X}).", false);
                 }
                 else log("Guild can't-afford: Guild menu step not found (refusal shows no message).", true);
+            }
+            if (gf != 0)
+            {
+                nint ug = exe.Find(UiGateSig);
+                if (ug != 0)
+                {
+                    _uiMessageObj = (nint*)(ug + 26 + exe.Int32At(ug + 22));
+                    _uiMessage = hooks.CreateWrapper<UiMessageFn>((long)(ug + 47 + exe.Int32At(ug + 43)), out _);
+                    log($"Guild can't-afford: the Guild menu's own message (gate at 0x{ug - exeBase:X}).", false);
+                }
             }
             if (gf != 0) { _frameHook = hooks.CreateHook<PassFn>(_frameFn = OnGuildFrame, (long)gf).Activate(); log($"Guild can't-afford check on (GuildFrame at 0x{gf - exeBase:X}).", false); }
             else if (AffordCheck) log("Guild can't-afford check: GuildFrame not found.", true);

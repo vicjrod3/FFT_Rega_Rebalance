@@ -208,7 +208,13 @@ internal static unsafe class GeomancerInnate
             if (Environment.TickCount64 - _at > 5000) { Clear(); return _runner!.OriginalFunction(outId); }
             q = (ushort*)(Unit(_attacker) + Queued);
             if (!_set) { if (*q != 0) return _runner!.OriginalFunction(outId); *q = NatureWrath; _set = true; }
-            else if (*q != NatureWrath) { _attacker = -1; _set = false; return _runner!.OriginalFunction(outId); }
+            else if (*q != NatureWrath)
+            {
+                // 2.28.1 (2.28.0 run: bonuses detected, none ran): the game clears the queued words when it sets up the
+                // action's reactions, so a bonus queued at detection is gone by the runner's call: queue it again here.
+                if (*q == 0 && _abilities.Count > 0 && _abilities[0] != 0) *q = NatureWrath;
+                else { _attacker = -1; _set = false; return _runner!.OriginalFunction(outId); }
+            }
             for (int i = 0; i < _attacker; i++)                  // someone before it reacts first; ours waits
                 if (*(ushort*)(Unit(i) + Queued) != 0) { *q = 0; int r0 = _runner!.OriginalFunction(outId); *q = NatureWrath; return r0; }
             for (int i = _attacker + 1; i < 21; i++)             // later ones wait one call, so none runs with our target
