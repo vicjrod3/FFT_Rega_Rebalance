@@ -6,7 +6,7 @@ namespace FFT.Regabonds.Rebalance;
 
 /// <summary>
 /// Axe cleave (Regabond, 2026-12-24; tested from 2.16.0, always on from 2.19.0): a weapon Attack with an axe hits the
-/// tile in front and the tiles on both sides of the attacker, like the Hydras' Tri-Attack, and never allies.
+/// tile in front and the tiles on both sides of the attacker, like the Hydras' Tri-Attack; since 2.25.9 allies too.
 /// How (fft_enhanced.exe, research/equipment_audit.md "Axe cleave"):
 /// <list type="bullet">
 /// <item>The area routine 0x27FFE8 takes a 20-byte action record (+0 unit, +1 action kind, +2 ability id, +0xA target
@@ -66,7 +66,7 @@ internal sealed unsafe class AxeCleave
         h._hook = hooks.CreateHook<AreaFn>(h._fn = h.OnArea, (long)a).Activate();
         h._execHook = hooks.CreateHook<ExecAreaFn>(h._execFn = h.OnExecArea, (long)x).Activate();
         keep.Add(h);
-        log($"axe cleave: axe attacks hit every foe in front and on both sides, never allies (area hooks at 0x{a - baseAddress:X}, 0x{x - baseAddress:X}).", false);
+        log($"axe cleave: axe attacks hit every unit in front and on both sides, allies included (area hooks at 0x{a - baseAddress:X}, 0x{x - baseAddress:X}).", false);
     }
 
     private bool HoldsAxe(byte* u)
@@ -101,7 +101,9 @@ internal sealed unsafe class AxeCleave
             int tile = o[0x4F] + o[0x50] * *_width + ((o[0x51] >> 7) << 8);
             byte* mark = _tiles + tile * 8 + 5;
             if ((*mark & 0x80) == 0) continue;
-            if (k != unit && (o[UTeam] & 0x30) != team) { hit++; continue; }
+            // 2.25.9 (Regabond: "other weapons don't care if a friendly is in the way and the axe shouldn't care either"):
+            // allies in the arc are hit too; only the attacker's own tile is left out.
+            if (k != unit) { hit++; continue; }
             *mark &= 0x7F; cleared++;
         }
         // 2.25.3 (2.25.2 run: two swings at an adjacent Red Panther two and three height levels below logged "0 foe(s)"
@@ -115,7 +117,7 @@ internal sealed unsafe class AxeCleave
             byte* tm = _tiles + (tx + ty * *_width + (tl << 8)) * 8 + 5;
             if ((*tm & 0x80) == 0) { *tm |= 0x80; forced = true; }
         }
-        if (BattleLog.On) BattleLog.Write($"axe cleave ({where}): {BattleLog.Unit(u)} attacks 3 tiles, {hit} foe(s) in the area, {cleared} ally tile(s) left out{(forced ? $"; target tile ({tx},{ty},{tl}) marked (out of the area's height reach)" : "")}");
+        if (BattleLog.On) BattleLog.Write($"axe cleave ({where}): {BattleLog.Unit(u)} attacks 3 tiles, {hit} unit(s) in the area (allies included){(forced ? $"; target tile ({tx},{ty},{tl}) marked (out of the area's height reach)" : "")}");
         return r;
     }
 

@@ -57,7 +57,7 @@ Delete `enable.txt` to turn it off.
   types bypass evasion (abilities without the Evadeable flag).
 - **Shields** are physical, magic or split. Every item is tagged with its chapter.
 - **Rods and staves** always cast their spell on hit (2.14.0).
-- **Axes** should be area melee weapons (front and both sides) rather than proc weapons (researching). No gear-break
+- **Axes** are area melee weapons (front and both sides) rather than proc weapons; since 2.25.9 they hit allies in the arc too (Regabond: other weapons don't care about friendlies). No gear-break
   procs on axes: Knights already break gear.
 
 ## Already in v2.3 (summary)
