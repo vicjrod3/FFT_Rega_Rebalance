@@ -55,3 +55,43 @@ Rough Lv40 male, Brave/Faith ignored: raw PA ~11, MA ~9.5 at multiplier 100; swo
 - (e) Other idea: the direct cast uses the target's tile instead of the caster's, so you choose the element and
   status by where the foe stands: medium (the runner reads the reactor's tile; the cast path needs a tile swap).
 Recommendation: 85/85 multipliers + (a); (b) as a follow-up if the cast still feels flat.
+
+## 2.26.0 built: Geomancer PA/MA 85/85. Direct-cast self-buff approved (mapping being chosen)
+
+### The 12 Geomancy abilities (ids 126-137; our data changes only JP 60 and the status chance)
+Terrain lists are vanilla's, from memory (approximate); status per HANDOFF #20.
+| Ability | Terrain (approx.) | Status it inflicts |
+|---|---|---|
+| Sinkhole | natural surface, road, wasteland | Immobilize |
+| Torrent | river, lake, canal, waterway | Toad |
+| Tanglevine | grassland, underbrush, vines | Stop |
+| Contortion | stone floor, brick, stairs | Petrify |
+| Tremor | gravel, rock, rocky cliff | Confuse |
+| Wind Slash | wood floor, tree, book, furniture | Disable |
+| Will-o'-the-Wisp | carpet, darkness, coffin | Sleep |
+| Quicksand | swamp, marsh, fen | Doom |
+| Sandstorm | sand, salt flat | Blind |
+| Snowstorm | snow, ice | Silence |
+| Wind Blast | roof, deck, sky, chimney | Slow |
+| Magma Surge | lava, machinery | KO |
+
+### Buffs a hook can give the caster (one add-status call for any of them; stat bumps are direct writes)
+Timed (our counters; vanilla 32 unless noted): Regen 32, Haste 28, Protect 32, Shell 32, Float 32, Faith 32,
+Reflect 24. Until used: Reraise (until KO), Invisible (until the unit acts). Direct: +1 PA/MA/Speed/Brave/Faith for
+the battle, or CT.
+
+### Brainstorm (themed; Haste and Reraise strongest, so on rarer terrain)
+| Ability (terrain) | Buff idea | Why |
+|---|---|---|
+| Sinkhole (road/earth) | Protect | solid ground |
+| Torrent (water) | Regen | flowing water heals |
+| Tanglevine (grass) | Regen or +1 Speed... | growth |
+| Contortion (stone floor) | Protect / Shell | carved stone wards |
+| Tremor (rock) | +1 PA | earth's strength |
+| Wind Slash (wood/tree) | Haste | wind |
+| Will-o'-the-Wisp (dark) | Invisible | hides in shadow |
+| Quicksand (swamp) | Float | rise above the mire |
+| Sandstorm (sand) | Invisible / Blink-like evade | sand veil |
+| Snowstorm (snow/ice) | Shell | cold calm vs magick |
+| Wind Blast (roof/sky) | Haste or Float | gusts |
+| Magma Surge (lava) | Reraise or +1 MA | fire's rebirth |
