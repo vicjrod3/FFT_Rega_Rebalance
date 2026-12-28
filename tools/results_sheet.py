@@ -93,7 +93,7 @@ for line in open('research/gear_ideas.md', encoding='utf-8'):
 def matches(name):
     out = []
     for idea, src, items in ideas.get('', []):
-        if re.search(r'(?<![\w])' + re.escape(name.split(' (')[0]) + r'(?![\w])', items) or (name.split()[0] in items and len(name.split()[0]) > 4 and name.split()[0] in items.split(',')[0]):
+        if re.search(r'(?<![\w])' + re.escape(name.split(' (')[0]) + r'(?![\w])', items):
             out.append(f'{idea} ({src})')
     return '; '.join(out)
 wp_new = {f['Family']: f['Baseline WP'] for f in R['FAM']}
