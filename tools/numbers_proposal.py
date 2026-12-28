@@ -49,6 +49,17 @@ UTILITY = {
 }
 SPELLS = {'Fire': (18, 1.0), 'Fira': (23, 1.5), 'Firaga': (31, 2.0)}   # live Y (x1.3), proposed tier factor
 FAITH = 65
+# ---- Regabond's review, 2026-12-28 (13:55): whole-number WP; knives WP 3 or 4 (+1 Speed and Poison make up for it);
+# knight swords two-handed only (about 1-hand + Doublehand, a bit higher); ninja blades WP 3; Dual Wield takes a
+# per-hit penalty; crossbows shorter range / more power / level scaling like guns; bows longer range / less power;
+# ranged hits softer than melee; Speed out of the damage formulas.
+DW_PENALTY = 0.8            # per hit with Dual Wield (0.75 also modelled)
+TWO_HAND_BONUS = 1.6        # knight swords: one-hand sword x 1.5 (Doublehand) x about 1.07
+RANGED_SHARE = {'Gun': 0.85, 'Crossbow': 0.9, 'Bow': 0.8}   # of the melee reference
+RANGES = {'Crossbow': '3 (now 4)', 'Bow': '5 plus the arc height bonus (now 5); longbows 6', 'Gun': '7 (now 8)'}
+FIXED_WP = {'NinjaBlade': 3}
+KNIFE_OPTIONS = (3, 4)
+CB_BASE, CB_PER_LV = 5, 0.15   # crossbows: like guns, 5 + 0.15 x Lv in place of PA
 # Evasion (research/equipment_audit.md P3; the game's rules): class evasion from the front only, shields front and
 # sides, the accessory slot (mantles + our item evasion) from every side, weapon parry front only and only with Parry
 # (Knights have it innate). Each layer rolls separately. Our job table: class evasion Knight 30, Squire 25, Black Mage 20.
@@ -124,11 +135,12 @@ def run(N):
         jobs.append(row)
 
     # ---- weapon families
-    def per_hit_unit(cat, uid, L, wp=1, item=None):
+    def per_hit_unit(cat, uid, L, wp=1, item=None, dw=DW_PENALTY):
         pa, ma, sp = npa(uid, L), nma(uid, L), nsp(uid, L)
         if item in N.SPELLBLADES: x = (pa + ma) / 2
         elif cat == 'Gun' or item in N.MAGIC_GUNS: x = GUN_BASE + GUN_PER_LV * L
-        elif cat in ('Knife', 'NinjaBlade', 'Bow'): x = pa * (sp + SPEED_ADD) / SPEED_DIV
+        elif cat == 'Crossbow': x = CB_BASE + CB_PER_LV * L
+        elif cat in ('Knife', 'NinjaBlade', 'Bow'): x = pa      # Speed out of damage (Regabond 2026-12-28)
         elif cat in ('KnightSword', 'Katana', 'FellSword'): x = pa * (70 + BRAVE_ADD) / 200
         elif cat in ('Staff', 'Pole'): x = ma
         elif cat in ('Instrument', 'Book', 'Cloth'): x = (pa + ma) / 2
@@ -136,7 +148,7 @@ def run(N):
         d = x * wp * SCALE
         if uid == N.THIEF and cat == 'Knife': d *= 4 / 3
         if cat == 'Katana': d *= 1.5
-        if cat == 'NinjaBlade': d *= 2
+        if cat == 'NinjaBlade': d *= 2 * dw
         return d
 
     fams = {}
@@ -146,10 +158,11 @@ def run(N):
     base_wp = {}
     for cat, items in fams.items():
         uid = E.USER[cat]
-        share = ROD_HIT_SHARE if cat == 'Rod' else UTILITY_SHARE if cat in UTILITY else 1.0
+        share = ROD_HIT_SHARE if cat == 'Rod' else UTILITY_SHARE if cat in UTILITY else RANGED_SHARE.get(cat, 1.0)
         ideal = [ref(L) * share / per_hit_unit(cat, uid, L) for L in LV]
         w = sum(ideal) / len(ideal)
-        W = max(0.5, round(w * 2) / 2)    # half steps (WP stored x2)
+        W = max(1, round(w))              # whole numbers (Regabond 2026-12-28)
+        W = FIXED_WP.get(cat, W)
         base_wp[cat] = W
         row = {'Family': cat, 'Group (draft)': 'Utility/defense' if cat in UTILITY else 'Offensive', 'Proposed benefit': UTILITY.get(cat, ''), 'Natural user': E.JOBN[uid], 'Spread': '{}-{}%'.format(*SPREAD.get(cat, SPREAD['default'])), 'Share of reference': share, 'Ideal WP': round(w, 2),
                'Baseline WP': W, 'WP now (range)': f"{min(i['wp'] for i in items)}-{max(i['wp'] for i in items)}"}
@@ -164,6 +177,36 @@ def run(N):
         drift = per_hit_unit(cat, uid, 50, W) / ref(50) / (per_hit_unit(cat, uid, 10, W) / ref(10))
         row['Lv50 vs Lv10 drift'] = f'{drift - 1:+.0%}'
         FAM.append(row)
+
+    sw = next(f for f in FAM if f['Family'] == 'Sword')['Baseline WP']
+    ks = next((f for f in FAM if f['Family'] == 'KnightSword'), None)
+    if ks:
+        W = round(sw * TWO_HAND_BONUS); base_wp['KnightSword'] = W
+        ks['Baseline WP'] = W; ks['Ideal WP'] = round(sw * TWO_HAND_BONUS, 2); ks['Proposed benefit'] = 'Two-handed only (no shield, no Dual Wield, no Doublehand on top): about a sword with Doublehand, a little higher'
+        for L in LV:
+            d = per_hit_unit('KnightSword', E.USER['KnightSword'], L, W) * 70 / (70)  # Brave rule kept
+            ks[f'Dmg Lv{L}'] = round(d); ks[f'vs ref Lv{L}'] = f'{d / ref(L):.0%}'
+            for t in TARGETS: ks[f'{t} Lv{L}'] = round(hp(t, L) / d, 1)
+    # knives: both options, with +1 Speed (turns) noted
+    KNIFE = []
+    for wpk in KNIFE_OPTIONS:
+        row = {'Knife WP': wpk}
+        for L in LV:
+            d = per_hit_unit('Knife', E.USER['Knife'], L, wpk)
+            row[f'Dmg Lv{L}'] = round(d); row[f'vs ref Lv{L}'] = f'{d / ref(L):.0%}'
+            for t in TARGETS: row[f'{t} Lv{L}'] = round(hp(t, L) / d, 1)
+        sp25 = nsp(E.USER['Knife'], 25)
+        row['With +1 Speed (Lv25)'] = f"{(sp25 + 1) / sp25:.0%} turns -> {d / ref(L) * (sp25 + 1) / sp25:.0%} of reference per tick"
+        KNIFE.append(row)
+    # Dual Wield penalty: ninja blades at WP 3, both penalties
+    DW = []
+    for pen in (1.0, 0.8, 0.75):
+        row = {'Dual Wield per hit': f'{pen:.0%}', 'Ninja blade WP': base_wp.get('NinjaBlade')}
+        for L in LV:
+            d = per_hit_unit('NinjaBlade', E.USER['NinjaBlade'], L, base_wp['NinjaBlade'], dw=pen)
+            row[f'Two hits Lv{L}'] = round(d); row[f'vs ref Lv{L}'] = f'{d / ref(L):.0%}'
+            for t in TARGETS: row[f'{t} Lv{L}'] = round(hp(t, L) / d, 1)
+        DW.append(row)
 
     # Monk fists: PA x (Brave + 130) / 200 x fist power, Brawler folded into the fist power for the Monk
     fp = sum(ref(L) / (npa(78, L) * (70 + BRAVE_ADD) / 200 * SCALE) for L in LV) / len(LV)
@@ -195,14 +238,14 @@ def run(N):
         for r in items:
             feat = bool(r.get('proc')) or bool(r.get('bonus')) or (r.get('element') not in (None, '', 'None')) or (r.get('wev') or 0) >= 30
             f = factor(r, feat)
-            wp = max(0.5, round(base_wp[cat] * f * 2) / 2)
+            wp = base_wp[cat]   # whole number; the role factor is a hidden power % in the core (Weapons.txt)
             WITEMS.append({'Family': cat, 'Id': r['id'], 'Name': r['name'], 'Chapter': r['chapter'], 'WP now': r['wp'],
-                           'WP proposed': wp, 'Role factor': f, 'Why': ('has an effect: ' if feat else 'plain: ') +
+                           'WP proposed': wp, 'Power % (core)': f'{f:.0%}', 'Role factor': f, 'Why': ('has an effect: ' if feat else 'plain: ') +
                            '; '.join(x for x in (r.get('proc'), r.get('bonus'),
                                                  f"element {r['element']}" if r.get('element') not in (None, '', 'None') else '',
                                                  f"parry {r['wev']}" if (r.get('wev') or 0) >= 30 else '') if x),
                            'Hits now (tier)': next((w['Hits at tier'] for w in N.WROWS if w.get('Id') == r['id']), None),
-                           'Hits proposed Lv25 (avg)': round(sum(hp(t, 25) for t in TARGETS) / 3 / per_hit_unit(cat, E.USER[cat], 25, wp, r['id']), 1)})
+                           'Hits proposed Lv25 (avg)': round(sum(hp(t, 25) for t in TARGETS) / 3 / per_hit_unit(cat, E.USER[cat], 25, wp * f, r['id']), 1)})
     AITEMS = []
     for r in E.rows:
         if r.get('kind') not in ('Head', 'Body'): continue
@@ -349,5 +392,5 @@ def run(N):
         ('Enemy levels / story bosses', 'Same targets apply; bosses get HP from their own multipliers.'),
         ('Save-sensitive', 'Base stats and growth change: a new game is needed (Regabond restarts).'),
     ]
-    return dict(YB=YB, YC=YC, RES=RES, ROD_PCT=ROD_PCT, EVAROWS=EVAROWS, SPELLT=SPELLT, SPELL_PCT=SPELL_PCT, SY1=SY1, ROD=ROD, CY=CY, CY_FULL=CY_FULL, CY_UTIL=CY_UTIL, FORMULAS=FORMULAS, FP=FP, Y1=Y1, PARAMS=PARAMS, TGT=TGT, JOBS=jobs, FAM=FAM, WITEMS=WITEMS, AITEMS=AITEMS, MAG=MAG, FIGHTS=FIGHTS, OPEN=OPEN,
+    return dict(KNIFE=KNIFE, DW=DW, YB=YB, YC=YC, RES=RES, ROD_PCT=ROD_PCT, EVAROWS=EVAROWS, SPELLT=SPELLT, SPELL_PCT=SPELL_PCT, SY1=SY1, ROD=ROD, CY=CY, CY_FULL=CY_FULL, CY_UTIL=CY_UTIL, FORMULAS=FORMULAS, FP=FP, Y1=Y1, PARAMS=PARAMS, TGT=TGT, JOBS=jobs, FAM=FAM, WITEMS=WITEMS, AITEMS=AITEMS, MAG=MAG, FIGHTS=FIGHTS, OPEN=OPEN,
                 mult=mult, base_wp=base_wp, y_ref=y_ref, ref=ref, hp=hp)

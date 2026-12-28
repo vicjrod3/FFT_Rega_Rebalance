@@ -133,6 +133,41 @@ The goal was about Knight 5, Squire 4, Black Mage 3 casts for a tier-1 single-ta
 - Body armor gives -1 Move. Flails give -1 Speed. Wearing both stacks the two different costs.
 - Body armor HP stays 36. A small +4 is an option; details in research/heavy_gear_speed.md.
 
+**Regabond's review, 2026-12-28 (13:55): revised numbers** (proposed; nothing built)
+
+Weapon Power is whole numbers only. The ±10% role step moves into the core as a hidden power % per item (Weapons.txt), so the shown WP stays whole.
+
+| Family | WP | Hits Lv25 (Knight / Squire / Black Mage) | Of a typical attack | Note |
+|---|---|---|---|---|
+| Knife | **4** | 9.2 / 6.9 / 4.6 | 89% | +1 Speed (about +12% turns) brings it to about 100% over time. Poison 19%. WP 3 would be 67%. |
+| Ninja blade | **3** | 9.2 / 6.9 / 4.6 | 89% | Two hits at ×0.8 (Dual Wield penalty); 111% without the penalty, 83% at ×0.75 |
+| Sword | 5 | 8.9 / 6.6 / 4.4 | 93% | |
+| Knight sword | **8** | 5.5 / 4.1 / 2.8 | 148% | Two-handed only: a sword (5) × 1.6, so about a sword with Doublehand, a little higher. No shield, so a Knight with one takes about 9.8 physical attempts to KO, not 12. |
+| Katana | 4 | 7.4 / 5.5 / 3.7 | 111% | 3.6 rounds up; WP 3 would be 83% |
+| Axe | 7 | 7.9 / 5.9 / 3.9 | 104% | Cleave 100 / 50 |
+| Flail | 7 | 7.9 / 5.9 / 3.9 | 104% | Damage 60–140%, knockback 40%, -1 Speed |
+| Spear | 5 | 8.1 / 6.0 / 4.0 | 102% | |
+| Gun | 5 | 10.1 / 7.6 / 5.0 | 81% | Ranged 85%; range 7 (now 8); level-scaled |
+| Crossbow | **6** | 8.4 / 6.3 / 4.2 | 97% | Ranged 90%; range 3 (now 4); now level-scaled like guns (5 + 0.15 × Lv) |
+| Bow | **4** | 11.1 / 8.3 / 5.5 | 74% | Ranged 80%; range 5 plus the arc height bonus (longbows 6) |
+| Staff | 3 | 13.4 / 10.0 / 6.7 | 61% | Utility |
+| Pole | 4 | 11.1 / 8.3 / 5.5 | 74% | Utility |
+| Instrument, Book, Cloth, Bag | 4 | about 12–13 / 9–10 / 6–6.5 | 63–67% | Utility |
+| Rod | — | — | — | The hit does 1; the cantrip carries the damage |
+| Fists (Monk) | fist power 4.5 | 8.2 / 6.1 / 4.1 | 100% | Fist power is a formula value, not an item WP |
+
+- **Speed in damage:** knives, ninja blades and bows used PA × Speed. They now use PA, so +1 Speed (knives) is pure tempo and Speed growth no longer raises their damage.
+  - Still Speed-based, to look at later: Ninja Throw (Speed × the thrown item's power), Aimed-shot style formula 63 (Speed + X), and anything with CT.
+- **Ranged softer than melee:** guns 85%, crossbows 90% (shorter range, more power), bows 80% (longer range, less power).
+- **Dual Wield:** each hit ×0.8. Feasible in our core: the game marks a two-strike weapon attack in its strike block (count 2), and the finish step can scale it.
+- **Ninja blades dual-wielding without the support ability:** feasible.
+  - The game's Dual Wield is one bit (unit work +0x9A bit 0x01, the same bit for innate or equipped). Our code can set it while the unit holds ninja blades, like Knight Parry today.
+  - The equip screen checks the same bit, plus the weapon flag 0x08, before it allows a second weapon. So that check needs the bit too: a second hook on the equip rule (sub_140288788), or set the bit on the party record whenever a ninja blade is in the first hand.
+  - Medium work; one test.
+- **Knight swords two-handed:** data only. Weapon flag 0x01 = two-handed only (no shield, no second weapon). Clearing 0x04 stops Doublehand; clearing 0x08 stops Dual Wield.
+  - To check in the test: whether Doublehand's bonus still applies to a 0x01 weapon. If it does, the WP above would be doubled up.
+- **Per item:** the results workbook's "Gear effects" tab lists every item's current effects and the proposed changes.
+
 **Axe cleave** (decided, Regabond 2026-12-28: WP 7, full target, 50% sides)
 - The main target takes 100%; each side tile takes 50%, allies included.
 - One swing hitting 3 enemies does 200% of a sword swing; hitting 2 does 150%.
