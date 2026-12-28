@@ -56,6 +56,13 @@ Turns come from Speed (CT +Speed per tick), so -1 Speed is a loss of 1/Speed of 
 
 "body armor and flails are good heavy options": the heavy items are body armor and flails, at -1 at most in total.
 
+## -1 Move instead (Regabond 2026-12-28: "-1 Move is also a good option")
+
+- **How:** the same hook, lowering Move (unit +0x42, which the game caps at 253) in place of Speed. The tables can't do it either, since the Move byte is also unsigned.
+- **Effect:** a Knight's Move 3 drops to 2, a third of its reach. That's a big hit on a 3-Move job, but turns and damage are untouched, so armor HP needn't rise.
+- **Feel:** -1 Move slows the approach. -1 Speed costs actions over the whole fight. Move suits plodding armor; Speed suits a slow swing.
+- **A possible split:** body armor -1 Move, flails -1 Speed, each once.
+
 ## Open for Regabond
 
 2. Raise the HP to compensate (my suggestion), or accept heavy armor as the slower, tankier pick as it stands?
