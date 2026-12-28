@@ -55,6 +55,26 @@ Regabond: "no or almost no permanent changes", with "different kinds of stacking
 - Gear: some pieces build or drain Brave/Faith a little each turn, or give a flat amount while worn; proposal to come.
 - The permanent consumables (Lion's Heart and the rest, section 6 table) and story rewards are dropped.
 
+**Battle items and gear: proposal (Regabond said yes to drafting, 23:37)**
+Item and gear effects move the drift target (like a KO lock), so they don't drift back; events still move ±12 around it.
+
+Battle items (Item command, one target, last the battle):
+- I1 Lion's Heart: +6 Brave. Chapter 3+ shops 3,000 gil; poached from the Behemoth line.
+- I2 Saint's Candle: +6 Faith. Chapter 3+ shops 3,000 gil; poached from the Archaic Demon line.
+- I3 Hare's Foot: -6 Brave (low-Brave builds, or on an enemy to blunt its reactions). Poachers' Den 1,500 gil; poached from Chocobos.
+- I4 Ash of Doubt: -6 Faith (an anti-magic tank, or on an enemy caster). Poachers' Den 1,500 gil; poached from Bombs.
+- Items stack up to ±12 per stat per unit per battle.
+
+Gear, flat while worn:
+- G1 Heavy helmets (the Helmet kind): +3 Brave.
+- G2 Hats: +3 Faith.
+- G3 Robes: +3 Faith.
+
+Gear, builds or drains each of the unit's turns (up to ±6 for the battle):
+- G4 Bracer: +1 Brave per turn.
+- G5 Japa Mala: +1 Faith per turn.
+- G6 a cursed accessory (an existing low-value one, to pick): -1 Faith per turn, for anti-magic builds.
+
 **What is permanent now**
 - Nothing. Brave and Faith only change in battle; the kept values never move (the 2.32.0 test already does this).
 
