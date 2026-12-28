@@ -481,7 +481,21 @@ internal sealed unsafe class WeaponHooks
     }
 
     /// <summary>After the game's roll of 1..PA, maps it evenly onto lo..PA. Uses no extra random draw.</summary>
+    /// <summary>2.31.0 test (Tests\dwpenalty.txt): each hit of a Dual Wield attack (the strike count at 0x7B0762 is 2)
+    /// does x DualWieldPercent / 100. Regabond asked whether this can be done (2026-12-28); not decided.</summary>
+    public static bool DwPenaltyOn;
+    public const int DualWieldPercent = 80, StrikeCountRva = 0x7B0762;
+
     private void OnWeaponXa()
+    {
+        OnWeaponXaInner();
+        if (!DwPenaltyOn || *(byte*)(_base + StrikeCountRva) != 2) return;
+        short before = *(short*)_xa;
+        *(short*)_xa = (short)Math.Max(1, (before * DualWieldPercent + 50) / 100);
+        if (BattleLog.On) BattleLog.Write($"dual wield: XA {before} -> {*(short*)_xa} ({DualWieldPercent}%)");
+    }
+
+    private void OnWeaponXaInner()
     {
         _xaHook!.OriginalFunction();
         ushort id = *(ushort*)_weaponId;
