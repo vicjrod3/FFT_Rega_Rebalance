@@ -282,7 +282,7 @@ def run(N):
                            'Casts to KO': round(H / d, 1), 'with Shell': round(H / (d * SHELL), 1), 'with magic evasion (mix)': round(H / d / mix(t, True), 1),
                            f'Casts now (flat Y {Y1})': round(H / old, 1), 'Physical attempts (mix)': round(TARGETS[t] / mix(t), 1)})
 
-    # ---- rod cantrip, DECIDED (Regabond, 2026-12-28 card: "Full spell formula"): the tier-1 formula x CY/Y1
+    # ---- rod cantrip, ON HOLD (Regabond picked "Full spell formula" on a card, then said "wait"): the tier-1 formula x CY/Y1
     # (flat Y CY plus SPELL_PCT x CY/Y1 of the target's max HP); the rod's own hit is a flat 1.
     ROD_PCT = round(SPELL_PCT * CY / SY1, 3)
     ROD = []

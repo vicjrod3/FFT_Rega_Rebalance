@@ -91,7 +91,7 @@ result = round(0.65 × Stat × Power × Spread)        every damage and every he
 
 **Rod cantrip** (decided, Regabond 2026-12-28: the hit is a flat 1; every Attack always casts the lowest tier of the rod's element)
 - All of a rod's damage is the cantrip, with the normal spell rules: MA, both Faiths, Magick Boost and element boosts.
-- **Cantrip Y 8, superseded below by the full spell formula (decided, Regabond 2026-12-28: "its an instant cast spell, but its melee range only, and its equipped by the default easiest to kill job"):** about one typical attack, 94–100% against a Faith 65 target and 116–123% against Faith 80.
+- **Cantrip Y 8 (the earlier pick; the full spell formula below is on hold; Regabond 2026-12-28: "its an instant cast spell, but its melee range only, and its equipped by the default easiest to kill job"):** about one typical attack, 94–100% against a Faith 65 target and 116–123% against Faith 80.
   - Hits to KO: Knight 8.1–8.7, Squire 6.0–6.5, Black Mage 4.1–4.3.
   - Against Faith 80: Knight 6.7–7.1, Squire 4.9–5.3, Black Mage 3.3–3.5.
   - The real Fire (Y 9) stays a step stronger and hits an area, but costs MP and charge time.
@@ -120,7 +120,7 @@ result = round(0.65 × Stat × Power × Spread)        every damage and every he
   - **With Shell (×2/3):** 7.4–7.7 / 6.1–6.3 / 4.5–4.7 casts.
   - **With magic evasion (shield 5 for the Knight, robe 10 for the Black Mage), if the spell can be evaded:** 5.2–5.4 / 4.0–4.2 / 3.3–3.5.
   - The forecast and the AI see it, since it goes through the same core (step 2 of the build plan).
-- **Rod cantrip: DECIDED** (Regabond 2026-12-28, decision card: "Full spell formula"). The cantrip is the tier-1 formula × 8/9: Y 8 plus 6.0% of the target's max HP, and the rod's own hit stays 1.
+- **Rod cantrip: ON HOLD** (Regabond picked "Full spell formula" on a card, then said "wait"; not decided yet). The numbers below show that pick. The cantrip is the tier-1 formula × 8/9: Y 8 plus 6.0% of the target's max HP, and the rod's own hit stays 1.
 
 | Target | Swings to KO (Faith 65) | Swings to KO (Faith 80) | A fighter's attempts |
 |---|---|---|---|
