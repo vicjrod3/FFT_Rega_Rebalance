@@ -63,7 +63,14 @@ Turns come from Speed (CT +Speed per tick), so -1 Speed is a loss of 1/Speed of 
 - **Feel:** -1 Move slows the approach. -1 Speed costs actions over the whole fight. Move suits plodding armor; Speed suits a slow swing.
 - **A possible split:** body armor -1 Move, flails -1 Speed, each once.
 
-## Open for Regabond
+## DECIDED (Regabond 2026-12-28, decision card: "Armor -1 Move, flails -1 Speed")
 
-2. Raise the HP to compensate (my suggestion), or accept heavy armor as the slower, tankier pick as it stands?
-3. Does a Speed loss belong on the Knight at all, when Parry and HP are already its identity? An alternative is -1 Move.
+- **Body armor:** -1 Move.
+- **Flails:** -1 Speed.
+- **Both worn:** the two costs stack (-1 Move and -1 Speed). Each applies once.
+- **Armor HP for -1 Move: none proposed (keep 36).**
+  - Move costs reach, not turns. On a typical 6–8 tile approach, a Move 2 Knight arrives about one turn later than at Move 3. After that, every turn is the same.
+  - Over a fight of about 10 Knight turns, that's roughly one lost early action. More HP doesn't buy reach back, so it would mostly make the Knight tankier, which it already is.
+  - If Knights feel stuck in play, the fix is reach rather than HP: a Movement ability, or Move 4 on the Knight job.
+  - If a small bump is wanted anyway: body armor 36 → 40 (+4, about 1.4% of a Lv25 Knight's 288 HP).
+- **Build:** the hook from above, lowering Move (+0x42) for body armor and Speed (+0x3A base, then the total) for flails, minimum 1. It runs only when stats are rebuilt.

@@ -129,6 +129,10 @@ The goal was about Knight 5, Squire 4, Black Mage 3 casts for a tier-1 single-ta
 - **C:** is nearly B without the job values. The only difference is the Black Mage dying in 2.5 casts rather than 3.
 - **B and C raise every spell by about 45%** against today's Y 9. Tiers 2 and 3 scale the same way (×1.5, ×2). The rod cantrip stays at 8/9 of tier 1.
 
+**Heavy gear** (decided, Regabond 2026-12-28: "Armor -1 Move, flails -1 Speed")
+- Body armor gives -1 Move. Flails give -1 Speed. Wearing both stacks the two different costs.
+- Body armor HP stays 36. A small +4 is an option; details in research/heavy_gear_speed.md.
+
 **Axe cleave** (decided, Regabond 2026-12-28: WP 7, full target, 50% sides)
 - The main target takes 100%; each side tile takes 50%, allies included.
 - One swing hitting 3 enemies does 200% of a sword swing; hitting 2 does 150%.
