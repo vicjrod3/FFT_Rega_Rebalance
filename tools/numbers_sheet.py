@@ -255,11 +255,13 @@ if __name__ == '__main__':
     import numbers_proposal as NP
     R = NP.run(sys.modules[__name__])
     pp = wb.create_sheet('Proposal')
-    pp.append(['PROPOSED (draft, not built): gear gives options, not progression. A typical attack KOs a same-level Knight in ~8 hits, Squire ~6, Black Mage ~4, at every level.'])
+    pp.append(['PROPOSED on custom formulas (draft, not built): gear gives options, not progression. A typical attack KOs a same-level Knight in ~8 hits, Squire ~6, Black Mage ~4, at every level.'])
     pp.append([]); pp.append(['Setting', 'Now', 'Proposed'])
     for c in pp[3]: c.font = Font(bold=True); c.fill = head
     for a in R['PARAMS']: pp.append(list(a))
-    pp.append([]); pp.append(['Where formulas fight flat gear']); pp[pp.max_row][0].font = Font(bold=True)
+    pp.append([]); pp.append(['Formulas (plain math)']); pp[pp.max_row][0].font = Font(bold=True)
+    for f in R['FORMULAS']: pp.append(list(f))
+    pp.append([]); pp.append(['What still wobbles']); pp[pp.max_row][0].font = Font(bold=True)
     for f in R['FIGHTS']: pp.append([f])
     pp.append([]); pp.append(['Open question', 'Default in this draft']); pp[pp.max_row][0].font = Font(bold=True)
     for q in R['OPEN']: pp.append(list(q))

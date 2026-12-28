@@ -1,4 +1,5 @@
-"""Proposed from-scratch numbers (Regabond, 2026-12-28): gear gives options, not progression; a typical attack against a
+"""Proposed from-scratch numbers on custom formulas (Regabond, 2026-12-28: "if we can make our own formulas for
+everything, that opens things up"; research/custom_formulas.md): gear gives options, not progression; a typical attack against a
 same-level target KOs a Knight in about 8 hits, a Squire in 6, a Black Mage in 4, at every level.
 
 Levers (all allowed: the mod is unreleased and Regabond restarts):
@@ -15,13 +16,17 @@ Used by tools/numbers_sheet.py (which writes the workbook). Nothing here changes
 """
 import re
 
-HP_BASE, STAT_BASE, HP_GROWTH, STAT_GROWTH, REF_WP = 100, 6, 30, 40, 6
+HP_BASE, STAT_BASE, HP_GROWTH, STAT_GROWTH, REF_WP = 65, 6, 30, 40, 6
+SCALE = 0.65          # global damage scale (custom formulas): HP drops by the same factor, leaving room under 999
+BRAVE_ADD = 130       # Brave weapons: x (Brave + 130) / 200 -> x1.0 at Brave 70, -10% / +10% at Brave 50 / 90
+SPEED_ADD, SPEED_DIV = 24, 32   # Speed weapons: PA x (Speed + 24) / 32
+GUN_BASE, GUN_PER_LV = 5, 0.15  # guns: 5 + 0.15 x Lv in place of PA
 LV = (10, 25, 40, 50)
 CHECK = (1, 10, 25, 40, 50, 70, 99)
 TARGETS = {'Knight': 8, 'Squire': 6, 'Black Mage': 4}
 ANCHOR = {'Knight': 76, 'Squire': 74, 'Black Mage': 80}
 # Armor baselines (flat, every chapter). Shields give evasion, no HP.
-ARMOR_BASE = {'Armor': 55, 'Helmet': 25, 'Clothing': 35, 'Hat': 15, 'HairAdornment': 15, 'Robe': 25}
+ARMOR_BASE = {'Armor': 36, 'Helmet': 16, 'Clothing': 23, 'Hat': 10, 'HairAdornment': 10, 'Robe': 16}
 TYPICAL = {'Knight': ('Armor', 'Helmet'), 'Squire': ('Clothing', 'Hat'), 'Black Mage': ('Robe', 'Hat')}
 # DRAFT grouping (Regabond, 2026-12-28; his to adjust): offensive families hit the 8 / 6 / 4 targets; utility/defense
 # families hit for about 65% of that on purpose and carry a benefit instead.
@@ -35,7 +40,7 @@ UTILITY = {
     'Cloth': 'Physical + magic evasion +15..20 (parry); range 2; charm/stop procs',
     'Bag': 'Evasion +10 or HP/MP +20; item-style effects (Potion/Ether on hit, Poison, Slow)',
 }
-SPELLS = {'Fire': 18, 'Fira': 23, 'Firaga': 31}   # live Y (x1.3)
+SPELLS = {'Fire': (18, 1.0), 'Fira': (23, 1.5), 'Firaga': (31, 2.0)}   # live Y (x1.3), proposed tier factor
 FAITH = 65
 
 
@@ -46,7 +51,7 @@ def run(N):
         return P.grow(base, g, L) * mult // 1638400
 
     def ref(L):
-        return st(STAT_BASE, 100, STAT_GROWTH, L) * REF_WP
+        return st(STAT_BASE, 100, STAT_GROWTH, L) * REF_WP * SCALE
 
     def npa(j, L): return max(1, st(STAT_BASE, P.job(j)['PAMultiplier'], STAT_GROWTH, L))
     def nma(j, L): return max(1, st(STAT_BASE, P.job(j)['MAMultiplier'], STAT_GROWTH, L))
@@ -99,15 +104,15 @@ def run(N):
     def per_hit_unit(cat, uid, L, wp=1, item=None):
         pa, ma, sp = npa(uid, L), nma(uid, L), nsp(uid, L)
         if item in N.SPELLBLADES: x = (pa + ma) / 2
-        elif cat == 'Gun' or item in N.MAGIC_GUNS: x = 5 + L // 7          # proposed gun rule, see FIGHTS
-        elif cat in ('Knife', 'NinjaBlade', 'Bow'): x = (pa + sp) / 2
-        elif cat in ('KnightSword', 'Katana', 'FellSword'): x = pa * 70 / 100
+        elif cat == 'Gun' or item in N.MAGIC_GUNS: x = GUN_BASE + GUN_PER_LV * L
+        elif cat in ('Knife', 'NinjaBlade', 'Bow'): x = pa * (sp + SPEED_ADD) / SPEED_DIV
+        elif cat in ('KnightSword', 'Katana', 'FellSword'): x = pa * (70 + BRAVE_ADD) / 200
         elif cat == 'Axe': x = pa * 0.875
         elif cat in ('Flail', 'Bag'): x = pa * 0.75
         elif cat in ('Staff', 'Pole'): x = ma
         elif cat in ('Instrument', 'Book', 'Cloth'): x = (pa + ma) / 2
         else: x = pa
-        d = x * wp
+        d = x * wp * SCALE
         if uid == N.THIEF and cat == 'Knife': d *= 4 / 3
         if cat == 'Katana': d *= 1.5
         if cat == 'NinjaBlade': d *= 2
@@ -123,7 +128,7 @@ def run(N):
         share = UTILITY_SHARE if cat in UTILITY else 1.0
         ideal = [ref(L) * share / per_hit_unit(cat, uid, L) for L in LV]
         w = sum(ideal) / len(ideal)
-        W = max(1, round(w))
+        W = max(0.5, round(w * 2) / 2)    # half steps (WP stored x2)
         base_wp[cat] = W
         row = {'Family': cat, 'Group (draft)': 'Utility/defense' if cat in UTILITY else 'Offensive', 'Proposed benefit': UTILITY.get(cat, ''), 'Natural user': E.JOBN[uid], 'Share of reference': share, 'Ideal WP': round(w, 2),
                'Baseline WP': W, 'WP now (range)': f"{min(i['wp'] for i in items)}-{max(i['wp'] for i in items)}"}
@@ -137,11 +142,13 @@ def run(N):
         row['Lv50 vs Lv10 drift'] = f'{drift - 1:+.0%}'
         FAM.append(row)
 
-    # Monk fists (proposed: Brawler a flat x1.25 so fists match the reference and don't outgrow flat gear)
-    m = {'Family': 'Fists', 'Group (draft)': 'Offensive', 'Proposed benefit': '', 'Natural user': 'Monk', 'Share of reference': 1.0, 'Baseline WP': '-',
-         'WP now (range)': '-', 'Ideal WP': '-'}
+    # Monk fists: PA x (Brave + 130) / 200 x fist power, Brawler folded into the fist power for the Monk
+    fp = sum(ref(L) / (npa(78, L) * (70 + BRAVE_ADD) / 200 * SCALE) for L in LV) / len(LV)
+    FP = round(fp * 2) / 2
+    m = {'Family': 'Fists', 'Group (draft)': 'Offensive', 'Proposed benefit': '', 'Natural user': 'Monk', 'Share of reference': 1.0,
+         'Baseline WP': f'fist power {FP}', 'WP now (range)': '-', 'Ideal WP': round(fp, 2)}
     for L in LV:
-        d = npa(78, L) * (70 + 40) / 30 * 1.25
+        d = npa(78, L) * (70 + BRAVE_ADD) / 200 * FP * SCALE
         m[f'Dmg Lv{L}'] = round(d); m[f'vs ref Lv{L}'] = f'{d / ref(L):.0%}'
         for t in TARGETS: m[f'{t} Lv{L}'] = round(hp(t, L) / d, 1)
     m['Lv50 vs Lv10 drift'] = f"{(npa(78, 50) / ref(50)) / (npa(78, 10) / ref(10)) - 1:+.0%}"
@@ -165,7 +172,7 @@ def run(N):
         for r in items:
             feat = bool(r.get('proc')) or bool(r.get('bonus')) or (r.get('element') not in (None, '', 'None')) or (r.get('wev') or 0) >= 30
             f = factor(r, feat)
-            wp = max(1, round(base_wp[cat] * f))
+            wp = max(0.5, round(base_wp[cat] * f * 2) / 2)
             WITEMS.append({'Family': cat, 'Id': r['id'], 'Name': r['name'], 'Chapter': r['chapter'], 'WP now': r['wp'],
                            'WP proposed': wp, 'Role factor': f, 'Why': ('has an effect: ' if feat else 'plain: ') +
                            '; '.join(x for x in (r.get('proc'), r.get('bonus'),
@@ -187,50 +194,64 @@ def run(N):
 
     # ---- magic (Black Mage, Magick Boost x4/3, both Faiths 65)
     MAG = []
-    for s, y in SPELLS.items():
-        row = {'Spell': s, 'Y now': y}
+    y_ref = sum(ref(L) / (nma(80, L) * FAITH / 100 * FAITH / 100 * 4 / 3 * SCALE) for L in LV) / len(LV)
+    Y1 = round(y_ref)
+    for s, (y, tier) in SPELLS.items():
+        yp = round(Y1 * tier)
+        row = {'Spell': s, 'Y now': y, 'Y proposed': yp, 'Tier factor': tier}
         for L in LV:
-            d = nma(80, L) * y * FAITH // 100 * FAITH // 100 * 4 / 3
+            d = nma(80, L) * yp * FAITH / 100 * FAITH / 100 * 4 / 3 * SCALE
             row[f'Dmg Lv{L}'] = round(d); row[f'vs ref Lv{L}'] = f'{d / ref(L):.0%}'
             for t in TARGETS: row[f'{t} Lv{L}'] = round(hp(t, L) / d, 1)
         MAG.append(row)
-    y_ref = sum(ref(L) / (nma(80, L) * FAITH / 100 * FAITH / 100 * 4 / 3) for L in LV) / len(LV)
 
-    TGT = [{'Level': L, 'Reference attack': ref(L), **{f'{t} HP': hp(t, L) for t in TARGETS},
+    TGT = [{'Level': L, 'Reference attack': round(ref(L), 1), **{f'{t} HP': hp(t, L) for t in TARGETS},
             **{f'{t} hits': round(hp(t, L) / ref(L), 1) for t in TARGETS}} for L in CHECK]
 
     PARAMS = [
-        ('Human spawn HP base', '30', str(HP_BASE)), ('Human spawn PA / MA base', '4 / 3 (model 4 / 5)', f'{STAT_BASE} / {STAT_BASE}'),
+        ('Human spawn HP base', '30', str(HP_BASE)), ('Human spawn PA / MA base', '4 / 3', f'{STAT_BASE} / {STAT_BASE}'),
         ('HP growth (all jobs)', '11', str(HP_GROWTH)), ('PA / MA growth (all jobs)', '50 / 50', f'{STAT_GROWTH} / {STAT_GROWTH}'),
-        ('Speed', 'base 6, growth 100', 'unchanged'), ('Reference attack', '-', f'PA of a multiplier-100 job x WP {REF_WP}'),
+        ('Speed', 'base 6, growth 100', 'unchanged'),
+        ('Damage scale (every damage formula)', '1', str(SCALE)),
+        ('Reference attack', '-', f'PA of a multiplier-100 job x {REF_WP} x {SCALE}'),
         ('Knight / Squire / Black Mage HP mult', f"{cur['Knight']} / {cur['Squire']} / {cur['Black Mage']}",
          f"{mult['Knight']} / {mult['Squire']} / {mult['Black Mage']}"),
         ('Armor baselines (HP)', 'tiers by chapter', ', '.join(f'{k} {v}' for k, v in ARMOR_BASE.items()) + '; shields 0'),
-        ('Item variation', 'chapter tiers', 'plain x1.1, with an effect x0.9, Legendary +0.1 (at most x1.1)'),
-        ('Gun rule', 'WP x (6 + Lv/20)', 'WP x (5 + Lv/7): grows with level like PA'),
-        ('Brawler (Monk fists)', 'x(1.5 + Lv/100)', 'x1.25 flat (fists = one typical attack)'),
-        ('Tier-1 spell Y for a typical attack (BM)', '18', f'{y_ref:.0f}'),
+        ('Item variation', 'chapter tiers', 'plain x1.1, with an effect x0.9, Legendary +0.1 (at most x1.1); WP in half steps'),
+        ('Tier-1 / 2 / 3 spell Y (Black Mage)', '18 / 23 / 31', f'{Y1} / {round(Y1 * 1.5)} / {round(Y1 * 2)}'),
+    ]
+    FORMULAS = [
+        ('Every damage formula', 'damage = round(0.65 x XA x power); one rounding at the end, clamp 999'),
+        ('Swords, spears, crossbows, rods', 'XA = PA; power = WP'),
+        ('Knight swords, katanas, fell swords', 'XA = PA x (Brave + 130) / 200   (Brave 50: -10%, 70: x1, 90: +10%)'),
+        ('Knives, bows, ninja blades', 'XA = PA x (Speed + 24) / 32   (each Speed point about +3%; follows PA as levels rise)'),
+        ('Axes', 'XA = random 75-100% of PA (now); power = WP'),
+        ('Flails, bags', 'XA = random 50-100% of PA (now); power = WP'),
+        ('Guns', 'XA = 5 + 0.15 x Lv (grows like PA; PA and Brave ignored)'),
+        ('Staves, poles', 'XA = MA'),
+        ('Books, instruments, cloths', 'XA = (PA + MA) / 2'),
+        ('Fists', f'XA = PA x (Brave + 130) / 200; power = fist power {FP} (Brawler folded in for the Monk)'),
+        ('Doublehand / Dual Wield / Attack Boost', 'x1.5 / two hits / x4/3 (unchanged)'),
+        ('Magic damage', 'damage = round(0.65 x MA x Y x CasterFaith/100 x TargetFaith/100) (x4/3 Magick Boost)'),
+        ('Spell Y by tier', f'tier 1 = {Y1}, tier 2 = {round(Y1 * 1.5)}, tier 3 = {round(Y1 * 2)} (AoE / charge time balance the higher tiers)'),
+        ('Heals', 'healing = round(0.65 x MA x Y) with the same Faith terms; Y per tier like spells (Cure about 1.2 x tier-1 Y)'),
+        ('HP', 'max HP = job HP (base 65, growth 30, job multiplier) + armor HP (flat)'),
     ]
     FIGHTS = [
-        'Knives, bows and ninja blades use (PA + Speed) / 2: Speed hardly grows, so these families slip a little behind with level (see the drift column).',
-        'Guns: WP x (6 + Lv/20) grows far slower than PA (6 -> 8.5 from Lv10 to Lv50 while PA nearly doubles). Proposed WP x (5 + Lv/7) tracks it.',
-        'Monk Brawler grows to x2.5 by Lv99: with flat gear, fists would outgrow every weapon. Proposed flat x1.25 (x1.5 still lands at 120%).',
-        'Knight swords, katanas, fell swords use PA x Brave/100: flat in level, but Brave swings them (Brave 50 = -29%, Brave 90 = +29%).',
-        'Staves and poles use MA: fine when MA grows like PA (proposed same growth).',
+        'Integer PA still steps (a PA 7 -> 8 step is +14%), so per-level hits wobble by about +-0.5; WP half steps fix the item side only.',
         'Thief Attack Boost (x4/3) is folded into the knife baseline, so a non-Thief with a knife lands about 25% under the reference.',
-        'Ninja Dual Wield: the baseline is per blade (two hits per attack); a ninja blade in one hand is half an attack.',
+        'Ninja Dual Wield: the baseline is per blade (two hits per attack); one blade in one hand is half an attack.',
         'Rods casting their tier-1 spell on every hit add about a whole extra attack: the draft sets the cast chance to 25% (now 100%).',
-        'WP is an integer: at a baseline of 6, the +-10% variation rounds to +-1 WP (about +-17%).',
-        'PA is an integer too: a PA 7 -> 8 step is +14%, so per-level hits wobble by about +-0.5.',
+        'Faith stays vanilla (Faith 65 vs 65 = x0.42); high-Faith mages still hit much harder with spells and take more from them.',
     ]
     OPEN = [
         ('Early items slightly weaker?', 'No: same baseline from Chapter 1 (options, not progression). Starting gear could be the "plain" version.'),
         ('Legendary items: stronger or just unique?', 'Unique effect plus at most +10% (a featured Legendary lands at the baseline).'),
-        ('How magic fits', f'Black Mage tier-1 spell = one typical attack (Y about {y_ref:.0f}); tier 2 about x1.5, tier 3 about x2 with longer charge. Magic evasion/Shell as the defence side.'),
+        ('How magic fits', f'Black Mage tier-1 spell = one typical attack (Y {Y1}); tier 2 x1.5, tier 3 x2 with longer charge. Magic evasion/Shell as the defence side.'),
         ('Offensive vs utility grouping (DRAFT)', 'Offensive: swords, knight swords, fell swords, katanas, axes, spears, ninja blades, knives, flails, bows, crossbows, guns, fists. Utility/defense at 65%: rods, staves, poles, books, instruments, cloths, bags, each with the benefit listed in Proposed families.'),
         ('Monsters', 'Separate pass later (out of scope here).'),
         ('Enemy levels / story bosses', 'Same targets apply; bosses get HP from their own multipliers.'),
         ('Save-sensitive', 'Base stats and growth change: a new game is needed (Regabond restarts).'),
     ]
-    return dict(PARAMS=PARAMS, TGT=TGT, JOBS=jobs, FAM=FAM, WITEMS=WITEMS, AITEMS=AITEMS, MAG=MAG, FIGHTS=FIGHTS, OPEN=OPEN,
+    return dict(FORMULAS=FORMULAS, FP=FP, Y1=Y1, PARAMS=PARAMS, TGT=TGT, JOBS=jobs, FAM=FAM, WITEMS=WITEMS, AITEMS=AITEMS, MAG=MAG, FIGHTS=FIGHTS, OPEN=OPEN,
                 mult=mult, base_wp=base_wp, y_ref=y_ref, ref=ref, hp=hp)

@@ -1,4 +1,4 @@
-# Balance numbers 2.30: now vs a from-scratch proposal (2026-12-28, DRAFT, not built)
+# Balance numbers 2.30: now vs a from-scratch proposal on custom formulas (2026-12-28, DRAFT, not built)
 
 Sheet: `balance/numbers_2.30.xlsx` (`tools/numbers_sheet.py` + `tools/numbers_proposal.py`).
 
@@ -25,71 +25,101 @@ Sheet: `balance/numbers_2.30.xlsx` (`tools/numbers_sheet.py` + `tools/numbers_pr
   - Knight swords 3.9.
 - **Too weak:** plain rods 16–18 hits; Battle Axe 14.
 
-## Proposed
+## Proposed (on custom formulas; see research/custom_formulas.md)
+
+### Base stats
 
 | Setting | Now | Proposed |
 |---|---|---|
-| Human spawn HP base | 30 | 100 |
+| Human spawn HP base | 30 | 65 |
 | Human spawn PA / MA base | 4 / 3 | 6 / 6 |
 | HP growth (all jobs) | 11 | 30 |
 | PA / MA growth | 50 | 40 |
 | Speed | — | unchanged |
 | Knight / Squire / Black Mage HP multiplier | 94 / 80 / 64 | 205 / 158 / 102 |
-| Reference attack | — | PA (multiplier 100) × WP 6 = 42 / 54 / 66 / 78 at Lv 10 / 25 / 40 / 50 |
-| Armor HP (flat, every chapter) | — | heavy armor 55, helm 25, clothing 35, hat 15, robe 25; shields 0 (evasion) |
-| Items | — | plain ×1.1, with an effect ×0.9, Legendary +0.1 (at most ×1.1) |
 
-- **Other jobs' HP multipliers:** placed between those three by their current order. Monk 225, Dragoon 205, Geomancer 185, Samurai 175, Thief/Mystic 130, the 64-group 102.
-- **Resulting hits** (Knight / Squire / Black Mage):
-  - Lv1: 7.9 / 5.8 / 3.9
-  - Lv10–40: 8.2 / 6.0–6.2 / 4.1
-  - Lv50: 7.8 / 5.9 / 3.9
-  - Lv99: 7.8 / 5.9 / 3.9
-  - Knight Lv99 HP is 933 (under the 999 cap).
+- The other jobs keep their current order between those three: Monk 225, Dragoon 205, Geomancer 185, Samurai 175, Thief/Mystic 130, the 64-group 102.
+- **Armor HP (flat, every chapter):** heavy armor 36, helm 16, clothing 23, hat 10, robe 16. Shields give evasion only.
+- **Items:** plain ×1.1, with an effect ×0.9, Legendary +0.1 (at most ×1.1). WP counts in half steps, so ±10% is real.
 
-### Baseline WP per family
+### Targets
+
+| Level | Knight HP | Squire HP | Black Mage HP | Typical attack |
+|---|---|---|---|---|
+| 10 | 223 | 165 | 111 | 27 |
+| 25 | 288 | 215 | 143 | 35 |
+| 50 | 395 | 298 | 197 | 51 |
+| 99 | 606 | 460 | 301 | 78 |
+
+- **Hits to KO:** 7.8–8.2 for the Knight, 5.8–6.2 for the Squire and 3.9–4.1 for the Black Mage, at every level.
+- **Headroom:** about 400 HP under 999 for HP gear, Monks and bosses.
+
+### Formulas (plain math, to tweak)
+
+**All damage**
+- `damage = round(0.65 × XA × power)`: one rounding at the end, clamp 999.
+
+**XA by weapon family**
+
+| Family | XA |
+|---|---|
+| Swords, spears, crossbows, rods | PA (power = WP) |
+| Knight swords, katanas, fell swords | PA × (Brave + 130) / 200 |
+| Knives, bows, ninja blades | PA × (Speed + 24) / 32 |
+| Axes | random 75–100% of PA |
+| Flails, bags | random 50–100% of PA |
+| Guns | 5 + 0.15 × Lv (PA and Brave ignored) |
+| Staves, poles | MA |
+| Books, instruments, cloths | (PA + MA) / 2 |
+| Fists | PA × (Brave + 130) / 200, with fist power 4.5 (Brawler folded in for the Monk) |
+
+- Brave weapons: ×1 at Brave 70, −10% at Brave 50, +10% at Brave 90.
+- Speed weapons: each Speed point is about +3%, and the term follows PA as levels rise.
+- Unchanged: Doublehand ×1.5, Dual Wield two hits, Attack Boost ×4/3.
+
+**Magic and healing**
+- **Spells:** `round(0.65 × MA × Y × CasterFaith/100 × TargetFaith/100)`, ×4/3 with Magick Boost.
+  - Y by tier: tier 1 = 9, tier 2 = 14, tier 3 = 18. Tier 1 is one typical attack; AoE and charge time balance the higher tiers.
+  - Today's Y: 18 / 23 / 31.
+- **Heals:** the same with Y per tier (Cure about 1.2 × the tier-1 Y).
+
+**HP**
+- `max HP = job HP (base 65, growth 30, job multiplier) + armor HP (flat)`.
+
+### Weapon power per family (WP, half steps)
 
 | Group (draft, Regabond to adjust) | Family | WP |
 |---|---|---|
-| Offensive (the targets) | Sword | 5 |
-| | Knight sword | 7 |
-| | Fell sword | 7 |
-| | Katana | 5 |
+| Offensive | Sword | 5 |
+| | Knight sword | 5 |
+| | Fell sword | 5 |
+| | Katana | 3.5 (Doublehand) |
 | | Axe | 8 |
+| | Flail | 9.5 |
 | | Spear | 5 |
-| | Ninja blade | 3 |
-| | Knife | 5 |
-| | Flail | 9 |
-| | Bow | 7 |
-| | Crossbow | 5 |
-| | Gun | 7 |
-| | Fists | Brawler ×1.25 |
-| Utility/defense (about 65% on purpose) | Rod | 6 |
-| | Staff | 3 |
-| | Pole | 4 |
+| | Crossbow | 5.5 |
+| | Bow | 5.5 |
+| | Knife | 4.5 (Thief Attack Boost) |
+| | Ninja blade | 2.5 (two hits) |
+| | Gun | 6 |
+| | Fists | fist power 4.5 |
+| Utility/defense (about 65% on purpose) | Rod | 5.5 |
+| | Staff | 3.5 |
+| | Pole | 3.5 |
 | | Book | 4 |
 | | Instrument | 4 |
 | | Cloth | 4 |
-| | Bag | 6 |
+| | Bag | 5.5 |
 
-- **Offensive families** land at 90–117% of the reference attack.
-- **Utility families** carry a benefit instead; each one's is in the Proposed families tab. Examples:
-  - rods: MA +1 and a 25% tier-1 cast;
-  - books: range 3 and magic evasion;
-  - cloths: evasion +15–20.
+- **Offensive families** land at 92–106% of a typical attack at Lv 10/25/40/50. Level drift is within ±6%, except knives at +10%: the Thief's Speed grows.
+- **Utility families** carry a benefit instead; each one's is in the Proposed families tab.
 
-### Formula changes the proposal needs
+### What still wobbles
 
-- **Guns:** WP × (5 + Lv/7). Now WP × (6 + Lv/20), which falls behind PA growth.
-- **Brawler:** a flat ×1.25. Now it grows to ×2.5 and outgrows flat gear.
-- **Rod casts:** 25% (now 100%).
-- **Magic:** Black Mage spells with the new MA are about 2× a typical attack at the current Y. A tier-1 spell equal to one typical attack needs Y ≈ 9 (tier 2 ≈ 13, tier 3 ≈ 18).
-
-### Where formulas fight flat gear
-
-- Knives, bows and ninja blades ((PA+Speed)/2) drift −12 to −15% from Lv10 to Lv50, because Speed barely grows.
-- Brave-based swords swing ±29% between Brave 50 and 90.
-- WP 5–7 means ±10% rounds to ±1 WP (about ±17%).
+- Integer PA (a PA 7 → 8 step is +14%), so hits per level vary by about ±0.5.
+- Thief Attack Boost is folded into the knife baseline, so a non-Thief with a knife does about 25% less.
+- Rods' 100% casts: the draft sets them to 25%.
+- Faith stays vanilla.
 
 ## Open questions (draft defaults)
 
