@@ -89,6 +89,24 @@ result = round(0.65 × Stat × Power × Spread)        every damage and every he
 - Tier 1 = 9, tier 2 = 14, tier 3 = 18 (today 18 / 23 / 31).
 - Cure is about 1.2 × the tier-1 Y.
 
+**Rod cantrip** (decided, Regabond 2026-12-28: always casts, lowest tier only)
+- Every rod Attack also casts its element's tier-1 spell, with the normal spell rules: MA, both Faiths, Magick Boost and element boosts.
+- **Proposed split:**
+  - The rod hit is WP 2, about 25% of a typical attack.
+  - The cantrip uses Y 7, which is the tier-1 Y of 9 × 0.75.
+- **Black Mage with a rod:**
+
+| Level | Rod hit + cantrip | Real Fire (Y 9) |
+|---|---|---|
+| 10 | 6 + 23 = 30 | 30 |
+| 25 | 8 + 28 = 36 | 36 |
+| 50 | 12 + 41 = 53 | 53 |
+
+- **Total:** about 103–108% of a typical attack. Hits to KO: Knight 7.5–8.0, Squire 5.6–6.0, Black Mage 3.7–4.0.
+- **Against a Faith 80 target:** about 121–128%. Hits to KO: Knight 6.4–6.8, Squire 4.7–5.1, Black Mage 3.2–3.4.
+- **Note:** a rod Attack equals one real Fire on a single target, but costs no MP and has no charge time. Fire still wins on groups (area of effect).
+  - If that feels too close, a cantrip Y of 5 puts the rod Attack at about 80%.
+
 **Axe cleave** (decided, Regabond 2026-12-28: WP 7, full target, 50% sides)
 - The main target takes 100%; each side tile takes 50%, allies included.
 - One swing hitting 3 enemies does 200% of a sword swing; hitting 2 does 150%.
@@ -117,7 +135,7 @@ result = round(0.65 × Stat × Power × Spread)        every damage and every he
 | | Ninja blade | 2.5 (two hits) |
 | | Gun | 6 |
 | | Fists | fist power 4.5 |
-| Utility/defense (about 65% on purpose) | Rod | 5.5 |
+| Utility/defense (about 65% on purpose) | Rod | about 2 (cantrip, below) |
 | | Staff | 3.5 |
 | | Pole | 3.5 |
 | | Book | 4 |
@@ -132,7 +150,6 @@ result = round(0.65 × Stat × Power × Spread)        every damage and every he
 
 - Integer PA (a PA 7 → 8 step is +14%), so hits per level vary by about ±0.5.
 - Thief Attack Boost is folded into the knife baseline, so a non-Thief with a knife does about 25% less.
-- Rods' 100% casts: the draft sets them to 25%.
 - Faith stays vanilla.
 
 ## Open questions (draft defaults)

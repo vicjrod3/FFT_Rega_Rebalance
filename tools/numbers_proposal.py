@@ -37,8 +37,9 @@ TYPICAL = {'Knight': ('Armor', 'Helmet'), 'Squire': ('Clothing', 'Hat'), 'Black 
 # DRAFT grouping (Regabond, 2026-12-28; his to adjust): offensive families hit the 8 / 6 / 4 targets; utility/defense
 # families hit for about 65% of that on purpose and carry a benefit instead.
 UTILITY_SHARE = 0.65
+ROD_HIT_SHARE, CANTRIP_POWER = 0.25, 0.75   # rods: the hit, and the cantrip as a share of a tier-1 spell
 UTILITY = {
-    'Rod': 'MA +1 on most; casts its tier-1 element spell (proposed 25%, was 100%); element boost on elemental rods',
+    'Rod': 'Cantrip (Regabond, 2026-12-28): every hit also casts the lowest tier of its element spell (100%). Proposed: the staff-like hit at 25% of a typical attack plus the cantrip at 75% of a tier-1 spell = about one typical attack in all',
     'Staff': 'MA +1..2 and MP +10..20; heals or buffs on hit (Healing Staff heals, others Protect/Shell/Regen procs)',
     'Pole': 'Reach 2 (hit over a front line); MA-based damage; Faith/MA status procs',
     'Book': 'Range 3, MA-based damage; magic evasion +10..15; status procs (Silence, Slow...)',
@@ -129,7 +130,7 @@ def run(N):
     base_wp = {}
     for cat, items in fams.items():
         uid = E.USER[cat]
-        share = UTILITY_SHARE if cat in UTILITY else 1.0
+        share = ROD_HIT_SHARE if cat == 'Rod' else UTILITY_SHARE if cat in UTILITY else 1.0
         ideal = [ref(L) * share / per_hit_unit(cat, uid, L) for L in LV]
         w = sum(ideal) / len(ideal)
         W = max(0.5, round(w * 2) / 2)    # half steps (WP stored x2)
@@ -211,6 +212,20 @@ def run(N):
             for t in TARGETS: row[f'{t} Lv{L}'] = round(hp(t, L) / d, 1)
         MAG.append(row)
 
+    # ---- rod cantrip (Regabond, 2026-12-28: always casts, lowest tier only)
+    CY = round(Y1 * CANTRIP_POWER)
+    ROD = []
+    for L in LV:
+        hit = per_hit_unit('Rod', 80, L, base_wp['Rod'])
+        for tf, label in ((FAITH, 'Faith 65 target'), (80, 'Faith 80 target')):
+            cant = nma(80, L) * CY * FAITH / 100 * tf / 100 * 4 / 3 * SCALE
+            fire = nma(80, L) * Y1 * FAITH / 100 * tf / 100 * 4 / 3 * SCALE
+            row = {'Level': L, 'Target Faith': label, 'Rod hit': round(hit), 'Cantrip': round(cant), 'Rod Attack total': round(hit + cant),
+                   'vs typical attack': f'{(hit + cant) / ref(L):.0%}', 'Black Mage casting Fire': round(fire)}
+            for t in TARGETS: row[f'{t} hits (rod)'] = round(hp(t, L) / (hit + cant), 1)
+            for t in TARGETS: row[f'{t} hits (Fire)'] = round(hp(t, L) / fire, 1)
+            ROD.append(row)
+
     TGT = [{'Level': L, 'Reference attack': round(ref(L), 1), **{f'{t} HP': hp(t, L) for t in TARGETS},
             **{f'{t} hits': round(hp(t, L) / ref(L), 1) for t in TARGETS}} for L in CHECK]
 
@@ -238,6 +253,7 @@ def run(N):
         ('Stat: books, instruments, cloths', '(PA + MA) / 2'),
         ('Stat: guns', '5 + 0.15 x Lv'),
         ('Stat: spells and heals', 'MA x CasterFaith/100 x TargetFaith/100'),
+        ('Rod cantrip (DECIDED: always casts, lowest tier)', f'every rod hit also casts its element tier-1 spell with Y = {CY} (tier-1 Y x 0.75), same spell rules (MA x both Faiths, Magick Boost, element boosts); the rod hit is WP {base_wp.get("Rod")}'),
         ('Spell / heal Y by tier', f'tier 1 = {Y1}, tier 2 = {round(Y1 * 1.5)}, tier 3 = {round(Y1 * 2)}; Cure about 1.2 x tier-1'),
         ('Kept from the game', 'Doublehand x1.5, Dual Wield two hits, Attack Boost / Magick Boost x4/3, Protect/Shell x2/3, zodiac, critical, elements'),
         ('HP', 'max HP = job HP (base 65, growth 30, job multiplier) + armor HP (flat)'),
@@ -247,7 +263,7 @@ def run(N):
         'Integer PA still steps (a PA 7 -> 8 step is +14%), so per-level hits wobble by about +-0.5; WP half steps fix the item side only.',
         'Thief Attack Boost (x4/3) is folded into the knife baseline, so a non-Thief with a knife lands about 25% under the reference.',
         'Ninja Dual Wield: the baseline is per blade (two hits per attack); one blade in one hand is half an attack.',
-        'Rods casting their tier-1 spell on every hit add about a whole extra attack: the draft sets the cast chance to 25% (now 100%).',
+        'Rods (cantrip, always casts): hit 25% + cantrip 75% of a tier-1 spell, about one typical attack per swing; the cantrip uses the wielder MA and Faith, so a high-Faith mage gets more from it.',
         'Faith stays vanilla (Faith 65 vs 65 = x0.42); high-Faith mages still hit much harder with spells and take more from them.',
     ]
     OPEN = [
@@ -259,5 +275,5 @@ def run(N):
         ('Enemy levels / story bosses', 'Same targets apply; bosses get HP from their own multipliers.'),
         ('Save-sensitive', 'Base stats and growth change: a new game is needed (Regabond restarts).'),
     ]
-    return dict(FORMULAS=FORMULAS, FP=FP, Y1=Y1, PARAMS=PARAMS, TGT=TGT, JOBS=jobs, FAM=FAM, WITEMS=WITEMS, AITEMS=AITEMS, MAG=MAG, FIGHTS=FIGHTS, OPEN=OPEN,
+    return dict(ROD=ROD, CY=CY, FORMULAS=FORMULAS, FP=FP, Y1=Y1, PARAMS=PARAMS, TGT=TGT, JOBS=jobs, FAM=FAM, WITEMS=WITEMS, AITEMS=AITEMS, MAG=MAG, FIGHTS=FIGHTS, OPEN=OPEN,
                 mult=mult, base_wp=base_wp, y_ref=y_ref, ref=ref, hp=hp)
