@@ -262,3 +262,4 @@ Each entry: the question, what I chose, why. Everything here can be changed with
 - Fallen gear and the Protect/Shell turn-start expiry now skip the AI's trial runs (simulation flag 0x186AF80). The 3-second timer is gone: a fired entry is dropped at the next real turn start of another unit.
 - Removed the old Geomancy follow-up/Potion fallback, PotionHooks.SetItem and the geohalf/geounlearned/genderdump test switches.
 - Kept fallen-gear timing at the crystal/chest turn start. For review: AfterBattle_StoreUnits already returns a gone unit's gear at battle end unless +0x62 bit 0 is set; moving our return there could be simpler, but which units it skips needs a live check.
+- Regabond's 04:05 test (log battle-20261228-0359): the entry fired at the caster's real turn start (no AI turn in between), yet Protect stayed. Cause: the game's Evading removal also sets the result's status kind bit (0x08, at 0x30FB6C); 2.30.0 set only the remove bits. Fixed in 2.30.1.

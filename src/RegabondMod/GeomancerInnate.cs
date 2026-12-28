@@ -210,8 +210,11 @@ internal static unsafe class GeomancerInnate
                 byte* u = Unit(e.Actor);
                 if ((nint)u != unit) { if (e.Fired) _untilTurn.RemoveAt(i); continue; }
                 if ((u[UStatus + e.Byte] & e.Mask) == 0) { _untilTurn.RemoveAt(i); continue; }
-                // the same pending remove BTurn_OnTurnStartStatus uses for Evading; 2 = the turn starts with it queued
+                // the same pending remove BTurn_OnTurnStartStatus uses for Evading (remove set plus the result's status
+                // kind bit 0x08, as the game writes at 0x30FB6C; 2.30.0 left the kind bit out, so nothing was removed);
+                // 2 = the turn starts with it queued
                 u[UResult + RStatusRemove + e.Byte] |= (byte)e.Mask;
+                u[UResult + RKind] |= 0x08;
                 if (res == 0) res = 2;
                 if (!e.Fired) { e.Fired = true; if (BattleLog.On) BattleLog.Write($"geomancy bonus: {BattleLog.Unit(u)} turn starts - {e.Name} ends"); }
             }
