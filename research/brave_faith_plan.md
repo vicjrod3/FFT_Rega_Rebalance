@@ -18,7 +18,14 @@ Regabond: "no or almost no permanent changes", with "different kinds of stacking
 | **Valor** | Brave + | front/side weapon hit, KO an enemy (2 stacks), survive a crit | +3 Brave | 4 |
 | **Shaken** | Brave - | hit from behind, ally within 3 tiles KO'd, hanging back near an enemy | -3 Brave | 4 |
 | **Devotion** | Faith + | cast a Faith spell, healed or buffed by one, next to an ally | +3 Faith | 4 |
-| **Doubt** | Faith - | hit by an enemy Faith spell, any spell on it misses | -3 Faith | 4 |
+| **Doubt** | Faith - | any spell on it misses (Regabond 23:21: not from being hit by spells); more triggers proposed below | -3 Faith | 4 |
+
+**More Doubt triggers (proposed, Regabond 23:21 asked for more)**
+1. Its own spell misses a target (the caster doubts too, as well as the target).
+2. A spell it was charging fails: the target moved away, or the caster was hit by Silence, Stop, Sleep or Don't Act before release.
+3. Its spell is reflected (Reflect) or absorbed or nullified by the target's element.
+4. An ally it healed or buffed this turn is KO'd before its next turn.
+5. It's hit by Silence.
 
 **Expiry: three choices** (I suggest A)
 - **A. Each stack lasts 3 of the unit's own turns.** Gaining a stack refreshes nothing else; old stacks drop off one by one, so a unit that stops fighting well loses its Valor.
