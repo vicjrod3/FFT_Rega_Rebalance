@@ -23,7 +23,10 @@ SPEED_ADD, SPEED_DIV = 24, 32   # Speed weapons: PA x (Speed + 24) / 32
 GUN_BASE, GUN_PER_LV = 5, 0.15  # guns: 5 + 0.15 x Lv in place of PA
 # One damage core: damage = 0.65 x Stat x Power x Spread. Spread is a true random roll from the game's own RNG
 # (Battle_Rand15), average 1.0; the preview and the AI get the average because the RNG is fixed at its midpoint then.
-SPREAD = {'default': (90, 110), 'Axe': (80, 120), 'Flail': (60, 140), 'Bag': (60, 140)}
+SPREAD = {'default': (90, 110), 'Flail': (60, 140), 'Bag': (60, 140)}
+# Axes (Regabond, 2026-12-28): no roll; their niche is the cleave (front tile + both sides, allies too). Main target at
+# full damage, the side tiles at AXE_SIDE of it.
+AXE_SIDE = 0.5
 LV = (10, 25, 40, 50)
 CHECK = (1, 10, 25, 40, 50, 70, 99)
 TARGETS = {'Knight': 8, 'Squire': 6, 'Black Mage': 4}
@@ -139,6 +142,8 @@ def run(N):
             row[f'vs ref Lv{L}'] = f'{d / ref(L):.0%}'
             for t in TARGETS:
                 row[f'{t} Lv{L}'] = round(hp(t, L) / d, 1)
+        if cat == 'Axe':
+            row['Cleave'] = f'main target 100%, side tiles {AXE_SIDE:.0%}; one swing on 3 enemies = {1 + 2 * AXE_SIDE:.0%} of a sword swing ({round(per_hit_unit(cat, uid, 25, W) * (1 + 2 * AXE_SIDE))} at Lv25), on 2 = {1 + AXE_SIDE:.0%}'
         drift = per_hit_unit(cat, uid, 50, W) / ref(50) / (per_hit_unit(cat, uid, 10, W) / ref(10))
         row['Lv50 vs Lv10 drift'] = f'{drift - 1:+.0%}'
         FAM.append(row)
@@ -223,7 +228,8 @@ def run(N):
     ]
     FORMULAS = [
         ('THE CORE (every damage and every heal)', 'result = round(0.65 x Stat x Power x Spread), clamp 999'),
-        ('Spread', 'a random 90-110% (axes 80-120%, flails and bags 60-140%), from the game RNG; the preview and the AI use the average (100%)'),
+        ('Axe cleave', f'main target 100%, the two side tiles {AXE_SIDE:.0%} each (allies too): 3 enemies = {1 + 2 * AXE_SIDE:.0%} of a single hit'),
+        ('Spread', 'a random 90-110% (flails and bags 60-140%), from the game RNG; the preview and the AI use the average (100%)'),
         ('Power', 'weapon attacks: the weapon WP (half steps); spells and heals: the ability Y; fists: 4.5'),
         ('Stat: swords, spears, crossbows, rods, axes, flails, bags', 'PA'),
         ('Stat: knight swords, katanas, fell swords, fists', 'PA x (Brave + 130) / 200   (Brave 50: -10%, 70: x1, 90: +10%)'),

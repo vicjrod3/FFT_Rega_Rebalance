@@ -61,7 +61,7 @@ result = round(0.65 × Stat × Power × Spread)        every damage and every he
 ```
 
 **Spread**
-- A random 90–110%. Axes get 80–120%; flails and bags get 60–140% (wider spread replaces their old rolls).
+- A random 90–110%. Flails and bags get 60–140% (a wider spread replaces their old roll). Axes have no roll: their niche is the cleave.
 - It comes from the game's own random-number generator. While the game previews or the AI plans, that generator returns its midpoint (Battle_Rand15 = 16384 of 32768), so the preview and the AI see exactly the average (100%).
 - The stock preview shows one number. Showing a range ("45–55") would need our own preview text: an optional later piece.
 
@@ -89,6 +89,10 @@ result = round(0.65 × Stat × Power × Spread)        every damage and every he
 - Tier 1 = 9, tier 2 = 14, tier 3 = 18 (today 18 / 23 / 31).
 - Cure is about 1.2 × the tier-1 Y.
 
+**Axe cleave**
+- The main target takes 100%; each side tile takes 50%, allies included.
+- One swing hitting 3 enemies does 200% of a sword swing; hitting 2 does 150%.
+
 **Kept from the game**
 - Doublehand ×1.5, Dual Wield (two hits), Attack Boost / Magick Boost ×4/3.
 - Protect / Shell ×2/3, zodiac, criticals, elements.
@@ -104,7 +108,7 @@ result = round(0.65 × Stat × Power × Spread)        every damage and every he
 | | Knight sword | 5 |
 | | Fell sword | 5 |
 | | Katana | 3.5 (Doublehand) |
-| | Axe | 7 (spread 80–120%) |
+| | Axe | 5 (sword level; cleave: side tiles 50%) |
 | | Flail | 7 (spread 60–140%) |
 | | Spear | 5 |
 | | Crossbow | 5.5 |
