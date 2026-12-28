@@ -112,7 +112,9 @@ result = round(0.65 × Stat × Power × Spread)        every damage and every he
 | Squire | 69% / 92% / 92% | 80% | 6 | **7.5** | 8.7 |
 | Black Mage | 80% / 100% / 100% | 90% | 4 | **4.4** | 5.0 |
 
-**Spell options: casts to KO** (Regabond 2026-12-28: no scaling on the target's HP; the max-HP idea is dropped everywhere. Nothing here is decided.)
+**Spell options: casts to KO** (Regabond 2026-12-28: no scaling on the target's HP; the max-HP idea is dropped everywhere.)
+
+**Option A is the one relayed as Regabond's choice; awaiting his own confirmation.** A spell's edge over a Knight is skipping Parry and physical evasion. One Y per tier (9 / 14 / 18), the 8 : 6 : 4 ratio, and the rod cantrip is the same formula at Y 8 with a rod hit of 1.
 
 The goal was about Knight 5, Squire 4, Black Mage 3 casts for a tier-1 single-target spell at average Faith. Physical attempts for comparison: Knight about 12, Squire 7.5, Black Mage 4.4.
 
