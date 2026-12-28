@@ -32,6 +32,22 @@ Regabond: "no or almost no permanent changes", with "different kinds of stacking
 - Checked once per unit turn (turn start), not per frame.
 - Visible as a log line now ("Agrias: Valor 2 (Brave 70 -> 76)"); later as a status icon or a line in the unit panel.
 
+**Where it lives and when it runs**
+- State: our own table of 21 battle units × 4 kinds (stack count plus the turns left for each stack). There are no free status slots, so it doesn't use statuses. Cleared when a battle loads and when it ends.
+- Tick: once per unit turn at BattleTurn_EndEventCheck (0x204B78, end of a unit's turn): count down that unit's stacks and remove the expired ones from its battle value. No per-frame work.
+- AI trials: the AI tests its moves by running the real action code with g_BattleSimulating (0x186AF80) set. Every gain is skipped while it's set, so trials never add stacks.
+- Nothing stays: the battle values (+0x2B/+0x2D) are thrown away at battle end, and the carry-over at 0x2C59C4 is set to keep 0 (or only the Mediator's share, question 5).
+- Display: the status screen and the unit panel already show the live battle Brave/Faith during a battle (to confirm in the next test run), so stacks show up there as the number changing. Stack names go in the log for now.
+
+**Job tools and the Mediator (option 5)**
+- They stay as they are in battle and fit the same picture: Praise or a Bard song is just more temporary Brave.
+- I suggest they give stacks of the matching kind (Praise = 1 Valor, Threaten = 1 Shaken, Preach = 1 Devotion, Enlighten = 1 Doubt), so they expire too. Otherwise they keep vanilla's flat change, which lasts until the battle ends.
+- Kept after the battle: 0 (suggested), or a tiny 1/8 (question 5).
+
+**Consumables (option 6)**
+- Suggested: make them battle items that give 2 stacks of their kind (Lion's Heart = Valor ×2 and so on), at the same rare sources. That fits "temporary".
+- Alternative: keep them as the one small permanent route (+3 kept, wider limits), which is the "almost" in "almost no" (question 7).
+
 **What is still permanent ("almost no")**
 - Only the rare consumables in section 6, if Regabond keeps them.
 - The Mediator, if question 5 keeps vanilla's 1/4.
