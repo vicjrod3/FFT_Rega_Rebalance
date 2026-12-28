@@ -18,15 +18,15 @@ Regabond: "no or almost no permanent changes", with "different kinds of stacking
 | **Valor** | Brave + | front/side weapon hit, KO an enemy (2 stacks), survive a crit | +3 Brave | 4 |
 | **Shaken** | Brave - | hit from behind, ally within 3 tiles KO'd, hanging back near an enemy | -3 Brave | 4 |
 | **Devotion** | Faith + | cast a Faith spell, healed or buffed by one, next to an ally | +3 Faith | 4 |
-| **Doubt** | Faith - | any spell on it misses (Regabond 23:21: not from being hit by spells); more triggers proposed below | -3 Faith | 4 |
+| **Doubt** | Faith - | any spell on it misses; D1, D2, D4, D6 below | -3 Faith | 4 |
 
-**More Doubt triggers (proposed; numbered as in the chat list Regabond got)**
-- D1 Isolated: ends its turn with no ally within 3 tiles.
-- D2 Spell turned away: its spell is reflected, absorbed, or nullified by immunity.
-- D3 Broken concentration: a spell it was charging is cancelled (KO, Stop, Sleep, Silence, Don't Act) or the target left the area.
-- D4 Dispelled: it loses its buffs.
-- D5 Heal undone: an ally it healed or buffed is KO'd before the healer's next turn.
-- D6 Caster doubts too: when its own spell misses, the caster also gets Doubt.
+**More Doubt triggers (numbered as in the chat list; Regabond 23:23 picked D1, D2, D4, D6)**
+- D1 (picked) Isolated: ends its turn with no ally within 3 tiles.
+- D2 (picked) Spell turned away: its spell is reflected, absorbed, or nullified by immunity.
+- D3 (not picked) Broken concentration: a spell it was charging is cancelled (KO, Stop, Sleep, Silence, Don't Act) or the target left the area.
+- D4 (picked) Dispelled: it loses its buffs.
+- D5 (not picked) Heal undone: an ally it healed or buffed is KO'd before the healer's next turn.
+- D6 (picked) Caster doubts too: when its own spell misses, the caster also gets Doubt.
 
 **Expiry: three choices** (I suggest A)
 - **A. Each stack lasts 3 of the unit's own turns.** Gaining a stack refreshes nothing else; old stacks drop off one by one, so a unit that stops fighting well loses its Valor.
