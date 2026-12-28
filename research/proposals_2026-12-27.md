@@ -6,22 +6,44 @@ Each section ends with the questions to settle; my default is in brackets. Backg
 Full plan: [encounters_plan.md](encounters_plan.md) (story scaling, boss toolkit, random-encounter tables, rewards).
 Its §7 questions are still open; my defaults stand.
 
-**Weather (new).** Classic FFT weather: rain and thunderstorms raise Lightning damage and lower Fire damage; snow
-lowers Fire; fog and darkness shorten bow and gun range. The weather is part of each map's battle setup, with no
-separate roll.
-- **Step 1 (research, needs one live run):** read the battle's weather byte at battle start (log it for a few maps) and find
-  where element damage reads it. That's a logger, with no change to the game.
-- **Step 2, story battles:** keep the fixed weather each map already has. Bosses could get a scripted change
-  (e.g. rain starts at phase 2), using the boss toolkit's phase hook.
-- **Step 3, random encounters:** roll the weather at battle start from a per-map table (e.g. Zeklaus: dry 80% / sandstorm 20%;
-  Fovoham: wind; Dorvauldar: snow). It changes element damage and the range of bows and guns, so it rewards bringing
-  other jobs. If the hook is cheap, it could also change the Geomancy floor on "flooded" maps.
-- **Rewards tie-in:** a rare weather battle (thunderstorm on the plains) gives the "enhanced encounter" loot bonus.
+**Weather (rewritten 2026-12-28 from fft-tic-reference: MapWeatherKind, ScenarioWeatherLevelAndNightFlag,
+Formula_SceneVarElemMod, WorldWeather_Update, WeatherBySeason).** The game already has a full weather system;
+my 2026-12-27 guesses (fog, per-map rolls) were wrong.
+
+How it works now (vanilla):
+- **One weather level, 0..4** (scene variable 35), plus a night flag (variable 36).
+  - Story battles: their setup record fixes both. Of the stock battles, 594 are clear (0), 47 are level 1, 33 level 2,
+    25 level 3 and 14 level 4; 112 are at night.
+  - Random battles: use the world map's current level. It drifts as the calendar advances (WorldWeather_Update: the
+    old level + a random step from a per-season table of ten, clamped to 0..4).
+- **Rain vs snow** comes from the map: 5 maps (27-30, 49) snow, 45 maps (halls, caves, Deep Dungeon) have no weather,
+  the rest rain.
+- **Effects:**
+  - Rain level 3-4: Lightning x5/4, Fire x3/4.
+  - Snow level 2-4: Ice x5/4.
+  - Marsh, swamp, poisonous fen, salt flat and reeds cost 2 moves at level 3, 3 at level 4.
+  - Bows and crossbows hit x3/4 at level 3-4, and x3/4 at night (x9/16 with both).
+  - Levels 1-2 do nothing but look.
+- Each effect has one code site the reference names, so changing them is a small hook or a data edit, not new state.
+
+Options (nothing built):
+- **A. More weather in random battles (data only).** Retune the WeatherBySeason table so rain/storms/snow come more
+  often and follow the seasons more clearly. No code, just exe data, and it is reversible.
+- **B. Make weather matter more (one hook on Formula_SceneVarElemMod, plus the bow site).** For example:
+  - level 1-2 rain: Lightning x1.1, Fire x0.9 (today: nothing);
+  - storms: Lightning x1.5 (today: x1.25);
+  - rain/snow also cut gun accuracy like bows (guns are untouched today);
+  - snow: Fire x3/4 as well as Ice x5/4;
+  - Water-element boost in rain.
+- **C. Story and boss weather.** Keep each story battle's own weather; a boss could start rain/a storm at a phase
+  change (needs the boss phase hook from the encounters plan, so later).
+- **D. A random-battle weather bonus.** A storm/blizzard battle (level 4) gives the "enhanced encounter" loot bonus.
+- **E. Weather and Geomancy.** e.g. rain turns some grounds into Torrent. My default is still no (too swingy).
 
 Questions:
-1. Should random encounters roll weather? [yes, a per-map table, mostly clear]
-2. Do story battles keep their own weather? [yes, plus scripted weather changes for bosses only]
-3. Should weather also change Geomancy (e.g. rain turns grass into Torrent)? [no: too swingy]
+1. Which of A-D do you want? [A + B, then D; C with the boss work]
+2. For B, how strong? [the example numbers above: noticeable, not dominant]
+3. E: weather changes Geomancy? [no]
 
 ## 2. Performer slot (free job 91 or 92)
 Plan and code sites: [gender_locks.md](gender_locks.md) ("Plan: Performer on one job id").
