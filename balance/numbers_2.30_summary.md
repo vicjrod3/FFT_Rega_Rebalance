@@ -89,23 +89,14 @@ result = round(0.65 × Stat × Power × Spread)        every damage and every he
 - Tier 1 = 9, tier 2 = 14, tier 3 = 18 (today 18 / 23 / 31).
 - Cure is about 1.2 × the tier-1 Y.
 
-**Rod cantrip** (decided, Regabond 2026-12-28: always casts, lowest tier only)
-- Every rod Attack also casts its element's tier-1 spell, with the normal spell rules: MA, both Faiths, Magick Boost and element boosts.
-- **Proposed split:**
-  - The rod hit is WP 2, about 25% of a typical attack.
-  - The cantrip uses Y 7, which is the tier-1 Y of 9 × 0.75.
-- **Black Mage with a rod:**
-
-| Level | Rod hit + cantrip | Real Fire (Y 9) |
-|---|---|---|
-| 10 | 6 + 23 = 30 | 30 |
-| 25 | 8 + 28 = 36 | 36 |
-| 50 | 12 + 41 = 53 | 53 |
-
-- **Total:** about 103–108% of a typical attack. Hits to KO: Knight 7.5–8.0, Squire 5.6–6.0, Black Mage 3.7–4.0.
-- **Against a Faith 80 target:** about 121–128%. Hits to KO: Knight 6.4–6.8, Squire 4.7–5.1, Black Mage 3.2–3.4.
-- **Note:** a rod Attack equals one real Fire on a single target, but costs no MP and has no charge time. Fire still wins on groups (area of effect).
-  - If that feels too close, a cantrip Y of 5 puts the rod Attack at about 80%.
+**Rod cantrip** (decided, Regabond 2026-12-28: the hit is a flat 1; every Attack always casts the lowest tier of the rod's element)
+- All of a rod's damage is the cantrip, with the normal spell rules: MA, both Faiths, Magick Boost and element boosts.
+- **Cantrip Y 8 (default):** about one typical attack, 94–100% against a Faith 65 target and 116–123% against Faith 80.
+  - Hits to KO: Knight 8.1–8.7, Squire 6.0–6.5, Black Mage 4.1–4.3.
+  - Against Faith 80: Knight 6.7–7.1, Squire 4.9–5.3, Black Mage 3.3–3.5.
+  - The real Fire (Y 9) stays a step stronger and hits an area, but costs MP and charge time.
+- **Cantrip Y 5 (alternative):** the utility share, 60–64% against Faith 65 and 73–78% against Faith 80.
+  - Hits to KO: Knight 13.0–13.6, Squire 9.4–10.2, Black Mage 6.4–6.8.
 
 **Axe cleave** (decided, Regabond 2026-12-28: WP 7, full target, 50% sides)
 - The main target takes 100%; each side tile takes 50%, allies included.
@@ -135,7 +126,7 @@ result = round(0.65 × Stat × Power × Spread)        every damage and every he
 | | Ninja blade | 2.5 (two hits) |
 | | Gun | 6 |
 | | Fists | fist power 4.5 |
-| Utility/defense (about 65% on purpose) | Rod | about 2 (cantrip, below) |
+| Utility/defense (about 65% on purpose) | Rod | hit 1 + cantrip Y 8 (below) |
 | | Staff | 3.5 |
 | | Pole | 3.5 |
 | | Book | 4 |

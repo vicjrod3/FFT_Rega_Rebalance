@@ -39,7 +39,7 @@ TYPICAL = {'Knight': ('Armor', 'Helmet'), 'Squire': ('Clothing', 'Hat'), 'Black 
 UTILITY_SHARE = 0.65
 ROD_HIT_SHARE, CANTRIP_POWER = 0.25, 0.75   # rods: the hit, and the cantrip as a share of a tier-1 spell
 UTILITY = {
-    'Rod': 'Cantrip (Regabond, 2026-12-28): every hit also casts the lowest tier of its element spell (100%). Proposed: the staff-like hit at 25% of a typical attack plus the cantrip at 75% of a tier-1 spell = about one typical attack in all',
+    'Rod': 'Cantrip (Regabond, 2026-12-28): the hit is a flat 1 and every Attack casts the lowest tier of its element spell (always). All its damage is the cantrip (see the rod cantrip tab)',
     'Staff': 'MA +1..2 and MP +10..20; heals or buffs on hit (Healing Staff heals, others Protect/Shell/Regen procs)',
     'Pole': 'Reach 2 (hit over a front line); MA-based damage; Faith/MA status procs',
     'Book': 'Range 3, MA-based damage; magic evasion +10..15; status procs (Silence, Slow...)',
@@ -212,19 +212,22 @@ def run(N):
             for t in TARGETS: row[f'{t} Lv{L}'] = round(hp(t, L) / d, 1)
         MAG.append(row)
 
-    # ---- rod cantrip (Regabond, 2026-12-28: always casts, lowest tier only)
-    CY = round(Y1 * CANTRIP_POWER)
+    # ---- rod cantrip (Regabond, 2026-12-28: always casts, lowest tier only; the rod's own hit is a flat 1)
+    unit_spell = lambda L, tf=FAITH: nma(80, L) * FAITH / 100 * tf / 100 * 4 / 3 * SCALE   # damage per point of Y
+    CY_FULL = round(sum((ref(L) - 1) / unit_spell(L) for L in LV) / len(LV))
+    CY_UTIL = round(sum((ref(L) * UTILITY_SHARE - 1) / unit_spell(L) for L in LV) / len(LV))
+    CY = CY_FULL   # default: one typical attack (Regabond to pick)
     ROD = []
-    for L in LV:
-        hit = per_hit_unit('Rod', 80, L, base_wp['Rod'])
-        for tf, label in ((FAITH, 'Faith 65 target'), (80, 'Faith 80 target')):
-            cant = nma(80, L) * CY * FAITH / 100 * tf / 100 * 4 / 3 * SCALE
-            fire = nma(80, L) * Y1 * FAITH / 100 * tf / 100 * 4 / 3 * SCALE
-            row = {'Level': L, 'Target Faith': label, 'Rod hit': round(hit), 'Cantrip': round(cant), 'Rod Attack total': round(hit + cant),
-                   'vs typical attack': f'{(hit + cant) / ref(L):.0%}', 'Black Mage casting Fire': round(fire)}
-            for t in TARGETS: row[f'{t} hits (rod)'] = round(hp(t, L) / (hit + cant), 1)
-            for t in TARGETS: row[f'{t} hits (Fire)'] = round(hp(t, L) / fire, 1)
-            ROD.append(row)
+    for budget, cy in (('one typical attack', CY_FULL), (f'utility share {UTILITY_SHARE:.0%}', CY_UTIL)):
+        for L in LV:
+            for tf, label in ((FAITH, 'Faith 65 target'), (80, 'Faith 80 target')):
+                cant = unit_spell(L, tf) * cy
+                fire = unit_spell(L, tf) * Y1
+                row = {'Budget': budget, 'Cantrip Y': cy, 'Level': L, 'Target Faith': label, 'Rod hit': 1, 'Cantrip': round(cant),
+                       'Rod Attack total': round(1 + cant), 'vs typical attack': f'{(1 + cant) / ref(L):.0%}',
+                       'Black Mage casting Fire (Y %d)' % Y1: round(fire)}
+                for t in TARGETS: row[f'{t} hits (rod)'] = round(hp(t, L) / (1 + cant), 1)
+                ROD.append(row)
 
     TGT = [{'Level': L, 'Reference attack': round(ref(L), 1), **{f'{t} HP': hp(t, L) for t in TARGETS},
             **{f'{t} hits': round(hp(t, L) / ref(L), 1) for t in TARGETS}} for L in CHECK]
@@ -253,7 +256,7 @@ def run(N):
         ('Stat: books, instruments, cloths', '(PA + MA) / 2'),
         ('Stat: guns', '5 + 0.15 x Lv'),
         ('Stat: spells and heals', 'MA x CasterFaith/100 x TargetFaith/100'),
-        ('Rod cantrip (DECIDED: always casts, lowest tier)', f'every rod hit also casts its element tier-1 spell with Y = {CY} (tier-1 Y x 0.75), same spell rules (MA x both Faiths, Magick Boost, element boosts); the rod hit is WP {base_wp.get("Rod")}'),
+        ('Rod cantrip (DECIDED: always casts, lowest tier)', f'the rod hit is a flat 1; every rod Attack also casts its element tier-1 spell with the normal spell rules (MA x both Faiths, Magick Boost, element boosts): Y {CY_FULL} = one typical attack, Y {CY_UTIL} = the utility share'),
         ('Spell / heal Y by tier', f'tier 1 = {Y1}, tier 2 = {round(Y1 * 1.5)}, tier 3 = {round(Y1 * 2)}; Cure about 1.2 x tier-1'),
         ('Kept from the game', 'Doublehand x1.5, Dual Wield two hits, Attack Boost / Magick Boost x4/3, Protect/Shell x2/3, zodiac, critical, elements'),
         ('HP', 'max HP = job HP (base 65, growth 30, job multiplier) + armor HP (flat)'),
@@ -263,7 +266,7 @@ def run(N):
         'Integer PA still steps (a PA 7 -> 8 step is +14%), so per-level hits wobble by about +-0.5; WP half steps fix the item side only.',
         'Thief Attack Boost (x4/3) is folded into the knife baseline, so a non-Thief with a knife lands about 25% under the reference.',
         'Ninja Dual Wield: the baseline is per blade (two hits per attack); one blade in one hand is half an attack.',
-        'Rods (cantrip, always casts): hit 25% + cantrip 75% of a tier-1 spell, about one typical attack per swing; the cantrip uses the wielder MA and Faith, so a high-Faith mage gets more from it.',
+        'Rods (cantrip, always casts): the hit is 1, the cantrip carries the damage, so Faith on both sides swings rods like spells (Faith 80 target: about +20%).',
         'Faith stays vanilla (Faith 65 vs 65 = x0.42); high-Faith mages still hit much harder with spells and take more from them.',
     ]
     OPEN = [
@@ -275,5 +278,5 @@ def run(N):
         ('Enemy levels / story bosses', 'Same targets apply; bosses get HP from their own multipliers.'),
         ('Save-sensitive', 'Base stats and growth change: a new game is needed (Regabond restarts).'),
     ]
-    return dict(ROD=ROD, CY=CY, FORMULAS=FORMULAS, FP=FP, Y1=Y1, PARAMS=PARAMS, TGT=TGT, JOBS=jobs, FAM=FAM, WITEMS=WITEMS, AITEMS=AITEMS, MAG=MAG, FIGHTS=FIGHTS, OPEN=OPEN,
+    return dict(ROD=ROD, CY=CY, CY_FULL=CY_FULL, CY_UTIL=CY_UTIL, FORMULAS=FORMULAS, FP=FP, Y1=Y1, PARAMS=PARAMS, TGT=TGT, JOBS=jobs, FAM=FAM, WITEMS=WITEMS, AITEMS=AITEMS, MAG=MAG, FIGHTS=FIGHTS, OPEN=OPEN,
                 mult=mult, base_wp=base_wp, y_ref=y_ref, ref=ref, hp=hp)
