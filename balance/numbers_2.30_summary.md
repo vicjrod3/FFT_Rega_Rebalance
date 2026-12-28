@@ -89,9 +89,9 @@ result = round(0.65 × Stat × Power × Spread)        every damage and every he
 - Tier 1 = 9, tier 2 = 14, tier 3 = 18 (today 18 / 23 / 31).
 - Cure is about 1.2 × the tier-1 Y.
 
-**Rod cantrip** (decided, Regabond 2026-12-28: the hit is a flat 1; every Attack always casts the lowest tier of the rod's element)
+**Rod cantrip** (Regabond 2026-12-28: the hit is a flat 1; every Attack always casts the lowest tier of the rod's element. The cantrip's Y is not decided: it follows the spell option, at 8/9 of tier 1.)
 - All of a rod's damage is the cantrip, with the normal spell rules: MA, both Faiths, Magick Boost and element boosts.
-- **Cantrip Y 8 (the earlier pick; the full spell formula below is on hold; Regabond 2026-12-28: "its an instant cast spell, but its melee range only, and its equipped by the default easiest to kill job"):** about one typical attack, 94–100% against a Faith 65 target and 116–123% against Faith 80.
+- **Cantrip Y 8 under option A (Regabond 2026-12-28: "its an instant cast spell, but its melee range only, and its equipped by the default easiest to kill job"):** about one typical attack, 94–100% against a Faith 65 target and 116–123% against Faith 80.
   - Hits to KO: Knight 8.1–8.7, Squire 6.0–6.5, Black Mage 4.1–4.3.
   - Against Faith 80: Knight 6.7–7.1, Squire 4.9–5.3, Black Mage 3.3–3.5.
   - The real Fire (Y 9) stays a step stronger and hits an area, but costs MP and charge time.
@@ -112,23 +112,20 @@ result = round(0.65 × Stat × Power × Spread)        every damage and every he
 | Squire | 69% / 92% / 92% | 80% | 6 | **7.5** | 8.7 |
 | Black Mage | 80% / 100% / 100% | 90% | 4 | **4.4** | 5.0 |
 
-**Spell targets: casts to KO** (Regabond 2026-12-28; the formula is the plan, with the rod built on it: Knight about 5, Squire about 4, Black Mage about 3 for a tier-1 single-target spell at average Faith)
-- **Why one Y can't do it:** a single Y keeps the 8 : 6 : 4 HP ratio set by the physical targets. Y 9 gives 7.5 / 5.7 / 3.7 casts.
-- **Proposal:** a tier-1 spell does Y 9 (the normal MA × Faith × Faith part) plus 6.8% of the target's max HP. Tier 2 and tier 3 scale both parts (×1.5, ×2).
-  - Result at every level: Knight 5.0–5.2, Squire 4.0–4.2, Black Mage 3.0–3.1 casts.
-  - The max-HP part is a percent, like Gravity, so it is the part that ignores the Knight's thick HP. The Faith part still rewards Faith.
-  - **With Shell (×2/3):** 7.4–7.7 / 6.1–6.3 / 4.5–4.7 casts.
-  - **With magic evasion (shield 5 for the Knight, robe 10 for the Black Mage), if the spell can be evaded:** 5.2–5.4 / 4.0–4.2 / 3.3–3.5.
-  - The forecast and the AI see it, since it goes through the same core (step 2 of the build plan).
-- **Rod cantrip: ON HOLD** (Regabond picked "Full spell formula" on a card, then said "wait"; not decided yet). The numbers below show that pick. The cantrip is the tier-1 formula × 8/9: Y 8 plus 6.0% of the target's max HP, and the rod's own hit stays 1.
+**Spell options: casts to KO** (Regabond 2026-12-28: no scaling on the target's HP; the max-HP idea is dropped everywhere. Nothing here is decided.)
 
-| Target | Swings to KO (Faith 65) | Swings to KO (Faith 80) | A fighter's attempts |
-|---|---|---|---|
-| Knight | 5.5–5.7 | 4.8–5.0 | about 12 |
-| Squire | 4.4–4.7 | 3.8–4.0 | about 7.5 |
-| Black Mage | 3.3–3.4 | 2.8–2.9 | about 4.4 |
+The goal was about Knight 5, Squire 4, Black Mage 3 casts for a tier-1 single-target spell at average Faith. Physical attempts for comparison: Knight about 12, Squire 7.5, Black Mage 4.4.
 
-- The spell formula itself (tier 1 = Y 9 + 6.8% max HP) is the plan this choice builds on.
+| Option | Tier-1 Y | Knight / Squire / Black Mage casts | With Shell | Rod cantrip Y |
+|---|---|---|---|---|
+| **A:** one Y, the 8 : 6 : 4 ratio kept | 9 | 7.5–7.9 / 5.6–5.9 / 3.7–3.9 | 11.2–11.9 / 8.3–8.9 / 5.6–5.9 | 8 |
+| **B:** Y 13 plus a job magic-damage multiplier (Knight ×1.06, Squire ×1.0, Black Mage ×0.88) | 13 | 4.9–5.2 / 3.9–4.1 / 2.9–3.1 | 7.3–7.8 / 5.8–6.2 / 4.4–4.7 | 12 |
+| **C:** a higher Y so a Knight falls in 5 | 14 | 4.8–5.1 / 3.6–3.8 / 2.4–2.5 | 7.2–7.7 / 5.4–5.7 / 3.6–3.8 | 12 |
+
+- **A:** the counterplay is that a Knight takes about 12 physical attempts but about 7.5 casts, since spells skip Parry and evasion.
+- **B:** reaches 5 / 4 / 3 exactly, and the job multiplier it needs is small. Black Mages take 12% less from magic, Knights 6% more. It would sit in our core as a per-job value.
+- **C:** is nearly B without the job values. The only difference is the Black Mage dying in 2.5 casts rather than 3.
+- **B and C raise every spell by about 45%** against today's Y 9. Tiers 2 and 3 scale the same way (×1.5, ×2). The rod cantrip stays at 8/9 of tier 1.
 
 **Axe cleave** (decided, Regabond 2026-12-28: WP 7, full target, 50% sides)
 - The main target takes 100%; each side tile takes 50%, allies included.

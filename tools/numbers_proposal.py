@@ -264,33 +264,38 @@ def run(N):
         row['Gear'] = f"class {EVA[t]['cev']}, shield {EVA[t]['sh'][0]}/{EVA[t]['sh'][1]}, item ev {EVA[t]['acc'][0]}/{EVA[t]['acc'][1]}, parry {EVA[t]['parry']}"
         EVAROWS.append(row)
 
-    # ---- spell targets: Y + a share of the target's max HP per cast
-    pcts = []
-    for L in LV:
-        hk, hb = hp('Knight', L), hp('Black Mage', L)
-        ck, cb = SPELL_CASTS['Knight'], SPELL_CASTS['Black Mage']
-        pcts.append((hk / ck - hb / cb) / (hk - hb))
-    SPELL_PCT = round(sum(pcts) / len(pcts), 3)
-    SY1 = round(sum((hp('Black Mage', L) / SPELL_CASTS['Black Mage'] - SPELL_PCT * hp('Black Mage', L)) / unit_spell(L) for L in LV) / len(LV))
+    # ---- spell options (Regabond, 2026-12-28: no scaling on target HP). Three ways, for him to pick:
+    # A: one Y (the 8:6:4 HP ratio stays); B: a job magic-resistance multiplier to reach 5/4/3 (Squire = 1);
+    # C: a higher Y so a Knight falls in 5 casts.
+    avg = lambda f: sum(f(L) for L in LV) / len(LV)
+    YA = Y1
+    YB = round(avg(lambda L: hp('Squire', L) / SPELL_CASTS['Squire'] / unit_spell(L)))
+    RES = {t: round(avg(lambda L, t=t: hp(t, L) / SPELL_CASTS[t] / (unit_spell(L) * YB)), 2) for t in TARGETS}
+    YC = round(avg(lambda L: hp('Knight', L) / SPELL_CASTS['Knight'] / unit_spell(L)))
     SPELLT = []
-    for L in LV:
-        for t in TARGETS:
-            H = hp(t, L)
-            flat = unit_spell(L) * SY1; pct = SPELL_PCT * H; d = flat + pct
-            old = unit_spell(L) * Y1
-            SPELLT.append({'Level': L, 'Target': t, 'HP': H, 'Tier-1 damage': round(d), f'of which Y {SY1}': round(flat), f'of which {SPELL_PCT:.1%} max HP': round(pct),
-                           'Casts to KO': round(H / d, 1), 'with Shell': round(H / (d * SHELL), 1), 'with magic evasion (mix)': round(H / d / mix(t, True), 1),
-                           f'Casts now (flat Y {Y1})': round(H / old, 1), 'Physical attempts (mix)': round(TARGETS[t] / mix(t), 1)})
+    for opt, y, res, note in (('A', YA, {t: 1 for t in TARGETS}, 'one Y, ratio kept'),
+                              ('B', YB, RES, 'job magic damage taken: ' + ', '.join(f'{t} x{v}' for t, v in RES.items())),
+                              ('C', YC, {t: 1 for t in TARGETS}, 'higher Y (Knight 5 casts)')):
+        for L in LV:
+            row = {'Option': opt, 'How': note, 'Tier-1 Y': y, 'Level': L}
+            for t in TARGETS:
+                d = unit_spell(L) * y * res[t]
+                row[f'{t} dmg'] = round(d); row[f'{t} casts'] = round(hp(t, L) / d, 1)
+                row[f'{t} casts (Shell)'] = round(hp(t, L) / (d * SHELL), 1)
+            for t in TARGETS: row[f'{t} physical attempts'] = round(TARGETS[t] / mix(t), 1)
+            row['Rod cantrip Y (8/9 of tier 1)'] = round(y * CY / Y1)
+            SPELLT.append(row)
+    SPELL_PCT = 0; SY1 = Y1
 
-    # ---- rod cantrip, ON HOLD (Regabond picked "Full spell formula" on a card, then said "wait"): the tier-1 formula x CY/Y1
-    # (flat Y CY plus SPELL_PCT x CY/Y1 of the target's max HP); the rod's own hit is a flat 1.
-    ROD_PCT = round(SPELL_PCT * CY / SY1, 3)
+    # ---- rod cantrip: flat, no target-HP part (Regabond 2026-12-28 dropped the max-HP idea). Not decided; under
+    # option B or C it scales with the tier-1 Y (CY/Y1 of it). Rows below are option A.
+    ROD_PCT = 0
     ROD = []
     for L in LV:
         for tf, label in ((FAITH, 'Faith 65 target'), (80, 'Faith 80 target')):
-            row = {'Level': L, 'Target Faith': label, 'Cantrip': f'Y {CY} + {ROD_PCT:.1%} max HP', 'Rod hit': 1}
+            row = {'Level': L, 'Target Faith': label, 'Cantrip Y (option A)': CY, 'Rod hit': 1}
             for t in TARGETS:
-                d = 1 + unit_spell(L, tf) * CY + ROD_PCT * hp(t, L)
+                d = 1 + unit_spell(L, tf) * CY
                 row[f'{t} dmg'] = round(d); row[f'{t} swings'] = round(hp(t, L) / d, 1)
                 row[f'{t} physical attempts'] = round(TARGETS[t] / mix(t), 1)
             ROD.append(row)
@@ -344,5 +349,5 @@ def run(N):
         ('Enemy levels / story bosses', 'Same targets apply; bosses get HP from their own multipliers.'),
         ('Save-sensitive', 'Base stats and growth change: a new game is needed (Regabond restarts).'),
     ]
-    return dict(ROD_PCT=ROD_PCT, EVAROWS=EVAROWS, SPELLT=SPELLT, SPELL_PCT=SPELL_PCT, SY1=SY1, ROD=ROD, CY=CY, CY_FULL=CY_FULL, CY_UTIL=CY_UTIL, FORMULAS=FORMULAS, FP=FP, Y1=Y1, PARAMS=PARAMS, TGT=TGT, JOBS=jobs, FAM=FAM, WITEMS=WITEMS, AITEMS=AITEMS, MAG=MAG, FIGHTS=FIGHTS, OPEN=OPEN,
+    return dict(YB=YB, YC=YC, RES=RES, ROD_PCT=ROD_PCT, EVAROWS=EVAROWS, SPELLT=SPELLT, SPELL_PCT=SPELL_PCT, SY1=SY1, ROD=ROD, CY=CY, CY_FULL=CY_FULL, CY_UTIL=CY_UTIL, FORMULAS=FORMULAS, FP=FP, Y1=Y1, PARAMS=PARAMS, TGT=TGT, JOBS=jobs, FAM=FAM, WITEMS=WITEMS, AITEMS=AITEMS, MAG=MAG, FIGHTS=FIGHTS, OPEN=OPEN,
                 mult=mult, base_wp=base_wp, y_ref=y_ref, ref=ref, hp=hp)
