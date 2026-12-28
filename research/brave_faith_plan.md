@@ -7,6 +7,37 @@ Regabond's picks, numbered as in the Claude Doc and research/brave_faith_options
 
 Every number below is a starting point for Regabond to change.
 
+## Change of direction (Regabond, 2026-12-28 23:16): temporary stacks, no permanent change
+
+Regabond: "no or almost no permanent changes", with "different kinds of stacking temporary buffs that expire during the fight". This replaces the ledger and the kept shares below (open question 1 is moot). The events in section 4 stay; they now give stacks instead of lasting points.
+
+**Stack kinds** (each kind stacks on its own; a unit can hold several kinds at once)
+
+| Kind | Stat | Gained from (section 4 events) | Per stack | Max stacks |
+|---|---|---|---|---|
+| **Valor** | Brave + | front/side weapon hit, KO an enemy (2 stacks), survive a crit | +3 Brave | 4 |
+| **Shaken** | Brave - | hit from behind, ally within 3 tiles KO'd, hanging back near an enemy | -3 Brave | 4 |
+| **Devotion** | Faith + | cast a Faith spell, healed or buffed by one, next to an ally | +3 Faith | 4 |
+| **Doubt** | Faith - | hit by an enemy Faith spell, any spell on it misses | -3 Faith | 4 |
+
+**Expiry: three choices** (I suggest A)
+- **A. Each stack lasts 3 of the unit's own turns.** Gaining a stack refreshes nothing else; old stacks drop off one by one, so a unit that stops fighting well loses its Valor.
+- **B. All stacks of a kind last until 3 turns after the last gain.** Simpler to read; keeps a streak going.
+- **C. No timer; the battle value drifts 2 points back toward the unit's normal value at each of its turns.** No stack count to track, but less visible.
+
+**Rules**
+- Stacks change the battle value (Unit_ChangeBattleStat, like Praise), so reaction rates and Faith-scaled damage react at once. Brave still can't drop below 10 from stacks alone in a way that makes a unit Chicken: Shaken stops at battle Brave 10.
+- Opposite kinds don't cancel stacks; their effects just add (Valor 2 + Shaken 1 = +3 Brave).
+- Nothing is kept after the battle. The vanilla 1/4 carry-over is switched off for all sources, or kept only for the Mediator (open question 5).
+- Checked once per unit turn (turn start), not per frame.
+- Visible as a log line now ("Agrias: Valor 2 (Brave 70 -> 76)"); later as a status icon or a line in the unit panel.
+
+**What is still permanent ("almost no")**
+- Only the rare consumables in section 6, if Regabond keeps them.
+- The Mediator, if question 5 keeps vanilla's 1/4.
+
+Sections 4–6 below are kept for their event lists, tools and items; their "kept" shares are superseded.
+
 ## How the pieces fit
 
 - **Battle value vs. kept value.** Each unit has a kept Brave/Faith (save bytes +0x2A / +0x2C) and a battle value (+0x2B / +0x2D). Vanilla moves the kept value 1/4 of the way to the battle value when the battle ends.
@@ -109,7 +140,10 @@ Regabond: these are rare, poached or expensive in shops, never random loot. Poac
 
 ## Open questions for Regabond
 
-1. Should actions keep 1/2 and tools 1/8, or other fractions? (Still open: being re-explained. 1/2 and 1/8 stay as placeholders.)
+1. ~~Should actions keep 1/2 and tools 1/8?~~ Moot: Regabond chose temporary stacks with no permanent change (23:16).
 2. ~~Should the "hanging back" -1 Brave stay?~~ Answered: yes. Added: next to an ally +1 Faith.
 3. ~~Should enemy spells missing lower Faith?~~ Answered: yes, for every spell (ally or enemy).
 4. ~~Consumables: rare loot only, or also a shop?~~ Answered: rare, poached or expensive in shops (table above).
+5. Should the Mediator (Praise, Threaten, Preach, Enlighten) still keep vanilla's 1/4 after a battle, or nothing?
+6. Stack expiry: A, B or C (see the change of direction section)?
+7. Keep the rare consumables in section 6 as the only permanent route, or drop them too?
