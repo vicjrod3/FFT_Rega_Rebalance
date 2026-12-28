@@ -52,8 +52,11 @@ Turns come from Speed (CT +Speed per tick), so -1 Speed is a loss of 1/Speed of 
 
 **Simplest version:** body armor and flails are heavy, -1 Speed at most, and body armor HP up about 60%.
 
+## Decided (Regabond, 2026-12-28)
+
+"body armor and flails are good heavy options": the heavy items are body armor and flails, at -1 at most in total.
+
 ## Open for Regabond
 
-1. Armor only, or armor plus heavy weapons?
 2. Raise the HP to compensate (my suggestion), or accept heavy armor as the slower, tankier pick as it stands?
 3. Does a Speed loss belong on the Knight at all, when Parry and HP are already its identity? An alternative is -1 Move.
