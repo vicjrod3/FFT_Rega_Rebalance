@@ -263,3 +263,12 @@ Each entry: the question, what I chose, why. Everything here can be changed with
 - Removed the old Geomancy follow-up/Potion fallback, PotionHooks.SetItem and the geohalf/geounlearned/genderdump test switches.
 - Kept fallen-gear timing at the crystal/chest turn start. For review: AfterBattle_StoreUnits already returns a gone unit's gear at battle end unless +0x62 bit 0 is set; moving our return there could be simpler, but which units it skips needs a live check.
 - Regabond's 04:05 test (log battle-20261228-0359): the entry fired at the caster's real turn start (no AI turn in between), yet Protect stayed. Cause: the game's Evading removal also sets the result's status kind bit (0x08, at 0x30FB6C); 2.30.0 set only the remove bits. Fixed in 2.30.1.
+
+## 2026-12-28 afternoon (Regabond away)
+- 2.31.0 gear effects are built behind a test switch (Tests\geareffects.txt), so the shipped behavior doesn't change. My choices:
+  - Flail knockback uses the game's own knockback step (the one a critical hit runs), so it follows the game's landing rules. It rolls on the same proc draw as before and casts no Rush.
+  - Knives give +1 Speed once, even with two knives.
+  - Only "Armor" items lose Move; clothing and robes don't.
+- Knife Poison: all knives except the Mage Masher already proc a status at 19%; the Dagger, Mythril Knife and Main Gauche proc Poison. I left the others' statuses as they are. Should every knife switch to Poison?
+- Weather test switches (Tests\weather.txt, weatherprobe.txt) are now re-read at each encounter roll, so one session can test several kinds. Tests\weatherprobe-later.txt installs the probe's turn hook without turning the probe on.
+- The test run is blocked on access to the game window (fft_enhanced.exe). The approval request timed out while Regabond was away.
