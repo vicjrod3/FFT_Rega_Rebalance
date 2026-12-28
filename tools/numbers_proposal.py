@@ -216,9 +216,9 @@ def run(N):
     unit_spell = lambda L, tf=FAITH: nma(80, L) * FAITH / 100 * tf / 100 * 4 / 3 * SCALE   # damage per point of Y
     CY_FULL = round(sum((ref(L) - 1) / unit_spell(L) for L in LV) / len(LV))
     CY_UTIL = round(sum((ref(L) * UTILITY_SHARE - 1) / unit_spell(L) for L in LV) / len(LV))
-    CY = CY_FULL   # default: one typical attack (Regabond to pick)
+    CY = CY_FULL   # DECIDED (Regabond, 2026-12-28): about a real tier-1 spell on one target
     ROD = []
-    for budget, cy in (('one typical attack', CY_FULL), (f'utility share {UTILITY_SHARE:.0%}', CY_UTIL)):
+    for budget, cy in (('one typical attack (decided)', CY_FULL),):
         for L in LV:
             for tf, label in ((FAITH, 'Faith 65 target'), (80, 'Faith 80 target')):
                 cant = unit_spell(L, tf) * cy
@@ -256,7 +256,7 @@ def run(N):
         ('Stat: books, instruments, cloths', '(PA + MA) / 2'),
         ('Stat: guns', '5 + 0.15 x Lv'),
         ('Stat: spells and heals', 'MA x CasterFaith/100 x TargetFaith/100'),
-        ('Rod cantrip (DECIDED: always casts, lowest tier)', f'the rod hit is a flat 1; every rod Attack also casts its element tier-1 spell with the normal spell rules (MA x both Faiths, Magick Boost, element boosts): Y {CY_FULL} = one typical attack, Y {CY_UTIL} = the utility share'),
+        ('Rod cantrip (DECIDED: always casts, lowest tier)', f'the rod hit is a flat 1; every rod Attack also casts its element tier-1 spell with the normal spell rules (MA x both Faiths, Magick Boost, element boosts): cantrip Y {CY_FULL} (DECIDED; about a real tier-1 spell on one target)'),
         ('Spell / heal Y by tier', f'tier 1 = {Y1}, tier 2 = {round(Y1 * 1.5)}, tier 3 = {round(Y1 * 2)}; Cure about 1.2 x tier-1'),
         ('Kept from the game', 'Doublehand x1.5, Dual Wield two hits, Attack Boost / Magick Boost x4/3, Protect/Shell x2/3, zodiac, critical, elements'),
         ('HP', 'max HP = job HP (base 65, growth 30, job multiplier) + armor HP (flat)'),
