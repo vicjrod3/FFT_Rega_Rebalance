@@ -129,7 +129,10 @@ internal sealed unsafe class FallenHooks
         bool watch = false;
         try
         {
-            watch = IndexOf(u) >= 0 && PartyMember(u) && u[UDeathCounter] == 0 &&
+            // 2.30.1 (hook audit, research/hook_audit.md): the AI plays turns forward on the live units with the simulation
+            // flag (0x186AF80) set, and this routine runs in those trials; the inventory isn't restored after one, so gear
+            // is only returned on a real turn start.
+            watch = (ReactionHooks.AutoPtr == null || *ReactionHooks.AutoPtr == 0) && IndexOf(u) >= 0 && PartyMember(u) && u[UDeathCounter] == 0 &&
                     (u[UStatus] & Ko) != 0 && (u[UStatus] & Crystal) == 0 && (u[UStatus + 1] & Chest) == 0;
         }
         catch { }

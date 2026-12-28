@@ -257,3 +257,8 @@ Each entry: the question, what I chose, why. Everything here can be changed with
 - Amounts kept from 2.29.7: Potion 20 + 10% max HP, Ether 10 + 10% max MP. Water +25 CT now goes through the result's CT change.
 - Protect/Shell end at the caster's next turn start (Defend's own mechanism) instead of a tick count; a Protect/Shell already on the unit is left alone. Not yet seen in game.
 - Women-only gear: the equip code has no sex test; the live job masks already allow Hair Adornments and Perfume for everyone. Needs Regabond's look before any change.
+
+## 2026-12-28 — 2.30.1 AI-trial fixes and cleanup (research/hook_audit.md)
+- Fallen gear and the Protect/Shell turn-start expiry now skip the AI's trial runs (simulation flag 0x186AF80). The 3-second timer is gone: a fired entry is dropped at the next real turn start of another unit.
+- Removed the old Geomancy follow-up/Potion fallback, PotionHooks.SetItem and the geohalf/geounlearned/genderdump test switches.
+- Kept fallen-gear timing at the crystal/chest turn start. For review: AfterBattle_StoreUnits already returns a gone unit's gear at battle end unless +0x62 bit 0 is set; moving our return there could be simpler, but which units it skips needs a live check.
