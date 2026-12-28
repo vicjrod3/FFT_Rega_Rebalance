@@ -66,7 +66,6 @@ public class Mod : IMod
         ExeImage exe;
         try { exe = new ExeImage(exeBase); }
         catch (Exception e) { log($"could not read the game's exe ({e.Message}) - battle code changes are off.", true); return; }
-        NinjaDualWield.On = File.Exists(Path.Combine(modDir, "Tests", "ninjadw.txt")); // 2.31.0 test: ninja blades dual-wield without the support
         WeaponHooks.DwPenaltyOn = File.Exists(Path.Combine(modDir, "Tests", "dwpenalty.txt")); // 2.31.0 test: Dual Wield hits x0.8
         GearEffects.On = File.Exists(Path.Combine(modDir, "Tests", "geareffects.txt")); // 2.31.0 test: knife/flail/armor/axe/rod effects
         WeaponHooks.ProcStackOn = File.Exists(Path.Combine(modDir, "Tests", "procstack.txt")); // 2.18.0 test: spell + status on one weapon
@@ -76,7 +75,6 @@ public class Mod : IMod
         try { PotionHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"hybrid potions failed: {e.Message}", true); }
         AreaPreview.On = File.Exists(Path.Combine(modDir, "Tests", "areapreview.txt")); // 2.20.0 probe; 2.24.0 area damage in the forecast box (logs need Logs\enable.txt)
         try { AreaPreview.Install(exe, hooks, log); } catch (Exception e) { log($"area preview failed: {e.Message}", true); }
-        try { NinjaDualWield.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"ninja dual wield test failed: {e.Message}", true); }
         try { GearEffects.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"gear effects test failed: {e.Message}", true); }
         try { AxeCleave.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"axe cleave failed: {e.Message}", true); }
         try { MoveHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"after-move hooks failed: {e.Message}", true); }

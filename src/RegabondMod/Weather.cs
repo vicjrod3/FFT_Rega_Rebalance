@@ -61,7 +61,7 @@ internal static unsafe class Weather
     private static Kind? _force;           // Tests\weather.txt: every random battle gets this weather
     private static string _forceFile = "", _probeFile = ""; // re-read at each encounter roll (once per encounter), so a test can switch kinds
     public static bool Probe;              // Tests\weatherprobe.txt: mid-battle change and tint probe (logging)
-    private static int _turns; private static bool _probed;
+    private static int _turns; private static bool _probed; private static int _cmdLogged;
     private static readonly object _reachLock = new();
     private static readonly HashSet<int> _fogLogged = new();
 
@@ -149,7 +149,7 @@ internal static unsafe class Weather
             }
             int before = _read!(0x23), level = Level(k);
             _write!(0x23, level, 0, 0);
-            _pending = k; _pendingMap = map;
+            _pending = k; _pendingMap = map; _cmdLogged = 0;
             BattleLog.Write($"weather: random battle at {row.name} (map {map}) rolls {k} (level {before} -> {level})");
         }
         catch (Exception e) { Off(e); }
@@ -159,6 +159,9 @@ internal static unsafe class Weather
     // The map load's last step (0x8B) starts the weather the level names; the snow bit is set just before it.
     private static void OnWeatherCmd(int code)
     {
+        // 2.31.1 probe: the 2.31.0 run rolled Snow but never logged "map loaded with" (rain showed, no Fire cut);
+        // log what reaches this step while a roll is pending, to see which check fails.
+        if (_pending != null && !_off && _cmdLogged < 12) { _cmdLogged++; try { BattleLog.Write($"weather probe: cmd 0x{code:X} mode {*_mode} pending {_pending}"); } catch { } }
         if (code != 0x8B || _off) { _cmd!.OriginalFunction(code); return; }
         try
         {

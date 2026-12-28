@@ -1,10 +1,23 @@
+# Results of the 2.31.0 run (2026-12-28, played by Claude; two random battles at Lenalian Plateau, nothing saved)
+- Pass: knife +1 Speed (Madison, Thief 9 -> 10), flail -1 Speed (Agrias 7 -> 6), Platinum Armor -1 Move (Ramza 5 -> 4); shown on the equip preview and status.
+- Pass: flail knockback rolls at 40% and Rush no longer casts (one roll, missed).
+- Pass: Dual Wield x0.8 (Zell, 13 strikes: XA 11 -> 9 before Attack Boost).
+- Pass: Wizard's Rod casts tier-1 Fire after its hit.
+- FAIL: Snow. The roll logs Snow, but the battle shows rain and Fire gets no cut. "map loaded with" never logs, so the 0x8B step never took the pending roll. 2.31.1 adds a probe line ("weather probe: cmd ... mode ...") to see which check fails.
+- Not tested: fog, mid-battle probe, axe side tiles (no axe user), Protect/Shell, Doublehand.
+- Text: Morning Star's description still says "50% casts Rush".
+- Dropped: ninja-blade dual wield without the support (Regabond: Ninjas have it innately). Code removed; its test file was moved to Tests\_off-20261228.
+
+# Next test run (2.31.1)
+- One random battle: check the log for "weather probe" lines (send them to Claude). Everything else as below.
+
 # Next test run (2.31.0, installed 2026-12-28; all test switches on in the installed copy)
 
 Switches in the installed mod folder:
 - Weather.txt: weather is on.
 - Tests\weather.txt: forces a weather kind; it holds "snow" and is re-read at each encounter.
 - Tests\weatherprobe-later.txt: installs the probe hook. Creating Tests\weatherprobe.txt between battles turns the probe on.
-- Tests\geareffects.txt, ninjadw.txt, dwpenalty.txt: the gear tests below.
+- Tests\geareffects.txt, dwpenalty.txt: the gear tests below.
 
 Any save; never save. Logs: Logs\battle-*.txt.
 
@@ -23,10 +36,7 @@ Any save; never save. Logs: Logs\battle-*.txt.
 6. **Flail hits:** about 40% knock the target back. No Rush cast. Log line "flail knockback".
 7. **Axe cleave:** units on the side tiles take about half (log "axe side tile").
 8. **Wizard's Rod:** casts Fire, Thunder or Blizzard only.
-9. **Ninja:**
-   - On the equip screen, a Ninja without Dual Wield can put a ninja blade in each hand. The off-hand list may still offer only shields; if so, the list builder needs the bit too.
-   - In battle: two strikes per Attack (log "ninja dual wield").
-   - Each strike logs "dual wield: XA a -> b (80%)".
+9. **Dual Wield (Zell, Ninja):** each strike logs "dual wield: XA a -> b (80%)". (Ninja-blade dual wield without the support was dropped: Ninjas have it innately.)
    - Also check: does the Doublehand bonus apply to a two-handed-only weapon?
 
 # Next test run (2.28.0)
