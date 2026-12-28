@@ -95,7 +95,7 @@ Values in that column:
 
 | Idea | Source | Fits? | Suggested items |
 |---|---|---|---|
-| Rend Helm / Armor / Weapon on hit | AN, MG | Yes, the best fit for axes: break gear as a utility rider on top of the cleave. | Battle Axe Rend Helm, Giant's Axe Rend Armor, Slasher Rend Weapon |
+| Rend Helm / Armor / Weapon on hit | AN, MG | No. Regabond already rejected it (P10, research/equipment_audit.md: axes are area melee instead). | — |
 | Immobilize / Doom on hit | DE | Adapt. Immobilize yes, Doom no. | Giant's Axe |
 
 ### Rod (family: cantrip)
@@ -224,5 +224,5 @@ Values in that column:
 | Element-absorb-with-weakness pattern on armor and shields | MG, vanilla | Yes. An option that always has a downside. |
 | Every common item gets one small page-2 effect (immunity, stat or element) | DE | Yes, the core of "options". The full bonus table is the limit: many items can share a row (for example every "+1 Speed" item uses one row). |
 | Set bonuses (Genji) | none found | Not in any mod. It would need a DLL check across the slots; possible later. |
-| Gear break (Rend) on axes | AN, MG | Yes. |
+| Gear break (Rend) on axes | AN, MG | No. Rejected earlier by Regabond (P10); axes are area melee. |
 | Geomancy-style casts on katanas | XII | Yes. |
