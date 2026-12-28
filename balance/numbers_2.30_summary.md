@@ -54,34 +54,44 @@ Sheet: `balance/numbers_2.30.xlsx` (`tools/numbers_sheet.py` + `tools/numbers_pr
 - **Hits to KO:** 7.8–8.2 for the Knight, 5.8–6.2 for the Squire and 3.9–4.1 for the Black Mage, at every level.
 - **Headroom:** about 400 HP under 999 for HP gear, Monks and bosses.
 
-### Formulas (plain math, to tweak)
+### Formulas (plain math, to tweak): one core
 
-**All damage**
-- `damage = round(0.65 × XA × power)`: one rounding at the end, clamp 999.
+```
+result = round(0.65 × Stat × Power × Spread)        every damage and every heal; clamp 999
+```
 
-**XA by weapon family**
+**Spread**
+- A random 90–110%. Axes get 80–120%; flails and bags get 60–140% (wider spread replaces their old rolls).
+- It comes from the game's own random-number generator. While the game previews or the AI plans, that generator returns its midpoint (Battle_Rand15 = 16384 of 32768), so the preview and the AI see exactly the average (100%).
+- The stock preview shows one number. Showing a range ("45–55") would need our own preview text: an optional later piece.
 
-| Family | XA |
+**Power**
+- Weapons: WP, in half steps.
+- Spells and heals: the ability's Y.
+- Fists: 4.5.
+
+**Stat (each family picks one)**
+
+| Family | Stat |
 |---|---|
-| Swords, spears, crossbows, rods | PA (power = WP) |
-| Knight swords, katanas, fell swords | PA × (Brave + 130) / 200 |
+| Swords, spears, crossbows, rods, axes, flails, bags | PA |
+| Knight swords, katanas, fell swords, fists | PA × (Brave + 130) / 200 |
 | Knives, bows, ninja blades | PA × (Speed + 24) / 32 |
-| Axes | random 75–100% of PA |
-| Flails, bags | random 50–100% of PA |
-| Guns | 5 + 0.15 × Lv (PA and Brave ignored) |
 | Staves, poles | MA |
 | Books, instruments, cloths | (PA + MA) / 2 |
-| Fists | PA × (Brave + 130) / 200, with fist power 4.5 (Brawler folded in for the Monk) |
+| Guns | 5 + 0.15 × Lv |
+| Spells and heals | MA × CasterFaith/100 × TargetFaith/100 |
 
-- Brave weapons: ×1 at Brave 70, −10% at Brave 50, +10% at Brave 90.
-- Speed weapons: each Speed point is about +3%, and the term follows PA as levels rise.
-- Unchanged: Doublehand ×1.5, Dual Wield two hits, Attack Boost ×4/3.
+- Brave weapons: Brave 50 is −10%, Brave 70 is ×1, Brave 90 is +10%.
+- Speed weapons: each Speed point is about +3%.
 
-**Magic and healing**
-- **Spells:** `round(0.65 × MA × Y × CasterFaith/100 × TargetFaith/100)`, ×4/3 with Magick Boost.
-  - Y by tier: tier 1 = 9, tier 2 = 14, tier 3 = 18. Tier 1 is one typical attack; AoE and charge time balance the higher tiers.
-  - Today's Y: 18 / 23 / 31.
-- **Heals:** the same with Y per tier (Cure about 1.2 × the tier-1 Y).
+**Spell and heal Y by tier**
+- Tier 1 = 9, tier 2 = 14, tier 3 = 18 (today 18 / 23 / 31).
+- Cure is about 1.2 × the tier-1 Y.
+
+**Kept from the game**
+- Doublehand ×1.5, Dual Wield (two hits), Attack Boost / Magick Boost ×4/3.
+- Protect / Shell ×2/3, zodiac, criticals, elements.
 
 **HP**
 - `max HP = job HP (base 65, growth 30, job multiplier) + armor HP (flat)`.
@@ -94,8 +104,8 @@ Sheet: `balance/numbers_2.30.xlsx` (`tools/numbers_sheet.py` + `tools/numbers_pr
 | | Knight sword | 5 |
 | | Fell sword | 5 |
 | | Katana | 3.5 (Doublehand) |
-| | Axe | 8 |
-| | Flail | 9.5 |
+| | Axe | 7 (spread 80–120%) |
+| | Flail | 7 (spread 60–140%) |
 | | Spear | 5 |
 | | Crossbow | 5.5 |
 | | Bow | 5.5 |
@@ -109,7 +119,7 @@ Sheet: `balance/numbers_2.30.xlsx` (`tools/numbers_sheet.py` + `tools/numbers_pr
 | | Book | 4 |
 | | Instrument | 4 |
 | | Cloth | 4 |
-| | Bag | 5.5 |
+| | Bag | 4 (spread 60–140%) |
 
 - **Offensive families** land at 92–106% of a typical attack at Lv 10/25/40/50. Level drift is within ±6%, except knives at +10%: the Thief's Speed grows.
 - **Utility families** carry a benefit instead; each one's is in the Proposed families tab.

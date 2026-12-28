@@ -21,6 +21,9 @@ SCALE = 0.65          # global damage scale (custom formulas): HP drops by the s
 BRAVE_ADD = 130       # Brave weapons: x (Brave + 130) / 200 -> x1.0 at Brave 70, -10% / +10% at Brave 50 / 90
 SPEED_ADD, SPEED_DIV = 24, 32   # Speed weapons: PA x (Speed + 24) / 32
 GUN_BASE, GUN_PER_LV = 5, 0.15  # guns: 5 + 0.15 x Lv in place of PA
+# One damage core: damage = 0.65 x Stat x Power x Spread. Spread is a true random roll from the game's own RNG
+# (Battle_Rand15), average 1.0; the preview and the AI get the average because the RNG is fixed at its midpoint then.
+SPREAD = {'default': (90, 110), 'Axe': (80, 120), 'Flail': (60, 140), 'Bag': (60, 140)}
 LV = (10, 25, 40, 50)
 CHECK = (1, 10, 25, 40, 50, 70, 99)
 TARGETS = {'Knight': 8, 'Squire': 6, 'Black Mage': 4}
@@ -107,8 +110,6 @@ def run(N):
         elif cat == 'Gun' or item in N.MAGIC_GUNS: x = GUN_BASE + GUN_PER_LV * L
         elif cat in ('Knife', 'NinjaBlade', 'Bow'): x = pa * (sp + SPEED_ADD) / SPEED_DIV
         elif cat in ('KnightSword', 'Katana', 'FellSword'): x = pa * (70 + BRAVE_ADD) / 200
-        elif cat == 'Axe': x = pa * 0.875
-        elif cat in ('Flail', 'Bag'): x = pa * 0.75
         elif cat in ('Staff', 'Pole'): x = ma
         elif cat in ('Instrument', 'Book', 'Cloth'): x = (pa + ma) / 2
         else: x = pa
@@ -130,7 +131,7 @@ def run(N):
         w = sum(ideal) / len(ideal)
         W = max(0.5, round(w * 2) / 2)    # half steps (WP stored x2)
         base_wp[cat] = W
-        row = {'Family': cat, 'Group (draft)': 'Utility/defense' if cat in UTILITY else 'Offensive', 'Proposed benefit': UTILITY.get(cat, ''), 'Natural user': E.JOBN[uid], 'Share of reference': share, 'Ideal WP': round(w, 2),
+        row = {'Family': cat, 'Group (draft)': 'Utility/defense' if cat in UTILITY else 'Offensive', 'Proposed benefit': UTILITY.get(cat, ''), 'Natural user': E.JOBN[uid], 'Spread': '{}-{}%'.format(*SPREAD.get(cat, SPREAD['default'])), 'Share of reference': share, 'Ideal WP': round(w, 2),
                'Baseline WP': W, 'WP now (range)': f"{min(i['wp'] for i in items)}-{max(i['wp'] for i in items)}"}
         for L in LV:
             d = per_hit_unit(cat, uid, L, W)
@@ -221,23 +222,22 @@ def run(N):
         ('Tier-1 / 2 / 3 spell Y (Black Mage)', '18 / 23 / 31', f'{Y1} / {round(Y1 * 1.5)} / {round(Y1 * 2)}'),
     ]
     FORMULAS = [
-        ('Every damage formula', 'damage = round(0.65 x XA x power); one rounding at the end, clamp 999'),
-        ('Swords, spears, crossbows, rods', 'XA = PA; power = WP'),
-        ('Knight swords, katanas, fell swords', 'XA = PA x (Brave + 130) / 200   (Brave 50: -10%, 70: x1, 90: +10%)'),
-        ('Knives, bows, ninja blades', 'XA = PA x (Speed + 24) / 32   (each Speed point about +3%; follows PA as levels rise)'),
-        ('Axes', 'XA = random 75-100% of PA (now); power = WP'),
-        ('Flails, bags', 'XA = random 50-100% of PA (now); power = WP'),
-        ('Guns', 'XA = 5 + 0.15 x Lv (grows like PA; PA and Brave ignored)'),
-        ('Staves, poles', 'XA = MA'),
-        ('Books, instruments, cloths', 'XA = (PA + MA) / 2'),
-        ('Fists', f'XA = PA x (Brave + 130) / 200; power = fist power {FP} (Brawler folded in for the Monk)'),
-        ('Doublehand / Dual Wield / Attack Boost', 'x1.5 / two hits / x4/3 (unchanged)'),
-        ('Magic damage', 'damage = round(0.65 x MA x Y x CasterFaith/100 x TargetFaith/100) (x4/3 Magick Boost)'),
-        ('Spell Y by tier', f'tier 1 = {Y1}, tier 2 = {round(Y1 * 1.5)}, tier 3 = {round(Y1 * 2)} (AoE / charge time balance the higher tiers)'),
-        ('Heals', 'healing = round(0.65 x MA x Y) with the same Faith terms; Y per tier like spells (Cure about 1.2 x tier-1 Y)'),
+        ('THE CORE (every damage and every heal)', 'result = round(0.65 x Stat x Power x Spread), clamp 999'),
+        ('Spread', 'a random 90-110% (axes 80-120%, flails and bags 60-140%), from the game RNG; the preview and the AI use the average (100%)'),
+        ('Power', 'weapon attacks: the weapon WP (half steps); spells and heals: the ability Y; fists: 4.5'),
+        ('Stat: swords, spears, crossbows, rods, axes, flails, bags', 'PA'),
+        ('Stat: knight swords, katanas, fell swords, fists', 'PA x (Brave + 130) / 200   (Brave 50: -10%, 70: x1, 90: +10%)'),
+        ('Stat: knives, bows, ninja blades', 'PA x (Speed + 24) / 32   (each Speed point about +3%)'),
+        ('Stat: staves, poles', 'MA'),
+        ('Stat: books, instruments, cloths', '(PA + MA) / 2'),
+        ('Stat: guns', '5 + 0.15 x Lv'),
+        ('Stat: spells and heals', 'MA x CasterFaith/100 x TargetFaith/100'),
+        ('Spell / heal Y by tier', f'tier 1 = {Y1}, tier 2 = {round(Y1 * 1.5)}, tier 3 = {round(Y1 * 2)}; Cure about 1.2 x tier-1'),
+        ('Kept from the game', 'Doublehand x1.5, Dual Wield two hits, Attack Boost / Magick Boost x4/3, Protect/Shell x2/3, zodiac, critical, elements'),
         ('HP', 'max HP = job HP (base 65, growth 30, job multiplier) + armor HP (flat)'),
     ]
     FIGHTS = [
+        'Preview: the game fixes its RNG at the midpoint while it previews or the AI plans (Battle_Rand15 returns 16384 of 32768), so the spread shows its average there. A range (e.g. 45-55) needs our own preview text: a later, optional UI piece.',
         'Integer PA still steps (a PA 7 -> 8 step is +14%), so per-level hits wobble by about +-0.5; WP half steps fix the item side only.',
         'Thief Attack Boost (x4/3) is folded into the knife baseline, so a non-Thief with a knife lands about 25% under the reference.',
         'Ninja Dual Wield: the baseline is per blade (two hits per attack); one blade in one hand is half an attack.',
