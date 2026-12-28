@@ -34,7 +34,7 @@ These move the battle value with Unit_ChangeBattleStat, the same way Praise does
 | Hit from behind by an enemy | -1 (once per turn) |
 | An ally within 3 tiles is KO'd | -1 |
 | Is KO'd | -3 |
-| Ends its turn with no action, while an enemy is within 3 tiles (hanging back) | -1 |
+| Ends its turn with no action, while an enemy is within 3 tiles (hanging back) | -1 (confirmed by Regabond) |
 
 **Faith events**
 
@@ -43,7 +43,8 @@ These move the battle value with Unit_ChangeBattleStat, the same way Praise does
 | Casts a Faith-scaled spell (damage, heal or status) | +1 (once per turn) |
 | Receives a heal or buff from an ally's Faith-scaled spell | +1 (once per turn) |
 | Hit by an enemy's Faith-scaled spell | -1 (once per turn) |
-| An enemy's spell misses it | -1 |
+| Any spell aimed at it misses, from an ally or an enemy | -1 (Regabond: all spells) |
+| Starts or ends its turn next to an ally | +1 (once per turn; Regabond's addition) |
 | Uses a non-magic healing item on itself or an ally | none (keeps items neutral) |
 
 **Caps and what is kept**
@@ -87,12 +88,12 @@ Use 2–4 unused item ids. They're used from the Item command in battle (one hoo
 
 | Item | Effect | Source |
 |---|---|---|
-| **Lion's Heart** | Brave +3, kept | rare loot (3%) from random battles from Chapter 2; 1 in the Poachers' Den list |
-| **Saint's Candle** | Faith +3, kept | as Lion's Heart |
-| **Hare's Foot** | Brave -3, kept (for Treasure Hunter / low-Brave builds) | Poachers' Den, 2,000 gil |
-| **Ash of Doubt** | Faith -3, kept (for anti-magic tanks) | Poachers' Den, 2,000 gil |
+| **Lion's Heart** | Brave +3, kept | rare poach from the Behemoth line (Behemoth King, Dark Behemoth); Chapter 4 shops, 15,000 gil |
+| **Saint's Candle** | Faith +3, kept | rare poach from the Archaic Demon line (Ultima Demon); Chapter 4 shops, 15,000 gil |
+| **Hare's Foot** | Brave -3, kept (for Treasure Hunter / low-Brave builds) | rare poach from the Chocobo line; Poachers' Den, 5,000 gil |
+| **Ash of Doubt** | Faith -3, kept (for anti-magic tanks) | rare poach from the Bomb line; Poachers' Den, 5,000 gil |
 
-No shop sells the + items, so they stay rare. The - items are cheap on purpose, since they're a niche choice. The free item ids and the item text still need to be found (the Repair work already maps the item table).
+Regabond: these are rare, poached or expensive in shops, never random loot. Poaching uses the vanilla rare slot. The + items cost 15,000 gil and appear only in Chapter 4; the - items are cheaper (5,000) since they're a niche choice. Monsters and prices are a starting point. The free item ids and the item text still need to be found (the Repair work already maps the item table).
 
 ## Hook points (from skeewirt/fft-tic-reference, CC BY 4.0)
 
@@ -108,7 +109,7 @@ No shop sells the + items, so they stay rare. The - items are cheap on purpose, 
 
 ## Open questions for Regabond
 
-1. Should actions keep 1/2 and tools 1/8, or other fractions?
-2. Should the "hanging back" -1 Brave stay? It punishes careful play.
-3. Should enemy spells missing lower Faith? It's thematic, but players may find it odd.
-4. Consumables: rare loot only, or also a Chapter 4 shop at a high price?
+1. Should actions keep 1/2 and tools 1/8, or other fractions? (Still open: being re-explained. 1/2 and 1/8 stay as placeholders.)
+2. ~~Should the "hanging back" -1 Brave stay?~~ Answered: yes. Added: next to an ally +1 Faith.
+3. ~~Should enemy spells missing lower Faith?~~ Answered: yes, for every spell (ally or enemy).
+4. ~~Consumables: rare loot only, or also a shop?~~ Answered: rare, poached or expensive in shops (table above).
