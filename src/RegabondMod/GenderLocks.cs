@@ -11,8 +11,8 @@ namespace FFT.Regabonds.Rebalance;
 /// <item>Bard/Dancer: one Performer job since 2.9.11 (same skillsets and unlock, job 91 for men and 92 for women, each
 /// with its own sprite), so neither gender is locked out. Putting both on one id (to free a job slot) needs the
 /// sprite-by-gender logic, which isn't found yet.</item>
-/// <item>Female-only gear (hair adornments, perfumes, Minerva Bustier): the check isn't found in the code (no gender
-/// test near the category numbers 0x16/0x1F, no item flag). Needs a live look at the equip list builder.</item>
+/// <item>Female-only gear (hair adornments, perfumes, Minerva Bustier): nothing to remove. This version has no sex test
+/// in the equip code, and Regabond confirmed in game (2026-12-28) that men can wear them all.</item>
 /// </list>
 /// </summary>
 internal static unsafe class GenderLocks

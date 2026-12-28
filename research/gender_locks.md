@@ -61,3 +61,6 @@ Steps 1-2 are small byte patches but change the job list for every save, so not 
   which branch drops it. Then either patch the table (Ribbon etc. for everyone) or leave the lock and rebalance
   those items. Regabond decides which; my default is to keep the lock (it's vanilla flavour) unless an item is a
   must-have (Ribbon), in which case make it unisex.
+
+## Resolved (2026-12-28)
+Regabond checked in game: every former women-only item (hair adornments, perfumes, Minerva Bustier) is already wearable by men and women in this version. The equip code has no sex test (research/community_findings.md). Nothing to remove. The only remaining restriction is Bags, which comes from job data (Bard/Dancer), not a gender rule.
