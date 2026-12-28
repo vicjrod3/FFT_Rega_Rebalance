@@ -37,13 +37,36 @@ Options (nothing built):
   - Water-element boost in rain.
 - **C. Story and boss weather.** Keep each story battle's own weather; a boss could start rain/a storm at a phase
   change (needs the boss phase hook from the encounters plan, so later).
-- **D. A random-battle weather bonus.** A storm/blizzard battle (level 4) gives the "enhanced encounter" loot bonus.
+- ~~D. A random-battle weather loot bonus~~ (dropped: Regabond, 2026-12-28).
 - **E. Weather and Geomancy.** e.g. rain turns some grounds into Torrent. My default is still no (too swingy).
 
 Questions:
 1. Which of A-D do you want? [A + B, then D; C with the boss work]
 2. For B, how strong? [the example numbers above: noticeable, not dominant]
 3. E: weather changes Geomancy? [no]
+
+**Regabond's answers (2026-12-28):**
+1. Strength: 25% is enough. New effects use the game's own x5/4 and x3/4.
+2. Add effects that fit the theme, e.g. Fire -25% in snow, range cut in fog.
+3. Weather rolls per battle, with each location more prone to certain weather.
+4. Asked whether weather can change mid-fight in random battles.
+5. No Geomancy change unless the weather actually changes tiles (e.g. tiles turning into their snow variant).
+6. New idea: custom weather events such as a firestorm, especially for lava maps.
+7. No weather loot bonus (option D dropped).
+
+**Feasibility (static research, fft-tic-reference; nothing built):**
+
+| # | Idea | What the game does today | How we'd do it | Effort | Risk |
+|---|---|---|---|---|---|
+| a | Per-battle roll from a per-location table | Random battles (19 battlegrounds, maps 71-90) use the world map's weather level as it stands; story battles fix theirs. The look follows the level: each random map has 6 lighting texture sets (_ra.._rf = day/night x clear/light/heavy), picked at map load. Snow is a map property: only story maps 27-30 and 49 snow. **So vanilla random battles never snow**, which is why Regabond has never seen one. | When a random battle starts (variable 51 = its map), roll the level from a table per map and write variable 35 before the map loads. The textures, rain and sound, bow rule, swamp cost and element rule all follow by themselves. Snow: also set the snow bit (0x140D3A830 bit 0) on the maps we choose; the snow drops and the Ice rule read it. | Small (one hook, one table file) | Low. One live run to find the exact hook point (before the map load task reads variable 35) and check the snow drops on a random map. |
+| b | Snow also Fire -25% | The element rule (Formula_SceneVarElemMod) gives snow only Ice +25%. | Hook that routine: in snow levels add Fire x3/4. | Tiny | Low |
+| c | Fog: range -1 for bows/guns/ranged | The game has **no fog**: no level, no drawing. | Effect: a "fog" flag per battle; the weapon-reach routine (BattleRange_MarkWeaponReach) gives ranged weapons 1 less range. Look: no fog drawing exists; the reference found the depth tint (PostEffectDepthLUT) tints the far part of the picture and can be changed live, a possible fake fog. | Effect: small. Look: medium. | Look unproven; needs a test. Without it, fog would be invisible (say it in the battle-start log/message). |
+| d | Mid-fight change (random battles) | All weather effects read variable 35 at the moment they're used. The texture set is picked once, at map load. The rain/snow drops are started by an event-script command (EventCmd_Weather) at the end of the map load. | Change variable 35 at a turn start: the effects switch at once. The colour tint can change live (the reference changed it live). The textures can't change mid-battle. Restarting the drops from our code is unknown. | Effects: small. Drops: medium, unknown. | Medium: calling the event command outside an event might not work. A mid-fight change without drops would look odd, so test first. |
+| e | Tiles turn into their snow variant | A tile's terrain type is one byte in the tile data (it also drives Geomancy and move cost). The textures are image files per map and lighting set; random maps have no snow textures. | Terrain type only: rewrite the surface byte of grass/soil tiles to the snow surface when it snows (Geomancy becomes Snowstorm, move costs follow). The look stays green. A snowy look would need new texture art for that map's heavy-weather set: art, not code. | Type only: small. Textures: large (art). | Type-only is low risk but looks wrong (Regabond's rule: only if the tiles really change). Recommend: skip, or do it only together with art. |
+| f | Firestorm on lava maps | No fire weather. Bervenia Volcano is a random battleground with lava. | Mechanics: Fire +25%, Ice -25% through the same element hook; optional chip damage each turn (5% max HP) to units not immune to Fire, or one Magma Surge on a random tile per round using the game's own spell animation (the same route as Nature's Wrath). Look: an orange tint through the colour post-effect (PostEffectLUT, live-changeable); no ember drops exist (rain drops recoloured: unknown). Skip Berserk (too swingy). | Mechanics: small. Tint: medium. Magma Surge strikes: medium. | Medium (tint and strikes need tests) |
+
+Suggested order: (a)+(b) first (small, one live run), then (c) effects, (f) mechanics + tint, then (d) with a drops test.
+(e) waits until there's art.
 
 ## 2. Performer slot (free job 91 or 92)
 Plan and code sites: [gender_locks.md](gender_locks.md) ("Plan: Performer on one job id").
