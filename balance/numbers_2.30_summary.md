@@ -172,7 +172,8 @@ result = round(0.65 × Stat × Power × Spread)        every damage and every he
 ## Open questions (draft defaults)
 
 - **Early items:** decided (Regabond, 2026-12-28): the same baseline as later items, for now.
-- **Legendary:** a unique effect plus at most +10%.
+- **Legendary:** a unique effect plus at most +10% (decided, Regabond 2026-12-28).
+- **Offensive vs utility grouping:** stays a draft; revisit later (Regabond 2026-12-28).
 - **Magic:** tier-1 spell = one typical attack.
 - **Monsters:** a separate pass.
 - **New game needed:** base stats and growth change.

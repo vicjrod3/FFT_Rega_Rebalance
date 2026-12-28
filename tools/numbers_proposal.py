@@ -324,9 +324,9 @@ def run(N):
     ]
     OPEN = [
         ('Early items slightly weaker?', 'DECIDED (Regabond, 2026-12-28): no, the same baseline as later items for now.'),
-        ('Legendary items: stronger or just unique?', 'Unique effect plus at most +10% (a featured Legendary lands at the baseline).'),
+        ('Legendary items: stronger or just unique?', 'DECIDED (Regabond, 2026-12-28): unique effect plus at most +10% (a featured Legendary lands at the baseline).'),
         ('How magic fits', f'Black Mage tier-1 spell = one typical attack (Y {Y1}); tier 2 x1.5, tier 3 x2 with longer charge. Magic evasion/Shell as the defence side.'),
-        ('Offensive vs utility grouping (DRAFT)', 'Offensive: swords, knight swords, fell swords, katanas, axes, spears, ninja blades, knives, flails, bows, crossbows, guns, fists. Utility/defense at 65%: rods, staves, poles, books, instruments, cloths, bags, each with the benefit listed in Proposed families.'),
+        ('Offensive vs utility grouping (DRAFT; revisit later, Regabond 2026-12-28)', 'Offensive: swords, knight swords, fell swords, katanas, axes, spears, ninja blades, knives, flails, bows, crossbows, guns, fists. Utility/defense at 65%: rods, staves, poles, books, instruments, cloths, bags, each with the benefit listed in Proposed families.'),
         ('Monsters', 'Separate pass later (out of scope here).'),
         ('Enemy levels / story bosses', 'Same targets apply; bosses get HP from their own multipliers.'),
         ('Save-sensitive', 'Base stats and growth change: a new game is needed (Regabond restarts).'),
