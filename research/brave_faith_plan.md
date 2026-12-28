@@ -11,11 +11,11 @@ Every number below is a starting point for Regabond to change.
 
 Regabond: "no or almost no permanent changes", with "different kinds of stacking temporary buffs that expire during the fight". This replaces the ledger and the kept shares below (open question 1 is moot). The events in section 4 stay; they now give stacks instead of lasting points.
 
-**Stack kinds** (each kind stacks on its own; a unit can hold several kinds at once)
+**Stack kinds** (names used in the log; each event moves the battle value by its kind's step)
 
-| Kind | Stat | Gained from (section 4 events) | Per stack | Max stacks |
+| Kind | Stat | Gained from (section 4 events) | Per event | Max (from drift target) |
 |---|---|---|---|---|
-| **Valor** | Brave + | front/side weapon hit, KO an enemy (2 stacks), survive a crit | +3 Brave | 4 |
+| **Valor** | Brave + | front/side weapon hit, survive a crit; KO an enemy (1 stack, locked for the battle, see below) | +3 Brave | 4 |
 | **Shaken** | Brave - | hit from behind, ally within 3 tiles KO'd, hanging back near an enemy | -3 Brave | 4 |
 | **Devotion** | Faith + | cast a Faith spell, healed or buffed by one, next to an ally | +3 Faith | 4 |
 | **Doubt** | Faith - | any spell on it misses; D1, D2, D4, D6 below | -3 Faith | 4 |
@@ -26,37 +26,36 @@ Regabond: "no or almost no permanent changes", with "different kinds of stacking
 - D4 Dispelled: it loses its buffs.
 - D6 Caster doubts too: when its own spell misses, the caster also gets Doubt.
 
-**Expiry: three choices** (I suggest A)
-- **A. Each stack lasts 3 of the unit's own turns.** Gaining a stack refreshes nothing else; old stacks drop off one by one, so a unit that stops fighting well loses its Valor.
-- **B. All stacks of a kind last until 3 turns after the last gain.** Simpler to read; keeps a streak going.
-- **C. No timer; the battle value drifts 2 points back toward the unit's normal value at each of its turns.** No stack count to track, but less visible.
+**Expiry: drift back (Regabond 23:28 chose C)**
+- No timers. At the end of each of its own turns, a unit's battle Brave and Faith each move **2 points back toward its drift target**.
+- **Drift target** = the unit's normal value plus its locked KO bonuses.
+- **KO bonus:** landing the KO on an enemy gives 1 Valor (+3 Brave) that is **locked for the rest of the battle** and never drifts. Up to 4 locks (+12); this cap is my default.
+- **Limit:** the other events can push a stat at most ±12 away from the drift target (the old "4 stacks"), and battle Brave never goes below 10 from these events (no Chicken from Shaken alone).
+- Example: Agrias, Brave 70. She hits twice (76), KOs a foe (target 73, value 79), then waits a turn: 79 -> 77 -> 75 -> 73, and stays at 73 until the battle ends.
 
 **Rules**
-- Stacks change the battle value (Unit_ChangeBattleStat, like Praise), so reaction rates and Faith-scaled damage react at once. Brave still can't drop below 10 from stacks alone in a way that makes a unit Chicken: Shaken stops at battle Brave 10.
-- Opposite kinds don't cancel stacks; their effects just add (Valor 2 + Shaken 1 = +3 Brave).
-- Nothing is kept after the battle. The vanilla 1/4 carry-over is switched off for all sources, or kept only for the Mediator (open question 5).
-- Checked once per unit turn (turn start), not per frame.
-- Visible as a log line now ("Agrias: Valor 2 (Brave 70 -> 76)"); later as a status icon or a line in the unit panel.
+- Events change the battle value (Unit_ChangeBattleStat, like Praise), so reaction rates and Faith-scaled damage react at once.
+- Nothing is kept after the battle, from any source (question 5: the Mediator keeps nothing either).
+- Visible as a log line now ("Agrias: Valor, Brave 73 -> 76"); later as a status icon or a line in the unit panel.
 
 **Where it lives and when it runs**
-- State: our own table of 21 battle units × 4 kinds (stack count plus the turns left for each stack). There are no free status slots, so it doesn't use statuses. Cleared when a battle loads and when it ends.
-- Tick: once per unit turn at BattleTurn_EndEventCheck (0x204B78, end of a unit's turn): count down that unit's stacks and remove the expired ones from its battle value. No per-frame work.
+- State: our own table of 21 battle units: normal Brave/Faith, locked KO bonus, per-turn "once" flags. There are no free status slots, so it doesn't use statuses. Cleared when a battle loads and when it ends.
+- Tick: once per unit turn at BattleTurn_EndEventCheck (0x204B78, end of a unit's turn): drift that unit's battle Brave and Faith 2 points toward the drift target. No per-frame work.
 - AI trials: the AI tests its moves by running the real action code with g_BattleSimulating (0x186AF80) set. Every gain is skipped while it's set, so trials never add stacks.
-- Nothing stays: the battle values (+0x2B/+0x2D) are thrown away at battle end, and the carry-over at 0x2C59C4 is set to keep 0 (or only the Mediator's share, question 5).
+- Nothing stays: the battle values (+0x2B/+0x2D) are thrown away at battle end, and the carry-over at 0x2C59C4 is set to keep 0 for every source.
 - Display: the status screen and the unit panel already show the live battle Brave/Faith during a battle (to confirm in the next test run), so stacks show up there as the number changing. Stack names go in the log for now.
 
 **Job tools and the Mediator (option 5)**
-- They stay as they are in battle and fit the same picture: Praise or a Bard song is just more temporary Brave.
-- I suggest they give stacks of the matching kind (Praise = 1 Valor, Threaten = 1 Shaken, Preach = 1 Devotion, Enlighten = 1 Doubt), so they expire too. Otherwise they keep vanilla's flat change, which lasts until the battle ends.
-- Kept after the battle: 0 (suggested), or a tiny 1/8 (question 5).
+- Unchanged in battle; their change drifts back like any event (Praise = a Valor event, and so on).
+- Kept after the battle: nothing (Regabond, question 5).
 
-**Consumables (option 6)**
-- Suggested: make them battle items that give 2 stacks of their kind (Lion's Heart = Valor ×2 and so on), at the same rare sources. That fits "temporary".
-- Alternative: keep them as the one small permanent route (+3 kept, wider limits), which is the "almost" in "almost no" (question 7).
+**Items (option 6, reworked by Regabond's answer 7)**
+- **7a Permanent items (the usual kind):** consumables that raise or lower kept Brave or Faith (the Lion's Heart / Saint's Candle / Hare's Foot / Ash of Doubt set). Rare: poached or expensive in shops. Kept limits Brave 10–90, Faith 10–84.
+- **7b Slow build or drain:** items that move the battle value by 1 each of the unit's turns, for the battle; this change doesn't drift back. My default: accessories (for example a "Lion Charm" +1 Brave per turn up to +6, a "Cursed Bell" -1 Faith per turn down to -6). Open: accessories, or battle consumables that tick for some turns?
+- **7c Story rewards:** a very few permanent items (for example +5 Brave or Faith) given at story points. Which story points is open.
 
-**What is still permanent ("almost no")**
-- Only the rare consumables in section 6, if Regabond keeps them.
-- The Mediator, if question 5 keeps vanilla's 1/4.
+**What is permanent now**
+- Only items: 7a and 7c. Battle events and job tools never change the kept values.
 
 Sections 4–6 below are kept for their event lists, tools and items; their "kept" shares are superseded.
 
@@ -166,6 +165,6 @@ Regabond: these are rare, poached or expensive in shops, never random loot. Poac
 2. ~~Should the "hanging back" -1 Brave stay?~~ Answered: yes. Added: next to an ally +1 Faith.
 3. ~~Should enemy spells missing lower Faith?~~ Answered: yes, for every spell (ally or enemy).
 4. ~~Consumables: rare loot only, or also a shop?~~ Answered: rare, poached or expensive in shops (table above).
-5. Should the Mediator (Praise, Threaten, Preach, Enlighten) still keep vanilla's 1/4 after a battle, or nothing?
-6. Stack expiry: A, B or C (see the change of direction section)?
-7. Keep the rare consumables in section 6 as the only permanent route, or drop them too?
+5. ~~Mediator keeps any after a battle?~~ Answered: none.
+6. ~~Expiry A, B or C?~~ Answered: C, drift 2 per turn; an enemy KO gives 1 locked stack for the battle.
+7. ~~Items?~~ Answered: mostly permanent, some slow build/drain per turn, a very few story rewards (7a-7c). Open: 7b as accessories or consumables; which story points for 7c.
