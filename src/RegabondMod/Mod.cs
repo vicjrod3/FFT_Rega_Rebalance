@@ -67,6 +67,7 @@ public class Mod : IMod
         try { exe = new ExeImage(exeBase); }
         catch (Exception e) { log($"could not read the game's exe ({e.Message}) - battle code changes are off.", true); return; }
         WeaponHooks.DwPenaltyOn = File.Exists(Path.Combine(modDir, "Tests", "dwpenalty.txt")); // 2.31.0 test: Dual Wield hits x0.8
+        BraveStacks.On = File.Exists(Path.Combine(modDir, "Tests", "bravestacks.txt")); // 2.32.0 test: temporary Brave/Faith, nothing kept
         GearEffects.On = File.Exists(Path.Combine(modDir, "Tests", "geareffects.txt")); // 2.31.0 test: knife/flail/armor/axe/rod effects
         WeaponHooks.ProcStackOn = File.Exists(Path.Combine(modDir, "Tests", "procstack.txt")); // 2.18.0 test: spell + status on one weapon
         try { _weaponHooks = new WeaponHooks(exe, hooks, exeBase, log); } catch (Exception e) { log($"weapon hooks failed: {e.Message}", true); }
@@ -82,6 +83,7 @@ public class Mod : IMod
         try { DenReturns.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"Den returns failed: {e.Message}", true); }
         try { GilLog.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"gil log failed: {e.Message}", true); }
         try { ReactionHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"reaction hooks failed: {e.Message}", true); }
+        try { BraveStacks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Brave/Faith stacks failed: {e.Message}", true); }
         GeomancerInnate.On = config.GenericInnates == OnOff.On;
         try { GeomancerInnate.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Geomancer innate failed: {e.Message}", true); }
         try { Weather.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"weather failed: {e.Message}", true); } // 2.31.0 WIP: off unless Weather.txt is in the mod folder

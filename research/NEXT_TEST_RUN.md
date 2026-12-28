@@ -8,8 +8,19 @@
 - Text: Morning Star's description still says "50% casts Rush".
 - Dropped: ninja-blade dual wield without the support (Regabond: Ninjas have it innately). Code removed; its test file was moved to Tests\_off-20261228.
 
-# Next test run (2.31.1)
-- One random battle: check the log for "weather probe" lines (send them to Claude). Everything else as below.
+# Next test run (2.32.0; batches the 2.31.x checks below)
+Switch: Tests\bravestacks.txt (temporary Brave/Faith stacks). Logs need Logs\enable.txt. Any save; never save.
+1. **Weather probe:** one random battle. Send the "weather probe" lines. Then do the 2.31.0 list below (fog, mid-battle probe, axe, Protect/Shell, Doublehand).
+2. **Brave/Faith stacks** (same battles; log lines start with "brave stacks"):
+   1. A front or side weapon hit on an enemy: the attacker's Brave +3 (once per turn).
+   2. A weapon hit from behind: the target's Brave -3.
+   3. A KO on an enemy: the attacker gets a lock (+3 Brave that never drifts). Allies within 3 tiles of a KO'd unit get -3 Brave.
+   4. Casting a spell: the caster's Faith +3. A heal or buff spell on an ally: the target's Faith +3.
+   5. A spell misses: target and caster Faith -3. A nullified or absorbed spell: the caster's Faith -3.
+   6. End of a turn: Brave and Faith drift 2 back; next to an ally Faith +3; no ally within 3 tiles Faith -3; no action with an enemy within 3 tiles Brave -3.
+   7. The status screen in battle shows the changed Brave/Faith.
+   8. After the battle: the line "battle over, nothing kept"; the status screen shows each unit's Brave/Faith as before the battle.
+   9. The AI turns don't add "brave stacks" lines for units that didn't act.
 
 # Next test run (2.31.0, installed 2026-12-28; all test switches on in the installed copy)
 
