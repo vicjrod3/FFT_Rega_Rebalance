@@ -282,6 +282,19 @@ def run(N):
                            'Casts to KO': round(H / d, 1), 'with Shell': round(H / (d * SHELL), 1), 'with magic evasion (mix)': round(H / d / mix(t, True), 1),
                            f'Casts now (flat Y {Y1})': round(H / old, 1), 'Physical attempts (mix)': round(TARGETS[t] / mix(t), 1)})
 
+    # ---- rod cantrip, DECIDED (Regabond, 2026-12-28 card: "Full spell formula"): the tier-1 formula x CY/Y1
+    # (flat Y CY plus SPELL_PCT x CY/Y1 of the target's max HP); the rod's own hit is a flat 1.
+    ROD_PCT = round(SPELL_PCT * CY / SY1, 3)
+    ROD = []
+    for L in LV:
+        for tf, label in ((FAITH, 'Faith 65 target'), (80, 'Faith 80 target')):
+            row = {'Level': L, 'Target Faith': label, 'Cantrip': f'Y {CY} + {ROD_PCT:.1%} max HP', 'Rod hit': 1}
+            for t in TARGETS:
+                d = 1 + unit_spell(L, tf) * CY + ROD_PCT * hp(t, L)
+                row[f'{t} dmg'] = round(d); row[f'{t} swings'] = round(hp(t, L) / d, 1)
+                row[f'{t} physical attempts'] = round(TARGETS[t] / mix(t), 1)
+            ROD.append(row)
+
     TGT = [{'Level': L, 'Reference attack': round(ref(L), 1), **{f'{t} HP': hp(t, L) for t in TARGETS},
             **{f'{t} hits': round(hp(t, L) / ref(L), 1) for t in TARGETS}} for L in CHECK]
 
@@ -331,5 +344,5 @@ def run(N):
         ('Enemy levels / story bosses', 'Same targets apply; bosses get HP from their own multipliers.'),
         ('Save-sensitive', 'Base stats and growth change: a new game is needed (Regabond restarts).'),
     ]
-    return dict(EVAROWS=EVAROWS, SPELLT=SPELLT, SPELL_PCT=SPELL_PCT, SY1=SY1, ROD=ROD, CY=CY, CY_FULL=CY_FULL, CY_UTIL=CY_UTIL, FORMULAS=FORMULAS, FP=FP, Y1=Y1, PARAMS=PARAMS, TGT=TGT, JOBS=jobs, FAM=FAM, WITEMS=WITEMS, AITEMS=AITEMS, MAG=MAG, FIGHTS=FIGHTS, OPEN=OPEN,
+    return dict(ROD_PCT=ROD_PCT, EVAROWS=EVAROWS, SPELLT=SPELLT, SPELL_PCT=SPELL_PCT, SY1=SY1, ROD=ROD, CY=CY, CY_FULL=CY_FULL, CY_UTIL=CY_UTIL, FORMULAS=FORMULAS, FP=FP, Y1=Y1, PARAMS=PARAMS, TGT=TGT, JOBS=jobs, FAM=FAM, WITEMS=WITEMS, AITEMS=AITEMS, MAG=MAG, FIGHTS=FIGHTS, OPEN=OPEN,
                 mult=mult, base_wp=base_wp, y_ref=y_ref, ref=ref, hp=hp)
