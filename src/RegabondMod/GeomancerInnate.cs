@@ -28,6 +28,9 @@ internal static unsafe class GeomancerInnate
     private const string DispatchSig = "48 83 EC 28 80 3D ?? ?? ?? ?? 07 0F 84 ?? ?? ?? ?? E8 ?? ?? ?? ?? 85 C0 0F 85 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 8A 81 94 00 00 00";
     private const string RunnerSig = "48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 48 89 78 20 41 54 41 56 41 57 48 83 EC 20 44 8B 15 ?? ?? ?? ?? 4C 8B F1 41 83 FA FF";
     private const string CounterSig = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 48 63 1D ?? ?? ?? ?? 48 8D B9 A0 01 00 00";
+    // 2.30.0 (skeewirt's fft-tic-reference, CC BY 4.0: Battle_ApplyCasterResult, BTurn_OnTurnStartStatus, ActionResult)
+    private const string CasterSig = "40 53 48 83 EC 20 48 63 D9 48 8D 0D ?? ?? ?? ?? 48 8B C3 48 C1 E0 09 48 8D 14 08";
+    private const string TurnStartSig = "48 89 5C 24 08 57 48 83 EC 20 48 8D 9A BE 01 00 00 48 8B FA 48 8B CB E8";
     public const int GeomancerJob = 86, NatureWrath = 0x1B5, Queued = 0x1CE, Action = 0x1A0;
     public static bool On;
 
@@ -72,6 +75,7 @@ internal static unsafe class GeomancerInnate
         _runner = hooks.CreateHook<RunnerFn>(_runnerFn = OnRunner, (long)r).Activate();
         _build = hooks.CreateHook<BuildFn>(_buildFn = OnBuild, (long)c).Activate();
         keep.Add(_dispatch); keep.Add(_runner); keep.Add(_build);
+        InstallCasterPath(exe, hooks, baseAddress, log, keep);
         log($"Geomancer innate: a weapon hit also casts the tile's Geomancy (hooks at 0x{d - baseAddress:X}, 0x{r - baseAddress:X}).", false);
     }
 
@@ -143,6 +147,7 @@ internal static unsafe class GeomancerInnate
             if (*mp == *(ushort*)(a + 0x36) && *mp > 1) *mp = (ushort)(*mp / 2);
             if (BattleLog.On) BattleLog.Write($"geomancy bonus TEST: HP {*hp}/{*(ushort*)(a + 0x32)}, MP {*mp}/{*(ushort*)(a + 0x36)} before the bonus");
         }
+        if (_casterBlock != null) { CasterBonus(actor, ability, a); return; }
         var queue = new List<int>(); string what;
         int ticks = Math.Max(1, (100 + Math.Max(1, (int)a[USpeed]) - 1) / Math.Max(1, (int)a[USpeed]));
         bool hpLow = *(ushort*)(a + 0x30) < *(ushort*)(a + 0x32), mpLow = *(ushort*)(a + 0x34) < *(ushort*)(a + 0x36);
@@ -203,6 +208,124 @@ internal static unsafe class GeomancerInnate
             if (off >= 0 && off % 0x200 == 0 && off / 0x200 <= 20 && *m == 0) { *m = NatureWrath; _marker = (int)(off / 0x200); }
         }
     }
+    // ---- 2.30.0: the bonus rides the caster's own result block ----
+    // The game applies g_CasterResultBlock to the acting unit at the end of every action (Battle_ApplyCasterResult,
+    // called by BattleAct_EndStep) and then shows the caster's result labels, so HP/MP heals, CT and statuses land with
+    // the game's own numbers, tint and icons, and no follow-up action runs. Protect/Shell from common ground are taken
+    // off when the caster's next turn starts, the way the game ends Evading (BTurn_OnTurnStartStatus).
+    [Function(CallingConventions.Microsoft)] public delegate int SlotFn(int slot);
+    [Function(CallingConventions.Microsoft)] public delegate int TurnStartFn(int ct, nint unit);
+    private static IHook<SlotFn>? _casterHook; private static SlotFn? _casterFn;
+    private static IHook<TurnStartFn>? _turnHook; private static TurnStartFn? _turnFn;
+    private static byte* _casterBlock;
+    private sealed class Gift { public int Actor = -1, Hp, Mp, Ct; public readonly byte[] Add = new byte[5], Remove = new byte[5]; public long At; }
+    private static Gift? _gift;
+    private sealed class UntilTurn { public int Actor, Byte, Mask; public string Name = ""; public long FiredAt; }
+    private static readonly List<UntilTurn> _untilTurn = new();
+    private const int RStatusAdd = 0x1D, RStatusRemove = 0x22, RKind = 0x27, UResult = 0x1BE;
+
+    private static void InstallCasterPath(ExeImage exe, IReloadedHooks hooks, nint baseAddress, Action<string, bool> log, List<object> keep)
+    {
+        nint c = exe.Find(CasterSig), t = exe.Find(TurnStartSig);
+        if (c == 0 || t == 0 || exe.ByteAt(c + 0x49) != 0x4C || exe.ByteAt(c + 0x4A) != 0x8D || exe.ByteAt(c + 0x4B) != 0x05)
+        { log("Geomancy bonus: caster result code not found - bonus uses the follow-up action.", true); return; }
+        _casterBlock = (byte*)(c + 0x50 + exe.Int32At(c + 0x4C));
+        _casterHook = hooks.CreateHook<SlotFn>(_casterFn = OnCasterResult, (long)c).Activate();
+        _turnHook = hooks.CreateHook<TurnStartFn>(_turnFn = OnTurnStart, (long)t).Activate();
+        keep.Add(_casterHook); keep.Add(_turnHook);
+        log($"Geomancy bonus: rides the caster's result (0x{c - baseAddress:X}, block 0x{(nint)_casterBlock - baseAddress:X}; turn start 0x{t - baseAddress:X}).", false);
+    }
+
+    private static void CasterBonus(int actor, int ability, byte* a)
+    {
+        ushort hp = *(ushort*)(a + 0x30), mhp = *(ushort*)(a + 0x32), mp = *(ushort*)(a + 0x34), mmp = *(ushort*)(a + 0x36);
+        var g = new Gift { Actor = actor, At = Environment.TickCount64 };
+        int heal = hp < mhp ? 20 + mhp / 10 : 0, mana = mp < mmp ? 10 + mmp / 10 : 0;   // the hybrid items' amounts
+        byte* st = a + UStatus; string what;
+        void Cure(int b, int mask) => g.Remove[b] |= (byte)(st[b] & mask);
+        void Buff(int b, int mask, string name, bool untilTurn)
+        {
+            bool had = (st[b] & mask) != 0;
+            g.Add[b] |= (byte)mask;
+            if (untilTurn && !had) _untilTurn.Add(new UntilTurn { Actor = actor, Byte = b, Mask = mask, Name = name });
+        }
+        switch (ability)
+        {
+            case 128: g.Hp = heal; what = heal > 0 ? $"HP +{heal}" : "HP (full - skipped)"; break;
+            case 126: g.Mp = mana; what = mana > 0 ? $"MP +{mana}" : "MP (full - skipped)"; break;
+            case 135: g.Hp = heal; g.Mp = mana; what = $"HP +{heal}, MP +{mana}"; break;
+            case 130: Buff(3, 0x20, "Protect", true); what = "Protect until its next turn"; break;
+            case 131: Buff(3, 0x10, "Shell", true); what = "Shell until its next turn"; break;
+            case 129: Cure(3, 0x80); Cure(1, 0x20); Cure(1, 0x08); what = "cures (Poison/Blind/Silence)"; break;
+            case 133: Cure(1, 0xB8); Cure(2, 0x82); Cure(3, 0x80); Cure(4, 0x10); what = "Remedy"; break;
+            case 127: g.Ct = 25; what = "+25 CT"; break;
+            case 136: Buff(2, 0x40, "Float", false); what = "Float"; break;
+            case 134: Buff(4, 0x02, "Reflect", false); what = "Reflect"; break;
+            case 132: Buff(3, 0x40, "Regen", false); what = "Regen"; break;
+            case 137: Buff(2, 0x08, "Berserk", false); what = "Berserk"; break;
+            default: return;
+        }
+        bool any = g.Hp > 0 || g.Mp > 0 || g.Ct > 0;
+        for (int i = 0; i < 5; i++) any |= g.Add[i] != 0 || g.Remove[i] != 0;
+        if (BattleLog.On) BattleLog.Write($"geomancy bonus: {BattleLog.Unit(a)} cast {AbilityName(ability)}: {what}{(any ? "" : " - nothing to do")}");
+        _gift = any ? g : null;
+    }
+
+    private static int OnCasterResult(int slot)
+    {
+        var g = _gift;
+        if (g != null && g.Actor == slot && !_off)
+        {
+            _gift = null;
+            if (Environment.TickCount64 - g.At < 30000)
+            {
+                try
+                {
+                    byte* r = _casterBlock;
+                    r[0] = 1; r[2] = 0;
+                    if (*(short*)(r + 0x2C) == 0) *(short*)(r + 0x2C) = 100;
+                    if (g.Hp > 0) { *(short*)(r + 8) += (short)g.Hp; r[RKind] |= 0x40; }
+                    if (g.Mp > 0) { *(short*)(r + 0xC) += (short)g.Mp; r[RKind] |= 0x10; }
+                    if (g.Ct > 0 && r[0x15] == 0) { r[0x15] = (byte)(0x80 | g.Ct); r[RKind] |= 0x01; }
+                    bool status = false;
+                    for (int i = 0; i < 5; i++) { r[RStatusAdd + i] |= g.Add[i]; r[RStatusRemove + i] |= g.Remove[i]; status |= g.Add[i] != 0 || g.Remove[i] != 0; }
+                    if (status) r[RKind] |= 0x08;
+                    byte* u = Unit(slot);
+                    int hp0 = *(ushort*)(u + 0x30), mp0 = *(ushort*)(u + 0x34), ct0 = u[UCt];
+                    int res = _casterHook!.OriginalFunction(slot);
+                    if (BattleLog.On) BattleLog.Write($"geomancy bonus: {BattleLog.Unit(u)} caster result applied: HP {hp0} -> {*(ushort*)(u + 0x30)}, MP {mp0} -> {*(ushort*)(u + 0x34)}, CT {ct0} -> {u[UCt]}, status {u[UStatus]:X2} {u[UStatus + 1]:X2} {u[UStatus + 2]:X2} {u[UStatus + 3]:X2} {u[UStatus + 4]:X2}");
+                    return res;
+                }
+                catch (Exception e) { Off(e); }
+            }
+        }
+        return _casterHook!.OriginalFunction(slot);
+    }
+
+    private static int OnTurnStart(int ct, nint unit)
+    {
+        int res = _turnHook!.OriginalFunction(ct, unit);
+        if (_untilTurn.Count == 0 || _off) return res;
+        try
+        {
+            long now = Environment.TickCount64;
+            for (int i = _untilTurn.Count - 1; i >= 0; i--)
+            {
+                var e = _untilTurn[i];
+                if (e.FiredAt != 0 && now - e.FiredAt > 3000) { _untilTurn.RemoveAt(i); continue; }
+                byte* u = Unit(e.Actor);
+                if ((nint)u != unit) continue;
+                if ((u[UStatus + e.Byte] & e.Mask) == 0) { if (e.FiredAt == 0) _untilTurn.RemoveAt(i); continue; }
+                // the same pending remove BTurn_OnTurnStartStatus uses for Evading; 2 = the turn starts with it queued
+                u[UResult + RStatusRemove + e.Byte] |= (byte)e.Mask;
+                if (res == 0) res = 2;
+                if (e.FiredAt == 0) { e.FiredAt = now; if (BattleLog.On) BattleLog.Write($"geomancy bonus: {BattleLog.Unit(u)} turn starts - {e.Name} ends"); }
+            }
+        }
+        catch (Exception x) { Off(x); }
+        return res;
+    }
+
     private static void DumpGender()
     {
         if (!BattleLog.On) return;

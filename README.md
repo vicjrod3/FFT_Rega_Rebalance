@@ -72,3 +72,4 @@ mod folder.
 
 ## Credits
 - **Performer** by anshela (fftivc.jobs.performer): the Bard and Dancer merge into one Performer job, folded into Regabond's tables and text.
+- **FFT: The Ivalice Chronicles — Reference** by skeewirt ([fft-tic-reference](https://github.com/skeewirt/fft-tic-reference), CC BY 4.0): the reverse-engineering notes behind the Geomancy bonus's caster-result path and its turn-start expiry (Battle_ApplyCasterResult, BTurn_OnTurnStartStatus, the ActionResult layout).

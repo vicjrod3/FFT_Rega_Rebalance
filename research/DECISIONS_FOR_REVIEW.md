@@ -251,3 +251,9 @@ Each entry: the question, what I chose, why. Everything here can be changed with
 - 2.29.7: after the action, item follow-ups that didn't take effect are applied directly (Potion: +20 + 10% max HP; Ether: +10 + 10% max MP; cures clear the status). Verified in game: HP 141 -> 189.
 - Known gap: the game still shows "no effect" and no floating heal number. A real fix needs the item formula's inputs for non-item actions found; left for review.
 - Unlearned land on a basic attack: verified "hasn't learned its tile's Geomancy (Tanglevine) - no cast".
+
+## 2026-12-28 — 2.30.0 Geomancy bonus via the caster result (community reference)
+- Replaced the follow-up action with the game's caster result block (skeewirt's fft-tic-reference). Verified: green +48 heal number on the Geomancer, HP 141 -> 189, no "no effect".
+- Amounts kept from 2.29.7: Potion 20 + 10% max HP, Ether 10 + 10% max MP. Water +25 CT now goes through the result's CT change.
+- Protect/Shell end at the caster's next turn start (Defend's own mechanism) instead of a tick count; a Protect/Shell already on the unit is left alone. Not yet seen in game.
+- Women-only gear: the equip code has no sex test; the live job masks already allow Hair Adornments and Perfume for everyone. Needs Regabond's look before any change.
