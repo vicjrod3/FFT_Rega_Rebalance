@@ -49,13 +49,14 @@ Regabond: "no or almost no permanent changes", with "different kinds of stacking
 - Unchanged in battle; their change drifts back like any event (Praise = a Valor event, and so on).
 - Kept after the battle: nothing (Regabond, question 5).
 
-**Items (option 6, reworked by Regabond's answer 7)**
-- **7a Permanent items (the usual kind):** consumables that raise or lower kept Brave or Faith (the Lion's Heart / Saint's Candle / Hare's Foot / Ash of Doubt set). Rare: poached or expensive in shops. Kept limits Brave 10–90, Faith 10–84.
-- **7b Slow build or drain:** items that move the battle value by 1 each of the unit's turns, for the battle; this change doesn't drift back. My default: accessories (for example a "Lion Charm" +1 Brave per turn up to +6, a "Cursed Bell" -1 Faith per turn down to -6). Open: accessories, or battle consumables that tick for some turns?
-- **7c Story rewards:** a very few permanent items (for example +5 Brave or Faith) given at story points. Which story points is open.
+**Items and gear (option 6, Regabond 23:36)**
+- No permanent changes at all, from any source: "scratch the after the battle changes entirely, even with consumables". Gear and in-battle effects are enough.
+- Battle items: change Brave or Faith for the battle (add or remove); proposal to come.
+- Gear: some pieces build or drain Brave/Faith a little each turn, or give a flat amount while worn; proposal to come.
+- The permanent consumables (Lion's Heart and the rest, section 6 table) and story rewards are dropped.
 
 **What is permanent now**
-- Only items: 7a and 7c. Battle events and job tools never change the kept values.
+- Nothing. Brave and Faith only change in battle; the kept values never move (the 2.32.0 test already does this).
 
 Sections 4–6 below are kept for their event lists, tools and items; their "kept" shares are superseded.
 
@@ -167,4 +168,4 @@ Regabond: these are rare, poached or expensive in shops, never random loot. Poac
 4. ~~Consumables: rare loot only, or also a shop?~~ Answered: rare, poached or expensive in shops (table above).
 5. ~~Mediator keeps any after a battle?~~ Answered: none.
 6. ~~Expiry A, B or C?~~ Answered: C, drift 2 per turn; an enemy KO gives 1 locked stack for the battle.
-7. ~~Items?~~ Answered: mostly permanent, some slow build/drain per turn, a very few story rewards (7a-7c). Open: 7b as accessories or consumables; which story points for 7c.
+7. ~~Items?~~ Answered (23:36): no permanent changes at all, even from consumables; in-battle items and gear only.
