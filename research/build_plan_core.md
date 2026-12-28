@@ -16,7 +16,14 @@ The order keeps each step testable on its own, and it batches the launches.
 - **SpawnData:** humans HP 65, PA 6, MA 6 (Speed unchanged).
 - **JobData:** generic jobs get HP growth 30 and PA/MA growth 40, plus the proposed HP multipliers (Knight 205, Squire 158, Black Mage 102, and the rest per the Proposed jobs tab).
 - **ItemArmorData:** flat HP, baseline × role factor (heavy 36, helm 16, clothing 23, hat 10, robe 16).
-- **Check (launch 1):** a new game plus a test battle at Lv 10/25/50. Read max HP and PA/MA from the log and the status screen, and compare them with the Proposed jobs tab.
+- **Check (launch 1), no new game (Regabond's idea):** a test switch, Tests\recruitstats.txt, makes the Guild offer fresh Knight, Squire and Black Mage recruits at Lv 10, 25 and 50 (one of each per level, 9 in all). The log prints each one's raw and shown HP/MP/PA/MA/Speed next to the Proposed jobs tab.
+  - How recruits are made today (GuildHooks.OnBuild): the game rolls each candidate at Lv 1 with its own generator (0x2EFBE0), which reads SpawnData, the same table a new game's random units use. The mod then raises it level by level with the game's growth rule, raw += raw / (job growth + level), taking the growth from the game's job table.
+  - Two differences from a unit that levels in play, which the switch handles:
+    1. The mod grows the stats in the job the candidate was rolled as (Squire or Chemist), and the career changes the job afterwards. The switch sets the job (Knight, Squire, Black Mage) before the levelling, so the growth is that job's, as if the unit had levelled in it.
+    2. The level normally comes from the party (top-5 average, minus about 10%, with a spread). The switch sets 10 / 25 / 50 exactly.
+  - The job HP and MP multipliers are applied by the game when it shows the stats (raw × multiplier), and armor HP is added by the equipment. So the recruit's status page shows the real values once the step 1 tables are in.
+  - Still to confirm in the same run: the mod's levelling loop is a copy of the game's rule, not a call to it. Letting one recruit level up once in a battle and comparing the gain with the formula confirms they match.
+  - The switch changes only the Guild list while the file is there. Hiring isn't needed: the recruit page and the log are enough.
 
 ## Step 2: the core formula (DLL)
 
@@ -55,6 +62,6 @@ The order keeps each step testable on its own, and it batches the launches.
 ## Estimate
 
 - **Launches:** 3–4. Steps 1–2 can share a session, run by me while Regabond is away. The step 4 play check is Regabond's.
-- **Save:** a new game is needed after step 1.
+- **Save:** no new game needed for the checks (the recruit switch). Existing units keep their old raw stats, so a fresh game is still the real play test later.
 - **Performance:** the core runs once per resolved action, like today's hooks. Time one AI turn before and after.
 - **Risk:** low-to-medium. Every formula keeps the game's own routine. The finish-step scale must skip the formulas listed above, which is the main thing to test.
