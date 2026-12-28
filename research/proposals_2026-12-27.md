@@ -68,6 +68,30 @@ Questions:
 Suggested order: (a)+(b) first (small, one live run), then (c) effects, (f) mechanics + tint, then (d) with a drops test.
 (e) waits until there's art.
 
+**Build status (2026-12-28, parked by Regabond; resume when he's away):**
+- Built, compiles, **not installed, not tested**: src/RegabondMod/Weather.cs.
+  - Per-battle rolls from Weather.txt (draft at research/weather_table.txt; the feature is off unless that file is
+    copied into the mod folder as Weather.txt).
+  - Snow bit on chosen maps; snow Fire x3/4.
+  - Fog = level 1 + a light colour tint + ranged reach -1.
+  - Test switches: Tests\weather.txt (force a kind, e.g. "snow"); Tests\weatherprobe.txt (logs the depth-tint values; at the
+    3rd real turn start switches to a storm, calls the weather command 0x8B mid-battle and tints orange).
+- Next run checks:
+  - the level is set before the map loads (lighting variant follows);
+  - snow drops draw on a random map (e.g. force snow at Mandalia);
+  - the Fire cut line in the log;
+  - fog reach lines and whether the tint reads as fog;
+  - the probe: does rain start mid-battle, does the orange tint show.
+- Firestorm visuals (Regabond: recoloured snow as embers): the rain/snow particles aren't documented in the reference
+  (EventCmd_Weather's codes are, the drawing isn't), so the particle colour needs its own look (palette, texture or
+  shader constant). Snow on Bervenia Volcano would come from the same snow bit as any random map.
+- Snow-covered random maps (Regabond: reuse the snow tiles of the snowy story maps): random maps load their textures by
+  lighting kind (files ..._map_lighting_ra.._rf.tga, one per day/night x clear/light/heavy). Tiles can't be copied
+  across maps at runtime (each map's texture layout is its own), so a snow look means a snow texture per map: either
+  hand-edited from the story maps' snow tiles or whitened by a script, then loaded instead of the heavy-weather set when
+  it snows (a hook on the texture-name builder, or file replacement if snow takes over a lighting set). Effort:
+  medium-large per map (art), small code.
+
 ## 2. Performer slot (free job 91 or 92)
 Plan and code sites: [gender_locks.md](gender_locks.md) ("Plan: Performer on one job id").
 - Unlock masks (0x34875B..0x348771) and the AddJp gender exits (0x2836AD..0x2836CC) are small patches.

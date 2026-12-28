@@ -1,0 +1,21 @@
+# Weather.txt draft (2.31.0 WIP, not shipped): copy into the mod folder as Weather.txt to turn the weather rolls on.
+# map clear rain storm snow fog   # name   (weights per random battle)
+71 30 30 15  0 25   # Dorvauldar Marsh
+72 50 25 20  0  5   # Fovoham Windflats
+74 35 25 10  0 30   # The Siedge Weald
+75 85  0  0  0 15   # Mount Bervenia (firestorm later)
+76 85  0 10  0  5   # Zeklaus Desert
+77 50 25 10 10  5   # Lenalian Plateau
+78 30 30 10  0 30   # Tchigolith Fenlands
+79 35 25 10  0 30   # The Yuguewood
+80 45 25 10  0 20   # Araguay Woods
+81 45 20 10 20  5   # Grogh Heights
+82 85  0  5  0 10   # Beddha Sandwaste
+83 40 30 10  0 20   # Zeirchele Falls
+84 55 25 10  0 10   # Balias Tor
+85 55 25 15  0  5   # Mandalia Plain
+86 40 15  5 35  5   # Dugeura Pass
+87 50 25 10  0 15   # Balias Swale
+88 40 30 10  0 20   # Finnath Creek
+89 40 20 10  0 30   # Lake Poescas
+90 35 10  5 45  5   # Mount Germinas

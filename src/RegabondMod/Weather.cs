@@ -1,0 +1,260 @@
+using Reloaded.Hooks.Definitions;
+using Reloaded.Hooks.Definitions.X64;
+using IReloadedHooks = Reloaded.Hooks.ReloadedII.Interfaces.IReloadedHooks;
+
+namespace FFT.Regabonds.Rebalance;
+
+/// <summary>
+/// 2.31.0 weather (Regabond, 2026-12-28; research/proposals_2026-12-27.md "Weather"). Facts from skeewirt's
+/// fft-tic-reference (CC BY 4.0): MapWeatherKind, ScenarioWeatherLevelAndNightFlag, Formula_SceneVarElemMod,
+/// RandomEncounterRowByte22IsTheBattleMapId, MapVariationChosenBySceneVariables, PostEffectBlock.
+/// <list type="bullet">
+/// <item>The game's weather is scene variable 35 (0..4). A random battle uses whatever the world map holds; the map
+/// load picks the map's lighting textures from it, the end of the load (EventCmd_Weather 0x8B) starts the rain, and
+/// the effects read it live. Snow is a map property (dword 0x140D3A830 bit 0, set by the map's own block), so vanilla
+/// random battles never snow.</item>
+/// <item>Per-battle roll: when a random encounter is rolled (WorldEncounter_Roll returns 1), the battle map (row byte
+/// 22) picks a row of Weather.txt (weights: clear, rain, storm, snow, fog) and variable 35 is set before the map loads.
+/// Rain = level 2, storm = 3 or 4, snow = 2..4 with the snow bit (set just before the map's 0x8B weather command),
+/// fog = level 1 plus a light colour tint and ranged weapons at 1 less range. Our own Random; the game's draws are
+/// untouched. The world map keeps the rolled level afterwards (it drifts from there as usual).</item>
+/// <item>Snow also cuts Fire to 3/4 (the game: Ice x5/4 only), in Formula_SceneVarElemMod after the game's step.</item>
+/// </list>
+/// Hooks run once per encounter, map load, spell or range build; nothing per frame.
+/// </summary>
+internal static unsafe class Weather
+{
+    private const string RollSig = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 54 41 56 48 83 EC 20 83 C1 E8 41 8A F0 44 8B DA";
+    private const string RollMapSig = "43 0F B6 4C 26 16 89 0D ?? ?? ?? ??";
+    private const string WeatherCmdSig = "48 89 5C 24 08 56 48 83 EC 20 83 3D ?? ?? ?? ?? 53 0F 84 ?? ?? ?? ?? 33 DB 8D 73 02 0F B6 C9 83 F9 7E";
+    private const string ElemSig = "40 53 48 83 EC 20 8A 1D ?? ?? ?? ?? B9 23 00 00 00 E8 ?? ?? ?? ?? 8B 0D ?? ?? ?? ?? F6 C1 02 75 6C";
+    private const string ReachSig = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 0F B6 79 50 BA FF 00 00 00 0F B6 71 4F BD 00 00 00 00";
+    private const string WriteSig = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 30 48 8B 05 ?? ?? ?? ?? 85 D2 0F B6 DA 41 8A F0 0F 49 DA 8B F9 8B 28 83 F9 2C 75 0A B8 FF E0 F5 05";
+    private const string TurnStartSig = "48 89 5C 24 08 57 48 83 EC 20 48 8D 9A BE 01 00 00 48 8B FA 48 8B CB E8";
+    private const int RendererRva = 0x3CC96B8, BattleModeRva = 0x1853C08; // g_CharaRenderer (pointer), g_BattleModeFlag
+    private const int PostBlock = 148512, LutColour = 4232, DepthLut = 4128;
+
+    [Function(CallingConventions.Microsoft)] public delegate int RollFn(int location, int road, byte fixedRoll);
+    [Function(CallingConventions.Microsoft)] public delegate void CmdFn(int code);
+    [Function(CallingConventions.Microsoft)] public delegate void VoidFn();
+    [Function(CallingConventions.Microsoft)] public delegate void UnitFn(byte* unit);
+    [Function(CallingConventions.Microsoft)] public delegate int ReadFn(int index);
+    [Function(CallingConventions.Microsoft)] public delegate void WriteFn(int index, int value, byte flag, int extra);
+    [Function(CallingConventions.Microsoft)] public delegate byte* WeaponFn(int item);
+    [Function(CallingConventions.Microsoft)] public delegate int TurnFn(int ct, nint unit);
+
+    private static IHook<RollFn>? _roll; private static RollFn? _rollFn;
+    private static IHook<CmdFn>? _cmd; private static CmdFn? _cmdFn;
+    private static IHook<VoidFn>? _elem; private static VoidFn? _elemFn;
+    private static IHook<UnitFn>? _reach; private static UnitFn? _reachFn;
+    private static IHook<TurnFn>? _turn; private static TurnFn? _turnFn;
+    private static ReadFn? _read; private static WriteFn? _write; private static WeaponFn? _weapon;
+    private static int* _rollMap; private static int* _bits; private static int* _mode;
+    private static byte* _element; private static byte** _result; private static nint _base;
+    private static Action<string, bool> _log = (_, _) => { };
+    private static bool _off;
+
+    public enum Kind { Clear, Rain, Storm, Snow, Fog }
+    private static readonly Dictionary<int, (string name, int[] w)> _table = new();
+    private static readonly Random _rng = new();
+    private static Kind? _pending, _active; private static int _pendingMap, _activeMap;
+    private static Kind? _force;           // Tests\weather.txt: every random battle gets this weather
+    public static bool Probe;              // Tests\weatherprobe.txt: mid-battle change and tint probe (logging)
+    private static int _turns; private static bool _probed;
+    private static readonly object _reachLock = new();
+    private static readonly HashSet<int> _fogLogged = new();
+
+    public static void Install(ExeImage exe, IReloadedHooks hooks, nint baseAddress, string modDir, Action<string, bool> log, List<object> keep)
+    {
+        _log = log; _base = baseAddress;
+        string file = Path.Combine(modDir, "Weather.txt");
+        if (!File.Exists(file)) { log("weather: Weather.txt not found - weather stays vanilla.", false); return; }
+        Load(file);
+        string force = Path.Combine(modDir, "Tests", "weather.txt");
+        if (File.Exists(force) && Enum.TryParse<Kind>(File.ReadAllText(force).Trim(), true, out var fk)) _force = fk;
+        Probe = File.Exists(Path.Combine(modDir, "Tests", "weatherprobe.txt"));
+        nint roll = exe.Find(RollSig), rm = exe.Find(RollMapSig), cmd = exe.Find(WeatherCmdSig), elem = exe.Find(ElemSig),
+             reach = exe.Find(ReachSig), write = exe.Find(WriteSig);
+        if (roll == 0 || rm == 0 || cmd == 0 || elem == 0 || reach == 0 || write == 0 || exe.ByteAt(reach + 0x62) != 0xE8 || exe.ByteAt(elem + 0x11) != 0xE8)
+        { log("weather: game code not found - weather stays vanilla.", true); return; }
+        _rollMap = (int*)(rm + 12 + exe.Int32At(rm + 8));
+        _element = (byte*)(elem + 12 + exe.Int32At(elem + 8));
+        _bits = (int*)(elem + 0x1C + exe.Int32At(elem + 0x18));
+        _read = hooks.CreateWrapper<ReadFn>((long)(elem + 0x16 + exe.Int32At(elem + 0x12)), out _);
+        _write = hooks.CreateWrapper<WriteFn>((long)write, out _);
+        _weapon = hooks.CreateWrapper<WeaponFn>((long)(reach + 0x67 + exe.Int32At(reach + 0x63)), out _);
+        _result = (byte**)(baseAddress + 0x186AF70);   // g_BattleActionBlock (the R of the formula blocks)
+        _mode = (int*)(baseAddress + BattleModeRva);
+        _roll = hooks.CreateHook<RollFn>(_rollFn = OnRoll, (long)roll).Activate();
+        _cmd = hooks.CreateHook<CmdFn>(_cmdFn = OnWeatherCmd, (long)cmd).Activate();
+        _elem = hooks.CreateHook<VoidFn>(_elemFn = OnElem, (long)elem).Activate();
+        _reach = hooks.CreateHook<UnitFn>(_reachFn = OnReach, (long)reach).Activate();
+        keep.Add(_roll); keep.Add(_cmd); keep.Add(_elem); keep.Add(_reach);
+        if (Probe)
+        {
+            nint t = exe.Find(TurnStartSig);
+            if (t != 0) { _turn = hooks.CreateHook<TurnFn>(_turnFn = OnTurn, (long)t).Activate(); keep.Add(_turn); }
+        }
+        log($"weather: per-battle rolls for {_table.Count} random-battle maps{(_force != null ? $" (TEST: always {_force})" : "")}{(Probe ? " + probe" : "")}; snow cuts Fire, fog cuts ranged reach (hooks 0x{roll - baseAddress:X}, 0x{cmd - baseAddress:X}).", false);
+    }
+
+    /// <summary>Weather.txt: "map clear rain storm snow fog  # name" (weights).</summary>
+    private static void Load(string file)
+    {
+        foreach (var raw in File.ReadAllLines(file))
+        {
+            string line = raw; string name = "";
+            int h = line.IndexOf('#'); if (h >= 0) { name = line[(h + 1)..].Trim(); line = line[..h]; }
+            var p = line.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+            if (p.Length < 6 || !int.TryParse(p[0], out int map)) continue;
+            var w = new int[5];
+            bool ok = true;
+            for (int i = 0; i < 5; i++) ok &= int.TryParse(p[i + 1], out w[i]) && w[i] >= 0;
+            if (ok && w.Sum() > 0) _table[map] = (name, w);
+        }
+    }
+
+    private static int Level(Kind k) => k switch
+    {
+        Kind.Rain => 2, Kind.Storm => _rng.Next(100) < 60 ? 3 : 4, Kind.Snow => 2 + _rng.Next(3), Kind.Fog => 1, _ => 0,
+    };
+
+    private static int OnRoll(int location, int road, byte fixedRoll)
+    {
+        int r = _roll!.OriginalFunction(location, road, fixedRoll);
+        if (r != 1 || _off) return r;
+        try
+        {
+            int map = *_rollMap;
+            if (!_table.TryGetValue(map, out var row)) { _pending = null; return r; }
+            Kind k;
+            if (_force != null) k = _force.Value;
+            else
+            {
+                int n = _rng.Next(row.w.Sum()), i = 0;
+                while (n >= row.w[i]) { n -= row.w[i]; i++; }
+                k = (Kind)i;
+            }
+            int before = _read!(0x23), level = Level(k);
+            _write!(0x23, level, 0, 0);
+            _pending = k; _pendingMap = map;
+            BattleLog.Write($"weather: random battle at {row.name} (map {map}) rolls {k} (level {before} -> {level})");
+        }
+        catch (Exception e) { Off(e); }
+        return r;
+    }
+
+    // The map load's last step (0x8B) starts the weather the level names; the snow bit is set just before it.
+    private static void OnWeatherCmd(int code)
+    {
+        if (code != 0x8B || _off) { _cmd!.OriginalFunction(code); return; }
+        try
+        {
+            if (_pending != null && *_mode == 1)
+            {
+                _active = _pending; _activeMap = _pendingMap; _pending = null; _turns = 0; _probed = false; _fogLogged.Clear();
+                if (_active == Kind.Snow) { *_bits = (*_bits & ~2) | 1; }
+            }
+            else { _active = null; _pending = null; }
+        }
+        catch (Exception e) { Off(e); }
+        _cmd!.OriginalFunction(code);
+        try
+        {
+            if (_active == Kind.Fog) Tint(0.58f, 0.58f, 0.60f, "fog");
+            if (_active != null) BattleLog.Write($"weather: map loaded with {_active} (level {_read!(0x23)}, map bits 0x{*_bits:X})");
+        }
+        catch (Exception e) { Off(e); }
+    }
+
+    private static void OnElem()
+    {
+        _elem!.OriginalFunction();
+        if (_off) return;
+        try
+        {
+            int bits = *_bits;
+            if ((bits & 1) == 0 || (bits & 2) != 0 || (*_element & 0x80) == 0) return;
+            int v = _read!(0x23);
+            if (v < 2) return;
+            byte* r = *_result;
+            if (r == null) return;
+            short d = *(short*)(r + 6);
+            int x = d * 3; x = (x + (x < 0 ? 3 : 0)) >> 2;      // the game's own x3/4 rounding
+            *(short*)(r + 6) = (short)x;
+            if (BattleLog.On) BattleLog.Write($"weather: snow cuts Fire {d} -> {x}");
+        }
+        catch (Exception e) { Off(e); }
+    }
+
+    // Fog: ranged weapons (reach 3 or more) reach 1 tile less. The weapon row's range byte is lowered for the length
+    // of the game's call and put back (the lock keeps two callers from nesting on the same row).
+    private static void OnReach(byte* unit)
+    {
+        if (_active != Kind.Fog || _off || unit == null) { _reach!.OriginalFunction(unit); return; }
+        lock (_reachLock)
+        {
+            byte* w = null; byte old = 0;
+            try
+            {
+                int item = (unit[0x63] & 2) != 0 ? 0 : *(ushort*)(unit + 0x20);
+                if (item == 0xFF || item >= 0x105) { item = *(ushort*)(unit + 0x24); if (item == 0xFF || item >= 0x105) item = 0; }
+                w = _weapon!(item);
+                if (w != null && w[0] >= 3) { old = w[0]; w[0] = (byte)(old - 1); }
+                else w = null;
+                if (w != null && BattleLog.On && _fogLogged.Add(unit[1] * 1024 + item)) BattleLog.Write($"weather: fog - {BattleLog.Unit(unit)} weapon 0x{item:X} reach {old} -> {old - 1}");
+            }
+            catch (Exception e) { w = null; Off(e); }
+            try { _reach!.OriginalFunction(unit); }
+            finally { if (w != null) w[0] = old; }
+        }
+    }
+
+    /// <summary>Sets the colour lookup (0.5 = unchanged per channel) at once, no fade, as the map variation load does.</summary>
+    private static void Tint(float r, float g, float b, string why)
+    {
+        nint rend = *(nint*)(_base + RendererRva);
+        if (rend == 0) return;
+        float* c = (float*)(rend + PostBlock + LutColour);
+        string before = $"{c[0]:0.###} {c[1]:0.###} {c[2]:0.###}";
+        for (int i = 0; i < 3; i++) { c[i * 3] = r; c[i * 3 + 1] = g; c[i * 3 + 2] = b; }
+        c[10] = -1f;
+        BattleLog.Write($"weather: {why} tint {before} -> {r} {g} {b}");
+    }
+
+    // ---- probe (Tests\weatherprobe.txt): logs the post-effect values; at the 3rd real turn start of a rolled battle,
+    // switches to a storm and calls the map's weather command again (does the rain start mid-battle?), then an orange tint.
+    private static int OnTurn(int ct, nint unit)
+    {
+        int res = _turn!.OriginalFunction(ct, unit);
+        if (_off || _active == null || _probed || (ReactionHooks.AutoPtr != null && *ReactionHooks.AutoPtr != 0)) return res;
+        try
+        {
+            if (++_turns < 3) return res;
+            _probed = true;
+            nint rend = *(nint*)(_base + RendererRva);
+            if (rend != 0)
+            {
+                float* d = (float*)(rend + PostBlock + DepthLut);
+                var sb = new System.Text.StringBuilder("weather probe: depth lut");
+                for (int i = 0; i < 26; i++) sb.Append($" {d[i]:0.###}");
+                BattleLog.Write(sb.ToString());
+            }
+            int before = _read!(0x23);
+            _write!(0x23, 4, 0, 0);
+            BattleLog.Write($"weather probe: level {before} -> 4, calling the weather command 0x8B mid-battle");
+            _cmd!.OriginalFunction(0x8B);
+            BattleLog.Write("weather probe: weather command returned");
+            Tint(0.68f, 0.47f, 0.36f, "probe orange");
+        }
+        catch (Exception e) { Off(e); }
+        return res;
+    }
+
+    private static void Off(Exception e)
+    {
+        if (_off) return;
+        _off = true;
+        _log($"weather: error ({e.GetType().Name}: {e.Message}) - off until restart.", true);
+    }
+}
