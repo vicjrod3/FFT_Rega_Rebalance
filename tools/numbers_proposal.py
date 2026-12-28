@@ -24,8 +24,8 @@ GUN_BASE, GUN_PER_LV = 5, 0.15  # guns: 5 + 0.15 x Lv in place of PA
 # One damage core: damage = 0.65 x Stat x Power x Spread. Spread is a true random roll from the game's own RNG
 # (Battle_Rand15), average 1.0; the preview and the AI get the average because the RNG is fixed at its midpoint then.
 SPREAD = {'default': (90, 110), 'Flail': (60, 140), 'Bag': (60, 140)}
-# Axes (Regabond, 2026-12-28): no roll; their niche is the cleave (front tile + both sides, allies too). Main target at
-# full damage, the side tiles at AXE_SIDE of it.
+# Axes (Regabond, 2026-12-28, DECIDED): no roll; their niche is the cleave (front tile + both sides, allies too).
+# WP 7, main target at full damage, the side tiles at AXE_SIDE of it.
 AXE_SIDE = 0.5
 LV = (10, 25, 40, 50)
 CHECK = (1, 10, 25, 40, 50, 70, 99)
@@ -228,7 +228,7 @@ def run(N):
     ]
     FORMULAS = [
         ('THE CORE (every damage and every heal)', 'result = round(0.65 x Stat x Power x Spread), clamp 999'),
-        ('Axe cleave', f'main target 100%, the two side tiles {AXE_SIDE:.0%} each (allies too): 3 enemies = {1 + 2 * AXE_SIDE:.0%} of a single hit'),
+        ('Axe cleave (DECIDED)', f'WP 7; main target 100%, the two side tiles {AXE_SIDE:.0%} each (allies too): 3 enemies = {1 + 2 * AXE_SIDE:.0%} of a single hit'),
         ('Spread', 'a random 90-110% (flails and bags 60-140%), from the game RNG; the preview and the AI use the average (100%)'),
         ('Power', 'weapon attacks: the weapon WP (half steps); spells and heals: the ability Y; fists: 4.5'),
         ('Stat: swords, spears, crossbows, rods, axes, flails, bags', 'PA'),
