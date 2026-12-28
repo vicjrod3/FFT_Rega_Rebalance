@@ -59,6 +59,8 @@ The order keeps each step testable on its own, and it batches the launches.
 - **Item text:** hand-written, reviewed edits only. The text tools tools/gen_formula_text.py, item_text_pass.py and audit_item_text.py are not run (the earlier rule).
 - **Check (launch 4):** battles at Lv 10, 25 and 40, counting hits to KO from the log against Knight 8 / Squire 6 / Black Mage 4.
 
+**Who runs it (Regabond, 2026-12-28):** Regabond runs the recruit-stats check himself, once most of everything is settled. I prepare the switch and a short step list, and don't launch it myself.
+
 ## Estimate
 
 - **Launches:** 3–4. Steps 1–2 can share a session, run by me while Regabond is away. The step 4 play check is Regabond's.
