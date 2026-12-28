@@ -49,6 +49,22 @@ UTILITY = {
 }
 SPELLS = {'Fire': (18, 1.0), 'Fira': (23, 1.5), 'Firaga': (31, 2.0)}   # live Y (x1.3), proposed tier factor
 FAITH = 65
+# Evasion (research/equipment_audit.md P3; the game's rules): class evasion from the front only, shields front and
+# sides, the accessory slot (mantles + our item evasion) from every side, weapon parry front only and only with Parry
+# (Knights have it innate). Each layer rolls separately. Our job table: class evasion Knight 30, Squire 25, Black Mage 20.
+# On-level gear for the "options" set (proposed flat): shield 25 phys / 5 magic, clothing 8 phys, robe 10 magic,
+# a common knight sword's parry 10. Facing mix of incoming attacks (assumed): front 50%, side 30%, back 20%.
+EVA = {  # class, shield (phys, magic), accessory slot (phys, magic), parry
+    'Knight': dict(cev=30, sh=(25, 5), acc=(0, 0), parry=10),
+    'Squire': dict(cev=25, sh=(0, 0), acc=(8, 0), parry=0),
+    'Black Mage': dict(cev=20, sh=(0, 0), acc=(0, 10), parry=0),
+}
+FACING = {'front': 0.5, 'side': 0.3, 'back': 0.2}
+# Spell target (Regabond, 2026-12-28, relayed as approved): a tier-1 single-target spell at average Faith takes about
+# Knight 5 / Squire 4 / Black Mage 3 casts. One flat Y can't do that (it keeps the 8:6:4 HP ratio), so the proposal is
+# Y plus a share of the target's max HP per cast (SPELL_PCT), both scaled by the tier factor.
+SPELL_CASTS = {'Knight': 5, 'Squire': 4, 'Black Mage': 3}
+SHELL = 2 / 3
 
 
 def run(N):
@@ -229,6 +245,43 @@ def run(N):
                 for t in TARGETS: row[f'{t} hits (rod)'] = round(hp(t, L) / (1 + cant), 1)
                 ROD.append(row)
 
+    # ---- evasion: attempts to land the target hits
+    def hit_chance(t, side, magic=False):
+        e = EVA[t]; k = 1 if magic else 0
+        c = 1.0
+        if side == 'front' and not magic: c *= 1 - e['cev'] / 100
+        if side in ('front', 'side'): c *= 1 - e['sh'][k] / 100
+        c *= 1 - e['acc'][k] / 100
+        if side == 'front' and not magic: c *= 1 - e['parry'] / 100
+        return c
+    def mix(t, magic=False): return sum(w * hit_chance(t, f, magic) for f, w in FACING.items())
+    EVAROWS = []
+    for t, goal in TARGETS.items():
+        row = {'Target': t, 'Hits to KO (landed)': goal}
+        for f in FACING: row[f'Hit chance {f}'] = f'{hit_chance(t, f):.0%}'
+        row['Hit chance (mix 50/30/20)'] = f'{mix(t):.0%}'
+        row['Attempts (mix)'] = round(goal / mix(t), 1); row['Attempts (all from front)'] = round(goal / hit_chance(t, 'front'), 1)
+        row['Gear'] = f"class {EVA[t]['cev']}, shield {EVA[t]['sh'][0]}/{EVA[t]['sh'][1]}, item ev {EVA[t]['acc'][0]}/{EVA[t]['acc'][1]}, parry {EVA[t]['parry']}"
+        EVAROWS.append(row)
+
+    # ---- spell targets: Y + a share of the target's max HP per cast
+    pcts = []
+    for L in LV:
+        hk, hb = hp('Knight', L), hp('Black Mage', L)
+        ck, cb = SPELL_CASTS['Knight'], SPELL_CASTS['Black Mage']
+        pcts.append((hk / ck - hb / cb) / (hk - hb))
+    SPELL_PCT = round(sum(pcts) / len(pcts), 3)
+    SY1 = round(sum((hp('Black Mage', L) / SPELL_CASTS['Black Mage'] - SPELL_PCT * hp('Black Mage', L)) / unit_spell(L) for L in LV) / len(LV))
+    SPELLT = []
+    for L in LV:
+        for t in TARGETS:
+            H = hp(t, L)
+            flat = unit_spell(L) * SY1; pct = SPELL_PCT * H; d = flat + pct
+            old = unit_spell(L) * Y1
+            SPELLT.append({'Level': L, 'Target': t, 'HP': H, 'Tier-1 damage': round(d), f'of which Y {SY1}': round(flat), f'of which {SPELL_PCT:.1%} max HP': round(pct),
+                           'Casts to KO': round(H / d, 1), 'with Shell': round(H / (d * SHELL), 1), 'with magic evasion (mix)': round(H / d / mix(t, True), 1),
+                           f'Casts now (flat Y {Y1})': round(H / old, 1), 'Physical attempts (mix)': round(TARGETS[t] / mix(t), 1)})
+
     TGT = [{'Level': L, 'Reference attack': round(ref(L), 1), **{f'{t} HP': hp(t, L) for t in TARGETS},
             **{f'{t} hits': round(hp(t, L) / ref(L), 1) for t in TARGETS}} for L in CHECK]
 
@@ -278,5 +331,5 @@ def run(N):
         ('Enemy levels / story bosses', 'Same targets apply; bosses get HP from their own multipliers.'),
         ('Save-sensitive', 'Base stats and growth change: a new game is needed (Regabond restarts).'),
     ]
-    return dict(ROD=ROD, CY=CY, CY_FULL=CY_FULL, CY_UTIL=CY_UTIL, FORMULAS=FORMULAS, FP=FP, Y1=Y1, PARAMS=PARAMS, TGT=TGT, JOBS=jobs, FAM=FAM, WITEMS=WITEMS, AITEMS=AITEMS, MAG=MAG, FIGHTS=FIGHTS, OPEN=OPEN,
+    return dict(EVAROWS=EVAROWS, SPELLT=SPELLT, SPELL_PCT=SPELL_PCT, SY1=SY1, ROD=ROD, CY=CY, CY_FULL=CY_FULL, CY_UTIL=CY_UTIL, FORMULAS=FORMULAS, FP=FP, Y1=Y1, PARAMS=PARAMS, TGT=TGT, JOBS=jobs, FAM=FAM, WITEMS=WITEMS, AITEMS=AITEMS, MAG=MAG, FIGHTS=FIGHTS, OPEN=OPEN,
                 mult=mult, base_wp=base_wp, y_ref=y_ref, ref=ref, hp=hp)

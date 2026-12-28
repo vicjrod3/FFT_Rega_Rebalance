@@ -273,6 +273,8 @@ if __name__ == '__main__':
     sheet('Proposed jobs', R['JOBS'], wide=('Typical armor',))
     sheet('Proposed magic', R['MAG'])
     sheet('Proposed rod cantrip', R['ROD'])
+    sheet('Proposed evasion', R['EVAROWS'], wide=('Gear',))
+    sheet('Proposed spell targets', R['SPELLT'])
     sheet('Now - weapons', WROWS, wide=('On hit (now)', 'Bonuses', 'Damage rule', 'Proposed change', 'Shop'))
     sheet('Now - families', SROWS, wide=('Fewest (best)', 'Most (worst)', 'Flagged', 'Proposal'))
     sheet('Now - armor', AROWS, wide=('Bonuses', 'Shop'))

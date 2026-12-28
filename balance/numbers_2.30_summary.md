@@ -96,6 +96,34 @@ result = round(0.65 × Stat × Power × Spread)        every damage and every he
   - Against Faith 80: Knight 6.7–7.1, Squire 4.9–5.3, Black Mage 3.3–3.5.
   - The real Fire (Y 9) stays a step stronger and hits an area, but costs MP and charge time.
 
+**Evasion: attempts to KO** (Regabond 2026-12-28: Parry and evasion make the Knight's 8 landed hits about 10–12 swings, and that counterplay is good)
+- **Rules from the game:**
+  - class evasion counts from the front only;
+  - shields count from the front and sides;
+  - the accessory slot (mantles and our item evasion) counts from every side;
+  - weapon parry counts from the front only, and only with Parry (Knights have it built in).
+- **Our class evasion:** Knight 30, Squire 25, Black Mage 20.
+- **Proposed on-level gear:** shield 25 physical / 5 magic, clothing 8 physical, robe 10 magic, a common knight sword's parry 10.
+- **Assumed facing mix:** 50% front, 30% side, 20% back.
+
+| Target | Hit chance front / side / back | Mix | Landed hits | Attempts (mix) | All from front |
+|---|---|---|---|---|---|
+| Knight | 47% / 75% / 100% | 66% | 8 | **12.1** | 16.9 |
+| Squire | 69% / 92% / 92% | 80% | 6 | **7.5** | 8.7 |
+| Black Mage | 80% / 100% / 100% | 90% | 4 | **4.4** | 5.0 |
+
+**Spell targets: casts to KO** (Regabond 2026-12-28, relayed as approved: Knight about 5, Squire about 4, Black Mage about 3 for a tier-1 single-target spell at average Faith)
+- **Why one Y can't do it:** a single Y keeps the 8 : 6 : 4 HP ratio set by the physical targets. Y 9 gives 7.5 / 5.7 / 3.7 casts.
+- **Proposal:** a tier-1 spell does Y 9 (the normal MA × Faith × Faith part) plus 6.8% of the target's max HP. Tier 2 and tier 3 scale both parts (×1.5, ×2).
+  - Result at every level: Knight 5.0–5.2, Squire 4.0–4.2, Black Mage 3.0–3.1 casts.
+  - The max-HP part is a percent, like Gravity, so it is the part that ignores the Knight's thick HP. The Faith part still rewards Faith.
+  - **With Shell (×2/3):** 7.4–7.7 / 6.1–6.3 / 4.5–4.7 casts.
+  - **With magic evasion (shield 5 for the Knight, robe 10 for the Black Mage), if the spell can be evaded:** 5.2–5.4 / 4.0–4.2 / 3.3–3.5.
+  - The forecast and the AI see it, since it goes through the same core (step 2 of the build plan).
+- **Rod cantrip:** two ways to keep it near one tier-1 spell.
+  - **(a) Recommended:** the cantrip keeps only the flat part (Y 8, no max-HP share). A rod Attack stays about one typical attack (Knight 8.1–8.7 hits) but skips Parry and physical evasion. It is still the mage's answer to a Knight, without being the best Knight-killer in the game at no MP.
+  - **(b)** The cantrip copies the full tier-1 formula × 8/9 (Y 8 + 6.0% max HP). Then a rod kills a Knight in about 5.6 swings, half a fighter's 12 attempts.
+
 **Axe cleave** (decided, Regabond 2026-12-28: WP 7, full target, 50% sides)
 - The main target takes 100%; each side tile takes 50%, allies included.
 - One swing hitting 3 enemies does 200% of a sword swing; hitting 2 does 150%.
