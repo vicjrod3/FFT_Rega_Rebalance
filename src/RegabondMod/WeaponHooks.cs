@@ -128,6 +128,12 @@ internal sealed unsafe class WeaponHooks
         if (_procHook == null) return;
         nint h = exe.Find(HitRollSig);
         if (h != 0) InstallHitRoll(h); else _log("hit roll not found - target Brave doesn't change status chances.", true);
+        if (GearEffects.On)
+        {
+            nint kb = exe.Find(KnockbackSig);
+            if (kb != 0) _knockback = _hooks.CreateWrapper<VoidFn>((long)kb, out _);
+            else _log("gear effects TEST: knockback step not found - flails keep Rush.", true);
+        }
         InstallGunProc(exe, p);
         if (ProcStackOn) InstallProcStack(exe);
         nint bst = exe.Find(BoostSig);
@@ -358,7 +364,19 @@ internal sealed unsafe class WeaponHooks
         // option byte ([0x7B077D], ability id + 5) after this check, so the pick goes there; it comes from the hit's
         // damage, not a new random draw, so the game's own draws stay as they were.
         if (*(byte*)_formula == 2 && *(ushort*)_weaponId == WizardsRod)
-            *(byte*)(_abilityId + 5) = WizardsRodSpells[Math.Max(0, Damage()) % WizardsRodSpells.Length];
+        {
+            byte[] spells = GearEffects.On ? WizardsRodTier1 : WizardsRodSpells; // 2.31.0 test: the cantrip is always tier 1
+            *(byte*)(_abilityId + 5) = spells[Math.Max(0, Damage()) % spells.Length];
+        }
+        if (bypass == 0 && GearEffects.On && _knockback != null && IsFlailAttack())
+        {
+            // 2.31.0 test (Regabond, 2026-12-28): flails knock the target back 40% of the time instead of casting Rush. The
+            // game's own knockback step (the one a critical runs) does the push and its checks; the proc draw is the same.
+            bool push = _roll!(100, FlailKnockback) == 0;
+            if (push) _knockback();
+            if (BattleLog.On) LogAction($"flail knockback {FlailKnockback}% {(push ? "rolled" : "missed")}");
+            return 1;
+        }
         if (bypass == 0)
         {
             int chance;
@@ -387,6 +405,18 @@ internal sealed unsafe class WeaponHooks
     public const int ProcPaFactor = 5, ProcCap = 80, AxeFlailProc = 50, RodStaffCast = 100, GoldenStaffCast = 25;
     private const ushort GoldenStaff = 64, WizardsRod = 56;
     private static readonly byte[] WizardsRodSpells = { 18, 22, 26 }; // Firaga, Thundaga, Blizzaga
+    private static readonly byte[] WizardsRodTier1 = { 16, 20, 24 }; // Fire, Thunder, Blizzard
+    public const int FlailKnockback = 40;
+    private VoidFn? _knockback;
+    private const string KnockbackSig = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 BD 01 00 00 00 40 38 2D ?? ?? ?? ?? " +
+                                        "0F 85 ?? ?? ?? ?? 48 8B 35 ?? ?? ?? ??";
+
+    private bool IsFlailAttack()
+    {
+        byte f = *(byte*)_formula;
+        ushort id = *(ushort*)_weaponId;
+        return (f == 1 || f == 2) && id != 0 && id < 0xFF && _itemData != null && *(byte*)(_itemData(id) + 5) == TypeFlail;
+    }
 
     private int Damage() { byte* r = *(byte**)_result; return r == null ? -1 : *(short*)(r + 6); }
 
@@ -488,6 +518,16 @@ internal sealed unsafe class WeaponHooks
         if (pa < 2) return;
         int roll = *(short*)_xa;
         *(short*)_xa = (short)Narrow(roll, pa, type == TypeAxe);
+        if (type == TypeAxe && GearEffects.On && _defender != 0)
+        {
+            // 2.31.0 test (Regabond's card, 2026-12-28: "Full target, 50% sides"): a unit not on the chosen tile takes half.
+            byte* d = *(byte**)_defender;
+            if (d != null && AxeCleave.MainX >= 0 && (d[0x4F] != AxeCleave.MainX || d[0x50] != AxeCleave.MainY))
+            {
+                *(short*)_xa = (short)Math.Max(1, (*(short*)_xa + 1) / 2);
+                if (BattleLog.On) BattleLog.Write($"axe side tile: {BattleLog.Unit(d)} takes half (XA {*(short*)_xa})");
+            }
+        }
     }
 
     /// <summary>Roll 1..pa -> lo..pa, lo = 3/4 PA (axes) or 1/2 PA (flails), rounded.</summary>

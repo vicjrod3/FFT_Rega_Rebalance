@@ -59,6 +59,7 @@ internal static unsafe class Weather
     private static readonly Random _rng = new();
     private static Kind? _pending, _active; private static int _pendingMap, _activeMap;
     private static Kind? _force;           // Tests\weather.txt: every random battle gets this weather
+    private static string _forceFile = "", _probeFile = ""; // re-read at each encounter roll (once per encounter), so a test can switch kinds
     public static bool Probe;              // Tests\weatherprobe.txt: mid-battle change and tint probe (logging)
     private static int _turns; private static bool _probed;
     private static readonly object _reachLock = new();
@@ -71,8 +72,11 @@ internal static unsafe class Weather
         if (!File.Exists(file)) { log("weather: Weather.txt not found - weather stays vanilla.", false); return; }
         Load(file);
         string force = Path.Combine(modDir, "Tests", "weather.txt");
-        if (File.Exists(force) && Enum.TryParse<Kind>(File.ReadAllText(force).Trim(), true, out var fk)) _force = fk;
-        Probe = File.Exists(Path.Combine(modDir, "Tests", "weatherprobe.txt"));
+        _forceFile = force;
+        ReadForce();
+        _probeFile = Path.Combine(modDir, "Tests", "weatherprobe.txt");
+        Probe = File.Exists(_probeFile);
+        bool probeHook = Probe || File.Exists(Path.Combine(modDir, "Tests", "weatherprobe-later.txt")); // test: turn the probe on between battles
         nint roll = exe.Find(RollSig), rm = exe.Find(RollMapSig), cmd = exe.Find(WeatherCmdSig), elem = exe.Find(ElemSig),
              reach = exe.Find(ReachSig), write = exe.Find(WriteSig);
         if (roll == 0 || rm == 0 || cmd == 0 || elem == 0 || reach == 0 || write == 0 || exe.ByteAt(reach + 0x62) != 0xE8 || exe.ByteAt(elem + 0x11) != 0xE8)
@@ -90,7 +94,7 @@ internal static unsafe class Weather
         _elem = hooks.CreateHook<VoidFn>(_elemFn = OnElem, (long)elem).Activate();
         _reach = hooks.CreateHook<UnitFn>(_reachFn = OnReach, (long)reach).Activate();
         keep.Add(_roll); keep.Add(_cmd); keep.Add(_elem); keep.Add(_reach);
-        if (Probe)
+        if (probeHook)
         {
             nint t = exe.Find(TurnStartSig);
             if (t != 0) { _turn = hooks.CreateHook<TurnFn>(_turnFn = OnTurn, (long)t).Activate(); keep.Add(_turn); }
@@ -119,6 +123,13 @@ internal static unsafe class Weather
         Kind.Rain => 2, Kind.Storm => _rng.Next(100) < 60 ? 3 : 4, Kind.Snow => 2 + _rng.Next(3), Kind.Fog => 1, _ => 0,
     };
 
+    private static void ReadForce()
+    {
+        Probe = _probeFile.Length > 0 && File.Exists(_probeFile);
+        try { _force = File.Exists(_forceFile) && Enum.TryParse<Kind>(File.ReadAllText(_forceFile).Trim(), true, out var fk) ? fk : null; }
+        catch (IOException) { }
+    }
+
     private static int OnRoll(int location, int road, byte fixedRoll)
     {
         int r = _roll!.OriginalFunction(location, road, fixedRoll);
@@ -128,6 +139,7 @@ internal static unsafe class Weather
             int map = *_rollMap;
             if (!_table.TryGetValue(map, out var row)) { _pending = null; return r; }
             Kind k;
+            ReadForce();
             if (_force != null) k = _force.Value;
             else
             {
@@ -227,7 +239,7 @@ internal static unsafe class Weather
     private static int OnTurn(int ct, nint unit)
     {
         int res = _turn!.OriginalFunction(ct, unit);
-        if (_off || _active == null || _probed || (ReactionHooks.AutoPtr != null && *ReactionHooks.AutoPtr != 0)) return res;
+        if (_off || !Probe || _active == null || _probed || (ReactionHooks.AutoPtr != null && *ReactionHooks.AutoPtr != 0)) return res;
         try
         {
             if (++_turns < 3) return res;

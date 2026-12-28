@@ -48,6 +48,8 @@ internal sealed unsafe class AxeCleave
     private IHook<ExecAreaFn>? _execHook; private ExecAreaFn? _execFn;
     private IHook<AreaFn>? _hook; private AreaFn? _fn, _abilityArea; private ItemDataFn? _itemData;
     private byte* _units, _kindClass, _width, _tiles;
+    /// <summary>The chosen target tile of the last axe cleave (x, y), for the side-tile half damage test.</summary>
+    public static int MainX = -1, MainY = -1;
 
     public static void Install(ExeImage exe, IReloadedHooks hooks, nint baseAddress, Action<string, bool> log, List<object> keep)
     {
@@ -111,6 +113,7 @@ internal sealed unsafe class AxeCleave
         // swing hit nothing. The chosen target's tile (record +0xC x, +0xE level, +0x10 y) is always marked now, as a
         // plain Attack's one tile would be; the side tiles keep Tri-Attack's limit.
         int tx = *(short*)(rec + 0xC), tl = *(short*)(rec + 0xE), ty = *(short*)(rec + 0x10);
+        MainX = tx; MainY = ty; // 2.31.0 test (GearEffects): the units on the other tiles take half damage
         bool forced = false;
         if (tx >= 0 && ty >= 0 && tx < *_width && tl is 0 or 1)
         {
