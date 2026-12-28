@@ -108,7 +108,7 @@ result = round(0.65 × Stat × Power × Spread)        every damage and every he
 | | Knight sword | 5 |
 | | Fell sword | 5 |
 | | Katana | 3.5 (Doublehand) |
-| | Axe | 5 (sword level; cleave: side tiles 50%) |
+| | Axe | 7 (a typical hit for the Geomancer, whose PA is lower; cleave side tiles 50%) |
 | | Flail | 7 (spread 60–140%) |
 | | Spear | 5 |
 | | Crossbow | 5.5 |
