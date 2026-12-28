@@ -89,9 +89,9 @@ result = round(0.65 × Stat × Power × Spread)        every damage and every he
 - Tier 1 = 9, tier 2 = 14, tier 3 = 18 (today 18 / 23 / 31).
 - Cure is about 1.2 × the tier-1 Y.
 
-**Rod cantrip** (Regabond 2026-12-28: the hit is a flat 1; every Attack always casts the lowest tier of the rod's element. The cantrip's Y is not decided: it follows the spell option, at 8/9 of tier 1.)
+**Rod cantrip** (Regabond 2026-12-28: the hit is a flat 1; every Attack always casts the lowest tier of the rod's element. With option A, the cantrip is Y 8, decided.)
 - All of a rod's damage is the cantrip, with the normal spell rules: MA, both Faiths, Magick Boost and element boosts.
-- **Cantrip Y 8 under option A (Regabond 2026-12-28: "its an instant cast spell, but its melee range only, and its equipped by the default easiest to kill job"):** about one typical attack, 94–100% against a Faith 65 target and 116–123% against Faith 80.
+- **Cantrip Y 8 (decided with option A; Regabond 2026-12-28: "its an instant cast spell, but its melee range only, and its equipped by the default easiest to kill job"):** about one typical attack, 94–100% against a Faith 65 target and 116–123% against Faith 80.
   - Hits to KO: Knight 8.1–8.7, Squire 6.0–6.5, Black Mage 4.1–4.3.
   - Against Faith 80: Knight 6.7–7.1, Squire 4.9–5.3, Black Mage 3.3–3.5.
   - The real Fire (Y 9) stays a step stronger and hits an area, but costs MP and charge time.
@@ -114,7 +114,7 @@ result = round(0.65 × Stat × Power × Spread)        every damage and every he
 
 **Spell options: casts to KO** (Regabond 2026-12-28: no scaling on the target's HP; the max-HP idea is dropped everywhere.)
 
-**Option A is the one relayed as Regabond's choice; awaiting his own confirmation.** A spell's edge over a Knight is skipping Parry and physical evasion. One Y per tier (9 / 14 / 18), the 8 : 6 : 4 ratio, and the rod cantrip is the same formula at Y 8 with a rod hit of 1.
+**Option A: DECIDED** (Regabond 2026-12-28: "spells are bypassing the parry bonus and physical evasions that knights tend to have large amounts of"). A spell's edge over a Knight is skipping Parry and physical evasion. One Y per tier (9 / 14 / 18), the 8 : 6 : 4 ratio, and the rod cantrip is the same formula at Y 8 with a rod hit of 1.
 
 The goal was about Knight 5, Squire 4, Black Mage 3 casts for a tier-1 single-target spell at average Faith. Physical attempts for comparison: Knight about 12, Squire 7.5, Black Mage 4.4.
 

@@ -60,7 +60,7 @@ EVA = {  # class, shield (phys, magic), accessory slot (phys, magic), parry
     'Black Mage': dict(cev=20, sh=(0, 0), acc=(0, 10), parry=0),
 }
 FACING = {'front': 0.5, 'side': 0.3, 'back': 0.2}
-# Spell target (Regabond, 2026-12-28, relayed as approved): a tier-1 single-target spell at average Faith takes about
+# Spell target (dropped 2026-12-28 for option A; kept for the B/C comparison rows): a tier-1 single-target spell at average Faith takes about
 # Knight 5 / Squire 4 / Black Mage 3 casts. One flat Y can't do that (it keeps the 8:6:4 HP ratio), so the proposal is
 # Y plus a share of the target's max HP per cast (SPELL_PCT), both scaled by the tier factor.
 SPELL_CASTS = {'Knight': 5, 'Squire': 4, 'Black Mage': 3}
@@ -264,7 +264,7 @@ def run(N):
         row['Gear'] = f"class {EVA[t]['cev']}, shield {EVA[t]['sh'][0]}/{EVA[t]['sh'][1]}, item ev {EVA[t]['acc'][0]}/{EVA[t]['acc'][1]}, parry {EVA[t]['parry']}"
         EVAROWS.append(row)
 
-    # ---- spell options (Regabond, 2026-12-28: no scaling on target HP). Three ways, for him to pick:
+    # ---- spell options (Regabond, 2026-12-28: no scaling on target HP). DECIDED: option A (spells' edge is skipping Parry/evasion).
     # A: one Y (the 8:6:4 HP ratio stays); B: a job magic-resistance multiplier to reach 5/4/3 (Squire = 1);
     # C: a higher Y so a Knight falls in 5 casts.
     avg = lambda f: sum(f(L) for L in LV) / len(LV)
