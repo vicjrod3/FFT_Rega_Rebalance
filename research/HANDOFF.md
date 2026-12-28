@@ -64,6 +64,16 @@ The one ordered script for the next launch is research/NEXT_TEST_RUN.md (covers 
 - Final options pass. With Text: Vanilla, our job and skillset text is removed, so the names go back to Bard/Dancer.
 - Weather effects in story missions and random encounters (Regabond, 2026-12-26). Research later; see encounters_plan.md section 8.
 
+## Bonus (check on later; Regabond, 2026-12-28)
+- Equipment visuals on characters. No work yet. The game draws only the held weapon/shield, and only during action
+  animations (fft-tic-reference: ItemSprite_LoadPalettes, weapon sheet g2d entry 161, battle_wep1/2_shp.bin frames,
+  WeaponPoseFollowsTheEquipCategory). Options:
+  - Cheap: a different held picture or palette for some weapons; reuse the unused sheet pictures (boomerang, disc,
+    two dolls). Mostly data/palette work.
+  - Medium: keep the weapon visible while standing or walking. New drawing code; unexplored.
+  - Big: armor, helmets or accessories on the body. The body is one drawing per job, so it needs new art for every
+    job and pose plus a layering system. Likely out of scope.
+
 ## 2.9.19-2.9.21 test list (2026-12-22)
 16. Crash fix: reaction rolls on any attack (the Monk crash). On an error the Reloaded log says "reactions: error in ..."
     and reactions are vanilla until restart.
