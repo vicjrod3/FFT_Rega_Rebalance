@@ -335,3 +335,13 @@ Each entry: the question, what I chose, why. Everything here can be changed with
   Regabond: add Poison 19% to the Mage Masher?
 - **Text:** flails "40% knockback" (Rush ones) and "Speed -1"; knives "Speed +1"; body armor "Move -1"; gun/crossbow
   ranges. Morning Star done with the rest.
+
+## 2026-12-29 — 2.37.0 (Regabond's answers on rods, flails, Mage Masher)
+- Poison Rod and Rod of Faith join the cantrip rods: 1 damage, always cast Poison / Faith (the Rod of Faith now casts
+  Belief, ability 49, instead of its 19% Faith proc). Regabond was unsure about the Rod of Faith ("unless it casts Faith
+  on hit"); the project assistant read that as yes. Easy to undo. Rod and Dragon Rod: no cantrip, normal hit.
+- Flail of Flame: Fire damage + 40% knockback, its Oil removed. Scorpion Tail: 40% knockback and its Poison (50%, the
+  flails' status chance) both roll.
+- Mage Masher: keeps its MP drain (formula 47, which has no status step); a hook on that formula rolls Poison 19%
+  (Brave-scaled like other procs) with the Dagger's Poison record. Untested: the status may not land if the game's
+  apply step ignores statuses for that formula; the log line "Mage Masher Poison" shows the roll.

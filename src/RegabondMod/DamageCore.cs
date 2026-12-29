@@ -39,7 +39,7 @@ internal sealed unsafe class DamageCore
     /// (a plain spell clears the weapon word). Rods without a damage spell (Rod, Poison Rod, Dragon Rod, Rod of Faith)
     /// keep the normal hit.</summary>
     public const int CantripY = 8, TierOneY = 9;
-    private static readonly HashSet<ushort> CantripRods = new() { 52, 53, 54, 56 };
+    private static readonly HashSet<ushort> CantripRods = new() { 52, 53, 54, 55, 56, 58 }; // 2.37.0: + Poison Rod (Poison), Rod of Faith (Faith)
 
     private static readonly bool[] Scaled = Make(1, 2, 3, 5, 6, 7, 8, 12);
     private static readonly bool[] WeaponFormula = Make(1, 2, 3, 5, 6, 7);

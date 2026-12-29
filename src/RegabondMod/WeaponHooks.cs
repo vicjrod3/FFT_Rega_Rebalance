@@ -135,7 +135,8 @@ internal sealed unsafe class WeaponHooks
             else _log("gear effects TEST: knockback step not found - flails keep Rush.", true);
         }
         InstallGunProc(exe, p);
-        if (ProcStackOn) InstallProcStack(exe);
+        InstallProcStack(exe);
+        InstallMageMasher(exe);
         nint bst = exe.Find(BoostSig);
         if (bst != 0) InstallBoost(bst); else _log("damage boost step not found - Brawler stays x1.5, Doublehand x2.", true);
         nint z = exe.Find(HitSumSig);
@@ -198,10 +199,53 @@ internal sealed unsafe class WeaponHooks
     private void InstallProcStack(ExeImage exe)
     {
         nint t = exe.Find(StatusTableSig);
-        if (t == 0 || _procClear == null || _procHook == null) { _log("spell + status test: status table not found - off.", true); return; }
+        if (t == 0 || _procClear == null || _procHook == null) { _log("weapon status table not found - extra statuses (Mage Masher Poison) off.", true); return; }
         _statusTable = (byte*)(_base + *(int*)(t + 20));
         _statusSlot = (byte*)(_abilityId + 0x38); // 0x7B0778 + 0x38 = 0x7B07B0, the hit's status record
-        _log($"spell + status TEST ON: {string.Join(", ", ExtraStatus.Select(e => $"weapon {e.Key} + status record {e.Value.rec} at {e.Value.chance}%"))}.", false);
+        if (ProcStackOn) _log($"spell + status TEST ON: {string.Join(", ", ExtraStatus.Select(e => $"weapon {e.Key} + status record {e.Value.rec} at {e.Value.chance}%"))}.", false);
+    }
+
+    /// <summary>2.37.0 (Regabond, 2026-12-29): the Mage Masher keeps its MP drain (formula 47, which has no status step) and
+    /// also rolls Poison 19% on a landed hit, with the weapon status record the Dagger uses (22), applied by the same
+    /// status step as the extra-status code below.</summary>
+    private const string MageMasherFormulaSig = "48 83 EC 28 E8 ?? ?? ?? ?? 85 C0 75 34 48 8B 05 ?? ?? ?? ?? 0F B6 48 3E 0F B6 05 ?? ?? ?? ?? " +
+        "66 89 05 ?? ?? ?? ?? 66 89 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? E8 ?? ?? ?? ?? E8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 83 C4 28 C3 CC CC " +
+        "48 83 EC 28 E8 ?? ?? ?? ?? 85 C0 75 34";
+    private const ushort MageMasher = 4; private const byte PoisonRecord = 22;
+    private IHook<VoidFn>? _f47Hook; private VoidFn? _f47Fn;
+    private void InstallMageMasher(ExeImage exe)
+    {
+        if (_statusTable == null) return;
+        nint f = exe.Find(MageMasherFormulaSig);
+        if (f == 0) { _log("formula 47 not found - the Mage Masher keeps no Poison.", true); return; }
+        _f47Hook = _hooks.CreateHook<VoidFn>(_f47Fn = OnFormula47, (long)f).Activate();
+        _log($"Mage Masher: MP drain + Poison {DefaultProc}% (hook at 0x{f - _base:X}).", false);
+    }
+
+    private void OnFormula47()
+    {
+        _f47Hook!.OriginalFunction();
+        try
+        {
+            if (*(ushort*)_weaponId != MageMasher || *(byte*)_formula != 47) return;
+            byte* r = *(byte**)_result;
+            if (r == null || r[0] == 0) return;
+            RollStatusRecord(PoisonRecord, DefaultProc, "Mage Masher Poison");
+        }
+        catch { }
+    }
+
+    private void RollStatusRecord(byte rec, int chance, string what)
+    {
+        bool landed = _roll!(100, ScaleByTargetBrave(chance)) == 0;
+        if (landed)
+        {
+            byte* save = stackalloc byte[6];
+            for (int k = 0; k < 6; k++) { save[k] = _statusSlot[k]; _statusSlot[k] = _statusTable[rec * 6 + k]; }
+            try { _procClear!(); }
+            finally { for (int k = 0; k < 6; k++) _statusSlot[k] = save[k]; }
+        }
+        if (BattleLog.On) LogAction($"{what}: status record {rec} ({chance}%) {(landed ? "landed" : "missed")}");
     }
 
     /// <summary>After a formula-2 weapon's hit (its spell decision is separate), rolls the weapon's extra status.</summary>
@@ -371,14 +415,15 @@ internal sealed unsafe class WeaponHooks
             byte[] spells = GearEffects.On || DamageCore.On ? WizardsRodTier1 : WizardsRodSpells; // the cantrip is always tier 1 (step 3, 2.35.0)
             *(byte*)(_abilityId + 5) = spells[Math.Max(0, Damage()) % spells.Length];
         }
-        if (bypass == 0 && GearEffects.On && _knockback != null && IsFlailAttack())
+        if (bypass != 2 && GearEffects.On && _knockback != null && IsFlailAttack())
         {
-            // 2.31.0 test (Regabond, 2026-12-28): flails knock the target back 40% of the time instead of casting Rush. The
-            // game's own knockback step (the one a critical runs) does the push and its checks; the proc draw is the same.
+            // Flails knock the target back 40% of the time instead of casting Rush (Regabond, 2026-12-28). The game's own
+            // knockback step (the one a critical runs) does the push and its checks. 2.37.0: every flail knocks back
+            // (Flail of Flame too, which has no status now); the Scorpion Tail then still rolls its Poison.
             bool push = _roll!(100, FlailKnockback) == 0;
             if (push) _knockback();
             if (BattleLog.On) LogAction($"flail knockback {FlailKnockback}% {(push ? "rolled" : "missed")}");
-            return 1;
+            if (bypass == 0 && !StatusFlails.Contains(*(ushort*)_weaponId)) return 1;
         }
         if (bypass == 0)
         {
@@ -414,13 +459,12 @@ internal sealed unsafe class WeaponHooks
     private const string KnockbackSig = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 BD 01 00 00 00 40 38 2D ?? ?? ?? ?? " +
                                         "0F 85 ?? ?? ?? ?? 48 8B 35 ?? ?? ?? ??";
 
-    private static readonly HashSet<ushort> StatusFlails = new() { 68, 70 };
+    private static readonly HashSet<ushort> StatusFlails = new() { 70 }; // Scorpion Tail: knockback and its Poison (Regabond, 2026-12-29)
     private bool IsFlailAttack()
     {
         byte f = *(byte*)_formula;
         ushort id = *(ushort*)_weaponId;
-        // 2.36.0: flails with their own status (Flail of Flame: Oil, Scorpion Tail: Poison) keep it; the others knock back
-        return (f == 1 || f == 2) && id != 0 && id < 0xFF && !StatusFlails.Contains(id) && _itemData != null && *(byte*)(_itemData(id) + 5) == TypeFlail;
+        return (f == 1 || f == 2) && id != 0 && id < 0xFF && _itemData != null && *(byte*)(_itemData(id) + 5) == TypeFlail;
     }
 
     private int Damage() { byte* r = *(byte**)_result; return r == null ? -1 : *(short*)(r + 6); }
