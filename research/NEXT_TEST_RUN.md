@@ -76,3 +76,14 @@ Test save: say "set up" (geo-1223), or your own save with a Geomancer.
 4. Same-gender Charm / Steal Heart lands.
 5. Rare gear stolen or broken in a real battle -> shows in a shop as "(Repair)" / "(Recovered)"; stolen items on the victory screen.
 Repair test rows are off; restore by moving Tests/_off-20261227/repairtest.txt back to Tests/ and repair-testrows.txt to Fallen/repair.txt.
+
+## Performer (2.38.0 / 2.39.0)
+- Log line at start: "Performer job: one job (91) for both genders ... (13 patches)" and "Performer: songs/dances reworked".
+- A woman's Job Tree / job change list shows Performer in the Bard spot (Dancer sprite), and changing works; a man's
+  list unchanged. A new female recruit can earn JP and learn as a Performer.
+- Equip Encore Step and Swift Feet from the Movement slot (ids 510 / 481).
+- Dances: only foes within 6 are hit (Magick Melody: allies within 8); songs: instant, allies within 4.
+- Sing while a dance is going: does the dance continue? Read the "performer: charge state ..." log lines either way.
+- Finale on an ally, then that ally attacks: always a critical. Witch Hunt drains MP to the Performer.
+- Slow Dance, Distracting Dance, Last Waltz statuses; Battle Chant / Heathen Frolic / Magick Melody Brave/Faith numbers.
+- Swift Feet: an ally starting its turn within 2 has +1 Move. Encore Step: allies within 2 heal after the move.

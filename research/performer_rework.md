@@ -1,8 +1,7 @@
 # Performer rework (Regabond's sheet, 2026-12-29)
 
-**Decided (Regabond, 2026-12-29):** one merged job (the one-id sprite plan below); movement keeps Encore Step (P19a)
-and Crowd Pleaser (P19b), which is Gil Snapper (439) renamed and moved here; innate: recommendation below, awaiting
-his pick.
+**Decided (Regabond, 2026-12-29):** one merged job (built 2.39.0, see the end); movement: Encore Step (P19a) and Swift
+Feet (P21); Crowd Pleaser dropped ("2 abilities are enough"); innate Defense Boost.
 
 Bard and Dancer become one Performer job. Numbering P1–P20 follows his sheet, top to bottom.
 Feasibility: **data** = table edit only; **small code** = a hook that branches on the ability id; **code** = new mechanic.
@@ -99,3 +98,9 @@ P15 Magick Surge, P16 Faith Surge, P17 Strength Surge, P18 Bravery Surge.
 - Plan: patch the eight tests so 91 is allowed for both and 92 for neither, keep 92's data identical as a fallback,
   and move each woman's 92 JP/level into 91 once when a save loads. Needs an in-game test with a save that has a
   Dancer (not done; waiting for Regabond's go).
+
+## Built 2.39.0
+- Job 91 for both genders: the 13 byte patches in GenderLocks.InstallPerformer turn off the Bard tests and leave Dancer
+  (92) out of both job lists and the unlock mask. No JP migration (Regabond restarts saves): a woman already in job 92
+  keeps it and plays the same. Story/enemy units set to job 92 are unchanged (same skillset and look).
+- Job descriptions updated in every job text copy.
