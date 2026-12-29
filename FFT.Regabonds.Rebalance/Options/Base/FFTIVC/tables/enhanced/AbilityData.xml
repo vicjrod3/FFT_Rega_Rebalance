@@ -1486,9 +1486,9 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <ChanceToLearn>50</ChanceToLearn>
     </Ability>
     <Ability>
-      <Id>488</Id> <!-- Movement +3 / 移動＋３ / Mobilité +3 / Bewegung +3 -->
+      <Id>488</Id> <!-- Swift Feet (2.39.1, was Movement +3; its +3 Move is held back in code) -->
       <JPCost>400</JPCost>
-      <ChanceToLearn>40</ChanceToLearn>
+      <ChanceToLearn>50</ChanceToLearn>
     </Ability>
     <Ability>
       <Id>489</Id> <!-- Jump +1 / 跳躍＋１ / Saut +1 / Sprung +1 -->

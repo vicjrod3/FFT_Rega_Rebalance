@@ -113,7 +113,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <ReactionSupportMovementId3>422</ReactionSupportMovementId3>
       <ReactionSupportMovementId4>429</ReactionSupportMovementId4>
       <ReactionSupportMovementId5>508</ReactionSupportMovementId5>
-      <ReactionSupportMovementId6>0</ReactionSupportMovementId6>
+      <ReactionSupportMovementId6>488</ReactionSupportMovementId6> <!-- 2.39.1: Swift Feet (on Movement +3) -->
       <ReactionSupportMovementId7>0</ReactionSupportMovementId7>
       <ReactionSupportMovementId8>0</ReactionSupportMovementId8>
     </JobCommand>
@@ -142,7 +142,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <ReactionSupportMovementId3>422</ReactionSupportMovementId3>
       <ReactionSupportMovementId4>429</ReactionSupportMovementId4>
       <ReactionSupportMovementId5>508</ReactionSupportMovementId5>
-      <ReactionSupportMovementId6>0</ReactionSupportMovementId6>
+      <ReactionSupportMovementId6>488</ReactionSupportMovementId6> <!-- 2.39.1: Swift Feet (on Movement +3) -->
       <ReactionSupportMovementId7>0</ReactionSupportMovementId7>
       <ReactionSupportMovementId8>0</ReactionSupportMovementId8>
     </JobCommand>

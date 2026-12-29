@@ -356,3 +356,16 @@ Each entry: the question, what I chose, why. Everything here can be changed with
 - Encore Step heals allies within 2 by 5% of max HP after the Performer moves (HP set directly, no number shown).
 - Innate Defense Boost (the project assistant's pick); Dancer gets Books too. Mincing Minuet unchanged.
 - Kept the vanilla name "Heathen Frolic" (the sheet says Frolick).
+
+## 2.39.1 (2026-12-29, Regabond watching the test)
+- Performer innate: Defense Boost dropped (jobs 91/92 InnateAbilityId1 0). New innate in code: any instant action
+  (no charge time: Attack, Items, Throw, Arithmeticks, songs, instant secondary abilities) keeps the dance going.
+  Charged actions (spells with charge time, Jump, Aim) still end it. Only when the unit's current job is Performer
+  (91/92); other jobs with Performance as a secondary sing OR dance. Job text says so.
+- Swift Feet on 488 (was Movement +3): Regabond's pick of the freed slots. Its built-in +3 Move is held back by a hook on
+  Unit_ApplyMoveJumpBonuses (bit 0x20 of +0x9C hidden while the bonus is added). Fly stays (11 flying monsters and
+  Death Seraph have it innate). FOR REVIEW: the WotL Dark Knight's skillset (224, built into the exe) offers 488 to
+  women and 491 (Jump +3) to men, so Dark Knight women now see Swift Feet. Regabond wants a Dark Knight movement
+  ability of its own (options K1-K4 to propose); until then that's how it stands.
+- Encore Step needed the stop-tile flag bit 2 (MoveHooks) to fire at all; now confirmed in game.
+- Item 106 (rare Javelin, strongest polearm) is NOT to be reused; Oil Bomb waits for a free id (WotL range check).

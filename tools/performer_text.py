@@ -20,6 +20,7 @@ TEXT = {
     98: ('Distracting Dance', 'A mesmerizing dance. On each turn spent performing, inflicts Blind, Confuse, Silence, Toad or Poison on foes within 6 tiles.'),
     99: (None, 'The ultimate dance. On each turn spent performing, inflicts Doom on foes within 6 tiles.'),
     508: ('Encore Step', 'After moving, restores 5% of max HP to allies within 2 tiles.'),
+    488: ('Swift Feet', 'Allies that start their turn within 2 tiles gain +1 Move for that turn.'),  # 2.39.1, was Movement +3
 }
 
 

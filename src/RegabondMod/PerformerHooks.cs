@@ -35,13 +35,17 @@ internal sealed unsafe class PerformerHooks
     // Movement ids (equipped id at unit +0x18). Encore Step uses 508 (vanilla A508, unused): the movement lists only take
     // 486..509, so 510 never showed. Swift Feet has no free movement slot yet (481 is a support id that Rampart, by yuz,
     // also uses), so it is off the Performer's list until Regabond picks a slot; its code waits on id 0, which never matches.
-    public const ushort EncoreStep = 508, SwiftFeet = 0;
+    public const ushort EncoreStep = 508, SwiftFeet = 488; // 2.39.1: Swift Feet takes Movement +3 (its +3 Move is held back, OnMoveBonus)
     private const int Step = 3, UHp = 0x30, UMaxHp = 0x32, UMaxMp = 0x36, UMove = 0x42, UStatus = 0x61, UX = 0x4F, UY = 0x50,
                       UCharged = 0x1A2, UTeam = 0x1EE, UMoveAbility = 0x18;
 
     [Function(CallingConventions.Microsoft)] public delegate void VoidFn();
     [Function(CallingConventions.Microsoft)] public delegate void ChargeFn(byte* unit, int state);
     [Function(CallingConventions.Microsoft)] public delegate int TurnStartFn(int ct, nint unit);
+    [Function(CallingConventions.Microsoft)] public delegate void MoveBonusFn(byte* unit, int keepHpMp);
+    // Unit_ApplyMoveJumpBonuses (0x277C58, skeewirt): adds Move/Jump from the bits of +0x9C (0x20 = Movement +3).
+    private const string MoveBonusSig = "4C 8B D9 85 D2 75 10 0F B7 41 32 66 89 41 30 0F B7 41 36 66 89 41 34 44 8A 91 9C 00 00 00";
+    private static IHook<MoveBonusFn>? _moveBonus; private static MoveBonusFn? _moveBonusFn;
 
     private static IHook<VoidFn>? _f28, _f29, _crit; private static VoidFn? _f28Fn, _f29Fn, _critFn, _f56, _drainMp;
     private static IHook<ChargeFn>? _charge; private static ChargeFn? _chargeFn;
@@ -58,6 +62,7 @@ internal sealed unsafe class PerformerHooks
         _target = (byte**)(f28 + 13 + *(int*)(f28 + 9));      // 0x186AF68
         _result = (byte**)(f28 + 22 + *(int*)(f28 + 18));     // 0x186AF70
         _attacker = _target + 2;                                // 0x186AF78
+        _actionTable = (byte*)(b + 0x78B2E0);
         _ability = (ushort*)(b + 0x7B0778); _a = (ushort*)(b + 0x7B0770);
         // the status step and the MP drain: the tail jump of formula 28 (ability 91) and formula 47's last call
         nint f56 = f28 + 0x9E + *(int*)(f28 + 0x9A), f47 = exe.Find("48 83 EC 28 E8 ?? ?? ?? ?? 85 C0 75 34 48 8B 05 ?? ?? ?? ?? 0F B6 48 3E");
@@ -69,6 +74,9 @@ internal sealed unsafe class PerformerHooks
         keep.Add(_f28); keep.Add(_f29);
         if (crit != 0) { _crit = hooks.CreateHook<VoidFn>(_critFn = OnCrit, (long)crit).Activate(); keep.Add(_crit); }
         if (ch != 0) { _charge = hooks.CreateHook<ChargeFn>(_chargeFn = OnCharge, (long)ch).Activate(); keep.Add(_charge); }
+        nint mb = exe.Find(MoveBonusSig);
+        if (mb != 0) { _moveBonus = hooks.CreateHook<MoveBonusFn>(_moveBonusFn = OnMoveBonus, (long)mb).Activate(); keep.Add(_moveBonus); }
+        else log("Performer: Move/Jump bonus step not found - Swift Feet (488) still gives Movement +3's +3 Move.", true);
         if (ts != 0) { _turn = hooks.CreateHook<TurnStartFn>(_turnFn = OnTurnStart, (long)ts).Activate(); keep.Add(_turn); }
         log($"Performer: songs/dances reworked (0x{f28 - b:X}, 0x{f29 - b:X}); Finale {(crit != 0 ? "on" : "off")}, " +
             $"song-during-dance {(ch != 0 ? "on (untested)" : "off")}, Swift Feet {(ts != 0 ? "on" : "off")}.", false);
@@ -173,12 +181,24 @@ internal sealed unsafe class PerformerHooks
 
     private static readonly ushort[] DanceOf = new ushort[32]; // battle slot -> the dance it is performing
     private static readonly ushort[] PendingDance = new ushort[32];
-    private static readonly bool[] SongDone = new bool[32]; // battle slot -> dance to put back after a song
+    private static readonly bool[] SongDone = new bool[32];
+    private static readonly long[] PendingAt = new long[32];
+    private static byte* _actionTable; // the game's working action records (0x78B2E0, 20 bytes each, charge time +12)
+
+    /// <summary>2.39.1 (Regabond): instant = no charge time. Action records cover ids 0..367; Jump (0x18A..0x195) and
+    /// Charge (0x196..0x19D) wait; Items, Throw and Arithmeticks (0x170..0x189, 0x19E..0x1A5) are instant.</summary>
+    private static bool Instant(int id)
+    {
+        if (id < 0) return false;
+        if (id < 368) return _actionTable != null && _actionTable[id * 20 + 12] == 0;
+        if (id >= 0x18A && id <= 0x19D) return false;
+        return id <= 0x1A5;
+    } // battle slot -> dance to put back after a song
 
     private static void RestoreDance(byte* u, int slot)
     {
         *(ushort*)(u + UCharged) = PendingDance[slot];
-        Log($"song done: unit {slot} back to its dance ({PendingDance[slot]})");
+        Log($"action done: unit {slot} back to its dance ({PendingDance[slot]})");
         PendingDance[slot] = 0; SongDone[slot] = false;
     }
 
@@ -195,15 +215,19 @@ internal sealed unsafe class PerformerHooks
                 {
                     // The song's own setup calls this with state 255 right after the clear: put the dance back only
                     // once the song has landed (the next call is the dance tick, which reads +0x1A2 after this).
-                    if (PendingDance[slot] != 0 && SongDone[slot]) { RestoreDance(u, slot); charged = *(ushort*)(u + UCharged); }
+                    // An action's own setup can call this again within a few ms; a later call (the dance tick) is safe.
+                    if (PendingDance[slot] != 0 && (SongDone[slot] || Environment.TickCount64 - PendingAt[slot] > 300))
+                    { RestoreDance(u, slot); charged = *(ushort*)(u + UCharged); }
                     if (charged >= 93 && charged <= 99) DanceOf[slot] = charged;
                     // Seen live (2.39.0): by the time a song asks for the clear, the song has already replaced the
                     // charged ability (+0x1A2). Putting the dance back here made the game run the dance instead of the
                     // song, so skip the clear now and put the dance back once the song lands (OnSong).
-                    if ((byte)state == 0 && now >= 86 && now <= 92 && DanceOf[slot] != 0 && (u[3] == 91 || u[3] == 92)) // Regabond 2026-12-29: only a Performer by job; others sing OR dance
+                    // Regabond 2026-12-29: the Performer's innate - any instant action keeps the dance going; only a
+                    // Performer by job (91/92), other jobs sing OR dance; charged actions still end it.
+                    if ((byte)state == 0 && Instant(now) && DanceOf[slot] != 0 && (u[3] == 91 || u[3] == 92))
                     {
-                        PendingDance[slot] = DanceOf[slot];
-                        Log($"a song while dancing: the dance ({DanceOf[slot]}) goes on");
+                        PendingDance[slot] = DanceOf[slot]; PendingAt[slot] = Environment.TickCount64;
+                        Log($"instant action {now} while dancing: the dance ({DanceOf[slot]}) goes on");
                         return;
                     }
                     if ((byte)state == 0) DanceOf[slot] = 0;
@@ -212,6 +236,16 @@ internal sealed unsafe class PerformerHooks
         }
         catch { }
         _charge!.OriginalFunction(u, state);
+    }
+
+    /// <summary>Swift Feet sits on 488 (Movement +3): hold back the +0x9C bit 0x20 while the game adds the Move bonus.</summary>
+    private static void OnMoveBonus(byte* u, int keep)
+    {
+        bool hide = false;
+        try { hide = u != null && *(ushort*)(u + UMoveAbility) == SwiftFeet && (u[0x9C] & 0x20) != 0; } catch { }
+        if (hide) u[0x9C] &= 0xDF;
+        _moveBonus!.OriginalFunction(u, keep);
+        if (hide) u[0x9C] |= 0x20;
     }
 
     private static int OnTurnStart(int ct, nint unit)
@@ -228,7 +262,7 @@ internal sealed unsafe class PerformerHooks
             }
             byte* u = (byte*)unit; int s = Slot(u);
             if (s < 0 || !Present(u)) return res;
-            for (int k = 0; k < SongDone.Length; k++) if (SongDone[k] && PendingDance[k] != 0) RestoreDance(Unit(k), k);
+            for (int k = 0; k < 21; k++) if (PendingDance[k] != 0) RestoreDance(Unit(k), k); // the action is over by now
             { ushort c = *(ushort*)(u + UCharged); if ((u[UStatus] & 0x01) != 0 && c >= 93 && c <= 99) DanceOf[s] = c; } // also after a reload
             for (int k = 0; k < 21; k++)
             {

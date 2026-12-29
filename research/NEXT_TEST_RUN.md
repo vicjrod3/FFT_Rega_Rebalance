@@ -87,3 +87,11 @@ Repair test rows are off; restore by moving Tests/_off-20261227/repairtest.txt b
 - Finale on an ally, then that ally attacks: always a critical. Witch Hunt drains MP to the Performer.
 - Slow Dance, Distracting Dance, Last Waltz statuses; Battle Chant / Heathen Frolic / Magick Melody Brave/Faith numbers.
 - Swift Feet: an ally starting its turn within 2 has +1 Move. Encore Step: allies within 2 heal after the move.
+
+## 2.39.1 checks
+- Performer dancing: Attack, an Item, a song -> each resolves and the dance keeps ticking (log "instant action N while
+  dancing" then "action done"). A charged spell (secondary Black Magicks) ends the dance.
+- A non-Performer with Performance as a secondary: a song ends its dance.
+- Swift Feet (488) equipped: the Performer's own Move is NOT +3; an ally starting its turn within 2 gets Move +1.
+- Performer job text shows the new innate; no Defense Boost.
+- Last Waltz, Magick Melody, Nameless Song (untested in 2.39).
