@@ -162,7 +162,9 @@ internal static unsafe class Weather
         // 2.31.1 probe: the 2.31.0 run rolled Snow but never logged "map loaded with" (rain showed, no Fire cut);
         // log what reaches this step while a roll is pending, to see which check fails.
         if (_pending != null && !_off && _cmdLogged < 12) { _cmdLogged++; try { BattleLog.Write($"weather probe: cmd 0x{code:X} mode {*_mode} pending {_pending}"); } catch { } }
-        if (code != 0x8B || _off) { _cmd!.OriginalFunction(code); return; }
+        // 2.32.1: the command code is a byte; the upper bits of the register are leftovers (2.32.0 probe: 0xC332008B),
+        // so the old full-int compare never matched and Snow was never applied.
+        if ((code & 0xFF) != 0x8B || _off) { _cmd!.OriginalFunction(code); return; }
         try
         {
             if (_pending != null && *_mode == 1)

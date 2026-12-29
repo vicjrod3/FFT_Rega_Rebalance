@@ -25,7 +25,7 @@ internal sealed unsafe class BraveStacks
     private const int Step = 3, Drift = 2, MaxAway = 12, MaxLocks = 4, Near = 3;
     private const int UKeptBrave = 0x2A, UBrave = 0x2B, UKeptFaith = 0x2C, UFaith = 0x2D, UHp = 0x30, UX = 0x4F, UY = 0x50,
                       UFacing = 0x51, UStatus = 0x61, UResult = 0x1BE, UTeam = 0x1EE;
-    private const int ActionWordRva = 0x186AFF0, ActorSlotRva = 0x186AFF4, TurnSlotRva = 0x7B0708;
+    private const int ActionWordRva = 0x186AFF0, ActorSlotRva = 0x186AFF4, TurnSlotRva = 0x7B0708, FormulaAbilityRva = 0x7B0778;
 
     // buffs a Dispel-like removal takes away (status bytes +0..+4 of a 5-byte set): Float, Reraise / Regen, Protect,
     // Shell, Haste / Faith, Reflect
@@ -49,8 +49,8 @@ internal sealed unsafe class BraveStacks
     private static IHook<IntFn>? _after; private static IntFn? _afterFn;
     private static IHook<TurnStartFn>? _turn; private static TurnStartFn? _turnFn;
     private static RecFn? _rec;
-    private static short* _actionWord; private static int* _actorSlot, _turnSlot;
-    private static bool _off;
+    private static short* _actionWord; private static ushort* _formulaAbility; private static int* _actorSlot, _turnSlot;
+    private static bool _off; private static int _diag;
 
     // per battle slot
     private static readonly int[] Locks = new int[21];
@@ -65,6 +65,7 @@ internal sealed unsafe class BraveStacks
         if (a == 0 || e == 0 || f == 0 || i == 0 || g == 0 || t == 0 || ReactionHooks.Units == null || ReactionHooks.AutoPtr == null)
         { log($"Brave/Faith stacks TEST: game code not found ({a != 0}{e != 0}{f != 0}{i != 0}{g != 0}{t != 0}) - off.", true); return; }
         _actionWord = (short*)(baseAddress + ActionWordRva);
+        _formulaAbility = (ushort*)(baseAddress + FormulaAbilityRva);
         _actorSlot = (int*)(baseAddress + ActorSlotRva);
         _turnSlot = (int*)(baseAddress + TurnSlotRva);
         _rec = hooks.CreateWrapper<RecFn>((long)g, out _);
@@ -132,7 +133,9 @@ internal sealed unsafe class BraveStacks
                 a = Unit(actor);
                 if (actor == *_turnSlot) Acted[actor] = true;
                 byte* r = u + UResult;
-                int ab = *_actionWord & 0xFFFF;
+                // 2.32.2: the action word (0x186AFF0) reads 0 when a charged spell goes off (2.32.1 test: Flare looked like an
+                // Attack); the formula block's ability word (g_FormulaBlock +8) is the one the action was worked out with.
+                int ab = *_formulaAbility & 0xFFFF;
                 byte* rec = ab <= 0x16F ? (byte*)_rec!((uint)ab) : null;
                 bool spell = rec != null && (rec[5] & 0x20) != 0;            // refused under Silence: a chanted spell
                 bool weapon = ab == 0 || (rec != null && (rec[3] & 0x20) != 0); // Attack, or reach is the weapon's
@@ -140,6 +143,7 @@ internal sealed unsafe class BraveStacks
                 int dmg = *(short*)(r + 6), heal = *(short*)(r + 8);
                 hpBefore = *(ushort*)(u + UHp);
                 ushort flags = *(ushort*)(r + 0x12);
+                if (_diag < 60) { _diag++; BattleLog.Write($"brave stacks diag: apply on unit {slot} by unit {actor} (turn {*_turnSlot}) ability {ab} (word {*_actionWord}) rec5 0x{(rec != null ? rec[5] : 0):X2} rec3 0x{(rec != null ? rec[3] : 0):X2} hit {r[0]} why {r[2]} dmg {dmg} heal {heal} kind 0x{r[39]:X2}"); }
 
                 if (spell && First(actor, OCast)) Move(actor, true, Step, "cast a spell (Devotion)");
                 if (spell && !hit && !self)
@@ -215,6 +219,7 @@ internal sealed unsafe class BraveStacks
             try
             {
                 int s = *_turnSlot;
+                if (s >= 0 && s <= 20 && !Open[s] && _diag < 60) { _diag++; BattleLog.Write($"brave stacks diag: end of turn for unit {s} with no turn start seen"); }
                 if (s >= 0 && s <= 20 && Open[s])
                 {
                     Open[s] = false;
@@ -231,7 +236,7 @@ internal sealed unsafe class BraveStacks
                             else { if (dist <= Near) allyNear = true; if (dist == 1) allyNext = true; }
                         }
                         // drift first, then this turn's end events
-                        int kb = u[UKeptBrave] + Locks[s] * Step, kf = u[UKeptFaith];
+                        int kb = Math.Min(100, u[UKeptBrave] + Locks[s] * Step), kf = u[UKeptFaith]; // 2.32.2: the target stops at 100 (was logged as 102)
                         int b = u[UBrave], f = u[UFaith];
                         int nb = b > kb ? Math.Max(kb, b - Drift) : Math.Min(kb, b + Drift);
                         int nf = f > kf ? Math.Max(kf, f - Drift) : Math.Min(kf, f + Drift);
@@ -253,7 +258,7 @@ internal sealed unsafe class BraveStacks
 
     private static nint OnInit()
     {
-        Array.Clear(Locks); Array.Clear(Once); Array.Clear(Open); Array.Clear(Acted);
+        Array.Clear(Locks); Array.Clear(Once); Array.Clear(Open); Array.Clear(Acted); _diag = 0;
         return _init!.OriginalFunction();
     }
 
