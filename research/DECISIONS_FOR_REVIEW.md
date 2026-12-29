@@ -272,3 +272,16 @@ Each entry: the question, what I chose, why. Everything here can be changed with
 - Knife Poison: all knives except the Mage Masher already proc a status at 19%; the Dagger, Mythril Knife and Main Gauche proc Poison. I left the others' statuses as they are. Should every knife switch to Poison?
 - Weather test switches (Tests\weather.txt, weatherprobe.txt) are now re-read at each encounter roll, so one session can test several kinds. Tests\weatherprobe-later.txt installs the probe's turn hook without turning the probe on.
 - The test run is blocked on access to the game window (fft_enhanced.exe). The approval request timed out while Regabond was away.
+
+## 2026-12-29 — core build step 1 (2.33.0), choices made while building
+- **SpawnData PA/MA written as 7:** the table's own note says units get "PA - 1" and "MA - 1", so 7 gives the planned 6.
+  HP has no such note: 65. The recruit-stats run logs each recruit's Lv1 raw stats, which settles it.
+- **Growth for every human job,** not only the generic ones (HP 30, PA/MA 40). Story and special jobs left on the old fast
+  growth with the new base 65 would have ended far above the generics.
+- **Story/special job HP multipliers** take the Squire's step (x158/80 = x1.975), capped at 255 (the byte limit). Jobs
+  that had 128+ all land at 253-255, so the big story bosses lose their HP differences until the separate boss/monster
+  pass. Jobs with no multiplier in our table (10, 11, 15, 18, 19, 44, 59, 60, 69, 73, 93) keep the game's own.
+- **Armor HP flat for every helmet, hat, hair adornment, armor, clothing and robe,** WotL items included. The two Akademy
+  items (258, 259) aren't in either armor table we ship, so they keep the game's values.
+- Existing saves: job multipliers apply at once (HP roughly doubles on current units); base stats only for new units.
+  Regabond plans a new game for the real play test.
