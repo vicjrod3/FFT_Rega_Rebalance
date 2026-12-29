@@ -66,10 +66,11 @@ public class Mod : IMod
         ExeImage exe;
         try { exe = new ExeImage(exeBase); }
         catch (Exception e) { log($"could not read the game's exe ({e.Message}) - battle code changes are off.", true); return; }
-        WeaponHooks.DwPenaltyOn = File.Exists(Path.Combine(modDir, "Tests", "dwpenalty.txt")); // 2.31.0 test: Dual Wield hits x0.8
+        // core step 4 (2.36.0): Dual Wield x0.8 and the gear effects are defaults; Tests\nodwpenalty.txt / nogeareffects.txt turn them off
+        WeaponHooks.DwPenaltyOn = !File.Exists(Path.Combine(modDir, "Tests", "nodwpenalty.txt"));
         BraveStacks.On = File.Exists(Path.Combine(modDir, "Tests", "bravestacks.txt")); // 2.32.0 test: temporary Brave/Faith, nothing kept
         GuildHooks.RecruitStats = File.Exists(Path.Combine(modDir, "Tests", "recruitstats.txt")); // core 3.0 step 1 check
-        GearEffects.On = File.Exists(Path.Combine(modDir, "Tests", "geareffects.txt")); // 2.31.0 test: knife/flail/armor/axe/rod effects
+        GearEffects.On = !File.Exists(Path.Combine(modDir, "Tests", "nogeareffects.txt")); // knives +1 Speed, flails -1 Speed and knockback, armor -1 Move
         WeaponHooks.ProcStackOn = File.Exists(Path.Combine(modDir, "Tests", "procstack.txt")); // 2.18.0 test: spell + status on one weapon
         DamageCore.On = !File.Exists(Path.Combine(modDir, "Tests", "oldcore.txt")); // core 3.0 step 2: on unless this test file exists
         try { DamageCore.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { DamageCore.On = false; log($"damage core failed: {e.Message}", true); }

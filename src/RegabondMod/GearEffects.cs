@@ -5,7 +5,7 @@ using IReloadedHooks = Reloaded.Hooks.ReloadedII.Interfaces.IReloadedHooks;
 namespace FFT.Regabonds.Rebalance;
 
 /// <summary>
-/// 2.31.0 test (Tests\geareffects.txt; off without it): gear family effects Regabond decided on 2026-12-28. The stat part is here;
+/// Gear family effects (2.31.0 test; default since 2.36.0, Tests\nogeareffects.txt turns them off): effects Regabond decided on 2026-12-28. The stat part is here;
 /// the hit parts are in WeaponHooks and AxeCleave and check <see cref="On"/>.
 /// <list type="bullet">
 /// <item>Knives: +1 Speed (once, also with two knives).</item>

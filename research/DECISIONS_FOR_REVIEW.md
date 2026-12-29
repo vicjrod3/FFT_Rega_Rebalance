@@ -321,3 +321,17 @@ Each entry: the question, what I chose, why. Everything here can be changed with
 - **Wizard's Rod** casts Fire / Thunder / Blizzard (tier 1) by default now, and its text says so.
 - **Axe side tiles at 50%** (allies too) are on by default; the gear-effects switch no longer gates them. Axe WP 7 comes
   with the step 4 WP pass. Axe text corrected (it still said allies are spared, untrue since 2.25.9).
+
+## 2026-12-29 — core build step 4 (2.36.0)
+- **Weapon powers = the family baseline for every item** (knife 4, ninja blade 3, sword 5, knight sword 8, katana 4,
+  axe 7, rod 2, staff 3, flail 7, gun 5, crossbow 6, bow 4, instrument/book/pole/bag/cloth 4, polearm 5, fell sword 5),
+  WotL items too. Legendary +10% rounds away at these powers, so they differ only by their effects. Throwing stars and
+  bombs untouched (Throw is a separate formula; see the Throw proposal in build_plan_core.md).
+- **Ranges:** crossbows 3, guns 7 (WotL guns keep theirs: the WotL override file only carries power). Bows unchanged.
+- **Gear effects and Dual Wield x0.8 are defaults now** (test files reversed: Tests\nogeareffects.txt,
+  Tests\nodwpenalty.txt turn them off). Knockback only on flails without their own status: Flail of Flame (Oil) and
+  Scorpion Tail (Poison) keep their status instead of losing it to the knockback.
+- **Knife Poison:** the knives keep their own statuses; the Mage Masher (MP drain, no status) gets none. Question for
+  Regabond: add Poison 19% to the Mage Masher?
+- **Text:** flails "40% knockback" (Rush ones) and "Speed -1"; knives "Speed +1"; body armor "Move -1"; gun/crossbow
+  ranges. Morning Star done with the rest.

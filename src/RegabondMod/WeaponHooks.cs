@@ -414,11 +414,13 @@ internal sealed unsafe class WeaponHooks
     private const string KnockbackSig = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 BD 01 00 00 00 40 38 2D ?? ?? ?? ?? " +
                                         "0F 85 ?? ?? ?? ?? 48 8B 35 ?? ?? ?? ??";
 
+    private static readonly HashSet<ushort> StatusFlails = new() { 68, 70 };
     private bool IsFlailAttack()
     {
         byte f = *(byte*)_formula;
         ushort id = *(ushort*)_weaponId;
-        return (f == 1 || f == 2) && id != 0 && id < 0xFF && _itemData != null && *(byte*)(_itemData(id) + 5) == TypeFlail;
+        // 2.36.0: flails with their own status (Flail of Flame: Oil, Scorpion Tail: Poison) keep it; the others knock back
+        return (f == 1 || f == 2) && id != 0 && id < 0xFF && !StatusFlails.Contains(id) && _itemData != null && *(byte*)(_itemData(id) + 5) == TypeFlail;
     }
 
     private int Damage() { byte* r = *(byte**)_result; return r == null ? -1 : *(short*)(r + 6); }
@@ -484,7 +486,7 @@ internal sealed unsafe class WeaponHooks
     }
 
     /// <summary>After the game's roll of 1..PA, maps it evenly onto lo..PA. Uses no extra random draw.</summary>
-    /// <summary>2.31.0 test (Tests\dwpenalty.txt): each hit of a Dual Wield attack (the strike count at 0x7B0762 is 2)
+    /// <summary>Default since 2.36.0 (Tests\nodwpenalty.txt turns it off): each hit of a Dual Wield attack (the strike count at 0x7B0762 is 2)
     /// does x DualWieldPercent / 100. Regabond asked whether this can be done (2026-12-28); not decided.</summary>
     public static bool DwPenaltyOn;
     public const int DualWieldPercent = 80, StrikeCountRva = 0x7B0762;

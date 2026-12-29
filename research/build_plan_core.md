@@ -70,6 +70,18 @@ The gear effects still sit behind Tests\geareffects.txt. Proposal: they stop bei
 - axe side tiles: already part of step 3 (cleave at 50%), so the gear-effects copy of it goes away.
 - **Text at the same time:** Morning Star still reads "On hit: 50% casts Rush" (and every flail lacks "-1 Speed"). That text is right for today's default, where the switch is off and Rush still casts, so it changes in the same commit that makes the knockback the default, in all four item.en.nxd copies (Text/Regabond, FormulaText Regabond/Vanilla, base). Draft: "On hit: 40% knockback" plus a "-1 Speed" line on each flail; knives "+1 Speed"; body armor "-1 Move".
 
+## Status (2026-12-29)
+- Step 1: built, 2.33.0. Step 2: built, 2.34.0 (DamageCore.cs). Step 3: built, 2.35.0. Step 4: built, 2.36.0
+  (WPs, ranges, gear effects and Dual Wield x0.8 on by default, text). All untested in game: one launch covers them.
+
+## Proposal: Speed-free Ninja Throw and Aimed Shot (not built; Regabond decides)
+- **Throw (formula 99, Speed x WP of the thrown item):** PA x WP through the core (x0.65 x spread), like the thrown
+  weapon's own family. Shuriken/bomb WPs would then sit with knives (4); thrown weapons keep their family WP. Ninjas'
+  high Speed still buys more turns, as for knives.
+- **Aimed Shot (formula 63, Leg Shot / Arm Shot, hit (Speed + X)%):** hit (PA + X)% with X raised to keep today's
+  chance at an average Archer (about +4), or level-based like the bows' new stat ((5 + 0.15 x level) + X).
+- Both are formula changes in the DLL (one handler each), with text updates. No change until Regabond picks.
+
 ## Estimate
 
 - **Launches:** 3–4. Steps 1–2 can share a session, run by me while Regabond is away. The step 4 play check is Regabond's.

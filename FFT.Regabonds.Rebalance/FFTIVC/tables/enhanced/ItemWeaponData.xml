@@ -28,13 +28,13 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
   <Entries>
     <ItemWeapon>
       <Id>1</Id> <!-- Dagger -->
-      <Power>3</Power>
+      <Power>4</Power>
       <Evasion>15</Evasion>
       <OptionsAbilityId>22</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>2</Id> <!-- Mythril Knife -->
-      <Power>3</Power>
+      <Power>4</Power>
       <Evasion>15</Evasion>
       <OptionsAbilityId>22</OptionsAbilityId>
     </ItemWeapon>
@@ -48,88 +48,89 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <Formula>47</Formula>
       <Evasion>15</Evasion>
       <OptionsAbilityId>0</OptionsAbilityId>
+      <Power>4</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>5</Id> <!-- Platinum Dagger -->
-      <Power>6</Power>
+      <Power>4</Power>
       <Evasion>15</Evasion>
       <OptionsAbilityId>101</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>6</Id> <!-- Main Gauche -->
-      <Power>6</Power>
+      <Power>4</Power>
       <OptionsAbilityId>22</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>7</Id> <!-- Orichalcum Dirk -->
-      <Power>6</Power>
+      <Power>4</Power>
       <Evasion>15</Evasion>
       <OptionsAbilityId>14</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>8</Id> <!-- Assassin's Dagger -->
-      <Power>6</Power>
+      <Power>4</Power>
       <Evasion>15</Evasion>
     </ItemWeapon>
     <ItemWeapon>
       <Id>9</Id> <!-- Air Knife -->
-      <Power>6</Power>
+      <Power>4</Power>
       <Evasion>15</Evasion>
       <OptionsAbilityId>18</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>10</Id> <!-- Zwill Straightblade -->
-      <Power>7</Power>
+      <Power>4</Power>
       <Evasion>15</Evasion>
     </ItemWeapon>
     <ItemWeapon>
       <Id>11</Id> <!-- Ninja Blade -->
-      <Power>6</Power>
+      <Power>3</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>12</Id> <!-- Kunai -->
-      <Power>6</Power>
+      <Power>3</Power>
       <Evasion>10</Evasion>
       <OptionsAbilityId>14</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>13</Id> <!-- Kodachi -->
-      <Power>7</Power>
+      <Power>3</Power>
       <Evasion>20</Evasion>
     </ItemWeapon>
     <ItemWeapon>
       <Id>14</Id> <!-- Ninja Longblade -->
-      <Power>8</Power>
+      <Power>3</Power>
       <Evasion>10</Evasion>
       <Elements>Dark</Elements>
       <OptionsAbilityId>9</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>15</Id> <!-- Spellbinder -->
-      <Power>8</Power>
+      <Power>3</Power>
       <OptionsAbilityId>10</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>16</Id> <!-- Sasuke's Blade -->
-      <Power>9</Power>
+      <Power>3</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>17</Id> <!-- Iga Blade -->
-      <Power>10</Power>
+      <Power>3</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>18</Id> <!-- Koga Blade -->
-      <Power>10</Power>
+      <Power>3</Power>
       <OptionsAbilityId>51</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>19</Id> <!-- Broadsword -->
-      <Power>3</Power>
+      <Power>5</Power>
       <Evasion>15</Evasion>
     </ItemWeapon>
     <ItemWeapon>
       <Id>20</Id> <!-- Longsword -->
-      <Power>4</Power>
+      <Power>5</Power>
       <Evasion>15</Evasion>
     </ItemWeapon>
     <ItemWeapon>
@@ -139,91 +140,91 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>22</Id> <!-- Mythril Sword -->
-      <Power>4</Power>
+      <Power>5</Power>
       <Evasion>15</Evasion>
     </ItemWeapon>
     <ItemWeapon>
       <Id>23</Id> <!-- Blood Sword -->
-      <Power>7</Power>
+      <Power>5</Power>
       <Evasion>15</Evasion>
     </ItemWeapon>
     <ItemWeapon>
       <Id>24</Id> <!-- Coral Sword -->
       <Formula>1</Formula>
-      <Power>8</Power>
+      <Power>5</Power>
       <Evasion>15</Evasion>
       <OptionsAbilityId>0</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>25</Id> <!-- Ancient Sword -->
-      <Power>7</Power>
+      <Power>5</Power>
       <Evasion>15</Evasion>
     </ItemWeapon>
     <ItemWeapon>
       <Id>26</Id> <!-- Sleep Blade -->
-      <Power>7</Power>
+      <Power>5</Power>
       <Evasion>15</Evasion>
     </ItemWeapon>
     <ItemWeapon>
       <Id>27</Id> <!-- Platinum Sword -->
-      <Power>9</Power>
+      <Power>5</Power>
       <Evasion>15</Evasion>
     </ItemWeapon>
     <ItemWeapon>
       <Id>28</Id> <!-- Diamond Sword -->
-      <Power>9</Power>
+      <Power>5</Power>
       <Evasion>15</Evasion>
     </ItemWeapon>
     <ItemWeapon>
       <Id>29</Id> <!-- Icebrand -->
-      <Power>9</Power>
+      <Power>5</Power>
       <Evasion>15</Evasion>
       <OptionsAbilityId>0</OptionsAbilityId>
       <Formula>1</Formula>
     </ItemWeapon>
     <ItemWeapon>
       <Id>30</Id> <!-- Runeblade -->
-      <Power>9</Power>
+      <Power>5</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>31</Id> <!-- Nagnarok -->
-      <Power>7</Power>
+      <Power>5</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>32</Id> <!-- Materia Blade -->
-      <Power>8</Power>
+      <Power>5</Power>
       <Evasion>30</Evasion>
     </ItemWeapon>
     <ItemWeapon>
       <Id>33</Id> <!-- Defender -->
-      <Power>11</Power>
+      <Power>8</Power>
       <Evasion>45</Evasion>
     </ItemWeapon>
     <ItemWeapon>
       <Id>34</Id> <!-- Save the Queen -->
-      <Power>12</Power>
+      <Power>8</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>35</Id> <!-- Excalibur -->
-      <Power>14</Power>
+      <Power>8</Power>
       <Elements>Holy</Elements>
     </ItemWeapon>
     <ItemWeapon>
       <Id>36</Id> <!-- Ragnarok -->
-      <Power>16</Power>
+      <Power>8</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>37</Id> <!-- Chaos Blade -->
-      <Power>20</Power>
+      <Power>8</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>38</Id> <!-- Ashura -->
-      <Power>10</Power>
+      <Power>4</Power>
       <Evasion>5</Evasion>
     </ItemWeapon>
     <ItemWeapon>
       <Id>39</Id> <!-- Kotetsu -->
-      <Power>10</Power>
+      <Power>4</Power>
       <Evasion>5</Evasion>
       <Elements>Dark</Elements>
       <OptionsAbilityId>9</OptionsAbilityId>
@@ -231,47 +232,47 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <ItemWeapon>
       <Id>40</Id> <!-- Bizen Osafune -->
       <Formula>2</Formula>
-      <Power>10</Power>
+      <Power>4</Power>
       <Evasion>5</Evasion>
       <OptionsAbilityId>47</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>41</Id> <!-- Murasame -->
       <Formula>6</Formula>
-      <Power>11</Power>
+      <Power>4</Power>
       <Evasion>5</Evasion>
     </ItemWeapon>
     <ItemWeapon>
       <Id>42</Id> <!-- Ame-no-Murakumo -->
-      <Power>11</Power>
+      <Power>4</Power>
       <Evasion>5</Evasion>
       <OptionsAbilityId>18</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>43</Id> <!-- Kiyomori -->
-      <Power>12</Power>
+      <Power>4</Power>
       <Evasion>5</Evasion>
     </ItemWeapon>
     <ItemWeapon>
       <Id>44</Id> <!-- Muramasa -->
-      <Power>14</Power>
+      <Power>4</Power>
       <Evasion>5</Evasion>
       <OptionsAbilityId>23</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>45</Id> <!-- Kiku-ichimonji -->
-      <Power>14</Power>
+      <Power>4</Power>
       <Evasion>5</Evasion>
     </ItemWeapon>
     <ItemWeapon>
       <Id>46</Id> <!-- Masamune -->
-      <Power>18</Power>
+      <Power>4</Power>
       <Evasion>5</Evasion>
     </ItemWeapon>
     <ItemWeapon>
       <Id>47</Id> <!-- Chirijiraden -->
       <Formula>2</Formula>
-      <Power>22</Power>
+      <Power>4</Power>
       <Evasion>5</Evasion>
       <Elements>Fire</Elements>
       <OptionsAbilityId>17</OptionsAbilityId>
@@ -279,7 +280,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <ItemWeapon>
       <Id>48</Id> <!-- Battle Axe -->
       <Formula>1</Formula>
-      <Power>3</Power>
+      <Power>7</Power>
       <OptionsAbilityId>0</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
@@ -291,7 +292,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <ItemWeapon>
       <Id>50</Id> <!-- Slasher -->
       <Formula>1</Formula>
-      <Power>8</Power>
+      <Power>7</Power>
       <OptionsAbilityId>0</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
@@ -322,6 +323,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <Formula>2</Formula>
       <Evasion>5</Evasion>
       <OptionsAbilityId>28</OptionsAbilityId>
+      <Power>2</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>56</Id> <!-- Wizard's Rod -->
@@ -332,31 +334,32 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>57</Id> <!-- Dragon Rod -->
-      <Power>4</Power>
+      <Power>2</Power>
       <Evasion>5</Evasion>
     </ItemWeapon>
     <ItemWeapon>
       <Id>58</Id> <!-- Rod of Faith -->
-      <Power>4</Power>
+      <Power>2</Power>
       <Evasion>5</Evasion>
     </ItemWeapon>
     <ItemWeapon>
       <Id>59</Id> <!-- Oak Staff -->
-      <Power>2</Power>
+      <Power>3</Power>
       <Evasion>20</Evasion>
     </ItemWeapon>
     <ItemWeapon>
       <Id>60</Id> <!-- White Staff -->
-      <Power>2</Power>
+      <Power>3</Power>
       <Evasion>20</Evasion>
     </ItemWeapon>
     <ItemWeapon>
       <Id>61</Id> <!-- Healing Staff -->
       <Evasion>20</Evasion>
+      <Power>3</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>62</Id> <!-- Serpent Staff -->
-      <Power>4</Power>
+      <Power>3</Power>
       <Evasion>20</Evasion>
       <OptionsAbilityId>22</OptionsAbilityId>
     </ItemWeapon>
@@ -370,7 +373,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <ItemWeapon>
       <Id>64</Id> <!-- Golden Staff -->
       <Formula>2</Formula>
-      <Power>4</Power>
+      <Power>3</Power>
       <Evasion>20</Evasion>
       <Elements>Holy</Elements>
       <OptionsAbilityId>15</OptionsAbilityId>
@@ -378,105 +381,111 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <ItemWeapon>
       <Id>65</Id> <!-- Zeus Mace -->
       <Formula>2</Formula>
-      <Power>4</Power>
+      <Power>3</Power>
       <Elements>Lightning</Elements>
       <OptionsAbilityId>21</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>66</Id> <!-- Staff of the Magi -->
-      <Power>4</Power>
+      <Power>3</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>67</Id> <!-- Iron Flail -->
       <Formula>2</Formula>
-      <Power>9</Power>
+      <Power>7</Power>
       <OptionsAbilityId>147</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>68</Id> <!-- Flail of Flame -->
-      <Power>9</Power>
+      <Power>7</Power>
       <OptionsAbilityId>101</OptionsAbilityId>
       <Formula>1</Formula>
     </ItemWeapon>
     <ItemWeapon>
       <Id>69</Id> <!-- Morning Star -->
       <Formula>2</Formula>
-      <Power>10</Power>
+      <Power>7</Power>
       <OptionsAbilityId>147</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>70</Id> <!-- Scorpion Tail -->
       <Formula>1</Formula>
-      <Power>10</Power>
+      <Power>7</Power>
       <OptionsAbilityId>22</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>71</Id> <!-- Romandan Pistol -->
-      <Range>6</Range>
+      <Range>7</Range>
       <Power>5</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>72</Id> <!-- Mythril Gun -->
-      <Range>6</Range>
+      <Range>7</Range>
       <Power>5</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>73</Id> <!-- Stoneshooter -->
-      <Range>6</Range>
-      <Power>6</Power>
+      <Range>7</Range>
+      <Power>5</Power>
       <Elements>Earth</Elements>
       <OptionsAbilityId>17</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>74</Id> <!-- Glacial Gun -->
-      <Range>6</Range>
-      <Power>6</Power>
+      <Range>7</Range>
+      <Power>5</Power>
       <Formula>2</Formula>
       <OptionsAbilityId>25</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>75</Id> <!-- Blaze Gun -->
-      <Range>6</Range>
-      <Power>6</Power>
+      <Range>7</Range>
+      <Power>5</Power>
       <Formula>2</Formula>
       <OptionsAbilityId>17</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>76</Id> <!-- Blaster -->
-      <Range>6</Range>
-      <Power>6</Power>
+      <Range>7</Range>
+      <Power>5</Power>
       <Formula>2</Formula>
       <OptionsAbilityId>21</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>77</Id> <!-- Bowgun -->
-      <Power>3</Power>
+      <Power>6</Power>
+      <Range>3</Range>
     </ItemWeapon>
     <ItemWeapon>
       <Id>78</Id> <!-- Knightslayer -->
-      <Power>5</Power>
+      <Power>6</Power>
+      <Range>3</Range>
     </ItemWeapon>
     <ItemWeapon>
       <Id>79</Id> <!-- Crossbow -->
       <Power>6</Power>
       <OptionsAbilityId>101</OptionsAbilityId>
+      <Range>3</Range>
     </ItemWeapon>
     <ItemWeapon>
       <Id>80</Id> <!-- Poison Crossbow -->
       <Power>6</Power>
+      <Range>3</Range>
     </ItemWeapon>
     <ItemWeapon>
       <Id>81</Id> <!-- Hunting Crossbow -->
-      <Power>7</Power>
+      <Power>6</Power>
       <OptionsAbilityId>18</OptionsAbilityId>
+      <Range>3</Range>
     </ItemWeapon>
     <ItemWeapon>
       <Id>82</Id> <!-- Gastrophetes -->
-      <Power>8</Power>
+      <Power>6</Power>
+      <Range>3</Range>
     </ItemWeapon>
     <ItemWeapon>
       <Id>83</Id> <!-- Longbow -->
-      <Power>3</Power>
+      <Power>4</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>84</Id> <!-- Silver Bow -->
@@ -485,187 +494,187 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <ItemWeapon>
       <Id>85</Id> <!-- Ice Bow -->
       <Formula>1</Formula>
-      <Power>6</Power>
+      <Power>4</Power>
       <OptionsAbilityId>0</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>86</Id> <!-- Lightning Bow -->
       <OptionsAbilityId>0</OptionsAbilityId>
-      <Power>6</Power>
+      <Power>4</Power>
       <Formula>1</Formula>
     </ItemWeapon>
     <ItemWeapon>
       <Id>87</Id> <!-- Windslash Bow -->
-      <Power>7</Power>
+      <Power>4</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>88</Id> <!-- Mythril Bow -->
-      <Power>6</Power>
+      <Power>4</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>89</Id> <!-- Artemis Bow -->
-      <Power>8</Power>
+      <Power>4</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>90</Id> <!-- Yoichi Bow -->
       <Range>6</Range>
-      <Power>8</Power>
+      <Power>4</Power>
       <OptionsAbilityId>14</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>91</Id> <!-- Perseus Bow -->
       <Range>6</Range>
-      <Power>11</Power>
+      <Power>4</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>92</Id> <!-- Lamia's Harp -->
-      <Power>7</Power>
+      <Power>4</Power>
       <Elements>Wind</Elements>
     </ItemWeapon>
     <ItemWeapon>
       <Id>93</Id> <!-- Bloodstring Harp -->
-      <Power>8</Power>
+      <Power>4</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>94</Id> <!-- Faerie Harp -->
       <Formula>7</Formula>
-      <Power>7</Power>
+      <Power>4</Power>
       <OptionsAbilityId>0</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>95</Id> <!-- Battle Folio -->
       <Formula>2</Formula>
-      <Power>6</Power>
+      <Power>4</Power>
       <OptionsAbilityId>54</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>96</Id> <!-- Bestiary -->
       <Formula>2</Formula>
-      <Power>6</Power>
+      <Power>4</Power>
       <OptionsAbilityId>53</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>97</Id> <!-- Papyrus Codex -->
       <Formula>2</Formula>
-      <Power>6</Power>
+      <Power>4</Power>
       <OptionsAbilityId>59</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>98</Id> <!-- Omnilex -->
       <Formula>2</Formula>
-      <Power>8</Power>
+      <Power>4</Power>
       <OptionsAbilityId>56</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>99</Id> <!-- Javelin -->
-      <Power>7</Power>
+      <Power>5</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>100</Id> <!-- Spear -->
-      <Power>7</Power>
+      <Power>5</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>101</Id> <!-- Mythril Spear -->
-      <Power>7</Power>
+      <Power>5</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>102</Id> <!-- Partisan -->
-      <Power>8</Power>
+      <Power>5</Power>
       <OptionsAbilityId>14</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>103</Id> <!-- Obelisk -->
-      <Power>8</Power>
+      <Power>5</Power>
       <OptionsAbilityId>14</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>104</Id> <!-- Holy Lance -->
-      <Power>9</Power>
+      <Power>5</Power>
       <Formula>1</Formula>
       <OptionsAbilityId>0</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>105</Id> <!-- Dragon Whisker -->
-      <Power>10</Power>
+      <Power>5</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>106</Id> <!-- Javelin -->
-      <Power>10</Power>
+      <Power>5</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>107</Id> <!-- Cypress Pole -->
-      <Power>5</Power>
+      <Power>4</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>108</Id> <!-- Battle Bamboo -->
       <Formula>2</Formula>
-      <Power>5</Power>
+      <Power>4</Power>
       <OptionsAbilityId>119</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>109</Id> <!-- Musk Pole -->
-      <Power>6</Power>
+      <Power>4</Power>
       <OptionsAbilityId>101</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>110</Id> <!-- Iron Fan -->
       <Formula>2</Formula>
-      <Power>6</Power>
+      <Power>4</Power>
       <Elements>Wind</Elements>
       <OptionsAbilityId>131</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>111</Id> <!-- Gokuu's Pole -->
       <Range>3</Range>
-      <Power>7</Power>
+      <Power>4</Power>
       <OptionsAbilityId>0</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>112</Id> <!-- Ivory Pole -->
-      <Power>8</Power>
+      <Power>4</Power>
       <OptionsAbilityId>25</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>113</Id> <!-- Eight-fluted Pole -->
-      <Power>7</Power>
+      <Power>4</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>114</Id> <!-- Whale Whisker -->
-      <Power>8</Power>
+      <Power>4</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>115</Id> <!-- Catskin Bag -->
-      <Power>9</Power>
+      <Power>4</Power>
       <Elements>Earth</Elements>
     </ItemWeapon>
     <ItemWeapon>
       <Id>116</Id> <!-- Fallingstar Bag -->
-      <Power>12</Power>
+      <Power>4</Power>
       <Elements>Earth</Elements>
     </ItemWeapon>
     <ItemWeapon>
       <Id>117</Id> <!-- Proudhide Bag -->
-      <Power>9</Power>
+      <Power>4</Power>
       <Elements>Earth</Elements>
     </ItemWeapon>
     <ItemWeapon>
       <Id>118</Id> <!-- Hardscale Bag -->
-      <Power>9</Power>
+      <Power>4</Power>
       <Elements>Earth</Elements>
     </ItemWeapon>
     <ItemWeapon>
       <Id>119</Id> <!-- Damask Cloth -->
-      <Power>7</Power>
+      <Power>4</Power>
       <OptionsAbilityId>101</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>120</Id> <!-- Cashmere -->
-      <Power>7</Power>
+      <Power>4</Power>
       <OptionsAbilityId>24</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>121</Id> <!-- Wyrmweave Silk -->
-      <Power>10</Power>
+      <Power>4</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>123</Id> <!-- Fuma Shuriken -->
