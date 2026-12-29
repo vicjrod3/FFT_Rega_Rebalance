@@ -53,7 +53,7 @@ internal static unsafe class GenderLocks
     };
 
     /// <summary>One Performer job (job 91) for both genders; see the class notes. All sites are checked before any is written.</summary>
-    public static void InstallPerformer(ExeImage exe, nint baseAddress, Action<string, bool> log)
+    public static void InstallPerformer(ExeImage exe, Reloaded.Hooks.ReloadedII.Interfaces.IReloadedHooks hooks, nint baseAddress, Action<string, bool> log)
     {
         var sites = new nint[PerformerPatches.Length];
         for (int i = 0; i < PerformerPatches.Length; i++)
@@ -74,5 +74,45 @@ internal static unsafe class GenderLocks
             VirtualProtect(sites[i], (nuint)p.now.Length, old, out _);
         }
         log($"Performer job: one job (91) for both genders, Dancer (92) left out of the job lists ({sites.Length} patches).", false);
+        InstallCarryOver(exe, hooks, baseAddress, log);
+    }
+
+    // Women on saves from before 2.39.0 have Bard (index 17) at level 0 ("--", not selectable) and their Performer
+    // progress under Dancer (index 18). Each time a job list is built (menus only), every roster woman whose Bard level
+    // is 0 gets Dancer's level (at least 1) and JP. Roster record: +0x04 gender (0x40 woman), level nibbles from +0x74
+    // (even index = high nibble), current JP +0x80 + 2i, total JP +0xAE + 2i (Recruit_GenerateUnit, TIC reference).
+    private const string JobListSig = "48 8B C4 48 89 58 10 48 89 68 18 48 89 70 20 48 89 48 08 57 41 54 41 55 41 56 41 57 48 83 EC 20";
+    private const string RosterSig = "32 D2 4C 8D 0D ?? ?? ?? ?? 41 BB 36 00 00 00 88 91 23 01 00 00 4C 8B D1 44 8A C2 41 8B CB 41 80 B9 DF FE FF FF FF";
+    [Reloaded.Hooks.Definitions.X64.Function(Reloaded.Hooks.Definitions.X64.CallingConventions.Microsoft)]
+    public delegate int JobListFn(nint dst, int mode, nint info); // returns the list length
+    private static Reloaded.Hooks.Definitions.IHook<JobListFn>? _jobList; private static JobListFn? _jobListFn;
+    private static byte* _roster; private static Action<string, bool>? _log;
+
+    private static void InstallCarryOver(ExeImage exe, Reloaded.Hooks.ReloadedII.Interfaces.IReloadedHooks hooks, nint b, Action<string, bool> log)
+    {
+        nint j = exe.Find(JobListSig), r = exe.Find(RosterSig);
+        if (j == 0 || r == 0) { log("Performer job: roster not found - old saves' women keep Performer at level 0.", true); return; }
+        _roster = (byte*)(r + 9 + exe.Int32At(r + 5)) - 0x122; _log = log;
+        _jobList = hooks.CreateHook<JobListFn>(_jobListFn = OnJobList, (long)j).Activate();
+        log($"Performer job: old saves' women get their Dancer level/JP as Performer (hook at 0x{j - b:X}).", false);
+    }
+
+    private static int OnJobList(nint dst, int mode, nint info)
+    {
+        try
+        {
+            for (int i = 0; i < 0x36; i++)
+            {
+                byte* u = _roster + i * 0x258;
+                if (u[2] == 0 || (u[4] & 0x40) == 0 || (u[4] & 0x80) != 0 || (u[0x7C] & 0x0F) != 0) continue;
+                int dl = u[0x7D] >> 4;
+                u[0x7C] = (byte)((u[0x7C] & 0xF0) | Math.Max(1, dl));
+                *(ushort*)(u + 0x80 + 34) = Math.Max(*(ushort*)(u + 0x80 + 34), *(ushort*)(u + 0x80 + 36));
+                *(ushort*)(u + 0xAE + 34) = Math.Max(*(ushort*)(u + 0xAE + 34), *(ushort*)(u + 0xAE + 36));
+                if (BattleLog.On) BattleLog.Write($"performer job: roster {i} (woman) gets Performer level {Math.Max(1, dl)}");
+            }
+        }
+        catch { }
+        return _jobList!.OriginalFunction(dst, mode, info);
     }
 }

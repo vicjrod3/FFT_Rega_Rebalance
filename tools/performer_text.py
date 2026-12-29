@@ -1,9 +1,9 @@
 """Performer rework text (2.38.0): names and first paragraphs of the songs, dances and new movement abilities in every
-ability.en.nxd. Later lines (Hit:) are kept, and Finale's Hit becomes 100%. Rows 481/510 are added as copies of
-Movement +3 (488). Idempotent.
+ability.en.nxd. Later lines (Hit:) are kept, and Finale's Hit becomes 100%. Encore Step takes row 508
+(vanilla A508) with Movement +3's icon; 2.39.1 drops the rows 481/510 that 2.38.0 added. Idempotent.
 Usage: python -I -X utf8 tools/performer_text.py <FF16Tools.CLI.exe> <work dir>
 """
-import glob, os, shutil, sqlite3, subprocess, sys
+import glob, os, re, shutil, sqlite3, subprocess, sys
 
 TOOL, WORK = sys.argv[1:3]
 MOD = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'FFT.Regabonds.Rebalance')
@@ -19,8 +19,7 @@ TEXT = {
     97: (None, 'An exotic dance that clouds the mind. On each turn spent performing, lowers the Brave or the Faith (one at random) of foes within 6 tiles by 3.'),
     98: ('Distracting Dance', 'A mesmerizing dance. On each turn spent performing, inflicts Blind, Confuse, Silence, Toad or Poison on foes within 6 tiles.'),
     99: (None, 'The ultimate dance. On each turn spent performing, inflicts Doom on foes within 6 tiles.'),
-    510: ('Encore Step', 'After moving, restores 5% of max HP to allies within 2 tiles.'),
-    481: ('Swift Feet', 'Allies that start their turn within 2 tiles of this unit gain +1 Move for that turn.'),
+    508: ('Encore Step', 'After moving, restores 5% of max HP to allies within 2 tiles.'),
 }
 
 
@@ -45,16 +44,27 @@ for p in sorted(glob.glob(os.path.join(MOD, '**', 'ability.en.nxd'), recursive=T
             c.execute('update "Ability-en" set Name=?, Description=? where Key=?', (name, first, k)); n += 1
             continue
         old_name, desc = row
+        if k == 508 and old_name == 'A508': desc = ''
         rest = desc.split('\n', 1)[1] if '\n' in desc else ''
-        if k == 92: rest = rest.replace('Hit:</color> 50%', 'Hit:</color> 100%')
+        if k in (89, 91, 92, 96): rest = re.sub(r'Hit:</color> \d+%', 'Hit:</color> 100%', rest)
         new = first + ('\n' + rest if rest else '')
         nn = name or old_name
-        if k in (481, 510):
+        if k == 508:
             icon = c.execute('select IconId from "Ability-en" where Key=488').fetchone()[0]
             if c.execute('select IconId from "Ability-en" where Key=?', (k,)).fetchone()[0] != icon:
                 c.execute('update "Ability-en" set IconId=? where Key=?', (icon, k)); n += 1
         if (nn, new) != (old_name, desc):
             c.execute('update "Ability-en" set Name=?, Description=? where Key=?', (nn, new, k)); n += 1
+    # 2.39.1: rows 481 (Rampart's id, by yuz) and 510 (skipped by the movement lists) got text in 2.38.0; give them back
+    # their empty vanilla cells (other mods, Rampart for one, change row 481 and need it there).
+    for k in (481, 510):
+        if c.execute('select Name from "Ability-en" where Key=?', (k,)).fetchone() not in (None, (None,)) or \
+           c.execute('select count(*) from "Ability-en" where Key=?', (k,)).fetchone()[0] == 0:
+            src = c.execute(f'select {",".join(cols)} from "Ability-en" where Key=511').fetchone()
+            c.execute('delete from "Ability-en" where Key=?', (k,))
+            vals = list(src); vals[0] = k
+            if k == 481: vals[20] = 0  # the one cell where vanilla's 481 differs from 510/511
+            c.execute(f'insert into "Ability-en" ({",".join(cols)}) values ({",".join("?" * len(cols))})', vals); n += 1
     c.commit(); c.close()
     if n:
         out = os.path.join(WORK, 'out'); shutil.rmtree(out, ignore_errors=True)

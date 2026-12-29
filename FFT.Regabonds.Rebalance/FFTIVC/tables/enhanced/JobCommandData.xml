@@ -112,8 +112,8 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <ReactionSupportMovementId2>430</ReactionSupportMovementId2>
       <ReactionSupportMovementId3>422</ReactionSupportMovementId3>
       <ReactionSupportMovementId4>429</ReactionSupportMovementId4>
-      <ReactionSupportMovementId5>510</ReactionSupportMovementId5>
-      <ReactionSupportMovementId6>481</ReactionSupportMovementId6>
+      <ReactionSupportMovementId5>508</ReactionSupportMovementId5>
+      <ReactionSupportMovementId6>0</ReactionSupportMovementId6>
       <ReactionSupportMovementId7>0</ReactionSupportMovementId7>
       <ReactionSupportMovementId8>0</ReactionSupportMovementId8>
     </JobCommand>
@@ -141,8 +141,8 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <ReactionSupportMovementId2>430</ReactionSupportMovementId2>
       <ReactionSupportMovementId3>422</ReactionSupportMovementId3>
       <ReactionSupportMovementId4>429</ReactionSupportMovementId4>
-      <ReactionSupportMovementId5>510</ReactionSupportMovementId5>
-      <ReactionSupportMovementId6>481</ReactionSupportMovementId6>
+      <ReactionSupportMovementId5>508</ReactionSupportMovementId5>
+      <ReactionSupportMovementId6>0</ReactionSupportMovementId6>
       <ReactionSupportMovementId7>0</ReactionSupportMovementId7>
       <ReactionSupportMovementId8>0</ReactionSupportMovementId8>
     </JobCommand>

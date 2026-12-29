@@ -32,7 +32,10 @@ internal sealed unsafe class PerformerHooks
     private const string ChargeSig = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 83 EC 20 44 8A 71 61";
     private const string TurnStartSig = "48 89 5C 24 08 57 48 83 EC 20 48 8D 9A BE 01 00 00 48 8B FA 48 8B CB E8";
 
-    public const ushort EncoreStep = 510, SwiftFeet = 481; // movement ids (free slots; equipped id at unit +0x18)
+    // Movement ids (equipped id at unit +0x18). Encore Step uses 508 (vanilla A508, unused): the movement lists only take
+    // 486..509, so 510 never showed. Swift Feet has no free movement slot yet (481 is a support id that Rampart, by yuz,
+    // also uses), so it is off the Performer's list until Regabond picks a slot; its code waits on id 0, which never matches.
+    public const ushort EncoreStep = 508, SwiftFeet = 0;
     private const int Step = 3, UHp = 0x30, UMaxHp = 0x32, UMaxMp = 0x36, UMove = 0x42, UStatus = 0x61, UX = 0x4F, UY = 0x50,
                       UCharged = 0x1A2, UTeam = 0x1EE, UMoveAbility = 0x18;
 
@@ -163,6 +166,8 @@ internal sealed unsafe class PerformerHooks
         catch { }
     }
 
+    private static readonly ushort[] DanceOf = new ushort[32]; // battle slot -> the dance it is performing
+
     private static void OnCharge(byte* u, int state)
     {
         try
@@ -170,9 +175,21 @@ internal sealed unsafe class PerformerHooks
             if (!Trial && u != null && (u[UStatus] & 0x01) != 0) // Performing
             {
                 ushort charged = *(ushort*)(u + UCharged), now = *_ability;
-                Log($"charge state {state} for unit {Slot(u)}: performing {charged}, current ability {now}");
-                if (state == 0 && charged >= 93 && charged <= 99 && now >= 86 && now <= 92)
-                { Log("a song while dancing: the dance goes on"); return; }
+                int slot = Slot(u);
+                Log($"charge state {state & 0xFF} for unit {slot}: performing {charged}, current ability {now}");
+                if (slot >= 0 && slot < DanceOf.Length)
+                {
+                    if (charged >= 93 && charged <= 99) DanceOf[slot] = charged;
+                    // Seen live (2.39.0): by the time a song asks for the clear, the song has already replaced the
+                    // charged ability (+0x1A2), so remember the dance from its own ticks and put it back.
+                    if ((byte)state == 0 && now >= 86 && now <= 92 && DanceOf[slot] != 0)
+                    {
+                        *(ushort*)(u + UCharged) = DanceOf[slot];
+                        Log($"a song while dancing: the dance ({DanceOf[slot]}) goes on");
+                        return;
+                    }
+                    if ((byte)state == 0) DanceOf[slot] = 0;
+                }
             }
         }
         catch { }
@@ -196,7 +213,7 @@ internal sealed unsafe class PerformerHooks
             for (int k = 0; k < 21; k++)
             {
                 byte* p = Unit(k);
-                if (k == s || !Present(p) || !Allies(p, u) || *(ushort*)(p + UMoveAbility) != SwiftFeet || Dist(p, u) > 2) continue;
+                if (SwiftFeet == 0 || k == s || !Present(p) || !Allies(p, u) || *(ushort*)(p + UMoveAbility) != SwiftFeet || Dist(p, u) > 2) continue;
                 u[UMove]++; _swiftSlot = s; _swiftMove = u[UMove];
                 Log($"Swift Feet: unit {s} Move +1 (Performer unit {k})");
                 break;

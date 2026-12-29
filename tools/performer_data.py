@@ -13,10 +13,11 @@ TOOL, WORK = sys.argv[1:3]
 MOD = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'FFT.Regabonds.Rebalance')
 T = 'OverrideAbilityActionData'
 SONG = dict(Range=0, EffectArea=4, Flags34='[0,-1]', CT=0)
-ROWS = {86: SONG, 89: SONG, 91: SONG,
+SURE = dict(SONG, X=100)  # 2.39.1: seen live, Battle Chant's vanilla hit chance missed 4 of 5 allies
+ROWS = {86: SONG, 89: SURE, 91: SURE,
         92: dict(Range=4, EffectArea=0, Vertical=3, X=100, Flags12='[0,-1]', Flags34='[0,-1]', CT=0),
         93: dict(EffectArea=6), 94: dict(EffectArea=6), 95: dict(EffectArea=6, InflictStatus=30),
-        96: dict(EffectArea=8, Flags12='[-1,128]'), 97: dict(EffectArea=6),
+        96: dict(EffectArea=8, Flags12='[-1,128]', X=100), 97: dict(EffectArea=6),
         98: dict(EffectArea=6, InflictStatus=29), 99: dict(EffectArea=6, InflictStatus=31)}
 
 

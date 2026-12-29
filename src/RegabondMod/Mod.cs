@@ -95,7 +95,7 @@ public class Mod : IMod
         try { HpCapTest.Install(exe, hooks, exeBase, modDir, log); } catch (Exception e) { log($"HP cap test failed: {e.Message}", true); }
         try { CrystalTimer.Install(exe, exeBase, log); } catch (Exception e) { log($"crystal timer failed: {e.Message}", true); }
         try { GenderLocks.Install(exe, exeBase, log); } catch (Exception e) { log($"gender locks failed: {e.Message}", true); }
-        try { GenderLocks.InstallPerformer(exe, exeBase, log); } catch (Exception e) { log($"Performer job failed: {e.Message}", true); }
+        try { GenderLocks.InstallPerformer(exe, hooks, exeBase, log); } catch (Exception e) { log($"Performer job failed: {e.Message}", true); }
         FallenHooks.Dir = modDir;
         try { _fallenHooks = new FallenHooks(exe, hooks, exeBase, log); } catch (Exception e) { log($"fallen units failed: {e.Message}", true); }
         GuildHooks.AffordCheck = true; // 2.25.8: always on (was Tests\guildafford.txt since 2.21.0): with it off, any hire over vanilla's 1,500 check went through and gil dropped to 0

@@ -828,8 +828,8 @@
       <HPGrowth>30</HPGrowth>
       <MPGrowth>12</MPGrowth>
       <PAGrowth>40</PAGrowth>
-      <PAMultiplier>115</PAMultiplier>
-      <MAMultiplier>115</MAMultiplier>
+      <PAMultiplier>85</PAMultiplier> <!-- 2.26.0 (Regabond): was 115; the on-hit Geomancy pays for it -->
+      <MAMultiplier>85</MAMultiplier> <!-- 2.26.0: was 115 -->
       <CharacterEvasion>30</CharacterEvasion>
       <HalveElements>Ice, Water, Earth, Lightning, Fire, Wind</HalveElements>
       <HPMultiplier>185</HPMultiplier>

@@ -1566,28 +1566,21 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <JPCost>2000</JPCost>
     </Ability>
     <Ability>
-      <Id>508</Id> <!-- A508 / A508 / Pas de loup / A508 -->
-      <JPCost>320</JPCost>
+      <Id>508</Id> <!-- Encore Step (Performer movement, 2.39.1; was 510, which the movement lists skip). Vanilla: A508 (unused), 320 JP -->
+      <JPCost>300</JPCost>
+      <ChanceToLearn>50</ChanceToLearn>
     </Ability>
     <Ability>
       <Id>509</Id> <!-- Treasure Hunter / アイテム発見移動 / Chasse au trésor / Schatzsucher -->
       <JPCost>40</JPCost>
     </Ability>
     <Ability>
-      <Id>510</Id> <!-- Encore Step (Performer movement, 2.38.0) -->
-      <JPCost>300</JPCost>
-      <ChanceToLearn>50</ChanceToLearn>
-      <AbilityType>Movement</AbilityType>
+      <Id>510</Id>
+      <JPCost>80</JPCost>
     </Ability>
     <Ability>
       <Id>511</Id>
       <JPCost>80</JPCost>
-    </Ability>
-    <Ability>
-      <Id>481</Id> <!-- Swift Feet (Performer movement, 2.38.0) -->
-      <JPCost>400</JPCost>
-      <ChanceToLearn>50</ChanceToLearn>
-      <AbilityType>Movement</AbilityType>
     </Ability>
   </Entries>
 </AbilityTable>
