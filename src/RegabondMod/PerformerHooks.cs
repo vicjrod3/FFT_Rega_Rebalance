@@ -111,6 +111,11 @@ internal sealed unsafe class PerformerHooks
             if (id < PerformFirst || id > PerformLast) return r;
             byte* u = *_attacker;
             if (u == null || Slot(u) < 0) { int t = *_turnSlot; u = t >= 0 && t < 21 ? Unit(t) : null; }
+            if (u != null && (u[UStatus] & 0x01) != 0) // a battle resumed mid-turn skips our turn start: note the dance here,
+            {                                        // while the Perform list is read and before a song replaces +0x1A2
+                int ds = Slot(u); ushort c = *(ushort*)(u + UCharged);
+                if (ds >= 0 && ds < DanceOf.Length && c >= 93 && c <= 99) DanceOf[ds] = c;
+            }
             bool up = u != null && u[1] != 0xFF && (u[3] == 91 || u[3] == 92);
             if (up != _rangesUp)
             {
