@@ -21,7 +21,7 @@ Regabond: "no or almost no permanent changes", with "different kinds of stacking
 | **Doubt** | Faith - | any spell on it misses; D1, D2, D4, D6 below | -3 Faith | 4 |
 
 **More Doubt triggers (numbered as in the chat list; Regabond 23:23 picked D1, D2, D4, D6; D3 and D5 dropped, numbers kept)**
-- D1 Isolated: ends its turn with no ally within 3 tiles.
+- D1 Isolated: ends its turn with no ally within 3 tiles **and an enemy within 3** (Regabond 12-29; without the enemy check it fired 17 times in one test battle).
 - D2 Spell turned away: its spell is reflected, absorbed, or nullified by immunity.
 - D4 Dispelled: it loses its buffs.
 - D6 Caster doubts too: when its own spell misses, the caster also gets Doubt.

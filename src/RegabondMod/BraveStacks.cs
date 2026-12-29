@@ -228,13 +228,13 @@ internal sealed unsafe class BraveStacks
                     byte* u = Unit(s);
                     if (Present(u))
                     {
-                        bool allyNear = false, allyNext = false, foeNear = false;
+                        bool allyNear = false, allyNext = false, foeNear = false, foeClose = false;
                         for (int k = 0; k < 21; k++)
                         {
                             byte* o = Unit(k);
                             if (k == s || !Present(o)) continue;
                             int dist = Dist(o, u);
-                            if (Enemies(o, u)) { if (dist <= HungBackRange) foeNear = true; }
+                            if (Enemies(o, u)) { if (dist <= HungBackRange) foeNear = true; if (dist <= Near) foeClose = true; }
                             else { if (dist <= Near) allyNear = true; if (dist == 1) allyNext = true; }
                         }
                         // drift first, then this turn's end events
@@ -249,7 +249,7 @@ internal sealed unsafe class BraveStacks
                         }
                         if (!foeNear) Move(s, false, -Step, "hung back, no enemy within 5 (Shaken)");
                         if (allyNext) Move(s, true, Step, "next to an ally (Devotion)");
-                        else if (!allyNear) Move(s, true, -Step, "isolated (Doubt, D1)");
+                        else if (!allyNear && foeClose) Move(s, true, -Step, "isolated near an enemy (Doubt, D1)"); // 2.32.5 (Regabond 12-29): only with an enemy within 3
                     }
                 }
             }
