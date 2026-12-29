@@ -368,7 +368,7 @@ internal sealed unsafe class WeaponHooks
         // damage, not a new random draw, so the game's own draws stay as they were.
         if (*(byte*)_formula == 2 && *(ushort*)_weaponId == WizardsRod)
         {
-            byte[] spells = GearEffects.On ? WizardsRodTier1 : WizardsRodSpells; // 2.31.0 test: the cantrip is always tier 1
+            byte[] spells = GearEffects.On || DamageCore.On ? WizardsRodTier1 : WizardsRodSpells; // the cantrip is always tier 1 (step 3, 2.35.0)
             *(byte*)(_abilityId + 5) = spells[Math.Max(0, Damage()) % spells.Length];
         }
         if (bypass == 0 && GearEffects.On && _knockback != null && IsFlailAttack())
@@ -501,6 +501,7 @@ internal sealed unsafe class WeaponHooks
     private static ItemDataFn? s_itemData;
     private static nint s_weaponId;
     /// <summary>The weapon type (item data +5) of the weapon in the current action, -1 if unknown (DamageCore's spread).</summary>
+    internal static ushort WeaponIdNow() => s_weaponId == 0 ? (ushort)0 : *(ushort*)s_weaponId;
     internal static int WeaponTypeNow()
     {
         if (s_itemData == null || s_weaponId == 0) return -1;
@@ -538,7 +539,7 @@ internal sealed unsafe class WeaponHooks
             default: return false;
         }
         *(short*)_xa = Math.Max((short)1, v);
-        if (type == TypeAxe && GearEffects.On && _defender != 0)
+        if (type == TypeAxe && _defender != 0) // step 3 (2.35.0): the cleave's side tiles take half, allies too (was a gear-effects test)
         {
             byte* d = *(byte**)_defender;
             if (d != null && AxeCleave.MainX >= 0 && (d[0x4F] != AxeCleave.MainX || d[0x50] != AxeCleave.MainY))

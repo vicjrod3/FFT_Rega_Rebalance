@@ -33,6 +33,13 @@ internal sealed unsafe class DamageCore
     public static bool On = true;
     public const int ScalePercent = 65, SpreadLo = 90, SpreadHi = 110, WideLo = 60, WideHi = 140;
     private const byte TypeFlail = 9, TypeBag = 0x11;
+    /// <summary>Step 3 (2.35.0) rod cantrip (Regabond, 2026-12-28): the rods that cast a damage spell (Thunder, Flame, Ice,
+    /// Wizard's Rod) hit for a flat 1, and their cast (always the tier-1 spell) uses power CantripY instead of the
+    /// spell's own 9. The cast is recognised as damage magic (formula 8) while the action's weapon is one of these rods
+    /// (a plain spell clears the weapon word). Rods without a damage spell (Rod, Poison Rod, Dragon Rod, Rod of Faith)
+    /// keep the normal hit.</summary>
+    public const int CantripY = 8, TierOneY = 9;
+    private static readonly HashSet<ushort> CantripRods = new() { 52, 53, 54, 56 };
 
     private static readonly bool[] Scaled = Make(1, 2, 3, 5, 6, 7, 8, 12);
     private static readonly bool[] WeaponFormula = Make(1, 2, 3, 5, 6, 7);
@@ -116,17 +123,28 @@ internal sealed unsafe class DamageCore
             if (f == _skipFormula && dmg + heal == _skipSum) return; // the resolve's second finish of a drained result
         }
         if (dmg <= 0 && heal <= 0) return;
+        ushort weapon = WeaponHooks.WeaponIdNow();
+        bool cantripRod = CantripRods.Contains(weapon);
+        if (cantripRod && WeaponFormula[f] && dmg > 0)
+        {
+            blk[3] = 1;
+            if (_inDrain > 0) { _skipOnce = true; _skipFormula = f; _skipSum = 1 + heal; }
+            if (BattleLog.On && *_simulating == 0) BattleLog.Write($"core: rod {weapon} hit {dmg} -> 1 (cantrip rod)");
+            return;
+        }
+        bool cantrip = cantripRod && f == 8;
         bool wide = WeaponFormula[f] && WeaponHooks.WeaponTypeNow() is TypeFlail or TypeBag;
         int lo = wide ? WideLo : SpreadLo, hi = wide ? WideHi : SpreadHi;
         int roll = _rand!() & 0x7FFF;
         long num = (long)ScalePercent * (lo * 32768L + (hi - lo) * (long)roll);   // x 1/(100 x 100 x 32768)
-        const long Den = 100L * 100 * 32768;
+        long Den = 100L * 100 * 32768;
+        if (cantrip) { num *= CantripY; Den *= TierOneY; }
         int nd = dmg > 0 ? (int)Math.Max(1, (dmg * num + Den / 2) / Den) : dmg;
         int nh = heal > 0 ? (int)Math.Max(1, (heal * num + Den / 2) / Den) : heal;
         blk[3] = (short)nd; blk[4] = (short)nh;
         if (_inDrain > 0) { _skipOnce = true; _skipFormula = f; _skipSum = nd + nh; }
         if (BattleLog.On && *_simulating == 0)
-            BattleLog.Write($"core: formula {f}{(wide ? " (wide spread)" : "")}: {(dmg > 0 ? $"damage {dmg} -> {nd}" : "")}" +
+            BattleLog.Write($"core: formula {f}{(wide ? " (wide spread)" : "")}{(cantrip ? $" (rod {weapon} cantrip, power {CantripY})" : "")}: {(dmg > 0 ? $"damage {dmg} -> {nd}" : "")}" +
                             $"{(heal > 0 ? $" healing {heal} -> {nh}" : "")} (x0.{ScalePercent} x {(lo * 32768L + (hi - lo) * (long)roll) / 32768.0:0.#}%)");
     }
 }

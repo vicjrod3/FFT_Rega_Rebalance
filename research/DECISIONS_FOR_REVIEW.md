@@ -310,3 +310,14 @@ Each entry: the question, what I chose, why. Everything here can be changed with
   crossbows Level). Spell text has no numbers, so it didn't change.
 - **A/B switch:** Tests\oldcore.txt turns the whole core off (old formulas, old XA rules). The spell powers stay the new
   ones, so with the switch on spells are weak; it's only for comparing weapon numbers.
+
+## 2026-12-29 — core build step 3 (2.35.0)
+- **Rod cantrip only on rods with a damage spell** (Thunder, Flame, Ice, Wizard's Rod): their hit is a flat 1 and the
+  cast uses power 8 (tier 1 is 9). The Rod, Poison Rod, Dragon Rod and Rod of Faith have no damage spell to cast, so a
+  flat-1 hit would leave them with nothing; they keep the normal core hit for now. **Question for Regabond:** give them an
+  element spell, or keep them as they are?
+- **How the cast is recognised:** damage magic (formula 8) while the action's weapon word is one of those rods (a spell
+  cast from the menu clears that word). The test run's log ("rod ... cantrip") confirms it or not.
+- **Wizard's Rod** casts Fire / Thunder / Blizzard (tier 1) by default now, and its text says so.
+- **Axe side tiles at 50%** (allies too) are on by default; the gear-effects switch no longer gates them. Axe WP 7 comes
+  with the step 4 WP pass. Axe text corrected (it still said allies are spared, untrue since 2.25.9).
