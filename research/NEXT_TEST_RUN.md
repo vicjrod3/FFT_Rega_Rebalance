@@ -8,6 +8,16 @@
 - Text: Morning Star's description still says "50% casts Rush".
 - Dropped: ninja-blade dual wield without the support (Regabond: Ninjas have it innately). Code removed; its test file was moved to Tests\_off-20261228.
 
+# Results of the 2.32.x run (2026-12-28, played by Claude; three random battles at Lenalian Plateau, two won, no manual save)
+- Pass: Snow (2.32.1). Cause of the 2.31 failure: the weather command is one byte, but the register held 0xC332008B, so the full-int compare against 0x8B never matched. Fixed with `code & 0xFF`. Snowflakes show; "snow cuts Fire 1008 -> 756".
+- Pass: Fog rolls, "map loaded with Fog", grey tint applied. Not seen: a fog reach cut (no ranged attacker targeted far enough).
+- Pass (stacks): front/side Valor (once per turn), survive a crit, hit from behind (Shaken), hung back near an enemy, ally KO'd nearby (Shaken), next to an ally (Devotion), isolated D1, drift 2 per turn, KO lock +3 (never drifts), "nothing kept" after both wins (Brave/Faith back to own values).
+- Pass (2.32.2): spells. Cast (Devotion), a spell on it missed (Doubt), its spell missed (D6), healed/buffed by a spell (Devotion, on a raise).
+- Fixed in 2.32.2: a charged spell's release read ability 0 (g_BattleActionWord is 0 then), so Flare counted as a weapon hit. Now reads the formula block's ability word. Drift target was 102 with KO locks; now capped at 100.
+- Not tested: D2 (nullified/absorbed), D4 (buffs removed), axe side tiles, Protect/Shell end, Doublehand.
+- Balance note: D1 (isolated) fired 17 times in one battle, mostly on enemies that spread out. It may be too common.
+- Note: the game's own autosave updated after each win (EXP/JP/gil from the test battles). Manual saves untouched.
+
 # Next test run (2.32.0; batches the 2.31.x checks below)
 Switch: Tests\bravestacks.txt (temporary Brave/Faith stacks). Logs need Logs\enable.txt. Any save; never save.
 1. **Weather probe:** one random battle. Send the "weather probe" lines. Then do the 2.31.0 list below (fog, mid-battle probe, axe, Protect/Shell, Doublehand).
