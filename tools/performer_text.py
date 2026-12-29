@@ -8,10 +8,10 @@ import glob, os, re, shutil, sqlite3, subprocess, sys
 TOOL, WORK = sys.argv[1:3]
 MOD = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'FFT.Regabonds.Rebalance')
 TEXT = {
-    86: (None, 'A song pleading for angelic protection. Instantly restores HP to allies within 4 tiles, or MP to those already at full HP.'),
+    86: (None, 'A song pleading for angelic protection. Instantly restores HP or MP (one at random) to each ally within 4 tiles.'),
     89: (None, 'A gallant song of battles fought and won. Instantly raises the Brave or the Faith (one at random) of allies within 4 tiles by 3.'),
     91: (None, 'A thoroughly mysterious song passed down through many an age. Instantly grants one of several beneficial statuses to allies within 4 tiles.'),
-    92: (None, 'The ultimate song. Instantly readies one ally within 4 tiles: its next attack is a critical hit.'),
+    92: (None, 'The ultimate song. Inspires one ally within 4 tiles: its next weapon attack is a critical hit (spells are not affected).'),
     93: (None, 'A dance renowned for its esoteric moves. On each turn spent performing, drains 15% of the max MP of foes within 6 tiles.'),
     94: (None, 'A dance exemplified by its fervent steps. On each turn spent performing, deals damage to foes within 6 tiles.'),
     95: (None, 'A dance best known for its sedate pace. On each turn spent performing, inflicts Slow, Stop or Sleep on foes within 6 tiles, or lowers their CT by 25.'),

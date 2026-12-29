@@ -164,17 +164,22 @@ internal sealed unsafe class PerformerHooks
             byte* t = *_target;
             switch (*_ability)
             {
-                case 86: // Seraph Song: HP if hurt, else MP
+                case 86: // Seraph Song: HP or MP, at random per target (Regabond, 2026-12-29; was HP if hurt, else MP)
                     int amount = *(short*)(r + 0xC);
-                    if (t != null && *(ushort*)(t + UHp) < *(ushort*)(t + UMaxHp))
+                    if (t != null && Random.Shared.Next(2) == 0)
                     { *(short*)(r + 8) = (short)amount; *(short*)(r + 0xC) = 0; r[0x27] = (byte)((r[0x27] & ~0x10) | 0x40); Log($"Seraph Song HP +{amount}"); }
                     else { int y = amount - *_a; *(short*)(r + 0xC) = (short)(*_a + y / 2); Log($"Seraph Song MP +{*(short*)(r + 0xC)}"); }
                     break;
                 case 89: r[0x16] = 0; BraveOrFaith(r, true, "Battle Chant"); break;
                 case 92:
-                    r[0x15] = 0;
+                    // No CT change at all: with only +0x15 cleared the CT kind bit (0x27 & 0x01) still went through,
+                    // and Regabond saw a charging Black Mage's spell fizzle after Finale (2026-12-29). Spells keep charging.
+                    Log($"Finale result: ct 0x{r[0x15]:X2} kind 0x{r[0x27]:X2} add {r[0x1D]:X2}{r[0x1E]:X2}{r[0x1F]:X2}{r[0x20]:X2}{r[0x21]:X2} remove {r[0x22]:X2}{r[0x23]:X2}{r[0x24]:X2}{r[0x25]:X2}{r[0x26]:X2}" +
+                        (t != null ? $"; target status 0x{t[UStatus]:X2}" : ""));
+                    r[0x15] = 0; r[0x27] &= 0xFE;
+                    for (int k = 0x1D; k <= 0x26; k++) r[k] = 0; // no status added or removed (a charge must survive)
                     int s = t != null ? Slot(t) : -1;
-                    if (s >= 0) { CritNext[s] = true; Log($"Finale: unit {s}'s next attack is a critical"); }
+                    if (s >= 0) { CritNext[s] = true; Log($"Finale: unit {s}'s next weapon attack is a critical"); }
                     break;
             }
         }

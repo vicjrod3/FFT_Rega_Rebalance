@@ -28,10 +28,15 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
   <Entries>
     <JobCommand>
       <Id>5</Id> <!-- Fundaments (Squire): 2.39.1 adds Steel (one ally within 2, Brave) -->
+      <!-- 2.39.1 fix: every entry needs its Extend flag lines; without them the loader threw on this entry and skipped the WHOLE file -->
+      <ExtendAbilityIdFlagBits>0</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
       <AbilityId5>151</AbilityId5>
     </JobCommand>
     <JobCommand>
       <Id>6</Id> <!-- Items (Chemist): 2.39.1 adds Throw Bombs in a free slot (Regabond: Chemists throw bombs too) -->
+      <ExtendAbilityIdFlagBits>ExtendedAbility15, ExtendedAbility14, ExtendedAbility13, ExtendedAbility12, ExtendedAbility11, ExtendedAbility10, ExtendedAbility9, ExtendedAbility8, ExtendedAbility7, ExtendedAbility6, ExtendedAbility5, ExtendedAbility4, ExtendedAbility3, ExtendedAbility2, ExtendedAbility1</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
       <AbilityId15>393</AbilityId15>
     </JobCommand>
     <JobCommand>
