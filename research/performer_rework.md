@@ -11,14 +11,26 @@ Feasibility: **data** = table edit only; **small code** = a hook that branches o
 - **Ranges (Regabond, 2026-12-29):** dances radius 6 around the performer, Magick Melody 8; songs radius 4. Data
   (Range 0, Area N). To test: that the repeating dance accepts an area other than 255.
 - **Songs become instant (Regabond):** CT 0, one cast, no repeat, and casting one doesn't end a dance in progress.
-  CT 0 is data. Keeping the dance going is code: the performing state (the repeating ability and its status bit) has
-  to survive the unit's song action. Needs research on where the game clears it when the unit acts.
-
+  - How performing works (TIC reference, skeewirt): Performing is status 7 (+0x61 bit 0x01). The repeating ability
+    is the word at +0x1A2, and the charge counter is +0x18D (copied from that ability's CT). Unit_SetChargeStateBits
+    (0x279370) sets or clears all of it. A song is a performance today, so casting one replaces the dance.
+  - Instant: songs get CT 0 and lose the repeat (the ability's performance/charge setting, data; to confirm which
+    field).
+  - Keeping the dance: when a Performing unit uses a song (86–92), save +0x1A2, +0x18D, +0x1BD and the Performing bit
+    before the action and put them back after it. Small code, one hook on the action start/end. What isn't pinned
+    down yet is where the game clears Performing when the unit acts (one probe in game finds it). Risk: low; the
+    dance just keeps ticking on its own CT.
 ## Job
-- **Job slot and gender:** generic jobs are one job id each, and the game picks the male or female sprite by the
-  unit's gender. Bard (91) and Dancer (92) are the exceptions: each has only one gender's sprite. Since 2.9.11 men get
-  91 and women get 92, on one shared skillset (22/23 hold the same list), so in play it is already one job. Merging them onto one job id needs the game's
-  sprite-by-gender logic, which isn't found yet. Proposal: keep two ids and rename both "Performer".
+- **Job slot and gender:** generic jobs are one job id each. The game never stores their sprite: it computes it from
+  the job and the gender, male = 2 x job − 0x34, female = that + 1 (TIC: GenericUnitSpriteNumberFromJob). Bard (91)
+  therefore has a male sprite slot 130 and an unused female slot 131. Dancer (92) has an unused male slot 132 and its
+  female sprite at 133. Vanilla made them two ids because each has only one gender's sheet. The Job Tree already
+  shows a woman the Dancer panel in the Bard's place (JobList_Build swaps 91/92 by gender).
+  - **One id is possible:** put a copy of the Dancer's sprite files (slot 133) into slot 131 (a file replacement through
+    the mod loader, no code). Then job 91 shows the Bard on men and the Dancer on women, and job 92 is freed. To
+    check: the file names of sprites 131/133 in the pac, and that WotL Restoration doesn't already use 131.
+  - **Fallback:** keep 91 for men and 92 for women (since 2.9.11), with the same name, skillset, equipment and
+    innate, so they play identically.
 - **Equipment:** the two lists already match except Books (Bard only). Proposal: use the union, Bard's list, so both get
   Books.
 - **Innate:** Bard has Magick Defense Boost, Dancer Defense Boost. Proposal: give both one innate. Pick one, or replace
