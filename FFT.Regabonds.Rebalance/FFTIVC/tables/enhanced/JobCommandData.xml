@@ -27,6 +27,10 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
   <Version>1</Version>
   <Entries>
     <JobCommand>
+      <Id>6</Id> <!-- Items (Chemist): 2.39.1 adds Throw Bombs in a free slot (Regabond: Chemists throw bombs too) -->
+      <AbilityId15>393</AbilityId15>
+    </JobCommand>
+    <JobCommand>
       <Id>8</Id> <!-- Aim -->
       <ExtendAbilityIdFlagBits>ExtendedAbility5, ExtendedAbility4, ExtendedAbility3, ExtendedAbility2, ExtendedAbility1</ExtendAbilityIdFlagBits>
       <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
