@@ -377,3 +377,6 @@ Each entry: the question, what I chose, why. Everything here can be changed with
 - GJP learn-row refresh: NOT fixed. The log shows the learn list is rebuilt right after each GJP purchase with the new
   pool, so the lists themselves are current; I couldn't pin which on-screen part stayed stale. Needs a screenshot
   next test (see NEXT_TEST_RUN).
+- Firestorm built as weather kind 6 (optional 6th weight in Weather.txt; Mount Bervenia 25 in the draft table):
+  snow drops + orange light, Fire x5/4, Ice net x3/4. The ember texture swap is the next step; weather as a whole
+  stays parked/off until Regabond turns it on.

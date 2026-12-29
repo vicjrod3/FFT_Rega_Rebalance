@@ -54,7 +54,7 @@ internal static unsafe class Weather
     private static Action<string, bool> _log = (_, _) => { };
     private static bool _off;
 
-    public enum Kind { Clear, Rain, Storm, Snow, Fog }
+    public enum Kind { Clear, Rain, Storm, Snow, Fog, Firestorm } // Firestorm 2.39.1 (Regabond 2026-12-29): Fire +25%, Ice -25%
     private static readonly Dictionary<int, (string name, int[] w)> _table = new();
     private static readonly Random _rng = new();
     private static Kind? _pending, _active; private static int _pendingMap, _activeMap;
@@ -102,7 +102,7 @@ internal static unsafe class Weather
         log($"weather: per-battle rolls for {_table.Count} random-battle maps{(_force != null ? $" (TEST: always {_force})" : "")}{(Probe ? " + probe" : "")}; snow cuts Fire, fog cuts ranged reach (hooks 0x{roll - baseAddress:X}, 0x{cmd - baseAddress:X}).", false);
     }
 
-    /// <summary>Weather.txt: "map clear rain storm snow fog  # name" (weights).</summary>
+    /// <summary>Weather.txt: "map clear rain storm snow fog [firestorm]  # name" (weights; the 6th is optional).</summary>
     private static void Load(string file)
     {
         foreach (var raw in File.ReadAllLines(file))
@@ -111,16 +111,17 @@ internal static unsafe class Weather
             int h = line.IndexOf('#'); if (h >= 0) { name = line[(h + 1)..].Trim(); line = line[..h]; }
             var p = line.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
             if (p.Length < 6 || !int.TryParse(p[0], out int map)) continue;
-            var w = new int[5];
+            var w = new int[6];
             bool ok = true;
             for (int i = 0; i < 5; i++) ok &= int.TryParse(p[i + 1], out w[i]) && w[i] >= 0;
+            if (p.Length > 6) ok &= int.TryParse(p[6], out w[5]) && w[5] >= 0;
             if (ok && w.Sum() > 0) _table[map] = (name, w);
         }
     }
 
     private static int Level(Kind k) => k switch
     {
-        Kind.Rain => 2, Kind.Storm => _rng.Next(100) < 60 ? 3 : 4, Kind.Snow => 2 + _rng.Next(3), Kind.Fog => 1, _ => 0,
+        Kind.Rain => 2, Kind.Storm => _rng.Next(100) < 60 ? 3 : 4, Kind.Snow or Kind.Firestorm => 2 + _rng.Next(3), Kind.Fog => 1, _ => 0,
     };
 
     private static void ReadForce()
@@ -170,7 +171,9 @@ internal static unsafe class Weather
             if (_pending != null && *_mode == 1)
             {
                 _active = _pending; _activeMap = _pendingMap; _pending = null; _turns = 0; _probed = false; _fogLogged.Clear();
-                if (_active == Kind.Snow) { *_bits = (*_bits & ~2) | 1; }
+                // Firestorm reuses the snow drops (the snow bit) - embers in place of flakes need the texture swap
+                // (research/firestorm_visuals.md); until then the flakes fall under an orange light.
+                if (_active is Kind.Snow or Kind.Firestorm) { *_bits = (*_bits & ~2) | 1; }
             }
             else { _active = null; _pending = null; }
         }
@@ -179,6 +182,7 @@ internal static unsafe class Weather
         try
         {
             if (_active == Kind.Fog) Tint(0.58f, 0.58f, 0.60f, "fog");
+            if (_active == Kind.Firestorm) Tint(0.68f, 0.47f, 0.36f, "firestorm");
             if (_active != null) BattleLog.Write($"weather: map loaded with {_active} (level {_read!(0x23)}, map bits 0x{*_bits:X})");
         }
         catch (Exception e) { Off(e); }
@@ -191,13 +195,25 @@ internal static unsafe class Weather
         try
         {
             int bits = *_bits;
-            if ((bits & 1) == 0 || (bits & 2) != 0 || (*_element & 0x80) == 0) return;
+            if ((bits & 1) == 0 || (bits & 2) != 0) return;
             int v = _read!(0x23);
             if (v < 2) return;
             byte* r = *_result;
             if (r == null) return;
             short d = *(short*)(r + 6);
-            int x = d * 3; x = (x + (x < 0 ? 3 : 0)) >> 2;      // the game's own x3/4 rounding
+            int x;
+            if (_active == Kind.Firestorm)
+            {
+                // the game has already given Ice its snow x5/4: x3/5 of that leaves x3/4; Fire gets x5/4
+                if ((*_element & 0x80) != 0) x = d * 5 / 4;
+                else if ((*_element & 0x20) != 0) x = d * 3 / 5;
+                else return;
+                *(short*)(r + 6) = (short)x;
+                if (BattleLog.On) BattleLog.Write($"weather: firestorm {((*_element & 0x80) != 0 ? "boosts Fire" : "cuts Ice")} {d} -> {x}");
+                return;
+            }
+            if ((*_element & 0x80) == 0) return;
+            x = d * 3; x = (x + (x < 0 ? 3 : 0)) >> 2;      // the game's own x3/4 rounding
             *(short*)(r + 6) = (short)x;
             if (BattleLog.On) BattleLog.Write($"weather: snow cuts Fire {d} -> {x}");
         }

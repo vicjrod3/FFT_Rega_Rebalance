@@ -98,3 +98,6 @@ Repair test rows are off; restore by moving Tests/_off-20261227/repairtest.txt b
 - GJP: buy an ability that takes JP from GJP; screenshot the learn screen right after. Which part is stale (row grey
   state, the gJP number, the cost)? Then reopen and compare.
 - Learn screen costs: Encore Step 300, Teleport 260, Zodiark 400.
+- Firestorm (weather is still parked: needs Weather.txt from research/weather_table.txt, or Tests/weather.txt
+  containing "Firestorm"): flakes fall under an orange light; log "firestorm boosts Fire" (x5/4) and "cuts Ice"
+  (net x3/4). Ember flakes need the texture swap (research/firestorm_visuals.md) - not built yet.

@@ -1,9 +1,9 @@
 # Weather.txt draft (2.31.0 WIP, not shipped): copy into the mod folder as Weather.txt to turn the weather rolls on.
-# map clear rain storm snow fog   # name   (weights per random battle)
+# map clear rain storm snow fog [firestorm]   # name   (weights per random battle)
 71 30 30 15  0 25   # Dorvauldar Marsh
 72 50 25 20  0  5   # Fovoham Windflats
 74 35 25 10  0 30   # The Siedge Weald
-75 85  0  0  0 15   # Mount Bervenia (firestorm later)
+75 60  0  0  0 15 25   # Mount Bervenia (firestorm 2.39.1)
 76 85  0 10  0  5   # Zeklaus Desert
 77 50 25 10 10  5   # Lenalian Plateau
 78 30 30 10  0 30   # Tchigolith Fenlands
