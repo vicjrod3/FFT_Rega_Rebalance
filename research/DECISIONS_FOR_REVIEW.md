@@ -386,3 +386,7 @@ Each entry: the question, what I chose, why. Everything here can be changed with
   Cursed Ring (222) -1 Faith per turn. Gear moves the drift target. Item descriptions not updated yet (after a test).
 - I1-I4 battle items and the 4 new job abilities: not built yet - both need free ids (Item command abilities
   0x170-0x17D are all used; see research/brave_faith_ids.md once written).
+- Option 6 built (ThrowAim.cs, on by default): Throw = PA x WP (was Speed x WP), now scaled by the damage core
+  (x0.65 x spread) like weapons. Leg Shot / Arm Shot hit = the equipped weapon's family stat + X (Regabond's
+  "whatever the weapon uses + the aim bonus"). Leg/Arm Shot text: "Hit: Weapon stat". Shuriken/bomb WPs unchanged;
+  check Throw damage in the test (PA 10 x WP 4 x 0.65 = 26 vs vanilla Speed 8 x 4 = 32).

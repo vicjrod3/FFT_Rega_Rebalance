@@ -41,7 +41,7 @@ internal sealed unsafe class DamageCore
     public const int CantripY = 8, TierOneY = 9;
     private static readonly HashSet<ushort> CantripRods = new() { 52, 53, 54, 55, 56, 58 }; // 2.37.0: + Poison Rod (Poison), Rod of Faith (Faith)
 
-    private static readonly bool[] Scaled = Make(1, 2, 3, 5, 6, 7, 8, 12);
+    private static readonly bool[] Scaled = Make(1, 2, 3, 5, 6, 7, 8, 12, 99); // 99 = Throw (PA x WP since 2.39.1, ThrowAim)
     private static readonly bool[] WeaponFormula = Make(1, 2, 3, 5, 6, 7);
     private static bool[] Make(params int[] ids) { var a = new bool[256]; foreach (int i in ids) a[i] = true; return a; }
 

@@ -103,3 +103,5 @@ Repair test rows are off; restore by moving Tests/_off-20261227/repairtest.txt b
   (net x3/4). Ember flakes need the texture swap (research/firestorm_visuals.md) - not built yet.
 - Brave/Faith gear (with Tests\bravestacks.txt): a helmet wearer starts +3 Brave, hat/robe +3 Faith (log "wears a");
   Bracers/Japa Mala/Cursed Ring tick 1 per turn up to 6 and don't drift back.
+- Throw (Ninja): log "throw: ... uses PA in place of Speed", forecast = PA x WP x 0.65. Leg/Arm Shot: log "aimed shot:
+  ... uses N" (bow = PA); hit % in the forecast = N + X.
