@@ -390,3 +390,7 @@ Each entry: the question, what I chose, why. Everything here can be changed with
   (x0.65 x spread) like weapons. Leg Shot / Arm Shot hit = the equipped weapon's family stat + X (Regabond's
   "whatever the weapon uses + the aim bonus"). Leg/Arm Shot text: "Hit: Weapon stat". Shuriken/bomb WPs unchanged;
   check Throw damage in the test (PA 10 x WP 4 x 0.65 = 26 vs vanilla Speed 8 x 4 = 32).
+- Zodiark JP 400 confirmed (v2.3 value; coordinator 2026-12-29).
+- Oil Bomb id-283 probe: approved in principle; folded into the next batched test run, no launch for it alone.
+- Brave/Faith abilities: only action id 40 is free (research/brave_faith_ids.md); Regabond to pick which slots to
+  repurpose for the other two.
