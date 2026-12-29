@@ -380,3 +380,9 @@ Each entry: the question, what I chose, why. Everything here can be changed with
 - Firestorm built as weather kind 6 (optional 6th weight in Weather.txt; Mount Bervenia 25 in the draft table):
   snow drops + orange light, Fire x5/4, Ice net x3/4. The ember texture swap is the next step; weather as a whole
   stays parked/off until Regabond turns it on.
+- Brave/Faith gear G1-G6 built inside the Brave/Faith stacks test (Tests\bravestacks.txt, so off by default like the
+  rest of it): helmets (item type 20) +3 Brave, hats (21; hair adornments 22 not counted) and robes (25) +3 Faith,
+  applied at the unit's first turn; Bracers (218) +1 Brave, Japa Mala (226) +1 Faith per turn, up to 6. G6 picked:
+  Cursed Ring (222) -1 Faith per turn. Gear moves the drift target. Item descriptions not updated yet (after a test).
+- I1-I4 battle items and the 4 new job abilities: not built yet - both need free ids (Item command abilities
+  0x170-0x17D are all used; see research/brave_faith_ids.md once written).

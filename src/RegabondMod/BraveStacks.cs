@@ -16,6 +16,10 @@ namespace FFT.Regabonds.Rebalance;
 /// <item>After the battle nothing is kept: the battle values are set back to the kept ones before the vanilla
 /// carry-over (AfterBattle_ListBraveFaithWarnings) runs, so it moves nothing and lists no warnings (Mediator too).</item>
 /// </list>
+/// <item>2.39.1 gear (option 4, Regabond 2026-12-29): helmets (item type 20) +3 Brave, hats (21) and robes (25) +3 Faith
+/// while worn; Bracers +1 Brave, Japa Mala +1 Faith, Cursed Ring -1 Faith at the end of each of the unit's turns, up to
+/// 6 for the battle. Gear moves the drift target too (like a KO lock), so it doesn't drift back. Flat gear is applied at
+/// the unit's first turn (battle units are built after Battle_Init).</item>
 /// Hooks: Battle_ApplyActionResult (per target of an action), the turn start, BattleTurn_EndEventCheck (end of a
 /// turn), Battle_Init (clear) and the after-battle carry-over. All skip the AI's trial runs (0x186AF80). No per-frame work.
 /// </summary>
@@ -38,6 +42,11 @@ internal sealed unsafe class BraveStacks
     private const string AfterSig = "48 89 5C 24 18 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 20 4C 8B 25 ?? ?? ?? ??";
     private const string InitSig = "48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 48 89 78 20 41 56 48 83 EC 20 33 FF BD 58 01 00 00";
     private const string GetRecSig = "40 53 48 83 EC 20 48 63 D9 81 FB 6F 01 00 00 77 26 80 3D ?? ?? ?? ?? 00";
+    private const string ItemDataSig = "0F B7 C1 BA 00 01 00 00 66 3B CA 48 8D 0D ?? ?? ?? ?? 48 8D 04 40 73 0A";
+    private const int UHead = 0x1A, UBody = 0x1C, UAccessory = 0x1E;
+    private const byte TypeHelmet = 20, TypeHat = 21, TypeRobe = 25;
+    private const ushort Bracers = 218, CursedRing = 222, JapaMala = 226;
+    private const int GearFlat = 3, GearTickMax = 6;
     private const string TurnStartSig = "48 89 5C 24 08 57 48 83 EC 20 48 8D 9A BE 01 00 00 48 8B FA 48 8B CB E8";
 
     [Function(CallingConventions.Microsoft)] public delegate int SlotFn(int slot);
@@ -51,6 +60,11 @@ internal sealed unsafe class BraveStacks
     private static IHook<IntFn>? _after; private static IntFn? _afterFn;
     private static IHook<TurnStartFn>? _turn; private static TurnStartFn? _turnFn;
     private static RecFn? _rec;
+    [Function(CallingConventions.Microsoft)] public delegate nint ItemDataFn(ushort itemId);
+    private static ItemDataFn? _itemData;
+    // per battle slot: how far gear (and later the battle items) moved the drift target; ticks given by per-turn gear
+    private static readonly int[] ShiftB = new int[21], ShiftF = new int[21], Ticks = new int[21];
+    private static readonly bool[] Geared = new bool[21];
     private static short* _actionWord; private static ushort* _formulaAbility; private static int* _actorSlot, _turnSlot;
     private static bool _off; private static int _diag;
 
@@ -72,6 +86,9 @@ internal sealed unsafe class BraveStacks
         _actorSlot = (int*)(baseAddress + ActorSlotRva);
         _turnSlot = (int*)(baseAddress + TurnSlotRva);
         _rec = hooks.CreateWrapper<RecFn>((long)g, out _);
+        nint itemData = exe.Find(ItemDataSig);
+        if (itemData != 0) _itemData = hooks.CreateWrapper<ItemDataFn>((long)itemData, out _);
+        else log("Brave/Faith gear: item table not found - gear gives no Brave/Faith.", true);
         _apply = hooks.CreateHook<SlotFn>(_applyFn = OnApply, (long)a).Activate();
         _end = hooks.CreateHook<LongFn>(_endFn = OnEndTurn, (long)e).Activate();
         _after = hooks.CreateHook<IntFn>(_afterFn = OnAfter, (long)f).Activate();
@@ -111,7 +128,7 @@ internal sealed unsafe class BraveStacks
     private static void Move(int slot, bool faith, int delta, string why)
     {
         byte* u = Unit(slot);
-        int kept = u[faith ? UKeptFaith : UKeptBrave], target = faith ? kept : kept + Locks[slot] * Step;
+        int target = Target(slot, faith);
         int old = u[faith ? UFaith : UBrave];
         int lo = Math.Max(faith ? 0 : 10, target - MaxAway), hi = Math.Min(100, target + MaxAway);
         int now = old + delta;
@@ -120,6 +137,47 @@ internal sealed unsafe class BraveStacks
         if (now == old) return;
         u[faith ? UFaith : UBrave] = (byte)now;
         BattleLog.Write($"brave stacks: unit {slot} {why}: {(faith ? "Faith" : "Brave")} {old} -> {now}");
+    }
+
+    /// <summary>Where a stat drifts back to: the kept value, plus KO locks (Brave) and gear/items.</summary>
+    private static int Target(int slot, bool faith)
+    {
+        byte* u = Unit(slot);
+        int t = faith ? u[UKeptFaith] + ShiftF[slot] : u[UKeptBrave] + Locks[slot] * Step + ShiftB[slot];
+        return Math.Clamp(t, faith ? 0 : 10, 100);
+    }
+
+    private static byte ItemType(ushort id) => _itemData == null || id == 0 || id >= 0xFF ? (byte)0 : *(byte*)(_itemData(id) + 5);
+
+    /// <summary>Moves the drift target and the battle value together (gear, battle items).</summary>
+    private static void Shift(int slot, bool faith, int delta, string why)
+    {
+        if (delta == 0) return;
+        byte* u = Unit(slot);
+        if (faith) ShiftF[slot] += delta; else ShiftB[slot] += delta;
+        int o = faith ? UFaith : UBrave, old = u[o], now = Math.Clamp(old + delta, faith ? 0 : 10, 100);
+        if (now != old) u[o] = (byte)now;
+        BattleLog.Write($"brave stacks: unit {slot} {why}: {(faith ? "Faith" : "Brave")} {old} -> {now} (target {Target(slot, faith)})");
+    }
+
+    private static void FlatGear(int s)
+    {
+        if (Geared[s]) return;
+        Geared[s] = true;
+        byte* u = Unit(s);
+        byte head = ItemType(*(ushort*)(u + UHead)), body = ItemType(*(ushort*)(u + UBody));
+        if (head == TypeHelmet) Shift(s, false, GearFlat, "wears a helmet");
+        if (head == TypeHat) Shift(s, true, GearFlat, "wears a hat");
+        if (body == TypeRobe) Shift(s, true, GearFlat, "wears a robe");
+    }
+
+    private static void TickGear(int s)
+    {
+        if (Ticks[s] >= GearTickMax) return;
+        ushort acc = *(ushort*)(Unit(s) + UAccessory);
+        if (acc == Bracers) { Ticks[s]++; Shift(s, false, 1, "Bracers"); }
+        else if (acc == JapaMala) { Ticks[s]++; Shift(s, true, 1, "Japa Mala"); }
+        else if (acc == CursedRing) { Ticks[s]++; Shift(s, true, -1, "Cursed Ring"); }
     }
 
     private static bool First(int slot, int bit) { if ((Once[slot] & bit) != 0) return false; Once[slot] |= bit; return true; }
@@ -209,6 +267,7 @@ internal sealed unsafe class BraveStacks
             {
                 int s = (int)(d / 0x200);
                 if (!Open[s]) { Open[s] = true; Acted[s] = false; Once[s] = 0; }
+                if (Present(Unit(s))) FlatGear(s);
             }
         }
         catch (Exception e) { Off("turn start", e); }
@@ -239,7 +298,8 @@ internal sealed unsafe class BraveStacks
                             else { if (dist <= Near) allyNear = true; if (dist == 1) allyNext = true; }
                         }
                         // drift first, then this turn's end events
-                        int kb = Math.Min(100, u[UKeptBrave] + Locks[s] * Step), kf = u[UKeptFaith]; // 2.32.2: the target stops at 100 (was logged as 102)
+                        TickGear(s); // 2.39.1: per-turn gear moves the target before the drift
+                        int kb = Target(s, false), kf = Target(s, true); // 2.32.2: the target stops at 100 (was logged as 102)
                         int b = u[UBrave], f = u[UFaith];
                         int nb = b > kb ? Math.Max(kb, b - Drift) : Math.Min(kb, b + Drift);
                         int nf = f > kf ? Math.Max(kf, f - Drift) : Math.Min(kf, f + Drift);
@@ -263,6 +323,7 @@ internal sealed unsafe class BraveStacks
     private static nint OnInit()
     {
         Array.Clear(Locks); Array.Clear(Once); Array.Clear(Open); Array.Clear(Acted); Array.Clear(TurnsEnded); _diag = 0;
+        Array.Clear(ShiftB); Array.Clear(ShiftF); Array.Clear(Ticks); Array.Clear(Geared);
         return _init!.OriginalFunction();
     }
 
@@ -284,7 +345,7 @@ internal sealed unsafe class BraveStacks
             }
             catch (Exception e) { Off("after battle", e); }
         }
-        Array.Clear(Locks);
+        Array.Clear(Locks); Array.Clear(ShiftB); Array.Clear(ShiftF); Array.Clear(Ticks); Array.Clear(Geared);
         return _after!.OriginalFunction();
     }
 }

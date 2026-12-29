@@ -101,3 +101,5 @@ Repair test rows are off; restore by moving Tests/_off-20261227/repairtest.txt b
 - Firestorm (weather is still parked: needs Weather.txt from research/weather_table.txt, or Tests/weather.txt
   containing "Firestorm"): flakes fall under an orange light; log "firestorm boosts Fire" (x5/4) and "cuts Ice"
   (net x3/4). Ember flakes need the texture swap (research/firestorm_visuals.md) - not built yet.
+- Brave/Faith gear (with Tests\bravestacks.txt): a helmet wearer starts +3 Brave, hat/robe +3 Faith (log "wears a");
+  Bracers/Japa Mala/Cursed Ring tick 1 per turn up to 6 and don't drift back.
