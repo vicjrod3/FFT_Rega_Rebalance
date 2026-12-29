@@ -16,7 +16,7 @@ Regabond: "no or almost no permanent changes", with "different kinds of stacking
 | Kind | Stat | Gained from (section 4 events) | Per event | Max (from drift target) |
 |---|---|---|---|---|
 | **Valor** | Brave + | front/side weapon hit, survive a crit; KO an enemy (1 stack, locked for the battle, see below) | +3 Brave | 4 |
-| **Shaken** | Brave - | hit from behind, ally within 3 tiles KO'd, hanging back: ends its turn with no enemy within 5 tiles (Regabond 12-29; was idle within 3 of an enemy) | -3 Brave | 4 |
+| **Shaken** | Brave - | hit from behind, ally within 3 tiles KO'd, hanging back: ends its turn with no enemy within 5 tiles (Regabond 12-29; was idle within 3 of an enemy; skips each unit's first turn of every battle) | -3 Brave | 4 |
 | **Devotion** | Faith + | cast a Faith spell, healed or buffed by one, next to an ally | +3 Faith | 4 |
 | **Doubt** | Faith - | any spell on it misses; D1, D2, D4, D6 below | -3 Faith | 4 |
 

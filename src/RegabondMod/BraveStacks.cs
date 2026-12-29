@@ -58,6 +58,7 @@ internal sealed unsafe class BraveStacks
     private static readonly int[] Locks = new int[21];
     private static readonly int[] Once = new int[21];     // event bits used this turn of the unit
     private static readonly bool[] Open = new bool[21], Acted = new bool[21];
+    private static readonly int[] TurnsEnded = new int[21]; // turns this unit has ended this battle (Shaken hung back skips the first)
     private const int OValor = 1, OShaken = 2, ODevotion = 4, ODoubt = 8, OCast = 16, OHealed = 32, OCrit = 64, OBehind = 128;
 
     public static void Install(ExeImage exe, IReloadedHooks hooks, nint baseAddress, Action<string, bool> log, List<object> keep)
@@ -247,7 +248,8 @@ internal sealed unsafe class BraveStacks
                             u[UBrave] = (byte)Math.Clamp(nb, 0, 100); u[UFaith] = (byte)Math.Clamp(nf, 0, 100);
                             BattleLog.Write($"brave stacks: unit {s} drift: Brave {b} -> {nb}, Faith {f} -> {nf}");
                         }
-                        if (!foeNear) Move(s, false, -Step, "hung back, no enemy within 5 (Shaken)");
+                        if (!foeNear && TurnsEnded[s] > 0) Move(s, false, -Step, "hung back, no enemy within 5 (Shaken)"); // 2.32.6: never on a unit's first turn of the battle
+                        TurnsEnded[s]++;
                         if (allyNext) Move(s, true, Step, "next to an ally (Devotion)");
                         else if (!allyNear && foeClose) Move(s, true, -Step, "isolated near an enemy (Doubt, D1)"); // 2.32.5 (Regabond 12-29): only with an enemy within 3
                     }
@@ -260,7 +262,7 @@ internal sealed unsafe class BraveStacks
 
     private static nint OnInit()
     {
-        Array.Clear(Locks); Array.Clear(Once); Array.Clear(Open); Array.Clear(Acted); _diag = 0;
+        Array.Clear(Locks); Array.Clear(Once); Array.Clear(Open); Array.Clear(Acted); Array.Clear(TurnsEnded); _diag = 0;
         return _init!.OriginalFunction();
     }
 
