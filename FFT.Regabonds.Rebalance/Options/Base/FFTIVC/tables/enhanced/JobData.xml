@@ -889,7 +889,7 @@
     </Job>
     <Job>
       <Id>91</Id> <!-- Bard -->
-      <InnateAbilityId1>0</InnateAbilityId1> <!-- 2.39.1: Defense Boost dropped; innate is now "instant actions keep a dance going" (code) -->
+      <InnateAbilityId1>480</InnateAbilityId1> <!-- 2.39.1 (Regabond 12-29): Reequip (Equip Change) innate, Defense Boost dropped; Perform abilities +2 range (code) -->
       <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Clothing, HairAdornment, Hat, Bag, Cloth, Instrument, Book, Knife, Unarmed</EquippableItems>
       <HPGrowth>30</HPGrowth>
       <HPMultiplier>102</HPMultiplier>
@@ -903,7 +903,7 @@
     </Job>
     <Job>
       <Id>92</Id> <!-- Dancer -->
-      <InnateAbilityId1>0</InnateAbilityId1> <!-- 2.39.1: Defense Boost dropped; innate is now "instant actions keep a dance going" (code) -->
+      <InnateAbilityId1>480</InnateAbilityId1> <!-- 2.39.1 (Regabond 12-29): Reequip (Equip Change) innate, Defense Boost dropped; Perform abilities +2 range (code) -->
       <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Clothing, HairAdornment, Hat, Cloth, Instrument, Book, Bag, Knife, Unarmed</EquippableItems>
       <HPGrowth>30</HPGrowth>
       <HPMultiplier>102</HPMultiplier>

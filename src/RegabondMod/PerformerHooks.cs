@@ -46,6 +46,13 @@ internal sealed unsafe class PerformerHooks
     // Unit_ApplyMoveJumpBonuses (0x277C58, skeewirt): adds Move/Jump from the bits of +0x9C (0x20 = Movement +3).
     private const string MoveBonusSig = "4C 8B D9 85 D2 75 10 0F B7 41 32 66 89 41 30 0F B7 41 36 66 89 41 34 44 8A 91 9C 00 00 00";
     private static IHook<MoveBonusFn>? _moveBonus; private static MoveBonusFn? _moveBonusFn;
+    // AbilityAction_GetRecord (0x2BAD8C area, skeewirt): the ~40 readers of an ability's range, formula and cost.
+    private const string GetRecSig = "40 53 48 83 EC 20 48 63 D9 81 FB 6F 01 00 00 77 26 80 3D ?? ?? ?? ?? 00";
+    [Function(CallingConventions.Microsoft)] public delegate byte* RecFn(uint id);
+    private static IHook<RecFn>? _rec; private static RecFn? _recFn;
+    private const int PerformFirst = 86, PerformLast = 99, PerformerRange = 2, TurnSlotRva = 0x7B0708;
+    private static readonly byte[] BaseRange = new byte[PerformLast - PerformFirst + 1];
+    private static bool _rangesRead, _rangesUp; private static int* _turnSlot;
 
     private static IHook<VoidFn>? _f28, _f29, _crit; private static VoidFn? _f28Fn, _f29Fn, _critFn, _f56, _drainMp;
     private static IHook<ChargeFn>? _charge; private static ChargeFn? _chargeFn;
@@ -77,9 +84,44 @@ internal sealed unsafe class PerformerHooks
         nint mb = exe.Find(MoveBonusSig);
         if (mb != 0) { _moveBonus = hooks.CreateHook<MoveBonusFn>(_moveBonusFn = OnMoveBonus, (long)mb).Activate(); keep.Add(_moveBonus); }
         else log("Performer: Move/Jump bonus step not found - Swift Feet (488) still gives Movement +3's +3 Move.", true);
+        nint gr = exe.Find(GetRecSig);
+        _turnSlot = (int*)(b + TurnSlotRva);
+        if (gr != 0) { _rec = hooks.CreateHook<RecFn>(_recFn = OnGetRec, (long)gr).Activate(); keep.Add(_rec); }
+        else log("Performer: ability record reader not found - no +2 range for the Performer job.", true);
         if (ts != 0) { _turn = hooks.CreateHook<TurnStartFn>(_turnFn = OnTurnStart, (long)ts).Activate(); keep.Add(_turn); }
         log($"Performer: songs/dances reworked (0x{f28 - b:X}, 0x{f29 - b:X}); Finale {(crit != 0 ? "on" : "off")}, " +
             $"song-during-dance {(ch != 0 ? "on (untested)" : "off")}, Swift Feet {(ts != 0 ? "on" : "off")}.", false);
+    }
+
+    /// <summary>2.39.1 (Regabond): the Performer job (91/92) reaches 2 tiles farther with every Perform ability (86..99).
+    /// The working records are shared by all units, so their range bytes are raised while the unit in play (the acting
+    /// unit, else the turn unit) is a Performer and put back when it isn't; they are only written when that changes.</summary>
+    private static byte* OnGetRec(uint id)
+    {
+        byte* r = _rec!.OriginalFunction(id);
+        try
+        {
+            if (_actionTable == null) return r;
+            if (!_rangesRead)
+            {
+                if (id > 367 || r == null) return r; // the working copy is built by the first call
+                for (int i = 0; i < BaseRange.Length; i++) BaseRange[i] = _actionTable[(PerformFirst + i) * 20];
+                _rangesRead = true;
+            }
+            if (id < PerformFirst || id > PerformLast) return r;
+            byte* u = *_attacker;
+            if (u == null || Slot(u) < 0) { int t = *_turnSlot; u = t >= 0 && t < 21 ? Unit(t) : null; }
+            bool up = u != null && u[1] != 0xFF && (u[3] == 91 || u[3] == 92);
+            if (up != _rangesUp)
+            {
+                _rangesUp = up;
+                for (int i = 0; i < BaseRange.Length; i++)
+                    if (BaseRange[i] != 0) _actionTable[(PerformFirst + i) * 20] = (byte)(BaseRange[i] + (up ? PerformerRange : 0));
+                Log($"Perform ranges {(up ? "+2 (Performer)" : "back to normal")} for unit {(u != null ? Slot(u) : -1)}");
+            }
+        }
+        catch { }
+        return r;
     }
 
     private static bool Trial => *ReactionHooks.AutoPtr != 0;
@@ -185,15 +227,9 @@ internal sealed unsafe class PerformerHooks
     private static readonly long[] PendingAt = new long[32];
     private static byte* _actionTable; // the game's working action records (0x78B2E0, 20 bytes each, charge time +12)
 
-    /// <summary>2.39.1 (Regabond): instant = no charge time. Action records cover ids 0..367; Jump (0x18A..0x195) and
-    /// Charge (0x196..0x19D) wait; Items, Throw and Arithmeticks (0x170..0x189, 0x19E..0x1A5) are instant.</summary>
-    private static bool Instant(int id)
-    {
-        if (id < 0) return false;
-        if (id < 368) return _actionTable != null && _actionTable[id * 20 + 12] == 0;
-        if (id >= 0x18A && id <= 0x19D) return false;
-        return id <= 0x1A5;
-    } // battle slot -> dance to put back after a song
+    /// <summary>Songs (86..92). 2.39.1 (Regabond, 2026-12-29 08:47): a song keeps a dance going for any unit using
+    /// Perform abilities; every other action ends the dance, the Performer's included.</summary>
+    private static bool Song(int id) => id >= 86 && id <= 92;
 
     private static void RestoreDance(byte* u, int slot)
     {
@@ -222,12 +258,10 @@ internal sealed unsafe class PerformerHooks
                     // Seen live (2.39.0): by the time a song asks for the clear, the song has already replaced the
                     // charged ability (+0x1A2). Putting the dance back here made the game run the dance instead of the
                     // song, so skip the clear now and put the dance back once the song lands (OnSong).
-                    // Regabond 2026-12-29: the Performer's innate - any instant action keeps the dance going; only a
-                    // Performer by job (91/92), other jobs sing OR dance; charged actions still end it.
-                    if ((byte)state == 0 && Instant(now) && DanceOf[slot] != 0 && (u[3] == 91 || u[3] == 92))
+                    if ((byte)state == 0 && Song(now) && DanceOf[slot] != 0)
                     {
                         PendingDance[slot] = DanceOf[slot]; PendingAt[slot] = Environment.TickCount64;
-                        Log($"instant action {now} while dancing: the dance ({DanceOf[slot]}) goes on");
+                        Log($"song {now} while dancing: the dance ({DanceOf[slot]}) goes on");
                         return;
                     }
                     if ((byte)state == 0) DanceOf[slot] = 0;
