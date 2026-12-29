@@ -1,0 +1,132 @@
+using Reloaded.Hooks.Definitions;
+using Reloaded.Hooks.Definitions.X64;
+using IReloadedHooks = Reloaded.Hooks.ReloadedII.Interfaces.IReloadedHooks;
+
+namespace FFT.Regabonds.Rebalance;
+
+/// <summary>
+/// The one damage core (Regabond's go, 2026-12-28; research/build_plan_core.md step 2):
+/// result = 0.65 x Stat x Power x Spread, rounded.
+/// <list type="bullet">
+/// <item>Stat x Power is the game's own XA x YA. WeaponHooks sets the family stat as XA (PA; MA for staves and poles;
+/// (PA+MA)/2 for books, instruments and cloths; PA x (Brave+130)/200 for knight swords, katanas, fell swords and fists;
+/// 5 + 0.15 x level for guns and crossbows), YA stays the weapon's power (spells: their Y). Every later step of the
+/// game still runs: Doublehand, Attack Boost, Martial Arts, Protect/Shell, zodiac, critical hits, elements.</item>
+/// <item>Here, in the result finish step (0x30A11C, before the game's difficulty scale and its 999 clamp), the HP
+/// damage (+6) and HP healing (+8) of the scaled formulas are multiplied by 0.65 x spread.</item>
+/// <item>The spread is 90-110% (flails and bags 60-140%), drawn with the game's own battle random number
+/// (Battle_Rand15, 0x30D088). While the game simulates (the forecast and the AI's practice turns) that routine returns
+/// the middle of its range, so the forecast and the AI see exactly the average: 0.65 x XA x YA.</item>
+/// <item>Scaled formulas: the weapon ones (1, 2, 3, 5, 6, 7), damage magic (8) and healing magic (12), whose powers
+/// were set for this core (tools/core_step2_spells.py). Percentage, fixed, status and the other ability formulas are
+/// left alone (a later pass).</item>
+/// <item>Two callers besides the action resolve run the finish step: the reaction executor (0x3095E4: fixed results
+/// such as Damage Split, never scaled here) and the drain step (0x3062F0), which finishes the result itself, copies the
+/// drained HP to the caster and is then finished again by the resolve. The drain's own call is scaled and the
+/// resolve's second call for the same result is skipped, so the caster gets exactly what the target lost.</item>
+/// </list>
+/// Runs once per resolved target, no per-frame work.
+/// </summary>
+internal sealed unsafe class DamageCore
+{
+    /// <summary>On by default; Tests\oldcore.txt turns the whole core off (old formulas) for an A/B check.</summary>
+    public static bool On = true;
+    public const int ScalePercent = 65, SpreadLo = 90, SpreadHi = 110, WideLo = 60, WideHi = 140;
+    private const byte TypeFlail = 9, TypeBag = 0x11;
+
+    private static readonly bool[] Scaled = Make(1, 2, 3, 5, 6, 7, 8, 12);
+    private static readonly bool[] WeaponFormula = Make(1, 2, 3, 5, 6, 7);
+    private static bool[] Make(params int[] ids) { var a = new bool[256]; foreach (int i in ids) a[i] = true; return a; }
+
+    private const string FinishSig = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 50 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 48 " +
+                                     "48 8B 3D ?? ?? ?? ?? 33 DB 8B C3 F6 47 61 20 8D 73 01";
+    private const string RandSig = "83 3D ?? ?? ?? ?? 00 74 06 B8 00 40 00 00 C3 8B 0D";
+    private const string DrainSig = "48 83 EC 28 48 8B 05 ?? ?? ?? ?? 33 C9 F6 40 61 10 74 40 E8";
+    private const string ReactSig = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 0F BF 0D ?? ?? ?? ?? B8 B8 01 00 00 40 B7 01 66 3B C8";
+
+    [Function(CallingConventions.Microsoft)] public delegate int FinishFn(byte runHook, nint a2, nint a3, nint a4);
+    [Function(CallingConventions.Microsoft)] public delegate ushort RandFn();
+    [Function(CallingConventions.Microsoft)] public delegate void VoidFn();
+    [Function(CallingConventions.Microsoft)] public delegate int IntFn();
+
+    private IHook<FinishFn>? _finish; private FinishFn? _finishFn;
+    private IHook<VoidFn>? _drain; private VoidFn? _drainFn;
+    private IHook<IntFn>? _react; private IntFn? _reactFn;
+    private RandFn? _rand;
+    private short** _block;      // the action's result block (0x186AF70): +6 HP damage, +8 HP healing
+    private byte* _formula;      // the formula id of the action being resolved (0x7B0788)
+    private int* _simulating;    // non-zero during the forecast and the AI's practice turns (0x186AF80)
+    private int _inDrain, _inReaction;
+    private bool _skipOnce; private byte _skipFormula; private int _skipSum;
+
+    public static void Install(ExeImage exe, IReloadedHooks hooks, nint baseAddress, Action<string, bool> log, List<object> keep)
+    {
+        if (!On) { log("damage core OFF (Tests\\oldcore.txt): the old formulas apply.", true); return; }
+        nint f = exe.Find(FinishSig), r = exe.Find(RandSig), d = exe.Find(DrainSig), x = exe.Find(ReactSig);
+        if (f == 0 || r == 0 || d == 0 || x == 0)
+        { On = false; log("damage core: battle code not found - the old formulas apply.", true); return; }
+        // the block pointer (mov rdx, [rip+]) and the formula byte (mov al, [rip+]) as the finish step reads them
+        if (exe.ByteAt(f + 0x127) != 0x48 || exe.ByteAt(f + 0x128) != 0x8B || exe.ByteAt(f + 0x129) != 0x15 ||
+            exe.ByteAt(f + 0x184) != 0x8A || exe.ByteAt(f + 0x185) != 0x05)
+        { On = false; log("damage core: finish step doesn't match - the old formulas apply.", true); return; }
+        var c = new DamageCore
+        {
+            _block = (short**)(f + 0x12E + exe.Int32At(f + 0x12A)),
+            _formula = (byte*)(f + 0x18A + exe.Int32At(f + 0x186)),
+            _simulating = (int*)(r + 7 + exe.Int32At(r + 2)),
+        };
+        c._rand = hooks.CreateWrapper<RandFn>((long)r, out _);
+        c._finish = hooks.CreateHook<FinishFn>(c._finishFn = c.OnFinish, (long)f).Activate();
+        c._drain = hooks.CreateHook<VoidFn>(c._drainFn = c.OnDrain, (long)d).Activate();
+        c._react = hooks.CreateHook<IntFn>(c._reactFn = c.OnReact, (long)x).Activate();
+        keep.Add(c);
+        log($"damage core: weapon and magic results x0.{ScalePercent} x spread {SpreadLo}-{SpreadHi}% (flails, bags {WideLo}-{WideHi}%) " +
+            $"(finish hook at 0x{f - baseAddress:X}).", false);
+    }
+
+    private void OnDrain()
+    {
+        _inDrain++;
+        try { _drain!.OriginalFunction(); }
+        finally { _inDrain--; }
+    }
+
+    private int OnReact()
+    {
+        _inReaction++;
+        try { return _react!.OriginalFunction(); }
+        finally { _inReaction--; }
+    }
+
+    private int OnFinish(byte runHook, nint a2, nint a3, nint a4)
+    {
+        try { if (_inReaction == 0) Scale(); } catch { }
+        return _finish!.OriginalFunction(runHook, a2, a3, a4);
+    }
+
+    private void Scale()
+    {
+        byte f = *_formula;
+        short* blk = *_block;
+        if (blk == null || !Scaled[f]) { _skipOnce = false; return; }
+        int dmg = blk[3], heal = blk[4];
+        if (_skipOnce && _inDrain == 0)
+        {
+            _skipOnce = false;
+            if (f == _skipFormula && dmg + heal == _skipSum) return; // the resolve's second finish of a drained result
+        }
+        if (dmg <= 0 && heal <= 0) return;
+        bool wide = WeaponFormula[f] && WeaponHooks.WeaponTypeNow() is TypeFlail or TypeBag;
+        int lo = wide ? WideLo : SpreadLo, hi = wide ? WideHi : SpreadHi;
+        int roll = _rand!() & 0x7FFF;
+        long num = (long)ScalePercent * (lo * 32768L + (hi - lo) * (long)roll);   // x 1/(100 x 100 x 32768)
+        const long Den = 100L * 100 * 32768;
+        int nd = dmg > 0 ? (int)Math.Max(1, (dmg * num + Den / 2) / Den) : dmg;
+        int nh = heal > 0 ? (int)Math.Max(1, (heal * num + Den / 2) / Den) : heal;
+        blk[3] = (short)nd; blk[4] = (short)nh;
+        if (_inDrain > 0) { _skipOnce = true; _skipFormula = f; _skipSum = nd + nh; }
+        if (BattleLog.On && *_simulating == 0)
+            BattleLog.Write($"core: formula {f}{(wide ? " (wide spread)" : "")}: {(dmg > 0 ? $"damage {dmg} -> {nd}" : "")}" +
+                            $"{(heal > 0 ? $" healing {heal} -> {nh}" : "")} (x0.{ScalePercent} x {(lo * 32768L + (hi - lo) * (long)roll) / 32768.0:0.#}%)");
+    }
+}

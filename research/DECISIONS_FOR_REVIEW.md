@@ -285,3 +285,28 @@ Each entry: the question, what I chose, why. Everything here can be changed with
   items (258, 259) aren't in either armor table we ship, so they keep the game's values.
 - Existing saves: job multipliers apply at once (HP roughly doubles on current units); base stats only for new units.
   Regabond plans a new game for the real play test.
+
+## 2026-12-29 — core build step 2 (2.34.0), choices made while building
+- **Where the x0.65 x spread runs:** the result finish step (0x30A11C), before the game's difficulty scale and 999 clamp,
+  on HP damage and HP healing. Spread drawn with the game's Battle_Rand15, which returns the middle during the forecast
+  and the AI's practice turns, so both see the average.
+- **Formulas scaled now:** weapon formulas 1, 2, 3, 5, 6, 7, damage magic (8) and healing magic (12). Everything else
+  (Draw Out, Iaido, monk skills, Holy Sword, Geomancy, monster MA x Y skills, percentage/fixed ones) is unscaled: those
+  powers were set for the old stats and need their own pass (item 5, later passes). The magic gun's own spell (formula 4)
+  isn't scaled either.
+- **Spell powers for the default option (x1.3):** tiers 9 / 14 / 18, and 24 for the -ja tier (same steps). Every other
+  formula-8 spell is vanilla x 0.65 (Flare 30, Holy 32, summons 13-29, Zodiark 58, enemy spells too). Heals: Cure 11,
+  Cura 17, Curaga 22, Curaja 29, Moogle 8, Faerie 16. The x1.0 option keeps meaning 1/1.3 of the default for damage
+  spells (tier 1 = 7); heals were never in that option. The option itself is untouched (final options pass, #15).
+- **Fists:** PA x (Brave+130)/200 x 3; the game's own Brawler x1.5 makes the Monk's 4.5. Brawler's level growth retired.
+- **Guns and crossbows:** 5 + 0.15 x level in place of PA (crossbows were PA). Gun formula 3 keeps the mod's routine with
+  that stat.
+- **Retired with the core:** axe/flail/bag narrowing rolls (axes now plain PA, flails/bags PA with a 60-140% spread),
+  Speed in knife/ninja/bow damage, the old fist and gun stats. Kept: Doublehand x1.5, spellblades (PA+MA)/2, procs,
+  Brave status rule. The Dual Wield x0.8 test switch stays a switch until the step 4 WPs.
+- **Drain results** (formula 6) are finished twice by the game; the drain's own call is scaled and the resolve's second
+  call is skipped, so the caster gains what the target lost. Reaction results (Damage Split etc.) are never scaled.
+- **Text:** item Scaling lines changed to match (PA and Speed -> PA; axes PA; flails/bags PA (60-140%); guns and
+  crossbows Level). Spell text has no numbers, so it didn't change.
+- **A/B switch:** Tests\oldcore.txt turns the whole core off (old formulas, old XA rules). The spell powers stay the new
+  ones, so with the switch on spells are weak; it's only for comparing weapon numbers.

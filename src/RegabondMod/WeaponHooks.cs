@@ -158,7 +158,8 @@ internal sealed unsafe class WeaponHooks
             _critical = _hooks.CreateWrapper<VoidFn>((long)Rel(g + 45, g + 41), out _);
             _damage = _hooks.CreateWrapper<VoidFn>((long)Rel(g + 54, g + 50), out _);
             _gunHook = _hooks.CreateHook<VoidFn>(_gunFn = OnGun, (long)g).Activate();
-            _log($"guns: WP x ({GunBase} + level/{GunLevelDivisor}) (hook at 0x{g - _base:X}).", false);
+            _log(DamageCore.On ? $"guns: WP x ({CoreGunBase} + 0.15 x level), then the damage core (hook at 0x{g - _base:X})."
+                               : $"guns: WP x ({GunBase} + level/{GunLevelDivisor}) (hook at 0x{g - _base:X}).", false);
         }
         catch (Exception e) { _log($"gun hook failed ({e.Message}) - guns keep WP x WP.", true); }
     }
@@ -168,8 +169,10 @@ internal sealed unsafe class WeaponHooks
         try
         {
             _itemData = _hooks.CreateWrapper<ItemDataFn>((long)itemData, out _);
+            s_itemData = _itemData; s_weaponId = _weaponId;
             _xaHook = _hooks.CreateHook<VoidFn>(_xaFn = OnWeaponXa, (long)w).Activate();
-            _log($"axes 75-100% of PA, flails 50-100%, fists PA x (Brave + {FistBraveAdd}) / {FistDivisor} (hook at 0x{w - _base:X}).", false);
+            _log(DamageCore.On ? $"weapon stat by family (damage core): PA; MA; (PA+MA)/2; PA x (Brave+{CoreBraveAdd})/{CoreBraveDiv}; guns and crossbows {CoreGunBase} + 0.15 x level (hook at 0x{w - _base:X})."
+                               : $"axes 75-100% of PA, flails 50-100%, fists PA x (Brave + {FistBraveAdd}) / {FistDivisor} (hook at 0x{w - _base:X}).", false);
         }
         catch (Exception e) { _log($"axe/flail hook failed ({e.Message}) - they keep 1..PA.", true); }
     }
@@ -263,7 +266,7 @@ internal sealed unsafe class WeaponHooks
             _bAttacker = Rel(b + 0x3A, b + 0x36); _bWeapon = Rel(b + 0x67, b + 0x62);
             if (_bXa != _xa) { _log("damage boost step reads another XA - Brawler stays x1.5, Doublehand x2.", true); return; }
             _boostHook = _hooks.CreateHook<VoidFn>(_boostFn = OnBoost, (long)b).Activate();
-            _log($"Doublehand x{DoublehandPercent / 100.0:0.0#}; Brawler x1.5 rising to x2.5 at Lv99 (hook at 0x{b - _base:X}).", false);
+            _log($"Doublehand x{DoublehandPercent / 100.0:0.0#}; Brawler {(DamageCore.On ? "x1.5 (the game's)" : "x1.5 rising to x2.5 at Lv99")} (hook at 0x{b - _base:X}).", false);
         }
         catch (Exception e) { _log($"damage boost hook failed ({e.Message}).", true); }
     }
@@ -277,7 +280,7 @@ internal sealed unsafe class WeaponHooks
             if ((*(byte*)_bFlags & 5) == 4 && *(byte*)_bTwoHands != 0)
                 v = v * DoublehandPercent / 200; // the game doubles it next
             byte* a = *(byte**)_bAttacker;
-            if (*(ushort*)_bWeapon == 0 && a != null && (a[0x9A] & 0x20) != 0)
+            if (!DamageCore.On && *(ushort*)_bWeapon == 0 && a != null && (a[0x9A] & 0x20) != 0)
             {
                 int lv = Math.Clamp((int)a[0x29], 1, 99);
                 v = v * (150 + lv) / 150; // the game's x1.5 follows: x(1.5 + level/100) in all
@@ -462,7 +465,7 @@ internal sealed unsafe class WeaponHooks
         if (attacker == null) { _gunHook!.OriginalFunction(); return; }
         byte wp = *(byte*)_wp;
         *(short*)_ya = wp;
-        *(short*)_xa = (short)(GunBase + attacker[0x29] / GunLevelDivisor + *(byte*)_bonus);
+        *(short*)_xa = (short)((DamageCore.On ? CoreGunStat(attacker[0x29]) : GunBase + attacker[0x29] / GunLevelDivisor) + *(byte*)_bonus);
         _modifiers!(); // Attack Boost, Defense Boost, Protect, zodiac... as for any weapon
         _critical!();
         _damage!();    // XA x YA
@@ -495,10 +498,68 @@ internal sealed unsafe class WeaponHooks
         if (BattleLog.On) BattleLog.Write($"dual wield: XA {before} -> {*(short*)_xa} ({DualWieldPercent}%)");
     }
 
+    private static ItemDataFn? s_itemData;
+    private static nint s_weaponId;
+    /// <summary>The weapon type (item data +5) of the weapon in the current action, -1 if unknown (DamageCore's spread).</summary>
+    internal static int WeaponTypeNow()
+    {
+        if (s_itemData == null || s_weaponId == 0) return -1;
+        ushort id = *(ushort*)s_weaponId;
+        return id == 0 ? 0 : *(byte*)(s_itemData(id) + 5);
+    }
+
+    // Core 3.0 (DamageCore): the family stat as XA; YA stays the weapon power. The finish step then applies x0.65 x spread.
+    public const int CoreBraveAdd = 130, CoreBraveDiv = 200, CoreFistPower = 3; // fists x3, Brawler's x1.5 -> 4.5
+    public const int CoreGunBase = 5, CoreGunPerLv20 = 3;                       // guns and crossbows: 5 + 0.15 x level
+    private const byte TypeKnife = 1, TypeNinja = 2, TypeKnightSword = 4, TypeKatana = 5, TypeCrossbow = 11, TypeBow = 12,
+                       TypeStar = 32, TypeFellSword = 35;
+    public static int CoreGunStat(int level) => CoreGunBase + level * CoreGunPerLv20 / 20;
+
+    /// <summary>Sets XA for the core and returns true; false leaves the game's XA (types whose vanilla stat is already
+    /// the family stat: PA for swords, rods, spears; MA for staves, poles; (PA+MA)/2 for books, harps, cloths).</summary>
+    private bool CoreXa(ushort id, byte* a)
+    {
+        int pa = a[0x3E];
+        if (id == 0 || (_itemData != null && *(byte*)(_itemData(id) + 5) == 0))
+        {
+            *(short*)_xa = (short)Math.Max(1, pa * (a[0x2B] + CoreBraveAdd) * CoreFistPower / (CoreBraveDiv * 2));
+            *(short*)(_xa + 2) = 2;
+            return true;
+        }
+        if (Spellblades.Contains(id)) { *(short*)_xa = (short)((pa + a[0x3F]) / 2); return true; }
+        byte type = *(byte*)(_itemData!(id) + 5);
+        short v;
+        switch (type)
+        {
+            case TypeKnife: case TypeNinja: case TypeBow: case TypeStar:
+            case TypeAxe: case TypeFlail: case TypeBag: v = (short)pa; break;
+            case TypeKnightSword: case TypeKatana: case TypeFellSword: v = (short)(pa * (a[0x2B] + CoreBraveAdd) / CoreBraveDiv); break;
+            case TypeGun: case TypeCrossbow: v = (short)CoreGunStat(a[0x29]); break;
+            default: return false;
+        }
+        *(short*)_xa = Math.Max((short)1, v);
+        if (type == TypeAxe && GearEffects.On && _defender != 0)
+        {
+            byte* d = *(byte**)_defender;
+            if (d != null && AxeCleave.MainX >= 0 && (d[0x4F] != AxeCleave.MainX || d[0x50] != AxeCleave.MainY))
+            {
+                *(short*)_xa = (short)Math.Max(1, (*(short*)_xa + 1) / 2);
+                if (BattleLog.On) BattleLog.Write($"axe side tile: {BattleLog.Unit(d)} takes half (XA {*(short*)_xa})");
+            }
+        }
+        return true;
+    }
+
     private void OnWeaponXaInner()
     {
         _xaHook!.OriginalFunction();
         ushort id = *(ushort*)_weaponId;
+        if (DamageCore.On)
+        {
+            byte* ca = *(byte**)_attacker;
+            if (ca != null) CoreXa(id, ca);
+            return;
+        }
         if (id == 0 || (_itemData != null && *(byte*)(_itemData(id) + 5) == 0))
         {
             // Bare hands (Regabond, 2026-12-21): PA x (Brave + 40) / 30 instead of PA x PA x Brave/100, so fists grow

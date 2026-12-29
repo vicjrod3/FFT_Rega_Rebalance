@@ -71,6 +71,8 @@ public class Mod : IMod
         GuildHooks.RecruitStats = File.Exists(Path.Combine(modDir, "Tests", "recruitstats.txt")); // core 3.0 step 1 check
         GearEffects.On = File.Exists(Path.Combine(modDir, "Tests", "geareffects.txt")); // 2.31.0 test: knife/flail/armor/axe/rod effects
         WeaponHooks.ProcStackOn = File.Exists(Path.Combine(modDir, "Tests", "procstack.txt")); // 2.18.0 test: spell + status on one weapon
+        DamageCore.On = !File.Exists(Path.Combine(modDir, "Tests", "oldcore.txt")); // core 3.0 step 2: on unless this test file exists
+        try { DamageCore.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { DamageCore.On = false; log($"damage core failed: {e.Message}", true); }
         try { _weaponHooks = new WeaponHooks(exe, hooks, exeBase, log); } catch (Exception e) { log($"weapon hooks failed: {e.Message}", true); }
         EvasionHooks.KnightParry = config.GenericInnates == OnOff.On;
         try { EvasionHooks.Install(exe, hooks, exeBase, Path.Combine(modDir, "ItemEvasion.txt"), log, _keep); } catch (Exception e) { log($"item evasion failed: {e.Message}", true); }
