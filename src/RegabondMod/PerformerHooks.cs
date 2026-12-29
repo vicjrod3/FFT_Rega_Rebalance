@@ -100,6 +100,11 @@ internal sealed unsafe class PerformerHooks
         _f28!.OriginalFunction();
         try
         {
+            byte* a = *_attacker; int sa = a != null ? Slot(a) : -1;
+            // The game runs this once per target and picks the formula from the charged ability, so the dance
+            // goes back only at the next dance tick (OnCharge) or turn start - seen live: putting it back here
+            // turned the song's later targets into Slow Dance targets.
+            if (!Trial && sa >= 0 && sa < SongDone.Length && PendingDance[sa] != 0) SongDone[sa] = true;
             if (!Landed(out byte* r)) return;
             byte* t = *_target;
             switch (*_ability)
@@ -167,6 +172,15 @@ internal sealed unsafe class PerformerHooks
     }
 
     private static readonly ushort[] DanceOf = new ushort[32]; // battle slot -> the dance it is performing
+    private static readonly ushort[] PendingDance = new ushort[32];
+    private static readonly bool[] SongDone = new bool[32]; // battle slot -> dance to put back after a song
+
+    private static void RestoreDance(byte* u, int slot)
+    {
+        *(ushort*)(u + UCharged) = PendingDance[slot];
+        Log($"song done: unit {slot} back to its dance ({PendingDance[slot]})");
+        PendingDance[slot] = 0; SongDone[slot] = false;
+    }
 
     private static void OnCharge(byte* u, int state)
     {
@@ -179,12 +193,16 @@ internal sealed unsafe class PerformerHooks
                 Log($"charge state {state & 0xFF} for unit {slot}: performing {charged}, current ability {now}");
                 if (slot >= 0 && slot < DanceOf.Length)
                 {
+                    // The song's own setup calls this with state 255 right after the clear: put the dance back only
+                    // once the song has landed (the next call is the dance tick, which reads +0x1A2 after this).
+                    if (PendingDance[slot] != 0 && SongDone[slot]) { RestoreDance(u, slot); charged = *(ushort*)(u + UCharged); }
                     if (charged >= 93 && charged <= 99) DanceOf[slot] = charged;
                     // Seen live (2.39.0): by the time a song asks for the clear, the song has already replaced the
-                    // charged ability (+0x1A2), so remember the dance from its own ticks and put it back.
-                    if ((byte)state == 0 && now >= 86 && now <= 92 && DanceOf[slot] != 0)
+                    // charged ability (+0x1A2). Putting the dance back here made the game run the dance instead of the
+                    // song, so skip the clear now and put the dance back once the song lands (OnSong).
+                    if ((byte)state == 0 && now >= 86 && now <= 92 && DanceOf[slot] != 0 && (u[3] == 91 || u[3] == 92)) // Regabond 2026-12-29: only a Performer by job; others sing OR dance
                     {
-                        *(ushort*)(u + UCharged) = DanceOf[slot];
+                        PendingDance[slot] = DanceOf[slot];
                         Log($"a song while dancing: the dance ({DanceOf[slot]}) goes on");
                         return;
                     }
@@ -210,6 +228,8 @@ internal sealed unsafe class PerformerHooks
             }
             byte* u = (byte*)unit; int s = Slot(u);
             if (s < 0 || !Present(u)) return res;
+            for (int k = 0; k < SongDone.Length; k++) if (SongDone[k] && PendingDance[k] != 0) RestoreDance(Unit(k), k);
+            { ushort c = *(ushort*)(u + UCharged); if ((u[UStatus] & 0x01) != 0 && c >= 93 && c <= 99) DanceOf[s] = c; } // also after a reload
             for (int k = 0; k < 21; k++)
             {
                 byte* p = Unit(k);

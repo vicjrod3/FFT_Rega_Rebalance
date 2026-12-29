@@ -20,6 +20,11 @@ internal sealed unsafe class MoveHooks
 
     [Function(CallingConventions.Microsoft)] public delegate int AfterMoveFn(byte* unit);
     [Function(CallingConventions.Microsoft)] public delegate byte GainFn();
+    // The stop-tile flags (0x271AC0, skeewirt's Battle_ComputeStopTileFlags): bit 2 asks for the after-move step, and
+    // the game sets it only from the four after-move bits, so Encore Step (no bit of its own) adds it itself.
+    private const string StopFlagsSig = "48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 48 89 78 20 41 56 48 83 EC 20 44 0F B6 41 51 48 8B F1 0F B6 51 50 41 B1 41";
+    [Function(CallingConventions.Microsoft)] public delegate uint StopFlagsFn(byte* unit);
+    private IHook<StopFlagsFn>? _stop; private StopFlagsFn? _stopFn;
 
     private IHook<AfterMoveFn>? _hook; private AfterMoveFn? _fn; private GainFn? _gain;
 
@@ -30,13 +35,24 @@ internal sealed unsafe class MoveHooks
         var h = new MoveHooks();
         h._gain = hooks.CreateWrapper<GainFn>((long)gain, out _);
         h._hook = hooks.CreateHook<AfterMoveFn>(h._fn = h.OnAfterMove, (long)after).Activate();
+        nint stop = exe.Find(StopFlagsSig);
+        if (stop != 0) h._stop = hooks.CreateHook<StopFlagsFn>(h._stopFn = h.OnStopFlags, (long)stop).Activate();
+        else log("stop-tile flags not found - Encore Step won't trigger.", true);
         keep.Add(h);
         log($"after-move abilities stack (Lifefont, Manafont, Accrue EXP/JP; hook at 0x{after - baseAddress:X}).", false);
+    }
+
+    private uint OnStopFlags(byte* u)
+    {
+        uint f = _stop!.OriginalFunction(u);
+        try { if (u != null && *(ushort*)(u + 0x18) == PerformerHooks.EncoreStep) f |= 2; } catch { }
+        return f;
     }
 
     private int OnAfterMove(byte* u)
     {
         int r = _hook!.OriginalFunction(u);
+        if (u != null && BattleLog.On && *(ushort*)(u + 0x18) == PerformerHooks.EncoreStep) BattleLog.Write($"after move: unit {u[1]} movement ability {*(ushort*)(u + 0x18)}, step result {r}");
         if (r == 0) PerformerHooks.AfterMove(u); // Encore Step (2.38.0)
         if (r != 0 || u == null) return r;
         bool life = (u[0x9C] & 0x01) != 0, mana = (u[0x9D] & 0x80) != 0, exp = (u[0x9D] & 0x40) != 0, jp = (u[0x9D] & 0x20) != 0;
