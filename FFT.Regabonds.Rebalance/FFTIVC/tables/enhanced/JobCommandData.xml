@@ -27,6 +27,10 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
   <Version>1</Version>
   <Entries>
     <JobCommand>
+      <Id>5</Id> <!-- Fundaments (Squire): 2.39.1 adds Steel (one ally within 2, Brave) -->
+      <AbilityId5>151</AbilityId5>
+    </JobCommand>
+    <JobCommand>
       <Id>6</Id> <!-- Items (Chemist): 2.39.1 adds Throw Bombs in a free slot (Regabond: Chemists throw bombs too) -->
       <AbilityId15>393</AbilityId15>
     </JobCommand>

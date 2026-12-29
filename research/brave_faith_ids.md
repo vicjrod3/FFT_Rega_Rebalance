@@ -13,3 +13,18 @@
 - New consumables need item ids (same open question as the Oil Bomb: whether the loader can define WotL rows
   283-315) and Item-command ability ids (none free after 381; 382-393 are Throw). Likely route: one hook on the Item
   command that reads the item used, with the four items sharing one existing ability row, or repurposing items.
+
+## Decided / built (2026-12-29, coordinator)
+- **Steel built:** added to the Squire's Fundaments (skillset 5, slot 5), range 3 -> 2, text "Cheers on an ally within
+  2 tiles...". Ramza keeps it too. tools/steel_squire.py.
+- **Prayer -> id 40** (empty), White Mage. Not built yet: needs its action row (formula for a Faith change), text and
+  the White Mage skillset slot.
+
+## Candidates to replace (Regabond picks; the skillsets have free slots, it's the ability ids that are short)
+Knight, for Stand Fast:
+- **Rend MP (142):** the weakest Rend; MP damage only matters on casters, and Rend Magick already answers casters.
+- **Rend Speed (143):** a small Speed cut that Slow, Speedsap and the Dancers' Slow Dance already cover.
+Monk, for Inner Calm:
+- **Doom Fist (104):** a slow, unreliable Doom (3 turns) that few players use; status-only on a damage job.
+- **Purification (105):** Esuna-like cleanse that overlaps White Mage Esuna and Chemist Remedy.
+My picks: Rend Speed and Doom Fist.
