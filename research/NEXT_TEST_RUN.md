@@ -95,3 +95,6 @@ Repair test rows are off; restore by moving Tests/_off-20261227/repairtest.txt b
 - Swift Feet (488) equipped: the Performer's own Move is NOT +3; an ally starting its turn within 2 gets Move +1.
 - Performer job text shows the new innate; no Defense Boost.
 - Last Waltz, Magick Melody, Nameless Song (untested in 2.39).
+- GJP: buy an ability that takes JP from GJP; screenshot the learn screen right after. Which part is stale (row grey
+  state, the gJP number, the cost)? Then reopen and compare.
+- Learn screen costs: Encore Step 300, Teleport 260, Zodiark 400.

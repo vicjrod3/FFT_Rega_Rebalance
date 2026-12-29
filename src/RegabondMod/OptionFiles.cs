@@ -271,16 +271,27 @@ public static class OptionFiles
     {
         if (!File.Exists(src))
             throw new FileNotFoundException("Option file missing", src);
-        WriteIfDifferent(dst, File.ReadAllBytes(src), changed);
+        WriteIfDifferent(dst, Retry(() => File.ReadAllBytes(src)), changed);
     }
 
     private static void WriteIfDifferent(string dst, byte[] bytes, List<string> changed)
     {
-        if (File.Exists(dst) && bytes.AsSpan().SequenceEqual(File.ReadAllBytes(dst)))
+        if (File.Exists(dst) && bytes.AsSpan().SequenceEqual(Retry(() => File.ReadAllBytes(dst))))
             return;
         Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
-        File.WriteAllBytes(dst, bytes);
+        Retry(() => { File.WriteAllBytes(dst, bytes); return 0; });
         changed.Add(dst);
+    }
+
+    /// <summary>2.39.1: the mod loader can hold a table open for a moment at startup ("being used by another
+    /// process", seen with JobData.xml); try again for up to ~2 s before giving up. Costs nothing when the file is free.</summary>
+    private static T Retry<T>(Func<T> io)
+    {
+        for (int i = 0; ; i++)
+        {
+            try { return io(); }
+            catch (IOException e) when (i < 20 && e is not FileNotFoundException && e is not DirectoryNotFoundException) { Thread.Sleep(100); }
+        }
     }
 
     private static void DeleteIfPresent(string path, List<string> changed)

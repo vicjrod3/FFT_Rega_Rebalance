@@ -369,3 +369,11 @@ Each entry: the question, what I chose, why. Everything here can be changed with
   ability of its own (options K1-K4 to propose); until then that's how it stands.
 - Encore Step needed the stop-tile flag bit 2 (MoveHooks) to fire at all; now confirmed in game.
 - Item 106 (rare Javelin, strongest polearm) is NOT to be reused; Oil Bomb waits for a free id (WotL range check).
+- JP costs: the learn screens read the cost from ability.en.nxd (JpCost1 + 256*JpCost2), not AbilityData.xml.
+  358 of 361 already matched; tools/sync_jp_costs.py now copies the XML costs into all 6 copies. Changed:
+  Encore Step 320 -> 300, Teleport 1200 -> 260 (OPTIONS.md: Regabond 260), FOR REVIEW Zodiark 4000 -> 400
+  (OPTIONS.md lists Regabond 400; until now the game showed 4000).
+- OptionFiles: file reads/writes retry for up to ~2 s when another process holds the file (the JobData lock).
+- GJP learn-row refresh: NOT fixed. The log shows the learn list is rebuilt right after each GJP purchase with the new
+  pool, so the lists themselves are current; I couldn't pin which on-screen part stayed stale. Needs a screenshot
+  next test (see NEXT_TEST_RUN).
