@@ -1,5 +1,9 @@
 # Performer rework (Regabond's sheet, 2026-12-29)
 
+**Decided (Regabond, 2026-12-29):** one merged job (the one-id sprite plan below); movement keeps Encore Step (P19a)
+and Crowd Pleaser (P19b), which is Gil Snapper (439) renamed and moved here; innate: recommendation below, awaiting
+his pick.
+
 Bard and Dancer become one Performer job. Numbering P1–P20 follows his sheet, top to bottom.
 Feasibility: **data** = table edit only; **small code** = a hook that branches on the ability id; **code** = new mechanic.
 
@@ -33,8 +37,9 @@ Feasibility: **data** = table edit only; **small code** = a hook that branches o
     innate, so they play identically.
 - **Equipment:** the two lists already match except Books (Bard only). Proposal: use the union, Bard's list, so both get
   Books.
-- **Innate:** Bard has Magick Defense Boost, Dancer Defense Boost. Proposal: give both one innate. Pick one, or replace
-  them with a new one later.
+- **Innate:** Bard has Magick Defense Boost, Dancer Defense Boost. Recommendation: **Defense Boost**. Dances reaching 6
+  tiles put the Performer near the front, where physical hits are the main threat; casters are already handled by
+  Shell from Nameless Song.
 
 ## Songs (allies, radius 4, instant)
 | # | Ability | New effect | Proposed numbers | Feasibility |
@@ -65,7 +70,7 @@ P15 Magick Surge, P16 Faith Surge, P17 Strength Surge, P18 Bravery Surge.
 | # | Idea | Effect | Feasibility |
 |---|---|---|---|
 | P19a | Encore Step | When it moves, allies within 2 regain 5% of max HP (Move-HP Up aimed outward) | code |
-| P19b | Crowd Pleaser | Moving earns JP (a copy of vanilla's Move-Get JP effect) | data |
+| P19b | Crowd Pleaser (was Gil Snapper, 439) | Gains gil when damaged, as Gil Snapper does (moved here and renamed). As a movement ability (gil on each move) it would need code | data as a reaction |
 | P19c | Light Feet | Move +1 and ignores terrain movement cost | code (Move +1 alone is data) |
 | P20 | Curtain Call | Teleport up to 3 tiles (Teleport, shorter, never fails) | code |
 
