@@ -61,7 +61,7 @@ internal static unsafe class Weather
     private static Kind? _force;           // Tests\weather.txt: every random battle gets this weather
     private static string _forceFile = "", _probeFile = ""; // re-read at each encounter roll (once per encounter), so a test can switch kinds
     public static bool Probe;              // Tests\weatherprobe.txt: mid-battle change and tint probe (logging)
-    private static int _turns; private static bool _probed; private static int _cmdLogged;
+    private static int _turns; private static bool _probed, _retinted; private static int _cmdLogged;
     private static readonly object _reachLock = new();
     private static readonly HashSet<int> _fogLogged = new();
 
@@ -94,8 +94,7 @@ internal static unsafe class Weather
         _elem = hooks.CreateHook<VoidFn>(_elemFn = OnElem, (long)elem).Activate();
         _reach = hooks.CreateHook<UnitFn>(_reachFn = OnReach, (long)reach).Activate();
         keep.Add(_roll); keep.Add(_cmd); keep.Add(_elem); keep.Add(_reach);
-        if (probeHook)
-        {
+        {   // 2.40.0: always (the tint is set again at the first turn start; the probe also uses it)
             nint t = exe.Find(TurnStartSig);
             if (t != 0) { _turn = hooks.CreateHook<TurnFn>(_turnFn = OnTurn, (long)t).Activate(); keep.Add(_turn); }
         }
@@ -170,7 +169,7 @@ internal static unsafe class Weather
         {
             if (_pending != null && *_mode == 1)
             {
-                _active = _pending; _activeMap = _pendingMap; _pending = null; _turns = 0; _probed = false; _fogLogged.Clear();
+                _active = _pending; _activeMap = _pendingMap; _pending = null; _turns = 0; _probed = false; _retinted = false; _fogLogged.Clear();
                 // Firestorm reuses the snow drops (the snow bit) - embers in place of flakes need the texture swap
                 // (research/firestorm_visuals.md); until then the flakes fall under an orange light.
                 if (_active is Kind.Snow or Kind.Firestorm) { *_bits = (*_bits & ~2) | 1; }
@@ -260,7 +259,20 @@ internal static unsafe class Weather
     private static int OnTurn(int ct, nint unit)
     {
         int res = _turn!.OriginalFunction(ct, unit);
-        if (_off || !Probe || _active == null || _probed || (ReactionHooks.AutoPtr != null && *ReactionHooks.AutoPtr != 0)) return res;
+        if (_off || _active == null || (ReactionHooks.AutoPtr != null && *ReactionHooks.AutoPtr != 0)) return res;
+        if (!_retinted)
+        {   // 2.40.0: the map-load tint didn't show (2026-12-29 run); see whether the game reset it, and set it again
+            _retinted = true;
+            try
+            {
+                nint rend = *(nint*)(_base + RendererRva);
+                if (rend != 0) { float* c = (float*)(rend + PostBlock + LutColour); BattleLog.Write($"weather: first turn, colour lookup reads {c[0]:0.###} {c[1]:0.###} {c[2]:0.###} / {c[3]:0.###} {c[4]:0.###} {c[5]:0.###} / {c[6]:0.###} {c[7]:0.###} {c[8]:0.###}, +9 {c[9]:0.###}, +10 {c[10]:0.###}"); }
+                if (_active == Kind.Fog) Tint(0.58f, 0.58f, 0.60f, "fog (first turn)");
+                if (_active == Kind.Firestorm) Tint(0.68f, 0.47f, 0.36f, "firestorm (first turn)");
+            }
+            catch (Exception e) { Off(e); }
+        }
+        if (!Probe || _probed) return res;
         try
         {
             if (++_turns < 3) return res;

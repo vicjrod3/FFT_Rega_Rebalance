@@ -233,6 +233,7 @@ internal sealed unsafe class BraveStacks
         }
         catch (Exception e) { Off("apply", e); }
         int res = _apply!.OriginalFunction(slot);
+        PerformerHooks.AfterApply(slot, actor);
         if (!watchKo || _off) return res;
         try
         {

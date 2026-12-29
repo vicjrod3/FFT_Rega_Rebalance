@@ -40,6 +40,22 @@ internal sealed unsafe class PerformerHooks
                       UCharged = 0x1A2, UTeam = 0x1EE, UMoveAbility = 0x18;
 
     [Function(CallingConventions.Microsoft)] public delegate void VoidFn();
+    // BattleDialog_SetDialog (0x14D4CC, skeewirt): loads a UIDialog row into the battle dialog. Probe only (logs the row
+    // and the turn unit's state when a dialog opens); nothing is changed.
+    private const string DialogSig = "48 89 5C 24 08 57 48 83 EC 20 83 A1 B8 01 00 00 00 48 8B F9 48 83 C1 40 45 33 C9 41 B0 01 8B DA E8";
+    [Function(CallingConventions.Microsoft)] public delegate int DialogFn(nint dlg, int row);
+    private static IHook<DialogFn>? _dialog; private static DialogFn? _dialogFn;
+    private static int OnDialog(nint dlg, int row)
+    {
+        try
+        {
+            int t = _turnSlot != null ? *_turnSlot : -1; byte* u = t >= 0 && t < 21 ? Unit(t) : null;
+            if (BattleLog.On) BattleLog.Write($"performer probe: battle dialog row {row} (0x{row:X}); turn unit {t}" +
+                (u != null ? $" status 0x{u[UStatus]:X2} charged {*(ushort*)(u + UCharged)} +0x154 0x{u[0x154]:X2}" : ""));
+        }
+        catch { }
+        return _dialog!.OriginalFunction(dlg, row);
+    }
     [Function(CallingConventions.Microsoft)] public delegate void ChargeFn(byte* unit, int state);
     [Function(CallingConventions.Microsoft)] public delegate int TurnStartFn(int ct, nint unit);
     [Function(CallingConventions.Microsoft)] public delegate void MoveBonusFn(byte* unit, int keepHpMp);
@@ -89,6 +105,8 @@ internal sealed unsafe class PerformerHooks
         if (gr != 0) { _rec = hooks.CreateHook<RecFn>(_recFn = OnGetRec, (long)gr).Activate(); keep.Add(_rec); }
         else log("Performer: ability record reader not found - no +2 range for the Performer job.", true);
         if (ts != 0) { _turn = hooks.CreateHook<TurnStartFn>(_turnFn = OnTurnStart, (long)ts).Activate(); keep.Add(_turn); }
+        nint dlg = exe.Find(DialogSig); // probe: which battle dialog row is the "cancels the performance" notice
+        if (dlg != 0) { _dialog = hooks.CreateHook<DialogFn>(_dialogFn = OnDialog, (long)dlg).Activate(); keep.Add(_dialog); }
         log($"Performer: songs/dances reworked (0x{f28 - b:X}, 0x{f29 - b:X}); Finale {(crit != 0 ? "on" : "off")}, " +
             $"song-during-dance {(ch != 0 ? "on (untested)" : "off")}, Swift Feet {(ts != 0 ? "on" : "off")}.", false);
     }
@@ -161,6 +179,8 @@ internal sealed unsafe class PerformerHooks
             // goes back only at the next dance tick (OnCharge) or turn start - seen live: putting it back here
             // turned the song's later targets into Slow Dance targets.
             if (!Trial && sa >= 0 && sa < SongDone.Length && PendingDance[sa] != 0) SongDone[sa] = true;
+            // Finale carries no CT change in the forecast either (the preview showed "CT = 100"), nor in the AI's trials.
+            if (*_ability == 92 && *_result != null) { byte* f = *_result; f[0x15] = 0; f[0x27] &= 0xFE; }
             if (!Landed(out byte* r)) return;
             byte* t = *_target;
             switch (*_ability)
@@ -305,6 +325,7 @@ internal sealed unsafe class PerformerHooks
                 if (o[UMove] == _swiftMove) o[UMove]--;
                 _swiftSlot = -1;
             }
+            if (_encore.Count > 0) EncoreCheck();
             byte* u = (byte*)unit; int s = Slot(u);
             if (s < 0 || !Present(u)) return res;
             for (int k = 0; k < 21; k++) if (PendingDance[k] != 0) RestoreDance(Unit(k), k); // the action is over by now
@@ -322,6 +343,25 @@ internal sealed unsafe class PerformerHooks
         return res;
     }
 
+    /// <summary>From BraveStacks' per-unit apply, after the game applied it. The acting unit's own result is applied
+    /// last, so a song sung mid-dance is over by then: the dance goes back now, and the turn list shows it again.</summary>
+    public static void AfterApply(int slot, int actor)
+    {
+        try
+        {
+            if (Trial || slot != actor || slot < 0 || slot >= SongDone.Length || PendingDance[slot] == 0 || !SongDone[slot]) return;
+            RestoreDance(Unit(slot), slot);
+        }
+        catch { }
+    }
+
+    // Encore Step heals ride each ally's own result record (+0x1BE), as the after-move step writes Lifefont into the
+    // mover's, so the game shows its green number. Test (2.40.0): if the game doesn't apply an ally's record after a
+    // move, the next turn start heals it directly and logs "fallback".
+    private sealed class EncoreHeal { public int Slot, Hp0, Heal; }
+    private static readonly List<EncoreHeal> _encore = new();
+    private const int UResult = 0x1BE;
+
     /// <summary>Encore Step, from the after-move step (MoveHooks).</summary>
     public static void AfterMove(byte* u)
     {
@@ -332,11 +372,31 @@ internal sealed unsafe class PerformerHooks
             {
                 byte* o = Unit(k);
                 if (o == u || !Present(o) || !Allies(o, u) || Dist(o, u) > 2) continue;
-                int max = *(ushort*)(o + UMaxHp), hp = *(ushort*)(o + UHp), heal = Math.Max(1, max / 20);
-                *(ushort*)(o + UHp) = (ushort)Math.Min(max, hp + heal);
-                Log($"Encore Step: unit {k} +{Math.Min(max, hp + heal) - hp} HP");
+                int max = *(ushort*)(o + UMaxHp), hp = *(ushort*)(o + UHp), heal = Math.Min(max - hp, Math.Max(1, max / 20));
+                if (heal <= 0) continue;
+                byte* r = o + UResult;
+                if (r[0x27] == 0)
+                {
+                    r[0] = 1; *(short*)(r + 8) = (short)heal; r[0x27] = 0x40;
+                    _encore.Add(new EncoreHeal { Slot = k, Hp0 = hp, Heal = heal });
+                    Log($"Encore Step: unit {k} +{heal} HP (in its result record)");
+                }
+                else { *(ushort*)(o + UHp) = (ushort)(hp + heal); Log($"Encore Step: unit {k} +{heal} HP (record busy: direct)"); }
             }
         }
         catch { }
+    }
+
+    private static void EncoreCheck()
+    {
+        foreach (var e in _encore)
+        {
+            byte* o = Unit(e.Slot); byte* r = o + UResult; int hp = *(ushort*)(o + UHp);
+            if (hp > e.Hp0) { Log($"Encore Step: unit {e.Slot} heal was applied by the game ({e.Hp0} -> {hp})"); continue; }
+            if ((r[0x27] & 0x40) != 0 && *(short*)(r + 8) == e.Heal) { r[0x27] &= 0xBF; *(short*)(r + 8) = 0; if (r[0x27] == 0) r[0] = 0; }
+            if (Present(o)) *(ushort*)(o + UHp) = (ushort)Math.Min(*(ushort*)(o + UMaxHp), hp + e.Heal);
+            Log($"Encore Step: unit {e.Slot} fallback +{e.Heal} HP (the game didn't apply the record)");
+        }
+        _encore.Clear();
     }
 }
