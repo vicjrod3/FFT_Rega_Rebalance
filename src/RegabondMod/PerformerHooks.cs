@@ -122,13 +122,14 @@ internal sealed unsafe class PerformerHooks
                 _rangesUp = up;
                 for (int i = 0; i < BaseRange.Length; i++)
                     if (BaseRange[i] != 0) _actionTable[(PerformFirst + i) * 20] = (byte)(BaseRange[i] + (up ? PerformerRange : 0));
-                Log($"Perform ranges {(up ? "+2 (Performer)" : "back to normal")} for unit {(u != null ? Slot(u) : -1)}");
+                if (!_rangesLogged) { _rangesLogged = true; Log("Perform ranges +2 for Performers: switching works (logged once; the AI flips it many times a turn)"); }
             }
         }
         catch { }
         return r;
     }
 
+    private static bool _rangesLogged;
     private static bool Trial => *ReactionHooks.AutoPtr != 0;
     private static byte* Unit(int i) => ReactionHooks.Units + i * 0x200;
     private static int Slot(byte* u) { long d = u - ReactionHooks.Units; return d >= 0 && d < 21 * 0x200 && d % 0x200 == 0 ? (int)(d / 0x200) : -1; }
