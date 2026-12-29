@@ -88,3 +88,14 @@ P15 Magick Surge, P16 Faith Surge, P17 Strength Surge, P18 Bravery Surge.
   merge (sprite copy + Job Tree), Mincing Minuet stays vanilla damage.
 - To test in game: dance radius (area 6/8 on a repeating dance), song while dancing (log "charge state ..."), that
   481/510 can be equipped as movement abilities, Finale's crit, Witch Hunt's drain, Swift Feet's Move.
+
+## One merged job: findings (2026-12-29)
+- No sprite copy is needed. Sprite 131 (Bard's female slot, 2 x 91 - 0x34 + 1) is already the Dancer sheet (odori_w;
+  130 is gin_m, the Bard). A woman in job 91 would show the Dancer as it is.
+- The blocker is code, not art: the game refuses Bard (91) to women and Dancer (92) to men by fixed id in eight
+  functions (TIC: BardDancerRefusedBySex): JP awards, starting JP/levels, ability learning, the two job lists and the
+  unlock mask. The Job Tree also needs exactly one of 91/92 in a unit's list (panel positions).
+- JP and job levels are kept per job, so a woman's Dancer JP/level (job 92) would have to move to 91, or be lost.
+- Plan: patch the eight tests so 91 is allowed for both and 92 for neither, keep 92's data identical as a fallback,
+  and move each woman's 92 JP/level into 91 once when a save loads. Needs an in-game test with a save that has a
+  Dancer (not done; waiting for Regabond's go).
