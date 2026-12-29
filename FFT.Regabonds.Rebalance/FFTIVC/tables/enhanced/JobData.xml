@@ -889,7 +889,7 @@
     </Job>
     <Job>
       <Id>91</Id> <!-- Bard -->
-      <InnateAbilityId1>468</InnateAbilityId1>
+      <InnateAbilityId1>466</InnateAbilityId1>
       <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Clothing, HairAdornment, Hat, Bag, Cloth, Instrument, Book, Knife, Unarmed</EquippableItems>
       <HPGrowth>30</HPGrowth>
       <HPMultiplier>102</HPMultiplier>
@@ -904,7 +904,7 @@
     <Job>
       <Id>92</Id> <!-- Dancer -->
       <InnateAbilityId1>466</InnateAbilityId1>
-      <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Clothing, HairAdornment, Hat, Cloth, Instrument, Bag, Knife, Unarmed</EquippableItems>
+      <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Clothing, HairAdornment, Hat, Cloth, Instrument, Book, Bag, Knife, Unarmed</EquippableItems>
       <HPGrowth>30</HPGrowth>
       <HPMultiplier>102</HPMultiplier>
       <MPGrowth>12</MPGrowth>

@@ -72,9 +72,19 @@ P15 Magick Surge, P16 Faith Surge, P17 Strength Surge, P18 Bravery Surge.
 | P19a | Encore Step | When it moves, allies within 2 regain 5% of max HP (Move-HP Up aimed outward) | code |
 | P19b | Crowd Pleaser (was Gil Snapper, 439) | Gains gil when damaged, as Gil Snapper does (moved here and renamed). As a movement ability (gil on each move) it would need code | data as a reaction |
 | P19c | Light Feet | Move +1 and ignores terrain movement cost | code (Move +1 alone is data) |
+| P21 | Swift Feet (Regabond, 2026-12-29) | Allies that start their turn within 2 of the Performer get Move +1 for that turn | code (built 2.38.0) |
 | P20 | Curtain Call | Teleport up to 3 tiles (Teleport, shorter, never fails) | code |
 
 ## Ability-slot budget
 - Freed: 87, 88, 90 (cut songs) + Movement +3 (488), Jump +3 (491), Fly. Six ids, plus the 6 free from free_slots.md.
 - New ids needed: 0. Every song and dance keeps its id and gets a new effect.
 - Movement: P19b/P19c/P20 can reuse 488/491/Fly. The rest still needs ids from the 6 free + 3 cut.
+
+## Build status (2.38.0)
+- Built: P1, P4, P6, P7, P8, P10–P14 (code + data), ranges, instant songs, Encore Step (id 510), Swift Feet (id 481),
+  Defense Boost innate for both, Books for both, text in every copy. Cut: 87, 88, 90, Movement +3, Jump +3, Fly.
+- Movement ids: 481 and 510 were free; 488/491/507 keep built-in effects (Move +3 / Jump +3 / Fly), so they weren't reused.
+- Not built yet: Crowd Pleaser (no "Find Gil" ability exists; asked Regabond: Gil Snapper or Treasure Hunter), the one-id
+  merge (sprite copy + Job Tree), Mincing Minuet stays vanilla damage.
+- To test in game: dance radius (area 6/8 on a repeating dance), song while dancing (log "charge state ..."), that
+  481/510 can be equipped as movement abilities, Finale's crit, Witch Hunt's drain, Swift Feet's Move.

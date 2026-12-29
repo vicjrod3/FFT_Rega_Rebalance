@@ -1574,12 +1574,20 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <JPCost>40</JPCost>
     </Ability>
     <Ability>
-      <Id>510</Id>
-      <JPCost>80</JPCost>
+      <Id>510</Id> <!-- Encore Step (Performer movement, 2.38.0) -->
+      <JPCost>300</JPCost>
+      <ChanceToLearn>50</ChanceToLearn>
+      <AbilityType>Movement</AbilityType>
     </Ability>
     <Ability>
       <Id>511</Id>
       <JPCost>80</JPCost>
+    </Ability>
+    <Ability>
+      <Id>481</Id> <!-- Swift Feet (Performer movement, 2.38.0) -->
+      <JPCost>400</JPCost>
+      <ChanceToLearn>50</ChanceToLearn>
+      <AbilityType>Movement</AbilityType>
     </Ability>
   </Entries>
 </AbilityTable>

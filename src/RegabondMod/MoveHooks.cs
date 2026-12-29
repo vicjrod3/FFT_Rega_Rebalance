@@ -37,6 +37,7 @@ internal sealed unsafe class MoveHooks
     private int OnAfterMove(byte* u)
     {
         int r = _hook!.OriginalFunction(u);
+        if (r == 0) PerformerHooks.AfterMove(u); // Encore Step (2.38.0)
         if (r != 0 || u == null) return r;
         bool life = (u[0x9C] & 0x01) != 0, mana = (u[0x9D] & 0x80) != 0, exp = (u[0x9D] & 0x40) != 0, jp = (u[0x9D] & 0x20) != 0;
         if ((life ? 1 : 0) + (mana ? 1 : 0) + (exp ? 1 : 0) + (jp ? 1 : 0) < 2) return r;

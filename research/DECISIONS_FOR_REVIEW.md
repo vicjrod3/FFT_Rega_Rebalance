@@ -345,3 +345,14 @@ Each entry: the question, what I chose, why. Everything here can be changed with
 - Mage Masher: keeps its MP drain (formula 47, which has no status step); a hook on that formula rolls Poison 19%
   (Brave-scaled like other procs) with the Dagger's Poison record. Untested: the status may not land if the game's
   apply step ignores statuses for that formula; the log line "Mage Masher Poison" shows the roll.
+
+## 2026-12-29 — 2.38.0 Performer rework (research/performer_rework.md)
+- Swift Feet and Encore Step use the free ability ids 481 and 510 (AbilityType Movement). Movement +3 / Jump +3 / Fly
+  were not reused because the game gives them their effect by id.
+- Seraph Song: HP MA+20 when hurt, else MP MA+10. Battle Chant / Heathen Frolic / Magick Melody: Brave/Faith ±3
+  through the game's own result bytes (applied and shown by the game; with Brave stacks on they drift back like the rest).
+- Finale: X 100, one ally within 4, instant; the ally's next critical roll (any weapon attack) lands, A x1.5.
+- Witch Hunt: 15% of max MP (min 1), drained to the performer. Slow Dance: 1 in 4 CT -25, else Sleep/Stop/Slow.
+- Encore Step heals allies within 2 by 5% of max HP after the Performer moves (HP set directly, no number shown).
+- Innate Defense Boost (the project assistant's pick); Dancer gets Books too. Mincing Minuet unchanged.
+- Kept the vanilla name "Heathen Frolic" (the sheet says Frolick).

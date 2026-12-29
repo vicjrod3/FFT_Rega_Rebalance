@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Regabond: Performer status rows (2.38.0; rows 29-31 were empty). Only edited rows are listed. -->
+<ItemOptionsTable>
+  <Version>1</Version>
+  <Entries>
+    <ItemOptions>
+      <Id>29</Id> <!-- Distracting Dance (98) -->
+      <OptionType>Random</OptionType>
+      <Effects>Poison, Toad, Silence, Confuse, Blind</Effects>
+    </ItemOptions>
+    <ItemOptions>
+      <Id>30</Id> <!-- Slow Dance (95); the hook picks -25 CT instead 1 time in 4 -->
+      <OptionType>Random</OptionType>
+      <Effects>Sleep, Stop, Slow</Effects>
+    </ItemOptions>
+    <ItemOptions>
+      <Id>31</Id> <!-- Last Waltz (99) -->
+      <OptionType>AllOrNothing</OptionType>
+      <Effects>Doom</Effects>
+    </ItemOptions>
+  </Entries>
+</ItemOptionsTable>

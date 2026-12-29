@@ -1,0 +1,226 @@
+using Reloaded.Hooks.Definitions;
+using Reloaded.Hooks.Definitions.X64;
+using IReloadedHooks = Reloaded.Hooks.ReloadedII.Interfaces.IReloadedHooks;
+
+namespace FFT.Regabonds.Rebalance;
+
+/// <summary>
+/// Performer rework (Regabond, 2026-12-29; research/performer_rework.md, P-numbers there). Songs are formula 28 and
+/// dances formula 29; both pick their effect by ability id after the X% roll (TIC reference, skeewirt). These hooks
+/// run the game's formula, then change the result of a landed hit:
+/// <list type="bullet">
+/// <item>P1 Seraph Song (86): HP MA + Y when the target's HP is below max, else MP MA + Y/2.</item>
+/// <item>P4 Battle Chant (89): Brave or Faith +3 (random per target), not PA +1. P12 Heathen Frolick (97): Brave or
+/// Faith -3, not MA -1. P11 Magick Melody (96, was Polka): Faith +3 on allies, not PA -1. Result bytes +0x18 / +0x19,
+/// which Battle_ApplyActionResult applies (bit 7 = raise).</item>
+/// <item>P7 Finale (92): the target ally's next critical roll (any weapon attack) always lands; not CT +127.</item>
+/// <item>P8 Witch Hunt (93): MP damage 15% of the target's max MP, drained to the performer (Formula_DrainMP).</item>
+/// <item>P10 Slow Dance (95): 1 in 4: CT -25; else the status step with row 30 (Sleep/Stop/Slow at random).</item>
+/// <item>P14 Last Waltz (99): the status step with row 31 (Doom), not CT -127.</item>
+/// <item>P19a Encore Step: after its move, allies within 2 regain 5% of max HP. P21 Swift Feet: allies that start
+/// their turn within 2 of a Performer with it set get Move +1 for that turn.</item>
+/// <item>Probe (Logs): every charge-state change (Unit_SetChargeStateBits) of a Performing unit is logged, and a song
+/// used while dancing keeps the dance (the clear is skipped). Untested; the log shows whether the hook point is right.</item>
+/// </list>
+/// The AI's trial runs (0x186AF80) see the game's own result; nothing here runs during them.
+/// </summary>
+internal sealed unsafe class PerformerHooks
+{
+    private const string F28Sig = "40 53 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 33 DB 48 8B 0D ?? ?? ?? ?? F6 40 65 10 74 0A 88 19 C6 41 02 07 66 89 59 2C 38 19 0F 84 A0 00";
+    private const string F29Sig = "40 53 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 33 DB 48 8B 0D ?? ?? ?? ?? F6 40 65 10 74 0A 88 19 C6 41 02 07 66 89 59 2C 38 19 0F 84 97 00";
+    private const string CritSig = "48 83 EC 28 E8 ?? ?? ?? ?? 6B C8 64 81 F9 00 00";
+    private const string ChargeSig = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 83 EC 20 44 8A 71 61";
+    private const string TurnStartSig = "48 89 5C 24 08 57 48 83 EC 20 48 8D 9A BE 01 00 00 48 8B FA 48 8B CB E8";
+
+    public const ushort EncoreStep = 510, SwiftFeet = 481; // movement ids (free slots; equipped id at unit +0x18)
+    private const int Step = 3, UHp = 0x30, UMaxHp = 0x32, UMaxMp = 0x36, UMove = 0x42, UStatus = 0x61, UX = 0x4F, UY = 0x50,
+                      UCharged = 0x1A2, UTeam = 0x1EE, UMoveAbility = 0x18;
+
+    [Function(CallingConventions.Microsoft)] public delegate void VoidFn();
+    [Function(CallingConventions.Microsoft)] public delegate void ChargeFn(byte* unit, int state);
+    [Function(CallingConventions.Microsoft)] public delegate int TurnStartFn(int ct, nint unit);
+
+    private static IHook<VoidFn>? _f28, _f29, _crit; private static VoidFn? _f28Fn, _f29Fn, _critFn, _f56, _drainMp;
+    private static IHook<ChargeFn>? _charge; private static ChargeFn? _chargeFn;
+    private static IHook<TurnStartFn>? _turn; private static TurnStartFn? _turnFn;
+    private static byte** _target, _attacker, _result; private static ushort* _ability, _a;
+    private static readonly bool[] CritNext = new bool[21];
+    private static int _swiftSlot = -1, _swiftMove;
+
+    public static void Install(ExeImage exe, IReloadedHooks hooks, nint b, Action<string, bool> log, List<object> keep)
+    {
+        nint f28 = exe.Find(F28Sig), f29 = exe.Find(F29Sig), crit = exe.Find(CritSig), ch = exe.Find(ChargeSig), ts = exe.Find(TurnStartSig);
+        if (f28 == 0 || f29 == 0 || ReactionHooks.Units == null || ReactionHooks.AutoPtr == null)
+        { log("Performer: song/dance code not found - songs and dances stay vanilla.", true); return; }
+        _target = (byte**)(f28 + 13 + *(int*)(f28 + 9));      // 0x186AF68
+        _result = (byte**)(f28 + 22 + *(int*)(f28 + 18));     // 0x186AF70
+        _attacker = _target + 2;                                // 0x186AF78
+        _ability = (ushort*)(b + 0x7B0778); _a = (ushort*)(b + 0x7B0770);
+        // the status step and the MP drain: the tail jump of formula 28 (ability 91) and formula 47's last call
+        nint f56 = f28 + 0x9E + *(int*)(f28 + 0x9A), f47 = exe.Find("48 83 EC 28 E8 ?? ?? ?? ?? 85 C0 75 34 48 8B 05 ?? ?? ?? ?? 0F B6 48 3E");
+        if (f56 - b != 0x30698C) log($"Performer: status step at 0x{f56 - b:X} (expected 0x30698C).", true);
+        _f56 = hooks.CreateWrapper<VoidFn>((long)f56, out _);
+        if (f47 != 0) _drainMp = hooks.CreateWrapper<VoidFn>((long)(f47 + 0x41 + *(int*)(f47 + 0x3D)), out _);
+        _f28 = hooks.CreateHook<VoidFn>(_f28Fn = OnSong, (long)f28).Activate();
+        _f29 = hooks.CreateHook<VoidFn>(_f29Fn = OnDance, (long)f29).Activate();
+        keep.Add(_f28); keep.Add(_f29);
+        if (crit != 0) { _crit = hooks.CreateHook<VoidFn>(_critFn = OnCrit, (long)crit).Activate(); keep.Add(_crit); }
+        if (ch != 0) { _charge = hooks.CreateHook<ChargeFn>(_chargeFn = OnCharge, (long)ch).Activate(); keep.Add(_charge); }
+        if (ts != 0) { _turn = hooks.CreateHook<TurnStartFn>(_turnFn = OnTurnStart, (long)ts).Activate(); keep.Add(_turn); }
+        log($"Performer: songs/dances reworked (0x{f28 - b:X}, 0x{f29 - b:X}); Finale {(crit != 0 ? "on" : "off")}, " +
+            $"song-during-dance {(ch != 0 ? "on (untested)" : "off")}, Swift Feet {(ts != 0 ? "on" : "off")}.", false);
+    }
+
+    private static bool Trial => *ReactionHooks.AutoPtr != 0;
+    private static byte* Unit(int i) => ReactionHooks.Units + i * 0x200;
+    private static int Slot(byte* u) { long d = u - ReactionHooks.Units; return d >= 0 && d < 21 * 0x200 && d % 0x200 == 0 ? (int)(d / 0x200) : -1; }
+    private static bool Present(byte* u) => u[1] != 0xFF && (u[UStatus] & 0x60) == 0;
+    private static bool Allies(byte* a, byte* b) => (a[UTeam] & 0x30) == (b[UTeam] & 0x30);
+    private static int Dist(byte* a, byte* b) => Math.Abs(a[UX] - b[UX]) + Math.Abs(a[UY] - b[UY]);
+    private static void Log(string s) { if (BattleLog.On) BattleLog.Write("performer: " + s); }
+
+    private static bool Landed(out byte* r)
+    {
+        r = *_result;
+        return !Trial && r != null && r[0] != 0;
+    }
+
+    private static void BraveOrFaith(byte* r, bool raise, string what)
+    {
+        bool faith = Random.Shared.Next(2) == 1;
+        r[faith ? 0x19 : 0x18] = (byte)(Step | (raise ? 0x80 : 0)); r[0x27] |= 1;
+        Log($"{what}: {(faith ? "Faith" : "Brave")} {(raise ? "+" : "-")}{Step}");
+    }
+
+    private static void OnSong()
+    {
+        _f28!.OriginalFunction();
+        try
+        {
+            if (!Landed(out byte* r)) return;
+            byte* t = *_target;
+            switch (*_ability)
+            {
+                case 86: // Seraph Song: HP if hurt, else MP
+                    int amount = *(short*)(r + 0xC);
+                    if (t != null && *(ushort*)(t + UHp) < *(ushort*)(t + UMaxHp))
+                    { *(short*)(r + 8) = (short)amount; *(short*)(r + 0xC) = 0; r[0x27] = (byte)((r[0x27] & ~0x10) | 0x40); Log($"Seraph Song HP +{amount}"); }
+                    else { int y = amount - *_a; *(short*)(r + 0xC) = (short)(*_a + y / 2); Log($"Seraph Song MP +{*(short*)(r + 0xC)}"); }
+                    break;
+                case 89: r[0x16] = 0; BraveOrFaith(r, true, "Battle Chant"); break;
+                case 92:
+                    r[0x15] = 0;
+                    int s = t != null ? Slot(t) : -1;
+                    if (s >= 0) { CritNext[s] = true; Log($"Finale: unit {s}'s next attack is a critical"); }
+                    break;
+            }
+        }
+        catch (Exception e) { Log($"song error {e.Message}"); }
+    }
+
+    private static void OnDance()
+    {
+        _f29!.OriginalFunction();
+        try
+        {
+            if (!Landed(out byte* r)) return;
+            byte* t = *_target;
+            switch (*_ability)
+            {
+                case 93: // Witch Hunt: 15% of max MP, drained
+                    if (t == null || _drainMp == null) break;
+                    int mp = Math.Max(1, *(ushort*)(t + UMaxMp) * 15 / 100);
+                    *(short*)(r + 0xA) = 0; *(short*)(r + 6) = (short)mp; r[0x27] = 0x80;
+                    _drainMp(); // moves +6 to MP damage and gives the performer the MP
+                    Log($"Witch Hunt drains {mp} MP");
+                    break;
+                case 95: // Slow Dance
+                    r[0x14] = 0;
+                    if (Random.Shared.Next(4) == 0) { r[0x15] = 25; Log("Slow Dance CT -25"); }
+                    else { _f56!(); Log("Slow Dance status (Sleep/Stop/Slow)"); }
+                    break;
+                case 96: r[0x16] = 0; r[0x19] = 0x80 | Step; Log($"Magick Melody Faith +{Step}"); break;
+                case 97: r[0x17] = 0; BraveOrFaith(r, false, "Heathen Frolick"); break;
+                case 99: r[0x15] = 0; _f56!(); Log("Last Waltz Doom"); break;
+            }
+        }
+        catch (Exception e) { Log($"dance error {e.Message}"); }
+    }
+
+    private static void OnCrit()
+    {
+        _crit!.OriginalFunction();
+        try
+        {
+            if (Trial) return;
+            byte* a = *_attacker, r = *_result;
+            int s = a != null ? Slot(a) : -1;
+            if (s < 0 || !CritNext[s] || r == null) return;
+            CritNext[s] = false;
+            if (r[1] == 0) { r[1] = 1; *_a = (ushort)(*_a + *_a / 2); }
+            Log($"Finale: unit {s} lands its critical");
+        }
+        catch { }
+    }
+
+    private static void OnCharge(byte* u, int state)
+    {
+        try
+        {
+            if (!Trial && u != null && (u[UStatus] & 0x01) != 0) // Performing
+            {
+                ushort charged = *(ushort*)(u + UCharged), now = *_ability;
+                Log($"charge state {state} for unit {Slot(u)}: performing {charged}, current ability {now}");
+                if (state == 0 && charged >= 93 && charged <= 99 && now >= 86 && now <= 92)
+                { Log("a song while dancing: the dance goes on"); return; }
+            }
+        }
+        catch { }
+        _charge!.OriginalFunction(u, state);
+    }
+
+    private static int OnTurnStart(int ct, nint unit)
+    {
+        int res = _turn!.OriginalFunction(ct, unit);
+        if (Trial) return res;
+        try
+        {
+            if (_swiftSlot >= 0) // the last bonus ends with that unit's turn
+            {
+                byte* o = Unit(_swiftSlot);
+                if (o[UMove] == _swiftMove) o[UMove]--;
+                _swiftSlot = -1;
+            }
+            byte* u = (byte*)unit; int s = Slot(u);
+            if (s < 0 || !Present(u)) return res;
+            for (int k = 0; k < 21; k++)
+            {
+                byte* p = Unit(k);
+                if (k == s || !Present(p) || !Allies(p, u) || *(ushort*)(p + UMoveAbility) != SwiftFeet || Dist(p, u) > 2) continue;
+                u[UMove]++; _swiftSlot = s; _swiftMove = u[UMove];
+                Log($"Swift Feet: unit {s} Move +1 (Performer unit {k})");
+                break;
+            }
+        }
+        catch { }
+        return res;
+    }
+
+    /// <summary>Encore Step, from the after-move step (MoveHooks).</summary>
+    public static void AfterMove(byte* u)
+    {
+        if (_f28 == null || u == null || Trial || *(ushort*)(u + UMoveAbility) != EncoreStep) return;
+        try
+        {
+            for (int k = 0; k < 21; k++)
+            {
+                byte* o = Unit(k);
+                if (o == u || !Present(o) || !Allies(o, u) || Dist(o, u) > 2) continue;
+                int max = *(ushort*)(o + UMaxHp), hp = *(ushort*)(o + UHp), heal = Math.Max(1, max / 20);
+                *(ushort*)(o + UHp) = (ushort)Math.Min(max, hp + heal);
+                Log($"Encore Step: unit {k} +{Math.Min(max, hp + heal) - hp} HP");
+            }
+        }
+        catch { }
+    }
+}
