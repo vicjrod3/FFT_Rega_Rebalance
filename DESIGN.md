@@ -89,6 +89,7 @@ Delete `enable.txt` to turn it off.
 
 ## To-do
 
+- **Investigate adding Defend as an action for all jobs** (Regabond, 2026-12-29; not started).
 - **Remove all gender locks** (Regabond, 2026-12-22; not started). Quick inventory from the tables, read-only (easy = table
   only, code = a hook, art = no sprite exists):
   - **Bard (male) / Dancer (female) jobs:** the job tables (JobData, JobNeedLevelData) have no gender field, so the lock
