@@ -63,6 +63,13 @@ The order keeps each step testable on its own, and it batches the launches.
 - **The full playthrough:** Regabond's, on a new game, once things are mostly settled.
 - **The recruit-stats check:** I'd run it myself during development, while Regabond is away. That reading came through the project assistant, so I'm asking Regabond to confirm; until then I don't launch it.
 
+## Proposal: the 2.31 gear effects join the core build (2026-12-29, not decided)
+
+The gear effects still sit behind Tests\geareffects.txt. Proposal: they stop being a test switch and ship with the core, at step 4 (same launch as the WP check):
+- knives +1 Speed; flails -1 Speed and a 40% knockback instead of Rush; body armor -1 Move; Wizard's Rod casts tier 1 (tested 2.31.0, pass);
+- axe side tiles: already part of step 3 (cleave at 50%), so the gear-effects copy of it goes away.
+- **Text at the same time:** Morning Star still reads "On hit: 50% casts Rush" (and every flail lacks "-1 Speed"). That text is right for today's default, where the switch is off and Rush still casts, so it changes in the same commit that makes the knockback the default, in all four item.en.nxd copies (Text/Regabond, FormulaText Regabond/Vanilla, base). Draft: "On hit: 40% knockback" plus a "-1 Speed" line on each flail; knives "+1 Speed"; body armor "-1 Move".
+
 ## Estimate
 
 - **Launches:** 3–4. Steps 1–2 can share a session, run by me while Regabond is away. The step 4 play check is Regabond's.
