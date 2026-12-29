@@ -23,9 +23,8 @@ internal sealed unsafe class BraveStacks
 {
     public static bool On;
     private const int Step = 3, Drift = 2, MaxAway = 12, MaxLocks = 4, Near = 3;
-    // 2.32.3: D1 (isolated) needs no ally within 5 tiles (was 3). Kind switch: true = Doubt (Faith), false = Shaken (Brave).
-    private const int IsolatedRange = 5;
-    private const bool IsolatedIsDoubt = true;
+    // 2.32.4 (Regabond 12-29): Shaken "hung back" = ends its turn with no enemy within 5 tiles (was: idle with an enemy within 3).
+    private const int HungBackRange = 5;
     private const int UKeptBrave = 0x2A, UBrave = 0x2B, UKeptFaith = 0x2C, UFaith = 0x2D, UHp = 0x30, UX = 0x4F, UY = 0x50,
                       UFacing = 0x51, UStatus = 0x61, UResult = 0x1BE, UTeam = 0x1EE;
     private const int ActionWordRva = 0x186AFF0, ActorSlotRva = 0x186AFF4, TurnSlotRva = 0x7B0708, FormulaAbilityRva = 0x7B0778;
@@ -235,8 +234,8 @@ internal sealed unsafe class BraveStacks
                             byte* o = Unit(k);
                             if (k == s || !Present(o)) continue;
                             int dist = Dist(o, u);
-                            if (Enemies(o, u)) { if (dist <= Near) foeNear = true; }
-                            else { if (dist <= IsolatedRange) allyNear = true; if (dist == 1) allyNext = true; }
+                            if (Enemies(o, u)) { if (dist <= HungBackRange) foeNear = true; }
+                            else { if (dist <= Near) allyNear = true; if (dist == 1) allyNext = true; }
                         }
                         // drift first, then this turn's end events
                         int kb = Math.Min(100, u[UKeptBrave] + Locks[s] * Step), kf = u[UKeptFaith]; // 2.32.2: the target stops at 100 (was logged as 102)
@@ -248,9 +247,9 @@ internal sealed unsafe class BraveStacks
                             u[UBrave] = (byte)Math.Clamp(nb, 0, 100); u[UFaith] = (byte)Math.Clamp(nf, 0, 100);
                             BattleLog.Write($"brave stacks: unit {s} drift: Brave {b} -> {nb}, Faith {f} -> {nf}");
                         }
-                        if (!Acted[s] && foeNear) Move(s, false, -Step, "hung back near an enemy (Shaken)");
+                        if (!foeNear) Move(s, false, -Step, "hung back, no enemy within 5 (Shaken)");
                         if (allyNext) Move(s, true, Step, "next to an ally (Devotion)");
-                        else if (!allyNear) Move(s, IsolatedIsDoubt, -Step, IsolatedIsDoubt ? "isolated (Doubt, D1)" : "isolated (Shaken, D1)");
+                        else if (!allyNear) Move(s, true, -Step, "isolated (Doubt, D1)");
                     }
                 }
             }
