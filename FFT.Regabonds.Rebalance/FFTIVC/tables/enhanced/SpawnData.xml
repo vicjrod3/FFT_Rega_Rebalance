@@ -23,20 +23,23 @@ IMPORTANT 4: Equipment must be equippable by the job of the spawned units.
     <Spawn>
       <Id>0</Id> <!-- Male Units -->
       <MP>16</MP> <!-- Will actually have Floor(MP * 0.75) -->
-      <PA>4</PA> <!-- Will actually have PA - 1 -->
-      <MA>3</MA> <!-- Will actually have MA - 1 -->
+      <PA>7</PA> <!-- Will actually have PA - 1 -->
+      <MA>7</MA> <!-- Will actually have MA - 1 -->
+      <HP>65</HP> <!-- core 3.0 step 1 -->
     </Spawn>
     <Spawn>
       <Id>1</Id> <!-- Female Units -->
-      <HP>30</HP>
+      <HP>65</HP>
       <MP>16</MP> <!-- Will actually have Floor(MP * 0.75) -->
-      <MA>3</MA> <!-- Will actually have MA - 1 -->
+      <MA>7</MA> <!-- Will actually have MA - 1 -->
+      <PA>7</PA> <!-- core 3.0 step 1 -->
     </Spawn>
     <Spawn>
       <Id>2</Id> <!-- Ramza -->
       <MP>16</MP> <!-- Will actually have Floor(MP * 0.75) -->
-      <PA>4</PA> <!-- Will actually have PA - 1 -->
-      <MA>3</MA> <!-- Will actually have MA - 1 -->
+      <PA>7</PA> <!-- Will actually have PA - 1 -->
+      <MA>7</MA> <!-- Will actually have MA - 1 -->
+      <HP>65</HP> <!-- core 3.0 step 1 -->
     </Spawn>
     <Spawn>
       <Id>3</Id> <!-- Monster Units -->

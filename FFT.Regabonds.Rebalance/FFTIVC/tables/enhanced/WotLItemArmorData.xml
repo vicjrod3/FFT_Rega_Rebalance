@@ -5,44 +5,44 @@
   <Entries>
     <ItemArmor>
       <Id>292</Id>
-      <HPBonus>110</HPBonus>
+      <HPBonus>16</HPBonus>
     </ItemArmor>
     <ItemArmor>
       <Id>293</Id>
-      <HPBonus>110</HPBonus>
+      <HPBonus>16</HPBonus>
     </ItemArmor>
     <ItemArmor>
       <Id>294</Id>
-      <HPBonus>52</HPBonus>
+      <HPBonus>10</HPBonus>
     </ItemArmor>
     <ItemArmor>
       <Id>295</Id>
-      <HPBonus>60</HPBonus>
+      <HPBonus>10</HPBonus>
       <MPBonus>60</MPBonus>
     </ItemArmor>
     <ItemArmor>
       <Id>300</Id>
-      <HPBonus>206</HPBonus>
+      <HPBonus>36</HPBonus>
     </ItemArmor>
     <ItemArmor>
       <Id>301</Id>
-      <HPBonus>172</HPBonus>
+      <HPBonus>36</HPBonus>
     </ItemArmor>
     <ItemArmor>
       <Id>302</Id>
-      <HPBonus>134</HPBonus>
+      <HPBonus>23</HPBonus>
     </ItemArmor>
     <ItemArmor>
       <Id>303</Id>
-      <HPBonus>140</HPBonus>
+      <HPBonus>23</HPBonus>
     </ItemArmor>
     <ItemArmor>
       <Id>304</Id>
-      <HPBonus>126</HPBonus>
+      <HPBonus>23</HPBonus>
     </ItemArmor>
     <ItemArmor>
       <Id>305</Id>
-      <HPBonus>102</HPBonus>
+      <HPBonus>16</HPBonus>
       <MPBonus>60</MPBonus>
     </ItemArmor>
   </Entries>

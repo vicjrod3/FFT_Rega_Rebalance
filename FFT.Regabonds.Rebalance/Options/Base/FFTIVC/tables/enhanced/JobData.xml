@@ -10,20 +10,24 @@
       <InnateAbilityId1>480</InnateAbilityId1>
       <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Clothing, HairAdornment, Hat, Bag, Flail, Sword, Knife, Unarmed</EquippableItems>
       <SpeedGrowth>100</SpeedGrowth>
-      <MAGrowth>50</MAGrowth>
+      <MAGrowth>40</MAGrowth>
       <MAMultiplier>110</MAMultiplier>
       <CharacterEvasion>25</CharacterEvasion>
-      <HPMultiplier>96</HPMultiplier>
+      <HPMultiplier>190</HPMultiplier> <!-- core 3.0 step 1: was 96 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>2</Id> <!-- Squire Ramza -->
       <InnateAbilityId1>480</InnateAbilityId1>
       <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Clothing, Armor, HairAdornment, Hat, Bag, Helmet, Shield, Flail, Sword, Knife, Unarmed</EquippableItems>
       <SpeedGrowth>100</SpeedGrowth>
-      <MAGrowth>50</MAGrowth>
+      <MAGrowth>40</MAGrowth>
       <MAMultiplier>110</MAMultiplier>
       <CharacterEvasion>25</CharacterEvasion>
-      <HPMultiplier>102</HPMultiplier>
+      <HPMultiplier>201</HPMultiplier> <!-- core 3.0 step 1: was 102 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>3</Id> <!-- Gallant Knight Ramza -->
@@ -32,90 +36,119 @@
       <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Clothing, Armor, HairAdornment, Hat, Bag, Helmet, Shield, Flail, KnightSword, Sword, Knife, Unarmed</EquippableItems>
       <SpeedGrowth>100</SpeedGrowth>
       <PAMultiplier>120</PAMultiplier>
-      <MAGrowth>50</MAGrowth>
+      <MAGrowth>40</MAGrowth>
       <MAMultiplier>120</MAMultiplier>
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>102</HPMultiplier>
+      <HPMultiplier>201</HPMultiplier> <!-- core 3.0 step 1: was 102 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>4</Id> <!-- Squire Delita -->
       <InnateAbilityId1>480</InnateAbilityId1>
-      <HPGrowth>11</HPGrowth>
+      <HPGrowth>30</HPGrowth>
       <PAMultiplier>115</PAMultiplier>
       <MAMultiplier>110</MAMultiplier>
       <CharacterEvasion>25</CharacterEvasion>
-      <HPMultiplier>96</HPMultiplier>
+      <HPMultiplier>190</HPMultiplier> <!-- core 3.0 step 1: was 96 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>5</Id> <!-- Holy Knight Delita -->
       <InnateAbilityId1>466</InnateAbilityId1>
-      <HPGrowth>11</HPGrowth>
+      <HPGrowth>30</HPGrowth>
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>110</HPMultiplier>
+      <HPMultiplier>217</HPMultiplier> <!-- core 3.0 step 1: was 110 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>6</Id>
       <CharacterEvasion>35</CharacterEvasion>
-      <HPMultiplier>128</HPMultiplier>
+      <HPMultiplier>253</HPMultiplier> <!-- core 3.0 step 1: was 128 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>7</Id> <!-- Squire Argath -->
       <InnateAbilityId1>480</InnateAbilityId1>
-      <HPGrowth>11</HPGrowth>
+      <HPGrowth>30</HPGrowth>
       <CharacterEvasion>25</CharacterEvasion>
-      <HPMultiplier>96</HPMultiplier>
+      <HPMultiplier>190</HPMultiplier> <!-- core 3.0 step 1: was 96 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>8</Id> <!-- Ark Knight (Zalbag) -->
       <InnateAbilityId1>466</InnateAbilityId1>
-      <HPMultiplier>144</HPMultiplier>
+      <HPMultiplier>255</HPMultiplier> <!-- core 3.0 step 1: was 144 -->
       <CharacterEvasion>40</CharacterEvasion>
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>9</Id> <!-- Rune Knight (Dycedarg) -->
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>144</HPMultiplier>
+      <HPMultiplier>255</HPMultiplier> <!-- core 3.0 step 1: was 144 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>10</Id>
       <CharacterEvasion>30</CharacterEvasion>
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>11</Id>
       <CharacterEvasion>30</CharacterEvasion>
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>12</Id> <!-- Princess (Ovelia) -->
       <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Clothing, HairAdornment, Hat, Bag, Staff, Unarmed</EquippableItems>
-      <HPMultiplier>80</HPMultiplier>
+      <HPMultiplier>158</HPMultiplier> <!-- core 3.0 step 1: was 80 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>13</Id> <!-- Sword Saint (Cid) -->
       <InnateAbilityId1>466</InnateAbilityId1>
-      <HPGrowth>11</HPGrowth>
+      <HPGrowth>30</HPGrowth>
       <MPGrowth>12</MPGrowth>
       <SpeedGrowth>100</SpeedGrowth>
-      <PAGrowth>55</PAGrowth>
+      <PAGrowth>40</PAGrowth>
       <PAMultiplier>120</PAMultiplier>
-      <MAGrowth>55</MAGrowth>
+      <MAGrowth>40</MAGrowth>
       <MAMultiplier>120</MAMultiplier>
       <CharacterEvasion>35</CharacterEvasion>
-      <HPMultiplier>136</HPMultiplier>
+      <HPMultiplier>255</HPMultiplier> <!-- core 3.0 step 1: was 136 -->
     </Job>
     <Job>
       <Id>14</Id>
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>80</HPMultiplier>
+      <HPMultiplier>158</HPMultiplier> <!-- core 3.0 step 1: was 80 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>15</Id> <!-- Dragonkin (Reis) -->
-      <HPGrowth>8</HPGrowth>
+      <HPGrowth>30</HPGrowth>
       <InnateAbilityId4>0</InnateAbilityId4>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>120</MPMultiplier>
       <SpeedGrowth>100</SpeedGrowth>
-      <PAGrowth>50</PAGrowth>
-      <MAGrowth>50</MAGrowth>
+      <PAGrowth>40</PAGrowth>
+      <MAGrowth>40</MAGrowth>
       <MAMultiplier>120</MAMultiplier>
       <CharacterEvasion>25</CharacterEvasion>
     </Job>
@@ -123,31 +156,49 @@
       <Id>16</Id> <!-- Celebrant (Zalmo) -->
       <InnateAbilityId1>468</InnateAbilityId1>
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>128</HPMultiplier>
+      <HPMultiplier>253</HPMultiplier> <!-- core 3.0 step 1: was 128 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>17</Id> <!-- Fell Knight (Gafgarion) -->
       <InnateAbilityId1>466</InnateAbilityId1>
       <CharacterEvasion>35</CharacterEvasion>
-      <HPMultiplier>128</HPMultiplier>
+      <HPMultiplier>253</HPMultiplier> <!-- core 3.0 step 1: was 128 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>18</Id> <!-- Netherseer -->
       <CharacterEvasion>30</CharacterEvasion>
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>19</Id>
       <CharacterEvasion>30</CharacterEvasion>
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>20</Id> <!-- Cleric -->
       <CharacterEvasion>45</CharacterEvasion>
-      <HPMultiplier>80</HPMultiplier>
+      <HPMultiplier>158</HPMultiplier> <!-- core 3.0 step 1: was 80 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>21</Id> <!-- Astrologer (Orrin) -->
-      <HPMultiplier>88</HPMultiplier>
+      <HPMultiplier>174</HPMultiplier> <!-- core 3.0 step 1: was 88 -->
       <CharacterEvasion>35</CharacterEvasion>
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>22</Id> <!-- Machinist (Mustadio) -->
@@ -156,18 +207,27 @@
       <MPGrowth>12</MPGrowth>
       <PAMultiplier>100</PAMultiplier>
       <CharacterEvasion>35</CharacterEvasion>
-      <HPMultiplier>80</HPMultiplier>
+      <HPMultiplier>158</HPMultiplier> <!-- core 3.0 step 1: was 80 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>23</Id> <!-- Fell Knight (Gafgarion) -->
       <InnateAbilityId1>466</InnateAbilityId1>
       <CharacterEvasion>35</CharacterEvasion>
-      <HPMultiplier>128</HPMultiplier>
+      <HPMultiplier>253</HPMultiplier> <!-- core 3.0 step 1: was 128 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>24</Id>
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>80</HPMultiplier>
+      <HPMultiplier>158</HPMultiplier> <!-- core 3.0 step 1: was 80 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>25</Id> <!-- Skyseer (Rafa) -->
@@ -177,50 +237,63 @@
       <PAMultiplier>100</PAMultiplier>
       <MAMultiplier>110</MAMultiplier>
       <CharacterEvasion>20</CharacterEvasion>
-      <HPMultiplier>72</HPMultiplier>
+      <HPMultiplier>142</HPMultiplier> <!-- core 3.0 step 1: was 72 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>26</Id> <!-- Netherseer (Malak) -->
       <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Clothing, HairAdornment, Hat, Bag, Pole, Rod, Unarmed</EquippableItems>
-      <HPGrowth>11</HPGrowth>
+      <HPGrowth>30</HPGrowth>
       <MPGrowth>12</MPGrowth>
       <PAMultiplier>110</PAMultiplier>
       <MAMultiplier>110</MAMultiplier>
       <CharacterEvasion>20</CharacterEvasion>
-      <HPMultiplier>80</HPMultiplier>
+      <HPMultiplier>158</HPMultiplier> <!-- core 3.0 step 1: was 80 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>27</Id> <!-- Ark Knight -->
       <InnateAbilityId1>466</InnateAbilityId1>
       <CharacterEvasion>40</CharacterEvasion>
-      <HPMultiplier>162</HPMultiplier>
+      <HPMultiplier>255</HPMultiplier> <!-- core 3.0 step 1: was 162 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>29</Id>
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>80</HPMultiplier>
+      <HPMultiplier>158</HPMultiplier> <!-- core 3.0 step 1: was 80 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>30</Id> <!-- Holy Knight (Agrias) -->
       <InnateAbilityId1>466</InnateAbilityId1>
       <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Armor, HairAdornment, Helmet, Shield, Bag, KnightSword, Sword, Unarmed</EquippableItems>
-      <HPGrowth>11</HPGrowth>
+      <HPGrowth>30</HPGrowth>
       <MPGrowth>12</MPGrowth>
       <PAMultiplier>120</PAMultiplier>
       <MAMultiplier>110</MAMultiplier>
       <CharacterEvasion>35</CharacterEvasion>
-      <HPMultiplier>119</HPMultiplier>
+      <HPMultiplier>235</HPMultiplier> <!-- core 3.0 step 1: was 119 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>31</Id> <!-- Templar (Beowulf) -->
       <InnateAbilityId1>466</InnateAbilityId1>
-      <HPGrowth>11</HPGrowth>
-      <HPMultiplier>102</HPMultiplier>
+      <HPGrowth>30</HPGrowth>
+      <HPMultiplier>201</HPMultiplier> <!-- core 3.0 step 1: was 102 -->
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>150</MPMultiplier>
-      <PAGrowth>50</PAGrowth>
+      <PAGrowth>40</PAGrowth>
       <PAMultiplier>110</PAMultiplier>
-      <MAGrowth>50</MAGrowth>
+      <MAGrowth>40</MAGrowth>
       <MAMultiplier>110</MAMultiplier>
       <CharacterEvasion>25</CharacterEvasion>
     </Job>
@@ -228,12 +301,18 @@
       <Id>32</Id> <!-- White Knight -->
       <InnateAbilityId1>466</InnateAbilityId1>
       <CharacterEvasion>20</CharacterEvasion>
-      <HPMultiplier>128</HPMultiplier>
+      <HPMultiplier>253</HPMultiplier> <!-- core 3.0 step 1: was 128 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>33</Id>
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>80</HPMultiplier>
+      <HPMultiplier>158</HPMultiplier> <!-- core 3.0 step 1: was 80 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>34</Id> <!-- Machinist (Mustadio) -->
@@ -241,40 +320,61 @@
       <MPGrowth>12</MPGrowth>
       <PAMultiplier>100</PAMultiplier>
       <CharacterEvasion>35</CharacterEvasion>
-      <HPMultiplier>80</HPMultiplier>
+      <HPMultiplier>158</HPMultiplier> <!-- core 3.0 step 1: was 80 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>35</Id>
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>80</HPMultiplier>
+      <HPMultiplier>158</HPMultiplier> <!-- core 3.0 step 1: was 80 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>36</Id> <!-- Divine Knight -->
       <InnateAbilityId1>466</InnateAbilityId1>
       <CharacterEvasion>45</CharacterEvasion>
-      <HPMultiplier>140</HPMultiplier>
+      <HPMultiplier>255</HPMultiplier> <!-- core 3.0 step 1: was 140 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>37</Id> <!-- Divine Knight -->
       <InnateAbilityId1>466</InnateAbilityId1>
       <CharacterEvasion>40</CharacterEvasion>
-      <HPMultiplier>128</HPMultiplier>
+      <HPMultiplier>253</HPMultiplier> <!-- core 3.0 step 1: was 128 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>38</Id> <!-- Nightblade (Izlude) -->
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>132</HPMultiplier>
+      <HPMultiplier>255</HPMultiplier> <!-- core 3.0 step 1: was 132 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>39</Id> <!-- Sorcerer (Kletian) -->
       <CharacterEvasion>35</CharacterEvasion>
-      <HPMultiplier>100</HPMultiplier>
+      <HPMultiplier>198</HPMultiplier> <!-- core 3.0 step 1: was 100 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>40</Id> <!-- White Knight -->
       <InnateAbilityId1>466</InnateAbilityId1>
       <CharacterEvasion>35</CharacterEvasion>
-      <HPMultiplier>170</HPMultiplier>
+      <HPMultiplier>255</HPMultiplier> <!-- core 3.0 step 1: was 170 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>41</Id> <!-- Skyseer (Rafa) -->
@@ -282,44 +382,63 @@
       <MPGrowth>12</MPGrowth>
       <MAMultiplier>110</MAMultiplier>
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>80</HPMultiplier>
+      <HPMultiplier>158</HPMultiplier> <!-- core 3.0 step 1: was 80 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>42</Id> <!-- Divine Knight -->
       <InnateAbilityId1>466</InnateAbilityId1>
-      <HPGrowth>11</HPGrowth>
+      <HPGrowth>30</HPGrowth>
       <MPGrowth>12</MPGrowth>
-      <PAGrowth>50</PAGrowth>
+      <PAGrowth>40</PAGrowth>
       <PAMultiplier>130</PAMultiplier>
       <MAMultiplier>100</MAMultiplier>
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>106</HPMultiplier>
+      <HPMultiplier>209</HPMultiplier> <!-- core 3.0 step 1: was 106 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>43</Id> <!-- Machinist -->
       <CharacterEvasion>35</CharacterEvasion>
-      <HPMultiplier>119</HPMultiplier>
+      <HPMultiplier>235</HPMultiplier> <!-- core 3.0 step 1: was 119 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>44</Id> <!-- Cleric -->
       <InnateAbilityId1>468</InnateAbilityId1>
       <CharacterEvasion>35</CharacterEvasion>
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>45</Id> <!-- Assassin -->
       <CharacterEvasion>50</CharacterEvasion>
-      <HPMultiplier>128</HPMultiplier>
+      <HPMultiplier>253</HPMultiplier> <!-- core 3.0 step 1: was 128 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>46</Id> <!-- Assassin -->
       <CharacterEvasion>45</CharacterEvasion>
-      <HPMultiplier>124</HPMultiplier>
+      <HPMultiplier>245</HPMultiplier> <!-- core 3.0 step 1: was 124 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>47</Id> <!-- Divine Knight -->
       <InnateAbilityId1>466</InnateAbilityId1>
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>106</HPMultiplier>
+      <HPMultiplier>209</HPMultiplier> <!-- core 3.0 step 1: was 106 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>48</Id> <!-- Cleric (Alma) -->
@@ -328,147 +447,210 @@
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>110</MPMultiplier>
       <CharacterEvasion>35</CharacterEvasion>
-      <HPMultiplier>72</HPMultiplier>
+      <HPMultiplier>142</HPMultiplier> <!-- core 3.0 step 1: was 72 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>49</Id>
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>80</HPMultiplier>
+      <HPMultiplier>158</HPMultiplier> <!-- core 3.0 step 1: was 80 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>50</Id> <!-- Solider (Cloud) -->
       <InnateAbilityId1>476</InnateAbilityId1>
       <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Clothing, HairAdornment, Hat, Sword, KnightSword, Unarmed</EquippableItems>
-      <HPMultiplier>96</HPMultiplier>
+      <HPMultiplier>190</HPMultiplier> <!-- core 3.0 step 1: was 96 -->
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>120</MPMultiplier>
       <SpeedMultiplier>110</SpeedMultiplier>
       <PAMultiplier>115</PAMultiplier>
       <MAMultiplier>115</MAMultiplier>
       <CharacterEvasion>40</CharacterEvasion>
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>51</Id> <!-- Ark Knight (Elmdor) -->
       <InnateAbilityId1>466</InnateAbilityId1>
-      <HPGrowth>11</HPGrowth>
+      <HPGrowth>30</HPGrowth>
       <MPGrowth>12</MPGrowth>
       <SpeedGrowth>100</SpeedGrowth>
-      <PAGrowth>50</PAGrowth>
+      <PAGrowth>40</PAGrowth>
       <PAMultiplier>135</PAMultiplier>
-      <MAGrowth>50</MAGrowth>
+      <MAGrowth>40</MAGrowth>
       <MAMultiplier>115</MAMultiplier>
       <CharacterEvasion>40</CharacterEvasion>
-      <HPMultiplier>144</HPMultiplier>
+      <HPMultiplier>255</HPMultiplier> <!-- core 3.0 step 1: was 144 -->
     </Job>
     <Job>
       <Id>52</Id> <!-- Holy Knight -->
       <InnateAbilityId1>466</InnateAbilityId1>
       <MPGrowth>12</MPGrowth>
-      <MAGrowth>50</MAGrowth>
+      <MAGrowth>40</MAGrowth>
       <MAMultiplier>110</MAMultiplier>
       <CharacterEvasion>45</CharacterEvasion>
-      <HPMultiplier>128</HPMultiplier>
+      <HPMultiplier>253</HPMultiplier> <!-- core 3.0 step 1: was 128 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>53</Id>
-      <HPMultiplier>72</HPMultiplier>
+      <HPMultiplier>142</HPMultiplier> <!-- core 3.0 step 1: was 72 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>54</Id>
-      <HPMultiplier>76</HPMultiplier>
+      <HPMultiplier>150</HPMultiplier> <!-- core 3.0 step 1: was 76 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>55</Id>
-      <HPMultiplier>72</HPMultiplier>
-      <PAGrowth>50</PAGrowth>
+      <HPMultiplier>142</HPMultiplier> <!-- core 3.0 step 1: was 72 -->
+      <PAGrowth>40</PAGrowth>
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>56</Id>
-      <HPMultiplier>72</HPMultiplier>
-      <PAGrowth>50</PAGrowth>
+      <HPMultiplier>142</HPMultiplier> <!-- core 3.0 step 1: was 72 -->
+      <PAGrowth>40</PAGrowth>
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>58</Id>
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>80</HPMultiplier>
+      <HPMultiplier>158</HPMultiplier> <!-- core 3.0 step 1: was 80 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>59</Id>
       <CharacterEvasion>30</CharacterEvasion>
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>60</Id> <!-- Gigas -->
       <CharacterEvasion>35</CharacterEvasion>
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>61</Id> <!-- Knight -->
       <InnateAbilityId2>466</InnateAbilityId2>
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>110</HPMultiplier>
+      <HPMultiplier>217</HPMultiplier> <!-- core 3.0 step 1: was 110 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>62</Id> <!-- Death Seraph -->
-      <HPMultiplier>90</HPMultiplier>
+      <HPMultiplier>178</HPMultiplier> <!-- core 3.0 step 1: was 90 -->
       <CharacterEvasion>45</CharacterEvasion>
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>63</Id> <!-- Archer -->
       <InnateAbilityId2>469</InnateAbilityId2>
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>88</HPMultiplier>
+      <HPMultiplier>174</HPMultiplier> <!-- core 3.0 step 1: was 88 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>64</Id> <!-- Bringer of Order -->
-      <HPMultiplier>90</HPMultiplier>
+      <HPMultiplier>178</HPMultiplier> <!-- core 3.0 step 1: was 90 -->
       <CharacterEvasion>30</CharacterEvasion>
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>65</Id> <!-- High Seraph -->
-      <HPMultiplier>80</HPMultiplier>
+      <HPMultiplier>158</HPMultiplier> <!-- core 3.0 step 1: was 80 -->
       <CharacterEvasion>30</CharacterEvasion>
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>66</Id> <!-- Black Mage -->
       <InnateAbilityId2>467</InnateAbilityId2>
-      <HPMultiplier>88</HPMultiplier>
+      <HPMultiplier>174</HPMultiplier> <!-- core 3.0 step 1: was 88 -->
       <CharacterEvasion>20</CharacterEvasion>
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>67</Id> <!-- The Impure -->
-      <HPMultiplier>80</HPMultiplier>
+      <HPMultiplier>158</HPMultiplier> <!-- core 3.0 step 1: was 80 -->
       <CharacterEvasion>30</CharacterEvasion>
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>68</Id> <!-- Time Mage -->
       <InnateAbilityId2>482</InnateAbilityId2>
       <CharacterEvasion>20</CharacterEvasion>
-      <HPMultiplier>80</HPMultiplier>
+      <HPMultiplier>158</HPMultiplier> <!-- core 3.0 step 1: was 80 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>69</Id> <!-- The Wroth -->
       <CharacterEvasion>35</CharacterEvasion>
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>70</Id> <!-- Mystic -->
       <InnateAbilityId2>478</InnateAbilityId2>
       <CharacterEvasion>20</CharacterEvasion>
-      <HPMultiplier>72</HPMultiplier>
+      <HPMultiplier>142</HPMultiplier> <!-- core 3.0 step 1: was 72 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>71</Id> <!-- Summoner -->
       <InnateAbilityId2>462</InnateAbilityId2>
-      <HPMultiplier>72</HPMultiplier>
+      <HPMultiplier>142</HPMultiplier> <!-- core 3.0 step 1: was 72 -->
       <CharacterEvasion>20</CharacterEvasion>
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>72</Id> <!-- Holy Dragon (Reis) -->
-      <HPGrowth>8</HPGrowth>
-      <HPMultiplier>150</HPMultiplier>
+      <HPGrowth>30</HPGrowth>
+      <HPMultiplier>255</HPMultiplier> <!-- core 3.0 step 1: was 150 -->
       <MPGrowth>12</MPGrowth>
       <SpeedGrowth>100</SpeedGrowth>
-      <PAGrowth>50</PAGrowth>
+      <PAGrowth>40</PAGrowth>
       <PAMultiplier>140</PAMultiplier>
-      <MAGrowth>50</MAGrowth>
+      <MAGrowth>40</MAGrowth>
       <MAMultiplier>140</MAMultiplier>
       <Jump>20</Jump>
       <CharacterEvasion>20</CharacterEvasion>
@@ -476,6 +658,9 @@
     <Job>
       <Id>73</Id> <!-- Arch Seraph -->
       <CharacterEvasion>30</CharacterEvasion>
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>74</Id> <!-- Squire -->
@@ -483,102 +668,114 @@
       <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Clothing, HairAdornment, Hat, Bag, Flail, Axe, Sword, Knife, Crossbow, Unarmed</EquippableItems>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>80</MPMultiplier>
-      <PAGrowth>50</PAGrowth>
+      <PAGrowth>40</PAGrowth>
       <CharacterEvasion>25</CharacterEvasion>
-      <HPMultiplier>80</HPMultiplier>
+      <HPMultiplier>158</HPMultiplier>
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>75</Id> <!-- Chemist -->
       <InnateAbilityId2>471</InnateAbilityId2>
       <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Clothing, HairAdornment, Hat, Bag, Gun, Knife, Unarmed</EquippableItems>
-      <HPGrowth>11</HPGrowth>
+      <HPGrowth>30</HPGrowth>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>80</MPMultiplier>
-      <PAGrowth>50</PAGrowth>
+      <PAGrowth>40</PAGrowth>
       <PAMultiplier>70</PAMultiplier>
       <MAMultiplier>100</MAMultiplier>
       <CharacterEvasion>20</CharacterEvasion>
-      <HPMultiplier>64</HPMultiplier>
+      <HPMultiplier>102</HPMultiplier>
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>76</Id> <!-- Knight -->
       <InnateAbilityId2>0</InnateAbilityId2> <!-- Parry; slot 1 left free for Rampart -->
-      <HPGrowth>11</HPGrowth>
-      <HPMultiplier>94</HPMultiplier>
+      <HPGrowth>30</HPGrowth>
+      <HPMultiplier>205</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <SpeedMultiplier>95</SpeedMultiplier>
-      <PAGrowth>50</PAGrowth>
+      <PAGrowth>40</PAGrowth>
       <PAMultiplier>115</PAMultiplier>
       <MAMultiplier>75</MAMultiplier>
       <CharacterEvasion>30</CharacterEvasion>
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>77</Id> <!-- Archer -->
       <InnateAbilityId1>469</InnateAbilityId1>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>80</MPMultiplier>
-      <PAGrowth>50</PAGrowth>
+      <PAGrowth>40</PAGrowth>
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>80</HPMultiplier>
+      <HPMultiplier>158</HPMultiplier>
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>78</Id> <!-- Monk -->
       <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Clothing, HairAdornment, Hat, Unarmed</EquippableItems>
-      <HPGrowth>11</HPGrowth>
-      <HPMultiplier>100</HPMultiplier>
+      <HPGrowth>30</HPGrowth>
+      <HPMultiplier>225</HPMultiplier>
       <MPGrowth>12</MPGrowth>
-      <PAGrowth>50</PAGrowth>
+      <PAGrowth>40</PAGrowth>
       <PAMultiplier>130</PAMultiplier>
       <Move>4</Move>
       <CharacterEvasion>40</CharacterEvasion>
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>79</Id> <!-- White Mage -->
       <InnateAbilityId1>468</InnateAbilityId1>
-      <HPGrowth>11</HPGrowth>
-      <HPMultiplier>68</HPMultiplier>
+      <HPGrowth>30</HPGrowth>
+      <HPMultiplier>116</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>140</MPMultiplier>
       <PAMultiplier>80</PAMultiplier>
       <MAMultiplier>120</MAMultiplier>
       <CharacterEvasion>20</CharacterEvasion>
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>80</Id> <!-- Black Mage -->
       <InnateAbilityId1>467</InnateAbilityId1>
-      <HPGrowth>11</HPGrowth>
-      <HPMultiplier>64</HPMultiplier>
+      <HPGrowth>30</HPGrowth>
+      <HPMultiplier>102</HPMultiplier>
       <MPGrowth>12</MPGrowth>
-      <PAGrowth>50</PAGrowth>
+      <PAGrowth>40</PAGrowth>
       <PAMultiplier>70</PAMultiplier>
       <MAMultiplier>125</MAMultiplier>
       <CharacterEvasion>20</CharacterEvasion>
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>81</Id> <!-- Time Mage -->
       <InnateAbilityId1>482</InnateAbilityId1>
       <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Clothing, HairAdornment, Hat, Staff, Book, Unarmed</EquippableItems>
-      <HPGrowth>11</HPGrowth>
-      <HPMultiplier>64</HPMultiplier>
+      <HPGrowth>30</HPGrowth>
+      <HPMultiplier>102</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <SpeedMultiplier>110</SpeedMultiplier>
-      <PAGrowth>50</PAGrowth>
+      <PAGrowth>40</PAGrowth>
       <PAMultiplier>70</PAMultiplier>
       <MAMultiplier>120</MAMultiplier>
       <CharacterEvasion>20</CharacterEvasion>
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>82</Id> <!-- Summoner -->
       <InnateAbilityId1>462</InnateAbilityId1>
       <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Clothing, HairAdornment, Hat, Rod, Instrument, Unarmed</EquippableItems>
-      <HPGrowth>11</HPGrowth>
-      <HPMultiplier>80</HPMultiplier>
+      <HPGrowth>30</HPGrowth>
+      <HPMultiplier>158</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>130</MPMultiplier>
-      <PAGrowth>50</PAGrowth>
+      <PAGrowth>40</PAGrowth>
       <PAMultiplier>80</PAMultiplier>
       <MAMultiplier>120</MAMultiplier>
       <CharacterEvasion>20</CharacterEvasion>
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>83</Id> <!-- Thief -->
@@ -592,7 +789,10 @@
       <MAMultiplier>80</MAMultiplier>
       <CharacterEvasion>45</CharacterEvasion>
       <StartingStatus>Invisible</StartingStatus>
-      <HPMultiplier>72</HPMultiplier>
+      <HPMultiplier>130</HPMultiplier>
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>84</Id> <!-- Orator -->
@@ -601,118 +801,130 @@
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>80</MPMultiplier>
       <SpeedMultiplier>110</SpeedMultiplier>
-      <PAGrowth>50</PAGrowth>
+      <PAGrowth>40</PAGrowth>
       <MAMultiplier>80</MAMultiplier>
       <CharacterEvasion>25</CharacterEvasion>
-      <HPMultiplier>64</HPMultiplier>
+      <HPMultiplier>102</HPMultiplier>
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>85</Id> <!-- Mystic -->
       <InnateAbilityId1>478</InnateAbilityId1>
       <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Clothing, HairAdornment, Hat, Pole, Book, Bag, Staff, Rod, Unarmed</EquippableItems>
-      <HPGrowth>11</HPGrowth>
-      <HPMultiplier>72</HPMultiplier>
+      <HPGrowth>30</HPGrowth>
+      <HPMultiplier>130</HPMultiplier>
       <MPGrowth>12</MPGrowth>
-      <PAGrowth>50</PAGrowth>
+      <PAGrowth>40</PAGrowth>
       <PAMultiplier>80</PAMultiplier>
       <MAMultiplier>110</MAMultiplier>
       <CharacterEvasion>25</CharacterEvasion>
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>86</Id> <!-- Geomancer -->
       <InnateAbilityId1>501</InnateAbilityId1>
       <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Clothing, HairAdornment, Hat, Shield, Rod, Axe, Flail, Sword, Knife, Unarmed</EquippableItems>
-      <HPGrowth>11</HPGrowth>
+      <HPGrowth>30</HPGrowth>
       <MPGrowth>12</MPGrowth>
-      <PAGrowth>50</PAGrowth>
+      <PAGrowth>40</PAGrowth>
       <PAMultiplier>115</PAMultiplier>
       <MAMultiplier>115</MAMultiplier>
       <CharacterEvasion>30</CharacterEvasion>
       <HalveElements>Ice, Water, Earth, Lightning, Fire, Wind</HalveElements>
-      <HPMultiplier>88</HPMultiplier>
+      <HPMultiplier>185</HPMultiplier>
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>87</Id> <!-- Dragoon -->
       <InnateAbilityId1>492</InnateAbilityId1>
-      <HPGrowth>11</HPGrowth>
-      <HPMultiplier>94</HPMultiplier>
+      <HPGrowth>30</HPGrowth>
+      <HPMultiplier>205</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>80</MPMultiplier>
       <SpeedMultiplier>95</SpeedMultiplier>
-      <PAGrowth>50</PAGrowth>
+      <PAGrowth>40</PAGrowth>
       <MAMultiplier>75</MAMultiplier>
       <CharacterEvasion>35</CharacterEvasion>
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>88</Id> <!-- Samurai -->
       <InnateAbilityId1>476</InnateAbilityId1>
-      <HPGrowth>11</HPGrowth>
-      <HPMultiplier>85</HPMultiplier>
+      <HPGrowth>30</HPGrowth>
+      <HPMultiplier>175</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <SpeedMultiplier>105</SpeedMultiplier>
-      <PAGrowth>50</PAGrowth>
+      <PAGrowth>40</PAGrowth>
       <PAMultiplier>110</PAMultiplier>
       <CharacterEvasion>40</CharacterEvasion>
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>89</Id> <!-- Ninja -->
-      <HPGrowth>11</HPGrowth>
-      <HPMultiplier>64</HPMultiplier>
+      <HPGrowth>30</HPGrowth>
+      <HPMultiplier>102</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>80</MPMultiplier>
       <SpeedGrowth>100</SpeedGrowth>
-      <PAGrowth>50</PAGrowth>
+      <PAGrowth>40</PAGrowth>
       <PAMultiplier>110</PAMultiplier>
       <MAMultiplier>80</MAMultiplier>
       <CharacterEvasion>50</CharacterEvasion>
       <StartingStatus>Invisible</StartingStatus>
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>90</Id> <!-- Arithmetician -->
       <InnateAbilityId1>463</InnateAbilityId1>
       <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Clothing, HairAdornment, Hat, Bag, Pole, Book, Unarmed</EquippableItems>
-      <HPGrowth>11</HPGrowth>
-      <HPMultiplier>64</HPMultiplier>
+      <HPGrowth>30</HPGrowth>
+      <HPMultiplier>102</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <SpeedMultiplier>75</SpeedMultiplier>
-      <PAGrowth>50</PAGrowth>
+      <PAGrowth>40</PAGrowth>
       <PAMultiplier>70</PAMultiplier>
       <CharacterEvasion>20</CharacterEvasion>
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>91</Id> <!-- Bard -->
       <InnateAbilityId1>468</InnateAbilityId1>
       <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Clothing, HairAdornment, Hat, Bag, Cloth, Instrument, Book, Knife, Unarmed</EquippableItems>
-      <HPGrowth>11</HPGrowth>
-      <HPMultiplier>64</HPMultiplier>
+      <HPGrowth>30</HPGrowth>
+      <HPMultiplier>102</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>80</MPMultiplier>
-      <PAGrowth>50</PAGrowth>
+      <PAGrowth>40</PAGrowth>
       <PAMultiplier>95</PAMultiplier>
       <MAMultiplier>95</MAMultiplier>
       <CharacterEvasion>20</CharacterEvasion>
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>92</Id> <!-- Dancer -->
       <InnateAbilityId1>466</InnateAbilityId1>
       <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Clothing, HairAdornment, Hat, Cloth, Instrument, Bag, Knife, Unarmed</EquippableItems>
-      <HPGrowth>11</HPGrowth>
-      <HPMultiplier>64</HPMultiplier>
+      <HPGrowth>30</HPGrowth>
+      <HPMultiplier>102</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>80</MPMultiplier>
       <PAMultiplier>95</PAMultiplier>
       <CharacterEvasion>20</CharacterEvasion>
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>93</Id> <!-- Mime -->
-      <HPGrowth>8</HPGrowth>
+      <HPGrowth>30</HPGrowth>
       <MPGrowth>12</MPGrowth>
       <SpeedMultiplier>110</SpeedMultiplier>
-      <PAGrowth>50</PAGrowth>
+      <PAGrowth>40</PAGrowth>
       <PAMultiplier>110</PAMultiplier>
-      <MAGrowth>50</MAGrowth>
+      <MAGrowth>40</MAGrowth>
       <MAMultiplier>110</MAMultiplier>
       <CharacterEvasion>20</CharacterEvasion>
+      <HPMultiplier>102</HPMultiplier> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>94</Id> <!-- Chocobo -->
@@ -1376,42 +1588,69 @@
     </Job>
     <Job>
       <Id>160</Id>
-      <HPMultiplier>94</HPMultiplier>
+      <HPMultiplier>186</HPMultiplier> <!-- core 3.0 step 1: was 94 -->
       <MPGrowth>12</MPGrowth>
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>161</Id>
-      <HPMultiplier>68</HPMultiplier>
+      <HPMultiplier>134</HPMultiplier> <!-- core 3.0 step 1: was 68 -->
       <MPMultiplier>80</MPMultiplier>
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>162</Id>
-      <HPMultiplier>119</HPMultiplier>
+      <HPMultiplier>235</HPMultiplier> <!-- core 3.0 step 1: was 119 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>163</Id>
-      <HPMultiplier>128</HPMultiplier>
+      <HPMultiplier>253</HPMultiplier> <!-- core 3.0 step 1: was 128 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>164</Id>
-      <HPMultiplier>153</HPMultiplier>
+      <HPMultiplier>255</HPMultiplier> <!-- core 3.0 step 1: was 153 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>165</Id>
-      <HPMultiplier>153</HPMultiplier>
+      <HPMultiplier>255</HPMultiplier> <!-- core 3.0 step 1: was 153 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>166</Id>
-      <HPMultiplier>128</HPMultiplier>
+      <HPMultiplier>253</HPMultiplier> <!-- core 3.0 step 1: was 128 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>167</Id>
-      <HPMultiplier>152</HPMultiplier>
+      <HPMultiplier>255</HPMultiplier> <!-- core 3.0 step 1: was 152 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>168</Id>
-      <HPMultiplier>160</HPMultiplier>
+      <HPMultiplier>255</HPMultiplier> <!-- core 3.0 step 1: was 160 -->
       <MPGrowth>12</MPGrowth>
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>169</Id> <!-- Red Panther -->
@@ -1464,7 +1703,10 @@
     </Job>
     <Job>
       <Id>57</Id>
-      <HPMultiplier>80</HPMultiplier>
+      <HPMultiplier>158</HPMultiplier> <!-- core 3.0 step 1: was 80 -->
+      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
   </Entries>
 </JobTable>

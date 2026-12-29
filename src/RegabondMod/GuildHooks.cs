@@ -25,6 +25,11 @@ internal sealed unsafe class GuildHooks
     private const int RSlot = 0x01, RFlags = 0x04, RExp = 0x1C, RLevel = 0x1D, RRaw = 0x20, RJp = 0x80;
     private const int JobSize = 0x31, JGrowth = 0x0E; // job table: growth then multiplier for HP, MP, Speed, PA, MA
     private const int RJob = 0x02, RTotalJp = 0xAE, GjpSlot = 22;
+    /// <summary>Core 3.0 step 1 test switch (Tests\recruitstats.txt): the first nine fresh candidates become Knight / Squire /
+    /// Black Mage at Lv 10, 25 and 50 (job set before the levelling, no career), and the log prints raw and shown stats.</summary>
+    public static bool RecruitStats;
+    private static readonly int[] TestJobs = { 76, 74, 80 }, TestLevels = { 10, 25, 50 };
+    private static readonly string[] StatNames = { "HP", "MP", "Sp", "PA", "MA" };
 
     [Function(CallingConventions.Microsoft)] public delegate void BuildFn();
     [Function(CallingConventions.Microsoft)] public delegate void MenuUnitFn(nint record, int index);
@@ -703,14 +708,22 @@ internal sealed unsafe class GuildHooks
             for (int i = 0; i < Candidates; i++) { byte* c = _candidates + i * CandidateSize; if (c[RSlot] != 0xFF && c[RLevel] == 1) fresh = true; }
             (int id, byte[] rec)? ret = null;
             if (fresh && _careers != null) { try { ret = UniqueReturn.Pick(_rng, _roster, RosterCount, RosterSize); } catch (Exception e) { _log($"Guild uniques: {e.Message}", true); } }
+            int test = 0;
             for (int i = 0; i < Candidates; i++)
             {
                 byte* rec = _candidates + i * CandidateSize;
                 if (rec[RSlot] == 0xFF || rec[RLevel] != 1) continue; // empty, or already raised
+                bool testUnit = RecruitStats && test < 9 && (rec[RFlags] & 0xC0) != 0;
                 // 2.27.4 (Regabond: "lower their average levels by a few so they rarely come in at your same level"):
                 // centred party - 10% (at least 3), spread 10%: Lv40 -> 32..40 (40 one in 9), Lv20 -> 15..19.
                 int spread = Math.Max(1, party * LevelSpreadPercent / 100), below = Math.Max(3, party / 10);
                 int level = Math.Clamp(party - below + _rng.Next(-spread, spread + 1), 2, Math.Max(2, party));
+                string lv1 = "";
+                if (testUnit)
+                {
+                    rec[RJob] = (byte)TestJobs[test % 3]; level = TestLevels[test / 3]; test++;
+                    for (int s = 0; s < 5; s++) { byte* q = rec + RRaw + 3 * s; lv1 += $" {StatNames[s]} {(q[0] | q[1] << 8 | q[2] << 16) / 16384.0:F2}"; }
+                }
                 low = Math.Min(low, level); high = Math.Max(high, level);
                 byte* job = _jobs + rec[RJob] * JobSize;
                 bool growthKnown = true;
@@ -726,6 +739,19 @@ internal sealed unsafe class GuildHooks
                 }
                 rec[RLevel] = (byte)level;
                 rec[RExp] = 0;
+                if (testUnit)
+                {
+                    string shown = "";
+                    for (int s = 0; s < 5; s++)
+                    {
+                        byte* q = rec + RRaw + 3 * s; uint r = (uint)(q[0] | q[1] << 8 | q[2] << 16);
+                        shown += $" {StatNames[s]} {r * job[JGrowth + 2 * s + 1] / 1638400}";
+                    }
+                    BattleLog.Write($"recruit stats: candidate {i} job {rec[RJob]} Lv{level}: Lv1 raw/16384{lv1}; shown (raw x job mult, before gear){shown}");
+                    _menuUnit!((nint)rec, i);
+                    raised++;
+                    continue;
+                }
                 if ((rec[RFlags] & 0xC0) != 0) // humans (monsters have no JP)
                 {
                     if (_careers != null)

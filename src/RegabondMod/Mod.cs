@@ -68,6 +68,7 @@ public class Mod : IMod
         catch (Exception e) { log($"could not read the game's exe ({e.Message}) - battle code changes are off.", true); return; }
         WeaponHooks.DwPenaltyOn = File.Exists(Path.Combine(modDir, "Tests", "dwpenalty.txt")); // 2.31.0 test: Dual Wield hits x0.8
         BraveStacks.On = File.Exists(Path.Combine(modDir, "Tests", "bravestacks.txt")); // 2.32.0 test: temporary Brave/Faith, nothing kept
+        GuildHooks.RecruitStats = File.Exists(Path.Combine(modDir, "Tests", "recruitstats.txt")); // core 3.0 step 1 check
         GearEffects.On = File.Exists(Path.Combine(modDir, "Tests", "geareffects.txt")); // 2.31.0 test: knife/flail/armor/axe/rod effects
         WeaponHooks.ProcStackOn = File.Exists(Path.Combine(modDir, "Tests", "procstack.txt")); // 2.18.0 test: spell + status on one weapon
         try { _weaponHooks = new WeaponHooks(exe, hooks, exeBase, log); } catch (Exception e) { log($"weapon hooks failed: {e.Message}", true); }
