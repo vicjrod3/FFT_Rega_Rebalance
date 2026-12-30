@@ -1,5 +1,16 @@
 # Results of the 2.31.0 run (2026-12-28, played by Claude; two random battles at Lenalian Plateau, nothing saved)
 
+# Results of test 4 (2026-12-30, played by Claude; one Lenalian Plateau battle, left through the menu, nothing saved)
+Build eded452 (Defend, Guardian, teststock), switches encoreapply.txt + teststock.txt + hurtallies.txt + bravestacks.txt.
+- PASS D1: a Monk (Zell), a Performer, a Knight (Ramza) and a Black Mage all list Evasive Stance under Abilities; the command's help shows the new 479 text.
+- PASS E2: Jeanne's knife on Swift in the stance: "core: formula 1: damage 32 -> 22", "defend: ... damage 22 -> 17"; the forecast showed 17.
+- PASS Holy Sword landed: Judgment Blade on the Dragon, "core: formula 45: damage 35 -> 22". MP 5.
+- PASS Encore Step apply: "Encore Step: unit 20 +6 HP ... record applied by the game's routine (HP 93 -> 99)". No green number seen in the screenshot taken ~3 s after the move.
+- PASS Faith fix: Zell's missed attack ended with the empty self-apply and no "cast a spell (Devotion)" line.
+- Guardian: listed in the Squire's support list with its text and icon, but cost 1274 JP: the cost is JpCost1 + 256 x JpCost2 and row 483 had JpCost2 = 4. Fixed (tools/guardian.py writes both; now 250). Not tested in battle (no unit had the Squire JP; no break or steal seen).
+- FAIL teststock: Defender wasn't in Gariland's list. The modloader counted no change for its shop list or ShopAvailability (same as vanilla), so something else hides it (likely an item flag). Not chased further.
+- Not reached: knight-sword hit, Stand Fast (Ramza hasn't learned it), Inner Calm, Draw Out.
+
 ## NEXT: short manual run for Regabond (written 2026-12-30; reaches what runs 1-3 couldn't)
 Setup before the game starts (all removable):
 1. Make `Logs\enable.txt` exist (battle log) and add `Tests\encoreapply.txt` (Encore Step number). Keep `Tests\hurtallies.txt` (allies start hurt, so heals show).

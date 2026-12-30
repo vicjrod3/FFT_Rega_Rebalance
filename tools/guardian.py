@@ -33,9 +33,9 @@ def text(c):
     t = '"Ability-en"'; n = 0
     for key, r in ROWS.items():
         icon = c.execute(f'select IconId from {t} where Key=?', (r['icon_from'] or key,)).fetchone()[0]
-        want = (icon, r['Name'], r['Description'], r['JpCost1'])
-        row = c.execute(f'select IconId, Name, Description, JpCost1 from {t} where Key=?', (key,)).fetchone()
+        want = (icon, r['Name'], r['Description'], r['JpCost1'] & 0xFF, r['JpCost1'] >> 8)  # cost = JpCost1 + 256 x JpCost2
+        row = c.execute(f'select IconId, Name, Description, JpCost1, JpCost2 from {t} where Key=?', (key,)).fetchone()
         if row is not None and tuple(row) == want: continue
-        c.execute(f'update {t} set IconId=?, Name=?, Description=?, JpCost1=? where Key=?', (*want, key)); n += 1
+        c.execute(f'update {t} set IconId=?, Name=?, Description=?, JpCost1=?, JpCost2=? where Key=?', (*want, key)); n += 1
     return n
 edit('ability.en.nxd', text)
