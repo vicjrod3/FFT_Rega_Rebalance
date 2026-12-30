@@ -95,7 +95,8 @@ public static class OptionFiles
             else if (name == "item.en.nxd")
                 CopyIfDifferent(Path.Combine(modDir, "Options", "FormulaText", "Items", config.CombatPacing.ToString(), Nxd, name), dst, changed);
             else if (name == "ability.en.nxd")
-                CopyIfDifferent(Path.Combine(modDir, "Options", "FormulaText", "Abilities", spellChoice, Nxd, name), dst, changed);
+                CopyIfDifferent(Path.Combine(modDir, "Options", "FormulaText", "Abilities",
+                    File.Exists(Path.Combine(modDir, "Tests", "freejp.txt")) ? "TestFreeJp" : spellChoice, Nxd, name), dst, changed); // test switch: tools/test_free_jp.py
             else
                 CopyIfDifferent(Path.Combine(modDir, "Options", "Text", "Regabond", Nxd, name), dst, changed);
         }
