@@ -565,3 +565,5 @@ My calls inside it:
 - **Magick Nymph (319):** MP = MA x 5.5 x 0.26, a quarter of the heal, like Chakra.
 - Y is set to 6 / 6 / 1 in the data. DamageCore.MonsterHeal rescales the result for monster casters only. The log
   line "monster heal <id>: ..." will confirm it in the next test.
+- **Pig line exception (Regabond):** keep the Pig line's feel. The Pig, Swine and Wild Boar PA multipliers are left out of
+  the band (KEEP_PA in tools/monster_n3.py): Pig 93, Swine 107, Wild Boar 152. Their HP and MA follow the general rules.

@@ -88,8 +88,11 @@
 
 - **The 105-120% band:** after Regabond's follow-up, every family's PA and MA sits within 105-120% of a same-level
   human's (whole-number rounding leaves 1.06-1.22).
-  - So the Pig line is no longer weak and the Wild Boar no longer strong: every monster's attack takes about 5.5-7
-    hits to KO a Squire.
+  - **Intended exception (Regabond):** the Pig line keeps its feel. Its PA is left out of the band (x1.335 only):
+    - Pig PA 93: about 8.5-8.9 attacks to KO a Squire.
+    - Swine PA 107: about 7.
+    - Wild Boar PA 152: about 4.9.
+  - Every other monster's attack takes about 5.5-7 hits.
   - Shared skills now land as they would from a human caster with that MA.
 - **Bahamut on the Greater Hydra is still about 2 hits.** Its MA is already in the band; that is Bahamut's own power
   (Y 27), the same a human summoner of that MA gets. Tri-Thunder on Tiamat came down to 1.67 hits (Tiamat's MA x131 ->

@@ -5500,7 +5500,7 @@
    "SpeedGrowth": 85,
    "SpeedMultiplier": 140,
    "PAGrowth": 39,
-   "PAMultiplier": 116,
+   "PAMultiplier": 93,
    "MAGrowth": 25,
    "MAMultiplier": 109,
    "Move": 4
@@ -5508,18 +5508,18 @@
   "levels": {
    "10": {
     "hp": 142,
-    "pa": 7,
+    "pa": 6,
     "ma": 8,
     "sp": 7,
-    "atk": 23.4,
-    "human_hits": 7.1,
+    "atk": 19.5,
+    "human_hits": 8.5,
     "player_hits": 5.2,
     "skills": [
      {
       "name": "Reckless Charge",
-      "dmg": 23.4,
+      "dmg": 19.5,
       "ratio": 1.0,
-      "hits": 0.85,
+      "hits": 0.71,
       "note": ""
      },
      {
@@ -5533,18 +5533,18 @@
    },
    "30": {
     "hp": 237,
-    "pa": 11,
+    "pa": 8,
     "ma": 12,
     "sp": 9,
-    "atk": 36.4,
-    "human_hits": 6.3,
+    "atk": 26.0,
+    "human_hits": 8.9,
     "player_hits": 6.2,
     "skills": [
      {
       "name": "Reckless Charge",
-      "dmg": 36.4,
+      "dmg": 26.0,
       "ratio": 1.0,
-      "hits": 0.95,
+      "hits": 0.68,
       "note": ""
      },
      {
@@ -5558,18 +5558,18 @@
    },
    "50": {
     "hp": 332,
-    "pa": 14,
+    "pa": 11,
     "ma": 17,
     "sp": 10,
-    "atk": 46.8,
-    "human_hits": 6.4,
+    "atk": 36.4,
+    "human_hits": 8.2,
     "player_hits": 6.7,
     "skills": [
      {
       "name": "Reckless Charge",
-      "dmg": 46.8,
+      "dmg": 36.4,
       "ratio": 1.0,
-      "hits": 0.94,
+      "hits": 0.73,
       "note": ""
      },
      {
@@ -5633,7 +5633,7 @@
    "SpeedGrowth": 85,
    "SpeedMultiplier": 139,
    "PAGrowth": 39,
-   "PAMultiplier": 116,
+   "PAMultiplier": 107,
    "MAGrowth": 25,
    "MAMultiplier": 109,
    "Move": 4
@@ -5673,18 +5673,18 @@
    },
    "30": {
     "hp": 236,
-    "pa": 11,
+    "pa": 10,
     "ma": 12,
     "sp": 9,
-    "atk": 36.4,
-    "human_hits": 6.3,
+    "atk": 33.8,
+    "human_hits": 6.8,
     "player_hits": 6.1,
     "skills": [
      {
       "name": "Reckless Charge",
-      "dmg": 36.4,
+      "dmg": 33.8,
       "ratio": 1.0,
-      "hits": 0.95,
+      "hits": 0.88,
       "note": ""
      },
      {
@@ -5705,18 +5705,18 @@
    },
    "50": {
     "hp": 323,
-    "pa": 14,
+    "pa": 13,
     "ma": 17,
     "sp": 10,
-    "atk": 46.8,
-    "human_hits": 6.4,
+    "atk": 42.9,
+    "human_hits": 6.9,
     "player_hits": 6.5,
     "skills": [
      {
       "name": "Reckless Charge",
-      "dmg": 46.8,
+      "dmg": 42.9,
       "ratio": 1.0,
-      "hits": 0.94,
+      "hits": 0.86,
       "note": ""
      },
      {
@@ -5801,7 +5801,7 @@
    "SpeedGrowth": 85,
    "SpeedMultiplier": 138,
    "PAGrowth": 39,
-   "PAMultiplier": 131,
+   "PAMultiplier": 152,
    "MAGrowth": 25,
    "MAMultiplier": 109,
    "Move": 4
@@ -5809,18 +5809,18 @@
   "levels": {
    "10": {
     "hp": 148,
-    "pa": 8,
+    "pa": 10,
     "ma": 8,
     "sp": 7,
-    "atk": 26.0,
-    "human_hits": 6.3,
+    "atk": 33.8,
+    "human_hits": 4.9,
     "player_hits": 5.4,
     "skills": [
      {
       "name": "Reckless Charge",
-      "dmg": 26.0,
+      "dmg": 33.8,
       "ratio": 1.0,
-      "hits": 0.95,
+      "hits": 1.23,
       "note": ""
      },
      {
@@ -5841,18 +5841,18 @@
    },
    "30": {
     "hp": 236,
-    "pa": 12,
+    "pa": 14,
     "ma": 12,
     "sp": 9,
-    "atk": 40.3,
-    "human_hits": 5.7,
+    "atk": 46.8,
+    "human_hits": 4.9,
     "player_hits": 6.1,
     "skills": [
      {
       "name": "Reckless Charge",
-      "dmg": 40.3,
+      "dmg": 46.8,
       "ratio": 1.0,
-      "hits": 1.05,
+      "hits": 1.22,
       "note": ""
      },
      {
@@ -5873,18 +5873,18 @@
    },
    "50": {
     "hp": 323,
-    "pa": 16,
+    "pa": 18,
     "ma": 17,
     "sp": 10,
-    "atk": 53.3,
-    "human_hits": 5.6,
+    "atk": 61.1,
+    "human_hits": 4.9,
     "player_hits": 6.5,
     "skills": [
      {
       "name": "Reckless Charge",
-      "dmg": 53.3,
+      "dmg": 61.1,
       "ratio": 1.0,
-      "hits": 1.07,
+      "hits": 1.23,
       "note": ""
      },
      {
