@@ -24,7 +24,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
   <Version>1</Version>
   <Entries>
     <ItemEquipBonus>
-      <Id>1</Id> <!-- Mythril Sword, Mythril Gun, Mythril Bow, Catskin Bag, Wizard's Hat, Mythril Vest, Wizard Clothing, Hempen Robe, Silken Robe, Luminous Robe, Mage's Cloak -->
+      <Id>1</Id> <!-- Mythril Sword, Mythril Gun, Mythril Bow, Catskin Bag, Wizard's Hat, Mythril Vest, Wizard Clothing, Silken Robe, Luminous Robe, Mage's Cloak -->
       <MABonus>1</MABonus>
     </ItemEquipBonus>
     <ItemEquipBonus>
@@ -315,7 +315,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <HalveElements>Dark, Holy</HalveElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>52</Id> <!-- Brigandine -->
+      <Id>52</Id> <!-- Brigandine, Buckler -->
       <PABonus>0</PABonus>
       <ImmuneStatus>Disable</ImmuneStatus>
     </ItemEquipBonus>
@@ -359,7 +359,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <StrongElements>None</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>61</Id> <!-- Sleep Blade -->
+      <Id>61</Id> <!-- Sleep Blade, Elven Cloak -->
       <ImmuneStatus>Sleep</ImmuneStatus>
       <HalveElements>None</HalveElements>
     </ItemEquipBonus>
@@ -369,7 +369,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <InnateStatus>Protect</InnateStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>63</Id> <!-- Crystal Helm -->
+      <Id>63</Id> <!-- Crystal Helm, Crystal Shield -->
       <MABonus>0</MABonus>
       <ImmuneStatus>Stone</ImmuneStatus>
     </ItemEquipBonus>
@@ -422,7 +422,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <NullifyElements>Lightning</NullifyElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>74</Id> <!-- Winged Boots -->
+      <Id>74</Id> <!-- Winged Boots, Featherweave Cloak -->
       <InnateStatus>Float</InnateStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
@@ -430,7 +430,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <InnateStatus>Reflect</InnateStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>76</Id> <!-- Close Helmet -->
+      <Id>76</Id> <!-- Close Helmet, Round Shield -->
       <InnateStatus>None</InnateStatus>
       <ImmuneStatus>Blind</ImmuneStatus>
     </ItemEquipBonus>
@@ -439,7 +439,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <InnateStatus>Shell</InnateStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>78</Id> <!-- Carabineer Mail -->
+      <Id>78</Id> <!-- Carabineer Mail, Leather Plate -->
       <InnateStatus>None</InnateStatus>
       <ImmuneStatus>Immobilize</ImmuneStatus>
     </ItemEquipBonus>
@@ -460,7 +460,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <StartingStatus>Invisible</StartingStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>82</Id> <!-- Kiyomori, Diamond Armor -->
+      <Id>82</Id> <!-- Kiyomori, Diamond Armor, Genji Shield -->
       <ImmuneStatus>None</ImmuneStatus>
       <StartingStatus>Protect</StartingStatus>
     </ItemEquipBonus>
@@ -473,6 +473,10 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <Id>84</Id> <!-- Crystal Mail -->
       <MABonus>0</MABonus>
       <StartingStatus>Shell</StartingStatus>
+    </ItemEquipBonus>
+      <ItemEquipBonus>
+      <Id>54</Id> <!-- Platinum Shield -->
+      <HalveElements>Holy</HalveElements>
     </ItemEquipBonus>
   </Entries>
 </ItemEquipBonusTable>

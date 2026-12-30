@@ -369,6 +369,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>140</Id> <!-- Genji Shield / けんしのたて / bouclier genji / genji-schild -->
+      <EquipBonusId>82</EquipBonusId>
       <RequiredLevel>50</RequiredLevel>
       <TypeFlags>Shield</TypeFlags>
       <Price>30000</Price>
@@ -593,6 +594,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>188</Id> <!-- Leather Plate / れさーふれいと / plastron de cuir / lederpanzer -->
+      <EquipBonusId>78</EquipBonusId>
       <Price>280</Price>
     </Item>
     <Item>
@@ -651,7 +653,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>200</Id> <!-- Hempen Robe / あさのろーふ / robe de lin / hanfrobe -->
-      <EquipBonusId>1</EquipBonusId>
+      <EquipBonusId>0</EquipBonusId>
       <Price>420</Price>
     </Item>
     <Item>
@@ -1157,6 +1159,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>129</Id>
+      <EquipBonusId>52</EquipBonusId>
       <Price>200</Price>
     </Item>
     <Item>
@@ -1165,14 +1168,17 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>131</Id>
+      <EquipBonusId>76</EquipBonusId>
       <Price>590</Price>
     </Item>
     <Item>
       <Id>138</Id>
+      <EquipBonusId>54</EquipBonusId>
       <Price>6400</Price>
     </Item>
     <Item>
       <Id>139</Id>
+      <EquipBonusId>63</EquipBonusId>
       <Price>10500</Price>
     </Item>
     <Item>
@@ -1189,10 +1195,12 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>232</Id>
+      <EquipBonusId>61</EquipBonusId>
       <Price>2700</Price>
     </Item>
     <Item>
       <Id>234</Id>
+      <EquipBonusId>74</EquipBonusId>
       <Price>9800</Price>
     </Item>
     <Item>

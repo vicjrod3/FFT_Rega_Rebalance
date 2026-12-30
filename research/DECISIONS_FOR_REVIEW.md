@@ -575,3 +575,13 @@ My calls inside it:
   - A Thief's knife attack goes from about 9 hits to KO a same-level Squire to about 12 (Lv10-50).
   - Knives have no WotL entries (the WotL weapons are swords, axes, ninja blades, spears and others).
   - Dashboard rows were added: Attack (knife) and Throw (knife).
+
+## 2026-12-30: shields, cloaks, clothes and robes on a value budget (research/shields_cloaks.md)
+- Regabond: unique combinations, no progression, less evasion for stronger traits; chapters only introduce mechanics.
+- My calls:
+  - The point values and budgets.
+  - Robes are included with clothes.
+  - The new traits: Buckler Disable, Round Shield Blind, Platinum Shield Halves Holy, Crystal Shield Stone, Genji
+    Shield Protect at start, Elven Cloak Sleep, Featherweave Cloak Float, Leather Plate Immobilize.
+  - The Hempen Robe drops MA +1.
+  - The Onion Shield keeps its WotL row.

@@ -1,7 +1,7 @@
 # Evasion from equipped items (Regabond battle code; needs "Battle code changes" on).
 # One line per item: <item id> <physical evasion %> <magical evasion %>  # name
 # Added to the accessory evasion slot, so it follows a mantle's rules (facing, Don't Act/Sleep etc. remove it).
-# Bonuses from all equipped items add up; the slot is capped at 80%. Values from the 2026-12-21 item review (Regabond: conservative).
+# Bonuses from all equipped items add up; the slot is capped at 80%. Clothes and robes: flat value budget, no progression (2026-12-30, research/shields_cloaks.md).
 # Shields, mantles and weapons already have evasion in the game tables (ItemShieldData, ItemAccessoryData, ItemWeaponData).
 144 0 0  # Leather Helm
 145 0 0  # Bronze Helm
@@ -45,26 +45,26 @@
 183 0 0  # Genji Armor
 184 0 0  # Mirror Mail
 185 0 0  # Maximillian
-186 5 0  # Clothing
-187 5 0  # Leather Clothing
-188 5 0  # Leather Plate
-189 5 0  # Ringmail
-190 8 0  # Mythril Vest
-191 8 0  # Adamant Vest
-192 8 0  # Wizard Clothing
-193 8 0  # Brigandine
+186 10 6  # Clothing
+187 16 0  # Leather Clothing
+188 13 0  # Leather Plate
+189 9 4  # Ringmail
+190 4 6  # Mythril Vest
+191 11 2  # Adamant Vest
+192 2 8  # Wizard Clothing
+193 7 6  # Brigandine
 194 10 0  # Jujitsu Gi
-195 10 0  # Power Garb
-196 12 0  # Gaia Gear
-197 15 0  # Ninja Gear
-198 12 0  # Black Garb
-199 15 0  # Rubber Suit
-200 0 5  # Hempen Robe
-201 0 5  # Silken Robe
-202 0 8  # Wizard's Robe
-203 0 10  # Chameleon Robe
-204 0 10  # White Robe
-205 0 10  # Black Robe
-206 0 12  # Luminous Robe
-207 0 15  # Lordly Robe
+195 6 4  # Power Garb
+196 4 0  # Gaia Gear
+197 0 0  # Ninja Gear
+198 8 2  # Black Garb
+199 7 0  # Rubber Suit
+200 0 16  # Hempen Robe
+201 3 7  # Silken Robe
+202 0 4  # Wizard's Robe
+203 2 5  # Chameleon Robe
+204 0 1  # White Robe
+205 1 0  # Black Robe
+206 0 10  # Luminous Robe
+207 0 5  # Lordly Robe
 27 0 10  # Platinum Sword (magic evasion: the Knight who fears mages)
