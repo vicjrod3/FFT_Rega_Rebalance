@@ -422,6 +422,5 @@ These are my calls, made under Regabond's "best call on ambiguous ones":
 - **Heaven's line:** re-set to vanilla's ratio vs a normal attack, as Regabond asked. Y is 9 / 10 / 11 / 11 / 12 / 16.
   The Nether line and Impiety already match vanilla's ratio through the core, so I left them unchanged.
 - **Traps:**
-  - Death Trap and Degenerator now roll 50%, and Sleeping Gas 75%. They used to always land.
+  - Death Trap, Sleeping Gas and Degenerator: reverted to always land (Regabond 2026-12-30, keep vanilla).
   - Steel Needle is unchanged at max HP / 5 (1.2 hits).
-  - The chances are my call. They're constants in TrapHooks.cs.

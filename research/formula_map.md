@@ -156,13 +156,12 @@ each, and the Deep Dungeon floors (maps 105–113, four each).
 
 | Trap | Count | Vanilla | Now |
 |---|---|---|---|
-| Death Trap | 22 | Doom, always unless immune | 50% chance |
+| Death Trap | 22 | Doom, always unless immune | unchanged (Regabond: keep 100%) |
 | Steel Needle | 13 | max HP / 5 | unchanged: 1.2 hits of the 6-hit pacing, and it scales with the unit |
-| Sleeping Gas | 12 | Sleep, always unless immune | 75% chance |
-| Degenerator | 5 | one level down, for good | 50% chance |
+| Sleeping Gas | 12 | Sleep, always unless immune | unchanged |
+| Degenerator | 5 | one level down, for good | unchanged |
 
-On a failed roll the trap becomes the game's own miss. That's TrapHooks.cs, and the battle log writes a "trap:" line
-for each one.
+TrapHooks.cs only logs: the battle log writes a "trap:" line for each one. Its chance constants are all 100.
 
 ## Still open
 

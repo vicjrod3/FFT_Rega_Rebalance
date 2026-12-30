@@ -13,12 +13,13 @@ namespace FFT.Regabonds.Rebalance;
 /// <item>Sleeping Gas (kind 2): Sleep.</item>
 /// <item>Steel Needle (kind 3): max HP / 5. Kept: that's 1.2 hits of the 6-hit pacing, and it scales with the unit.</item>
 /// </list>
-/// The status traps always land unless the unit is immune. Here each one first rolls a chance; on a failed roll the
+/// The status traps always land unless the unit is immune (kept: Regabond 2026-12-30). With a chance below 100 a trap would first roll; on a failed roll the
 /// result becomes the game's own miss (hit byte 0, the miss marker 7, as its refused-status path writes) and the
 /// Degenerator's level-down bit is cleared. No per-frame work: it runs once per trap.</summary>
 internal static unsafe class TrapHooks
 {
-    public const int DegeneratorPercent = 50, DeathTrapPercent = 50, SleepingGasPercent = 75;
+    // Regabond 2026-12-30: keep the trap effects at 100% (vanilla). The roll stays in place, off at 100; the hook only logs.
+    public const int DegeneratorPercent = 100, DeathTrapPercent = 100, SleepingGasPercent = 100;
     private const string Sig = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 44 8A 41 51 48 8B F9 8A 51 50 8A 49 4F 41 C0 E8 07 E8";
     private const int ResultRva = 0x186AF70;
     [Function(CallingConventions.Microsoft)] public delegate int TrapFn(byte* unit);
