@@ -89,9 +89,12 @@ freejp.txt (2.41.x) - Guardian, Stand Fast, Inner Calm, Kotetsu and Murasame cos
   without a save edit (Options/FormulaText/Abilities/TestFreeJp, made by tools/test_free_jp.py). Restart the game after
   creating or deleting it.
 
-oilbomb.txt (2.41.x) - the Snowmelt Bomb stands in for the Oil Bomb (no element, on-hit Oil, options row 101); its name
+oilbomb.txt (2.41.x, obsolete: Regabond picked the Oil Flask item) - the Snowmelt Bomb stands in for the Oil Bomb (no element, on-hit Oil, options row 101); its name
   stays Snowmelt. Tells whether a thrown bomb applies its weapon's on-hit status (research/new_items.md).
 
 nozodiacmarks.txt - turns OFF the zodiac compatibility squares (on by default since 2026-12-30). With the file
   present and the game restarted, no squares are drawn. The squares: during a unit's turn, every other unit's tile
   shows a small blue (150%), yellow (125%) or red (75%) square for its compatibility with the active unit.
+
+nooilarea.txt - the Oil Flask (item 248, was Echo Herbs) hits its target only, without the radius-1 area. For a
+  crash or a wrong area in the Oil Flask test.

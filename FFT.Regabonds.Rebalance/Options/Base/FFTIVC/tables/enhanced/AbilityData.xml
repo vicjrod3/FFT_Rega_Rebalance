@@ -993,7 +993,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Ability>
     <Ability>
       <Id>370</Id> <!-- X-Potion / エクスポーション / Maxi-potion / Übertrank -->
-      <JPCost>120</JPCost>
+      <JPCost>200</JPCost>
     </Ability>
     <Ability>
       <Id>371</Id> <!-- Ether / エーテル / Éther / Äther -->
@@ -1007,7 +1007,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Ability>
     <Ability>
       <Id>373</Id> <!-- Elixir / エリクサー / Élixir / Elixier -->
-      <JPCost>360</JPCost>
+      <JPCost>200</JPCost>
     </Ability>
     <Ability>
       <Id>374</Id> <!-- Antidote / 毒消し / Antidote / Gegengift -->
@@ -1015,17 +1015,17 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Ability>
     <Ability>
       <Id>375</Id> <!-- Eye Drops / 目薬 / Collyre / Augentropfen -->
-      <JPCost>40</JPCost>
+      <JPCost>150</JPCost>
       <ChanceToLearn>50</ChanceToLearn>
     </Ability>
     <Ability>
       <Id>376</Id> <!-- Echo Herbs / やまびこ草 / Herbe d'écho / Echokraut -->
-      <JPCost>50</JPCost>
+      <JPCost>100</JPCost>
       <ChanceToLearn>50</ChanceToLearn>
     </Ability>
     <Ability>
       <Id>377</Id> <!-- Maiden's Kiss / 乙女のキッス / Baiser de jouvencelle / Jungfernkuss -->
-      <JPCost>80</JPCost>
+      <JPCost>150</JPCost>
       <ChanceToLearn>50</ChanceToLearn>
     </Ability>
     <Ability>

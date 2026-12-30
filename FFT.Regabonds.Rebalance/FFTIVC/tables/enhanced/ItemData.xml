@@ -842,9 +842,10 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <Price>120</Price>
     </Item>
     <Item>
-      <Id>242</Id> <!-- X-Potion / えくすほーしょん / maxi potion / ubertrank -->
+      <Id>242</Id> <!-- Lion's Heart (was X-Potion; N1) -->
       <RequiredLevel>20</RequiredLevel>
-      <Price>400</Price>
+      <Price>800</Price>
+      <ShopAvailability>Chapter2_Start</ShopAvailability>
     </Item>
     <Item>
       <Id>243</Id> <!-- Ether / えーてる / ether / ather -->
@@ -858,10 +859,10 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <Price>300</Price>
     </Item>
     <Item>
-      <Id>245</Id> <!-- Elixir / えりくさー / elixir / elixier -->
+      <Id>245</Id> <!-- Saint's Candle (was Elixir; N1) -->
       <RequiredLevel>40</RequiredLevel>
-      <Price>2500</Price>
-      <ShopAvailability>Chapter4_Start</ShopAvailability>
+      <Price>800</Price>
+      <ShopAvailability>Chapter2_Start</ShopAvailability>
     </Item>
     <Item>
       <Id>256</Id> <!-- Materia Blade Plus / まてりあふれいとかい / lame materia ii / materia-klinge plus -->
@@ -1200,23 +1201,26 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>246</Id>
-      <Price>20</Price>
+      <Price>30</Price>
     </Item>
     <Item>
       <Id>247</Id>
-      <Price>20</Price>
+      <Price>300</Price>
+      <ShopAvailability>Chapter2_Start</ShopAvailability>
     </Item>
     <Item>
       <Id>248</Id>
-      <Price>30</Price>
+      <Price>150</Price>
+      <ShopAvailability>Chapter1_Start</ShopAvailability>
     </Item>
     <Item>
       <Id>249</Id>
-      <Price>30</Price>
+      <Price>300</Price>
+      <ShopAvailability>Chapter2_Start</ShopAvailability>
     </Item>
     <Item>
       <Id>250</Id>
-      <Price>60</Price>
+      <Price>80</Price>
     </Item>
     <Item>
       <Id>251</Id>

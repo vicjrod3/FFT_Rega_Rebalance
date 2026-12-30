@@ -480,3 +480,32 @@ Regabond picked "D1 + E2", "A2", "Q5a or none". What I built and the calls I mad
 ## 2026-12-30: AT3 bombs on level (Regabond), untested
 - Bomb stat = PA of a 95% unit at the thrower's level, for every thrower: 6.2-7.1 hits on a same-level Squire.
 - I picked 95% as the middle of Regabond's 6-7. AT1 kept (bows about 8 hits). AT2 (Charge CT) unchanged for now.
+
+## 2026-12-30: AT2 (Regabond)
+- **Charge wait times stay** as they are: +2 3 ticks, +4 5, +7 6, +10 8, Overwatch 10.
+
+## 2026-12-30: N1 items built (BattleItems.cs, tools/items_n1.py), untested
+Regabond's plan, as given: the five slots, prices, Oil Flask for Chemists only, the Brave/Faith rules, the find/drop swaps.
+My calls inside it:
+- **How the Brave/Faith items work:** their chemist rows use Steel's formula 58 (always lands, the game shows and
+  applies the change). The formula is wrapped so these four write +/-6 Brave or Faith; Steel and Stand Fast are
+  untouched. A second use of the same item on a unit shows no effect. The opposite item gives back exactly what the
+  first moved (98 Brave + Lion's Heart = 100, then Hare's Foot = 98).
+- **Battle-only:** the items' own net change is taken off right before the game's 1/4 carry-over. With the Brave/Faith
+  stacks test on, the item moves the drift target instead, so it doesn't drift away.
+- **Oil Flask area:** radius 1 (the target and the 4 tiles next to it), height 2, and the **user's own tile is left
+  out**. Without that, a Chemist using it on an adjacent enemy would always oil itself. Items have no area in the
+  game, so the range code is wrapped for this one item. Tests\nooilarea.txt makes it single-target.
+- **Inflict row 127** for the Oil (rows 29-31 are the Performer's, 122-126 are used by the disabled Antidote mod).
+- **JP:** Lion's Heart / Saint's Candle 200, Hare's Foot / Ash of Doubt 150, Oil Flask 100 (were 120 / 360 / 80 /
+  40 / 50). Antidote 30, Gold Needle 100 unchanged.
+- **Shops:** Oil Flask from chapter 1; the four Brave/Faith items from chapter 2 (Saint's Candle was Elixir's chapter 4).
+- **Poach table** (it was checked): 6 rows gave these items. Same swaps as Move-Find: Black Chocobo (Eye Drops ->
+  Antidote), Black Chocobo rare (X-Potion -> Hi-Potion), Dryad (Eye Drops -> Antidote), Piscodaemon (Echo Herbs ->
+  Gold Needle), Greater Malboro (Elixir -> Phoenix Down), Pig (Maiden's Kiss -> Remedy). Carcass prices follow the new
+  item. Shipped as poachitem.en.nxd (English only, like our other text).
+- **Battle spoils:** the 5 units in our ENTD copies are swapped. Battles that use the game's own ENTD files still drop
+  the new item in those 5 spots (2 Lion's Heart, 1 Saint's Candle, 2 Oil Flask). I left that as a small bonus.
+- **Shop lists checked:** consumables aren't in ItemShopsData; every shop sells them by ItemData's chapter.
+- **Save carry-over:** stock and learned abilities move by id: X-Potions in stock become Lion's Hearts, and so on.
+- The old Tests\oilbomb.txt (Snowmelt as the Oil Bomb) is obsolete; the file isn't present.

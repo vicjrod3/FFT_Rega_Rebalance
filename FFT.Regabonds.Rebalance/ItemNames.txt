@@ -240,14 +240,14 @@
 239	Sortilège
 240	Potion
 241	High Potion
-242	X-Potion
+242	Lion's Heart
 243	Ether
 244	High Ether
-245	Elixir
+245	Saint's Candle
 246	Antidote
-247	Eye Drops
-248	Echo Herbs
-249	Maiden's Kiss
+247	Ash of Doubt
+248	Oil Flask
+249	Hare's Foot
 250	Gold Needle
 251	Holy Water
 252	Remedy

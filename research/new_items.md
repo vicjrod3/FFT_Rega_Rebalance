@@ -286,3 +286,16 @@ aside).
   Same for Saint's Candle + Ash of Doubt.
 - **They stack with abilities** (confirmed by Regabond): Stand Fast, Inner Calm, Dread March, Steel/Scream and the rest work as
   usual on top of the item's ±6. The game's 0..100 clamp still applies.
+
+## Built (2026-12-30, untested; Regabond confirmed the plan, Oil Flask for Chemists only)
+- **Code (BattleItems.cs):** chemist rows (242/245/247/249 formula 58 amount 6; 248 formula 56, inflict row 127 = add
+  Oil), inflict rows 1 (+Blind) and 5 (+Silence), the Move-Find remap, the formula-58 wrap (Brave/Faith items), the
+  rules (Battle_ApplyActionResult / Battle_Init / after-battle hooks), the Oil Flask area (BattleAction_GetRangeInfo and
+  BattleRange_ApplyShape wrapped for item 248: BattleRange_MarkArea with a lent action record, radius 1, height 2,
+  user's tile out). PotionHooks: Auto-Potion picks Potion / Hi-Potion only; X-Potion's hybrid entry removed.
+- **Data (tools/items_n1.py):** names and texts in every item / ability / jobcommand copy, poachitem.en.nxd, ENTD
+  spoils, ItemData prices and chapters, AbilityData JP, ItemNames.txt; ItemOptionsData.xml row 127.
+- **Test list:** use each item from the Items menu and with Throw Items; a second Lion's Heart on the same unit (no
+  effect); Lion's Heart then Hare's Foot (back to the start); Brave/Faith after the battle (unchanged); Oil Flask on a
+  group (area drawn, Oil on each, not on the user); Antidote on Blind, Gold Needle on Silence; Auto-Potion; the log
+  lines "items diag" (which ability/item words formula 58 sees) and "items:".
