@@ -26,7 +26,7 @@ internal static unsafe class PotionHooks
     private const string PickSig = "41 8B C7 48 8D 0D ?? ?? ?? ?? 4C 8D 05 ?? ?? ?? ?? 0F B7 11 46 38 BC 02 ?? ?? ?? ?? 75 11 41 03 C4 48 83 C1 02 83 F8 03 72 E7 E9";
 
     // item id -> (fixed, percent of max)
-    private static readonly (int Fixed, int Pct)[] Hp = { (25, 15), (30, 18), (40, 22) };  // 2.40.x healing pass (Regabond: 1.5-2 hits); was 20+10, 40+20, 80+30      // 0xF0..0xF2
+    private static readonly (int Fixed, int Pct)[] Hp = { (25, 15), (30, 18) };  // 2.41 N1: X-Potion (0xF2) is Lion's Heart now (was 40 + 22%)  // 2.40.x healing pass (Regabond: 1.5-2 hits); was 20+10, 40+20, 80+30      // 0xF0..0xF2
     private static readonly (int Fixed, int Pct)[] Mp = { (10, 10), (25, 20) };                // 0xF3..0xF4
 
     [Function(CallingConventions.Microsoft)] public delegate void VoidFn();
@@ -43,7 +43,7 @@ internal static unsafe class PotionHooks
     {
         int i = item - 0xF0;
         if (i >= 0 && i < Hp.Length) return Hp[i].Fixed + max * Hp[i].Pct / 100;
-        i -= Hp.Length;
+        i = item - 0xF3;
         if (i >= 0 && i < Mp.Length) return Mp[i].Fixed + max * Mp[i].Pct / 100;
         return -1;
     }
@@ -56,7 +56,7 @@ internal static unsafe class PotionHooks
         _result = (byte**)(hp + 0x2D + exe.Int32At(hp + 0x29));
         _hpHook = hooks.CreateHook<VoidFn>(_hpFn = OnHp, (long)hp).Activate();
         _mpHook = hooks.CreateHook<VoidFn>(_mpFn = OnMp, (long)mp).Activate();
-        log($"hybrid potions: Potion 25+15%, Hi-Potion 30+18%, X-Potion 40+22% of max HP; Ether 10+10%, Hi-Ether 25+20% of max MP (hooks at 0x{hp - baseAddress:X}, 0x{mp - baseAddress:X}).", false);
+        log($"hybrid potions: Potion 25+15%, Hi-Potion 30+18% of max HP; Ether 10+10%, Hi-Ether 25+20% of max MP (hooks at 0x{hp - baseAddress:X}, 0x{mp - baseAddress:X}).", false);
         InstallPick(exe, baseAddress, log);
     }
 
@@ -97,7 +97,7 @@ internal static unsafe class PotionHooks
             if (unit == null) return 0;
             int max = *(ushort*)(unit + 0x32), missing = max - *(ushort*)(unit + 0x30);
             int best = 0, bestHeal = int.MaxValue, top = 0, topHeal = -1;
-            for (int id = 0xF0; id <= 0xF2; id++)
+            for (int id = 0xF0; id <= 0xF1; id++) // 2.41 N1: Potion and Hi-Potion only (0xF2 is Lion's Heart)
             {
                 if (_inventory[id] == 0) continue;
                 int h = Heal(id, max);
@@ -106,7 +106,7 @@ internal static unsafe class PotionHooks
             }
             int pick = best != 0 ? best : top;
             if (BattleLog.On && _picks++ < 400)
-                BattleLog.Write($"auto-potion: {BattleLog.Unit(unit)} missing {missing} HP; stock {_inventory[0xF0]}/{_inventory[0xF1]}/{_inventory[0xF2]} -> {(pick == 0 ? "none" : $"0x{pick:X} heals {Heal(pick, max)}")}");
+                BattleLog.Write($"auto-potion: {BattleLog.Unit(unit)} missing {missing} HP; stock {_inventory[0xF0]}/{_inventory[0xF1]} -> {(pick == 0 ? "none" : $"0x{pick:X} heals {Heal(pick, max)}")}");
             return pick;
         }
         catch { return 0; }
@@ -120,7 +120,7 @@ internal static unsafe class PotionHooks
             byte* r = *_result, d = *(_result - 1);
             if (r == null || d == null) return;
             int item = *_itemIndex + 0xF0, amount = Heal(item, *(ushort*)(d + 0x32));
-            if (amount < 0 || item > 0xF2) return;
+            if (amount < 0 || item > 0xF1) return;
             amount = Math.Min(amount, 9999);
             if (*(short*)(r + 8) > 0) *(short*)(r + 8) = (short)amount;      // heal
             else if (*(short*)(r + 6) > 0) *(short*)(r + 6) = (short)amount; // undead: damage

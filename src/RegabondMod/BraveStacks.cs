@@ -186,6 +186,15 @@ internal sealed unsafe class BraveStacks
         BattleLog.Write($"brave stacks: unit {slot} {why}: {(faith ? "Faith" : "Brave")} {old} -> {now} (target {Target(slot, faith)})");
     }
 
+    /// <summary>N1 Brave/Faith items: the game already moved the battle value; the drift target follows it, so the item
+    /// lasts the battle.</summary>
+    public static void ItemShift(int slot, bool faith, int moved)
+    {
+        if (!On || _off || moved == 0 || slot < 0 || slot > 20) return;
+        if (faith) ShiftF[slot] += moved; else ShiftB[slot] += moved;
+        BattleLog.Write($"brave stacks: unit {slot} item moved the {(faith ? "Faith" : "Brave")} target by {moved} (target {Target(slot, faith)})");
+    }
+
     private static void FlatGear(int s)
     {
         if (Geared[s]) return;

@@ -103,6 +103,7 @@ public class Mod : IMod
         try { ZodiacMarks.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"zodiac marks failed: {e.Message}", true); }
         try { PerformerHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Performer hooks failed: {e.Message}", true); }
         try { BraveStacks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Brave/Faith stacks failed: {e.Message}", true); }
+        try { BattleItems.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"N1 items failed: {e.Message}", true); }
         GeomancerInnate.On = config.GenericInnates == OnOff.On;
         try { GeomancerInnate.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Geomancer innate failed: {e.Message}", true); }
         try { Weather.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"weather failed: {e.Message}", true); } // 2.31.0 WIP: off unless Weather.txt is in the mod folder

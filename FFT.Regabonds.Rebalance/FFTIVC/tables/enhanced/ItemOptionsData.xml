@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Regabond: Performer status rows (2.38.0; rows 29-31 were empty). Only edited rows are listed. -->
+<!-- Regabond: Performer status rows (2.38.0; rows 29-31 were empty; 2.41 N1: row 127 Oil Flask). Only edited rows are listed. -->
 <ItemOptionsTable>
   <Version>1</Version>
   <Entries>
@@ -17,6 +17,11 @@
       <Id>31</Id> <!-- Last Waltz (99) -->
       <OptionType>AllOrNothing</OptionType>
       <Effects>Doom</Effects>
+    </ItemOptions>
+    <ItemOptions>
+      <Id>127</Id> <!-- Oil Flask (item 248, its chemist row points here; BattleItems.cs writes the same row) -->
+      <OptionType>AllOrNothing</OptionType>
+      <Effects>Oil</Effects>
     </ItemOptions>
   </Entries>
 </ItemOptionsTable>
