@@ -203,3 +203,20 @@ Repair test rows are off; restore by moving Tests/_off-20261227/repairtest.txt b
 - Pass: core lines for formulas 2, 3, 8, 36 and 49. Nameless Song cast (no error); Encore Step fallback as before.
 - Not seen: a knight-sword hit (Ramza stayed on Protect Ally). The WP 7 data change is in the installed tables.
 - Note: the battle menu's options only look grey; they are selectable (I misread that in runs 2 and 4).
+
+## Test 3 results (build d64ea87, 2026-12-30; fresh Lenalian Plateau battle, nothing saved, left via the battle menu)
+Job changes made in Formation for this run (Regabond's 2026-12-29 approval to make classes and abilities available; left as they are):
+- Agrias: Geomancer -> Holy Knight, equipped Diamond Sword, Circlet, Black Robe (her Morning Star came off).
+- Zell: Ninja -> Monk; learned Cyclone and Pummel with Monk JP.
+- Swift: secondary Time Magicks -> White Magicks (knows Cure).
+
+Results:
+- Pass: Holy Sword shows the new MP costs (5 / 5 / 5 / 10 / 10).
+- Pass: Pummel "3 blows, each rolls to hit: 53 53 53 -> 3 landed, damage 159", core 159 -> 102.
+- Pass: Cyclone ran by hand (it hit no one; the enemy was diagonal). Monk punches and Aurablast/Shockwave-type arts log through the core (formula 49/50).
+- Pass: Chakra healed Zell 263 -> 338. Cure previewed 126 on Swift (MA 12, Faith 80); a heal logged "formula 12: healing 209 -> 148".
+- Pass: spells S2 at tier 4: Blizzaja "XA 12 x YA 25, damage 248 -> 161" (enemy weak to ice; Firestorm cut Ice 375 -> 225 on one cast).
+- Pass: fallen gear returned Jeanne's 3 items ("Obtained a lambent hat").
+- Not seen: a Holy Sword hit resolving (the AI chose Northswain's Strike once but no action/core line followed), Stand Fast, Inner Calm, Draw Out (no one has it learned), knight swords (none in the inventory), Dark Knight and Cloud (not in the roster).
+- To check: Zell's Cyclone gave him "cast a spell (Devotion): Faith 9 -> 12". BraveStacks treats any action whose record has the Silence-blocked bit (rec[5] & 0x20) as a spell; Martial Arts may carry that bit in this version. Needs a look before changing.
+- To check: Pummel 102 and Cure 126-148 are big next to ~400 HP targets; compare with the 1.5-2 hit healing target and the curves.
