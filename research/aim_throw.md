@@ -65,3 +65,20 @@ Same stat model as tools/formula_curves.py:
 - **AT2:** Charge's CT (3-13) is unchanged.
   - a) Keep it.
   - b) Shorter CT at +7 and +10, since the burst no longer grows late.
+
+## Regabond's calls (2026-12-30)
+- **AT1 a):** bows stay at about 8 hits.
+- **AT2:** Charge CT left as is for now.
+- **AT3, built (untested):** a thrown bomb scales on the thrower's level only, never PA or MA.
+  - Applies to Throw Bombs (393) and a Ninja's Throw of a bomb: any item of type 33 (Flameburst, Snowmelt, Spark).
+  - Bomb stat = the PA of a unit with PA multiplier 95% at that level (base 6, growth C 40: our stat curve):
+    Lv1 5, Lv10 6, Lv30 9, Lv50 12, Lv99 19.
+  - Damage = bomb stat x WP 6 x 0.65, through the core. Element and procs are the bomb's own.
+  - **Result: 6.2-7.1 hits on a same-level Squire at every level, for any thrower** (Lv30 35 damage, Lv50 47).
+  - I picked 95%, the middle of 6-7 hits. 90% gave 6.6-7.6 and 100% under 6.2.
+  - Code:
+    - ThrowAim.ThrowStat / BombStat (formula 99; the item word is g_FormulaBlock +0x0A);
+    - WeaponHooks.CoreXa type 33, in case a bomb ever resolves on a weapon formula.
+  - Text (tools/bomb_level.py): items 125-127 say "Scaling: Level"; Throw Bombs gets "Scaling: Level".
+  - Curves: tools/formula_curves.py now has the bow, Charge +10, shuriken and bomb rows. balance/formula_curves.csv and
+    .html are regenerated.

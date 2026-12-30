@@ -31,6 +31,7 @@ U = {
     'Black Mage': (70, 125), 'White Mage': (80, 120), 'Summoner': (80, 120), 'Bard': (95, 95), 'Dragoon': (120, 75),
     'Agrias': (120, 110), 'Meliadoul': (130, 100), 'Dark Knight': (120, 100), 'Cloud': (115, 115), 'Reis': (140, 140),
     'Heaven/Nether user': (110, 110), 'Construct': (130, 80), 'Monster': (100, 100), 'Hydra line': (100, 130),
+    'Archer': (110, 80), 'Ninja': (110, 75), 'Chemist': (70, 75),
 }
 # flat weapon power by family (the mod's tables): sword 5, knight sword 7 (Regabond 2026-12-30), spear 5, fell sword 5
 WPU = {'Squire': 5, 'Knight': 7, 'Agrias': 7, 'Meliadoul': 7, 'Dark Knight': 5, 'Dragoon': 5}
@@ -136,6 +137,15 @@ add('Tri-Flame', 'Hydra line', 'monster', 'MA x (MA + 24) / 2', 'MA x 9 x 0.65',
     lambda l: ma('Hydra line', l) * 9 * CORE)
 add('Tri-Thunder', 'Hydra line', 'monster', 'MA x (MA + 12) / 2', 'MA x 6 x 0.65', lambda l: ma('Hydra line', l) * (ma('Hydra line', l) + 12) / 2,
     lambda l: ma('Hydra line', l) * 6 * CORE)
+
+# N2 (2026-12-30): Aim / Charge, Throw, bombs (research/aim_throw.md)
+add('Attack (bow)', 'Archer', 'physical', 'PA x 4 x 0.65', 'same (AT1: kept)', lambda l: pa('Archer', l) * 4 * CORE, lambda l: pa('Archer', l) * 4 * CORE)
+add('Charge +10 (bow)', 'Archer', 'physical', '(PA + 10) x 4 x 0.65', 'PA x 2 x 4 x 0.65 (+10%/point)',
+    lambda l: (pa('Archer', l) + 10) * 4 * CORE, lambda l: pa('Archer', l) * 2 * 4 * CORE)
+add('Throw shuriken (WP 6)', 'Ninja', 'physical', 'PA x 6 x 0.65', 'same', lambda l: pa('Ninja', l) * 6 * CORE, lambda l: pa('Ninja', l) * 6 * CORE)
+def bomb_stat(l): return stat(6, 40, 95, l)  # ThrowAim.BombStat: PA of a 95% unit at that level, whoever throws
+for u in ('Ninja', 'Chemist'):
+    add('Throw bomb (WP 6)', u, 'physical', 'PA x 6 x 0.65', 'level stat x 6 x 0.65 (AT3)', lambda l, u=u: pa(u, l) * 6 * CORE, lambda l: bomb_stat(l) * 6 * CORE)
 
 # traps (Steel Needle: max HP / 5, unchanged; the status traps have no damage curve - see research/formula_map.md)
 add('Steel Needle (trap)', 'map trap', 'trap', 'max HP / 5', 'same', lambda l: squire_hp(l) / 5, lambda l: squire_hp(l) / 5)

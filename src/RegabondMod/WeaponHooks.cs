@@ -560,7 +560,7 @@ internal sealed unsafe class WeaponHooks
     public const int CoreBraveAdd = 130, CoreBraveDiv = 200, CoreFistPower = 3; // fists x3, Brawler's x1.5 -> 4.5
     public const int CoreGunBase = 5, CoreGunPerLv20 = 3;                       // guns and crossbows: 5 + 0.15 x level
     private const byte TypeKnife = 1, TypeNinja = 2, TypeKnightSword = 4, TypeKatana = 5, TypeCrossbow = 11, TypeBow = 12,
-                       TypeStar = 32, TypeFellSword = 35;
+                       TypeStar = 32, TypeBomb = 33, TypeFellSword = 35;
     public static int CoreGunStat(int level) => CoreGunBase + level * CoreGunPerLv20 / 20;
 
     /// <summary>Sets XA for the core and returns true; false leaves the game's XA (types whose vanilla stat is already
@@ -583,6 +583,7 @@ internal sealed unsafe class WeaponHooks
             case TypeAxe: case TypeFlail: case TypeBag: v = (short)pa; break;
             case TypeKnightSword: case TypeKatana: case TypeFellSword: v = (short)(pa * (a[0x2B] + CoreBraveAdd) / CoreBraveDiv); break;
             case TypeGun: case TypeCrossbow: v = (short)CoreGunStat(a[0x29]); break;
+            case TypeBomb: v = (short)ThrowAim.BombStat(a[0x29]); break; // N2 / AT3: if a bomb ever resolves on a weapon formula
             default: return false;
         }
         *(short*)_xa = Math.Max((short)1, v);

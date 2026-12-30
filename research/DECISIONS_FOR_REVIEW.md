@@ -476,3 +476,7 @@ Regabond picked "D1 + E2", "A2", "Q5a or none". What I built and the calls I mad
   "no option changes until the final pass" rule.
 - Squares are refreshed at turn start and after the game's own clear. A unit that moves during the active unit's turn
   (knockback) keeps its old square until the next refresh. This is accepted to keep it off per-frame work.
+
+## 2026-12-30: AT3 bombs on level (Regabond), untested
+- Bomb stat = PA of a 95% unit at the thrower's level, for every thrower: 6.2-7.1 hits on a same-level Squire.
+- I picked 95% as the middle of Regabond's 6-7. AT1 kept (bows about 8 hits). AT2 (Charge CT) unchanged for now.
