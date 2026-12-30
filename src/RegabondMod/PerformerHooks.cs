@@ -316,6 +316,7 @@ internal sealed unsafe class PerformerHooks
     }
 
     public static bool HurtAllies; // Tests\hurtallies.txt (2.40.x test setup)
+    public static bool EncoreApply; // Tests\encoreapply.txt: Encore Step applies each ally's record itself (untested)
     private static int OnTurnStart(int ct, nint unit)
     {
         int res = _turn!.OriginalFunction(ct, unit);
@@ -388,13 +389,32 @@ internal sealed unsafe class PerformerHooks
                 if (r[0x27] == 0)
                 {
                     r[0] = 1; *(short*)(r + 8) = (short)heal; r[0x27] = 0x40;
+                    if (EncoreApply && *(short*)(r + 0x2C) == 0) *(short*)(r + 0x2C) = 100; // as the caster path sets it
                     _encore.Add(new EncoreHeal { Slot = k, Hp0 = hp, Heal = heal });
                     Log($"Encore Step: unit {k} +{heal} HP (in its result record)");
+                    if (EncoreApply) ApplyNow(k, o);
                 }
                 else { *(ushort*)(o + UHp) = (ushort)(hp + heal); Log($"Encore Step: unit {k} +{heal} HP (record busy: direct)"); }
             }
         }
         catch { }
+    }
+
+    // Test switch: apply the ally's record now with the game's own routine, the way the caster routine does for the actor
+    // (target and record globals pointed at the unit, then Battle_ApplyResult(slot)). The globals are put back after.
+    private static void ApplyNow(int k, byte* o)
+    {
+        var f = GeomancerInnate.ApplyResult;
+        if (f == null || GeomancerInnate.TargetPtr == null || GeomancerInnate.RecordPtr == null || GeomancerInnate.SlotByte == null) return;
+        nint t0 = *GeomancerInnate.TargetPtr, r0 = *GeomancerInnate.RecordPtr; byte s0 = *GeomancerInnate.SlotByte;
+        int hp0 = *(ushort*)(o + UHp);
+        try
+        {
+            *GeomancerInnate.TargetPtr = (nint)o; *GeomancerInnate.RecordPtr = (nint)(o + UResult); *GeomancerInnate.SlotByte = (byte)k;
+            f(k);
+        }
+        finally { *GeomancerInnate.TargetPtr = t0; *GeomancerInnate.RecordPtr = r0; *GeomancerInnate.SlotByte = s0; }
+        Log($"Encore Step: unit {k} record applied by the game's routine (HP {hp0} -> {*(ushort*)(o + UHp)}) [encoreapply.txt]");
     }
 
     private static void EncoreCheck()

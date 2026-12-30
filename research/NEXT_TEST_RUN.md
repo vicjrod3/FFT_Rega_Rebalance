@@ -222,3 +222,8 @@ Results:
 - To check: Pummel 102 and Cure 126-148 are big next to ~400 HP targets; compare with the 1.5-2 hit healing target and the curves.
 - Follow-up: the Devotion false trigger was a stale ability in an empty self-apply, not Martial Arts; fixed (see DECISIONS_FOR_REVIEW.md), untested.
 - Follow-up: Pummel ~102 and Cure 126-148 on ~400 HP targets are about 4 hits to KO and about 2 hits undone, in line with the targets (Pummel ~1.5 punches, heals 1.5-2 hits). No change.
+
+## Next run: Encore Step green number (test switch, off until a run is approved)
+- Why no green number: the after-move step applies and shows only the mover's own record. The allies' records we fill are never applied, so the turn-start fallback heals them silently.
+- New path: create an empty file Mods\FFT.Regabonds.Rebalance\Tests\encoreapply.txt. Encore Step then applies each ally's record right away with the game's own apply routine (the one the caster-result routine calls), with the target and record globals pointed at the ally and put back afterward.
+- Look for: "Encore Step: unit N record applied by the game's routine (HP a -> b)", no "fallback" line, and whether a green number shows on the ally. If HP rises but no number shows, the label pass is separate and needs another look. Delete the file to turn it off.

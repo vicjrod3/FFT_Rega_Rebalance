@@ -113,6 +113,7 @@ internal static unsafe class GeomancerInnate
     private static IHook<SlotFn>? _casterHook; private static SlotFn? _casterFn;
     private static IHook<TurnStartFn>? _turnHook; private static TurnStartFn? _turnFn;
     private static byte* _casterBlock;
+    public static SlotFn? ApplyResult; public static nint* TargetPtr, RecordPtr; public static byte* SlotByte;
     private sealed class Gift { public int Actor = -1, Hp, Mp, Ct; public readonly byte[] Add = new byte[5], Remove = new byte[5]; public long At; }
     private static Gift? _gift;
     private sealed class UntilTurn { public int Actor, Byte, Mask; public string Name = ""; public bool Fired; }
@@ -126,6 +127,16 @@ internal static unsafe class GeomancerInnate
         { log("Geomancy bonus: caster result code not found - the direct-cast bonus is off.", true); return; }
         _casterBlock = (byte*)(c + 0x50 + exe.Int32At(c + 0x4C));
         _casterHook = hooks.CreateHook<SlotFn>(_casterFn = OnCasterResult, (long)c).Activate();
+        // 2.40.x (Encore Step test switch): the caster routine points the game's target/record globals at a unit and then
+        // calls the routine that applies that unit's result record (Battle_ApplyResult, call at +0x5A). Encore Step can
+        // use the same pair for allies.
+        if (exe.ByteAt(c + 0x5A) == 0xE8 && exe.ByteAt(c + 0x1B) == 0x48 && exe.ByteAt(c + 0x2E) == 0x88 && exe.ByteAt(c + 0x3B) == 0x48)
+        {
+            ApplyResult = hooks.CreateWrapper<SlotFn>((long)(c + 0x5F + exe.Int32At(c + 0x5B)), out _);
+            TargetPtr = (nint*)(c + 0x22 + exe.Int32At(c + 0x1E));
+            RecordPtr = (nint*)(c + 0x42 + exe.Int32At(c + 0x3E));
+            SlotByte = (byte*)(c + 0x34 + exe.Int32At(c + 0x30));
+        }
         _turnHook = hooks.CreateHook<TurnStartFn>(_turnFn = OnTurnStart, (long)t).Activate();
         keep.Add(_casterHook); keep.Add(_turnHook);
         log($"Geomancy bonus: rides the caster's result (0x{c - baseAddress:X}, block 0x{(nint)_casterBlock - baseAddress:X}; turn start 0x{t - baseAddress:X}).", false);
