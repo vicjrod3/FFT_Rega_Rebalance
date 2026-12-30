@@ -32,6 +32,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <ExtendAbilityIdFlagBits>0</ExtendAbilityIdFlagBits>
       <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
       <AbilityId5>151</AbilityId5>
+      <ReactionSupportMovementId4>483</ReactionSupportMovementId4> <!-- 2.41.x Guardian replaces Evasive Stance (every unit has the stance now) -->
     </JobCommand>
     <JobCommand>
       <Id>6</Id> <!-- Items (Chemist): 2.39.1 adds Throw Bombs in a free slot (Regabond: Chemists throw bombs too) -->

@@ -44,6 +44,9 @@ public static class OptionFiles
             DeleteIfPresent(Path.Combine(modDir, file), changed);
     }
 
+    private const int TestStockItem = 33; // Defender
+    private const string AllShops = "Yardrow, Gariland, Zeltennia, Limberry, Lionel, Eagrose, Riovanes, Lesalia, SalGhidos, Bervenia, Warjilis, Goug, Zaland, Dorter, Gollund";
+
     /// <summary>Returns the files it changed (empty when everything already matched the settings).</summary>
     /// <summary>Romandan Pistol, Mythril Gun, Stoneshooter: WP for the game's WP x WP.</summary>
     private static readonly int[] MagicGuns = { 74, 75, 76 };
@@ -165,11 +168,16 @@ public static class OptionFiles
                 }
         });
 
-        PatchTable(modDir, "ItemData.xml", "Item", changed, config.MythrilMagic == OnOff.On ? null : t =>
+        // 2.41.x test switch Tests\teststock.txt: every Outfitter sells Defender (a knight sword) from chapter 1 for 100 gil.
+        bool testStock = File.Exists(Path.Combine(modDir, "Tests", "teststock.txt"));
+        PatchTable(modDir, "ItemData.xml", "Item", changed, config.MythrilMagic == OnOff.On && !testStock ? null : t =>
         {
-            foreach (int id in MythrilMagicItems)
-                t.Remove(id, "EquipBonusId");
+            if (config.MythrilMagic != OnOff.On)
+                foreach (int id in MythrilMagicItems)
+                    t.Remove(id, "EquipBonusId");
+            if (testStock) { t.Set(TestStockItem, "Price", 100); t.Set(TestStockItem, "ShopAvailability", "Chapter1_Start"); }
         });
+        PatchTable(modDir, "ItemShopsData.xml", "ItemShops", changed, !testStock ? null : t => t.Set(TestStockItem, "Shops", AllShops));
 
         bool vanillaJp = config.JpCosts == RegabondOrVanilla.Vanilla;
         PatchTable(modDir, "AbilityData.xml", "Ability", changed, config.ReplacedAbilityJp == JpCostOwner.Regabond && !vanillaJp ? null : t =>
@@ -235,9 +243,10 @@ public static class OptionFiles
                 Remove(id, el.Name.LocalName);
         }
 
-        public void Set(int id, string field, int value)
+        public void Set(int id, string field, int value) => Set(id, field, value.ToString(CultureInfo.InvariantCulture));
+
+        public void Set(int id, string field, string text)
         {
-            string text = value.ToString(CultureInfo.InvariantCulture);
             var row = Row(id);
             if (row == null)
             {

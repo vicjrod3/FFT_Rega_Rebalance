@@ -444,3 +444,11 @@ These are my calls, made under Regabond's "best call on ambiguous ones":
 - Cause: not Martial Arts. Their ability rows have no Silence bit (rec5 0x00 in the diag lines). Every action ends with an empty apply on the actor (no hit, no damage, no heal). Zell's Cyclone touched no one, so the formula block still held the last worked-out ability: Swift's charging Cure (ability 1). That empty apply was read as a cast.
 - Fix (coordinator's call under the overnight rule): the spell checks skip that empty self-apply. Real casts, heals and misses on other units count as before.
 - Not tested in game yet.
+
+## 2026-12-30: Defend (D1 + E2), Guardian (A2), Q5 dropped
+Regabond picked "D1 + E2", "A2", "Q5a or none". What I built and the calls I made (SquireGuard.cs, DamageCore.cs, tools/guardian.py):
+- **D1:** every unit gets the Evasive Stance command. The bit (479, +0x9B 0x40) is lent only while the battle menu builds the command list, so the game's own stance runs. My call: **the AI is unchanged.** The game's AI decides on the stance from the equipped support word, not the bit (fft-tic-reference). Forcing that for every AI unit would make every enemy end every kept plan in the stance. So enemies and Auto-battle use it only with Evasive Stance equipped. The 479 text now says so.
+- **E2:** a unit in the stance (Evading) takes 25% less HP damage. This applies to every formula, reactions included, after the core and before the 999 clamp. The forecast shows the cut number. MP damage isn't cut.
+- **A2 Guardian (483):** "the unit and every living ally directly next to it (1 tile, any height) can't have equipment destroyed or stolen". It lends the game's Safeguard bit for the one check. JP 250. The Squire learns it in Fundaments' support slot that held Evasive Stance (which every unit now has), using the Safeguard icon.
+- **Q5a dropped:** the equip menu always takes the acting unit and has no target step (research/squire_q5_safeguard.md). Redirecting it means new menu and UI hooks with possible inventory side effects, which is not safe enough. Per "Q5a or none": none.
+- **Test switch Tests\teststock.txt:** Defender (knight sword) is sold at every Outfitter from chapter 1 for 100 gil. Remove the file and restart to undo.

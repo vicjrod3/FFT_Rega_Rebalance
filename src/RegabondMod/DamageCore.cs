@@ -123,6 +123,7 @@ internal sealed unsafe class DamageCore
     private int OnFinish(byte runHook, nint a2, nint a3, nint a4)
     {
         try { if (_inReaction == 0) Scale(); } catch { }
+        try { Defend(); } catch { }
         return _finish!.OriginalFunction(runHook, a2, a3, a4);
     }
 
@@ -168,6 +169,24 @@ internal sealed unsafe class DamageCore
         if (BattleLog.On && *_simulating == 0)
             BattleLog.Write($"core: formula {f}{(wide ? " (wide spread)" : "")}{(cantrip ? $" (rod {weapon} cantrip, power {CantripY})" : "")}: {(dmg > 0 ? $"damage {dmg} -> {nd}" : "")}" +
                             $"{(heal > 0 ? $" healing {heal} -> {nh}" : "")} (x0.{ScalePercent} x {(lo * 32768L + (hi - lo) * (long)roll) / 32768.0:0.#}%)");
+    }
+
+    /// <summary>2.41.x E2 (Regabond 2026-12-30): a target in Evasive Stance (Evading, +0x61 0x02) takes 25% less HP damage,
+    /// after the core and for every formula (reactions too). The forecast runs it as well. A drained result is cut once,
+    /// in the drain's own finish; the resolve's second finish of it is left alone (and the core's skip record follows the
+    /// cut number).</summary>
+    private bool _defSkip; private int _defSum;
+    private void Defend()
+    {
+        short* blk = *_block; byte* t = *_target;
+        if (blk == null || !SquireGuard.DefendOn || !ReactionHooks.IsUnit(t) || (t[0x61] & 0x02) == 0) return;
+        int dmg = blk[3];
+        if (_defSkip && _inDrain == 0) { _defSkip = false; if (dmg == _defSum) return; }
+        if (dmg <= 0) return;
+        int nd = Math.Max(1, (dmg * SquireGuard.DefendPercent + 50) / 100);
+        blk[3] = (short)nd;
+        if (_inDrain > 0) { _defSkip = true; _defSum = nd; _skipSum += nd - dmg; _dkSum += nd - dmg; }
+        if (BattleLog.On && *_simulating == 0) BattleLog.Write($"defend: {BattleLog.Unit(t)} in Evasive Stance, damage {dmg} -> {nd}");
     }
 
     /// <summary>0 = not a Dark Knight ability, 1 = handled (nothing more to do), 2 = Brave multiplier applied.</summary>

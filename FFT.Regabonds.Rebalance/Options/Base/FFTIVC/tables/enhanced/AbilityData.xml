@@ -1474,8 +1474,9 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <JPCost>400</JPCost>
     </Ability>
     <Ability>
-      <Id>483</Id> <!-- A483 / A483 / Charge annulée / A483 -->
-      <JPCost>1200</JPCost>
+      <Id>483</Id> <!-- 2.41.x Guardian (was A483): Squire support, Safeguard for itself and adjacent allies (SafeguardAura.cs) -->
+      <JPCost>250</JPCost>
+      <ChanceToLearn>100</ChanceToLearn>
     </Ability>
     <Ability>
       <Id>484</Id>
