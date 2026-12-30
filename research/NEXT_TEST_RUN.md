@@ -151,3 +151,7 @@ Repair test rows are off; restore by moving Tests/_off-20261227/repairtest.txt b
   Chirijiraden 10. Expect a Lv30 Samurai (MA about 9) to do about 29 / 23 / 35 / 47 / 59 a target.
 - Geomancy (G1): "geomancy: ... -> XA" lines; XA = (PA + MA) x 13 / 8, half on the innate's on-hit cast. Expect a Lv30
   Geomancer about 36 direct, about 18 on the on-hit cast.
+- Unique skills in the core (audit items 3 and 5): Holy Sword (Agrias / Orlandeau) about 1.3-1.6x her normal attack;
+  Crush / Duskblade / Shadowblade about 1x (check Duskblade's MP and Shadowblade's heal follow the scaled damage);
+  Crushing Blow 1.3x before the Brave multiplier; Cloud's Braver about 30 at Lv30; Reis's breaths about 45, Holy
+  Breath about 91 (now formula 78). Monster breaths should look as before.
