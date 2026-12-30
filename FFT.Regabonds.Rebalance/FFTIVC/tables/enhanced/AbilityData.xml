@@ -827,6 +827,11 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <JPCost>400</JPCost>
     </Ability>
     <Ability>
+      <Id>226</Id> <!-- 2.40.x Stand Fast (was the Exploder's Bomblet copy): Knight, self Brave +10, no knockback until its next turn -->
+      <JPCost>200</JPCost>
+      <ChanceToLearn>100</ChanceToLearn>
+    </Ability>
+    <Ability>
       <Id>234</Id> <!-- Blind / ブライン / Cécité / Blind -->
       <JPCost>20</JPCost>
     </Ability>

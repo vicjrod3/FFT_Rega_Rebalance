@@ -317,6 +317,7 @@ internal sealed unsafe class PerformerHooks
     private static int OnTurnStart(int ct, nint unit)
     {
         int res = _turn!.OriginalFunction(ct, unit);
+        try { StandFast.TurnStart((byte*)unit); } catch { } // 2.40.x: Stand Fast's brace ends at the unit's next turn
         if (Trial) return res;
         try
         {

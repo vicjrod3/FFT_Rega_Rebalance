@@ -1,0 +1,93 @@
+using System.Runtime.InteropServices;
+using Reloaded.Hooks.Definitions;
+using Reloaded.Hooks.Definitions.X64;
+using IReloadedHooks = Reloaded.Hooks.ReloadedII.Interfaces.IReloadedHooks;
+
+namespace FFT.Regabonds.Rebalance;
+
+/// <summary>2.40.x Stand Fast (Knight, Arts of War; Regabond 2026-12-30 picked "Bomblet only"): the Knight braces, gaining
+/// Brave +10 for the battle, and can't be knocked back until its next turn.
+/// <list type="bullet">
+/// <item>Id 226 was the Exploder's copy of Bomblet; the Exploder now uses 225 (the Grenade's identical copy, only the
+/// explosion graphic differs), MonsterJobCommandData.xml.</item>
+/// <item>The action row (tools/stand_fast.py) copies Steel: formula 58, self, Brave + 10, always lands. PrayerHooks'
+/// formula 58 hook calls Brace for ability 226 (not during the forecast or the AI's practice turns).</item>
+/// <item>The knockback step (0x304DC0, the one criticals and flails run) is skipped while the target is braced. The brace
+/// ends at the start of the unit's next turn (PerformerHooks' turn-start hook).</item>
+/// <item>The stock aux, animation and effect entries of 226 are the monster's (explosion); Install copies Steel's (151)
+/// AI flags, animation and effect over them once at load.</item>
+/// </list></summary>
+internal static unsafe class StandFast
+{
+    public const ushort Id = 226, Steel = 151;
+    private const string KnockbackSig = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 BD 01 00 00 00 40 38 2D ?? ?? ?? ?? " +
+                                        "0F 85 ?? ?? ?? ?? 48 8B 35 ?? ?? ?? ??";
+    private const int AuxRva = 0x787F80, AnimRva = 0x672DA0, EffectRva = 0x683500, SimulatingRva = 0x186AF80;
+
+    [Function(CallingConventions.Microsoft)] public delegate void VoidFn();
+    private static IHook<VoidFn>? _hook; private static VoidFn? _fn;
+    private static byte** _target; private static int* _simulating;
+    private static readonly bool[] Braced = new bool[21];
+
+    [DllImport("kernel32.dll")] private static extern bool VirtualProtect(nint a, nint size, uint prot, out uint old);
+
+    private static void Copy(nint dst, nint src, int n)
+    {
+        if (!VirtualProtect(dst, n, 0x04, out uint old)) return;
+        Buffer.MemoryCopy((void*)src, (void*)dst, n, n);
+        VirtualProtect(dst, n, old, out _);
+    }
+
+    public static void Install(ExeImage exe, IReloadedHooks hooks, nint b, Action<string, bool> log, List<object> keep)
+    {
+        Copy(b + AuxRva + 8 * Id + 4, b + AuxRva + 8 * Steel + 4, 4);   // AI flags
+        Copy(b + AnimRva + 3 * Id, b + AnimRva + 3 * Steel, 3);          // charge / motion / text selector
+        Copy(b + EffectRva + 2 * Id, b + EffectRva + 2 * Steel, 2);      // battle effect
+        _simulating = (int*)(b + SimulatingRva);
+        nint kb = exe.Find(KnockbackSig);
+        if (kb == 0) { log("Stand Fast: knockback step not found - Stand Fast gives Brave only.", true); return; }
+        _target = (byte**)(kb + 45 + *(int*)(kb + 41));
+        _hook = hooks.CreateHook<VoidFn>(_fn = OnKnockback, (long)kb).Activate(); keep.Add(_hook);
+        log($"Stand Fast: ability {Id}, Brave +10 and no knockback until its next turn (hook at 0x{kb - b:X}).", false);
+    }
+
+    private static int Slot(byte* u)
+    {
+        if (u == null || ReactionHooks.Units == null) return -1;
+        long d = u - ReactionHooks.Units;
+        return d >= 0 && d % 0x200 == 0 && d / 0x200 < 21 ? (int)(d / 0x200) : -1;
+    }
+
+    /// <summary>From formula 58 for ability 226 (PrayerHooks).</summary>
+    public static void Brace(byte* target)
+    {
+        if (_simulating != null && *_simulating != 0) return;
+        if (ReactionHooks.AutoPtr != null && *ReactionHooks.AutoPtr != 0) return; // not in the AI-practice battle
+        int s = Slot(target);
+        if (s < 0) return;
+        Braced[s] = true;
+        if (BattleLog.On) BattleLog.Write($"Stand Fast: unit {s} braced (no knockback until its next turn)");
+    }
+
+    /// <summary>From a turn-start hook: the brace ends when the unit's next turn begins.</summary>
+    public static void TurnStart(byte* unit)
+    {
+        int s = Slot(unit);
+        if (s >= 0 && Braced[s]) { Braced[s] = false; if (BattleLog.On) BattleLog.Write($"Stand Fast: unit {s} brace ends"); }
+    }
+
+    private static void OnKnockback()
+    {
+        try
+        {
+            int s = Slot(*_target);
+            if (s >= 0 && Braced[s])
+            {
+                if (BattleLog.On && (_simulating == null || *_simulating == 0)) BattleLog.Write($"Stand Fast: unit {s} not knocked back");
+                return;
+            }
+        }
+        catch { }
+        _hook!.OriginalFunction();
+    }
+}

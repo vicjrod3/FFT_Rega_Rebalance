@@ -40,6 +40,12 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <AbilityId15>393</AbilityId15>
     </JobCommand>
     <JobCommand>
+      <Id>7</Id> <!-- Arts of War (Knight): 2.40.x adds Stand Fast (226, self Brave +10, no knockback until its next turn) -->
+      <ExtendAbilityIdFlagBits>ExtendedAbility9</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <AbilityId9>226</AbilityId9>
+    </JobCommand>
+    <JobCommand>
       <Id>8</Id> <!-- Aim -->
       <ExtendAbilityIdFlagBits>ExtendedAbility5, ExtendedAbility4, ExtendedAbility3, ExtendedAbility2, ExtendedAbility1</ExtendAbilityIdFlagBits>
       <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>

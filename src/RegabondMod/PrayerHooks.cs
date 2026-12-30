@@ -41,6 +41,7 @@ internal static unsafe class PrayerHooks
         _hook!.OriginalFunction();
         try
         {
+            if (*_ability == StandFast.Id) { StandFast.Brace(*((byte**)_result - 1)); return; } // the target slot sits just before the result pointer
             if (*_ability != Prayer) return;
             byte* r = *_result;
             if (r == null) return;
