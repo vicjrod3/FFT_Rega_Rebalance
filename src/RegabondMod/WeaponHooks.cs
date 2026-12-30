@@ -658,7 +658,10 @@ internal sealed unsafe class WeaponHooks
     /// +K flat, so Charge +20 is 3x an attack at every level. Flat +K was 4.3x at Lv10 and 2.7x at Lv50 with a bow; 3x
     /// is vanilla's ratio for a mid-game Archer, the same rule as Jump.</summary>
     public const int ChargePercentPerPoint = 10;
-    public static int ChargedStat(int stat, int k) => k <= 0 ? stat : Math.Max(1, stat * (100 + k * ChargePercentPerPoint) / 100);
+    /// <summary>+20 comes only from ability 413, which yuz's Overwatch mod turns into Overwatch (a normal Attack, "no Aim
+    /// power"): never touched, so Overwatch behaves exactly as its author made it.</summary>
+    public const int OverwatchBonus = 20;
+    public static int ChargedStat(int stat, int k) => k <= 0 || k >= OverwatchBonus ? stat + Math.Max(0, k) : Math.Max(1, stat * (100 + k * ChargePercentPerPoint) / 100);
 
     /// <summary>The weapon formulas add the charge byte to XA right after this routine: set XA so that XA + K equals the
     /// charged stat.</summary>
@@ -666,7 +669,7 @@ internal sealed unsafe class WeaponHooks
     {
         if (_bonus == 0) return;
         int k = *(byte*)_bonus;
-        if (k <= 0) return;
+        if (k <= 0 || k >= OverwatchBonus) return; // 413 / Overwatch: the game's own value
         int xa = *(short*)_xa;
         *(short*)_xa = (short)(ChargedStat(xa, k) - k);
         if (BattleLog.On) BattleLog.Write($"charge: +{k} as +{k * ChargePercentPerPoint}%: XA {xa} -> {ChargedStat(xa, k)} after the game adds {k}");

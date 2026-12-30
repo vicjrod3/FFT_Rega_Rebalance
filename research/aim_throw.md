@@ -28,8 +28,6 @@ Same stat model as tools/formula_curves.py:
 | Archer bow attack (WP 4) | 21 dmg, 7.9 hits | 29, 8.1 | 36, 8.2 |
 | Charge +10, before (flat) | 47, 3.5 | 55, 4.2 | 62, 4.8 |
 | Charge +10, now (+100%) | 42, 4.0 | 57, 4.0 | 73, 4.1 |
-| Charge +20, before (flat) | 73, 2.3 | 81, 2.9 | 88, 3.4 |
-| Charge +20, now (+200%) | 62, 2.6 | 86, 2.7 | 109, 2.7 |
 | Ninja attack, two blades (WP 3 x2) | 31, 5.3 | 43, 5.4 | 55, 5.5 |
 | Throw shuriken (WP 6) / bomb (WP 6) | 31, 5.3 | 43, 5.4 | 55, 5.5 |
 | Throw Yagyu Darkrood (WP 8) | 42, 4.0 | 57, 4.0 | 73, 4.1 |
@@ -37,11 +35,17 @@ Same stat model as tools/formula_curves.py:
 | Throw knife (WP 4) | 21, 7.9 | 29, 8.1 | 36, 8.2 |
 | Throw ninja blade (WP 3) | 16, 10.6 | 21, 10.8 | 27, 10.9 |
 
+## Overwatch (yuz's mod, in Regabond's load list)
+- It replaces Aim +20 (ability 413) with Overwatch, whose attack is a normal Attack.
+- The top Charge is now **+10 (412) = 2x an attack** at every level.
+- +20 can only come from 413, so the hook leaves any bonus of 20 or more exactly as the game and Overwatch have it.
+  Overwatch's damage and behaviour are unchanged.
+
 ## Applied
 - **Charge +K now counts as +10% per point** (WeaponHooks.ChargedStat; guns too).
-  - Charge +20 = 3x an attack at every level, like Jump's fixed ratio.
-  - Before, the same +20 was 3.5x at Lv10 and 2.4x at Lv50 (bow). Damage now depends on the level and not the order of
-    the fights.
+  - Charge +10 = 2x an attack at every level, like Jump's fixed ratio.
+  - Before, the same +10 was 2.2x at Lv10 and 1.7x at Lv50 (bow).
+  - Bonus 20 (413 = Overwatch) is skipped.
   - The weapon routine sets XA so that the game's own "+K" lands on the charged value. No new hook, no per-frame work.
   - A "charge:" line goes in the battle log.
 
@@ -60,4 +64,4 @@ Same stat model as tools/formula_curves.py:
   - c) Bow XA = (PA + Speed)/2 as in vanilla.
 - **AT2:** Charge's CT (3-13) is unchanged.
   - a) Keep it.
-  - b) Halve the CT at +10 and +20, since the burst no longer grows late.
+  - b) Shorter CT at +7 and +10, since the burst no longer grows late.

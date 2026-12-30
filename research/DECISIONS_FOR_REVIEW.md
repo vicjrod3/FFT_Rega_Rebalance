@@ -454,6 +454,8 @@ Regabond picked "D1 + E2", "A2", "Q5a or none". What I built and the calls I mad
 - **Test switch Tests\teststock.txt:** Defender (knight sword) is sold at every Outfitter from chapter 1 for 100 gil. Remove the file and restart to undo.
 
 ## 2026-12-30: N2 Aim/Charge and Throw (research/aim_throw.md)
+- **Overwatch (yuz) owns 413 (was Aim +20):** the hook skips a bonus of 20, so Overwatch is untouched. The top Charge
+  is +10 = 2x an attack.
 - **Charge +K = +10% per point of the weapon stat**, no longer flat +K. Charge +20 is 3x an attack at every level, the
   same fixed-ratio rule as Jump.
   - Before, it was 3.5x at Lv10 and 2.4x at Lv50.
