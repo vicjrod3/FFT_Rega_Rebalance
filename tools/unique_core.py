@@ -13,6 +13,9 @@ POWER = {155: 3, 156: 4, 157: 3, 158: 5, 159: 6, 219: 3,   # Holy Sword (formula
          257: 4, 258: 6, 261: 8, 263: 9, 264: 11,         # Cloud: Braver, Cross Slash, Meteorain, Omnislash, Cherry Blossom (78)
          248: 5, 249: 5, 250: 5, 255: 10,                 # Reis: Ice/Fire/Thunder Breath (78), Holy Breath (now 78)
          337: 8, 338: 8, 339: 8, 334: 11, 347: 12}       # monster breaths and Gigaflare kept about as before; Midgardsormr a top summon
+# MP costs on Cloud's pattern (Regabond's: Braver / Cross Slash 5, Meteorain / Omnislash / Cherry Blossom 10): the lower
+# tiers 5, the top tiers 10. Holy Sword already had 5 each; the Dark Knight's swords had none.
+MP = {158: 10, 159: 10, 45: 5, 184: 5, 219: 5, 220: 10, 357: 10}
 FORMULA = {255: 78}  # Holy Breath: formula 30 (MA x (MA + Y) / 2) -> 78 (MA x Y)
 def run(*a): subprocess.run([TOOL, *a, '-g', 'fft'], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 for p in sorted(glob.glob(os.path.join(MOD, '**', 'overrideabilityactiondata.nxd'), recursive=True)):
@@ -28,6 +31,9 @@ for p in sorted(glob.glob(os.path.join(MOD, '**', 'overrideabilityactiondata.nxd
                       'InflictStatus, CT, MPCost) values (?, 0, "[]", "[]", -1, -1, -1, -1, -1, -1, ?, -1, -1, -1)', (k, y)); n += 1
         elif row[0] != y:
             c.execute(f'update {t} set Y=? where Key=?', (y, k)); n += 1
+    for k, m in MP.items():
+        if c.execute(f'select MPCost from {t} where Key=?', (k,)).fetchone()[0] != m:
+            c.execute(f'update {t} set MPCost=? where Key=?', (m, k)); n += 1
     for k, f in FORMULA.items():
         if c.execute(f'select Formula from {t} where Key=?', (k,)).fetchone()[0] != f:
             c.execute(f'update {t} set Formula=? where Key=?', (f, k)); n += 1

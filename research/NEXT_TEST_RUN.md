@@ -155,3 +155,6 @@ Repair test rows are off; restore by moving Tests/_off-20261227/repairtest.txt b
   Crush / Duskblade / Shadowblade about 1x (check Duskblade's MP and Shadowblade's heal follow the scaled damage);
   Crushing Blow 1.3x before the Brave multiplier; Cloud's Braver about 30 at Lv30; Reis's breaths about 45, Holy
   Breath about 91 (now formula 78). Monster breaths should look as before.
+- MP costs: Hallowed Bolt / Divine Ruination 10 (other Holy Sword 5); Dark Knight Sanguine Sword / Infernal Strike /
+  Crushing Blow 5, Abyssal Blade / Unholy Sacrifice 10. Check a unique foe with low MP falls back to other actions
+  (the menu greys out a skill it can't pay for; the AI should pick something else, not stall).
