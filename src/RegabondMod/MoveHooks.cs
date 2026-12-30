@@ -45,7 +45,7 @@ internal sealed unsafe class MoveHooks
     private uint OnStopFlags(byte* u)
     {
         uint f = _stop!.OriginalFunction(u);
-        try { if (u != null && *(ushort*)(u + 0x18) == PerformerHooks.EncoreStep) f |= 2; } catch { }
+        try { if (u != null && *(ushort*)(u + 0x18) is PerformerHooks.EncoreStep or DreadMarch.Id) f |= 2; } catch { } // 2.40.x: + Dread March
         return f;
     }
 
@@ -53,7 +53,7 @@ internal sealed unsafe class MoveHooks
     {
         int r = _hook!.OriginalFunction(u);
         if (u != null && BattleLog.On && *(ushort*)(u + 0x18) == PerformerHooks.EncoreStep) BattleLog.Write($"after move: unit {u[1]} movement ability {*(ushort*)(u + 0x18)}, step result {r}");
-        if (r == 0) PerformerHooks.AfterMove(u); // Encore Step (2.38.0)
+        if (r == 0) { PerformerHooks.AfterMove(u); DreadMarch.AfterMove(u); } // Encore Step (2.38.0), Dread March (2.40.x)
         if (r != 0 || u == null) return r;
         bool life = (u[0x9C] & 0x01) != 0, mana = (u[0x9D] & 0x80) != 0, exp = (u[0x9D] & 0x40) != 0, jp = (u[0x9D] & 0x20) != 0;
         if ((life ? 1 : 0) + (mana ? 1 : 0) + (exp ? 1 : 0) + (jp ? 1 : 0) < 2) return r;

@@ -83,6 +83,7 @@ public class Mod : IMod
         try { GearEffects.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"gear effects test failed: {e.Message}", true); }
         try { ThrowAim.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Throw/Aimed Shot stats failed: {e.Message}", true); }
         try { PrayerHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Prayer failed: {e.Message}", true); }
+        try { DreadMarch.Install(exeBase, log); } catch (Exception e) { log($"Dread March failed: {e.Message}", true); }
         try { AxeCleave.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"axe cleave failed: {e.Message}", true); }
         try { MoveHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"after-move hooks failed: {e.Message}", true); }
         try { ShopRepair.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"Repair failed: {e.Message}", true); }

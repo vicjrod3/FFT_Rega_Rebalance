@@ -125,6 +125,17 @@ internal sealed unsafe class BraveStacks
         return major > 0 ? 0 : major < 0 ? 2 : 1;
     }
 
+    /// <summary>A Brave event from another system (Dread March): the stacks' limits when the test is on, else battle
+    /// Brave moves directly (floor 10, cap 100).</summary>
+    public static void Event(int slot, int delta, string why)
+    {
+        if (On && !_off) { Move(slot, false, delta, why); return; }
+        byte* u = Unit(slot); int old = u[UBrave], now = Math.Clamp(old + delta, 10, 100);
+        if (now == old) return;
+        u[UBrave] = (byte)now;
+        if (BattleLog.On) BattleLog.Write($"brave: unit {slot} {why}: Brave {old} -> {now}");
+    }
+
     private static void Move(int slot, bool faith, int delta, string why)
     {
         byte* u = Unit(slot);

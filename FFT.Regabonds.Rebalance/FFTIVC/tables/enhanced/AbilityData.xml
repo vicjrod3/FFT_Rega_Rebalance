@@ -1584,8 +1584,10 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <JPCost>80</JPCost>
     </Ability>
     <Ability>
-      <Id>511</Id>
-      <JPCost>80</JPCost>
+      <Id>511</Id> <!-- Dread March (Dark Knight movement, 2.40.x; replaces Swift Feet in the Dark Knight list) -->
+      <JPCost>400</JPCost>
+      <ChanceToLearn>50</ChanceToLearn>
+      <AbilityType>Movement</AbilityType>
     </Ability>
   </Entries>
 </AbilityTable>
