@@ -35,7 +35,7 @@ No.
 | Beowulf (31) | Swords | Templar: the spellsword |
 | Rapha (25, 41) | Rods | Skyseer: the sky mage's rod |
 | Marach (18, 26) | Poles | Netherseer. The siblings share Rod and Pole; I split them so each has their own |
-| Cloud (50) | Swords | Materia Blade: his Limits need it |
+| Cloud (50) | Swords, Knight Swords, Katanas, Ninja Blades | Every blade his Soldier job uses (Regabond 2026-12-30); his Limits need the Materia Blade |
 | Balthier (162) | Guns | The sky pirate's gun (FFXII) |
 | Luso (163) | Swords | The Game Hunter's blade |
 

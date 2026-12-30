@@ -19,7 +19,7 @@ namespace FFT.Regabonds.Rebalance;
 internal static unsafe class SignatureGear
 {
     private const string Sig = "8A 81 98 00 00 00 84 C0 79 04 80 49 54 09 B2 10 A8 40 74 03 08 51 54";
-    public const int Sword = 3, KnightSword = 4, Rod = 7, Gun = 10, Pole = 16;
+    public const int NinjaBlade = 2, Sword = 3, KnightSword = 4, Katana = 5, Rod = 7, Gun = 10, Pole = 16;
     private const int Mask = 0x52;
 
     /// <summary>Character id (unit marker) -> extra item classes.</summary>
@@ -33,7 +33,7 @@ internal static unsafe class SignatureGear
         [31] = new[] { Sword },                                                               // Beowulf
         [25] = new[] { Rod }, [41] = new[] { Rod },                                           // Rapha
         [18] = new[] { Pole }, [26] = new[] { Pole },                                         // Marach
-        [50] = new[] { Sword },                                                               // Cloud
+        [50] = new[] { Sword, KnightSword, Katana, NinjaBlade },                              // Cloud: every sword (Regabond)
         [162] = new[] { Gun },                                                                // Balthier
         [163] = new[] { Sword },                                                              // Luso
     };
