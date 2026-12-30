@@ -161,4 +161,4 @@ Repair test rows are off; restore by moving Tests/_off-20261227/repairtest.txt b
 - Healing pass (Regabond: 1.5-2 hits a heal): Cure about 62 at Lv30 (White Mage, Faith 65/65), Curaga 66, Curaja 75,
   Moogle 49; Potion 25+15%, Hi-Potion 30+18%, X-Potion 40+22% of max HP; Murasame about 58 an ally ("core: formula 35"
   line); Chakra about 58 HP and a quarter of that as MP; Seraph Song MA x 6 HP or MA x 3 MP; Bizen Osafune MA x 2 MP.
-- Cloud's Limit: check it is greyed out without the Materia Blade, and whether the Materia Blade+ (256) also unlocks it.
+- Cloud's Limit: usable with any sword or knight sword (not only the Materia Blade); greyed out with other weapons or bare hands.
