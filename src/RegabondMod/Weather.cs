@@ -94,6 +94,7 @@ internal static unsafe class Weather
         _elem = hooks.CreateHook<VoidFn>(_elemFn = OnElem, (long)elem).Activate();
         _reach = hooks.CreateHook<UnitFn>(_reachFn = OnReach, (long)reach).Activate();
         keep.Add(_roll); keep.Add(_cmd); keep.Add(_elem); keep.Add(_reach);
+        try { InstallFlakes(exe, hooks); } catch (Exception e) { log($"weather: flakes swap off ({e.Message})", true); }
         {   // 2.40.0: always (the tint is set again at the first turn start; the probe also uses it)
             nint t = exe.Find(TurnStartSig);
             if (t != 0) { _turn = hooks.CreateHook<TurnFn>(_turnFn = OnTurn, (long)t).Activate(); keep.Add(_turn); }
@@ -182,6 +183,7 @@ internal static unsafe class Weather
         {
             if (_active == Kind.Fog) Tint(0.58f, 0.58f, 0.60f, "fog");
             if (_active == Kind.Firestorm) Tint(0.68f, 0.47f, 0.36f, "firestorm");
+            SetFlakes(_active == Kind.Firestorm, "map load");
             if (_active != null) BattleLog.Write($"weather: map loaded with {_active} (level {_read!(0x23)}, map bits 0x{*_bits:X})");
         }
         catch (Exception e) { Off(e); }
@@ -268,7 +270,7 @@ internal static unsafe class Weather
                 nint rend = *(nint*)(_base + RendererRva);
                 if (rend != 0) { float* c = (float*)(rend + PostBlock + LutColour); BattleLog.Write($"weather: first turn, colour lookup reads {c[0]:0.###} {c[1]:0.###} {c[2]:0.###} / {c[3]:0.###} {c[4]:0.###} {c[5]:0.###} / {c[6]:0.###} {c[7]:0.###} {c[8]:0.###}, +9 {c[9]:0.###}, +10 {c[10]:0.###}"); }
                 if (_active == Kind.Fog) Tint(0.58f, 0.58f, 0.60f, "fog (first turn)");
-                if (_active == Kind.Firestorm) Tint(0.68f, 0.47f, 0.36f, "firestorm (first turn)");
+                if (_active == Kind.Firestorm) { Tint(0.68f, 0.47f, 0.36f, "firestorm (first turn)"); SetFlakes(true, "first turn"); }
             }
             catch (Exception e) { Off(e); }
         }
@@ -294,6 +296,47 @@ internal static unsafe class Weather
         }
         catch (Exception e) { Off(e); }
         return res;
+    }
+
+    // ---- 2.40.x firestorm flakes (Regabond 2026-12-30: some flakes as small bright embers, the rest grey ash).
+    // bg/textures/weather_fire.tga (tools/firestorm_flakes.py) is loaded once with the game's own texture loader and put in
+    // the renderer's weather-texture slot (CharaRenderer +0x24278 -> +0xC5F0, read at every bind) while a firestorm is on;
+    // the snow texture goes back for any other weather. One pointer write per battle, no per-frame work.
+    private const string FlakeSig = "48 8B 0D ?? ?? ?? ?? 48 8D 15 ?? ?? ?? ?? 48 89 83 E8 C5 00 00 E8 ?? ?? ?? ?? 48 89 83 F0 C5 00 00";
+    private const int TexBlock = 0x24278, WeatherTexSlot = 0xC5F0;
+    [Function(CallingConventions.Microsoft)] public delegate nint LoadTexFn(nint manager, nint name);
+    private static LoadTexFn? _loadTex; private static nint* _texManager;
+    private static nint _fireTex, _snowTex, _fireName; private static bool _fireTried;
+
+    private static void InstallFlakes(ExeImage exe, IReloadedHooks hooks)
+    {
+        nint s = exe.Find(FlakeSig);
+        if (s == 0) { _log("weather: weather texture code not found - firestorm keeps the snow flakes.", true); return; }
+        _texManager = (nint*)(s + 7 + exe.Int32At(s + 3));
+        _loadTex = hooks.CreateWrapper<LoadTexFn>((long)(s + 0x1A + exe.Int32At(s + 0x16)), out _);
+        _fireName = System.Runtime.InteropServices.Marshal.StringToHGlobalAnsi("bg/textures/weather_fire.tga");
+    }
+
+    private static void SetFlakes(bool fire, string why)
+    {
+        if (_loadTex == null) return;
+        nint rend = *(nint*)(_base + RendererRva);
+        if (rend == 0) return;
+        nint blk = *(nint*)(rend + TexBlock);
+        if (blk == 0) return;
+        nint* slot = (nint*)(blk + WeatherTexSlot);
+        if (fire)
+        {
+            if (_fireTex == 0 && !_fireTried)
+            {
+                _fireTried = true;
+                nint mgr = *_texManager;
+                if (mgr != 0) _fireTex = _loadTex(mgr, _fireName);
+                BattleLog.Write($"weather: firestorm flakes texture load -> 0x{(long)_fireTex:X} (snow texture 0x{(long)*slot:X})");
+            }
+            if (_fireTex != 0 && *slot != _fireTex) { _snowTex = *slot; *slot = _fireTex; BattleLog.Write($"weather: ember/ash flakes on ({why})"); }
+        }
+        else if (_fireTex != 0 && *slot == _fireTex && _snowTex != 0) { *slot = _snowTex; BattleLog.Write($"weather: snow flakes back ({why})"); }
     }
 
     private static void Off(Exception e)
