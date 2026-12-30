@@ -41,7 +41,7 @@ internal sealed unsafe class DamageCore
     public const int CantripY = 8, TierOneY = 9;
     private static readonly HashSet<ushort> CantripRods = new() { 52, 53, 54, 55, 56, 58 }; // 2.37.0: + Poison Rod (Poison), Rod of Faith (Faith)
 
-    private static readonly bool[] Scaled = Make(1, 2, 3, 5, 6, 7, 8, 12, 32, 35, 36, 45, 46, 47, 48, 78, 99, 103); // 99 = Throw (PA x WP since 2.39.1, ThrowAim); 32 = Draw Out (MA x Y, no Faith; 2.40.x, tools/draw_out.py); 35 = Murasame (heal, MA x Y, no Faith); 36 = Geomancy (GeomancyCore); 45-48, 103 = Holy Sword, Dark Sword, Crushing Blow; 78 = MA x Y (Cloud, breaths) - tools/unique_core.py
+    private static readonly bool[] Scaled = Make(1, 2, 3, 5, 6, 7, 8, 12, 32, 35, 36, 45, 46, 47, 48, 78, 99, 103, 104, 105); // 99 = Throw (PA x WP since 2.39.1, ThrowAim); 32 = Draw Out (MA x Y, no Faith; 2.40.x, tools/draw_out.py); 35 = Murasame (heal, MA x Y, no Faith); 36 = Geomancy (GeomancyCore); 45-48, 103 = Holy Sword, Dark Sword, Crushing Blow; 78 = MA x Y (Cloud, breaths) - tools/unique_core.py
     private static readonly bool[] WeaponFormula = Make(1, 2, 3, 5, 6, 7);
     private static bool[] Make(params int[] ids) { var a = new bool[256]; foreach (int i in ids) a[i] = true; return a; }
 
@@ -129,7 +129,9 @@ internal sealed unsafe class DamageCore
     {
         byte f = *_formula;
         short* blk = *_block;
-        if (blk != null && DarkKnight(blk)) return;
+        // 2.40.x: a Dark Knight ability whose formula is in the core gets the Brave multiplier and then the core too
+        int dk = blk != null ? DarkKnight(blk) : 0;
+        if (dk == 1 || (dk == 2 && !Scaled[f])) return;
         bool monk = blk != null && MonkArts.Active(f); // 2.40.x Cyclone and Pummel scale like a punch
         if (blk == null || !(Scaled[f] || monk)) { _skipOnce = false; return; }
         int dmg = blk[3], heal = blk[4];
@@ -159,25 +161,27 @@ internal sealed unsafe class DamageCore
         int nh = heal > 0 ? (int)Math.Max(1, (heal * num + Den / 2) / Den) : heal;
         blk[3] = (short)nd; blk[4] = (short)nh;
         if (_inDrain > 0) { _skipOnce = true; _skipFormula = f; _skipSum = nd + nh; }
+        if (dk == 2 && _inDrain > 0) _dkSum = blk[3] + blk[5]; // the resolve's second finish sees the core's number
         if (BattleLog.On && *_simulating == 0)
             BattleLog.Write($"core: formula {f}{(wide ? " (wide spread)" : "")}{(cantrip ? $" (rod {weapon} cantrip, power {CantripY})" : "")}: {(dmg > 0 ? $"damage {dmg} -> {nd}" : "")}" +
                             $"{(heal > 0 ? $" healing {heal} -> {nh}" : "")} (x0.{ScalePercent} x {(lo * 32768L + (hi - lo) * (long)roll) / 32768.0:0.#}%)");
     }
 
-    private bool DarkKnight(short* blk)
+    /// <summary>0 = not a Dark Knight ability, 1 = handled (nothing more to do), 2 = Brave multiplier applied.</summary>
+    private int DarkKnight(short* blk)
     {
-        if (!DarkKnightAbilities.Contains(*_ability) || ReactionHooks.AutoPtr == null || *ReactionHooks.AutoPtr != 0) return false; // not in the AI-practice battle
+        if (!DarkKnightAbilities.Contains(*_ability) || ReactionHooks.AutoPtr == null || *ReactionHooks.AutoPtr != 0) return 0; // not in the AI-practice battle
         int dmg = blk[3], mp = blk[5];
-        if (_dkSkip && _inDrain == 0) { _dkSkip = false; if (dmg + mp == _dkSum) return true; }
-        if (dmg <= 0 && mp <= 0) return true;
+        if (_dkSkip && _inDrain == 0) { _dkSkip = false; if (dmg + mp == _dkSum) return 1; }
+        if (dmg <= 0 && mp <= 0) return 1;
         byte* t = *_target;
-        if (t == null) return true;
+        if (t == null) return 0;
         int brave = t[0x2B], pct = DarkKnightPercent(brave);
         int nd = dmg > 0 ? Math.Max(1, (dmg * pct + 50) / 100) : dmg, nm = mp > 0 ? Math.Max(1, (mp * pct + 50) / 100) : mp;
         blk[3] = (short)nd; blk[5] = (short)nm;
         if (_inDrain > 0) { _dkSkip = true; _dkSum = nd + nm; }
         if (BattleLog.On && *_simulating == 0)
             BattleLog.Write($"dark knight: ability {*_ability} vs Brave {brave} x{pct}%: {(dmg > 0 ? $"HP {dmg} -> {nd} " : "")}{(mp > 0 ? $"MP {mp} -> {nm}" : "")}");
-        return true;
+        return 2;
     }
 }

@@ -16,7 +16,8 @@ POWER = {155: 3, 156: 4, 157: 3, 158: 5, 159: 6, 219: 3,   # Holy Sword (formula
 # MP costs on Cloud's pattern (Regabond's: Braver / Cross Slash 5, Meteorain / Omnislash / Cherry Blossom 10): the lower
 # tiers 5, the top tiers 10. Holy Sword already had 5 each; the Dark Knight's swords had none.
 MP = {158: 10, 159: 10, 45: 5, 184: 5, 219: 5, 220: 10, 357: 10}
-FORMULA = {255: 78}  # Holy Breath: formula 30 (MA x (MA + Y) / 2) -> 78 (MA x Y)
+FORMULA = {255: 78,   # Holy Breath: formula 30 (MA x (MA + Y) / 2) -> 78 (MA x Y)
+           184: 47}   # Infernal Strike: formula 102 (PA x WP x 0.8, MP drain) -> 47 (Duskblade: PA x WP, MP drain), in the core
 def run(*a): subprocess.run([TOOL, *a, '-g', 'fft'], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 for p in sorted(glob.glob(os.path.join(MOD, '**', 'overrideabilityactiondata.nxd'), recursive=True)):
     d = os.path.join(WORK, 'in'); shutil.rmtree(d, ignore_errors=True); os.makedirs(d); shutil.copy(p, d)

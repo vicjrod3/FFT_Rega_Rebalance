@@ -162,3 +162,10 @@ Repair test rows are off; restore by moving Tests/_off-20261227/repairtest.txt b
   Moogle 49; Potion 25+15%, Hi-Potion 30+18%, X-Potion 40+22% of max HP; Murasame about 58 an ally ("core: formula 35"
   line); Chakra about 58 HP and a quarter of that as MP; Seraph Song MA x 6 HP or MA x 3 MP; Bizen Osafune MA x 2 MP.
 - Cloud's Limit: try a sword, a knight sword, a katana and a ninja blade (all usable; Cloud can now equip all four), and a knife or bare hands (greyed out). Holy Sword must still refuse a katana.
+- Launch: the game window tends to open on the right display. Check which display it's on and move it to the left one
+  before driving it (Regabond 2026-12-30).
+- Dark Knight trio (2.40.x): the "dark knight: ability ... xN%" line is now followed by a "core: formula ..." line for
+  Crushing Blow (103), Infernal Strike (now formula 47), Abyssal Blade (104) and Unholy Sacrifice (105). Expect at
+  Lv30 vs Brave 70: Infernal Strike about 1x an attack (and its MP gain), Crushing Blow 1.3x, Abyssal Blade 1.3x next
+  to it / 1.1x two tiles / 0.5x farther, Unholy Sacrifice about 1.6x. Sanguine Sword's exe row is formula 60 (Chant's
+  code: caster pays max HP / 5, target heals twice that) - see what it really does.
