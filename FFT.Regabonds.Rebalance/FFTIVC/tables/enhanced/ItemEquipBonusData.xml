@@ -315,7 +315,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <HalveElements>Dark, Holy</HalveElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>52</Id> <!-- Brigandine, Buckler -->
+      <Id>52</Id> <!-- Brigandine, Round Shield -->
       <PABonus>0</PABonus>
       <ImmuneStatus>Disable</ImmuneStatus>
     </ItemEquipBonus>
@@ -343,7 +343,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <StartingStatus>None</StartingStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>58</Id> <!-- Poison Rod, Serpent Staff, Adamant Vest -->
+      <Id>58</Id> <!-- Poison Rod, Serpent Staff, Leather Plate -->
       <PABonus>0</PABonus>
       <MABonus>0</MABonus>
       <ImmuneStatus>Poison</ImmuneStatus>
@@ -430,7 +430,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <InnateStatus>Reflect</InnateStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>76</Id> <!-- Close Helmet, Round Shield -->
+      <Id>76</Id> <!-- Close Helmet, Buckler -->
       <InnateStatus>None</InnateStatus>
       <ImmuneStatus>Blind</ImmuneStatus>
     </ItemEquipBonus>
@@ -439,7 +439,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <InnateStatus>Shell</InnateStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>78</Id> <!-- Carabineer Mail, Leather Plate -->
+      <Id>78</Id> <!-- Carabineer Mail, Adamant Vest -->
       <InnateStatus>None</InnateStatus>
       <ImmuneStatus>Immobilize</ImmuneStatus>
     </ItemEquipBonus>

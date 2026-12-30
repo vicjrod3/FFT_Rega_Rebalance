@@ -14,6 +14,33 @@ Built 2026-12-30 (tools/shields_cloaks.py). Untested.
   5 / 8 / 10 / 12 / 15 is gone.
 - Armour HP stays flat per class, as before.
 
+## First threat: when enemies start using each status or element
+Regabond: a defensive trait shouldn't show up before enemies use that threat (for example, no KO protection early).
+
+This table comes from my knowledge of the story's enemy line-ups, not from a scan of the encounter files. It should
+be checked in N6 or in play.
+
+| Threat | First seen | Who | Items that guard against it (shop chapter) |
+|---|---|---|---|
+| Fire, Ice, Lightning | Ch1 | Black Mages, Bombs | Flame/Ice Shield (Ch3), Venetian, White Robe (Ch3), Rubber Suit (poach) |
+| Poison | Ch1 | Red Panthers, Black Mages | Leather Plate (Ch1) |
+| Blind | Ch1 | Goblins | Buckler (Ch1), Close Helmet |
+| Oil | Ch1 (our Oil Flask) | Chemists | Ringmail (Ch1) |
+| Dark | Ch2 | Gafgarion's sword skills | Golden Shield (Ch2) |
+| Silence, Sleep, Confuse, Disable, Stone (Petrify) | Ch2 | Oracles | Mythril Shield (Ch2), Round Shield (Ch2), Brigandine (Ch2), Elven Cloak (Ch3), Crystal Shield (Ch3) |
+| Immobilize | Ch2 | Leg Shot (Mustadio's line), Time Mages | Adamant Vest (Ch2) |
+| Stop, Slow | Ch2 | Time Mages | Black Garb (Ch3) |
+| Earth | Ch2-3 | Geomancers | Diamond Shield (Ch3), Gaia Gear (Ch4) |
+| Vampire, Charm | Ch3 | Vampire-type monsters, Mediators, Lucavi | Vampire Cape (Ch3) |
+| Holy | Ch3-4 | Holy Swords, Holy | Platinum Shield (Ch4) |
+| Doom, KO | Ch3-4 | Death and Lucavi skills | none on these items |
+
+**Changes from this table:**
+- Buckler and Round Shield swapped traits. Chapter 1 has Blind; Disable only shows up in chapter 2.
+- Leather Plate and Adamant Vest swapped traits. Poison is in chapter 1; Immobilize only shows up in chapter 2.
+- The Black Garb (Stop) moved to chapter 3 and the Crystal Shield (Stone) moved to chapter 3. They were in chapter 4,
+  well after Time Mages and Petrify appear.
+
 ## Budget
 | Kind | Plain item (P + M) | Each trait point costs | Floor | Legendary |
 |---|---|---|---|---|
@@ -35,9 +62,9 @@ Clothes lean physical and robes lean magic, but each item can split its evasion 
 | Item | P/M | Pts | Traits |
 |---|---|---|---|
 | Escutcheon | 25/25 | 0 | none (plain, balanced) |
-| Buckler | 32/12 | 1 | Immune Disable (new) |
+| Buckler | 32/12 | 1 | Immune Blind (new; Goblins' eye attacks, chapter 1) |
 | Bronze Shield | 40/10 | 0 | none (plain, physical) |
-| Round Shield | 20/24 | 1 | Immune Blind (new) |
+| Round Shield | 20/24 | 1 | Immune Disable (new; Arm Shot and Oracles, chapter 2) |
 | Mythril Shield | 14/30 | 1 | Immune Silence |
 | Golden Shield | 26/18 | 1 | Halves Dark |
 | Ice Shield | 10/34 | 1 | Absorbs Ice, weak Lightning and Earth |
@@ -45,7 +72,7 @@ Clothes lean physical and robes lean magic, but each item can split its evasion 
 | Aegis Shield | 4/28 | 3 | Shell (always) |
 | Diamond Shield | 38/6 | 1 | Halves Earth |
 | Platinum Shield | 28/16 | 1 | Halves Holy (new; pairs with the Golden Shield's Dark) |
-| Crystal Shield | 18/20 | 2 | Immune Stone (new; shares the Crystal Helm's row) |
+| Crystal Shield | 18/20 | 2 | Immune Stone (new; shares the Crystal Helm's row). Shop moved from chapter 4 (Bethla) to chapter 3 (Save Rafa) |
 | Genji Shield | 32/6 | 2 | Protect at battle start (new) |
 | Escutcheon II | 50/0 | 0 | none ("unrivaled blocking": the pure physical shield) |
 | ★ Kaiser Shield | 22/20 | 3 | Boosts Fire, Ice, Lightning |
@@ -69,17 +96,17 @@ Clothes lean physical and robes lean magic, but each item can split its evasion 
 |---|---|---|---|
 | Clothing | 10/6 | 0 | none |
 | Leather Clothing | 16/0 | 0 | none |
-| Leather Plate | 13/0 | 1 | Immune Immobilize (new) |
+| Leather Plate | 13/0 | 1 | Immune Poison (new; Red Panthers, chapter 1) |
 | Ringmail | 9/4 | 1 | Immune Oil |
 | Mythril Vest | 4/6 | 2 | MA +1 |
-| Adamant Vest | 11/2 | 1 | Immune Poison |
+| Adamant Vest | 11/2 | 1 | Immune Immobilize (was Poison; Leg Shot and Time Mages, chapter 2) |
 | Wizard Clothing | 2/8 | 2 | MA +1 |
 | Brigandine | 7/6 | 1 | Immune Disable |
 | Jujitsu Gi | 10/0 | 2 | PA +1 |
 | Power Garb | 6/4 | 2 | PA +1 |
 | Gaia Gear | 4/0 | 4 | Absorbs and boosts Earth |
 | Ninja Gear | 0/0 | 6 | Speed +1, Invisible at battle start |
-| Black Garb | 8/2 | 2 | Immune Stop |
+| Black Garb | 8/2 | 2 | Immune Stop. Shop moved from chapter 4 (Bethla) to chapter 3 (start) |
 | Rubber Suit | 7/0 | 3 | Nullifies Lightning |
 
 ### Robes

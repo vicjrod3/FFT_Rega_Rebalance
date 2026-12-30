@@ -594,7 +594,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>188</Id> <!-- Leather Plate / れさーふれいと / plastron de cuir / lederpanzer -->
-      <EquipBonusId>78</EquipBonusId>
+      <EquipBonusId>58</EquipBonusId>
       <Price>280</Price>
     </Item>
     <Item>
@@ -610,7 +610,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <Item>
       <Id>191</Id> <!-- Adamant Vest / あたまんへすと / veston dadamantium / adamant-weste -->
       <Price>970</Price>
-      <EquipBonusId>58</EquipBonusId>
+      <EquipBonusId>78</EquipBonusId>
     </Item>
     <Item>
       <Id>192</Id> <!-- Wizard Clothing / ましゅつしのふく / tunique de sorcier / zaubergewand -->
@@ -643,6 +643,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>198</Id> <!-- Black Garb / くろしょうそく / tenue noire / dunkelanzug -->
+      <ShopAvailability>Chapter3_Start</ShopAvailability>
       <EquipBonusId>65</EquipBonusId>
       <Price>9800</Price>
     </Item>
@@ -1159,7 +1160,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>129</Id>
-      <EquipBonusId>52</EquipBonusId>
+      <EquipBonusId>76</EquipBonusId>
       <Price>200</Price>
     </Item>
     <Item>
@@ -1168,7 +1169,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>131</Id>
-      <EquipBonusId>76</EquipBonusId>
+      <EquipBonusId>52</EquipBonusId>
       <Price>590</Price>
     </Item>
     <Item>
@@ -1178,6 +1179,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>139</Id>
+      <ShopAvailability>Chapter3_SaveRafa</ShopAvailability>
       <EquipBonusId>63</EquipBonusId>
       <Price>10500</Price>
     </Item>

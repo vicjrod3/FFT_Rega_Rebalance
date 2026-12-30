@@ -585,3 +585,7 @@ My calls inside it:
     Shield Protect at start, Elven Cloak Sleep, Featherweave Cloak Float, Leather Plate Immobilize.
   - The Hempen Robe drops MA +1.
   - The Onion Shield keeps its WotL row.
+- **First-threat timing** (table in the doc; from game knowledge, needs checking):
+  - Buckler and Round Shield swapped traits: Blind is chapter 1, Disable is chapter 2.
+  - Leather Plate and Adamant Vest swapped traits: Poison is chapter 1, Immobilize is chapter 2.
+  - The Black Garb shop moved to Chapter3_Start, and the Crystal Shield's to Chapter3_SaveRafa.

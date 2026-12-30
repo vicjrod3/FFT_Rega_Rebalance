@@ -33,9 +33,9 @@ def budget(kind, pts, legendary=False):
 # item: (name, kind, points, legendary, P, M, bonus row or None to keep, new trait text line or None)
 ITEMS = {
     128: ('Escutcheon', 'shield', 0, 0, 25, 25, None, None),
-    129: ('Buckler', 'shield', 1, 0, 32, 12, 52, ('Immune', 'Disable')),
+    129: ('Buckler', 'shield', 1, 0, 32, 12, 76, ('Immune', 'Blind')),
     130: ('Bronze Shield', 'shield', 0, 0, 40, 10, None, None),
-    131: ('Round Shield', 'shield', 1, 0, 20, 24, 76, ('Immune', 'Blind')),
+    131: ('Round Shield', 'shield', 1, 0, 20, 24, 52, ('Immune', 'Disable')),
     132: ('Mythril Shield', 'shield', 1, 0, 14, 30, None, None),
     133: ('Golden Shield', 'shield', 1, 0, 26, 18, None, None),
     134: ('Ice Shield', 'shield', 1, 0, 10, 34, None, None),       # absorb 3, two weaknesses -2
@@ -59,10 +59,10 @@ ITEMS = {
     235: ('Invisibility Cloak', 'cloak', 3, 1, 20, 15, None, None),
     186: ('Clothing', 'body', 0, 0, 10, 6, None, None),
     187: ('Leather Clothing', 'body', 0, 0, 16, 0, None, None),
-    188: ('Leather Plate', 'body', 1, 0, 13, 0, 78, ('Immune', 'Immobilize')),
+    188: ('Leather Plate', 'body', 1, 0, 13, 0, 58, ('Immune', 'Poison')),
     189: ('Ringmail', 'body', 1, 0, 9, 4, None, None),
     190: ('Mythril Vest', 'body', 2, 0, 4, 6, None, None),
-    191: ('Adamant Vest', 'body', 1, 0, 11, 2, None, None),
+    191: ('Adamant Vest', 'body', 1, 0, 11, 2, 78, ('Immune', 'Immobilize')),
     192: ('Wizard Clothing', 'body', 2, 0, 2, 8, None, None),
     193: ('Brigandine', 'body', 1, 0, 7, 6, None, None),
     194: ('Jujitsu Gi', 'body', 2, 0, 10, 0, None, None),
@@ -82,6 +82,8 @@ ITEMS = {
 }
 for k, (n, kind, pts, leg, p, m, *_ ) in ITEMS.items():
     assert p + m == budget(kind, pts, leg), (n, p + m, budget(kind, pts, leg))
+# shop chapter moved to the first threat (Black Garb: Time Mages' Stop; Crystal Shield: Stone)
+SHOP = {198: 'Chapter3_Start', 139: 'Chapter3_SaveRafa'}
 combos = [(v[4], v[5], v[6] if v[6] is not None else ('keep', k)) for k, v in ITEMS.items()]
 
 def rd(p): return open(p, encoding='utf-8', newline='').read()
@@ -110,12 +112,13 @@ for fn, rng, off in (('ItemShieldData.xml', range(128, 144), 128), ('WotLItemShi
 
 # 2. bonus rows
 p = os.path.join(TAB, 'ItemEquipBonusData.xml'); s = rd(p)
+DROP = {52: ('Buckler',), 76: ('Round Shield',), 78: ('Leather Plate',), 58: ('Adamant Vest',)}   # first-threat swap
 s = set_fields(s, 'ItemEquipBonus', 54, [('HalveElements', 'Holy')])
 s = re.sub(r'(<Id>54</Id>)(?! <!--)', r'\1 <!-- Platinum Shield -->', s)
-for row, add in ((52, 'Buckler'), (76, 'Round Shield'), (63, 'Crystal Shield'), (82, 'Genji Shield'),
-                 (61, 'Elven Cloak'), (74, 'Featherweave Cloak'), (78, 'Leather Plate')):
+for row, add in ((52, 'Round Shield'), (76, 'Buckler'), (63, 'Crystal Shield'), (82, 'Genji Shield'),
+                 (61, 'Elven Cloak'), (74, 'Featherweave Cloak'), (78, 'Adamant Vest'), (58, 'Leather Plate')):
     def f(m):
-        names = [x.strip() for x in m.group(2).split(',')]
+        names = [x.strip() for x in m.group(2).split(',') if x.strip() not in DROP.get(row, ())]
         if add not in names: names.append(add)
         return f'{m.group(1)}{", ".join(names)} -->'
     s = re.sub(rf'(<Id>{row}</Id> <!-- )([^>]*?) -->', f, s, count=1)
@@ -125,6 +128,7 @@ for p in glob.glob(os.path.join(MOD, '**', 'ItemData.xml'), recursive=True):
     s = rd(p)
     for k, v in ITEMS.items():
         if v[6] is not None and k < 256: s = set_fields(s, 'Item', k, [('EquipBonusId', v[6])])
+    for k, ch in SHOP.items(): s = set_fields(s, 'Item', k, [('ShopAvailability', ch)])
     wr(p, s)
 
 # 3. ItemEvasion.txt
@@ -157,7 +161,9 @@ def desc(k, d):
         else: lines.insert(1, new)
     if v[7]:
         t = f'<color=151>{v[7][0]}:</color> {v[7][1]}'
-        if t not in lines:
+        old = [i for i, l in enumerate(lines) if l.startswith(f'<color=151>{v[7][0]}:</color>')]
+        if old: lines[old[0]] = t
+        elif t not in lines:
             tier = [i for i, l in enumerate(lines) if l.startswith('<color=151>Tier:')]
             lines.insert(tier[0] if tier else len(lines), t)
     return '\n'.join(lines)
