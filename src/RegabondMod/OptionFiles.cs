@@ -45,6 +45,7 @@ public static class OptionFiles
     }
 
     private const int TestStockItem = 33; // Defender
+    private const int OilBombStandIn = 126, OilOptionsRow = 101; // Snowmelt Bomb; ItemOptionsData row with Oil
     private const string AllShops = "Yardrow, Gariland, Zeltennia, Limberry, Lionel, Eagrose, Riovanes, Lesalia, SalGhidos, Bervenia, Warjilis, Goug, Zaland, Dorter, Gollund";
 
     /// <summary>Returns the files it changed (empty when everything already matched the settings).</summary>
@@ -149,8 +150,12 @@ public static class OptionFiles
         });
 
         bool gunOff = config.BattleCode == OnOff.Off, axeFlailOff = gunOff;
-        PatchTable(modDir, "ItemWeaponData.xml", "ItemWeapon", changed, !vanillaPacing && !gunOff && !axeFlailOff ? null : t =>
+        // 2.41.x test switch Tests\oilbomb.txt (research/new_items.md): the Snowmelt Bomb stands in for the Oil Bomb - no
+        // element, on-hit options row 101 (Oil). Tells whether a thrown bomb applies its weapon's on-hit status.
+        bool oilBomb = File.Exists(Path.Combine(modDir, "Tests", "oilbomb.txt"));
+        PatchTable(modDir, "ItemWeaponData.xml", "ItemWeapon", changed, !vanillaPacing && !gunOff && !axeFlailOff && !oilBomb ? null : t =>
         {
+            if (oilBomb) { t.Set(OilBombStandIn, "Elements", "None"); t.Set(OilBombStandIn, "OptionsAbilityId", OilOptionsRow); }
             // The WP of guns, axes and flails is tuned for the weapon hooks (WeaponHooks); with a hook off, the 2.4.5 WP.
             if (gunOff) foreach (var (id, wp) in GunWpWithoutHook) t.Set(id, "Power", wp);
             if (gunOff || vanillaPacing) // magic guns need the hook for weapon formula 2: back to their own formula 4

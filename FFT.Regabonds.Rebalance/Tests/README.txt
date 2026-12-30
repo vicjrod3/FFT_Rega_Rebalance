@@ -88,3 +88,6 @@ encoreapply.txt (2.40.x) - Encore Step's heal is applied through the game's own 
 freejp.txt (2.41.x) - Guardian, Stand Fast, Inner Calm, Kotetsu and Murasame cost 1 JP so a test run can learn them
   without a save edit (Options/FormulaText/Abilities/TestFreeJp, made by tools/test_free_jp.py). Restart the game after
   creating or deleting it.
+
+oilbomb.txt (2.41.x) - the Snowmelt Bomb stands in for the Oil Bomb (no element, on-hit Oil, options row 101); its name
+  stays Snowmelt. Tells whether a thrown bomb applies its weapon's on-hit status (research/new_items.md).
