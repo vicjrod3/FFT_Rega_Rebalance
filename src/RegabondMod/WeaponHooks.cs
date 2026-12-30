@@ -558,6 +558,15 @@ internal sealed unsafe class WeaponHooks
 
     // Core 3.0 (DamageCore): the family stat as XA; YA stays the weapon power. The finish step then applies x0.65 x spread.
     public const int CoreBraveAdd = 130, CoreBraveDiv = 200, CoreFistPower = 3; // fists x3, Brawler's x1.5 -> 4.5
+    // N3 M1 (Regabond 2026-12-30): monsters (unit +6 bit 0x20) hit with a natural weapon of power 5.5 instead of the fist's 3,
+    // with their PA raised to about 110% of a human's (JobData). A Squire of the same level then takes about 6 attacks.
+    public const int MonsterFistPower10 = 55;
+    /// <summary>The bare-hand XA: PA x (Brave + 130) / 200 x power / 2 (YA 2); power 3, or 5.5 for monsters.</summary>
+    public static int FistXa(byte* a)
+    {
+        int p10 = (a[6] & 0x20) != 0 ? MonsterFistPower10 : CoreFistPower * 10;
+        return Math.Max(1, a[0x3E] * (a[0x2B] + CoreBraveAdd) * p10 / (CoreBraveDiv * 20));
+    }
     public const int CoreGunBase = 5, CoreGunPerLv20 = 3;                       // guns and crossbows: 5 + 0.15 x level
     private const byte TypeKnife = 1, TypeNinja = 2, TypeKnightSword = 4, TypeKatana = 5, TypeCrossbow = 11, TypeBow = 12,
                        TypeStar = 32, TypeBomb = 33, TypeFellSword = 35;
@@ -570,7 +579,7 @@ internal sealed unsafe class WeaponHooks
         int pa = a[0x3E];
         if (id == 0 || (_itemData != null && *(byte*)(_itemData(id) + 5) == 0))
         {
-            *(short*)_xa = (short)Math.Max(1, pa * (a[0x2B] + CoreBraveAdd) * CoreFistPower / (CoreBraveDiv * 2));
+            *(short*)_xa = (short)FistXa(a);
             *(short*)(_xa + 2) = 2;
             return true;
         }

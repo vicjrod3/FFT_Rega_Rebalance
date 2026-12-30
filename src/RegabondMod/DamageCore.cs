@@ -75,6 +75,7 @@ internal sealed unsafe class DamageCore
     private const ushort UnholySacrifice = 357; private const int UnholyPercent = 50;
     private static readonly HashSet<ushort> DarkKnightAbilities = new() { 45, 184, 219, 220, 357 }; // Sanguine Sword, Infernal Strike, Crushing Blow, Abyssal Blade, Unholy Sacrifice
     private ushort* _ability;    // the ability the formula runs for (0x7B0778)
+    private byte* _y;            // the formula's Y (0x7B079E)
     private byte** _target;      // the target unit (0x186AF68, the slot before the result block pointer)
     private bool _dkSkip; private int _dkSum;
     public static int DarkKnightPercent(int brave) => Math.Clamp(100 + DkPivotBrave - brave, DkMinPercent, DkMaxPercent);
@@ -95,6 +96,7 @@ internal sealed unsafe class DamageCore
             _formula = (byte*)(f + 0x18A + exe.Int32At(f + 0x186)),
             _simulating = (int*)(r + 7 + exe.Int32At(r + 2)),
             _ability = (ushort*)(baseAddress + 0x7B0778),
+            _y = (byte*)(baseAddress + 0x7B079E),
         };
         c._target = (byte**)c._block - 1;
         c._rand = hooks.CreateWrapper<RandFn>((long)r, out _);
@@ -143,6 +145,7 @@ internal sealed unsafe class DamageCore
             if (f == _skipFormula && dmg + heal == _skipSum) return; // the resolve's second finish of a drained result
         }
         if (dmg <= 0 && heal <= 0) return;
+        if (f == 78 && dmg > 0) dmg = MonsterSkill(dmg);
         ushort weapon = WeaponHooks.WeaponIdNow();
         bool cantripRod = CantripRods.Contains(weapon);
         if (cantripRod && WeaponFormula[f] && dmg > 0)
@@ -169,6 +172,21 @@ internal sealed unsafe class DamageCore
         if (BattleLog.On && *_simulating == 0)
             BattleLog.Write($"core: formula {f}{(wide ? " (wide spread)" : "")}{(cantrip ? $" (rod {weapon} cantrip, power {CantripY})" : "")}: {(dmg > 0 ? $"damage {dmg} -> {nd}" : "")}" +
                             $"{(heal > 0 ? $" healing {heal} -> {nh}" : "")} (x0.{ScalePercent} x {(lo * 32768L + (hi - lo) * (long)roll) / 32768.0:0.#}%)");
+    }
+
+    /// <summary>N3 M4 (Regabond 2026-12-30): a monster's own MA skill (formula 78, MA x Y) uses its natural power: the game's
+    /// result (element, zodiac, Shell already in it) is rescaled from Y to 5.5 x the skill's multiple, before the core's
+    /// x0.65. Players and the skills a player job shares are untouched.</summary>
+    private int MonsterSkill(int dmg)
+    {
+        ushort id = *_ability;
+        int pct = MonkArts.MonsterMagicPercent(id);
+        byte* a = MonkArts.Attacker;
+        int y = _y != null ? *_y : 0;
+        if (pct == 0 || a == null || (a[6] & 0x20) == 0 || y <= 0) return dmg;
+        int nd = (int)Math.Max(1, ((long)dmg * WeaponHooks.MonsterFistPower10 * pct + 500L * y) / (1000L * y));
+        if (BattleLog.On && *_simulating == 0) BattleLog.Write($"monster skill {id}: MA x {y} -> MA x {WeaponHooks.MonsterFistPower10 * pct / 1000.0:0.##}: {dmg} -> {nd} (before the core)");
+        return nd;
     }
 
     /// <summary>2.41.x E2 (Regabond 2026-12-30): a target in Evasive Stance (Evading, +0x61 0x02) takes 25% less HP damage,

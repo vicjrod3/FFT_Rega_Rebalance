@@ -1616,195 +1616,195 @@ Throw bomb (WP 6),Chemist,physical,damage,PA x 6 x 0.65,level stat x 6 x 0.65 (A
 Throw bomb (WP 6),Chemist,physical,damage,PA x 6 x 0.65,level stat x 6 x 0.65 (AT3),90,50.7,70.2,430,8.48,6.13,55.2,0.92,1.27
 Throw bomb (WP 6),Chemist,physical,damage,PA x 6 x 0.65,level stat x 6 x 0.65 (AT3),95,50.7,70.2,447,8.82,6.37,55.2,0.92,1.27
 Throw bomb (WP 6),Chemist,physical,damage,PA x 6 x 0.65,level stat x 6 x 0.65 (AT3),99,54.6,74.1,460,8.42,6.21,58.5,0.93,1.27
-Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,1,9.3,23.2,135,14.57,5.83,16.2,0.57,1.43
-Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,5,9.3,23.2,148,15.98,6.39,16.2,0.57,1.43
-Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,10,11.1,27.8,165,14.84,5.94,19.5,0.57,1.43
-Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,15,11.1,27.8,182,16.37,6.55,22.8,0.49,1.22
-Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,20,13.0,32.4,198,15.27,6.11,22.8,0.57,1.43
-Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,25,14.8,37.1,215,14.51,5.8,26.0,0.57,1.43
-Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,30,14.8,37.1,231,15.59,6.23,29.2,0.51,1.27
-Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,35,16.7,41.7,248,14.87,5.95,29.2,0.57,1.43
-Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,40,18.5,46.3,264,14.25,5.7,32.5,0.57,1.43
-Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,45,18.5,46.3,281,15.17,6.07,35.8,0.52,1.3
-Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,50,20.4,50.9,298,14.62,5.85,35.8,0.57,1.43
-Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,55,22.2,55.6,314,14.13,5.65,39.0,0.57,1.43
-Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,60,22.2,55.6,331,14.89,5.96,42.2,0.53,1.32
-Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,65,24.1,60.2,347,14.41,5.76,42.2,0.57,1.43
-Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,70,25.9,64.8,364,14.04,5.61,45.5,0.57,1.43
-Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,75,25.9,64.8,380,14.65,5.86,48.8,0.53,1.33
-Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,80,27.8,69.5,397,14.29,5.71,48.8,0.57,1.43
-Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,85,29.6,74.1,413,13.93,5.57,52.0,0.57,1.43
-Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,90,29.6,74.1,430,14.51,5.8,55.2,0.54,1.34
-Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,95,31.5,78.7,447,14.19,5.68,55.2,0.57,1.42
-Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,99,33.3,83.4,460,13.8,5.52,58.5,0.57,1.43
-Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,1,7.4,18.5,135,18.22,7.29,16.2,0.46,1.14
-Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,5,9.3,23.2,148,15.98,6.39,16.2,0.57,1.43
-Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,10,9.3,23.2,165,17.81,7.13,19.5,0.48,1.19
-Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,15,11.1,27.8,182,16.37,6.55,22.8,0.49,1.22
-Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,20,13.0,32.4,198,15.27,6.11,22.8,0.57,1.43
-Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,25,13.0,32.4,215,16.58,6.63,26.0,0.5,1.25
-Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,30,14.8,37.1,231,15.59,6.23,29.2,0.51,1.27
-Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,35,16.7,41.7,248,14.87,5.95,29.2,0.57,1.43
-Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,40,16.7,41.7,264,15.83,6.33,32.5,0.51,1.28
-Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,45,18.5,46.3,281,15.17,6.07,35.8,0.52,1.3
-Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,50,18.5,46.3,298,16.09,6.43,35.8,0.52,1.3
-Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,55,20.4,50.9,314,15.41,6.16,39.0,0.52,1.31
-Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,60,22.2,55.6,331,14.89,5.96,42.2,0.53,1.32
-Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,65,22.2,55.6,347,15.61,6.24,42.2,0.53,1.32
-Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,70,24.1,60.2,364,15.11,6.05,45.5,0.53,1.32
-Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,75,24.1,60.2,380,15.78,6.31,48.8,0.49,1.24
-Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,80,25.9,64.8,397,15.31,6.12,48.8,0.53,1.33
-Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,85,27.8,69.5,413,14.86,5.95,52.0,0.53,1.34
-Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,90,27.8,69.5,430,15.47,6.19,55.2,0.5,1.26
-Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,95,29.6,74.1,447,15.08,6.03,55.2,0.54,1.34
-Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,99,29.6,74.1,460,15.52,6.21,58.5,0.51,1.27
-Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,1,9.3,23.2,135,14.57,5.83,16.2,0.57,1.43
-Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,5,9.3,23.2,148,15.98,6.39,16.2,0.57,1.43
-Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,10,11.1,27.8,165,14.84,5.94,19.5,0.57,1.43
-Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,15,11.1,27.8,182,16.37,6.55,22.8,0.49,1.22
-Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,20,13.0,32.4,198,15.27,6.11,22.8,0.57,1.43
-Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,25,14.8,37.1,215,14.51,5.8,26.0,0.57,1.43
-Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,30,16.7,41.7,231,13.86,5.54,29.2,0.57,1.43
-Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,35,16.7,41.7,248,14.87,5.95,29.2,0.57,1.43
-Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,40,18.5,46.3,264,14.25,5.7,32.5,0.57,1.43
-Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,45,20.4,50.9,281,13.79,5.52,35.8,0.57,1.43
-Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,50,20.4,50.9,298,14.62,5.85,35.8,0.57,1.43
-Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,55,22.2,55.6,314,14.13,5.65,39.0,0.57,1.43
-Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,60,24.1,60.2,331,13.74,5.5,42.2,0.57,1.43
-Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,65,24.1,60.2,347,14.41,5.76,42.2,0.57,1.43
-Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,70,25.9,64.8,364,14.04,5.61,45.5,0.57,1.43
-Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,75,27.8,69.5,380,13.68,5.47,48.8,0.57,1.43
-Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,80,27.8,69.5,397,14.29,5.71,48.8,0.57,1.43
-Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,85,29.6,74.1,413,13.93,5.57,52.0,0.57,1.43
-Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,90,31.5,78.7,430,13.65,5.46,55.2,0.57,1.42
-Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,95,31.5,78.7,447,14.19,5.68,55.2,0.57,1.42
-Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,99,33.3,83.4,460,13.8,5.52,58.5,0.57,1.43
-Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,1,7.4,18.5,135,18.22,7.29,16.2,0.46,1.14
-Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,5,7.4,18.5,148,19.97,7.99,16.2,0.46,1.14
-Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,10,9.3,23.2,165,17.81,7.13,19.5,0.48,1.19
-Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,15,11.1,27.8,182,16.37,6.55,22.8,0.49,1.22
-Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,20,11.1,27.8,198,17.81,7.13,22.8,0.49,1.22
-Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,25,13.0,32.4,215,16.58,6.63,26.0,0.5,1.25
-Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,30,13.0,32.4,231,17.81,7.13,29.2,0.44,1.11
-Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,35,14.8,37.1,248,16.73,6.69,29.2,0.51,1.27
-Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,40,16.7,41.7,264,15.83,6.33,32.5,0.51,1.28
-Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,45,16.7,41.7,281,16.85,6.74,35.8,0.47,1.17
-Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,50,18.5,46.3,298,16.09,6.43,35.8,0.52,1.3
-Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,55,18.5,46.3,314,16.95,6.78,39.0,0.48,1.19
-Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,60,20.4,50.9,331,16.24,6.5,42.2,0.48,1.21
-Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,65,22.2,55.6,347,15.61,6.24,42.2,0.53,1.32
-Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,70,22.2,55.6,364,16.37,6.55,45.5,0.49,1.22
-Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,75,24.1,60.2,380,15.78,6.31,48.8,0.49,1.24
-Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,80,24.1,60.2,397,16.48,6.59,48.8,0.49,1.24
-Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,85,25.9,64.8,413,15.92,6.37,52.0,0.5,1.25
-Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,90,27.8,69.5,430,15.47,6.19,55.2,0.5,1.26
-Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,95,27.8,69.5,447,16.09,6.43,55.2,0.5,1.26
-Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,99,29.6,74.1,460,15.52,6.21,58.5,0.51,1.27
-Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,1,7.4,18.5,135,18.22,7.29,16.2,0.46,1.14
-Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,5,9.3,23.2,148,15.98,6.39,16.2,0.57,1.43
-Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,10,9.3,23.2,165,17.81,7.13,19.5,0.48,1.19
-Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,15,11.1,27.8,182,16.37,6.55,22.8,0.49,1.22
-Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,20,11.1,27.8,198,17.81,7.13,22.8,0.49,1.22
-Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,25,13.0,32.4,215,16.58,6.63,26.0,0.5,1.25
-Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,30,14.8,37.1,231,15.59,6.23,29.2,0.51,1.27
-Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,35,14.8,37.1,248,16.73,6.69,29.2,0.51,1.27
-Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,40,16.7,41.7,264,15.83,6.33,32.5,0.51,1.28
-Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,45,18.5,46.3,281,15.17,6.07,35.8,0.52,1.3
-Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,50,18.5,46.3,298,16.09,6.43,35.8,0.52,1.3
-Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,55,20.4,50.9,314,15.41,6.16,39.0,0.52,1.31
-Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,60,20.4,50.9,331,16.24,6.5,42.2,0.48,1.21
-Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,65,22.2,55.6,347,15.61,6.24,42.2,0.53,1.32
-Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,70,24.1,60.2,364,15.11,6.05,45.5,0.53,1.32
-Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,75,24.1,60.2,380,15.78,6.31,48.8,0.49,1.24
-Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,80,25.9,64.8,397,15.31,6.12,48.8,0.53,1.33
-Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,85,27.8,69.5,413,14.86,5.95,52.0,0.53,1.34
-Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,90,27.8,69.5,430,15.47,6.19,55.2,0.5,1.26
-Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,95,29.6,74.1,447,15.08,6.03,55.2,0.54,1.34
-Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,M1: power 7.5,99,29.6,74.1,460,15.52,6.21,58.5,0.51,1.27
-Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4: PA x 1..18,1,11.7,24.7,135,11.54,5.47,16.2,0.72,1.52
-Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4: PA x 1..18,5,14.6,30.9,148,10.12,4.79,16.2,0.9,1.9
-Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4: PA x 1..18,10,14.6,30.9,165,11.28,5.34,19.5,0.75,1.58
-Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4: PA x 1..18,15,17.6,37.1,182,10.37,4.91,22.8,0.77,1.63
-Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4: PA x 1..18,20,20.5,43.2,198,9.67,4.58,22.8,0.9,1.9
-Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4: PA x 1..18,25,20.5,43.2,215,10.5,4.97,26.0,0.79,1.66
-Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4: PA x 1..18,30,23.4,49.4,231,9.87,4.68,29.2,0.8,1.69
-Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4: PA x 1..18,35,26.3,55.6,248,9.42,4.46,29.2,0.9,1.9
-Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4: PA x 1..18,40,26.3,55.6,264,10.03,4.75,32.5,0.81,1.71
-Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4: PA x 1..18,45,29.2,61.8,281,9.61,4.55,35.8,0.82,1.73
-Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4: PA x 1..18,50,29.2,61.8,298,10.19,4.83,35.8,0.82,1.73
-Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4: PA x 1..18,55,32.2,67.9,314,9.76,4.62,39.0,0.83,1.74
-Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4: PA x 1..18,60,35.1,74.1,331,9.43,4.47,42.2,0.83,1.75
-Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4: PA x 1..18,65,35.1,74.1,347,9.89,4.68,42.2,0.83,1.75
-Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4: PA x 1..18,70,38.0,80.3,364,9.57,4.53,45.5,0.84,1.76
-Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4: PA x 1..18,75,38.0,80.3,380,9.99,4.73,48.8,0.78,1.65
-Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4: PA x 1..18,80,41.0,86.5,397,9.69,4.59,48.8,0.84,1.77
-Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4: PA x 1..18,85,43.9,92.6,413,9.41,4.46,52.0,0.84,1.78
-Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4: PA x 1..18,90,43.9,92.6,430,9.8,4.64,55.2,0.79,1.68
-Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4: PA x 1..18,95,46.8,98.8,447,9.55,4.52,55.2,0.85,1.79
-Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4: PA x 1..18,99,46.8,98.8,460,9.83,4.66,58.5,0.8,1.69
-Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 6,1,5.2,15.6,135,25.96,8.65,16.2,0.32,0.96
-Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 6,5,6.5,19.5,148,22.77,7.59,16.2,0.4,1.2
-Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 6,10,7.8,23.4,165,21.15,7.05,19.5,0.4,1.2
-Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 6,15,9.1,27.3,182,20.0,6.67,22.8,0.4,1.2
-Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 6,20,10.4,31.2,198,19.04,6.35,22.8,0.46,1.37
-Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 6,25,11.7,35.1,215,18.38,6.13,26.0,0.45,1.35
-Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 6,30,13.0,39.0,231,17.77,5.92,29.2,0.44,1.33
-Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 6,35,14.3,42.9,248,17.34,5.78,29.2,0.49,1.47
-Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 6,40,15.6,46.8,264,16.92,5.64,32.5,0.48,1.44
-Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 6,45,16.9,50.7,281,16.63,5.54,35.8,0.47,1.42
-Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 6,50,18.2,54.6,298,16.37,5.46,35.8,0.51,1.53
-Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 6,55,19.5,58.5,314,16.1,5.37,39.0,0.5,1.5
-Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 6,60,20.8,62.4,331,15.91,5.3,42.2,0.49,1.48
-Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 6,65,22.1,66.3,347,15.7,5.23,42.2,0.52,1.57
-Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 6,70,23.4,70.2,364,15.56,5.19,45.5,0.51,1.54
-Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 6,75,24.7,74.1,380,15.38,5.13,48.8,0.51,1.52
-Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 6,80,24.7,74.1,397,16.07,5.36,48.8,0.51,1.52
-Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 6,85,26.0,78.0,413,15.88,5.29,52.0,0.5,1.5
-Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 6,90,27.3,81.9,430,15.75,5.25,55.2,0.49,1.48
-Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 6,95,28.6,85.8,447,15.63,5.21,55.2,0.52,1.55
-Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 6,99,29.9,89.7,460,15.38,5.13,58.5,0.51,1.53
-Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 8,1,35.8,26.0,135,3.78,5.19,16.2,2.2,1.6
-Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 8,5,42.9,31.2,148,3.45,4.74,16.2,2.64,1.92
-Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 8,10,50.1,36.4,165,3.3,4.53,19.5,2.57,1.87
-Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 8,15,57.2,41.6,182,3.18,4.38,22.8,2.51,1.83
-Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 8,20,64.4,46.8,198,3.08,4.23,22.8,2.83,2.06
-Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 8,25,71.5,52.0,215,3.01,4.13,26.0,2.75,2.0
-Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 8,30,78.7,57.2,231,2.94,4.04,29.2,2.69,1.96
-Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 8,35,85.8,62.4,248,2.89,3.97,29.2,2.93,2.13
-Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 8,40,93.0,67.6,264,2.84,3.91,32.5,2.86,2.08
-Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 8,45,100.1,72.8,281,2.81,3.86,35.8,2.8,2.04
-Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 8,50,107.2,78.0,298,2.78,3.82,35.8,3.0,2.18
-Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 8,55,114.4,83.2,314,2.74,3.77,39.0,2.93,2.13
-Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 8,60,121.5,88.4,331,2.72,3.74,42.2,2.88,2.09
-Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 8,65,128.7,93.6,347,2.7,3.71,42.2,3.05,2.22
-Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 8,70,143.0,104.0,364,2.55,3.5,45.5,3.14,2.29
-Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 8,75,150.2,109.2,380,2.53,3.48,48.8,3.08,2.24
-Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 8,80,157.3,114.4,397,2.52,3.47,48.8,3.23,2.35
-Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 8,85,164.5,119.6,413,2.51,3.45,52.0,3.16,2.3
-Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 8,90,171.6,124.8,430,2.51,3.45,55.2,3.11,2.26
-Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 8,95,178.8,130.0,447,2.5,3.44,55.2,3.24,2.35
-Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 8,99,178.8,130.0,460,2.57,3.54,58.5,3.06,2.22
-Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,same,1,26.0,26.0,135,5.19,5.19,16.2,1.6,1.6
-Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,same,5,31.2,31.2,148,4.74,4.74,16.2,1.92,1.92
-Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,same,10,36.4,36.4,165,4.53,4.53,19.5,1.87,1.87
-Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,same,15,41.6,41.6,182,4.38,4.38,22.8,1.83,1.83
-Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,same,20,46.8,46.8,198,4.23,4.23,22.8,2.06,2.06
-Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,same,25,52.0,52.0,215,4.13,4.13,26.0,2.0,2.0
-Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,same,30,57.2,57.2,231,4.04,4.04,29.2,1.96,1.96
-Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,same,35,62.4,62.4,248,3.97,3.97,29.2,2.13,2.13
-Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,same,40,67.6,67.6,264,3.91,3.91,32.5,2.08,2.08
-Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,same,45,72.8,72.8,281,3.86,3.86,35.8,2.04,2.04
-Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,same,50,78.0,78.0,298,3.82,3.82,35.8,2.18,2.18
-Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,same,55,83.2,83.2,314,3.77,3.77,39.0,2.13,2.13
-Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,same,60,88.4,88.4,331,3.74,3.74,42.2,2.09,2.09
-Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,same,65,93.6,93.6,347,3.71,3.71,42.2,2.22,2.22
-Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,same,70,98.8,98.8,364,3.68,3.68,45.5,2.17,2.17
-Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,same,75,104.0,104.0,380,3.65,3.65,48.8,2.13,2.13
-Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,same,80,109.2,109.2,397,3.64,3.64,48.8,2.24,2.24
-Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,same,85,114.4,114.4,413,3.61,3.61,52.0,2.2,2.2
-Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,same,90,119.6,119.6,430,3.6,3.6,55.2,2.16,2.16
-Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,same,95,124.8,124.8,447,3.58,3.58,55.2,2.26,2.26
-Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,same,99,130.0,130.0,460,3.54,3.54,58.5,2.22,2.22
+Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",1,9.1,19.5,135,14.84,6.92,16.2,0.56,1.2
+Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",5,9.1,23.4,148,16.26,6.32,16.2,0.56,1.44
+Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",10,10.4,26.0,165,15.87,6.35,19.5,0.53,1.33
+Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",15,10.4,29.9,182,17.5,6.09,22.8,0.46,1.31
+Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",20,11.7,33.8,198,16.92,5.86,22.8,0.51,1.49
+Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",25,14.3,36.4,215,15.03,5.91,26.0,0.55,1.4
+Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",30,14.3,36.4,231,16.15,6.35,29.2,0.49,1.24
+Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",35,15.6,40.3,248,15.9,6.15,29.2,0.53,1.38
+Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",40,18.2,42.9,264,14.51,6.15,32.5,0.56,1.32
+Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",45,18.2,46.8,281,15.44,6.0,35.8,0.51,1.31
+Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",50,19.5,50.7,298,15.28,5.88,35.8,0.55,1.42
+Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",55,22.1,53.3,314,14.21,5.89,39.0,0.57,1.37
+Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",60,22.1,57.2,331,14.98,5.79,42.2,0.52,1.35
+Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",65,23.4,61.1,347,14.83,5.68,42.2,0.55,1.45
+Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",70,24.7,63.7,364,14.74,5.71,45.5,0.54,1.4
+Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",75,24.7,63.7,380,15.38,5.97,48.8,0.51,1.31
+Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",80,27.3,67.6,397,14.54,5.87,48.8,0.56,1.39
+Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",85,28.6,70.2,413,14.44,5.88,52.0,0.55,1.35
+Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",90,28.6,74.1,430,15.03,5.8,55.2,0.52,1.34
+Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",95,31.2,78.0,447,14.33,5.73,55.2,0.56,1.41
+Attack (monster),Goblin,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",99,32.5,80.6,460,14.15,5.71,58.5,0.56,1.38
+Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",1,6.5,19.5,135,20.77,6.92,16.2,0.4,1.2
+Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",5,9.1,23.4,148,16.26,6.32,16.2,0.56,1.44
+Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",10,9.1,26.0,165,18.13,6.35,19.5,0.47,1.33
+Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",15,10.4,26.0,182,17.5,7.0,22.8,0.46,1.14
+Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",20,11.7,29.9,198,16.92,6.62,22.8,0.51,1.31
+Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",25,11.7,33.8,215,18.38,6.36,26.0,0.45,1.3
+Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",30,14.3,36.4,231,16.15,6.35,29.2,0.49,1.24
+Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",35,15.6,40.3,248,15.9,6.15,29.2,0.53,1.38
+Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",40,15.6,40.3,264,16.92,6.55,32.5,0.48,1.24
+Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",45,18.2,42.9,281,15.44,6.55,35.8,0.51,1.2
+Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",50,18.2,46.8,298,16.37,6.37,35.8,0.51,1.31
+Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",55,19.5,50.7,314,16.1,6.19,39.0,0.5,1.3
+Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",60,22.1,53.3,331,14.98,6.21,42.2,0.52,1.26
+Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",65,22.1,57.2,347,15.7,6.07,42.2,0.52,1.35
+Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",70,23.4,57.2,364,15.56,6.36,45.5,0.51,1.26
+Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",75,23.4,61.1,380,16.24,6.22,48.8,0.48,1.25
+Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",80,24.7,63.7,397,16.07,6.23,48.8,0.51,1.31
+Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",85,27.3,67.6,413,15.13,6.11,52.0,0.53,1.3
+Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",90,27.3,70.2,430,15.75,6.13,55.2,0.49,1.27
+Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",95,28.6,70.2,447,15.63,6.37,55.2,0.52,1.27
+Attack (monster),Red Panther,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",99,28.6,74.1,460,16.08,6.21,58.5,0.49,1.27
+Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",1,9.1,19.5,135,14.84,6.92,16.2,0.56,1.2
+Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",5,9.1,23.4,148,16.26,6.32,16.2,0.56,1.44
+Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",10,10.4,26.0,165,15.87,6.35,19.5,0.53,1.33
+Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",15,10.4,29.9,182,17.5,6.09,22.8,0.46,1.31
+Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",20,11.7,33.8,198,16.92,5.86,22.8,0.51,1.49
+Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",25,14.3,36.4,215,15.03,5.91,26.0,0.55,1.4
+Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",30,15.6,40.3,231,14.81,5.73,29.2,0.53,1.38
+Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",35,15.6,40.3,248,15.9,6.15,29.2,0.53,1.38
+Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",40,18.2,42.9,264,14.51,6.15,32.5,0.56,1.32
+Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",45,19.5,46.8,281,14.41,6.0,35.8,0.55,1.31
+Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",50,19.5,50.7,298,15.28,5.88,35.8,0.55,1.42
+Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",55,22.1,53.3,314,14.21,5.89,39.0,0.57,1.37
+Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",60,23.4,57.2,331,14.15,5.79,42.2,0.55,1.35
+Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",65,23.4,61.1,347,14.83,5.68,42.2,0.55,1.45
+Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",70,24.7,63.7,364,14.74,5.71,45.5,0.54,1.4
+Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",75,27.3,67.6,380,13.92,5.62,48.8,0.56,1.39
+Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",80,27.3,70.2,397,14.54,5.66,48.8,0.56,1.44
+Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",85,28.6,74.1,413,14.44,5.57,52.0,0.55,1.43
+Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",90,31.2,78.0,430,13.78,5.51,55.2,0.56,1.41
+Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",95,31.2,78.0,447,14.33,5.73,55.2,0.56,1.41
+Attack (monster),Skeleton,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",99,32.5,80.6,460,14.15,5.71,58.5,0.56,1.38
+Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",1,6.5,16.9,135,20.77,7.99,16.2,0.4,1.04
+Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",5,6.5,19.5,148,22.77,7.59,16.2,0.4,1.2
+Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",10,9.1,23.4,165,18.13,7.05,19.5,0.47,1.2
+Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",15,10.4,26.0,182,17.5,7.0,22.8,0.46,1.14
+Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",20,10.4,26.0,198,19.04,7.62,22.8,0.46,1.14
+Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",25,11.7,29.9,215,18.38,7.19,26.0,0.45,1.15
+Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",30,11.7,33.8,231,19.74,6.83,29.2,0.4,1.16
+Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",35,14.3,36.4,248,17.34,6.81,29.2,0.49,1.24
+Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",40,15.6,40.3,264,16.92,6.55,32.5,0.48,1.24
+Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",45,15.6,40.3,281,18.01,6.97,35.8,0.44,1.13
+Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",50,18.2,42.9,298,16.37,6.95,35.8,0.51,1.2
+Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",55,18.2,46.8,314,17.25,6.71,39.0,0.47,1.2
+Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",60,19.5,50.7,331,16.97,6.53,42.2,0.46,1.2
+Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",65,22.1,53.3,347,15.7,6.51,42.2,0.52,1.26
+Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",70,22.1,53.3,364,16.47,6.83,45.5,0.49,1.17
+Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",75,23.4,57.2,380,16.24,6.64,48.8,0.48,1.17
+Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",80,23.4,61.1,397,16.97,6.5,48.8,0.48,1.25
+Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",85,24.7,63.7,413,16.72,6.48,52.0,0.47,1.23
+Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",90,27.3,67.6,430,15.75,6.36,55.2,0.49,1.22
+Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",95,27.3,67.6,447,16.37,6.61,55.2,0.49,1.22
+Attack (monster),Behemoth,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",99,28.6,70.2,460,16.08,6.55,58.5,0.49,1.2
+Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",1,6.5,16.9,135,20.77,7.99,16.2,0.4,1.04
+Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",5,9.1,19.5,148,16.26,7.59,16.2,0.56,1.2
+Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",10,9.1,23.4,165,18.13,7.05,19.5,0.47,1.2
+Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",15,10.4,26.0,182,17.5,7.0,22.8,0.46,1.14
+Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",20,10.4,29.9,198,19.04,6.62,22.8,0.46,1.31
+Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",25,11.7,29.9,215,18.38,7.19,26.0,0.45,1.15
+Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",30,14.3,33.8,231,16.15,6.83,29.2,0.49,1.16
+Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",35,14.3,36.4,248,17.34,6.81,29.2,0.49,1.24
+Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",40,15.6,40.3,264,16.92,6.55,32.5,0.48,1.24
+Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",45,18.2,42.9,281,15.44,6.55,35.8,0.51,1.2
+Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",50,18.2,46.8,298,16.37,6.37,35.8,0.51,1.31
+Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",55,19.5,46.8,314,16.1,6.71,39.0,0.5,1.2
+Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",60,19.5,50.7,331,16.97,6.53,42.2,0.46,1.2
+Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",65,22.1,53.3,347,15.7,6.51,42.2,0.52,1.26
+Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",70,23.4,57.2,364,15.56,6.36,45.5,0.51,1.26
+Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",75,23.4,61.1,380,16.24,6.22,48.8,0.48,1.25
+Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",80,24.7,63.7,397,16.07,6.23,48.8,0.51,1.31
+Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",85,27.3,63.7,413,15.13,6.48,52.0,0.53,1.23
+Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",90,27.3,67.6,430,15.75,6.36,55.2,0.49,1.22
+Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",95,28.6,70.2,447,15.63,6.37,55.2,0.52,1.27
+Attack (monster),Red Dragon,monster,damage,PA x (Brave+130)/200 x 3 x 0.65,"M1: PA ~110% of a human, power 5.5",99,28.6,74.1,460,16.08,6.21,58.5,0.49,1.27
+Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4b: 1.3 x the attack,1,11.7,24.7,135,11.54,5.47,16.2,0.72,1.52
+Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4b: 1.3 x the attack,5,14.6,29.9,148,10.12,4.95,16.2,0.9,1.84
+Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4b: 1.3 x the attack,10,14.6,33.8,165,11.28,4.88,19.5,0.75,1.73
+Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4b: 1.3 x the attack,15,17.6,33.8,182,10.37,5.38,22.8,0.77,1.49
+Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4b: 1.3 x the attack,20,20.5,37.7,198,9.67,5.25,22.8,0.9,1.66
+Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4b: 1.3 x the attack,25,20.5,42.9,215,10.5,5.01,26.0,0.79,1.65
+Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4b: 1.3 x the attack,30,23.4,46.8,231,9.87,4.94,29.2,0.8,1.6
+Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4b: 1.3 x the attack,35,26.3,52.0,248,9.42,4.77,29.2,0.9,1.78
+Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4b: 1.3 x the attack,40,26.3,52.0,264,10.03,5.08,32.5,0.81,1.6
+Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4b: 1.3 x the attack,45,29.2,54.6,281,9.61,5.15,35.8,0.82,1.53
+Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4b: 1.3 x the attack,50,29.2,59.8,298,10.19,4.98,35.8,0.82,1.67
+Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4b: 1.3 x the attack,55,32.2,65.0,314,9.76,4.83,39.0,0.83,1.67
+Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4b: 1.3 x the attack,60,35.1,68.9,331,9.43,4.8,42.2,0.83,1.63
+Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4b: 1.3 x the attack,65,35.1,74.1,347,9.89,4.68,42.2,0.83,1.75
+Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4b: 1.3 x the attack,70,38.0,74.1,364,9.57,4.91,45.5,0.84,1.63
+Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4b: 1.3 x the attack,75,38.0,79.3,380,9.99,4.79,48.8,0.78,1.63
+Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4b: 1.3 x the attack,80,41.0,81.9,397,9.69,4.85,48.8,0.84,1.68
+Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4b: 1.3 x the attack,85,43.9,87.1,413,9.41,4.74,52.0,0.84,1.68
+Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4b: 1.3 x the attack,90,43.9,91.0,430,9.8,4.73,55.2,0.79,1.65
+Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4b: 1.3 x the attack,95,46.8,91.0,447,9.55,4.91,55.2,0.85,1.65
+Cat Scratch (average),Red Panther,monster,damage,PA x 1..8 x 0.65,M4b: 1.3 x the attack,99,46.8,96.2,460,9.83,4.78,58.5,0.8,1.64
+Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 5.5,1,5.2,17.9,135,25.96,7.55,16.2,0.32,1.1
+Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 5.5,5,6.5,21.4,148,22.77,6.9,16.2,0.4,1.32
+Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 5.5,10,7.8,25.0,165,21.15,6.59,19.5,0.4,1.28
+Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 5.5,15,9.1,28.6,182,20.0,6.36,22.8,0.4,1.26
+Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 5.5,20,10.4,32.2,198,19.04,6.15,22.8,0.46,1.41
+Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 5.5,25,11.7,35.8,215,18.38,6.01,26.0,0.45,1.38
+Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 5.5,30,13.0,39.3,231,17.77,5.87,29.2,0.44,1.34
+Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 5.5,35,14.3,42.9,248,17.34,5.78,29.2,0.49,1.47
+Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 5.5,40,15.6,46.5,264,16.92,5.68,32.5,0.48,1.43
+Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 5.5,45,16.9,50.1,281,16.63,5.61,35.8,0.47,1.4
+Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 5.5,50,18.2,53.6,298,16.37,5.56,35.8,0.51,1.5
+Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 5.5,55,19.5,57.2,314,16.1,5.49,39.0,0.5,1.47
+Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 5.5,60,20.8,60.8,331,15.91,5.45,42.2,0.49,1.44
+Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 5.5,65,22.1,64.4,347,15.7,5.39,42.2,0.52,1.52
+Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 5.5,70,23.4,67.9,364,15.56,5.36,45.5,0.51,1.49
+Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 5.5,75,24.7,71.5,380,15.38,5.31,48.8,0.51,1.47
+Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 5.5,80,24.7,75.1,397,16.07,5.29,48.8,0.51,1.54
+Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 5.5,85,26.0,78.7,413,15.88,5.25,52.0,0.5,1.51
+Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 5.5,90,27.3,82.2,430,15.75,5.23,55.2,0.49,1.49
+Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 5.5,95,28.6,85.8,447,15.63,5.21,55.2,0.52,1.55
+Water Anima,Skeleton,monster,damage,MA x 2 x 0.65,M4: MA x 5.5,99,29.9,89.4,460,15.38,5.15,58.5,0.51,1.53
+Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 5.5 x 1.5,1,35.8,32.2,135,3.78,4.2,16.2,2.2,1.98
+Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 5.5 x 1.5,5,42.9,37.5,148,3.45,3.94,16.2,2.64,2.31
+Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 5.5 x 1.5,10,50.1,42.9,165,3.3,3.85,19.5,2.57,2.2
+Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 5.5 x 1.5,15,57.2,48.3,182,3.18,3.77,22.8,2.51,2.12
+Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 5.5 x 1.5,20,64.4,53.6,198,3.08,3.69,22.8,2.83,2.36
+Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 5.5 x 1.5,25,71.5,59.0,215,3.01,3.64,26.0,2.75,2.27
+Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 5.5 x 1.5,30,78.7,64.4,231,2.94,3.59,29.2,2.69,2.2
+Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 5.5 x 1.5,35,85.8,75.1,248,2.89,3.3,29.2,2.93,2.57
+Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 5.5 x 1.5,40,93.0,80.4,264,2.84,3.28,32.5,2.86,2.48
+Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 5.5 x 1.5,45,100.1,85.8,281,2.81,3.28,35.8,2.8,2.4
+Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 5.5 x 1.5,50,107.2,91.2,298,2.78,3.27,35.8,3.0,2.55
+Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 5.5 x 1.5,55,114.4,96.5,314,2.74,3.25,39.0,2.93,2.48
+Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 5.5 x 1.5,60,121.5,101.9,331,2.72,3.25,42.2,2.88,2.41
+Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 5.5 x 1.5,65,128.7,107.2,347,2.7,3.24,42.2,3.05,2.54
+Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 5.5 x 1.5,70,143.0,112.6,364,2.55,3.23,45.5,3.14,2.48
+Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 5.5 x 1.5,75,150.2,123.3,380,2.53,3.08,48.8,3.08,2.53
+Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 5.5 x 1.5,80,157.3,128.7,397,2.52,3.08,48.8,3.23,2.64
+Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 5.5 x 1.5,85,164.5,134.1,413,2.51,3.08,52.0,3.16,2.58
+Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 5.5 x 1.5,90,171.6,139.4,430,2.51,3.08,55.2,3.11,2.52
+Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 5.5 x 1.5,95,178.8,144.8,447,2.5,3.09,55.2,3.24,2.62
+Gigaflare,Behemoth,monster,damage,MA x 11 x 0.65,M4: MA x 5.5 x 1.5,99,178.8,150.2,460,2.57,3.06,58.5,3.06,2.57
+Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,M4: MA x 5.5 x 1.5,1,26.0,26.8,135,5.19,5.03,16.2,1.6,1.65
+Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,M4: MA x 5.5 x 1.5,5,31.2,32.2,148,4.74,4.6,16.2,1.92,1.98
+Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,M4: MA x 5.5 x 1.5,10,36.4,37.5,165,4.53,4.4,19.5,1.87,1.93
+Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,M4: MA x 5.5 x 1.5,15,41.6,48.3,182,4.38,3.77,22.8,1.83,2.12
+Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,M4: MA x 5.5 x 1.5,20,46.8,53.6,198,4.23,3.69,22.8,2.06,2.36
+Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,M4: MA x 5.5 x 1.5,25,52.0,59.0,215,4.13,3.64,26.0,2.0,2.27
+Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,M4: MA x 5.5 x 1.5,30,57.2,64.4,231,4.04,3.59,29.2,1.96,2.2
+Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,M4: MA x 5.5 x 1.5,35,62.4,69.7,248,3.97,3.56,29.2,2.13,2.38
+Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,M4: MA x 5.5 x 1.5,40,67.6,75.1,264,3.91,3.52,32.5,2.08,2.31
+Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,M4: MA x 5.5 x 1.5,45,72.8,80.4,281,3.86,3.49,35.8,2.04,2.25
+Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,M4: MA x 5.5 x 1.5,50,78.0,85.8,298,3.82,3.47,35.8,2.18,2.4
+Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,M4: MA x 5.5 x 1.5,55,83.2,91.2,314,3.77,3.44,39.0,2.13,2.34
+Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,M4: MA x 5.5 x 1.5,60,88.4,101.9,331,3.74,3.25,42.2,2.09,2.41
+Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,M4: MA x 5.5 x 1.5,65,93.6,107.2,347,3.71,3.24,42.2,2.22,2.54
+Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,M4: MA x 5.5 x 1.5,70,98.8,112.6,364,3.68,3.23,45.5,2.17,2.48
+Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,M4: MA x 5.5 x 1.5,75,104.0,118.0,380,3.65,3.22,48.8,2.13,2.42
+Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,M4: MA x 5.5 x 1.5,80,109.2,123.3,397,3.64,3.22,48.8,2.24,2.53
+Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,M4: MA x 5.5 x 1.5,85,114.4,128.7,413,3.61,3.21,52.0,2.2,2.48
+Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,M4: MA x 5.5 x 1.5,90,119.6,134.1,430,3.6,3.21,55.2,2.16,2.43
+Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,M4: MA x 5.5 x 1.5,95,124.8,139.4,447,3.58,3.21,55.2,2.26,2.52
+Fire Breath,Red Dragon,monster,damage,MA x 8 x 0.65,M4: MA x 5.5 x 1.5,99,130.0,144.8,460,3.54,3.18,58.5,2.22,2.48
 Steel Needle (trap),map trap,trap,damage,max HP / 5,same,1,27.0,27.0,135,5.0,5.0,16.2,1.66,1.66
 Steel Needle (trap),map trap,trap,damage,max HP / 5,same,5,29.6,29.6,148,5.0,5.0,16.2,1.82,1.82
 Steel Needle (trap),map trap,trap,damage,max HP / 5,same,10,33.0,33.0,165,5.0,5.0,19.5,1.69,1.69

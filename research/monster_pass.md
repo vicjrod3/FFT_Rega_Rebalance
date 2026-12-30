@@ -1,4 +1,98 @@
-# N3: monster pass (2026-12-30, model only, nothing tested)
+# N3: monster pass (2026-12-30)
+
+## Built (Regabond 2026-12-30: M1, M2, M4 and M4b; untested)
+- **M1, stats:** monster PA multipliers x1.335 and MA x1.092 of the pre-N3 values. Monster PA and MA now average
+  about 110% of a human's at Lv10/30/50 (a human generic: raw 6, C 40, M 100). Growth and spawn rows are not changed.
+- **M1, natural weapon:** a monster's bare-hand hit uses power 5.5 instead of the fist's 3 (WeaponHooks.FistXa,
+  unit +6 bit 0x20). Human fists and the Monk keep 3.
+- **M2, HP:** HP multipliers set so small monsters take about 6 player hits and big ones (Dryad .. Tiamat) about 8.5,
+  averaged over Lv10/30/50.
+- **M4b, physical specials:** these are a share of the monster's own attack (MonkArts.Percent49, through the game's
+  boost step, so Attack Boost, zodiac, Protect, criticals and evasion still apply):
+  - 1.3 attacks: Choco Pellets, Spin Punch, the Grenade's Bomblet, Feral Spin, Heave, Cat Scratch;
+  - 1.5 attacks: Tail Sweep.
+  - Cat Scratch and Tail Sweep moved from formula 55 (PA x 1..Y) to formula 49, so they no longer vary. Their
+    descriptions lost "varies greatly" and the random-damage flag.
+  - The Scaling line of all seven reads "PA and Brave".
+- **M4, magic specials:** the monster-only MA skills use the natural power too: MA x 5.5 x 1.0, or x 1.5 for the
+  signature ones. Y is set to 6 / 8 and DamageCore.MonsterSkill rescales the game's result to the exact 5.5 x
+  multiple, after element, zodiac and Shell and before the core's x0.65.
+  - 1.0: Bomblet (Bomb), Flame Attack, Spark, the four Animas, Featherbomb, Leaf Rain, Earthsplitter.
+  - 1.5: Choco Meteor, Breathe Fire, Gigaflare, Ice / Fire / Thunder Breath, Tri-Flame, Tri-Thunder.
+- **Not changed:**
+  - Skills a player job also uses (Fira, Titan, Bahamut, Nether Ashura, Throw Stone, Pummel, Geomancy's Torrent /
+    Wind Blast / Tanglevine, Bizen Osafune) work the same when a monster casts them.
+  - The basic formula-1 skills (Choco Beak, Tackle, Claw, Tentacles, Chop, Talon Dive, Charge ...) are the monster's
+    attack, so they follow M1 by themselves.
+  - Percentage, fixed, drain, status and self-KO skills, elements, statuses, Speed and Move.
+- **Tools:** tools/monster_n3.py (stats and skill data), tools/monster_n3_text.py (descriptions), tools/monster_pass.py
+  (the model below).
+
+### Final model (Lv10 / 30 / 50; one hit = a same-level Squire's HP / 6)
+| Monster | HP Lv10/30/50 | player hits to kill | Attack | attacks to KO a Squire | strongest skill (hits, Lv30) |
+|---|---|---|---|---|---|
+| Chocobo | 148/236/323 | 5.4/6.1/6.5 | 23/36/47 | 7.1/6.3/6.4 | Choco Beak 0.95 hits |
+| Black Chocobo | 145/236/327 | 5.3/6.1/6.6 | 30/43/53 | 5.5/5.4/5.6 | Choco Meteor 1.81 hits |
+| Red Chocobo | 148/236/323 | 5.4/6.1/6.5 | 26/36/51 | 6.3/6.3/5.9 | Choco Meteor 1.67 hits |
+| Goblin | 154/235/316 | 5.6/6.1/6.4 | 26/36/51 | 6.3/6.3/5.9 | Tackle 0.95 hits |
+| Black Goblin | 148/236/323 | 5.4/6.1/6.5 | 26/40/53 | 6.3/5.7/5.6 | Spin Punch 1.35 hits |
+| Gobbledygook | 152/234/317 | 5.5/6.1/6.4 | 26/40/51 | 6.3/5.7/5.9 | - |
+| Bomb | 145/236/327 | 5.3/6.1/6.6 | 26/40/53 | 6.3/5.7/5.6 | Bite 1.05 hits |
+| Grenade | 145/236/327 | 5.3/6.1/6.6 | 26/40/51 | 6.3/5.7/5.9 | Bomblet 1.35 hits |
+| Exploder | 154/234/313 | 5.6/6.1/6.3 | 26/36/47 | 6.3/6.3/6.4 | Bomblet 1.22 hits |
+| Red Panther | 145/236/327 | 5.3/6.1/6.6 | 26/36/47 | 6.3/6.3/6.4 | Cat Scratch 1.22 hits |
+| Coeurl | 154/235/316 | 5.6/6.1/6.4 | 26/40/51 | 6.3/5.7/5.9 | Cat Scratch 1.35 hits |
+| Vampire Cat | 154/234/313 | 5.6/6.1/6.3 | 26/36/51 | 6.3/6.3/5.9 | Cat Scratch 1.22 hits |
+| Piscodaemon | 150/234/318 | 5.5/6.1/6.4 | 26/36/47 | 6.3/6.3/6.4 | Tentacles 0.95 hits |
+| Squidraken | 154/235/316 | 5.6/6.1/6.4 | 26/36/51 | 6.3/6.3/5.9 | Tentacles 0.95 hits |
+| Mindflayer | 150/234/318 | 5.5/6.1/6.4 | 26/40/51 | 6.3/5.7/5.9 | Tentacles 1.05 hits |
+| Skeleton | 154/235/316 | 5.6/6.1/6.4 | 26/40/51 | 6.3/5.7/5.9 | Chop 1.05 hits |
+| Bonesnatch | 145/236/327 | 5.3/6.1/6.6 | 26/40/51 | 6.3/5.7/5.9 | Water Anima 1.21 hits |
+| Skeletal Fiend | 150/236/322 | 5.5/6.1/6.5 | 23/36/47 | 7.1/6.3/6.4 | Chop 0.95 hits |
+| Ghoul | 145/236/327 | 5.3/6.1/6.6 | 26/40/51 | 6.3/5.7/5.9 | Ectoplasm 1.05 hits |
+| Ghast | 145/236/327 | 5.3/6.1/6.6 | 26/40/53 | 6.3/5.7/5.6 | Ectoplasm 1.05 hits |
+| Revenant | 150/234/318 | 5.5/6.1/6.4 | 23/36/47 | 7.1/6.3/6.4 | Ectoplasm 0.95 hits |
+| Floating Eye | 145/236/327 | 5.3/6.1/6.6 | 26/36/51 | 6.3/6.3/5.9 | Wing Buffet 0.95 hits |
+| Ahriman | 143/236/329 | 5.2/6.1/6.6 | 30/43/57 | 5.5/5.4/5.2 | Wing Buffet 1.11 hits |
+| Plague Horror | 145/236/327 | 5.3/6.1/6.6 | 26/36/47 | 6.3/6.3/6.4 | Wing Buffet 0.95 hits |
+| Jura Aevis | 145/236/327 | 5.3/6.1/6.6 | 26/36/51 | 6.3/6.3/5.9 | Torrent 1.1 hits |
+| Steelhawk | 145/236/327 | 5.3/6.1/6.6 | 26/36/51 | 6.3/6.3/5.9 | Talon Dive 0.95 hits |
+| Cockatrice | 150/236/322 | 5.5/6.1/6.5 | 26/36/51 | 6.3/6.3/5.9 | Talon Dive 0.95 hits |
+| Pig | 142/237/332 | 5.2/6.2/6.7 | 20/26/36 | 8.5/8.9/8.2 | Reckless Charge 0.68 hits |
+| Swine | 148/236/323 | 5.4/6.1/6.5 | 23/34/43 | 7.1/6.8/6.9 | Reckless Charge 0.88 hits |
+| Wild Boar | 148/236/323 | 5.4/6.1/6.5 | 34/47/61 | 4.9/4.9/4.9 | Reckless Charge 1.22 hits |
+| Dryad | 226/328/431 | 8.2/8.5/8.7 | 30/43/57 | 5.5/5.4/5.2 | Tanglevine 1.37 hits |
+| Treant | 222/331/439 | 8.1/8.6/8.8 | 26/36/47 | 6.3/6.3/6.4 | Leaf Rain 1.02 hits |
+| Elder Treant | 231/329/428 | 8.4/8.5/8.6 | 23/36/47 | 7.1/6.3/6.4 | Leaf Rain 1.11 hits |
+| Wisenkin | 225/330/436 | 8.2/8.6/8.8 | 23/34/47 | 7.1/6.8/6.4 | Pickaxe 0.88 hits |
+| Minotaur | 233/329/424 | 8.5/8.5/8.5 | 23/36/47 | 7.1/6.3/6.4 | Breathe Fire 1.67 hits |
+| Sekhret | 233/329/424 | 8.5/8.5/8.5 | 23/36/51 | 7.1/6.3/5.9 | Breathe Fire 1.67 hits |
+| Malboro | 229/329/429 | 8.3/8.5/8.6 | 26/36/51 | 6.3/6.3/5.9 | Pummel 1.42 hits |
+| Ochu | 224/330/437 | 8.1/8.6/8.8 | 23/36/47 | 7.1/6.3/6.4 | Tentacles 0.95 hits |
+| Greater Malboro | 233/329/424 | 8.5/8.5/8.5 | 23/34/43 | 7.1/6.8/6.9 | Tentacles 0.88 hits |
+| Behemoth | 227/329/430 | 8.3/8.5/8.7 | 23/34/43 | 7.1/6.8/6.9 | Gigaflare 1.67 hits |
+| Behemoth King | 231/329/428 | 8.4/8.5/8.6 | 23/34/43 | 7.1/6.8/6.9 | Heave 1.11 hits |
+| Dark Behemoth | 233/329/424 | 8.5/8.5/8.5 | 23/34/43 | 7.1/6.8/6.9 | Heave 1.11 hits |
+| Dragon | 224/330/437 | 8.1/8.6/8.8 | 23/36/47 | 7.1/6.3/6.4 | Tail Sweep 1.42 hits |
+| Blue Dragon | 224/330/437 | 8.1/8.6/8.8 | 23/34/47 | 7.1/6.8/6.4 | Ice Breath 1.67 hits |
+| Red Dragon | 229/329/429 | 8.3/8.5/8.6 | 23/34/47 | 7.1/6.8/6.4 | Fire Breath 1.67 hits |
+| Hydra | 213/332/451 | 7.7/8.6/9.1 | 20/30/40 | 8.5/7.7/7.4 | Tri-Attack 0.78 hits |
+| Greater Hydra | 221/331/442 | 8.0/8.6/8.9 | 23/34/43 | 7.1/6.8/6.9 | Bahamut 1.96 hits |
+| Tiamat | 225/330/436 | 8.2/8.6/8.8 | 23/34/47 | 7.1/6.8/6.4 | Tri-Thunder 1.95 hits |
+
+- **Outliers on purpose:**
+  - The Pig line is weaker: the Pig takes 8.5-8.9 attacks to KO a Squire, the Swine 7. They keep their low PA.
+  - The Wild Boar is stronger: 4.9 attacks.
+  - The Hydra takes 7.4-8.5 attacks.
+- **Over 1.5 hits:**
+  - Bahamut, Greater Hydra: 1.96 hits. It's a player summon.
+  - Tri-Thunder, Tiamat: 1.95 hits. Tiamat's MA is high.
+- **Next test:** log a few monster hits. If play runs about 30% above the model, as in play-test 1, lower the
+  natural power to about 4.5 (one constant, WeaponHooks.MonsterFistPower10).
+
+---
+## The analysis before the build (kept for reference)
+
 
 Regabond: check every monster family's stats and skills against the new pacing (a monster's normal attack about 6 hits
 on a same-level geared human, its skills at set multiples like the human ones, its HP about 6 player hits).

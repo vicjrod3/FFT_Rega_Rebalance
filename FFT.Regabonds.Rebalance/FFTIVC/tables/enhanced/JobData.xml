@@ -929,553 +929,599 @@
     <Job>
       <Id>94</Id> <!-- Chocobo -->
       <HPGrowth>24</HPGrowth>
-      <HPMultiplier>112</HPMultiplier>
+      <HPMultiplier>90</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <SpeedMultiplier>120</SpeedMultiplier>
-      <PAMultiplier>86</PAMultiplier>
+      <PAMultiplier>115</PAMultiplier>
       <MAGrowth>25</MAGrowth>
       <CharacterEvasion>25</CharacterEvasion>
       <HalveElements>Wind</HalveElements>
+      <MAMultiplier>103</MAMultiplier>
     </Job>
     <Job>
       <Id>95</Id> <!-- Black Chocobo -->
       <HPGrowth>22</HPGrowth>
-      <HPMultiplier>103</HPMultiplier>
+      <HPMultiplier>86</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <SpeedMultiplier>100</SpeedMultiplier>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>101</PAMultiplier>
+      <PAMultiplier>135</PAMultiplier>
       <MAGrowth>25</MAGrowth>
       <CharacterEvasion>35</CharacterEvasion>
       <HalveElements>Wind</HalveElements>
+      <MAMultiplier>115</MAMultiplier>
     </Job>
     <Job>
       <Id>96</Id> <!-- Red Chocobo -->
       <HPGrowth>24</HPGrowth>
-      <HPMultiplier>120</HPMultiplier>
+      <HPMultiplier>90</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>90</PAMultiplier>
+      <PAMultiplier>120</PAMultiplier>
       <MAGrowth>25</MAGrowth>
       <CharacterEvasion>25</CharacterEvasion>
       <HalveElements>Wind</HalveElements>
+      <MAMultiplier>108</MAMultiplier>
     </Job>
     <Job>
       <Id>97</Id> <!-- Goblin -->
       <HPGrowth>28</HPGrowth>
       <InnateAbilityId3>436</InnateAbilityId3>
-      <HPMultiplier>136</HPMultiplier>
+      <HPMultiplier>97</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>92</PAMultiplier>
+      <PAMultiplier>123</PAMultiplier>
       <MAGrowth>25</MAGrowth>
       <CharacterEvasion>30</CharacterEvasion>
       <HalveElements>Fire</HalveElements>
+      <MAMultiplier>93</MAMultiplier>
     </Job>
     <Job>
       <Id>98</Id> <!-- Black Goblin -->
       <HPGrowth>24</HPGrowth>
       <InnateAbilityId1>478</InnateAbilityId1>
       <InnateAbilityId3>436</InnateAbilityId3>
-      <HPMultiplier>120</HPMultiplier>
+      <HPMultiplier>90</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>98</PAMultiplier>
+      <PAMultiplier>131</PAMultiplier>
       <MAGrowth>25</MAGrowth>
       <CharacterEvasion>30</CharacterEvasion>
       <HalveElements>Fire</HalveElements>
+      <MAMultiplier>95</MAMultiplier>
     </Job>
     <Job>
       <Id>99</Id> <!-- Gobbledyguck -->
       <InnateAbilityId3>436</InnateAbilityId3>
       <HPGrowth>27</HPGrowth>
-      <HPMultiplier>143</HPMultiplier>
+      <HPMultiplier>95</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>93</PAMultiplier>
+      <PAMultiplier>124</PAMultiplier>
       <MAGrowth>25</MAGrowth>
       <CharacterEvasion>35</CharacterEvasion>
       <HalveElements>Fire</HalveElements>
+      <MAMultiplier>100</MAMultiplier>
     </Job>
     <Job>
       <Id>100</Id> <!-- Bomb -->
       <HPGrowth>22</HPGrowth>
-      <HPMultiplier>101</HPMultiplier>
+      <HPMultiplier>86</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>99</PAMultiplier>
+      <PAMultiplier>132</PAMultiplier>
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>15</CharacterEvasion>
+      <MAMultiplier>102</MAMultiplier>
     </Job>
     <Job>
       <Id>101</Id> <!-- Grenade -->
       <HPGrowth>22</HPGrowth>
-      <HPMultiplier>107</HPMultiplier>
+      <HPMultiplier>86</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>94</PAMultiplier>
+      <PAMultiplier>125</PAMultiplier>
       <MAGrowth>37</MAGrowth> <!-- N3 M3: was the game's 7 (every other monster was raised to 25-37); Fira hit 2.6x a normal hit -->
       <CharacterEvasion>15</CharacterEvasion>
+      <MAMultiplier>103</MAMultiplier>
     </Job>
     <Job>
       <Id>102</Id> <!-- Exploder -->
       <HPGrowth>29</HPGrowth>
-      <HPMultiplier>153</HPMultiplier>
+      <HPMultiplier>98</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>89</PAMultiplier>
+      <PAMultiplier>119</PAMultiplier>
       <MAGrowth>34</MAGrowth>
       <CharacterEvasion>15</CharacterEvasion>
+      <MAMultiplier>105</MAMultiplier>
     </Job>
     <Job>
       <Id>103</Id> <!-- Red Panther -->
       <InnateAbilityId3>426</InnateAbilityId3>
       <HPGrowth>22</HPGrowth>
-      <HPMultiplier>107</HPMultiplier>
+      <HPMultiplier>86</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
-      <PAMultiplier>89</PAMultiplier>
+      <PAMultiplier>119</PAMultiplier>
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>30</CharacterEvasion>
       <HalveElements>Lightning</HalveElements>
+      <MAMultiplier>99</MAMultiplier>
     </Job>
     <Job>
       <Id>104</Id> <!-- Coeurl -->
       <HPGrowth>28</HPGrowth>
       <InnateAbilityId3>426</InnateAbilityId3>
-      <HPMultiplier>143</HPMultiplier>
+      <HPMultiplier>97</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
-      <PAMultiplier>96</PAMultiplier>
+      <PAMultiplier>128</PAMultiplier>
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>35</CharacterEvasion>
       <HalveElements>Lightning</HalveElements>
+      <MAMultiplier>115</MAMultiplier>
     </Job>
     <Job>
       <Id>105</Id> <!-- Vampire Cat -->
       <InnateAbilityId3>426</InnateAbilityId3>
       <HPGrowth>29</HPGrowth>
-      <HPMultiplier>156</HPMultiplier>
+      <HPMultiplier>98</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
-      <PAMultiplier>94</PAMultiplier>
+      <PAMultiplier>125</PAMultiplier>
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>30</CharacterEvasion>
       <HalveElements>Lightning</HalveElements>
+      <MAMultiplier>93</MAMultiplier>
     </Job>
     <Job>
       <Id>106</Id> <!-- Piscodaemon -->
       <HPGrowth>26</HPGrowth>
       <InnateAbilityId3>435</InnateAbilityId3>
-      <HPMultiplier>125</HPMultiplier>
+      <HPMultiplier>93</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <PAGrowth>38</PAGrowth>
-      <PAMultiplier>90</PAMultiplier>
+      <PAMultiplier>120</PAMultiplier>
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>15</CharacterEvasion>
+      <MAMultiplier>105</MAMultiplier>
     </Job>
     <Job>
       <Id>107</Id> <!-- Squidraken -->
       <InnateAbilityId1>478</InnateAbilityId1>
       <InnateAbilityId3>435</InnateAbilityId3>
       <HPGrowth>28</HPGrowth>
-      <HPMultiplier>143</HPMultiplier>
+      <HPMultiplier>97</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <PAGrowth>37</PAGrowth>
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>15</CharacterEvasion>
-      <PAMultiplier>92</PAMultiplier>
+      <PAMultiplier>123</PAMultiplier>
+      <MAMultiplier>105</MAMultiplier>
     </Job>
     <Job>
       <Id>108</Id> <!-- Mindflayer -->
       <InnateAbilityId1>478</InnateAbilityId1>
       <InnateAbilityId3>435</InnateAbilityId3>
       <HPGrowth>26</HPGrowth>
-      <HPMultiplier>133</HPMultiplier>
+      <HPMultiplier>93</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>93</PAMultiplier>
+      <PAMultiplier>124</PAMultiplier>
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>15</CharacterEvasion>
+      <MAMultiplier>100</MAMultiplier>
     </Job>
     <Job>
       <Id>109</Id> <!-- Skeleton -->
       <HPGrowth>28</HPGrowth>
-      <HPMultiplier>136</HPMultiplier>
+      <HPMultiplier>97</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>36</PAGrowth>
-      <PAMultiplier>92</PAMultiplier>
+      <PAMultiplier>123</PAMultiplier>
       <MAGrowth>25</MAGrowth>
-      <MAMultiplier>90</MAMultiplier>
+      <MAMultiplier>98</MAMultiplier>
       <CharacterEvasion>20</CharacterEvasion>
     </Job>
     <Job>
       <Id>110</Id> <!-- Bonesnatch -->
       <HPGrowth>22</HPGrowth>
-      <HPMultiplier>110</HPMultiplier>
+      <HPMultiplier>86</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>36</PAGrowth>
-      <PAMultiplier>93</PAMultiplier>
+      <PAMultiplier>124</PAMultiplier>
       <MAGrowth>25</MAGrowth>
-      <MAMultiplier>110</MAMultiplier>
+      <MAMultiplier>120</MAMultiplier>
       <CharacterEvasion>20</CharacterEvasion>
     </Job>
     <Job>
       <Id>111</Id> <!-- Skeletal Fiend -->
       <HPGrowth>25</HPGrowth>
-      <HPMultiplier>134</HPMultiplier>
+      <HPMultiplier>92</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>36</PAGrowth>
-      <PAMultiplier>87</PAMultiplier>
+      <PAMultiplier>116</PAMultiplier>
       <MAGrowth>37</MAGrowth>
-      <MAMultiplier>100</MAMultiplier>
+      <MAMultiplier>109</MAMultiplier>
       <CharacterEvasion>20</CharacterEvasion>
     </Job>
     <Job>
       <Id>112</Id> <!-- Ghoul -->
       <HPGrowth>22</HPGrowth>
       <InnateAbilityId3>425</InnateAbilityId3>
-      <HPMultiplier>103</HPMultiplier>
+      <HPMultiplier>86</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>94</PAMultiplier>
+      <PAMultiplier>125</PAMultiplier>
       <MAGrowth>25</MAGrowth>
       <CharacterEvasion>40</CharacterEvasion>
       <WeakElements>Holy</WeakElements>
+      <MAMultiplier>115</MAMultiplier>
     </Job>
     <Job>
       <Id>113</Id> <!-- Ghast -->
       <InnateAbilityId3>425</InnateAbilityId3>
       <HPGrowth>22</HPGrowth>
-      <HPMultiplier>110</HPMultiplier>
+      <HPMultiplier>86</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>97</PAMultiplier>
+      <PAMultiplier>129</PAMultiplier>
       <MAGrowth>25</MAGrowth>
       <CharacterEvasion>40</CharacterEvasion>
       <WeakElements>Holy</WeakElements>
+      <MAMultiplier>116</MAMultiplier>
     </Job>
     <Job>
       <Id>114</Id> <!-- Revenant -->
       <InnateAbilityId3>425</InnateAbilityId3>
       <HPGrowth>26</HPGrowth>
-      <HPMultiplier>133</HPMultiplier>
+      <HPMultiplier>93</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>88</PAMultiplier>
+      <PAMultiplier>117</PAMultiplier>
       <MAGrowth>25</MAGrowth>
       <CharacterEvasion>40</CharacterEvasion>
       <WeakElements>Holy</WeakElements>
+      <MAMultiplier>120</MAMultiplier>
     </Job>
     <Job>
       <Id>115</Id> <!-- Floating Eye -->
       <InnateAbilityId3>433</InnateAbilityId3>
       <HPGrowth>22</HPGrowth>
-      <HPMultiplier>107</HPMultiplier>
+      <HPMultiplier>86</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>38</PAGrowth>
-      <PAMultiplier>93</PAMultiplier>
+      <PAMultiplier>124</PAMultiplier>
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>25</CharacterEvasion>
+      <MAMultiplier>97</MAMultiplier>
     </Job>
     <Job>
       <Id>116</Id> <!-- Ahriman -->
       <HPGrowth>21</HPGrowth>
       <InnateAbilityId3>433</InnateAbilityId3>
-      <HPMultiplier>104</HPMultiplier>
+      <HPMultiplier>84</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>38</PAGrowth>
-      <PAMultiplier>103</PAMultiplier>
+      <PAMultiplier>138</PAMultiplier>
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>25</CharacterEvasion>
+      <MAMultiplier>104</MAMultiplier>
     </Job>
     <Job>
       <Id>117</Id> <!-- Plague Horror -->
       <InnateAbilityId3>433</InnateAbilityId3>
       <HPGrowth>22</HPGrowth>
-      <HPMultiplier>114</HPMultiplier>
+      <HPMultiplier>86</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <PAGrowth>38</PAGrowth>
-      <PAMultiplier>89</PAMultiplier>
+      <PAMultiplier>119</PAMultiplier>
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>25</CharacterEvasion>
+      <MAMultiplier>131</MAMultiplier>
     </Job>
     <Job>
       <Id>118</Id> <!-- Jura Aevis -->
       <HPGrowth>22</HPGrowth>
       <InnateAbilityId3>433</InnateAbilityId3>
-      <HPMultiplier>103</HPMultiplier>
+      <HPMultiplier>86</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>91</PAMultiplier>
+      <PAMultiplier>121</PAMultiplier>
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>50</CharacterEvasion>
+      <MAMultiplier>93</MAMultiplier>
     </Job>
     <Job>
       <Id>119</Id> <!-- Steelhawk -->
       <InnateAbilityId3>433</InnateAbilityId3>
       <HPGrowth>22</HPGrowth>
-      <HPMultiplier>110</HPMultiplier>
+      <HPMultiplier>86</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>91</PAMultiplier>
+      <PAMultiplier>121</PAMultiplier>
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>50</CharacterEvasion>
+      <MAMultiplier>98</MAMultiplier>
     </Job>
     <Job>
       <Id>120</Id> <!-- Cockatrice -->
       <InnateAbilityId3>433</InnateAbilityId3>
       <HPGrowth>25</HPGrowth>
-      <HPMultiplier>134</HPMultiplier>
+      <HPMultiplier>92</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>91</PAMultiplier>
+      <PAMultiplier>121</PAMultiplier>
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>50</CharacterEvasion>
+      <MAMultiplier>109</MAMultiplier>
     </Job>
     <Job>
       <Id>121</Id> <!-- Pig -->
       <InnateAbilityId2>509</InnateAbilityId2>
       <InnateAbilityId3>437</InnateAbilityId3>
       <HPGrowth>20</HPGrowth>
-      <HPMultiplier>95</HPMultiplier>
+      <HPMultiplier>82</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <MAGrowth>25</MAGrowth>
       <Move>4</Move>
+      <PAMultiplier>93</PAMultiplier>
+      <MAMultiplier>120</MAMultiplier>
     </Job>
     <Job>
       <Id>122</Id> <!-- Swine -->
       <InnateAbilityId2>509</InnateAbilityId2>
       <InnateAbilityId3>437</InnateAbilityId3>
       <HPGrowth>24</HPGrowth>
-      <HPMultiplier>115</HPMultiplier>
+      <HPMultiplier>90</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <MAGrowth>25</MAGrowth>
       <Move>4</Move>
+      <PAMultiplier>107</PAMultiplier>
+      <MAMultiplier>120</MAMultiplier>
     </Job>
     <Job>
       <Id>123</Id> <!-- Wild Boar -->
       <InnateAbilityId2>509</InnateAbilityId2>
       <InnateAbilityId3>437</InnateAbilityId3>
       <HPGrowth>24</HPGrowth>
-      <HPMultiplier>120</HPMultiplier>
+      <HPMultiplier>90</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <MAGrowth>25</MAGrowth>
       <Move>4</Move>
-      <PAMultiplier>114</PAMultiplier>
+      <PAMultiplier>152</PAMultiplier>
+      <MAMultiplier>120</MAMultiplier>
     </Job>
     <Job>
       <Id>124</Id> <!-- Dryad -->
       <HPGrowth>34</HPGrowth>
       <InnateAbilityId3>437</InnateAbilityId3>
-      <HPMultiplier>176</HPMultiplier>
+      <HPMultiplier>148</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <PAGrowth>38</PAGrowth>
-      <PAMultiplier>104</PAMultiplier>
+      <PAMultiplier>139</PAMultiplier>
       <MAGrowth>27</MAGrowth>
+      <MAMultiplier>109</MAMultiplier>
     </Job>
     <Job>
       <Id>125</Id> <!-- Treant -->
       <InnateAbilityId3>437</InnateAbilityId3>
       <HPGrowth>31</HPGrowth>
-      <HPMultiplier>161</HPMultiplier>
+      <HPMultiplier>143</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>89</PAMultiplier>
+      <PAMultiplier>119</PAMultiplier>
       <MAGrowth>27</MAGrowth>
+      <MAMultiplier>104</MAMultiplier>
     </Job>
     <Job>
       <Id>126</Id> <!-- Elder Treant -->
       <InnateAbilityId2>478</InnateAbilityId2>
       <InnateAbilityId3>437</InnateAbilityId3>
       <HPGrowth>37</HPGrowth>
-      <HPMultiplier>208</HPMultiplier>
+      <HPMultiplier>154</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>87</PAMultiplier>
+      <PAMultiplier>116</PAMultiplier>
       <MAGrowth>27</MAGrowth>
+      <MAMultiplier>108</MAMultiplier>
     </Job>
     <Job>
       <Id>127</Id> <!-- Wisenkin -->
       <HPGrowth>33</HPGrowth>
-      <HPMultiplier>185</HPMultiplier>
+      <HPMultiplier>147</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>35</PAGrowth>
       <MAGrowth>27</MAGrowth>
       <CharacterEvasion>20</CharacterEvasion>
       <HalveElements>Ice</HalveElements>
-      <PAMultiplier>81</PAMultiplier>
+      <PAMultiplier>108</PAMultiplier>
+      <MAMultiplier>109</MAMultiplier>
     </Job>
     <Job>
       <Id>128</Id> <!-- Minotaur -->
       <HPGrowth>39</HPGrowth>
-      <HPMultiplier>234</HPMultiplier>
+      <HPMultiplier>157</HPMultiplier>
       <MPGrowth>10</MPGrowth>
       <MPMultiplier>130</MPMultiplier>
       <PAGrowth>35</PAGrowth>
-      <PAMultiplier>85</PAMultiplier>
+      <PAMultiplier>113</PAMultiplier>
       <MAGrowth>27</MAGrowth>
       <CharacterEvasion>20</CharacterEvasion>
       <HalveElements>Ice</HalveElements>
+      <MAMultiplier>109</MAMultiplier>
     </Job>
     <Job>
       <Id>129</Id> <!-- Sekhret -->
       <HPGrowth>39</HPGrowth>
-      <HPMultiplier>229</HPMultiplier>
+      <HPMultiplier>157</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>35</PAGrowth>
-      <PAMultiplier>87</PAMultiplier>
+      <PAMultiplier>116</PAMultiplier>
       <MAGrowth>27</MAGrowth>
       <CharacterEvasion>20</CharacterEvasion>
       <HalveElements>Ice</HalveElements>
+      <MAMultiplier>109</MAMultiplier>
     </Job>
     <Job>
       <Id>130</Id> <!-- Malboro -->
-      <HPMultiplier>187</HPMultiplier>
+      <HPMultiplier>152</HPMultiplier>
       <InnateAbilityId3>428</InnateAbilityId3>
       <HPGrowth>36</HPGrowth>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>92</PAMultiplier>
+      <PAMultiplier>123</PAMultiplier>
+      <MAMultiplier>108</MAMultiplier>
     </Job>
     <Job>
       <Id>131</Id> <!-- Ochu -->
-      <HPMultiplier>170</HPMultiplier>
+      <HPMultiplier>145</HPMultiplier>
       <InnateAbilityId3>428</InnateAbilityId3>
       <HPGrowth>32</HPGrowth>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>87</PAMultiplier>
+      <PAMultiplier>116</PAMultiplier>
+      <MAMultiplier>120</MAMultiplier>
     </Job>
     <Job>
       <Id>132</Id> <!-- Greater Malboro -->
-      <HPMultiplier>217</HPMultiplier>
+      <HPMultiplier>157</HPMultiplier>
       <InnateAbilityId3>428</InnateAbilityId3>
       <HPGrowth>39</HPGrowth>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>80</PAMultiplier>
+      <PAMultiplier>107</PAMultiplier>
+      <MAMultiplier>104</MAMultiplier>
     </Job>
     <Job>
       <Id>133</Id> <!-- Behemoth -->
       <HPGrowth>35</HPGrowth>
-      <HPMultiplier>194</HPMultiplier>
+      <HPMultiplier>150</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <PAGrowth>35</PAGrowth>
       <MAGrowth>27</MAGrowth>
       <CharacterEvasion>20</CharacterEvasion>
-      <PAMultiplier>79</PAMultiplier>
+      <PAMultiplier>105</PAMultiplier>
+      <MAMultiplier>115</MAMultiplier>
     </Job>
     <Job>
       <Id>134</Id> <!-- Behemoth King -->
       <InnateAbilityId2>478</InnateAbilityId2>
       <HPGrowth>37</HPGrowth>
-      <HPMultiplier>216</HPMultiplier>
+      <HPMultiplier>154</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MAGrowth>27</MAGrowth>
       <CharacterEvasion>20</CharacterEvasion>
-      <PAMultiplier>80</PAMultiplier>
+      <PAMultiplier>107</PAMultiplier>
+      <MAMultiplier>109</MAMultiplier>
     </Job>
     <Job>
       <Id>135</Id> <!-- Dark Behemoth -->
       <HPGrowth>39</HPGrowth>
-      <HPMultiplier>229</HPMultiplier>
+      <HPMultiplier>157</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <PAGrowth>35</PAGrowth>
-      <PAMultiplier>80</PAMultiplier>
+      <PAMultiplier>107</PAMultiplier>
       <MAGrowth>26</MAGrowth>
-      <MAMultiplier>90</MAMultiplier>
+      <MAMultiplier>98</MAMultiplier>
       <CharacterEvasion>25</CharacterEvasion>
     </Job>
     <Job>
       <Id>136</Id> <!-- Dragon -->
       <InnateAbilityId3>427</InnateAbilityId3>
       <HPGrowth>32</HPGrowth>
-      <HPMultiplier>178</HPMultiplier>
+      <HPMultiplier>145</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>35</PAGrowth>
       <MAGrowth>27</MAGrowth>
       <CharacterEvasion>15</CharacterEvasion>
-      <PAMultiplier>86</PAMultiplier>
+      <PAMultiplier>115</PAMultiplier>
+      <MAMultiplier>109</MAMultiplier>
     </Job>
     <Job>
       <Id>137</Id> <!-- Blue Dragon -->
       <InnateAbilityId3>427</InnateAbilityId3>
       <HPGrowth>32</HPGrowth>
-      <HPMultiplier>178</HPMultiplier>
+      <HPMultiplier>145</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <PAGrowth>35</PAGrowth>
       <MAGrowth>27</MAGrowth>
       <CharacterEvasion>15</CharacterEvasion>
-      <PAMultiplier>81</PAMultiplier>
+      <PAMultiplier>108</PAMultiplier>
+      <MAMultiplier>115</MAMultiplier>
     </Job>
     <Job>
       <Id>138</Id> <!-- Red Dragon -->
       <InnateAbilityId3>427</InnateAbilityId3>
       <HPGrowth>36</HPGrowth>
-      <HPMultiplier>201</HPMultiplier>
+      <HPMultiplier>152</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <PAGrowth>35</PAGrowth>
       <MAGrowth>26</MAGrowth>
       <CharacterEvasion>15</CharacterEvasion>
-      <PAMultiplier>82</PAMultiplier>
+      <PAMultiplier>109</PAMultiplier>
+      <MAMultiplier>109</MAMultiplier>
     </Job>
     <Job>
       <Id>139</Id> <!-- Hydra -->
       <HPGrowth>26</HPGrowth>
       <InnateAbilityId3>431</InnateAbilityId3>
-      <HPMultiplier>150</HPMultiplier>
+      <HPMultiplier>132</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>35</PAGrowth>
       <InnateStatus>Regen</InnateStatus>
-      <PAMultiplier>75</PAMultiplier>
+      <PAMultiplier>100</PAMultiplier>
+      <MAMultiplier>109</MAMultiplier>
     </Job>
     <Job>
       <Id>140</Id> <!-- Greater Hydra -->
       <HPGrowth>30</HPGrowth>
       <InnateAbilityId3>431</InnateAbilityId3>
-      <HPMultiplier>178</HPMultiplier>
+      <HPMultiplier>141</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <PAGrowth>35</PAGrowth>
       <InnateStatus>Regen</InnateStatus>
-      <PAMultiplier>77</PAMultiplier>
+      <PAMultiplier>103</PAMultiplier>
+      <MAMultiplier>109</MAMultiplier>
     </Job>
     <Job>
       <Id>141</Id> <!-- Tiamat -->
       <HPGrowth>33</HPGrowth>
       <InnateAbilityId3>431</InnateAbilityId3>
-      <HPMultiplier>193</HPMultiplier>
+      <HPMultiplier>147</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>120</MPMultiplier>
       <InnateStatus>Regen</InnateStatus>
-      <PAMultiplier>81</PAMultiplier>
+      <PAMultiplier>108</PAMultiplier>
+      <MAMultiplier>131</MAMultiplier>
     </Job>
     <Job>
       <Id>142</Id> <!-- monster/boss job (vanilla HP 100/11); 2.10 monster base 120 -->

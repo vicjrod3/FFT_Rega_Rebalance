@@ -148,18 +148,20 @@ for u in ('Ninja', 'Chemist'):
     add('Throw bomb (WP 6)', u, 'physical', 'PA x 6 x 0.65', 'level stat x 6 x 0.65 (AT3)', lambda l, u=u: pa(u, l) * 6 * CORE, lambda l: bomb_stat(l) * 6 * CORE)
 
 # N3 monster pass (2026-12-30, research/monster_pass.md): real monster stats (spawn raw PA / MA 5.5, HP 121.5, the job's own C
-# and M%, Brave 60). Old = the mod now; new = the proposals (M1 monster fist power 7.5, M4 skill powers), not applied.
-MON = {'Goblin': (37, 92, 25, 85), 'Red Panther': (39, 89, 37, 91), 'Skeleton': (36, 92, 25, 90), 'Behemoth': (35, 79, 27, 105),
-       'Red Dragon': (35, 82, 26, 100)}
-def mpa(m, l): return stat(5.5, MON[m][0], MON[m][1], l)
-def mma(m, l): return stat(5.5, MON[m][2], MON[m][3], l)
-def mattack(m, l, power=3): return mpa(m, l) * (60 + 130) / 200 * power * CORE
+# and M%, Brave 60). Old = before N3 (fist power 3, the 2.4 PA cut); new = built (M1 PA x1.335 / MA x1.092, natural power
+# 5.5; M4b physical specials 1.3 attacks; M4 monster MA skills MA x 5.5 x 1.0 / 1.5).
+MON = {'Goblin': (37, 92, 123, 25, 85, 93), 'Red Panther': (39, 89, 119, 37, 91, 99), 'Skeleton': (36, 92, 123, 25, 90, 98),
+       'Behemoth': (35, 79, 105, 27, 105, 115), 'Red Dragon': (35, 82, 109, 26, 100, 109)}
+def mpa(m, l, new=False): return stat(5.5, MON[m][0], MON[m][2 if new else 1], l)
+def mma(m, l, new=False): return stat(5.5, MON[m][3], MON[m][5 if new else 4], l)
+def mxa(m, l, new): return max(1, int(mpa(m, l, new) * 190 * (55 if new else 30) / 4000))
+def mattack(m, l, new=False): return mxa(m, l, new) * 2 * CORE
 for m in MON:
-    add('Attack (monster)', m, 'monster', 'PA x (Brave+130)/200 x 3 x 0.65', 'M1: power 7.5', lambda l, m=m: mattack(m, l), lambda l, m=m: mattack(m, l, 7.5))
-add('Cat Scratch (average)', 'Red Panther', 'monster', 'PA x 1..8 x 0.65', 'M4: PA x 1..18', lambda l: mpa('Red Panther', l) * 4.5 * CORE, lambda l: mpa('Red Panther', l) * 9.5 * CORE)
-add('Water Anima', 'Skeleton', 'monster', 'MA x 2 x 0.65', 'M4: MA x 6', lambda l: mma('Skeleton', l) * 2 * CORE, lambda l: mma('Skeleton', l) * 6 * CORE)
-add('Gigaflare', 'Behemoth', 'monster', 'MA x 11 x 0.65', 'M4: MA x 8', lambda l: mma('Behemoth', l) * 11 * CORE, lambda l: mma('Behemoth', l) * 8 * CORE)
-add('Fire Breath', 'Red Dragon', 'monster', 'MA x 8 x 0.65', 'same', lambda l: mma('Red Dragon', l) * 8 * CORE, lambda l: mma('Red Dragon', l) * 8 * CORE)
+    add('Attack (monster)', m, 'monster', 'PA x (Brave+130)/200 x 3 x 0.65', 'M1: PA ~110% of a human, power 5.5', lambda l, m=m: mattack(m, l), lambda l, m=m: mattack(m, l, True))
+add('Cat Scratch (average)', 'Red Panther', 'monster', 'PA x 1..8 x 0.65', 'M4b: 1.3 x the attack', lambda l: mpa('Red Panther', l) * 4.5 * CORE, lambda l: mxa('Red Panther', l, True) * 13 // 10 * 2 * CORE)
+add('Water Anima', 'Skeleton', 'monster', 'MA x 2 x 0.65', 'M4: MA x 5.5', lambda l: mma('Skeleton', l) * 2 * CORE, lambda l: mma('Skeleton', l, True) * 5.5 * CORE)
+add('Gigaflare', 'Behemoth', 'monster', 'MA x 11 x 0.65', 'M4: MA x 5.5 x 1.5', lambda l: mma('Behemoth', l) * 11 * CORE, lambda l: mma('Behemoth', l, True) * 8.25 * CORE)
+add('Fire Breath', 'Red Dragon', 'monster', 'MA x 8 x 0.65', 'M4: MA x 5.5 x 1.5', lambda l: mma('Red Dragon', l) * 8 * CORE, lambda l: mma('Red Dragon', l, True) * 8.25 * CORE)
 
 # traps (Steel Needle: max HP / 5, unchanged; the status traps have no damage curve - see research/formula_map.md)
 add('Steel Needle (trap)', 'map trap', 'trap', 'max HP / 5', 'same', lambda l: squire_hp(l) / 5, lambda l: squire_hp(l) / 5)

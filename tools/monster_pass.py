@@ -7,7 +7,9 @@ Model (same as tools/formula_curves.py): stat = grow(raw, C, level) x M% >> 14; 
 - Monster spawn raw: HP 120 + 0..3 (our SpawnData), PA and MA 5 + 0..1, Speed 5 (exe start row 3): averages used.
 - Monster Brave 60 (spawned monsters roll 45..74), Faith 60. Target: a same-level Squire (65 HP base, x158, flat armour 33),
   Brave 70, Faith 65.
-- Monster Attack (bare hands, damage core): PA x (Brave + 130) x 3 / 400 x 2 x 0.65.
+- Monster Attack (natural weapon, damage core, N3 M1): XA = PA x (Brave + 130) x 5.5 / 400 (whole number), YA 2, x 0.65.
+- N3 M4b: Choco Pellets, Spin Punch, the Grenade's Bomblet, Feral Spin, Heave, Cat Scratch = 1.3 attacks, Tail Sweep 1.5
+  (MonkArts.Percent49). N3 M4: the monster-only formula 78 skills = MA x 5.5 x 1.0 / 1.5 (DamageCore.MonsterSkill).
 - One player hit = the target's HP / 6 (the pacing rule); a monster should take ~6 of those too.
 Usage: <re-venv python> -I -X utf8 tools/monster_pass.py <FF16Tools.CLI.exe> <work dir>"""
 import csv, json, os, shutil, sqlite3, subprocess, sys, xml.etree.ElementTree as ET
@@ -74,11 +76,18 @@ def action(a):
     return rec
 
 
-def attack(pa): return pa * (M_BRAVE + 130) * 3 / 400 * 2 * CORE
+POWER10 = 55  # WeaponHooks.MonsterFistPower10
+PHYS = {266: 130, 272: 130, 225: 130, 321: 130, 331: 130, 281: 130, 336: 150}                   # MonkArts.Percent49
+MAGIC = {a: 100 for a in (276, 278, 279, 291, 292, 293, 294, 308, 315, 322)}                     # MonkArts.MonsterMagicPercent
+MAGIC.update({a: 150 for a in (267, 324, 334, 337, 338, 339, 342, 343)})
+def xa(pa): return max(1, int(pa * (M_BRAVE + 130) * POWER10 / 4000))
+def attack(pa): return xa(pa) * 2 * CORE
 
 
-def damage(f, x, y, pa, ma):
+def damage(f, x, y, pa, ma, a=0):
     """Average HP damage of the formulas monsters use; None = not a stat-based damage formula."""
+    if a in PHYS: return max(1, xa(pa) * PHYS[a] // 100) * 2 * CORE
+    if a in MAGIC: return ma * POWER10 * MAGIC[a] / 1000 * CORE
     if f in (1, 2, 3, 5, 6, 7): return attack(pa)                       # weapon formula on bare hands
     if f == 49: return pa * (pa + y) / 2 * CORE
     if f == 55: return pa * (y + 1) / 2 * CORE                           # PA x 1..Y
@@ -117,8 +126,9 @@ for j in range(94, 160):
         atk = attack(pa)
         sk = []
         for s in m['skills']:
-            d = damage(s.get('formula'), s.get('x'), s.get('y'), pa, ma)
+            d = damage(s.get('formula'), s.get('x'), s.get('y'), pa, ma, s['id'])
             sk.append(dict(name=s['name'], dmg=None if d is None else round(d, 1), ratio=None if d is None else round(d / atk, 2),
+                           hits=None if d is None else round(d / hit(l), 2),
                            note=NOTE.get(s.get('formula'), '')))
         m['levels'][l] = dict(hp=hp, pa=pa, ma=ma, sp=sp, atk=round(atk, 1), human_hits=round(squire_hp(l) / atk, 1),
                               player_hits=round(hp / hit(l), 1), skills=sk)
@@ -137,11 +147,11 @@ with open(os.path.join(ROOT, 'balance', 'monster_pass.csv'), 'w', newline='', en
                             s['name'], s['dmg'], s['ratio'], s['note']])
 
 print('target Squire HP', [squire_hp(l) for l in LEVELS], 'one hit', [round(hit(l), 1) for l in LEVELS], 'raw', RAW)
-print('| Monster | HP Lv10/30/50 | player hits to kill | Attack | attacks to KO a Squire | strongest skill (x Attack, Lv30) |')
+print('| Monster | HP Lv10/30/50 | player hits to kill | Attack | attacks to KO a Squire | strongest skill (hits, Lv30) |')
 print('|---|---|---|---|---|---|')
 for m in out:
     L = m['levels']
     best = max((s for s in L[30]['skills'] if s['ratio'] is not None), key=lambda s: s['ratio'], default=None)
-    bs = f"{best['name']} {best['ratio']}x" if best else '-'
+    bs = f"{best['name']} {best['hits']} hits" if best else '-'
     print(f"| {m['name']} | {L[10]['hp']}/{L[30]['hp']}/{L[50]['hp']} | {L[10]['player_hits']}/{L[30]['player_hits']}/{L[50]['player_hits']} | "
           f"{L[10]['atk']:.0f}/{L[30]['atk']:.0f}/{L[50]['atk']:.0f} | {L[10]['human_hits']}/{L[30]['human_hits']}/{L[50]['human_hits']} | {bs} |")

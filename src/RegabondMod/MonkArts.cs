@@ -18,6 +18,7 @@ namespace FFT.Regabonds.Rebalance;
 /// <item>Cyclone: A = 0.8 x the punch's XA, B = 2: 0.8 of a punch to each adjacent unit.</item>
 /// <item>The other formula 49 users get the same (Regabond 2026-12-30, audit item 2): Aurablast (102, range 3) 0.9 of a
 /// punch, Shockwave (103, a line) 0.8, the Samurai's Ashura (76, area; no Brawler with a katana) 1.2 of the punch stat.</item>
+/// <item>N3 M4b: the monsters' physical specials, as a share of the monster's own attack (see Percent49).</item>
 /// <item>Pummel: A = the punch's XA, B = 0 (formula 50 adds A + B), so each blow is half a punch. 2..4 blows (drawn with
 /// the game's battle random number), and each blow rolls to hit on its own (Regabond 2026-12-30: "make each hit have a
 /// hit-roll", good against high evasion): a hook on formula 50 runs the game's formula once per blow with X = 1 (one
@@ -82,8 +83,29 @@ internal static unsafe class MonkArts
     }
 
     /// <summary>Power of a formula 49 ability, in percent of the punch's XA (0 = not ours).</summary>
-    public static int Percent49(ushort id) => id switch { Cyclone => CyclonePercent, Aurablast => 90, Shockwave => 80, Ashura => 120, _ => 0 };
+    public static int Percent49(ushort id) => id switch
+    {
+        Cyclone => CyclonePercent, Aurablast => 90, Shockwave => 80, Ashura => 120,
+        // N3 M4b (Regabond 2026-12-30): monster physical specials are a share of the monster's own attack. Choco Pellets,
+        // Spin Punch, the Grenade's Bomblet, Feral Spin, Heave and Cat Scratch 1.3 attacks, Tail Sweep 1.5 (Cat Scratch
+        // and Tail Sweep were PA x 1..Y, formula 55; tools/monster_n3.py moves them to formula 49).
+        266 or 272 or 225 or 321 or 331 or 281 => 130,
+        336 => 150,
+        _ => 0
+    };
 
+
+    /// <summary>The acting unit (the boost step's attacker pointer), or null.</summary>
+    public static byte* Attacker => _attacker != null ? *_attacker : null;
+
+    /// <summary>N3 M4 (Regabond 2026-12-30): the monster-only MA skills (formula 78), in percent of the natural power: the
+    /// result becomes MA x 5.5 x this / 100 (DamageCore.MonsterSkill). 0 = not one.</summary>
+    public static int MonsterMagicPercent(ushort id) => id switch
+    {
+        276 or 278 or 279 or 291 or 292 or 293 or 294 or 308 or 315 or 322 => 100, // Bomblet, Flame Attack, Spark, the Animas, Featherbomb, Leaf Rain, Earthsplitter
+        267 or 324 or 334 or 337 or 338 or 339 or 342 or 343 => 150,             // Choco Meteor, Breathe Fire, Gigaflare, the breaths, Tri-Thunder, Tri-Flame
+        _ => 0
+    };
 
     /// <summary>Formula 50 for Pummel: one run of the game's formula per blow, each with its own hit roll.</summary>
     private static void OnPummel()
@@ -124,7 +146,7 @@ internal static unsafe class MonkArts
             byte* a = *_attacker;
             if (a != null && Active(f))
             {
-                int xa = Math.Max(1, a[0x3E] * (a[0x2B] + WeaponHooks.CoreBraveAdd) * WeaponHooks.CoreFistPower / (WeaponHooks.CoreBraveDiv * 2));
+                int xa = WeaponHooks.FistXa(a); // a monster's natural weapon for its own skills (N3 M4b)
                 if (f == 49) { *(short*)(_b + XaRva) = (short)Math.Max(1, xa * Percent49(*(ushort*)(_b + AbilityRva)) / 100); *(short*)(_b + YaRva) = CycloneB; }
                 else { *(short*)(_b + XaRva) = (short)xa; *(short*)(_b + YaRva) = 0; *(byte*)(_b + XRva) = PummelX; }
             }

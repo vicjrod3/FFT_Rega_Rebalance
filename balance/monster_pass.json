@@ -15,117 +15,129 @@
   },
   "cur": {
    "HPGrowth": 24,
-   "HPMultiplier": 112,
+   "HPMultiplier": 90,
    "SpeedGrowth": 75,
    "SpeedMultiplier": 120,
    "PAGrowth": 35,
-   "PAMultiplier": 86,
+   "PAMultiplier": 115,
    "MAGrowth": 25,
-   "MAMultiplier": 94,
+   "MAMultiplier": 103,
    "Move": 6
   },
   "levels": {
    "10": {
-    "hp": 185,
-    "pa": 5,
-    "ma": 6,
+    "hp": 148,
+    "pa": 7,
+    "ma": 7,
     "sp": 6,
-    "atk": 9.3,
-    "human_hits": 17.8,
-    "player_hits": 6.7,
+    "atk": 23.4,
+    "human_hits": 7.1,
+    "player_hits": 5.4,
     "skills": [
      {
       "name": "Choco Beak",
-      "dmg": 9.3,
+      "dmg": 23.4,
       "ratio": 1.0,
+      "hits": 0.85,
       "note": ""
      },
      {
       "name": "Choco Cure",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Focus",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Choco Esuna",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 293,
-    "pa": 8,
-    "ma": 10,
+    "hp": 236,
+    "pa": 11,
+    "ma": 11,
     "sp": 8,
-    "atk": 14.8,
-    "human_hits": 15.6,
-    "player_hits": 7.6,
+    "atk": 36.4,
+    "human_hits": 6.3,
+    "player_hits": 6.1,
     "skills": [
      {
       "name": "Choco Beak",
-      "dmg": 14.8,
+      "dmg": 36.4,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Choco Cure",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Focus",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Choco Esuna",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 402,
-    "pa": 11,
-    "ma": 14,
+    "hp": 323,
+    "pa": 14,
+    "ma": 16,
     "sp": 9,
-    "atk": 20.4,
-    "human_hits": 14.6,
-    "player_hits": 8.1,
+    "atk": 46.8,
+    "human_hits": 6.4,
+    "player_hits": 6.5,
     "skills": [
      {
       "name": "Choco Beak",
-      "dmg": 20.4,
+      "dmg": 46.8,
       "ratio": 1.0,
+      "hits": 0.94,
       "note": ""
      },
      {
       "name": "Choco Cure",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Focus",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Choco Esuna",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
@@ -206,117 +218,129 @@
   },
   "cur": {
    "HPGrowth": 22,
-   "HPMultiplier": 103,
+   "HPMultiplier": 86,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 100,
    "PAGrowth": 37,
-   "PAMultiplier": 101,
+   "PAMultiplier": 135,
    "MAGrowth": 25,
-   "MAMultiplier": 105,
+   "MAMultiplier": 115,
    "Move": 6
   },
   "levels": {
    "10": {
-    "hp": 174,
-    "pa": 6,
-    "ma": 7,
+    "hp": 145,
+    "pa": 9,
+    "ma": 8,
     "sp": 5,
-    "atk": 11.1,
-    "human_hits": 14.8,
-    "player_hits": 6.3,
+    "atk": 29.9,
+    "human_hits": 5.5,
+    "player_hits": 5.3,
     "skills": [
      {
       "name": "Choco Beak",
-      "dmg": 11.1,
+      "dmg": 29.9,
       "ratio": 1.0,
+      "hits": 1.09,
       "note": ""
      },
      {
       "name": "Choco Pellets",
-      "dmg": 11.7,
-      "ratio": 1.05,
+      "dmg": 37.7,
+      "ratio": 1.26,
+      "hits": 1.37,
       "note": ""
      },
      {
       "name": "Choco Esuna",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Choco Meteor",
-      "dmg": 18.2,
-      "ratio": 1.64,
+      "dmg": 42.9,
+      "ratio": 1.43,
+      "hits": 1.56,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 282,
-    "pa": 9,
-    "ma": 12,
+    "hp": 236,
+    "pa": 13,
+    "ma": 13,
     "sp": 6,
-    "atk": 16.7,
-    "human_hits": 13.9,
-    "player_hits": 7.3,
+    "atk": 42.9,
+    "human_hits": 5.4,
+    "player_hits": 6.1,
     "skills": [
      {
       "name": "Choco Beak",
-      "dmg": 16.7,
+      "dmg": 42.9,
       "ratio": 1.0,
+      "hits": 1.11,
       "note": ""
      },
      {
       "name": "Choco Pellets",
-      "dmg": 26.3,
-      "ratio": 1.58,
+      "dmg": 54.6,
+      "ratio": 1.27,
+      "hits": 1.42,
       "note": ""
      },
      {
       "name": "Choco Esuna",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Choco Meteor",
-      "dmg": 31.2,
-      "ratio": 1.87,
+      "dmg": 69.7,
+      "ratio": 1.63,
+      "hits": 1.81,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 391,
-    "pa": 12,
-    "ma": 16,
+    "hp": 327,
+    "pa": 16,
+    "ma": 18,
     "sp": 7,
-    "atk": 22.2,
-    "human_hits": 13.4,
-    "player_hits": 7.9,
+    "atk": 53.3,
+    "human_hits": 5.6,
+    "player_hits": 6.6,
     "skills": [
      {
       "name": "Choco Beak",
-      "dmg": 22.2,
+      "dmg": 53.3,
       "ratio": 1.0,
+      "hits": 1.07,
       "note": ""
      },
      {
       "name": "Choco Pellets",
-      "dmg": 46.8,
-      "ratio": 2.11,
+      "dmg": 68.9,
+      "ratio": 1.29,
+      "hits": 1.39,
       "note": ""
      },
      {
       "name": "Choco Esuna",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Choco Meteor",
-      "dmg": 41.6,
-      "ratio": 1.87,
+      "dmg": 96.5,
+      "ratio": 1.81,
+      "hits": 1.94,
       "note": ""
      }
     ]
@@ -374,7 +398,7 @@
     "element": 0,
     "formula": 78,
     "x": 0,
-    "y": 4,
+    "y": 8,
     "inflict": 0,
     "ct": 0,
     "mp": 0
@@ -397,117 +421,129 @@
   },
   "cur": {
    "HPGrowth": 24,
-   "HPMultiplier": 120,
+   "HPMultiplier": 90,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 136,
    "PAGrowth": 37,
-   "PAMultiplier": 90,
+   "PAMultiplier": 120,
    "MAGrowth": 25,
-   "MAMultiplier": 99,
+   "MAMultiplier": 108,
    "Move": 6
   },
   "levels": {
    "10": {
-    "hp": 198,
-    "pa": 6,
+    "hp": 148,
+    "pa": 8,
     "ma": 7,
     "sp": 7,
-    "atk": 11.1,
-    "human_hits": 14.8,
-    "player_hits": 7.2,
+    "atk": 26.0,
+    "human_hits": 6.3,
+    "player_hits": 5.4,
     "skills": [
      {
       "name": "Choco Beak",
-      "dmg": 11.1,
+      "dmg": 26.0,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Choco Pellets",
-      "dmg": 11.7,
-      "ratio": 1.05,
+      "dmg": 33.8,
+      "ratio": 1.3,
+      "hits": 1.23,
       "note": ""
      },
      {
       "name": "Choco Meteor",
-      "dmg": 18.2,
-      "ratio": 1.64,
+      "dmg": 37.5,
+      "ratio": 1.44,
+      "hits": 1.36,
       "note": ""
      },
      {
       "name": "Choco Cure",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 314,
-    "pa": 8,
-    "ma": 11,
+    "hp": 236,
+    "pa": 11,
+    "ma": 12,
     "sp": 9,
-    "atk": 14.8,
-    "human_hits": 15.6,
-    "player_hits": 8.2,
+    "atk": 36.4,
+    "human_hits": 6.3,
+    "player_hits": 6.1,
     "skills": [
      {
       "name": "Choco Beak",
-      "dmg": 14.8,
+      "dmg": 36.4,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Choco Pellets",
-      "dmg": 20.8,
-      "ratio": 1.4,
+      "dmg": 46.8,
+      "ratio": 1.29,
+      "hits": 1.22,
       "note": ""
      },
      {
       "name": "Choco Meteor",
-      "dmg": 28.6,
-      "ratio": 1.93,
+      "dmg": 64.4,
+      "ratio": 1.77,
+      "hits": 1.67,
       "note": ""
      },
      {
       "name": "Choco Cure",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 431,
-    "pa": 11,
-    "ma": 15,
+    "hp": 323,
+    "pa": 15,
+    "ma": 17,
     "sp": 10,
-    "atk": 20.4,
-    "human_hits": 14.6,
-    "player_hits": 8.7,
+    "atk": 50.7,
+    "human_hits": 5.9,
+    "player_hits": 6.5,
     "skills": [
      {
       "name": "Choco Beak",
-      "dmg": 20.4,
+      "dmg": 50.7,
       "ratio": 1.0,
+      "hits": 1.02,
       "note": ""
      },
      {
       "name": "Choco Pellets",
-      "dmg": 39.3,
-      "ratio": 1.93,
+      "dmg": 65.0,
+      "ratio": 1.28,
+      "hits": 1.31,
       "note": ""
      },
      {
       "name": "Choco Meteor",
-      "dmg": 39.0,
-      "ratio": 1.91,
+      "dmg": 91.2,
+      "ratio": 1.8,
+      "hits": 1.84,
       "note": ""
      },
      {
       "name": "Choco Cure",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
@@ -551,7 +587,7 @@
     "element": 0,
     "formula": 78,
     "x": 0,
-    "y": 4,
+    "y": 8,
     "inflict": 0,
     "ct": 0,
     "mp": 0
@@ -588,117 +624,129 @@
   },
   "cur": {
    "HPGrowth": 28,
-   "HPMultiplier": 136,
+   "HPMultiplier": 97,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 105,
    "PAGrowth": 37,
-   "PAMultiplier": 92,
+   "PAMultiplier": 123,
    "MAGrowth": 25,
-   "MAMultiplier": 85,
+   "MAMultiplier": 93,
    "Move": 3
   },
   "levels": {
    "10": {
-    "hp": 216,
-    "pa": 6,
+    "hp": 154,
+    "pa": 8,
     "ma": 6,
     "sp": 5,
-    "atk": 11.1,
-    "human_hits": 14.8,
-    "player_hits": 7.9,
+    "atk": 26.0,
+    "human_hits": 6.3,
+    "player_hits": 5.6,
     "skills": [
      {
       "name": "Tackle",
-      "dmg": 11.1,
+      "dmg": 26.0,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Eye Gouge",
       "dmg": null,
       "ratio": null,
-      "note": ""
-     },
-     {
-      "name": "Throw Stone",
-      "dmg": 5.9,
-      "ratio": 0.53,
-      "note": ""
-     },
-     {
-      "name": "Goblin Punch",
-      "dmg": null,
-      "ratio": null,
-      "note": "by HP lost"
-     }
-    ]
-   },
-   "30": {
-    "hp": 330,
-    "pa": 8,
-    "ma": 9,
-    "sp": 7,
-    "atk": 14.8,
-    "human_hits": 15.6,
-    "player_hits": 8.6,
-    "skills": [
-     {
-      "name": "Tackle",
-      "dmg": 14.8,
-      "ratio": 1.0,
-      "note": ""
-     },
-     {
-      "name": "Eye Gouge",
-      "dmg": null,
-      "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Throw Stone",
       "dmg": 7.8,
-      "ratio": 0.53,
+      "ratio": 0.3,
+      "hits": 0.28,
       "note": ""
      },
      {
       "name": "Goblin Punch",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "by HP lost"
      }
     ]
    },
-   "50": {
-    "hp": 444,
+   "30": {
+    "hp": 235,
     "pa": 11,
-    "ma": 13,
-    "sp": 8,
-    "atk": 20.4,
-    "human_hits": 14.6,
-    "player_hits": 8.9,
+    "ma": 10,
+    "sp": 7,
+    "atk": 36.4,
+    "human_hits": 6.3,
+    "player_hits": 6.1,
     "skills": [
      {
       "name": "Tackle",
-      "dmg": 20.4,
+      "dmg": 36.4,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Eye Gouge",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Throw Stone",
       "dmg": 10.7,
-      "ratio": 0.53,
+      "ratio": 0.29,
+      "hits": 0.28,
       "note": ""
      },
      {
       "name": "Goblin Punch",
       "dmg": null,
       "ratio": null,
+      "hits": null,
+      "note": "by HP lost"
+     }
+    ]
+   },
+   "50": {
+    "hp": 316,
+    "pa": 15,
+    "ma": 14,
+    "sp": 8,
+    "atk": 50.7,
+    "human_hits": 5.9,
+    "player_hits": 6.4,
+    "skills": [
+     {
+      "name": "Tackle",
+      "dmg": 50.7,
+      "ratio": 1.0,
+      "hits": 1.02,
+      "note": ""
+     },
+     {
+      "name": "Eye Gouge",
+      "dmg": null,
+      "ratio": null,
+      "hits": null,
+      "note": ""
+     },
+     {
+      "name": "Throw Stone",
+      "dmg": 14.6,
+      "ratio": 0.29,
+      "hits": 0.29,
+      "note": ""
+     },
+     {
+      "name": "Goblin Punch",
+      "dmg": null,
+      "ratio": null,
+      "hits": null,
       "note": "by HP lost"
      }
     ]
@@ -779,117 +827,129 @@
   },
   "cur": {
    "HPGrowth": 24,
-   "HPMultiplier": 120,
+   "HPMultiplier": 90,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 114,
    "PAGrowth": 37,
-   "PAMultiplier": 98,
+   "PAMultiplier": 131,
    "MAGrowth": 25,
-   "MAMultiplier": 87,
+   "MAMultiplier": 95,
    "Move": 3
   },
   "levels": {
    "10": {
-    "hp": 198,
-    "pa": 6,
-    "ma": 6,
+    "hp": 148,
+    "pa": 8,
+    "ma": 7,
     "sp": 6,
-    "atk": 11.1,
-    "human_hits": 14.8,
-    "player_hits": 7.2,
+    "atk": 26.0,
+    "human_hits": 6.3,
+    "player_hits": 5.4,
     "skills": [
      {
       "name": "Tackle",
-      "dmg": 11.1,
+      "dmg": 26.0,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Spin Punch",
-      "dmg": 11.7,
-      "ratio": 1.05,
+      "dmg": 33.8,
+      "ratio": 1.3,
+      "hits": 1.23,
       "note": ""
      },
      {
       "name": "Oily Touch",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Goblin Punch",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "by HP lost"
      }
     ]
    },
    "30": {
-    "hp": 314,
-    "pa": 9,
-    "ma": 10,
+    "hp": 236,
+    "pa": 12,
+    "ma": 11,
     "sp": 7,
-    "atk": 16.7,
-    "human_hits": 13.9,
-    "player_hits": 8.2,
+    "atk": 40.3,
+    "human_hits": 5.7,
+    "player_hits": 6.1,
     "skills": [
      {
       "name": "Tackle",
-      "dmg": 16.7,
+      "dmg": 40.3,
       "ratio": 1.0,
+      "hits": 1.05,
       "note": ""
      },
      {
       "name": "Spin Punch",
-      "dmg": 26.3,
-      "ratio": 1.58,
+      "dmg": 52.0,
+      "ratio": 1.29,
+      "hits": 1.35,
       "note": ""
      },
      {
       "name": "Oily Touch",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Goblin Punch",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "by HP lost"
      }
     ]
    },
    "50": {
-    "hp": 431,
-    "pa": 12,
-    "ma": 13,
+    "hp": 323,
+    "pa": 16,
+    "ma": 15,
     "sp": 8,
-    "atk": 22.2,
-    "human_hits": 13.4,
-    "player_hits": 8.7,
+    "atk": 53.3,
+    "human_hits": 5.6,
+    "player_hits": 6.5,
     "skills": [
      {
       "name": "Tackle",
-      "dmg": 22.2,
+      "dmg": 53.3,
       "ratio": 1.0,
+      "hits": 1.07,
       "note": ""
      },
      {
       "name": "Spin Punch",
-      "dmg": 46.8,
-      "ratio": 2.11,
+      "dmg": 68.9,
+      "ratio": 1.29,
+      "hits": 1.39,
       "note": ""
      },
      {
       "name": "Oily Touch",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Goblin Punch",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "by HP lost"
      }
     ]
@@ -970,117 +1030,129 @@
   },
   "cur": {
    "HPGrowth": 27,
-   "HPMultiplier": 143,
+   "HPMultiplier": 95,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 128,
    "PAGrowth": 37,
-   "PAMultiplier": 93,
+   "PAMultiplier": 124,
    "MAGrowth": 25,
-   "MAMultiplier": 92,
+   "MAMultiplier": 100,
    "Move": 3
   },
   "levels": {
    "10": {
-    "hp": 229,
-    "pa": 6,
-    "ma": 6,
+    "hp": 152,
+    "pa": 8,
+    "ma": 7,
     "sp": 7,
-    "atk": 11.1,
-    "human_hits": 14.8,
-    "player_hits": 8.3,
+    "atk": 26.0,
+    "human_hits": 6.3,
+    "player_hits": 5.5,
     "skills": [
      {
       "name": "Goblin Punch",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "by HP lost"
      },
      {
       "name": "Eye Gouge",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Bloodfeast",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "% drain"
      },
      {
       "name": "Beef Up",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 353,
-    "pa": 9,
-    "ma": 10,
+    "hp": 234,
+    "pa": 12,
+    "ma": 11,
     "sp": 8,
-    "atk": 16.7,
-    "human_hits": 13.9,
-    "player_hits": 9.2,
+    "atk": 40.3,
+    "human_hits": 5.7,
+    "player_hits": 6.1,
     "skills": [
      {
       "name": "Goblin Punch",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "by HP lost"
      },
      {
       "name": "Eye Gouge",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Bloodfeast",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "% drain"
      },
      {
       "name": "Beef Up",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 477,
-    "pa": 11,
-    "ma": 14,
+    "hp": 317,
+    "pa": 15,
+    "ma": 15,
     "sp": 10,
-    "atk": 20.4,
-    "human_hits": 14.6,
-    "player_hits": 9.6,
+    "atk": 50.7,
+    "human_hits": 5.9,
+    "player_hits": 6.4,
     "skills": [
      {
       "name": "Goblin Punch",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "by HP lost"
      },
      {
       "name": "Eye Gouge",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Bloodfeast",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "% drain"
      },
      {
       "name": "Beef Up",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
@@ -1161,117 +1233,129 @@
   },
   "cur": {
    "HPGrowth": 22,
-   "HPMultiplier": 101,
+   "HPMultiplier": 86,
    "SpeedGrowth": 90,
    "SpeedMultiplier": 104,
    "PAGrowth": 37,
-   "PAMultiplier": 99,
+   "PAMultiplier": 132,
    "MAGrowth": 37,
-   "MAMultiplier": 93,
+   "MAMultiplier": 102,
    "Move": 3
   },
   "levels": {
    "10": {
-    "hp": 170,
-    "pa": 6,
+    "hp": 145,
+    "pa": 8,
     "ma": 6,
     "sp": 5,
-    "atk": 11.1,
-    "human_hits": 14.8,
-    "player_hits": 6.2,
+    "atk": 26.0,
+    "human_hits": 6.3,
+    "player_hits": 5.3,
     "skills": [
      {
       "name": "Bite",
-      "dmg": 11.1,
+      "dmg": 26.0,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Self-Destruct",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "self-KO, by HP"
      },
      {
       "name": "Bomblet",
-      "dmg": 15.6,
-      "ratio": 1.4,
-      "note": ""
-     },
-     {
-      "name": "Flame Attack",
-      "dmg": 11.7,
-      "ratio": 1.05,
-      "note": ""
-     }
-    ]
-   },
-   "30": {
-    "hp": 277,
-    "pa": 9,
-    "ma": 9,
-    "sp": 6,
-    "atk": 16.7,
-    "human_hits": 13.9,
-    "player_hits": 7.2,
-    "skills": [
-     {
-      "name": "Bite",
-      "dmg": 16.7,
-      "ratio": 1.0,
-      "note": ""
-     },
-     {
-      "name": "Self-Destruct",
-      "dmg": null,
-      "ratio": null,
-      "note": "self-KO, by HP"
-     },
-     {
-      "name": "Bomblet",
-      "dmg": 23.4,
-      "ratio": 1.4,
-      "note": ""
-     },
-     {
-      "name": "Flame Attack",
-      "dmg": 17.6,
-      "ratio": 1.05,
-      "note": ""
-     }
-    ]
-   },
-   "50": {
-    "hp": 384,
-    "pa": 12,
-    "ma": 11,
-    "sp": 7,
-    "atk": 22.2,
-    "human_hits": 13.4,
-    "player_hits": 7.7,
-    "skills": [
-     {
-      "name": "Bite",
-      "dmg": 22.2,
-      "ratio": 1.0,
-      "note": ""
-     },
-     {
-      "name": "Self-Destruct",
-      "dmg": null,
-      "ratio": null,
-      "note": "self-KO, by HP"
-     },
-     {
-      "name": "Bomblet",
-      "dmg": 28.6,
-      "ratio": 1.29,
+      "dmg": 21.4,
+      "ratio": 0.82,
+      "hits": 0.78,
       "note": ""
      },
      {
       "name": "Flame Attack",
       "dmg": 21.4,
-      "ratio": 0.96,
+      "ratio": 0.82,
+      "hits": 0.78,
+      "note": ""
+     }
+    ]
+   },
+   "30": {
+    "hp": 236,
+    "pa": 12,
+    "ma": 9,
+    "sp": 6,
+    "atk": 40.3,
+    "human_hits": 5.7,
+    "player_hits": 6.1,
+    "skills": [
+     {
+      "name": "Bite",
+      "dmg": 40.3,
+      "ratio": 1.0,
+      "hits": 1.05,
+      "note": ""
+     },
+     {
+      "name": "Self-Destruct",
+      "dmg": null,
+      "ratio": null,
+      "hits": null,
+      "note": "self-KO, by HP"
+     },
+     {
+      "name": "Bomblet",
+      "dmg": 32.2,
+      "ratio": 0.8,
+      "hits": 0.84,
+      "note": ""
+     },
+     {
+      "name": "Flame Attack",
+      "dmg": 32.2,
+      "ratio": 0.8,
+      "hits": 0.84,
+      "note": ""
+     }
+    ]
+   },
+   "50": {
+    "hp": 327,
+    "pa": 16,
+    "ma": 12,
+    "sp": 7,
+    "atk": 53.3,
+    "human_hits": 5.6,
+    "player_hits": 6.6,
+    "skills": [
+     {
+      "name": "Bite",
+      "dmg": 53.3,
+      "ratio": 1.0,
+      "hits": 1.07,
+      "note": ""
+     },
+     {
+      "name": "Self-Destruct",
+      "dmg": null,
+      "ratio": null,
+      "hits": null,
+      "note": "self-KO, by HP"
+     },
+     {
+      "name": "Bomblet",
+      "dmg": 42.9,
+      "ratio": 0.8,
+      "hits": 0.86,
+      "note": ""
+     },
+     {
+      "name": "Flame Attack",
+      "dmg": 42.9,
+      "ratio": 0.8,
+      "hits": 0.86,
       "note": ""
      }
     ]
@@ -1315,7 +1399,7 @@
     "element": 0,
     "formula": 78,
     "x": 0,
-    "y": 4,
+    "y": 6,
     "inflict": 101,
     "ct": 0,
     "mp": 0
@@ -1329,7 +1413,7 @@
     "element": 128,
     "formula": 78,
     "x": 0,
-    "y": 3,
+    "y": 6,
     "inflict": 0,
     "ct": 0,
     "mp": 0
@@ -1352,117 +1436,129 @@
   },
   "cur": {
    "HPGrowth": 22,
-   "HPMultiplier": 107,
+   "HPMultiplier": 86,
    "SpeedGrowth": 90,
    "SpeedMultiplier": 115,
    "PAGrowth": 37,
-   "PAMultiplier": 94,
-   "MAGrowth": 7,
-   "MAMultiplier": 94,
+   "PAMultiplier": 125,
+   "MAGrowth": 37,
+   "MAMultiplier": 103,
    "Move": 3
   },
   "levels": {
    "10": {
-    "hp": 180,
-    "pa": 6,
-    "ma": 10,
+    "hp": 145,
+    "pa": 8,
+    "ma": 7,
     "sp": 6,
-    "atk": 11.1,
-    "human_hits": 14.8,
-    "player_hits": 6.5,
+    "atk": 26.0,
+    "human_hits": 6.3,
+    "player_hits": 5.3,
     "skills": [
      {
       "name": "Bite",
-      "dmg": 11.1,
+      "dmg": 26.0,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Bomblet",
-      "dmg": 11.7,
-      "ratio": 1.05,
+      "dmg": 33.8,
+      "ratio": 1.3,
+      "hits": 1.23,
       "note": ""
      },
      {
       "name": "Self-Destruct",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "self-KO, by HP"
      },
      {
       "name": "Fira",
-      "dmg": 43.1,
-      "ratio": 3.88,
+      "dmg": 30.2,
+      "ratio": 1.16,
+      "hits": 1.1,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 293,
-    "pa": 9,
-    "ma": 23,
+    "hp": 236,
+    "pa": 12,
+    "ma": 9,
     "sp": 7,
-    "atk": 16.7,
-    "human_hits": 13.9,
-    "player_hits": 7.6,
+    "atk": 40.3,
+    "human_hits": 5.7,
+    "player_hits": 6.1,
     "skills": [
      {
       "name": "Bite",
-      "dmg": 16.7,
+      "dmg": 40.3,
       "ratio": 1.0,
+      "hits": 1.05,
       "note": ""
      },
      {
       "name": "Bomblet",
-      "dmg": 26.3,
-      "ratio": 1.58,
+      "dmg": 52.0,
+      "ratio": 1.29,
+      "hits": 1.35,
       "note": ""
      },
      {
       "name": "Self-Destruct",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "self-KO, by HP"
      },
      {
       "name": "Fira",
-      "dmg": 99.1,
-      "ratio": 5.95,
+      "dmg": 38.8,
+      "ratio": 0.96,
+      "hits": 1.01,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 406,
-    "pa": 11,
-    "ma": 36,
+    "hp": 327,
+    "pa": 15,
+    "ma": 12,
     "sp": 8,
-    "atk": 20.4,
-    "human_hits": 14.6,
-    "player_hits": 8.2,
+    "atk": 50.7,
+    "human_hits": 5.9,
+    "player_hits": 6.6,
     "skills": [
      {
       "name": "Bite",
-      "dmg": 20.4,
+      "dmg": 50.7,
       "ratio": 1.0,
+      "hits": 1.02,
       "note": ""
      },
      {
       "name": "Bomblet",
-      "dmg": 39.3,
-      "ratio": 1.93,
+      "dmg": 65.0,
+      "ratio": 1.28,
+      "hits": 1.31,
       "note": ""
      },
      {
       "name": "Self-Destruct",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "self-KO, by HP"
      },
      {
       "name": "Fira",
-      "dmg": 155.1,
-      "ratio": 7.61,
+      "dmg": 51.7,
+      "ratio": 1.02,
+      "hits": 1.04,
       "note": ""
      }
     ]
@@ -1543,117 +1639,129 @@
   },
   "cur": {
    "HPGrowth": 29,
-   "HPMultiplier": 153,
+   "HPMultiplier": 98,
    "SpeedGrowth": 90,
    "SpeedMultiplier": 100,
    "PAGrowth": 37,
-   "PAMultiplier": 89,
+   "PAMultiplier": 119,
    "MAGrowth": 34,
-   "MAMultiplier": 96,
+   "MAMultiplier": 105,
    "Move": 3
   },
   "levels": {
    "10": {
-    "hp": 241,
-    "pa": 6,
-    "ma": 6,
+    "hp": 154,
+    "pa": 8,
+    "ma": 7,
     "sp": 5,
-    "atk": 11.1,
-    "human_hits": 14.8,
-    "player_hits": 8.8,
+    "atk": 26.0,
+    "human_hits": 6.3,
+    "player_hits": 5.6,
     "skills": [
      {
       "name": "Bite",
-      "dmg": 11.1,
+      "dmg": 26.0,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Self-Destruct",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "self-KO, by HP"
      },
      {
       "name": "Spark",
-      "dmg": 7.8,
-      "ratio": 0.7,
+      "dmg": 25.0,
+      "ratio": 0.96,
+      "hits": 0.91,
       "note": ""
      },
      {
       "name": "Bomblet",
-      "dmg": 11.7,
-      "ratio": 1.05,
+      "dmg": 33.8,
+      "ratio": 1.3,
+      "hits": 1.23,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 365,
-    "pa": 8,
-    "ma": 9,
+    "hp": 234,
+    "pa": 11,
+    "ma": 10,
     "sp": 6,
-    "atk": 14.8,
-    "human_hits": 15.6,
-    "player_hits": 9.5,
+    "atk": 36.4,
+    "human_hits": 6.3,
+    "player_hits": 6.1,
     "skills": [
      {
       "name": "Bite",
-      "dmg": 14.8,
+      "dmg": 36.4,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Self-Destruct",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "self-KO, by HP"
      },
      {
       "name": "Spark",
-      "dmg": 11.7,
-      "ratio": 0.79,
+      "dmg": 35.8,
+      "ratio": 0.98,
+      "hits": 0.93,
       "note": ""
      },
      {
       "name": "Bomblet",
-      "dmg": 20.8,
-      "ratio": 1.4,
+      "dmg": 46.8,
+      "ratio": 1.29,
+      "hits": 1.22,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 489,
-    "pa": 11,
-    "ma": 12,
+    "hp": 313,
+    "pa": 14,
+    "ma": 13,
     "sp": 7,
-    "atk": 20.4,
-    "human_hits": 14.6,
-    "player_hits": 9.8,
+    "atk": 46.8,
+    "human_hits": 6.4,
+    "player_hits": 6.3,
     "skills": [
      {
       "name": "Bite",
-      "dmg": 20.4,
+      "dmg": 46.8,
       "ratio": 1.0,
+      "hits": 0.94,
       "note": ""
      },
      {
       "name": "Self-Destruct",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "self-KO, by HP"
      },
      {
       "name": "Spark",
-      "dmg": 15.6,
-      "ratio": 0.77,
+      "dmg": 46.5,
+      "ratio": 0.99,
+      "hits": 0.94,
       "note": ""
      },
      {
       "name": "Bomblet",
-      "dmg": 39.3,
-      "ratio": 1.93,
+      "dmg": 59.8,
+      "ratio": 1.28,
+      "hits": 1.2,
       "note": ""
      }
     ]
@@ -1697,7 +1805,7 @@
     "element": 128,
     "formula": 78,
     "x": 0,
-    "y": 2,
+    "y": 6,
     "inflict": 0,
     "ct": 0,
     "mp": 0
@@ -1734,117 +1842,129 @@
   },
   "cur": {
    "HPGrowth": 22,
-   "HPMultiplier": 107,
+   "HPMultiplier": 86,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 116,
    "PAGrowth": 39,
-   "PAMultiplier": 89,
+   "PAMultiplier": 119,
    "MAGrowth": 37,
-   "MAMultiplier": 91,
+   "MAMultiplier": 99,
    "Move": 4
   },
   "levels": {
    "10": {
-    "hp": 180,
-    "pa": 5,
+    "hp": 145,
+    "pa": 8,
     "ma": 6,
     "sp": 6,
-    "atk": 9.3,
-    "human_hits": 17.8,
-    "player_hits": 6.5,
+    "atk": 26.0,
+    "human_hits": 6.3,
+    "player_hits": 5.3,
     "skills": [
      {
       "name": "Claw",
-      "dmg": 9.3,
+      "dmg": 26.0,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Venom Fang",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Salve",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Cat Scratch",
-      "dmg": 14.6,
-      "ratio": 1.58,
+      "dmg": 33.8,
+      "ratio": 1.3,
+      "hits": 1.23,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 293,
-    "pa": 8,
-    "ma": 8,
+    "hp": 236,
+    "pa": 11,
+    "ma": 9,
     "sp": 7,
-    "atk": 14.8,
-    "human_hits": 15.6,
-    "player_hits": 7.6,
+    "atk": 36.4,
+    "human_hits": 6.3,
+    "player_hits": 6.1,
     "skills": [
      {
       "name": "Claw",
-      "dmg": 14.8,
+      "dmg": 36.4,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Venom Fang",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Salve",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Cat Scratch",
-      "dmg": 23.4,
-      "ratio": 1.58,
+      "dmg": 46.8,
+      "ratio": 1.29,
+      "hits": 1.22,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 406,
-    "pa": 10,
-    "ma": 11,
+    "hp": 327,
+    "pa": 14,
+    "ma": 12,
     "sp": 9,
-    "atk": 18.5,
-    "human_hits": 16.1,
-    "player_hits": 8.2,
+    "atk": 46.8,
+    "human_hits": 6.4,
+    "player_hits": 6.6,
     "skills": [
      {
       "name": "Claw",
-      "dmg": 18.5,
+      "dmg": 46.8,
       "ratio": 1.0,
+      "hits": 0.94,
       "note": ""
      },
      {
       "name": "Venom Fang",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Salve",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Cat Scratch",
-      "dmg": 29.2,
-      "ratio": 1.58,
+      "dmg": 59.8,
+      "ratio": 1.28,
+      "hits": 1.2,
       "note": ""
      }
     ]
@@ -1900,7 +2020,7 @@
     "area": 0,
     "vert": 2,
     "element": 0,
-    "formula": 55,
+    "formula": 49,
     "x": 0,
     "y": 8,
     "inflict": 0,
@@ -1925,117 +2045,129 @@
   },
   "cur": {
    "HPGrowth": 28,
-   "HPMultiplier": 143,
+   "HPMultiplier": 97,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 129,
    "PAGrowth": 39,
-   "PAMultiplier": 96,
+   "PAMultiplier": 128,
    "MAGrowth": 37,
-   "MAMultiplier": 105,
+   "MAMultiplier": 115,
    "Move": 4
   },
   "levels": {
    "10": {
-    "hp": 227,
-    "pa": 6,
+    "hp": 154,
+    "pa": 8,
     "ma": 7,
     "sp": 7,
-    "atk": 11.1,
-    "human_hits": 14.8,
-    "player_hits": 8.3,
+    "atk": 26.0,
+    "human_hits": 6.3,
+    "player_hits": 5.6,
     "skills": [
      {
       "name": "Claw",
-      "dmg": 11.1,
+      "dmg": 26.0,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Cat Scratch",
-      "dmg": 17.6,
-      "ratio": 1.58,
+      "dmg": 33.8,
+      "ratio": 1.3,
+      "hits": 1.23,
       "note": ""
      },
      {
       "name": "Venom Fang",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Blaster",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 347,
-    "pa": 9,
-    "ma": 10,
+    "hp": 235,
+    "pa": 12,
+    "ma": 11,
     "sp": 8,
-    "atk": 16.7,
-    "human_hits": 13.9,
-    "player_hits": 9.0,
+    "atk": 40.3,
+    "human_hits": 5.7,
+    "player_hits": 6.1,
     "skills": [
      {
       "name": "Claw",
-      "dmg": 16.7,
+      "dmg": 40.3,
       "ratio": 1.0,
+      "hits": 1.05,
       "note": ""
      },
      {
       "name": "Cat Scratch",
-      "dmg": 26.3,
-      "ratio": 1.58,
+      "dmg": 52.0,
+      "ratio": 1.29,
+      "hits": 1.35,
       "note": ""
      },
      {
       "name": "Venom Fang",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Blaster",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 467,
-    "pa": 11,
-    "ma": 13,
+    "hp": 316,
+    "pa": 15,
+    "ma": 14,
     "sp": 10,
-    "atk": 20.4,
-    "human_hits": 14.6,
-    "player_hits": 9.4,
+    "atk": 50.7,
+    "human_hits": 5.9,
+    "player_hits": 6.4,
     "skills": [
      {
       "name": "Claw",
-      "dmg": 20.4,
+      "dmg": 50.7,
       "ratio": 1.0,
+      "hits": 1.02,
       "note": ""
      },
      {
       "name": "Cat Scratch",
-      "dmg": 32.2,
-      "ratio": 1.58,
+      "dmg": 65.0,
+      "ratio": 1.28,
+      "hits": 1.31,
       "note": ""
      },
      {
       "name": "Venom Fang",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Blaster",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
@@ -2063,7 +2195,7 @@
     "area": 0,
     "vert": 2,
     "element": 0,
-    "formula": 55,
+    "formula": 49,
     "x": 0,
     "y": 8,
     "inflict": 0,
@@ -2116,117 +2248,129 @@
   },
   "cur": {
    "HPGrowth": 29,
-   "HPMultiplier": 156,
+   "HPMultiplier": 98,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 134,
    "PAGrowth": 39,
-   "PAMultiplier": 94,
+   "PAMultiplier": 125,
    "MAGrowth": 37,
-   "MAMultiplier": 85,
+   "MAMultiplier": 93,
    "Move": 4
   },
   "levels": {
    "10": {
-    "hp": 246,
-    "pa": 6,
-    "ma": 5,
+    "hp": 154,
+    "pa": 8,
+    "ma": 6,
     "sp": 7,
-    "atk": 11.1,
-    "human_hits": 14.8,
-    "player_hits": 8.9,
+    "atk": 26.0,
+    "human_hits": 6.3,
+    "player_hits": 5.6,
     "skills": [
      {
       "name": "Claw",
-      "dmg": 11.1,
+      "dmg": 26.0,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Cat Scratch",
-      "dmg": 17.6,
-      "ratio": 1.58,
+      "dmg": 33.8,
+      "ratio": 1.3,
+      "hits": 1.23,
       "note": ""
      },
      {
       "name": "Blaster",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Blood Drain",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "% drain"
      }
     ]
    },
    "30": {
-    "hp": 372,
-    "pa": 8,
-    "ma": 8,
+    "hp": 234,
+    "pa": 11,
+    "ma": 9,
     "sp": 8,
-    "atk": 14.8,
-    "human_hits": 15.6,
-    "player_hits": 9.7,
+    "atk": 36.4,
+    "human_hits": 6.3,
+    "player_hits": 6.1,
     "skills": [
      {
       "name": "Claw",
-      "dmg": 14.8,
+      "dmg": 36.4,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Cat Scratch",
-      "dmg": 23.4,
-      "ratio": 1.58,
+      "dmg": 46.8,
+      "ratio": 1.29,
+      "hits": 1.22,
       "note": ""
      },
      {
       "name": "Blaster",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Blood Drain",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "% drain"
      }
     ]
    },
    "50": {
-    "hp": 499,
-    "pa": 11,
-    "ma": 10,
+    "hp": 313,
+    "pa": 15,
+    "ma": 11,
     "sp": 10,
-    "atk": 20.4,
-    "human_hits": 14.6,
-    "player_hits": 10.0,
+    "atk": 50.7,
+    "human_hits": 5.9,
+    "player_hits": 6.3,
     "skills": [
      {
       "name": "Claw",
-      "dmg": 20.4,
+      "dmg": 50.7,
       "ratio": 1.0,
+      "hits": 1.02,
       "note": ""
      },
      {
       "name": "Cat Scratch",
-      "dmg": 32.2,
-      "ratio": 1.58,
+      "dmg": 65.0,
+      "ratio": 1.28,
+      "hits": 1.31,
       "note": ""
      },
      {
       "name": "Blaster",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Blood Drain",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "% drain"
      }
     ]
@@ -2254,7 +2398,7 @@
     "area": 0,
     "vert": 2,
     "element": 0,
-    "formula": 55,
+    "formula": 49,
     "x": 0,
     "y": 8,
     "inflict": 0,
@@ -2307,117 +2451,129 @@
   },
   "cur": {
    "HPGrowth": 26,
-   "HPMultiplier": 125,
+   "HPMultiplier": 93,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 111,
    "PAGrowth": 38,
-   "PAMultiplier": 90,
+   "PAMultiplier": 120,
    "MAGrowth": 37,
-   "MAMultiplier": 96,
+   "MAMultiplier": 105,
    "Move": 3
   },
   "levels": {
    "10": {
-    "hp": 202,
-    "pa": 6,
-    "ma": 6,
+    "hp": 150,
+    "pa": 8,
+    "ma": 7,
     "sp": 6,
-    "atk": 11.1,
-    "human_hits": 14.8,
-    "player_hits": 7.3,
+    "atk": 26.0,
+    "human_hits": 6.3,
+    "player_hits": 5.5,
     "skills": [
      {
       "name": "Tentacles",
-      "dmg": 11.1,
+      "dmg": 26.0,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Ink",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Esuna",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Dischord",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 315,
-    "pa": 8,
-    "ma": 9,
+    "hp": 234,
+    "pa": 11,
+    "ma": 10,
     "sp": 7,
-    "atk": 14.8,
-    "human_hits": 15.6,
-    "player_hits": 8.2,
+    "atk": 36.4,
+    "human_hits": 6.3,
+    "player_hits": 6.1,
     "skills": [
      {
       "name": "Tentacles",
-      "dmg": 14.8,
+      "dmg": 36.4,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Ink",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Esuna",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Dischord",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 427,
-    "pa": 11,
-    "ma": 12,
+    "hp": 318,
+    "pa": 14,
+    "ma": 13,
     "sp": 8,
-    "atk": 20.4,
-    "human_hits": 14.6,
-    "player_hits": 8.6,
+    "atk": 46.8,
+    "human_hits": 6.4,
+    "player_hits": 6.4,
     "skills": [
      {
       "name": "Tentacles",
-      "dmg": 20.4,
+      "dmg": 46.8,
       "ratio": 1.0,
+      "hits": 0.94,
       "note": ""
      },
      {
       "name": "Ink",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Esuna",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Dischord",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
@@ -2498,117 +2654,129 @@
   },
   "cur": {
    "HPGrowth": 28,
-   "HPMultiplier": 143,
+   "HPMultiplier": 97,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 101,
    "PAGrowth": 37,
-   "PAMultiplier": 92,
+   "PAMultiplier": 123,
    "MAGrowth": 37,
-   "MAMultiplier": 96,
+   "MAMultiplier": 105,
    "Move": 3
   },
   "levels": {
    "10": {
-    "hp": 227,
-    "pa": 6,
-    "ma": 6,
+    "hp": 154,
+    "pa": 8,
+    "ma": 7,
     "sp": 5,
-    "atk": 11.1,
-    "human_hits": 14.8,
-    "player_hits": 8.3,
+    "atk": 26.0,
+    "human_hits": 6.3,
+    "player_hits": 5.6,
     "skills": [
      {
       "name": "Tentacles",
-      "dmg": 11.1,
+      "dmg": 26.0,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Ink",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Dischord",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Mind Blast",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 347,
-    "pa": 8,
-    "ma": 9,
+    "hp": 235,
+    "pa": 11,
+    "ma": 10,
     "sp": 6,
-    "atk": 14.8,
-    "human_hits": 15.6,
-    "player_hits": 9.0,
+    "atk": 36.4,
+    "human_hits": 6.3,
+    "player_hits": 6.1,
     "skills": [
      {
       "name": "Tentacles",
-      "dmg": 14.8,
+      "dmg": 36.4,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Ink",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Dischord",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Mind Blast",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 467,
-    "pa": 11,
-    "ma": 12,
+    "hp": 316,
+    "pa": 15,
+    "ma": 13,
     "sp": 7,
-    "atk": 20.4,
-    "human_hits": 14.6,
-    "player_hits": 9.4,
+    "atk": 50.7,
+    "human_hits": 5.9,
+    "player_hits": 6.4,
     "skills": [
      {
       "name": "Tentacles",
-      "dmg": 20.4,
+      "dmg": 50.7,
       "ratio": 1.0,
+      "hits": 1.02,
       "note": ""
      },
      {
       "name": "Ink",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Dischord",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Mind Blast",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
@@ -2689,117 +2857,129 @@
   },
   "cur": {
    "HPGrowth": 26,
-   "HPMultiplier": 133,
+   "HPMultiplier": 93,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 112,
    "PAGrowth": 37,
-   "PAMultiplier": 93,
+   "PAMultiplier": 124,
    "MAGrowth": 37,
-   "MAMultiplier": 92,
+   "MAMultiplier": 100,
    "Move": 3
   },
   "levels": {
    "10": {
-    "hp": 215,
-    "pa": 6,
+    "hp": 150,
+    "pa": 8,
     "ma": 6,
     "sp": 6,
-    "atk": 11.1,
-    "human_hits": 14.8,
-    "player_hits": 7.8,
+    "atk": 26.0,
+    "human_hits": 6.3,
+    "player_hits": 5.5,
     "skills": [
      {
       "name": "Tentacles",
-      "dmg": 11.1,
+      "dmg": 26.0,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Ink",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Mind Blast",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Level Drain",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 335,
-    "pa": 9,
-    "ma": 8,
+    "hp": 234,
+    "pa": 12,
+    "ma": 9,
     "sp": 7,
-    "atk": 16.7,
-    "human_hits": 13.9,
-    "player_hits": 8.7,
+    "atk": 40.3,
+    "human_hits": 5.7,
+    "player_hits": 6.1,
     "skills": [
      {
       "name": "Tentacles",
-      "dmg": 16.7,
+      "dmg": 40.3,
       "ratio": 1.0,
+      "hits": 1.05,
       "note": ""
      },
      {
       "name": "Ink",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Mind Blast",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Level Drain",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 454,
-    "pa": 11,
-    "ma": 11,
+    "hp": 318,
+    "pa": 15,
+    "ma": 12,
     "sp": 8,
-    "atk": 20.4,
-    "human_hits": 14.6,
-    "player_hits": 9.1,
+    "atk": 50.7,
+    "human_hits": 5.9,
+    "player_hits": 6.4,
     "skills": [
      {
       "name": "Tentacles",
-      "dmg": 20.4,
+      "dmg": 50.7,
       "ratio": 1.0,
+      "hits": 1.02,
       "note": ""
      },
      {
       "name": "Ink",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Mind Blast",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Level Drain",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
@@ -2880,117 +3060,129 @@
   },
   "cur": {
    "HPGrowth": 28,
-   "HPMultiplier": 136,
+   "HPMultiplier": 97,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 120,
    "PAGrowth": 36,
-   "PAMultiplier": 92,
+   "PAMultiplier": 123,
    "MAGrowth": 25,
-   "MAMultiplier": 90,
+   "MAMultiplier": 98,
    "Move": 3
   },
   "levels": {
    "10": {
-    "hp": 216,
-    "pa": 6,
-    "ma": 6,
+    "hp": 154,
+    "pa": 8,
+    "ma": 7,
     "sp": 6,
-    "atk": 11.1,
-    "human_hits": 14.8,
-    "player_hits": 7.9,
+    "atk": 26.0,
+    "human_hits": 6.3,
+    "player_hits": 5.6,
     "skills": [
      {
       "name": "Chop",
-      "dmg": 11.1,
+      "dmg": 26.0,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Thunder Anima",
-      "dmg": 7.8,
-      "ratio": 0.7,
+      "dmg": 25.0,
+      "ratio": 0.96,
+      "hits": 0.91,
       "note": ""
      },
      {
       "name": "Chant",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "max HP / 5 heal"
      },
      {
       "name": "Water Anima",
-      "dmg": 7.8,
-      "ratio": 0.7,
+      "dmg": 25.0,
+      "ratio": 0.96,
+      "hits": 0.91,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 330,
-    "pa": 9,
-    "ma": 10,
+    "hp": 235,
+    "pa": 12,
+    "ma": 11,
     "sp": 8,
-    "atk": 16.7,
-    "human_hits": 13.9,
-    "player_hits": 8.6,
+    "atk": 40.3,
+    "human_hits": 5.7,
+    "player_hits": 6.1,
     "skills": [
      {
       "name": "Chop",
-      "dmg": 16.7,
+      "dmg": 40.3,
       "ratio": 1.0,
+      "hits": 1.05,
       "note": ""
      },
      {
       "name": "Thunder Anima",
-      "dmg": 13.0,
-      "ratio": 0.78,
+      "dmg": 39.3,
+      "ratio": 0.98,
+      "hits": 1.02,
       "note": ""
      },
      {
       "name": "Chant",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "max HP / 5 heal"
      },
      {
       "name": "Water Anima",
-      "dmg": 13.0,
-      "ratio": 0.78,
+      "dmg": 39.3,
+      "ratio": 0.98,
+      "hits": 1.02,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 444,
-    "pa": 11,
-    "ma": 14,
+    "hp": 316,
+    "pa": 15,
+    "ma": 15,
     "sp": 9,
-    "atk": 20.4,
-    "human_hits": 14.6,
-    "player_hits": 8.9,
+    "atk": 50.7,
+    "human_hits": 5.9,
+    "player_hits": 6.4,
     "skills": [
      {
       "name": "Chop",
-      "dmg": 20.4,
+      "dmg": 50.7,
       "ratio": 1.0,
+      "hits": 1.02,
       "note": ""
      },
      {
       "name": "Thunder Anima",
-      "dmg": 18.2,
-      "ratio": 0.89,
+      "dmg": 53.6,
+      "ratio": 1.06,
+      "hits": 1.08,
       "note": ""
      },
      {
       "name": "Chant",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "max HP / 5 heal"
      },
      {
       "name": "Water Anima",
-      "dmg": 18.2,
-      "ratio": 0.89,
+      "dmg": 53.6,
+      "ratio": 1.06,
+      "hits": 1.08,
       "note": ""
      }
     ]
@@ -3020,7 +3212,7 @@
     "element": 64,
     "formula": 78,
     "x": 0,
-    "y": 2,
+    "y": 6,
     "inflict": 0,
     "ct": 0,
     "mp": 0
@@ -3048,7 +3240,7 @@
     "element": 4,
     "formula": 78,
     "x": 0,
-    "y": 2,
+    "y": 6,
     "inflict": 0,
     "ct": 0,
     "mp": 0
@@ -3071,117 +3263,129 @@
   },
   "cur": {
    "HPGrowth": 22,
-   "HPMultiplier": 110,
+   "HPMultiplier": 86,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 106,
    "PAGrowth": 36,
-   "PAMultiplier": 93,
+   "PAMultiplier": 124,
    "MAGrowth": 25,
-   "MAMultiplier": 110,
+   "MAMultiplier": 120,
    "Move": 3
   },
   "levels": {
    "10": {
-    "hp": 185,
-    "pa": 6,
+    "hp": 145,
+    "pa": 8,
     "ma": 8,
     "sp": 5,
-    "atk": 11.1,
-    "human_hits": 14.8,
-    "player_hits": 6.7,
+    "atk": 26.0,
+    "human_hits": 6.3,
+    "player_hits": 5.3,
     "skills": [
      {
       "name": "Chop",
-      "dmg": 11.1,
+      "dmg": 26.0,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Water Anima",
-      "dmg": 10.4,
-      "ratio": 0.94,
+      "dmg": 28.6,
+      "ratio": 1.1,
+      "hits": 1.04,
       "note": ""
      },
      {
       "name": "Salve",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Ice Anima",
-      "dmg": 10.4,
-      "ratio": 0.94,
+      "dmg": 28.6,
+      "ratio": 1.1,
+      "hits": 1.04,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 302,
-    "pa": 9,
-    "ma": 12,
+    "hp": 236,
+    "pa": 12,
+    "ma": 13,
     "sp": 7,
-    "atk": 16.7,
-    "human_hits": 13.9,
-    "player_hits": 7.8,
+    "atk": 40.3,
+    "human_hits": 5.7,
+    "player_hits": 6.1,
     "skills": [
      {
       "name": "Chop",
-      "dmg": 16.7,
+      "dmg": 40.3,
       "ratio": 1.0,
+      "hits": 1.05,
       "note": ""
      },
      {
       "name": "Water Anima",
-      "dmg": 15.6,
-      "ratio": 0.94,
+      "dmg": 46.5,
+      "ratio": 1.15,
+      "hits": 1.21,
       "note": ""
      },
      {
       "name": "Salve",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Ice Anima",
-      "dmg": 15.6,
-      "ratio": 0.94,
+      "dmg": 46.5,
+      "ratio": 1.15,
+      "hits": 1.21,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 418,
-    "pa": 11,
-    "ma": 17,
+    "hp": 327,
+    "pa": 15,
+    "ma": 19,
     "sp": 8,
-    "atk": 20.4,
-    "human_hits": 14.6,
-    "player_hits": 8.4,
+    "atk": 50.7,
+    "human_hits": 5.9,
+    "player_hits": 6.6,
     "skills": [
      {
       "name": "Chop",
-      "dmg": 20.4,
+      "dmg": 50.7,
       "ratio": 1.0,
+      "hits": 1.02,
       "note": ""
      },
      {
       "name": "Water Anima",
-      "dmg": 22.1,
-      "ratio": 1.08,
+      "dmg": 67.9,
+      "ratio": 1.34,
+      "hits": 1.37,
       "note": ""
      },
      {
       "name": "Salve",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Ice Anima",
-      "dmg": 22.1,
-      "ratio": 1.08,
+      "dmg": 67.9,
+      "ratio": 1.34,
+      "hits": 1.37,
       "note": ""
      }
     ]
@@ -3211,7 +3415,7 @@
     "element": 4,
     "formula": 78,
     "x": 0,
-    "y": 2,
+    "y": 6,
     "inflict": 0,
     "ct": 0,
     "mp": 0
@@ -3239,7 +3443,7 @@
     "element": 32,
     "formula": 78,
     "x": 0,
-    "y": 2,
+    "y": 6,
     "inflict": 0,
     "ct": 0,
     "mp": 0
@@ -3262,117 +3466,129 @@
   },
   "cur": {
    "HPGrowth": 25,
-   "HPMultiplier": 134,
+   "HPMultiplier": 92,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 102,
    "PAGrowth": 36,
-   "PAMultiplier": 87,
+   "PAMultiplier": 116,
    "MAGrowth": 37,
-   "MAMultiplier": 100,
+   "MAMultiplier": 109,
    "Move": 3
   },
   "levels": {
    "10": {
-    "hp": 219,
-    "pa": 5,
-    "ma": 6,
+    "hp": 150,
+    "pa": 7,
+    "ma": 7,
     "sp": 5,
-    "atk": 9.3,
-    "human_hits": 17.8,
-    "player_hits": 8.0,
+    "atk": 23.4,
+    "human_hits": 7.1,
+    "player_hits": 5.5,
     "skills": [
      {
       "name": "Chop",
-      "dmg": 9.3,
+      "dmg": 23.4,
       "ratio": 1.0,
+      "hits": 0.85,
       "note": ""
      },
      {
       "name": "Ice Anima",
-      "dmg": 7.8,
-      "ratio": 0.84,
+      "dmg": 25.0,
+      "ratio": 1.07,
+      "hits": 0.91,
       "note": ""
      },
      {
       "name": "Wind Anima",
-      "dmg": 11.7,
-      "ratio": 1.26,
+      "dmg": 25.0,
+      "ratio": 1.07,
+      "hits": 0.91,
       "note": ""
      },
      {
       "name": "Zombie",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 344,
-    "pa": 8,
-    "ma": 9,
+    "hp": 236,
+    "pa": 11,
+    "ma": 10,
     "sp": 6,
-    "atk": 14.8,
-    "human_hits": 15.6,
-    "player_hits": 8.9,
+    "atk": 36.4,
+    "human_hits": 6.3,
+    "player_hits": 6.1,
     "skills": [
      {
       "name": "Chop",
-      "dmg": 14.8,
+      "dmg": 36.4,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Ice Anima",
-      "dmg": 11.7,
-      "ratio": 0.79,
+      "dmg": 35.8,
+      "ratio": 0.98,
+      "hits": 0.93,
       "note": ""
      },
      {
       "name": "Wind Anima",
-      "dmg": 17.6,
-      "ratio": 1.18,
+      "dmg": 35.8,
+      "ratio": 0.98,
+      "hits": 0.93,
       "note": ""
      },
      {
       "name": "Zombie",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 469,
-    "pa": 11,
-    "ma": 12,
+    "hp": 322,
+    "pa": 14,
+    "ma": 13,
     "sp": 8,
-    "atk": 20.4,
-    "human_hits": 14.6,
-    "player_hits": 9.4,
+    "atk": 46.8,
+    "human_hits": 6.4,
+    "player_hits": 6.5,
     "skills": [
      {
       "name": "Chop",
-      "dmg": 20.4,
+      "dmg": 46.8,
       "ratio": 1.0,
+      "hits": 0.94,
       "note": ""
      },
      {
       "name": "Ice Anima",
-      "dmg": 15.6,
-      "ratio": 0.77,
+      "dmg": 46.5,
+      "ratio": 0.99,
+      "hits": 0.94,
       "note": ""
      },
      {
       "name": "Wind Anima",
-      "dmg": 23.4,
-      "ratio": 1.15,
+      "dmg": 46.5,
+      "ratio": 0.99,
+      "hits": 0.94,
       "note": ""
      },
      {
       "name": "Zombie",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
@@ -3402,7 +3618,7 @@
     "element": 32,
     "formula": 78,
     "x": 0,
-    "y": 2,
+    "y": 6,
     "inflict": 0,
     "ct": 0,
     "mp": 0
@@ -3416,7 +3632,7 @@
     "element": 16,
     "formula": 78,
     "x": 0,
-    "y": 3,
+    "y": 6,
     "inflict": 0,
     "ct": 0,
     "mp": 0
@@ -3453,117 +3669,129 @@
   },
   "cur": {
    "HPGrowth": 22,
-   "HPMultiplier": 103,
+   "HPMultiplier": 86,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 103,
    "PAGrowth": 37,
-   "PAMultiplier": 94,
+   "PAMultiplier": 125,
    "MAGrowth": 25,
-   "MAMultiplier": 105,
+   "MAMultiplier": 115,
    "Move": 4
   },
   "levels": {
    "10": {
-    "hp": 174,
-    "pa": 6,
-    "ma": 7,
+    "hp": 145,
+    "pa": 8,
+    "ma": 8,
     "sp": 5,
-    "atk": 11.1,
-    "human_hits": 14.8,
-    "player_hits": 6.3,
+    "atk": 26.0,
+    "human_hits": 6.3,
+    "player_hits": 5.3,
     "skills": [
      {
       "name": "Ectoplasm",
-      "dmg": 11.1,
+      "dmg": 26.0,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Sleep Touch",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Manaburn",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "MP-based"
      },
      {
       "name": "Oily Touch",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 282,
-    "pa": 9,
-    "ma": 12,
+    "hp": 236,
+    "pa": 12,
+    "ma": 13,
     "sp": 6,
-    "atk": 16.7,
-    "human_hits": 13.9,
-    "player_hits": 7.3,
+    "atk": 40.3,
+    "human_hits": 5.7,
+    "player_hits": 6.1,
     "skills": [
      {
       "name": "Ectoplasm",
-      "dmg": 16.7,
+      "dmg": 40.3,
       "ratio": 1.0,
+      "hits": 1.05,
       "note": ""
      },
      {
       "name": "Sleep Touch",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Manaburn",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "MP-based"
      },
      {
       "name": "Oily Touch",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 391,
-    "pa": 11,
-    "ma": 16,
+    "hp": 327,
+    "pa": 15,
+    "ma": 18,
     "sp": 8,
-    "atk": 20.4,
-    "human_hits": 14.6,
-    "player_hits": 7.9,
+    "atk": 50.7,
+    "human_hits": 5.9,
+    "player_hits": 6.6,
     "skills": [
      {
       "name": "Ectoplasm",
-      "dmg": 20.4,
+      "dmg": 50.7,
       "ratio": 1.0,
+      "hits": 1.02,
       "note": ""
      },
      {
       "name": "Sleep Touch",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Manaburn",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "MP-based"
      },
      {
       "name": "Oily Touch",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
@@ -3644,117 +3872,129 @@
   },
   "cur": {
    "HPGrowth": 22,
-   "HPMultiplier": 110,
+   "HPMultiplier": 86,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 110,
    "PAGrowth": 37,
-   "PAMultiplier": 97,
+   "PAMultiplier": 129,
    "MAGrowth": 25,
-   "MAMultiplier": 106,
+   "MAMultiplier": 116,
    "Move": 4
   },
   "levels": {
    "10": {
-    "hp": 185,
-    "pa": 6,
-    "ma": 7,
+    "hp": 145,
+    "pa": 8,
+    "ma": 8,
     "sp": 6,
-    "atk": 11.1,
-    "human_hits": 14.8,
-    "player_hits": 6.7,
+    "atk": 26.0,
+    "human_hits": 6.3,
+    "player_hits": 5.3,
     "skills": [
      {
       "name": "Ectoplasm",
-      "dmg": 11.1,
+      "dmg": 26.0,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Oily Touch",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Stop",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Drain Touch",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "% drain"
      }
     ]
    },
    "30": {
-    "hp": 302,
-    "pa": 9,
-    "ma": 12,
+    "hp": 236,
+    "pa": 12,
+    "ma": 13,
     "sp": 7,
-    "atk": 16.7,
-    "human_hits": 13.9,
-    "player_hits": 7.8,
+    "atk": 40.3,
+    "human_hits": 5.7,
+    "player_hits": 6.1,
     "skills": [
      {
       "name": "Ectoplasm",
-      "dmg": 16.7,
+      "dmg": 40.3,
       "ratio": 1.0,
+      "hits": 1.05,
       "note": ""
      },
      {
       "name": "Oily Touch",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Stop",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Drain Touch",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "% drain"
      }
     ]
    },
    "50": {
-    "hp": 418,
-    "pa": 12,
-    "ma": 16,
+    "hp": 327,
+    "pa": 16,
+    "ma": 18,
     "sp": 8,
-    "atk": 22.2,
-    "human_hits": 13.4,
-    "player_hits": 8.4,
+    "atk": 53.3,
+    "human_hits": 5.6,
+    "player_hits": 6.6,
     "skills": [
      {
       "name": "Ectoplasm",
-      "dmg": 22.2,
+      "dmg": 53.3,
       "ratio": 1.0,
+      "hits": 1.07,
       "note": ""
      },
      {
       "name": "Oily Touch",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Stop",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Drain Touch",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "% drain"
      }
     ]
@@ -3835,117 +4075,129 @@
   },
   "cur": {
    "HPGrowth": 26,
-   "HPMultiplier": 133,
+   "HPMultiplier": 93,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 121,
    "PAGrowth": 37,
-   "PAMultiplier": 88,
+   "PAMultiplier": 117,
    "MAGrowth": 25,
-   "MAMultiplier": 110,
+   "MAMultiplier": 120,
    "Move": 5
   },
   "levels": {
    "10": {
-    "hp": 215,
-    "pa": 5,
+    "hp": 150,
+    "pa": 7,
     "ma": 8,
     "sp": 6,
-    "atk": 9.3,
-    "human_hits": 17.8,
-    "player_hits": 7.8,
+    "atk": 23.4,
+    "human_hits": 7.1,
+    "player_hits": 5.5,
     "skills": [
      {
       "name": "Ectoplasm",
-      "dmg": 9.3,
+      "dmg": 23.4,
       "ratio": 1.0,
+      "hits": 0.85,
       "note": ""
      },
      {
       "name": "Drain Touch",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "% drain"
      },
      {
       "name": "Corruption",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Zombie Touch",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 335,
-    "pa": 8,
-    "ma": 12,
+    "hp": 234,
+    "pa": 11,
+    "ma": 13,
     "sp": 8,
-    "atk": 14.8,
-    "human_hits": 15.6,
-    "player_hits": 8.7,
+    "atk": 36.4,
+    "human_hits": 6.3,
+    "player_hits": 6.1,
     "skills": [
      {
       "name": "Ectoplasm",
-      "dmg": 14.8,
+      "dmg": 36.4,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Drain Touch",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "% drain"
      },
      {
       "name": "Corruption",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Zombie Touch",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 454,
-    "pa": 11,
-    "ma": 17,
+    "hp": 318,
+    "pa": 14,
+    "ma": 19,
     "sp": 9,
-    "atk": 20.4,
-    "human_hits": 14.6,
-    "player_hits": 9.1,
+    "atk": 46.8,
+    "human_hits": 6.4,
+    "player_hits": 6.4,
     "skills": [
      {
       "name": "Ectoplasm",
-      "dmg": 20.4,
+      "dmg": 46.8,
       "ratio": 1.0,
+      "hits": 0.94,
       "note": ""
      },
      {
       "name": "Drain Touch",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "% drain"
      },
      {
       "name": "Corruption",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Zombie Touch",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
@@ -4026,117 +4278,129 @@
   },
   "cur": {
    "HPGrowth": 22,
-   "HPMultiplier": 107,
+   "HPMultiplier": 86,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 104,
    "PAGrowth": 38,
-   "PAMultiplier": 93,
+   "PAMultiplier": 124,
    "MAGrowth": 37,
-   "MAMultiplier": 89,
+   "MAMultiplier": 97,
    "Move": 5
   },
   "levels": {
    "10": {
-    "hp": 180,
-    "pa": 6,
+    "hp": 145,
+    "pa": 8,
     "ma": 6,
     "sp": 5,
-    "atk": 11.1,
-    "human_hits": 14.8,
-    "player_hits": 6.5,
+    "atk": 26.0,
+    "human_hits": 6.3,
+    "player_hits": 5.3,
     "skills": [
      {
       "name": "Wing Buffet",
-      "dmg": 11.1,
+      "dmg": 26.0,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Quick",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Trepidation",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Dread Gaze",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 293,
-    "pa": 8,
-    "ma": 8,
+    "hp": 236,
+    "pa": 11,
+    "ma": 9,
     "sp": 6,
-    "atk": 14.8,
-    "human_hits": 15.6,
-    "player_hits": 7.6,
+    "atk": 36.4,
+    "human_hits": 6.3,
+    "player_hits": 6.1,
     "skills": [
      {
       "name": "Wing Buffet",
-      "dmg": 14.8,
+      "dmg": 36.4,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Quick",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Trepidation",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Dread Gaze",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 406,
-    "pa": 11,
-    "ma": 11,
+    "hp": 327,
+    "pa": 15,
+    "ma": 12,
     "sp": 8,
-    "atk": 20.4,
-    "human_hits": 14.6,
-    "player_hits": 8.2,
+    "atk": 50.7,
+    "human_hits": 5.9,
+    "player_hits": 6.6,
     "skills": [
      {
       "name": "Wing Buffet",
-      "dmg": 20.4,
+      "dmg": 50.7,
       "ratio": 1.0,
+      "hits": 1.02,
       "note": ""
      },
      {
       "name": "Quick",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Trepidation",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Dread Gaze",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
@@ -4217,117 +4481,129 @@
   },
   "cur": {
    "HPGrowth": 21,
-   "HPMultiplier": 104,
+   "HPMultiplier": 84,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 95,
    "PAGrowth": 38,
-   "PAMultiplier": 103,
+   "PAMultiplier": 138,
    "MAGrowth": 37,
-   "MAMultiplier": 95,
+   "MAMultiplier": 104,
    "Move": 5
   },
   "levels": {
    "10": {
-    "hp": 178,
-    "pa": 6,
-    "ma": 6,
+    "hp": 143,
+    "pa": 9,
+    "ma": 7,
     "sp": 5,
-    "atk": 11.1,
-    "human_hits": 14.8,
-    "player_hits": 6.5,
+    "atk": 29.9,
+    "human_hits": 5.5,
+    "player_hits": 5.2,
     "skills": [
      {
       "name": "Wing Buffet",
-      "dmg": 11.1,
+      "dmg": 29.9,
       "ratio": 1.0,
+      "hits": 1.09,
       "note": ""
      },
      {
       "name": "Bewitching Gaze",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Dread Gaze",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Nether Ashura",
-      "dmg": 20.2,
-      "ratio": 1.82,
+      "dmg": 23.6,
+      "ratio": 0.79,
+      "hits": 0.86,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 292,
-    "pa": 9,
-    "ma": 9,
+    "hp": 236,
+    "pa": 13,
+    "ma": 10,
     "sp": 6,
-    "atk": 16.7,
-    "human_hits": 13.9,
-    "player_hits": 7.6,
+    "atk": 42.9,
+    "human_hits": 5.4,
+    "player_hits": 6.1,
     "skills": [
      {
       "name": "Wing Buffet",
-      "dmg": 16.7,
+      "dmg": 42.9,
       "ratio": 1.0,
+      "hits": 1.11,
       "note": ""
      },
      {
       "name": "Bewitching Gaze",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Dread Gaze",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Nether Ashura",
-      "dmg": 30.3,
-      "ratio": 1.82,
+      "dmg": 33.7,
+      "ratio": 0.78,
+      "hits": 0.87,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 407,
-    "pa": 12,
-    "ma": 11,
+    "hp": 329,
+    "pa": 17,
+    "ma": 13,
     "sp": 7,
-    "atk": 22.2,
-    "human_hits": 13.4,
-    "player_hits": 8.2,
+    "atk": 57.2,
+    "human_hits": 5.2,
+    "player_hits": 6.6,
     "skills": [
      {
       "name": "Wing Buffet",
-      "dmg": 22.2,
+      "dmg": 57.2,
       "ratio": 1.0,
+      "hits": 1.15,
       "note": ""
      },
      {
       "name": "Bewitching Gaze",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Dread Gaze",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Nether Ashura",
-      "dmg": 37.0,
-      "ratio": 1.67,
+      "dmg": 43.8,
+      "ratio": 0.77,
+      "hits": 0.88,
       "note": ""
      }
     ]
@@ -4408,117 +4684,129 @@
   },
   "cur": {
    "HPGrowth": 22,
-   "HPMultiplier": 114,
+   "HPMultiplier": 86,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 108,
    "PAGrowth": 38,
-   "PAMultiplier": 89,
+   "PAMultiplier": 119,
    "MAGrowth": 37,
-   "MAMultiplier": 120,
+   "MAMultiplier": 131,
    "Move": 5
   },
   "levels": {
    "10": {
-    "hp": 192,
-    "pa": 6,
+    "hp": 145,
+    "pa": 8,
     "ma": 8,
     "sp": 5,
-    "atk": 11.1,
-    "human_hits": 14.8,
-    "player_hits": 7.0,
+    "atk": 26.0,
+    "human_hits": 6.3,
+    "player_hits": 5.3,
     "skills": [
      {
       "name": "Wing Buffet",
-      "dmg": 11.1,
+      "dmg": 26.0,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Bewitching Gaze",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Doom",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Beam",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 313,
-    "pa": 8,
-    "ma": 11,
+    "hp": 236,
+    "pa": 11,
+    "ma": 12,
     "sp": 7,
-    "atk": 14.8,
-    "human_hits": 15.6,
-    "player_hits": 8.1,
+    "atk": 36.4,
+    "human_hits": 6.3,
+    "player_hits": 6.1,
     "skills": [
      {
       "name": "Wing Buffet",
-      "dmg": 14.8,
+      "dmg": 36.4,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Bewitching Gaze",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Doom",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Beam",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 433,
-    "pa": 11,
-    "ma": 15,
+    "hp": 327,
+    "pa": 14,
+    "ma": 16,
     "sp": 8,
-    "atk": 20.4,
-    "human_hits": 14.6,
-    "player_hits": 8.7,
+    "atk": 46.8,
+    "human_hits": 6.4,
+    "player_hits": 6.6,
     "skills": [
      {
       "name": "Wing Buffet",
-      "dmg": 20.4,
+      "dmg": 46.8,
       "ratio": 1.0,
+      "hits": 0.94,
       "note": ""
      },
      {
       "name": "Bewitching Gaze",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Doom",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Beam",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
@@ -4599,117 +4887,129 @@
   },
   "cur": {
    "HPGrowth": 22,
-   "HPMultiplier": 103,
+   "HPMultiplier": 86,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 113,
    "PAGrowth": 37,
-   "PAMultiplier": 91,
+   "PAMultiplier": 121,
    "MAGrowth": 37,
-   "MAMultiplier": 85,
+   "MAMultiplier": 93,
    "Move": 6
   },
   "levels": {
    "10": {
-    "hp": 174,
-    "pa": 6,
-    "ma": 5,
+    "hp": 145,
+    "pa": 8,
+    "ma": 6,
     "sp": 6,
-    "atk": 11.1,
-    "human_hits": 14.8,
-    "player_hits": 6.3,
+    "atk": 26.0,
+    "human_hits": 6.3,
+    "player_hits": 5.3,
     "skills": [
      {
       "name": "Talon Dive",
-      "dmg": 11.1,
+      "dmg": 26.0,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Torrent",
-      "dmg": 23.2,
-      "ratio": 2.09,
+      "dmg": 29.6,
+      "ratio": 1.14,
+      "hits": 1.08,
       "note": ""
      },
      {
       "name": "Wind Blast",
-      "dmg": 23.2,
-      "ratio": 2.09,
+      "dmg": 29.6,
+      "ratio": 1.14,
+      "hits": 1.08,
       "note": ""
      },
      {
       "name": "Featherbomb",
-      "dmg": 6.5,
-      "ratio": 0.58,
+      "dmg": 21.4,
+      "ratio": 0.82,
+      "hits": 0.78,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 282,
-    "pa": 8,
-    "ma": 8,
+    "hp": 236,
+    "pa": 11,
+    "ma": 9,
     "sp": 7,
-    "atk": 14.8,
-    "human_hits": 15.6,
-    "player_hits": 7.3,
+    "atk": 36.4,
+    "human_hits": 6.3,
+    "player_hits": 6.1,
     "skills": [
      {
       "name": "Talon Dive",
-      "dmg": 14.8,
+      "dmg": 36.4,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Torrent",
-      "dmg": 33.8,
-      "ratio": 2.28,
+      "dmg": 42.2,
+      "ratio": 1.16,
+      "hits": 1.1,
       "note": ""
      },
      {
       "name": "Wind Blast",
-      "dmg": 33.8,
-      "ratio": 2.28,
+      "dmg": 42.2,
+      "ratio": 1.16,
+      "hits": 1.1,
       "note": ""
      },
      {
       "name": "Featherbomb",
-      "dmg": 10.4,
-      "ratio": 0.7,
+      "dmg": 32.2,
+      "ratio": 0.88,
+      "hits": 0.84,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 391,
-    "pa": 11,
-    "ma": 10,
+    "hp": 327,
+    "pa": 15,
+    "ma": 11,
     "sp": 8,
-    "atk": 20.4,
-    "human_hits": 14.6,
-    "player_hits": 7.9,
+    "atk": 50.7,
+    "human_hits": 5.9,
+    "player_hits": 6.6,
     "skills": [
      {
       "name": "Talon Dive",
-      "dmg": 20.4,
+      "dmg": 50.7,
       "ratio": 1.0,
+      "hits": 1.02,
       "note": ""
      },
      {
       "name": "Torrent",
-      "dmg": 44.4,
-      "ratio": 2.18,
+      "dmg": 54.9,
+      "ratio": 1.08,
+      "hits": 1.11,
       "note": ""
      },
      {
       "name": "Wind Blast",
-      "dmg": 44.4,
-      "ratio": 2.18,
+      "dmg": 54.9,
+      "ratio": 1.08,
+      "hits": 1.11,
       "note": ""
      },
      {
       "name": "Featherbomb",
-      "dmg": 13.0,
-      "ratio": 0.64,
+      "dmg": 39.3,
+      "ratio": 0.78,
+      "hits": 0.79,
       "note": ""
      }
     ]
@@ -4767,7 +5067,7 @@
     "element": 0,
     "formula": 78,
     "x": 0,
-    "y": 2,
+    "y": 6,
     "inflict": 0,
     "ct": 0,
     "mp": 0
@@ -4790,117 +5090,129 @@
   },
   "cur": {
    "HPGrowth": 22,
-   "HPMultiplier": 110,
+   "HPMultiplier": 86,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 131,
    "PAGrowth": 37,
-   "PAMultiplier": 91,
+   "PAMultiplier": 121,
    "MAGrowth": 37,
-   "MAMultiplier": 90,
+   "MAMultiplier": 98,
    "Move": 6
   },
   "levels": {
    "10": {
-    "hp": 185,
-    "pa": 6,
+    "hp": 145,
+    "pa": 8,
     "ma": 6,
     "sp": 7,
-    "atk": 11.1,
-    "human_hits": 14.8,
-    "player_hits": 6.7,
+    "atk": 26.0,
+    "human_hits": 6.3,
+    "player_hits": 5.3,
     "skills": [
      {
       "name": "Talon Dive",
-      "dmg": 11.1,
+      "dmg": 26.0,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Glitterlust",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Steal Helm",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Beak",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 302,
-    "pa": 8,
-    "ma": 8,
+    "hp": 236,
+    "pa": 11,
+    "ma": 9,
     "sp": 8,
-    "atk": 14.8,
-    "human_hits": 15.6,
-    "player_hits": 7.8,
+    "atk": 36.4,
+    "human_hits": 6.3,
+    "player_hits": 6.1,
     "skills": [
      {
       "name": "Talon Dive",
-      "dmg": 14.8,
+      "dmg": 36.4,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Glitterlust",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Steal Helm",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Beak",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 418,
-    "pa": 11,
-    "ma": 11,
+    "hp": 327,
+    "pa": 15,
+    "ma": 12,
     "sp": 10,
-    "atk": 20.4,
-    "human_hits": 14.6,
-    "player_hits": 8.4,
+    "atk": 50.7,
+    "human_hits": 5.9,
+    "player_hits": 6.6,
     "skills": [
      {
       "name": "Talon Dive",
-      "dmg": 20.4,
+      "dmg": 50.7,
       "ratio": 1.0,
+      "hits": 1.02,
       "note": ""
      },
      {
       "name": "Glitterlust",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Steal Helm",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Beak",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
@@ -4981,117 +5293,129 @@
   },
   "cur": {
    "HPGrowth": 25,
-   "HPMultiplier": 134,
+   "HPMultiplier": 92,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 135,
    "PAGrowth": 37,
-   "PAMultiplier": 91,
+   "PAMultiplier": 121,
    "MAGrowth": 37,
-   "MAMultiplier": 100,
+   "MAMultiplier": 109,
    "Move": 6
   },
   "levels": {
    "10": {
-    "hp": 219,
-    "pa": 6,
-    "ma": 6,
+    "hp": 150,
+    "pa": 8,
+    "ma": 7,
     "sp": 7,
-    "atk": 11.1,
-    "human_hits": 14.8,
-    "player_hits": 8.0,
+    "atk": 26.0,
+    "human_hits": 6.3,
+    "player_hits": 5.5,
     "skills": [
      {
       "name": "Talon Dive",
-      "dmg": 11.1,
+      "dmg": 26.0,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Beak",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Featherbomb",
-      "dmg": 7.8,
-      "ratio": 0.7,
+      "dmg": 25.0,
+      "ratio": 0.96,
+      "hits": 0.91,
       "note": ""
      },
      {
       "name": "Peck",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 344,
-    "pa": 8,
-    "ma": 9,
+    "hp": 236,
+    "pa": 11,
+    "ma": 10,
     "sp": 9,
-    "atk": 14.8,
-    "human_hits": 15.6,
-    "player_hits": 8.9,
+    "atk": 36.4,
+    "human_hits": 6.3,
+    "player_hits": 6.1,
     "skills": [
      {
       "name": "Talon Dive",
-      "dmg": 14.8,
+      "dmg": 36.4,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Beak",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Featherbomb",
-      "dmg": 11.7,
-      "ratio": 0.79,
+      "dmg": 35.8,
+      "ratio": 0.98,
+      "hits": 0.93,
       "note": ""
      },
      {
       "name": "Peck",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 469,
-    "pa": 11,
-    "ma": 12,
+    "hp": 322,
+    "pa": 15,
+    "ma": 13,
     "sp": 10,
-    "atk": 20.4,
-    "human_hits": 14.6,
-    "player_hits": 9.4,
+    "atk": 50.7,
+    "human_hits": 5.9,
+    "player_hits": 6.5,
     "skills": [
      {
       "name": "Talon Dive",
-      "dmg": 20.4,
+      "dmg": 50.7,
       "ratio": 1.0,
+      "hits": 1.02,
       "note": ""
      },
      {
       "name": "Beak",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Featherbomb",
-      "dmg": 15.6,
-      "ratio": 0.77,
+      "dmg": 46.5,
+      "ratio": 0.92,
+      "hits": 0.94,
       "note": ""
      },
      {
       "name": "Peck",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
@@ -5135,7 +5459,7 @@
     "element": 0,
     "formula": 78,
     "x": 0,
-    "y": 2,
+    "y": 6,
     "inflict": 0,
     "ct": 0,
     "mp": 0
@@ -5172,81 +5496,87 @@
   },
   "cur": {
    "HPGrowth": 20,
-   "HPMultiplier": 95,
+   "HPMultiplier": 82,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 140,
    "PAGrowth": 39,
-   "PAMultiplier": 70,
+   "PAMultiplier": 93,
    "MAGrowth": 25,
-   "MAMultiplier": 110,
+   "MAMultiplier": 120,
    "Move": 4
   },
   "levels": {
    "10": {
-    "hp": 164,
-    "pa": 4,
+    "hp": 142,
+    "pa": 6,
     "ma": 8,
     "sp": 7,
-    "atk": 7.4,
-    "human_hits": 22.3,
-    "player_hits": 6.0,
+    "atk": 19.5,
+    "human_hits": 8.5,
+    "player_hits": 5.2,
     "skills": [
      {
       "name": "Reckless Charge",
-      "dmg": 7.4,
+      "dmg": 19.5,
       "ratio": 1.0,
+      "hits": 0.71,
       "note": ""
      },
      {
       "name": "Squeal",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 274,
-    "pa": 6,
-    "ma": 12,
+    "hp": 237,
+    "pa": 8,
+    "ma": 13,
     "sp": 9,
-    "atk": 11.1,
-    "human_hits": 20.8,
-    "player_hits": 7.1,
+    "atk": 26.0,
+    "human_hits": 8.9,
+    "player_hits": 6.2,
     "skills": [
      {
       "name": "Reckless Charge",
-      "dmg": 11.1,
+      "dmg": 26.0,
       "ratio": 1.0,
+      "hits": 0.68,
       "note": ""
      },
      {
       "name": "Squeal",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 384,
-    "pa": 8,
-    "ma": 17,
+    "hp": 332,
+    "pa": 11,
+    "ma": 19,
     "sp": 10,
-    "atk": 14.8,
-    "human_hits": 20.1,
-    "player_hits": 7.7,
+    "atk": 36.4,
+    "human_hits": 8.2,
+    "player_hits": 6.7,
     "skills": [
      {
       "name": "Reckless Charge",
-      "dmg": 14.8,
+      "dmg": 36.4,
       "ratio": 1.0,
+      "hits": 0.73,
       "note": ""
      },
      {
       "name": "Squeal",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
@@ -5299,99 +5629,108 @@
   },
   "cur": {
    "HPGrowth": 24,
-   "HPMultiplier": 115,
+   "HPMultiplier": 90,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 139,
    "PAGrowth": 39,
-   "PAMultiplier": 80,
+   "PAMultiplier": 107,
    "MAGrowth": 25,
-   "MAMultiplier": 110,
+   "MAMultiplier": 120,
    "Move": 4
   },
   "levels": {
    "10": {
-    "hp": 190,
-    "pa": 5,
+    "hp": 148,
+    "pa": 7,
     "ma": 8,
     "sp": 7,
-    "atk": 9.3,
-    "human_hits": 17.8,
-    "player_hits": 6.9,
+    "atk": 23.4,
+    "human_hits": 7.1,
+    "player_hits": 5.4,
     "skills": [
      {
       "name": "Reckless Charge",
-      "dmg": 9.3,
+      "dmg": 23.4,
       "ratio": 1.0,
+      "hits": 0.85,
       "note": ""
      },
      {
       "name": "Toot",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Snort",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 301,
-    "pa": 7,
-    "ma": 12,
+    "hp": 236,
+    "pa": 10,
+    "ma": 13,
     "sp": 9,
-    "atk": 13.0,
-    "human_hits": 17.8,
-    "player_hits": 7.8,
+    "atk": 33.8,
+    "human_hits": 6.8,
+    "player_hits": 6.1,
     "skills": [
      {
       "name": "Reckless Charge",
-      "dmg": 13.0,
+      "dmg": 33.8,
       "ratio": 1.0,
+      "hits": 0.88,
       "note": ""
      },
      {
       "name": "Toot",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Snort",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 413,
-    "pa": 9,
-    "ma": 17,
+    "hp": 323,
+    "pa": 13,
+    "ma": 19,
     "sp": 10,
-    "atk": 16.7,
-    "human_hits": 17.9,
-    "player_hits": 8.3,
+    "atk": 42.9,
+    "human_hits": 6.9,
+    "player_hits": 6.5,
     "skills": [
      {
       "name": "Reckless Charge",
-      "dmg": 16.7,
+      "dmg": 42.9,
       "ratio": 1.0,
+      "hits": 0.86,
       "note": ""
      },
      {
       "name": "Toot",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Snort",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
@@ -5458,99 +5797,108 @@
   },
   "cur": {
    "HPGrowth": 24,
-   "HPMultiplier": 120,
+   "HPMultiplier": 90,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 138,
    "PAGrowth": 39,
-   "PAMultiplier": 114,
+   "PAMultiplier": 152,
    "MAGrowth": 25,
-   "MAMultiplier": 110,
+   "MAMultiplier": 120,
    "Move": 4
   },
   "levels": {
    "10": {
-    "hp": 198,
-    "pa": 7,
+    "hp": 148,
+    "pa": 10,
     "ma": 8,
     "sp": 7,
-    "atk": 13.0,
-    "human_hits": 12.7,
-    "player_hits": 7.2,
+    "atk": 33.8,
+    "human_hits": 4.9,
+    "player_hits": 5.4,
     "skills": [
      {
       "name": "Reckless Charge",
-      "dmg": 13.0,
+      "dmg": 33.8,
       "ratio": 1.0,
+      "hits": 1.23,
       "note": ""
      },
      {
       "name": "Snort",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Bequeath Bacon",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 314,
-    "pa": 10,
-    "ma": 12,
+    "hp": 236,
+    "pa": 14,
+    "ma": 13,
     "sp": 9,
-    "atk": 18.5,
-    "human_hits": 12.5,
-    "player_hits": 8.2,
+    "atk": 46.8,
+    "human_hits": 4.9,
+    "player_hits": 6.1,
     "skills": [
      {
       "name": "Reckless Charge",
-      "dmg": 18.5,
+      "dmg": 46.8,
       "ratio": 1.0,
+      "hits": 1.22,
       "note": ""
      },
      {
       "name": "Snort",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Bequeath Bacon",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 431,
-    "pa": 13,
-    "ma": 17,
+    "hp": 323,
+    "pa": 18,
+    "ma": 19,
     "sp": 10,
-    "atk": 24.1,
-    "human_hits": 12.4,
-    "player_hits": 8.7,
+    "atk": 61.1,
+    "human_hits": 4.9,
+    "player_hits": 6.5,
     "skills": [
      {
       "name": "Reckless Charge",
-      "dmg": 24.1,
+      "dmg": 61.1,
       "ratio": 1.0,
+      "hits": 1.23,
       "note": ""
      },
      {
       "name": "Snort",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Bequeath Bacon",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
@@ -5617,117 +5965,129 @@
   },
   "cur": {
    "HPGrowth": 34,
-   "HPMultiplier": 176,
+   "HPMultiplier": 148,
    "SpeedGrowth": 90,
    "SpeedMultiplier": 99,
    "PAGrowth": 38,
-   "PAMultiplier": 104,
+   "PAMultiplier": 139,
    "MAGrowth": 27,
-   "MAMultiplier": 100,
+   "MAMultiplier": 109,
    "Move": 3
   },
   "levels": {
    "10": {
-    "hp": 268,
-    "pa": 7,
+    "hp": 226,
+    "pa": 9,
     "ma": 7,
     "sp": 5,
-    "atk": 13.0,
-    "human_hits": 12.7,
-    "player_hits": 9.7,
+    "atk": 29.9,
+    "human_hits": 5.5,
+    "player_hits": 8.2,
     "skills": [
      {
       "name": "Leaf Rain",
-      "dmg": 13.7,
-      "ratio": 1.05,
+      "dmg": 25.0,
+      "ratio": 0.84,
+      "hits": 0.91,
       "note": ""
      },
      {
       "name": "Salve",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Tanglevine",
-      "dmg": 29.6,
-      "ratio": 2.28,
+      "dmg": 33.8,
+      "ratio": 1.13,
+      "hits": 1.23,
       "note": ""
      },
      {
       "name": "Guardian Nymph",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 391,
-    "pa": 9,
-    "ma": 11,
+    "hp": 328,
+    "pa": 13,
+    "ma": 12,
     "sp": 6,
-    "atk": 16.7,
-    "human_hits": 13.9,
-    "player_hits": 10.2,
+    "atk": 42.9,
+    "human_hits": 5.4,
+    "player_hits": 8.5,
     "skills": [
      {
       "name": "Leaf Rain",
-      "dmg": 21.4,
-      "ratio": 1.29,
+      "dmg": 42.9,
+      "ratio": 1.0,
+      "hits": 1.11,
       "note": ""
      },
      {
       "name": "Salve",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Tanglevine",
-      "dmg": 42.2,
-      "ratio": 2.53,
+      "dmg": 52.8,
+      "ratio": 1.23,
+      "hits": 1.37,
       "note": ""
      },
      {
       "name": "Guardian Nymph",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 513,
-    "pa": 12,
-    "ma": 15,
+    "hp": 431,
+    "pa": 17,
+    "ma": 16,
     "sp": 7,
-    "atk": 22.2,
-    "human_hits": 13.4,
-    "player_hits": 10.3,
+    "atk": 57.2,
+    "human_hits": 5.2,
+    "player_hits": 8.7,
     "skills": [
      {
       "name": "Leaf Rain",
-      "dmg": 29.2,
-      "ratio": 1.32,
+      "dmg": 57.2,
+      "ratio": 1.0,
+      "hits": 1.15,
       "note": ""
      },
      {
       "name": "Salve",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Tanglevine",
-      "dmg": 57.0,
-      "ratio": 2.57,
+      "dmg": 69.7,
+      "ratio": 1.22,
+      "hits": 1.4,
       "note": ""
      },
      {
       "name": "Guardian Nymph",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
@@ -5743,7 +6103,7 @@
     "element": 0,
     "formula": 78,
     "x": 0,
-    "y": 3,
+    "y": 6,
     "inflict": 0,
     "ct": 0,
     "mp": 0
@@ -5808,117 +6168,129 @@
   },
   "cur": {
    "HPGrowth": 31,
-   "HPMultiplier": 161,
+   "HPMultiplier": 143,
    "SpeedGrowth": 90,
    "SpeedMultiplier": 96,
    "PAGrowth": 37,
-   "PAMultiplier": 89,
+   "PAMultiplier": 119,
    "MAGrowth": 27,
-   "MAMultiplier": 95,
+   "MAMultiplier": 104,
    "Move": 3
   },
   "levels": {
    "10": {
-    "hp": 250,
-    "pa": 6,
-    "ma": 6,
+    "hp": 222,
+    "pa": 8,
+    "ma": 7,
     "sp": 5,
-    "atk": 11.1,
-    "human_hits": 14.8,
-    "player_hits": 9.1,
+    "atk": 26.0,
+    "human_hits": 6.3,
+    "player_hits": 8.1,
     "skills": [
      {
       "name": "Leaf Rain",
-      "dmg": 11.7,
-      "ratio": 1.05,
+      "dmg": 25.0,
+      "ratio": 0.96,
+      "hits": 0.91,
       "note": ""
      },
      {
       "name": "Life Nymph",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Salve",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Shell Nymph",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 372,
-    "pa": 8,
-    "ma": 10,
+    "hp": 331,
+    "pa": 11,
+    "ma": 11,
     "sp": 6,
-    "atk": 14.8,
-    "human_hits": 15.6,
-    "player_hits": 9.7,
+    "atk": 36.4,
+    "human_hits": 6.3,
+    "player_hits": 8.6,
     "skills": [
      {
       "name": "Leaf Rain",
-      "dmg": 19.5,
-      "ratio": 1.32,
+      "dmg": 39.3,
+      "ratio": 1.08,
+      "hits": 1.02,
       "note": ""
      },
      {
       "name": "Life Nymph",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Salve",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Shell Nymph",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 495,
-    "pa": 11,
-    "ma": 14,
+    "hp": 439,
+    "pa": 14,
+    "ma": 15,
     "sp": 7,
-    "atk": 20.4,
-    "human_hits": 14.6,
-    "player_hits": 10.0,
+    "atk": 46.8,
+    "human_hits": 6.4,
+    "player_hits": 8.8,
     "skills": [
      {
       "name": "Leaf Rain",
-      "dmg": 27.3,
-      "ratio": 1.34,
+      "dmg": 53.6,
+      "ratio": 1.15,
+      "hits": 1.08,
       "note": ""
      },
      {
       "name": "Life Nymph",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Salve",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Shell Nymph",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
@@ -5934,7 +6306,7 @@
     "element": 0,
     "formula": 78,
     "x": 0,
-    "y": 3,
+    "y": 6,
     "inflict": 0,
     "ct": 0,
     "mp": 0
@@ -5999,117 +6371,129 @@
   },
   "cur": {
    "HPGrowth": 37,
-   "HPMultiplier": 208,
+   "HPMultiplier": 154,
    "SpeedGrowth": 90,
    "SpeedMultiplier": 94,
    "PAGrowth": 37,
-   "PAMultiplier": 87,
+   "PAMultiplier": 116,
    "MAGrowth": 27,
-   "MAMultiplier": 99,
+   "MAMultiplier": 108,
    "Move": 3
   },
   "levels": {
    "10": {
-    "hp": 312,
-    "pa": 5,
+    "hp": 231,
+    "pa": 7,
     "ma": 7,
     "sp": 5,
-    "atk": 9.3,
-    "human_hits": 17.8,
-    "player_hits": 11.3,
+    "atk": 23.4,
+    "human_hits": 7.1,
+    "player_hits": 8.4,
     "skills": [
      {
       "name": "Leaf Rain",
-      "dmg": 13.7,
-      "ratio": 1.47,
+      "dmg": 25.0,
+      "ratio": 1.07,
+      "hits": 0.91,
       "note": ""
      },
      {
       "name": "Guardian Nymph",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Shell Nymph",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Magick Nymph",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 445,
-    "pa": 8,
-    "ma": 11,
+    "hp": 329,
+    "pa": 11,
+    "ma": 12,
     "sp": 6,
-    "atk": 14.8,
-    "human_hits": 15.6,
-    "player_hits": 11.6,
+    "atk": 36.4,
+    "human_hits": 6.3,
+    "player_hits": 8.5,
     "skills": [
      {
       "name": "Leaf Rain",
-      "dmg": 21.4,
-      "ratio": 1.45,
+      "dmg": 42.9,
+      "ratio": 1.18,
+      "hits": 1.11,
       "note": ""
      },
      {
       "name": "Guardian Nymph",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Shell Nymph",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Magick Nymph",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 578,
-    "pa": 10,
-    "ma": 14,
+    "hp": 428,
+    "pa": 14,
+    "ma": 16,
     "sp": 7,
-    "atk": 18.5,
-    "human_hits": 16.1,
-    "player_hits": 11.6,
+    "atk": 46.8,
+    "human_hits": 6.4,
+    "player_hits": 8.6,
     "skills": [
      {
       "name": "Leaf Rain",
-      "dmg": 27.3,
-      "ratio": 1.47,
+      "dmg": 57.2,
+      "ratio": 1.22,
+      "hits": 1.15,
       "note": ""
      },
      {
       "name": "Guardian Nymph",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Shell Nymph",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Magick Nymph",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
@@ -6125,7 +6509,7 @@
     "element": 0,
     "formula": 78,
     "x": 0,
-    "y": 3,
+    "y": 6,
     "inflict": 0,
     "ct": 0,
     "mp": 0
@@ -6190,117 +6574,129 @@
   },
   "cur": {
    "HPGrowth": 33,
-   "HPMultiplier": 185,
+   "HPMultiplier": 147,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 107,
    "PAGrowth": 35,
-   "PAMultiplier": 81,
+   "PAMultiplier": 108,
    "MAGrowth": 27,
-   "MAMultiplier": 100,
+   "MAMultiplier": 109,
    "Move": 3
   },
   "levels": {
    "10": {
-    "hp": 284,
-    "pa": 5,
+    "hp": 225,
+    "pa": 7,
     "ma": 7,
     "sp": 5,
-    "atk": 9.3,
-    "human_hits": 17.8,
-    "player_hits": 10.3,
+    "atk": 23.4,
+    "human_hits": 7.1,
+    "player_hits": 8.2,
     "skills": [
      {
       "name": "Pickaxe",
-      "dmg": 9.3,
+      "dmg": 23.4,
       "ratio": 1.0,
+      "hits": 0.85,
       "note": ""
      },
      {
       "name": "Rend Armor",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Dread Gaze",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Beef Up",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 416,
-    "pa": 8,
-    "ma": 11,
+    "hp": 330,
+    "pa": 10,
+    "ma": 12,
     "sp": 7,
-    "atk": 14.8,
-    "human_hits": 15.6,
-    "player_hits": 10.8,
+    "atk": 33.8,
+    "human_hits": 6.8,
+    "player_hits": 8.6,
     "skills": [
      {
       "name": "Pickaxe",
-      "dmg": 14.8,
+      "dmg": 33.8,
       "ratio": 1.0,
+      "hits": 0.88,
       "note": ""
      },
      {
       "name": "Rend Armor",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Dread Gaze",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Beef Up",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 548,
-    "pa": 10,
-    "ma": 15,
+    "hp": 436,
+    "pa": 14,
+    "ma": 16,
     "sp": 8,
-    "atk": 18.5,
-    "human_hits": 16.1,
-    "player_hits": 11.0,
+    "atk": 46.8,
+    "human_hits": 6.4,
+    "player_hits": 8.8,
     "skills": [
      {
       "name": "Pickaxe",
-      "dmg": 18.5,
+      "dmg": 46.8,
       "ratio": 1.0,
+      "hits": 0.94,
       "note": ""
      },
      {
       "name": "Rend Armor",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Dread Gaze",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Beef Up",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
@@ -6381,117 +6777,129 @@
   },
   "cur": {
    "HPGrowth": 39,
-   "HPMultiplier": 234,
+   "HPMultiplier": 157,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 108,
    "PAGrowth": 35,
-   "PAMultiplier": 85,
+   "PAMultiplier": 113,
    "MAGrowth": 27,
-   "MAMultiplier": 100,
+   "MAMultiplier": 109,
    "Move": 4
   },
   "levels": {
    "10": {
-    "hp": 348,
-    "pa": 5,
+    "hp": 233,
+    "pa": 7,
     "ma": 7,
     "sp": 5,
-    "atk": 9.3,
-    "human_hits": 17.8,
-    "player_hits": 12.7,
+    "atk": 23.4,
+    "human_hits": 7.1,
+    "player_hits": 8.5,
     "skills": [
      {
       "name": "Pickaxe",
-      "dmg": 9.3,
+      "dmg": 23.4,
       "ratio": 1.0,
+      "hits": 0.85,
       "note": ""
      },
      {
       "name": "Feral Spin",
-      "dmg": 9.8,
-      "ratio": 1.05,
+      "dmg": 29.9,
+      "ratio": 1.28,
+      "hits": 1.09,
       "note": ""
      },
      {
       "name": "Titan",
       "dmg": 24.8,
-      "ratio": 2.68,
+      "ratio": 1.06,
+      "hits": 0.9,
       "note": ""
      },
      {
       "name": "Breathe Fire",
-      "dmg": 18.2,
-      "ratio": 1.96,
+      "dmg": 37.5,
+      "ratio": 1.6,
+      "hits": 1.36,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 490,
-    "pa": 8,
-    "ma": 11,
+    "hp": 329,
+    "pa": 11,
+    "ma": 12,
     "sp": 7,
-    "atk": 14.8,
-    "human_hits": 15.6,
-    "player_hits": 12.7,
+    "atk": 36.4,
+    "human_hits": 6.3,
+    "player_hits": 8.5,
     "skills": [
      {
       "name": "Pickaxe",
-      "dmg": 14.8,
+      "dmg": 36.4,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Feral Spin",
-      "dmg": 23.4,
-      "ratio": 1.58,
+      "dmg": 46.8,
+      "ratio": 1.29,
+      "hits": 1.22,
       "note": ""
      },
      {
       "name": "Titan",
-      "dmg": 39.0,
-      "ratio": 2.63,
+      "dmg": 42.6,
+      "ratio": 1.17,
+      "hits": 1.11,
       "note": ""
      },
      {
       "name": "Breathe Fire",
-      "dmg": 28.6,
-      "ratio": 1.93,
+      "dmg": 64.4,
+      "ratio": 1.77,
+      "hits": 1.67,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 632,
-    "pa": 11,
-    "ma": 15,
+    "hp": 424,
+    "pa": 14,
+    "ma": 16,
     "sp": 8,
-    "atk": 20.4,
-    "human_hits": 14.6,
-    "player_hits": 12.7,
+    "atk": 46.8,
+    "human_hits": 6.4,
+    "player_hits": 8.5,
     "skills": [
      {
       "name": "Pickaxe",
-      "dmg": 20.4,
+      "dmg": 46.8,
       "ratio": 1.0,
+      "hits": 0.94,
       "note": ""
      },
      {
       "name": "Feral Spin",
-      "dmg": 42.9,
-      "ratio": 2.11,
+      "dmg": 59.8,
+      "ratio": 1.28,
+      "hits": 1.2,
       "note": ""
      },
      {
       "name": "Titan",
-      "dmg": 53.2,
-      "ratio": 2.61,
+      "dmg": 56.8,
+      "ratio": 1.21,
+      "hits": 1.14,
       "note": ""
      },
      {
       "name": "Breathe Fire",
-      "dmg": 39.0,
-      "ratio": 1.91,
+      "dmg": 85.8,
+      "ratio": 1.83,
+      "hits": 1.73,
       "note": ""
      }
     ]
@@ -6549,7 +6957,7 @@
     "element": 128,
     "formula": 78,
     "x": 0,
-    "y": 4,
+    "y": 8,
     "inflict": 0,
     "ct": 0,
     "mp": 0
@@ -6572,117 +6980,129 @@
   },
   "cur": {
    "HPGrowth": 39,
-   "HPMultiplier": 229,
+   "HPMultiplier": 157,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 122,
    "PAGrowth": 35,
-   "PAMultiplier": 87,
+   "PAMultiplier": 116,
    "MAGrowth": 27,
-   "MAMultiplier": 100,
+   "MAMultiplier": 109,
    "Move": 3
   },
   "levels": {
    "10": {
-    "hp": 340,
-    "pa": 5,
+    "hp": 233,
+    "pa": 7,
     "ma": 7,
     "sp": 6,
-    "atk": 9.3,
-    "human_hits": 17.8,
-    "player_hits": 12.4,
+    "atk": 23.4,
+    "human_hits": 7.1,
+    "player_hits": 8.5,
     "skills": [
      {
       "name": "Pickaxe",
-      "dmg": 9.3,
+      "dmg": 23.4,
       "ratio": 1.0,
+      "hits": 0.85,
       "note": ""
      },
      {
       "name": "Earthsplitter",
-      "dmg": 13.7,
-      "ratio": 1.47,
+      "dmg": 25.0,
+      "ratio": 1.07,
+      "hits": 0.91,
       "note": ""
      },
      {
       "name": "Beef Up",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Breathe Fire",
-      "dmg": 18.2,
-      "ratio": 1.96,
+      "dmg": 37.5,
+      "ratio": 1.6,
+      "hits": 1.36,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 479,
-    "pa": 8,
-    "ma": 11,
+    "hp": 329,
+    "pa": 11,
+    "ma": 12,
     "sp": 8,
-    "atk": 14.8,
-    "human_hits": 15.6,
-    "player_hits": 12.4,
+    "atk": 36.4,
+    "human_hits": 6.3,
+    "player_hits": 8.5,
     "skills": [
      {
       "name": "Pickaxe",
-      "dmg": 14.8,
+      "dmg": 36.4,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Earthsplitter",
-      "dmg": 21.4,
-      "ratio": 1.45,
+      "dmg": 42.9,
+      "ratio": 1.18,
+      "hits": 1.11,
       "note": ""
      },
      {
       "name": "Beef Up",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Breathe Fire",
-      "dmg": 28.6,
-      "ratio": 1.93,
+      "dmg": 64.4,
+      "ratio": 1.77,
+      "hits": 1.67,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 619,
-    "pa": 11,
-    "ma": 15,
+    "hp": 424,
+    "pa": 15,
+    "ma": 16,
     "sp": 9,
-    "atk": 20.4,
-    "human_hits": 14.6,
-    "player_hits": 12.5,
+    "atk": 50.7,
+    "human_hits": 5.9,
+    "player_hits": 8.5,
     "skills": [
      {
       "name": "Pickaxe",
-      "dmg": 20.4,
+      "dmg": 50.7,
       "ratio": 1.0,
+      "hits": 1.02,
       "note": ""
      },
      {
       "name": "Earthsplitter",
-      "dmg": 29.2,
-      "ratio": 1.44,
+      "dmg": 57.2,
+      "ratio": 1.13,
+      "hits": 1.15,
       "note": ""
      },
      {
       "name": "Beef Up",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Breathe Fire",
-      "dmg": 39.0,
-      "ratio": 1.91,
+      "dmg": 85.8,
+      "ratio": 1.69,
+      "hits": 1.73,
       "note": ""
      }
     ]
@@ -6712,7 +7132,7 @@
     "element": 8,
     "formula": 78,
     "x": 0,
-    "y": 3,
+    "y": 6,
     "inflict": 0,
     "ct": 0,
     "mp": 0
@@ -6740,7 +7160,7 @@
     "element": 128,
     "formula": 78,
     "x": 0,
-    "y": 4,
+    "y": 8,
     "inflict": 0,
     "ct": 0,
     "mp": 0
@@ -6763,117 +7183,129 @@
   },
   "cur": {
    "HPGrowth": 36,
-   "HPMultiplier": 187,
+   "HPMultiplier": 152,
    "SpeedGrowth": 90,
    "SpeedMultiplier": 97,
    "PAGrowth": 37,
-   "PAMultiplier": 92,
+   "PAMultiplier": 123,
    "MAGrowth": 30,
-   "MAMultiplier": 99,
+   "MAMultiplier": 108,
    "Move": 3
   },
   "levels": {
    "10": {
-    "hp": 282,
-    "pa": 6,
+    "hp": 229,
+    "pa": 8,
     "ma": 7,
     "sp": 5,
-    "atk": 11.1,
-    "human_hits": 14.8,
-    "player_hits": 10.3,
+    "atk": 26.0,
+    "human_hits": 6.3,
+    "player_hits": 8.3,
     "skills": [
      {
       "name": "Tentacles",
-      "dmg": 11.1,
+      "dmg": 26.0,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Lick",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Pummel",
-      "dmg": 16.7,
+      "dmg": 39.0,
       "ratio": 1.5,
+      "hits": 1.42,
       "note": ""
      },
      {
       "name": "Bad Breath",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 405,
-    "pa": 8,
-    "ma": 10,
+    "hp": 329,
+    "pa": 11,
+    "ma": 11,
     "sp": 6,
-    "atk": 14.8,
-    "human_hits": 15.6,
-    "player_hits": 10.5,
+    "atk": 36.4,
+    "human_hits": 6.3,
+    "player_hits": 8.5,
     "skills": [
      {
       "name": "Tentacles",
-      "dmg": 14.8,
+      "dmg": 36.4,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Lick",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Pummel",
-      "dmg": 22.2,
+      "dmg": 54.6,
       "ratio": 1.5,
+      "hits": 1.42,
       "note": ""
      },
      {
       "name": "Bad Breath",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 528,
-    "pa": 11,
-    "ma": 14,
+    "hp": 429,
+    "pa": 15,
+    "ma": 15,
     "sp": 7,
-    "atk": 20.4,
-    "human_hits": 14.6,
-    "player_hits": 10.6,
+    "atk": 50.7,
+    "human_hits": 5.9,
+    "player_hits": 8.6,
     "skills": [
      {
       "name": "Tentacles",
-      "dmg": 20.4,
+      "dmg": 50.7,
       "ratio": 1.0,
+      "hits": 1.02,
       "note": ""
      },
      {
       "name": "Lick",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Pummel",
-      "dmg": 30.6,
+      "dmg": 76.1,
       "ratio": 1.5,
+      "hits": 1.53,
       "note": ""
      },
      {
       "name": "Bad Breath",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
@@ -6954,117 +7386,129 @@
   },
   "cur": {
    "HPGrowth": 32,
-   "HPMultiplier": 170,
+   "HPMultiplier": 145,
    "SpeedGrowth": 90,
    "SpeedMultiplier": 95,
    "PAGrowth": 37,
-   "PAMultiplier": 87,
+   "PAMultiplier": 116,
    "MAGrowth": 27,
-   "MAMultiplier": 110,
+   "MAMultiplier": 120,
    "Move": 3
   },
   "levels": {
    "10": {
-    "hp": 262,
-    "pa": 5,
-    "ma": 7,
+    "hp": 224,
+    "pa": 7,
+    "ma": 8,
     "sp": 5,
-    "atk": 9.3,
-    "human_hits": 17.8,
-    "player_hits": 9.5,
+    "atk": 23.4,
+    "human_hits": 7.1,
+    "player_hits": 8.1,
     "skills": [
      {
       "name": "Tentacles",
-      "dmg": 9.3,
+      "dmg": 23.4,
       "ratio": 1.0,
+      "hits": 0.85,
       "note": ""
      },
      {
       "name": "Goo",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Harmony",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Lick",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 388,
-    "pa": 8,
-    "ma": 12,
+    "hp": 330,
+    "pa": 11,
+    "ma": 13,
     "sp": 6,
-    "atk": 14.8,
-    "human_hits": 15.6,
-    "player_hits": 10.1,
+    "atk": 36.4,
+    "human_hits": 6.3,
+    "player_hits": 8.6,
     "skills": [
      {
       "name": "Tentacles",
-      "dmg": 14.8,
+      "dmg": 36.4,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Goo",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Harmony",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Lick",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 513,
-    "pa": 10,
-    "ma": 16,
+    "hp": 437,
+    "pa": 14,
+    "ma": 18,
     "sp": 7,
-    "atk": 18.5,
-    "human_hits": 16.1,
-    "player_hits": 10.3,
+    "atk": 46.8,
+    "human_hits": 6.4,
+    "player_hits": 8.8,
     "skills": [
      {
       "name": "Tentacles",
-      "dmg": 18.5,
+      "dmg": 46.8,
       "ratio": 1.0,
+      "hits": 0.94,
       "note": ""
      },
      {
       "name": "Goo",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Harmony",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Lick",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
@@ -7145,117 +7589,129 @@
   },
   "cur": {
    "HPGrowth": 39,
-   "HPMultiplier": 217,
+   "HPMultiplier": 157,
    "SpeedGrowth": 88,
    "SpeedMultiplier": 93,
    "PAGrowth": 37,
-   "PAMultiplier": 80,
+   "PAMultiplier": 107,
    "MAGrowth": 24,
-   "MAMultiplier": 95,
+   "MAMultiplier": 104,
    "Move": 3
   },
   "levels": {
    "10": {
-    "hp": 322,
-    "pa": 5,
+    "hp": 233,
+    "pa": 7,
     "ma": 7,
     "sp": 5,
-    "atk": 9.3,
-    "human_hits": 17.8,
-    "player_hits": 11.7,
+    "atk": 23.4,
+    "human_hits": 7.1,
+    "player_hits": 8.5,
     "skills": [
      {
       "name": "Tentacles",
-      "dmg": 9.3,
+      "dmg": 23.4,
       "ratio": 1.0,
+      "hits": 0.85,
       "note": ""
      },
      {
       "name": "Bad Breath",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Sylph",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Malboro Spores",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 454,
-    "pa": 7,
-    "ma": 11,
+    "hp": 329,
+    "pa": 10,
+    "ma": 12,
     "sp": 6,
-    "atk": 13.0,
-    "human_hits": 17.8,
-    "player_hits": 11.8,
+    "atk": 33.8,
+    "human_hits": 6.8,
+    "player_hits": 8.5,
     "skills": [
      {
       "name": "Tentacles",
-      "dmg": 13.0,
+      "dmg": 33.8,
       "ratio": 1.0,
+      "hits": 0.88,
       "note": ""
      },
      {
       "name": "Bad Breath",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Sylph",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Malboro Spores",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 586,
-    "pa": 10,
-    "ma": 15,
+    "hp": 424,
+    "pa": 13,
+    "ma": 16,
     "sp": 7,
-    "atk": 18.5,
-    "human_hits": 16.1,
-    "player_hits": 11.8,
+    "atk": 42.9,
+    "human_hits": 6.9,
+    "player_hits": 8.5,
     "skills": [
      {
       "name": "Tentacles",
-      "dmg": 18.5,
+      "dmg": 42.9,
       "ratio": 1.0,
+      "hits": 0.86,
       "note": ""
      },
      {
       "name": "Bad Breath",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Sylph",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Malboro Spores",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
@@ -7336,117 +7792,129 @@
   },
   "cur": {
    "HPGrowth": 35,
-   "HPMultiplier": 194,
+   "HPMultiplier": 150,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 117,
    "PAGrowth": 35,
-   "PAMultiplier": 79,
+   "PAMultiplier": 105,
    "MAGrowth": 27,
-   "MAMultiplier": 105,
+   "MAMultiplier": 115,
    "Move": 4
   },
   "levels": {
    "10": {
-    "hp": 294,
-    "pa": 5,
-    "ma": 7,
+    "hp": 227,
+    "pa": 7,
+    "ma": 8,
     "sp": 6,
-    "atk": 9.3,
-    "human_hits": 17.8,
-    "player_hits": 10.7,
+    "atk": 23.4,
+    "human_hits": 7.1,
+    "player_hits": 8.3,
     "skills": [
      {
       "name": "Gore",
-      "dmg": 9.3,
+      "dmg": 23.4,
       "ratio": 1.0,
+      "hits": 0.85,
       "note": ""
      },
      {
       "name": "Heave",
-      "dmg": 11.4,
-      "ratio": 1.23,
+      "dmg": 29.9,
+      "ratio": 1.28,
+      "hits": 1.09,
       "note": ""
      },
      {
       "name": "Protect",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Gigaflare",
-      "dmg": 50.1,
-      "ratio": 5.4,
+      "dmg": 42.9,
+      "ratio": 1.83,
+      "hits": 1.56,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 425,
-    "pa": 7,
-    "ma": 11,
+    "hp": 329,
+    "pa": 10,
+    "ma": 12,
     "sp": 7,
-    "atk": 13.0,
-    "human_hits": 17.8,
-    "player_hits": 11.0,
+    "atk": 33.8,
+    "human_hits": 6.8,
+    "player_hits": 8.5,
     "skills": [
      {
       "name": "Gore",
-      "dmg": 13.0,
+      "dmg": 33.8,
       "ratio": 1.0,
+      "hits": 0.88,
       "note": ""
      },
      {
       "name": "Heave",
-      "dmg": 20.5,
-      "ratio": 1.58,
+      "dmg": 42.9,
+      "ratio": 1.27,
+      "hits": 1.11,
       "note": ""
      },
      {
       "name": "Protect",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Gigaflare",
-      "dmg": 78.7,
-      "ratio": 6.07,
+      "dmg": 64.4,
+      "ratio": 1.9,
+      "hits": 1.67,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 556,
-    "pa": 10,
-    "ma": 15,
+    "hp": 430,
+    "pa": 13,
+    "ma": 17,
     "sp": 9,
-    "atk": 18.5,
-    "human_hits": 16.1,
-    "player_hits": 11.2,
+    "atk": 42.9,
+    "human_hits": 6.9,
+    "player_hits": 8.7,
     "skills": [
      {
       "name": "Gore",
-      "dmg": 18.5,
+      "dmg": 42.9,
       "ratio": 1.0,
+      "hits": 0.86,
       "note": ""
      },
      {
       "name": "Heave",
-      "dmg": 39.0,
-      "ratio": 2.11,
+      "dmg": 54.6,
+      "ratio": 1.27,
+      "hits": 1.1,
       "note": ""
      },
      {
       "name": "Protect",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Gigaflare",
-      "dmg": 107.2,
-      "ratio": 5.79,
+      "dmg": 91.2,
+      "ratio": 2.13,
+      "hits": 1.84,
       "note": ""
      }
     ]
@@ -7504,7 +7972,7 @@
     "element": 0,
     "formula": 78,
     "x": 0,
-    "y": 11,
+    "y": 8,
     "inflict": 0,
     "ct": 0,
     "mp": 0
@@ -7527,117 +7995,129 @@
   },
   "cur": {
    "HPGrowth": 37,
-   "HPMultiplier": 216,
+   "HPMultiplier": 154,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 123,
    "PAGrowth": 35,
-   "PAMultiplier": 80,
+   "PAMultiplier": 107,
    "MAGrowth": 27,
-   "MAMultiplier": 100,
+   "MAMultiplier": 109,
    "Move": 4
   },
   "levels": {
    "10": {
-    "hp": 324,
-    "pa": 5,
+    "hp": 231,
+    "pa": 7,
     "ma": 7,
     "sp": 6,
-    "atk": 9.3,
-    "human_hits": 17.8,
-    "player_hits": 11.8,
+    "atk": 23.4,
+    "human_hits": 7.1,
+    "player_hits": 8.4,
     "skills": [
      {
       "name": "Gore",
-      "dmg": 9.3,
+      "dmg": 23.4,
       "ratio": 1.0,
+      "hits": 0.85,
       "note": ""
      },
      {
       "name": "Heave",
-      "dmg": 11.4,
-      "ratio": 1.23,
+      "dmg": 29.9,
+      "ratio": 1.28,
+      "hits": 1.09,
       "note": ""
      },
      {
       "name": "Haste",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Twister",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "% of HP"
      }
     ]
    },
    "30": {
-    "hp": 462,
-    "pa": 7,
-    "ma": 11,
+    "hp": 329,
+    "pa": 10,
+    "ma": 12,
     "sp": 8,
-    "atk": 13.0,
-    "human_hits": 17.8,
-    "player_hits": 12.0,
+    "atk": 33.8,
+    "human_hits": 6.8,
+    "player_hits": 8.5,
     "skills": [
      {
       "name": "Gore",
-      "dmg": 13.0,
+      "dmg": 33.8,
       "ratio": 1.0,
+      "hits": 0.88,
       "note": ""
      },
      {
       "name": "Heave",
-      "dmg": 20.5,
-      "ratio": 1.58,
+      "dmg": 42.9,
+      "ratio": 1.27,
+      "hits": 1.11,
       "note": ""
      },
      {
       "name": "Haste",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Twister",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "% of HP"
      }
     ]
    },
    "50": {
-    "hp": 600,
-    "pa": 10,
-    "ma": 15,
+    "hp": 428,
+    "pa": 13,
+    "ma": 16,
     "sp": 9,
-    "atk": 18.5,
-    "human_hits": 16.1,
-    "player_hits": 12.1,
+    "atk": 42.9,
+    "human_hits": 6.9,
+    "player_hits": 8.6,
     "skills": [
      {
       "name": "Gore",
-      "dmg": 18.5,
+      "dmg": 42.9,
       "ratio": 1.0,
+      "hits": 0.86,
       "note": ""
      },
      {
       "name": "Heave",
-      "dmg": 39.0,
-      "ratio": 2.11,
+      "dmg": 54.6,
+      "ratio": 1.27,
+      "hits": 1.1,
       "note": ""
      },
      {
       "name": "Haste",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Twister",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "% of HP"
      }
     ]
@@ -7718,117 +8198,129 @@
   },
   "cur": {
    "HPGrowth": 39,
-   "HPMultiplier": 229,
+   "HPMultiplier": 157,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 125,
    "PAGrowth": 35,
-   "PAMultiplier": 80,
+   "PAMultiplier": 107,
    "MAGrowth": 26,
-   "MAMultiplier": 90,
+   "MAMultiplier": 98,
    "Move": 4
   },
   "levels": {
    "10": {
-    "hp": 340,
-    "pa": 5,
-    "ma": 6,
+    "hp": 233,
+    "pa": 7,
+    "ma": 7,
     "sp": 6,
-    "atk": 9.3,
-    "human_hits": 17.8,
-    "player_hits": 12.4,
+    "atk": 23.4,
+    "human_hits": 7.1,
+    "player_hits": 8.5,
     "skills": [
      {
       "name": "Gore",
-      "dmg": 9.3,
+      "dmg": 23.4,
       "ratio": 1.0,
+      "hits": 0.85,
       "note": ""
      },
      {
       "name": "Heave",
-      "dmg": 11.4,
-      "ratio": 1.23,
+      "dmg": 29.9,
+      "ratio": 1.28,
+      "hits": 1.09,
       "note": ""
      },
      {
       "name": "Bizen Osafune",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "formula 33 (check)"
      },
      {
       "name": "Almagest",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "by HP lost"
      }
     ]
    },
    "30": {
-    "hp": 479,
-    "pa": 7,
-    "ma": 10,
+    "hp": 329,
+    "pa": 10,
+    "ma": 11,
     "sp": 8,
-    "atk": 13.0,
-    "human_hits": 17.8,
-    "player_hits": 12.4,
+    "atk": 33.8,
+    "human_hits": 6.8,
+    "player_hits": 8.5,
     "skills": [
      {
       "name": "Gore",
-      "dmg": 13.0,
+      "dmg": 33.8,
       "ratio": 1.0,
+      "hits": 0.88,
       "note": ""
      },
      {
       "name": "Heave",
-      "dmg": 20.5,
-      "ratio": 1.58,
+      "dmg": 42.9,
+      "ratio": 1.27,
+      "hits": 1.11,
       "note": ""
      },
      {
       "name": "Bizen Osafune",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "formula 33 (check)"
      },
      {
       "name": "Almagest",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "by HP lost"
      }
     ]
    },
    "50": {
-    "hp": 619,
-    "pa": 10,
-    "ma": 13,
+    "hp": 424,
+    "pa": 13,
+    "ma": 15,
     "sp": 9,
-    "atk": 18.5,
-    "human_hits": 16.1,
-    "player_hits": 12.5,
+    "atk": 42.9,
+    "human_hits": 6.9,
+    "player_hits": 8.5,
     "skills": [
      {
       "name": "Gore",
-      "dmg": 18.5,
+      "dmg": 42.9,
       "ratio": 1.0,
+      "hits": 0.86,
       "note": ""
      },
      {
       "name": "Heave",
-      "dmg": 39.0,
-      "ratio": 2.11,
+      "dmg": 54.6,
+      "ratio": 1.27,
+      "hits": 1.1,
       "note": ""
      },
      {
       "name": "Bizen Osafune",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "formula 33 (check)"
      },
      {
       "name": "Almagest",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "by HP lost"
      }
     ]
@@ -7909,117 +8401,129 @@
   },
   "cur": {
    "HPGrowth": 32,
-   "HPMultiplier": 178,
+   "HPMultiplier": 145,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 118,
    "PAGrowth": 35,
-   "PAMultiplier": 86,
+   "PAMultiplier": 115,
    "MAGrowth": 27,
-   "MAMultiplier": 100,
+   "MAMultiplier": 109,
    "Move": 5
   },
   "levels": {
    "10": {
-    "hp": 275,
-    "pa": 5,
+    "hp": 224,
+    "pa": 7,
     "ma": 7,
     "sp": 6,
-    "atk": 9.3,
-    "human_hits": 17.8,
-    "player_hits": 10.0,
+    "atk": 23.4,
+    "human_hits": 7.1,
+    "player_hits": 8.1,
     "skills": [
      {
       "name": "Charge",
-      "dmg": 9.3,
+      "dmg": 23.4,
       "ratio": 1.0,
+      "hits": 0.85,
       "note": ""
      },
      {
       "name": "Revive",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Shout",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Tail Sweep",
-      "dmg": 26.0,
-      "ratio": 2.81,
+      "dmg": 35.1,
+      "ratio": 1.5,
+      "hits": 1.28,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 406,
-    "pa": 8,
-    "ma": 11,
+    "hp": 330,
+    "pa": 11,
+    "ma": 12,
     "sp": 7,
-    "atk": 14.8,
-    "human_hits": 15.6,
-    "player_hits": 10.5,
+    "atk": 36.4,
+    "human_hits": 6.3,
+    "player_hits": 8.6,
     "skills": [
      {
       "name": "Charge",
-      "dmg": 14.8,
+      "dmg": 36.4,
       "ratio": 1.0,
+      "hits": 0.95,
       "note": ""
      },
      {
       "name": "Revive",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Shout",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Tail Sweep",
-      "dmg": 41.6,
-      "ratio": 2.81,
+      "dmg": 54.6,
+      "ratio": 1.5,
+      "hits": 1.42,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 537,
-    "pa": 11,
-    "ma": 15,
+    "hp": 437,
+    "pa": 14,
+    "ma": 16,
     "sp": 9,
-    "atk": 20.4,
-    "human_hits": 14.6,
-    "player_hits": 10.8,
+    "atk": 46.8,
+    "human_hits": 6.4,
+    "player_hits": 8.8,
     "skills": [
      {
       "name": "Charge",
-      "dmg": 20.4,
+      "dmg": 46.8,
       "ratio": 1.0,
+      "hits": 0.94,
       "note": ""
      },
      {
       "name": "Revive",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Shout",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Tail Sweep",
-      "dmg": 57.2,
-      "ratio": 2.81,
+      "dmg": 70.2,
+      "ratio": 1.5,
+      "hits": 1.41,
       "note": ""
      }
     ]
@@ -8075,7 +8579,7 @@
     "area": 0,
     "vert": 2,
     "element": 0,
-    "formula": 55,
+    "formula": 49,
     "x": 0,
     "y": 15,
     "inflict": 0,
@@ -8100,117 +8604,129 @@
   },
   "cur": {
    "HPGrowth": 32,
-   "HPMultiplier": 178,
+   "HPMultiplier": 145,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 124,
    "PAGrowth": 35,
-   "PAMultiplier": 81,
+   "PAMultiplier": 108,
    "MAGrowth": 27,
-   "MAMultiplier": 105,
+   "MAMultiplier": 115,
    "Move": 5
   },
   "levels": {
    "10": {
-    "hp": 275,
-    "pa": 5,
-    "ma": 7,
+    "hp": 224,
+    "pa": 7,
+    "ma": 8,
     "sp": 6,
-    "atk": 9.3,
-    "human_hits": 17.8,
-    "player_hits": 10.0,
+    "atk": 23.4,
+    "human_hits": 7.1,
+    "player_hits": 8.1,
     "skills": [
      {
       "name": "Charge",
-      "dmg": 9.3,
+      "dmg": 23.4,
       "ratio": 1.0,
+      "hits": 0.85,
       "note": ""
      },
      {
       "name": "Ice Breath",
-      "dmg": 36.4,
-      "ratio": 3.93,
+      "dmg": 42.9,
+      "ratio": 1.83,
+      "hits": 1.56,
       "note": ""
      },
      {
       "name": "Revive",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Thunder Breath",
-      "dmg": 36.4,
-      "ratio": 3.93,
+      "dmg": 42.9,
+      "ratio": 1.83,
+      "hits": 1.56,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 406,
-    "pa": 8,
-    "ma": 11,
+    "hp": 330,
+    "pa": 10,
+    "ma": 12,
     "sp": 8,
-    "atk": 14.8,
-    "human_hits": 15.6,
-    "player_hits": 10.5,
+    "atk": 33.8,
+    "human_hits": 6.8,
+    "player_hits": 8.6,
     "skills": [
      {
       "name": "Charge",
-      "dmg": 14.8,
+      "dmg": 33.8,
       "ratio": 1.0,
+      "hits": 0.88,
       "note": ""
      },
      {
       "name": "Ice Breath",
-      "dmg": 57.2,
-      "ratio": 3.86,
+      "dmg": 64.4,
+      "ratio": 1.9,
+      "hits": 1.67,
       "note": ""
      },
      {
       "name": "Revive",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Thunder Breath",
-      "dmg": 57.2,
-      "ratio": 3.86,
+      "dmg": 64.4,
+      "ratio": 1.9,
+      "hits": 1.67,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 537,
-    "pa": 10,
-    "ma": 15,
+    "hp": 437,
+    "pa": 14,
+    "ma": 17,
     "sp": 9,
-    "atk": 18.5,
-    "human_hits": 16.1,
-    "player_hits": 10.8,
+    "atk": 46.8,
+    "human_hits": 6.4,
+    "player_hits": 8.8,
     "skills": [
      {
       "name": "Charge",
-      "dmg": 18.5,
+      "dmg": 46.8,
       "ratio": 1.0,
+      "hits": 0.94,
       "note": ""
      },
      {
       "name": "Ice Breath",
-      "dmg": 78.0,
-      "ratio": 4.21,
+      "dmg": 91.2,
+      "ratio": 1.95,
+      "hits": 1.84,
       "note": ""
      },
      {
       "name": "Revive",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Thunder Breath",
-      "dmg": 78.0,
-      "ratio": 4.21,
+      "dmg": 91.2,
+      "ratio": 1.95,
+      "hits": 1.84,
       "note": ""
      }
     ]
@@ -8291,117 +8807,129 @@
   },
   "cur": {
    "HPGrowth": 36,
-   "HPMultiplier": 201,
+   "HPMultiplier": 152,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 132,
    "PAGrowth": 35,
-   "PAMultiplier": 82,
+   "PAMultiplier": 109,
    "MAGrowth": 26,
-   "MAMultiplier": 100,
+   "MAMultiplier": 109,
    "Move": 5
   },
   "levels": {
    "10": {
-    "hp": 303,
-    "pa": 5,
+    "hp": 229,
+    "pa": 7,
     "ma": 7,
     "sp": 7,
-    "atk": 9.3,
-    "human_hits": 17.8,
-    "player_hits": 11.0,
+    "atk": 23.4,
+    "human_hits": 7.1,
+    "player_hits": 8.3,
     "skills": [
      {
       "name": "Charge",
-      "dmg": 9.3,
+      "dmg": 23.4,
       "ratio": 1.0,
+      "hits": 0.85,
       "note": ""
      },
      {
       "name": "Fire Breath",
-      "dmg": 36.4,
-      "ratio": 3.93,
+      "dmg": 37.5,
+      "ratio": 1.6,
+      "hits": 1.36,
       "note": ""
      },
      {
       "name": "Revive",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Thunder Breath",
-      "dmg": 36.4,
-      "ratio": 3.93,
+      "dmg": 37.5,
+      "ratio": 1.6,
+      "hits": 1.36,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 435,
-    "pa": 8,
-    "ma": 11,
+    "hp": 329,
+    "pa": 10,
+    "ma": 12,
     "sp": 8,
-    "atk": 14.8,
-    "human_hits": 15.6,
-    "player_hits": 11.3,
+    "atk": 33.8,
+    "human_hits": 6.8,
+    "player_hits": 8.5,
     "skills": [
      {
       "name": "Charge",
-      "dmg": 14.8,
+      "dmg": 33.8,
       "ratio": 1.0,
+      "hits": 0.88,
       "note": ""
      },
      {
       "name": "Fire Breath",
-      "dmg": 57.2,
-      "ratio": 3.86,
+      "dmg": 64.4,
+      "ratio": 1.9,
+      "hits": 1.67,
       "note": ""
      },
      {
       "name": "Revive",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Thunder Breath",
-      "dmg": 57.2,
-      "ratio": 3.86,
+      "dmg": 64.4,
+      "ratio": 1.9,
+      "hits": 1.67,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 567,
-    "pa": 10,
-    "ma": 15,
+    "hp": 429,
+    "pa": 14,
+    "ma": 16,
     "sp": 10,
-    "atk": 18.5,
-    "human_hits": 16.1,
-    "player_hits": 11.4,
+    "atk": 46.8,
+    "human_hits": 6.4,
+    "player_hits": 8.6,
     "skills": [
      {
       "name": "Charge",
-      "dmg": 18.5,
+      "dmg": 46.8,
       "ratio": 1.0,
+      "hits": 0.94,
       "note": ""
      },
      {
       "name": "Fire Breath",
-      "dmg": 78.0,
-      "ratio": 4.21,
+      "dmg": 85.8,
+      "ratio": 1.83,
+      "hits": 1.73,
       "note": ""
      },
      {
       "name": "Revive",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Thunder Breath",
-      "dmg": 78.0,
-      "ratio": 4.21,
+      "dmg": 85.8,
+      "ratio": 1.83,
+      "hits": 1.73,
       "note": ""
      }
     ]
@@ -8482,117 +9010,129 @@
   },
   "cur": {
    "HPGrowth": 26,
-   "HPMultiplier": 150,
+   "HPMultiplier": 132,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 126,
    "PAGrowth": 35,
-   "PAMultiplier": 75,
+   "PAMultiplier": 100,
    "MAGrowth": 33,
-   "MAMultiplier": 100,
+   "MAMultiplier": 109,
    "Move": 4
   },
   "levels": {
    "10": {
-    "hp": 243,
-    "pa": 5,
-    "ma": 6,
+    "hp": 213,
+    "pa": 6,
+    "ma": 7,
     "sp": 6,
-    "atk": 9.3,
-    "human_hits": 17.8,
-    "player_hits": 8.8,
+    "atk": 19.5,
+    "human_hits": 8.5,
+    "player_hits": 7.7,
     "skills": [
      {
       "name": "Tri-Attack",
-      "dmg": 9.3,
+      "dmg": 19.5,
       "ratio": 1.0,
+      "hits": 0.71,
       "note": ""
      },
      {
       "name": "Regen",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Chakra",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Tri-Breath",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "% of HP"
      }
     ]
    },
    "30": {
-    "hp": 378,
-    "pa": 7,
-    "ma": 10,
+    "hp": 332,
+    "pa": 9,
+    "ma": 11,
     "sp": 8,
-    "atk": 13.0,
-    "human_hits": 17.8,
-    "player_hits": 9.8,
+    "atk": 29.9,
+    "human_hits": 7.7,
+    "player_hits": 8.6,
     "skills": [
      {
       "name": "Tri-Attack",
-      "dmg": 13.0,
+      "dmg": 29.9,
       "ratio": 1.0,
+      "hits": 0.78,
       "note": ""
      },
      {
       "name": "Regen",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Chakra",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Tri-Breath",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "% of HP"
      }
     ]
    },
    "50": {
-    "hp": 513,
-    "pa": 9,
-    "ma": 13,
+    "hp": 451,
+    "pa": 12,
+    "ma": 14,
     "sp": 9,
-    "atk": 16.7,
-    "human_hits": 17.9,
-    "player_hits": 10.3,
+    "atk": 40.3,
+    "human_hits": 7.4,
+    "player_hits": 9.1,
     "skills": [
      {
       "name": "Tri-Attack",
-      "dmg": 16.7,
+      "dmg": 40.3,
       "ratio": 1.0,
+      "hits": 0.81,
       "note": ""
      },
      {
       "name": "Regen",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Chakra",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      },
      {
       "name": "Tri-Breath",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "% of HP"
      }
     ]
@@ -8673,117 +9213,129 @@
   },
   "cur": {
    "HPGrowth": 30,
-   "HPMultiplier": 178,
+   "HPMultiplier": 141,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 133,
    "PAGrowth": 35,
-   "PAMultiplier": 77,
+   "PAMultiplier": 103,
    "MAGrowth": 31,
-   "MAMultiplier": 100,
+   "MAMultiplier": 109,
    "Move": 4
   },
   "levels": {
    "10": {
-    "hp": 279,
-    "pa": 5,
+    "hp": 221,
+    "pa": 7,
     "ma": 7,
     "sp": 7,
-    "atk": 9.3,
-    "human_hits": 17.8,
-    "player_hits": 10.1,
+    "atk": 23.4,
+    "human_hits": 7.1,
+    "player_hits": 8.0,
     "skills": [
      {
       "name": "Tri-Attack",
-      "dmg": 9.3,
+      "dmg": 23.4,
       "ratio": 1.0,
+      "hits": 0.85,
       "note": ""
      },
      {
       "name": "Tri-Flame",
-      "dmg": 41.0,
-      "ratio": 4.42,
+      "dmg": 37.5,
+      "ratio": 1.6,
+      "hits": 1.36,
       "note": ""
      },
      {
       "name": "Bahamut",
       "dmg": 47.9,
-      "ratio": 5.17,
+      "ratio": 2.05,
+      "hits": 1.74,
       "note": ""
      },
      {
       "name": "Tri-Thunder",
-      "dmg": 27.3,
-      "ratio": 2.95,
+      "dmg": 37.5,
+      "ratio": 1.6,
+      "hits": 1.36,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 418,
-    "pa": 7,
-    "ma": 10,
+    "hp": 331,
+    "pa": 10,
+    "ma": 11,
     "sp": 8,
-    "atk": 13.0,
-    "human_hits": 17.8,
-    "player_hits": 10.9,
+    "atk": 33.8,
+    "human_hits": 6.8,
+    "player_hits": 8.6,
     "skills": [
      {
       "name": "Tri-Attack",
-      "dmg": 13.0,
+      "dmg": 33.8,
       "ratio": 1.0,
+      "hits": 0.88,
       "note": ""
      },
      {
       "name": "Tri-Flame",
-      "dmg": 58.5,
-      "ratio": 4.51,
+      "dmg": 59.0,
+      "ratio": 1.75,
+      "hits": 1.53,
       "note": ""
      },
      {
       "name": "Bahamut",
-      "dmg": 68.4,
-      "ratio": 5.28,
+      "dmg": 75.3,
+      "ratio": 2.23,
+      "hits": 1.96,
       "note": ""
      },
      {
       "name": "Tri-Thunder",
-      "dmg": 39.0,
-      "ratio": 3.01,
+      "dmg": 59.0,
+      "ratio": 1.75,
+      "hits": 1.53,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 558,
-    "pa": 9,
-    "ma": 13,
+    "hp": 442,
+    "pa": 13,
+    "ma": 15,
     "sp": 10,
-    "atk": 16.7,
-    "human_hits": 17.9,
-    "player_hits": 11.2,
+    "atk": 42.9,
+    "human_hits": 6.9,
+    "player_hits": 8.9,
     "skills": [
      {
       "name": "Tri-Attack",
-      "dmg": 16.7,
+      "dmg": 42.9,
       "ratio": 1.0,
+      "hits": 0.86,
       "note": ""
      },
      {
       "name": "Tri-Flame",
-      "dmg": 76.0,
-      "ratio": 4.56,
+      "dmg": 80.4,
+      "ratio": 1.88,
+      "hits": 1.62,
       "note": ""
      },
      {
       "name": "Bahamut",
-      "dmg": 89.0,
-      "ratio": 5.34,
+      "dmg": 102.7,
+      "ratio": 2.39,
+      "hits": 2.07,
       "note": ""
      },
      {
       "name": "Tri-Thunder",
-      "dmg": 50.7,
-      "ratio": 3.04,
+      "dmg": 80.4,
+      "ratio": 1.88,
+      "hits": 1.62,
       "note": ""
      }
     ]
@@ -8813,7 +9365,7 @@
     "element": 128,
     "formula": 78,
     "x": 2,
-    "y": 9,
+    "y": 8,
     "inflict": 0,
     "ct": 0,
     "mp": 0
@@ -8841,7 +9393,7 @@
     "element": 64,
     "formula": 78,
     "x": 2,
-    "y": 6,
+    "y": 8,
     "inflict": 0,
     "ct": 0,
     "mp": 0
@@ -8864,117 +9416,129 @@
   },
   "cur": {
    "HPGrowth": 33,
-   "HPMultiplier": 193,
+   "HPMultiplier": 147,
    "SpeedGrowth": 85,
    "SpeedMultiplier": 137,
    "PAGrowth": 35,
-   "PAMultiplier": 81,
+   "PAMultiplier": 108,
    "MAGrowth": 29,
-   "MAMultiplier": 120,
+   "MAMultiplier": 131,
    "Move": 4
   },
   "levels": {
    "10": {
-    "hp": 296,
-    "pa": 5,
-    "ma": 8,
+    "hp": 225,
+    "pa": 7,
+    "ma": 9,
     "sp": 7,
-    "atk": 9.3,
-    "human_hits": 17.8,
-    "player_hits": 10.8,
+    "atk": 23.4,
+    "human_hits": 7.1,
+    "player_hits": 8.2,
     "skills": [
      {
       "name": "Tri-Breath",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "% of HP"
      },
      {
       "name": "Tri-Thunder",
-      "dmg": 31.2,
-      "ratio": 3.37,
+      "dmg": 48.3,
+      "ratio": 2.06,
+      "hits": 1.76,
       "note": ""
      },
      {
       "name": "Tri-Flame",
-      "dmg": 46.8,
-      "ratio": 5.05,
+      "dmg": 48.3,
+      "ratio": 2.06,
+      "hits": 1.76,
       "note": ""
      },
      {
       "name": "Dark Whisper",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "30": {
-    "hp": 434,
-    "pa": 8,
-    "ma": 12,
+    "hp": 330,
+    "pa": 10,
+    "ma": 14,
     "sp": 9,
-    "atk": 14.8,
-    "human_hits": 15.6,
-    "player_hits": 11.3,
+    "atk": 33.8,
+    "human_hits": 6.8,
+    "player_hits": 8.6,
     "skills": [
      {
       "name": "Tri-Breath",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "% of HP"
      },
      {
       "name": "Tri-Thunder",
-      "dmg": 46.8,
-      "ratio": 3.16,
+      "dmg": 75.1,
+      "ratio": 2.22,
+      "hits": 1.95,
       "note": ""
      },
      {
       "name": "Tri-Flame",
-      "dmg": 70.2,
-      "ratio": 4.74,
+      "dmg": 75.1,
+      "ratio": 2.22,
+      "hits": 1.95,
       "note": ""
      },
      {
       "name": "Dark Whisper",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
    },
    "50": {
-    "hp": 572,
-    "pa": 10,
-    "ma": 17,
+    "hp": 436,
+    "pa": 14,
+    "ma": 18,
     "sp": 10,
-    "atk": 18.5,
-    "human_hits": 16.1,
-    "player_hits": 11.5,
+    "atk": 46.8,
+    "human_hits": 6.4,
+    "player_hits": 8.8,
     "skills": [
      {
       "name": "Tri-Breath",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": "% of HP"
      },
      {
       "name": "Tri-Thunder",
-      "dmg": 66.3,
-      "ratio": 3.58,
+      "dmg": 96.5,
+      "ratio": 2.06,
+      "hits": 1.94,
       "note": ""
      },
      {
       "name": "Tri-Flame",
-      "dmg": 99.5,
-      "ratio": 5.37,
+      "dmg": 96.5,
+      "ratio": 2.06,
+      "hits": 1.94,
       "note": ""
      },
      {
       "name": "Dark Whisper",
       "dmg": null,
       "ratio": null,
+      "hits": null,
       "note": ""
      }
     ]
@@ -9004,7 +9568,7 @@
     "element": 64,
     "formula": 78,
     "x": 2,
-    "y": 6,
+    "y": 8,
     "inflict": 0,
     "ct": 0,
     "mp": 0
@@ -9018,7 +9582,7 @@
     "element": 128,
     "formula": 78,
     "x": 2,
-    "y": 9,
+    "y": 8,
     "inflict": 0,
     "ct": 0,
     "mp": 0

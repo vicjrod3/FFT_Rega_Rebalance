@@ -518,3 +518,22 @@ My calls inside it:
   - M2 HP multipliers to 6.5 (small) / 8 (big) hits.
   - M4 skill powers.
 - The dashboard now has real monster rows; the old generic monster rows are labelled "Monster (rough)".
+
+## 2026-12-30: N3 monster build (Regabond: M1 with PA/MA ~110% of humans, M2, M4, M4b)
+- **This replaces the older rule** ("monster damage through the per-family PA multipliers, not base stats"). Monster PA
+  and MA multipliers are now set so the stats sit at about 110% of a human's (PA x1.335, MA x1.092), and the damage
+  level comes from the natural power (5.5).
+- **My calls:**
+  - Natural power 5.5, not 6, to keep the mean near 6 attacks (6.4 in the model). If play runs hot as in play-test 1,
+    it can drop to 4.5 (one constant).
+  - Changed multipliers only. Growth and spawn rows are not changed (save-compatible).
+  - Big monsters = Dryad .. Tiamat (jobs 124-141), aimed at 8.5 hits. Small ones are aimed at 6.
+  - Tail Sweep is 1.5 attacks, as a dragon's signature move. The other physical specials are 1.3.
+  - "Signature" MA skills at 1.5: the breaths, Tri-Flame, Tri-Thunder, Gigaflare, Choco Meteor, Breathe Fire.
+    Everything else is 1.0.
+  - **Shared skills cast by a monster stay the shared spell** (Fira, Titan, Bahamut, Nether Ashura, Throw Stone,
+    Pummel, the Geomancy ones, Bizen Osafune), for consistency. That leaves Bahamut on the Greater Hydra at about
+    2 hits.
+  - Cat Scratch and Tail Sweep moved to formula 49 (a fixed share of the attack), so they no longer vary.
+- **Untested:** the Y address 0x7B079E used by DamageCore.MonsterSkill. The log line "monster skill <id>: MA x Y -> MA x
+  5.5" will confirm it in the next test.
