@@ -79,3 +79,12 @@ dialogprobe.txt (2.40.x) - research, needs Logs\enable.txt: logs which battle me
 
 hurtallies.txt (2.40.x) - test setup: a player unit that starts its turn at full HP drops to 70% (battle only, not saved),
   so Encore Step and other heals have someone to heal. The log shows "test: unit N HP set to ...". Delete to go back.
+
+teststock.txt (2.41.x) - Defender (knight sword) priced 100 and listed from Chapter 1 in every shop. Did not make it
+  appear in test 4 (something else hides it); kept for a later look.
+
+encoreapply.txt (2.40.x) - Encore Step's heal is applied through the game's own result routine (logged).
+
+freejp.txt (2.41.x) - Guardian, Stand Fast, Inner Calm, Kotetsu and Murasame cost 1 JP so a test run can learn them
+  without a save edit (Options/FormulaText/Abilities/TestFreeJp, made by tools/test_free_jp.py). Restart the game after
+  creating or deleting it.

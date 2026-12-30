@@ -1,5 +1,20 @@
 # Results of the 2.31.0 run (2026-12-28, played by Claude; two random battles at Lenalian Plateau, nothing saved)
 
+# Results of test 5 (2026-12-30, played by Claude; two Mandalia Plain battles, left through the menu, nothing saved)
+Switches: Tests\freejp.txt (new: Guardian, Stand Fast, Inner Calm, Kotetsu, Murasame cost 1 JP), testbattle.txt and the test 4 switches.
+- PASS Inner Calm: Zell Brave 93 -> 100 (cap), Faith 9 -> 0 (floor), shown on his panel.
+- PASS Stand Fast: "Stand Fast: unit 16 braced"; Ramza 98 -> 100 and the adjacent Zell 93 -> 100; Ramza back to 90 on his next turn.
+- PASS Draw Out: Kotetsu "XA 8 x YA 5, damage 40", "core: formula 32: damage 40 -> 28".
+- CRASH, fixed: Rend Helm aimed at Alicia (Guardian) crashed at 0x307F92. The Safeguard test is a leaf and its caller at
+  0x307F8D keeps r10 across the call; the managed hook clobbered r10. A custom Reloaded convention saving r10/r11 still
+  closed the game; the fix that held is a native stub (push r10/r11, call the handler, pop) in front of the handler.
+- PASS Guardian (preview): Rend Helm on Alicia (Guardian, Crystal Helm) 0%; on Jeanne next to her 0% (that one was also
+  caught by Shirahadori); on Zell (not next to her, Lambent Hat) 46%. No "Guardian:" log line: the game settles the hit at
+  the preview, which the log skips (simulation), so the real resolve never asked again.
+- Lost on restarts: a Formation change only lasts until the game closes (no saving), so I redid them each launch.
+  "Continue" resumes a battle in progress, which saved the second setup.
+- Not reached: a knight-sword hit by a player unit, the Encore Step green number.
+
 # Results of test 4 (2026-12-30, played by Claude; one Lenalian Plateau battle, left through the menu, nothing saved)
 Build eded452 (Defend, Guardian, teststock), switches encoreapply.txt + teststock.txt + hurtallies.txt + bravestacks.txt.
 - PASS D1: a Monk (Zell), a Performer, a Knight (Ramza) and a Black Mage all list Evasive Stance under Abilities; the command's help shows the new 479 text.

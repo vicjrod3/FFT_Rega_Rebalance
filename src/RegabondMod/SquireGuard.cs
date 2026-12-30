@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using Reloaded.Hooks.Definitions;
 using Reloaded.Hooks.Definitions.X64;
 using IReloadedHooks = Reloaded.Hooks.ReloadedII.Interfaces.IReloadedHooks;
@@ -27,12 +28,10 @@ internal static unsafe class SquireGuard
     private const int UStatus = 0x61, UX = 0x4F, UY = 0x50, UTeam = 0x1EE;
 
     [Function(CallingConventions.Microsoft)] public delegate long ListFn(uint slot, nint output);
-    /// <summary>The Safeguard test is a leaf: one caller (0x307F8D) keeps r10 across the call, so the hook saves r10 and r11
-    /// too (Microsoft convention would leave them to be clobbered - that crashed the first test).</summary>
-    [Function(new FunctionAttribute.Register[0], FunctionAttribute.Register.rax, true, new[] { FunctionAttribute.Register.rbx,
-        FunctionAttribute.Register.rsi, FunctionAttribute.Register.rdi, FunctionAttribute.Register.rbp, FunctionAttribute.Register.r12,
-        FunctionAttribute.Register.r13, FunctionAttribute.Register.r14, FunctionAttribute.Register.r15, FunctionAttribute.Register.r10,
-        FunctionAttribute.Register.r11 })] public delegate void VoidFn();
+    /// <summary>The Safeguard test is a leaf, and one caller (0x307F8D) keeps r10 across the call, which a managed hook
+    /// clobbers (that crashed test 5). The hook therefore points at a small native stub that saves r10 and r11 around
+    /// the managed handler.</summary>
+    [Function(CallingConventions.Microsoft)] public delegate void VoidFn();
     private static IHook<ListFn>? _list; private static ListFn? _listFn;
     private static IHook<VoidFn>? _safe; private static VoidFn? _safeFn;
     private static byte** _target; private static int* _simulating;
@@ -49,10 +48,26 @@ internal static unsafe class SquireGuard
         if (s != 0)
         {
             _target = (byte**)(s + 7 + exe.Int32At(s + 3));
-            _safe = hooks.CreateHook<VoidFn>(_safeFn = OnSafeguard, (long)s).Activate(); keep.Add(_safe);
+            nint stub = SaveR10R11(Marshal.GetFunctionPointerForDelegate(_safeFn = OnSafeguard));
+            if (stub == 0) { log("Guardian: no memory for the hook stub - Guardian does nothing.", true); return; }
+            _safe = hooks.CreateHook<VoidFn>((void*)stub, (long)s).Activate(); keep.Add(_safe); keep.Add(_safeFn);
             log($"Guardian: support {GuardianId} gives Safeguard to its unit and adjacent allies (hook at 0x{s - b:X}).", false);
         }
         else log("Guardian: Safeguard test not found - Guardian does nothing.", true);
+    }
+
+    [DllImport("kernel32.dll")] private static extern nint VirtualAlloc(nint addr, nuint size, uint type, uint protect);
+
+    /// <summary>push r10; push r11; sub rsp,28h; mov rax,target; call rax; add rsp,28h; pop r11; pop r10; ret.
+    /// Entry rsp is 8 mod 16, so after two pushes and 28h the call is made 16-aligned with its shadow space.</summary>
+    private static nint SaveR10R11(nint target)
+    {
+        var c = new List<byte> { 0x41, 0x52, 0x41, 0x53, 0x48, 0x83, 0xEC, 0x28, 0x48, 0xB8 };
+        c.AddRange(BitConverter.GetBytes((long)target));
+        c.AddRange(new byte[] { 0xFF, 0xD0, 0x48, 0x83, 0xC4, 0x28, 0x41, 0x5B, 0x41, 0x5A, 0xC3 });
+        nint stub = VirtualAlloc(0, (nuint)c.Count, 0x3000, 0x40);
+        if (stub != 0) Marshal.Copy(c.ToArray(), 0, stub, c.Count);
+        return stub;
     }
 
     private static long OnList(uint slot, nint output)
