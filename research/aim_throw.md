@@ -18,8 +18,8 @@ Same stat model as tools/formula_curves.py:
 - The catch reaction works as in vanilla.
 
 **Chemist**
-- The Chemist throws no damage items. Item and X-Potion are heals on their own formulas, already covered by the healing pass.
-- Bombs are thrown by the Ninja's Throw (Throw Bombs).
+- Throw Bombs (393) is in the Chemist's Items command since 2.39.1, on the same formula 99 (PA x WP).
+- The potions are heals on their own formulas, already covered by the healing pass.
 
 ## Numbers (hits to KO the Squire)
 
@@ -33,6 +33,7 @@ Same stat model as tools/formula_curves.py:
 | Ninja attack, two blades (WP 3 x2) | 31, 5.3 | 43, 5.4 | 55, 5.5 |
 | Throw shuriken (WP 6) / bomb (WP 6) | 31, 5.3 | 43, 5.4 | 55, 5.5 |
 | Throw Yagyu Darkrood (WP 8) | 42, 4.0 | 57, 4.0 | 73, 4.1 |
+| Chemist Throw Bombs (PA 70, WP 6) | 20, 8.5 | 27, 8.5 | 35, 8.5 |
 | Throw knife (WP 4) | 21, 7.9 | 29, 8.1 | 36, 8.2 |
 | Throw ninja blade (WP 3) | 16, 10.6 | 21, 10.8 | 27, 10.9 |
 
@@ -50,6 +51,9 @@ Same stat model as tools/formula_curves.py:
   - Thrown knives and blades are weak on purpose: they're melee weapons.
 
 ## Options (design calls for Regabond)
+- **AT3:** a Chemist's bomb takes 8.5 hits (PA 70), against 5.4 for a Ninja's. It is a ranged utility hit, so I left it.
+  - a) Keep it.
+  - b) Bombs use (PA + MA)/2 for the stat (Chemist MA is higher). That needs a hook on 393 only.
 - **AT1:** the bow attack takes about 8 hits, slower than the plan's 6.
   - a) Keep it; range is the price.
   - b) Bow WP 4 -> 5 (6.5 hits).

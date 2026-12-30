@@ -114,3 +114,160 @@ Chemists already have Throw Bombs (393, Items slot 15, 2.39.1), and Ninjas have 
 1. Which slots I1-I4 take (the I-A list above is only a suggestion), or the paired two-item version.
 2. O-A: Snowmelt (or Flameburst / Spark) becomes the Oil Bomb?
 3. Test: `oilbomb.txt` in the next batched run.
+
+---
+
+# Freeing slots: reference check and mapping (2026-12-30, read-only, nothing changed)
+
+Regabond's five candidate slots:
+- Maiden's Kiss, X-Potion and Elixir.
+- Antidote + Eye Drops merged into one item.
+- Echo Herbs + Gold Needle merged into one item.
+
+That gives exactly I1-I4 plus the Oil Bomb.
+
+Sources:
+- The game exe, read-only:
+  - chemist rows 0x80FB70;
+  - inflict rows 0x80FBA0;
+  - item-ability map 0x785E18;
+  - Auto-Potion table 0x7154B8;
+  - Move-Find table 0x783840;
+  - action records 0x789620.
+- Our tables and the vanilla ENTD copies in Options/Encounters/Vanilla.
+- Our hooks.
+- fft-tic-reference for the layouts.
+
+## What each item is today
+
+| Item (id) | Item ability (id), JP | Chemist row (formula, amount, inflict row) | Inflict row = cures | Price |
+|---|---|---|---|---|
+| X-Potion (242) | 370, 120 | 72 (HP), 15, - | - | 400 |
+| Elixir (245) | 373, 360 | 74 (full HP+MP), -, - | - | 2500 (ch.4) |
+| Antidote (246) | 374, 30 | 56 (status), -, 1 | 1 = Poison | 20 |
+| Eye Drops (247) | 375, 40 (learn 50%) | 56, -, 2 | 2 = Blind | 20 |
+| Echo Herbs (248) | 376, 50 (learn 50%) | 56, -, 3 | 3 = Silence | 30 |
+| Maiden's Kiss (249) | 377, 80 (learn 50%) | 56, -, 4 | 4 = Toad | 30 |
+| Gold Needle (250) | 378, 100 (learn 50%) | 56, -, 5 | 5 = Stone | 60 |
+| Remedy (252) | 380, 280 | 56, -, 7 | 7 = Stone, Blind, Confuse, Silence, Oil, **Toad**, Poison, Sleep | 200 |
+
+**Remedy cures Toad in this build: confirmed.** Inflict row 7 (flag 0x10 = remove) holds the Toad bit, and our mod
+doesn't touch chemist or inflict rows. So with Maiden's Kiss gone, Remedy is the only Toad cure (Esuna and its kin
+aside).
+
+## Every place that names these items
+
+**Item command, Throw Items and enemy use**
+- The ability-to-item map 0x785E18 is 368+n -> 240+n, fixed. A freed item keeps its ability id: 370, 373, 375, 376
+  or 377.
+- That ability is the Chemist's learnable entry (JP, chance to learn in AbilityData.xml), plus its name and
+  description in ability.en.nxd.
+- Enemies skip the item count, so an enemy Chemist who "knows" one of these abilities uses the new item.
+
+**Auto-Potion**
+- Our PotionHooks.Pick loops over 240-242 (X-Potion is the third).
+- If 242 becomes something else, Pick must stop at 241, or Auto-Potion would "drink" the new item.
+- The game's own table 0x7154B8 is (240, 241, 242), but our hook replaces that loop.
+- Elixir and the cures are never used by Auto-Potion.
+
+**Hybrid potions**
+- PotionHooks.Hp has an X-Potion entry (40 + 22%). It's only reached through formula 72, so it goes dead once 242's row
+  changes. Remove it for tidiness.
+
+**Move-Find tiles (exe table, 128 maps x 4 tiles)**
+
+| Item | Brave-roll slot | Other slot |
+|---|---|---|
+| Elixir | 46 tiles | 22 tiles |
+| X-Potion | - | 12 |
+| Antidote | - | 7 |
+| Eye Drops | - | 7 |
+| Echo Herbs | - | 13 |
+| Maiden's Kiss | - | 6 |
+| Gold Needle | - | 19 |
+
+- **Elixir is one of the most common finds (68 tiles).** Untouched, all those tiles would hand out whatever Elixir's slot
+  becomes.
+- The table is static exe data that the game copies when a map loads. One write at startup can remap ids, with no
+  per-frame cost.
+
+**Battle spoils (ENTD unit byte +30, vanilla files)**
+- 65 units in all carry a spoils item. Of ours: X-Potion 2, Elixir 1, Echo Herbs 2. The others: 0.
+- Our ENTD is only used when the encounter-level option is on.
+- The same startup remap, or a patch to those few bytes, covers them.
+
+**Not affected**
+- Steal takes equipped gear only (formula 38), never consumables.
+- Errand treasures and bonus-item contents (systembonusitemcontents) name none of these ids.
+- Deep Dungeon is not in this version.
+- The Geomancer innate "Remedy" effect is its own code (GeomancerInnate.cs); it doesn't use item 252.
+
+**Not checked**
+- Poach rows (PoachItem table): I have no vanilla copy I'm allowed to read.
+- The base game's shop lists for consumables. Our ItemShopsData only lists weapons; ItemData sets prices, and Elixir's
+  ShopAvailability is Chapter4_Start.
+- I'll check both when building: dump the game's own PoachItem nxd with FF16Tools, and read the shop flags in memory.
+
+**Inflict rows**
+- Rows 1-8 are used only by the chemist rows: no ability in the exe action table points at them.
+- So adding Blind to row 1 (Antidote) and Silence to row 5 (Gold Needle) can't change any ability.
+- Rows 29-31 and 122-127 are empty and unused, if a new row is wanted (for example, Oil for the Oil Bomb).
+
+**Other mods**
+- The disabled Antidote mod also uses ability 115. Not ours and not one of these slots; it's only a clash to keep in
+  mind if it's ever turned on.
+
+## Big flags
+1. **Regabond's save carries over by id.**
+   - Every X-Potion, Elixir, Eye Drops, Echo Herbs or Maiden's Kiss in stock becomes the new item, in the same count.
+   - Chemists who learned 370, 373, 375, 376 or 377 now know the new item's ability.
+   - No save edit is allowed, so this has to be accepted, or the new items made battle-only with ShopAvailability
+     None and the stock left as found.
+2. **The Oil Bomb in a consumable slot is a Chemist item, not a Ninja one.**
+   - Throw lists only weapon-slot items (0-255 with a throw category), and 240-253 aren't.
+   - So: either the Oil Bomb = Echo Herbs' slot, used by Items / Throw Items (range 4 with the innate Throw Items,
+     area 1 via overrideabilityactiondata);
+   - or keep plan O-A (Snowmelt becomes the Oil Bomb, thrown by both), which leaves the fifth slot for something
+     else.
+3. **Brave/Faith items need a small hook.**
+   - The chemist formulas heal, restore or cure. None raises Brave or Faith.
+   - Plan: the row keeps formula 56 with an empty inflict row, and a hook on the item resolve adds ±6 Brave or Faith for
+     these four ids. It runs once per use, no per-frame work.
+   - The forecast shows "hit" only. Enemy AI sees no effect and won't use them (safe).
+4. **Exe-held data needs startup writes.**
+   - Chemist rows, inflict rows, Move-Find, and the Auto-Potion loop have no modloader table that I can use.
+   - These are one-time memory writes at load, like our other table patches.
+
+## Proposed mapping (needs Regabond's yes before anything is built)
+
+| Freed slot | Becomes | Item ability | Price | Why this slot |
+|---|---|---|---|---|
+| X-Potion 242 | **I1 Lion's Heart** (+6 Brave) | 370 | 800 | a good item for a mid-tier potion slot |
+| Elixir 245 | **I2 Saint's Candle** (+6 Faith) | 373 | 800 | |
+| Maiden's Kiss 249 | **I3 Hare's Foot** (-6 Brave) | 377 | 300 | |
+| Eye Drops 247 | **I4 Ash of Doubt** (-6 Faith) | 375 | 300 | |
+| Echo Herbs 248 | **Oil Bomb** (Oil, area 1, no damage) | 376 | 150 | Chemist only (flag 2) |
+
+**Merged items**
+- **Antidote (246)**, name kept: "Cures Poison and Blind." 30 gil.
+  - Row 1 gains the Blind bit. Ability 374 is unchanged; its text is updated.
+- **Gold Needle (250)**, name kept: "Cures Stone and Silence." 80 gil.
+  - Row 5 gains the Silence bit. Ability 378's text is updated.
+
+**Move-Find and spoils remap** (my pick, so finds stay ordinary):
+- X-Potion -> Hi-Potion
+- Elixir -> Phoenix Down, or keep a few as Saint's Candle
+- Maiden's Kiss -> Remedy
+- Eye Drops -> Antidote
+- Echo Herbs -> Gold Needle
+
+**Every edit per freed slot**
+- Its chemist row (formula, amount, inflict).
+- ItemData: price, ShopAvailability, and category 0x22 kept.
+- item.en.nxd: name, singular, plural, description.
+- ability.en.nxd: name and description of its Item ability.
+- AbilityData: JP and chance to learn.
+- The Move-Find and spoils remap.
+- Plus: Auto-Potion Pick to 240-241; the hybrid-potion table without X-Potion; the Brave/Faith hook; the Oil Bomb's
+  overrideabilityactiondata row (area 1); the Throw Items text.
+- All behind one removable switch until tested.
