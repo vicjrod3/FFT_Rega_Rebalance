@@ -463,7 +463,7 @@
     <Job>
       <Id>50</Id> <!-- Solider (Cloud) -->
       <InnateAbilityId1>476</InnateAbilityId1>
-      <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Clothing, HairAdornment, Hat, Sword, KnightSword, Unarmed</EquippableItems>
+      <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Clothing, HairAdornment, Hat, Sword, KnightSword, Katana, NinjaBlade, Unarmed</EquippableItems>
       <HPMultiplier>190</HPMultiplier> <!-- core 3.0 step 1: was 96 -->
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>120</MPMultiplier>
