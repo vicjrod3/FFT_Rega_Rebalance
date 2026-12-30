@@ -12,26 +12,35 @@ BRAVE, FAITH = 70, 65
 FAITH_F = FAITH * FAITH / 10000
 
 
-def raw(l): return 6 + 0.142 * (l - 1)            # raw PA / MA before the job multiplier (base 6, growth C = 40)
-def raw_hp(l): return 65 + 2.07 * (l - 1)          # raw HP before the job multiplier (base 65, growth C = 30)
-def wp(l): return 4 + 0.2 * l                      # a same-level weapon's WP (10 at Lv30, 14 at Lv50)
-def squire_hp(l): return raw_hp(l) * 1.58 + 1.1 * l  # target: a same-level Squire with level-appropriate armour
+def grow(base, c, l):
+    """The game's growth rule: raw (x16384) += raw // (C + level) at each level-up."""
+    raw = base * 16384
+    for lv in range(1, l):
+        raw += raw // (c + lv)
+    return raw
 
 
-# users: PA, MA multipliers (and HP for the Dark Knight)
+def stat(base, c, mult, l): return grow(base, c, l) * mult // 1638400   # stat = raw x multiplier% >> 14, whole number
+def hp_of(mult, l): return stat(65, 30, mult, l)                            # spawn HP base 65, growth C 30 (core 3.0)
+def squire_hp(l): return hp_of(158, l) + 23 + 10                            # target: a same-level Squire, Clothing 23 + hat 10 (flat armour)
+
+
+# users: PA%, MA% (our JobData over vanilla; uniques and monsters are estimates). PA / MA base 6, growth C 40.
 U = {
-    'Squire': (1.0, 1.0), 'Knight': (1.15, 0.75), 'Monk': (1.3, 1.0), 'Samurai': (1.1, 0.9), 'Geomancer': (0.85, 0.85),
-    'Black Mage': (0.7, 1.25), 'White Mage': (0.8, 1.2), 'Summoner': (0.8, 1.2), 'Bard': (0.95, 0.95), 'Dragoon': (1.2, 0.75),
-    'Agrias': (1.2, 1.1), 'Meliadoul': (1.3, 1.0), 'Dark Knight': (1.2, 1.0), 'Cloud': (1.15, 1.15), 'Reis': (1.4, 1.4),
-    'Heaven/Nether user': (1.1, 1.1), 'Construct': (1.3, 0.8), 'Monster': (1.0, 1.0), 'Hydra line': (1.0, 1.3),
+    'Squire': (90, 80), 'Knight': (115, 75), 'Monk': (130, 80), 'Samurai': (110, 90), 'Geomancer': (85, 85),
+    'Black Mage': (70, 125), 'White Mage': (80, 120), 'Summoner': (80, 120), 'Bard': (95, 95), 'Dragoon': (120, 75),
+    'Agrias': (120, 110), 'Meliadoul': (130, 100), 'Dark Knight': (120, 100), 'Cloud': (115, 115), 'Reis': (140, 140),
+    'Heaven/Nether user': (110, 110), 'Construct': (130, 80), 'Monster': (100, 100), 'Hydra line': (100, 130),
 }
+# flat weapon power by family (the mod's tables): sword 5, knight sword 8, spear 5, fell sword 5
+WPU = {'Squire': 5, 'Knight': 8, 'Agrias': 8, 'Meliadoul': 8, 'Dark Knight': 5, 'Dragoon': 5}
 
 
-def pa(u, l): return raw(l) * U[u][0]
-def ma(u, l): return raw(l) * U[u][1]
+def pa(u, l): return stat(6, 40, U[u][0], l)
+def ma(u, l): return stat(6, 40, U[u][1], l)
 def punch_xa(p, brawler=True): return p * (BRAVE + 130) * 3 / 400 * (1.5 if brawler else 1)
 def punch(p): return punch_xa(p) * 2 * CORE
-def attack(u, l): return pa(u, l) * wp(l) * CORE      # a normal sword attack, in the core (unchanged by this pass)
+def attack(u, l): return pa(u, l) * WPU[u] * CORE     # a normal attack with the user's weapon (knight swords: Brave 70 = x1)
 
 
 ROWS = []  # (ability, user, category, formula_old, formula_new, old(l), new(l), kind)
@@ -43,7 +52,7 @@ def add(name, user, cat, fo, fn, old, new, kind='damage'):
 
 # reference rows (unchanged)
 for u in ('Squire', 'Knight', 'Agrias'):
-    add(f'Attack (sword)', u, 'physical', 'PA x WP x 0.65', 'same', lambda l, u=u: attack(u, l), lambda l, u=u: attack(u, l))
+    add('Attack (sword)' if u == 'Squire' else 'Attack (knight sword)', u, 'physical', f'PA x {WPU[u]} x 0.65', 'same', lambda l, u=u: attack(u, l), lambda l, u=u: attack(u, l))
 add('Attack (fists)', 'Monk', 'physical', 'punch (PA, Brave, Brawler) x 0.65', 'same', lambda l: punch(pa('Monk', l)), lambda l: punch(pa('Monk', l)))
 for nm, y in (('Fire', 9), ('Fira', 14), ('Firaga', 18), ('Firaja', 24)):
     add(nm, 'Black Mage', 'magic', f'MA x {y} x Faith x 0.65', 'same', lambda l, y=y: ma('Black Mage', l) * y * FAITH_F * CORE,
@@ -74,8 +83,8 @@ for u in ('Geomancer', 'Knight', 'Black Mage'):
         lambda l, u=u: ma(u, l) * (pa(u, l) + 2) / 2, lambda l, u=u: (pa(u, l) + ma(u, l)) * 13 / 8 * 2 * CORE)
 
 # Dragoon
-add('Jump (spear)', 'Dragoon', 'physical', '1.5PA x WP', '1.5PA x WP x 0.65', lambda l: 1.5 * pa('Dragoon', l) * wp(l),
-    lambda l: 1.5 * pa('Dragoon', l) * wp(l) * CORE)
+add('Jump (spear)', 'Dragoon', 'physical', '1.5PA x WP', '1.5PA x WP x 0.65', lambda l: 1.5 * pa('Dragoon', l) * WPU['Dragoon'],
+    lambda l: 1.5 * pa('Dragoon', l) * WPU['Dragoon'] * CORE)
 
 # heals
 for nm, yo, yn in (('Cure', 11, 19), ('Cura', 17, 17), ('Curaga', 22, 20), ('Curaja', 29, 23)):
@@ -90,15 +99,15 @@ add('Seraph Song (HP)', 'Bard', 'heal', 'MA + 20', 'MA x 6', lambda l: ma('Bard'
 
 # uniques
 for nm, yo, yn in (('Judgment Blade', 2, 3), ('Cleansing Strike', 3, 4), ('Hallowed Bolt', 4, 5), ('Divine Ruination', 5, 6)):
-    add(nm, 'Agrias', 'unique', f'PA x (WP + {yo})', f'PA x (WP + {yn}) x 0.65', lambda l, y=yo: pa('Agrias', l) * (wp(l) + y),
-        lambda l, y=yn: pa('Agrias', l) * (wp(l) + y) * CORE)
-add('Crush / Duskblade / Shadowblade', 'Meliadoul', 'unique', 'PA x WP', 'PA x WP x 0.65', lambda l: pa('Meliadoul', l) * wp(l),
-    lambda l: pa('Meliadoul', l) * wp(l) * CORE)
+    add(nm, 'Agrias', 'unique', f'PA x (WP + {yo})', f'PA x (WP + {yn}) x 0.65', lambda l, y=yo: pa('Agrias', l) * (WPU['Agrias'] + y),
+        lambda l, y=yn: pa('Agrias', l) * (WPU['Agrias'] + y) * CORE)
+add('Crush / Duskblade / Shadowblade', 'Meliadoul', 'unique', 'PA x WP', 'PA x WP x 0.65', lambda l: pa('Meliadoul', l) * WPU['Meliadoul'],
+    lambda l: pa('Meliadoul', l) * WPU['Meliadoul'] * CORE)
 dk = lambda l: pa('Dark Knight', l)
-dk_hp = lambda l: raw_hp(l) * 1.86
-add('Infernal Strike', 'Dark Knight', 'unique', 'PA x WP x 0.8', 'PA x WP x 0.65 (formula 47)', lambda l: dk(l) * wp(l) * 0.8, lambda l: dk(l) * wp(l) * CORE)
-add('Crushing Blow', 'Dark Knight', 'unique', 'PA x (WP + 2)', 'PA x (WP + 3) x 0.65', lambda l: dk(l) * (wp(l) + 2), lambda l: dk(l) * (wp(l) + 3) * CORE)
-add('Abyssal Blade (adjacent)', 'Dark Knight', 'unique', 'PA x (WP + 3)', 'PA x (WP + 3) x 0.65', lambda l: dk(l) * (wp(l) + 3), lambda l: dk(l) * (wp(l) + 3) * CORE)
+dk_hp = lambda l: hp_of(186, l)
+add('Infernal Strike', 'Dark Knight', 'unique', 'PA x WP x 0.8', 'PA x WP x 0.65 (formula 47)', lambda l: dk(l) * WPU['Dark Knight'] * 0.8, lambda l: dk(l) * WPU['Dark Knight'] * CORE)
+add('Crushing Blow', 'Dark Knight', 'unique', 'PA x (WP + 2)', 'PA x (WP + 3) x 0.65', lambda l: dk(l) * (WPU['Dark Knight'] + 2), lambda l: dk(l) * (WPU['Dark Knight'] + 3) * CORE)
+add('Abyssal Blade (adjacent)', 'Dark Knight', 'unique', 'PA x (WP + 3)', 'PA x (WP + 3) x 0.65', lambda l: dk(l) * (WPU['Dark Knight'] + 3), lambda l: dk(l) * (WPU['Dark Knight'] + 3) * CORE)
 add('Unholy Sacrifice', 'Dark Knight', 'unique', 'MA x (PA + 0.3 max HP / MA)', 'same x 0.65',
     lambda l: ma('Dark Knight', l) * dk(l) + 0.3 * dk_hp(l), lambda l: (ma('Dark Knight', l) * dk(l) + 0.3 * dk_hp(l)) * CORE)
 for nm, yo, yn in (('Braver', 8, 4), ('Cross Slash', 12, 6), ('Meteorain', 20, 8), ('Omnislash', 30, 9), ('Cherry Blossom', 42, 11)):

@@ -45,80 +45,83 @@ Regabond asked: check every damage formula in use, who uses it, and fit it to th
 
 ## Old and new at Lv30 and Lv50
 
+The model was corrected on 2026-12-30: the game's growth rule, flat weapon power and flat armour. See
+balance/formula_curves_assumptions.md.
+
 | Ability | User | Old -> new | Lv30 old / new | Lv50 old / new |
 |---|---|---|---|---|
-| Attack (sword) | Squire | PA x WP x 0.65 -> same | 66 / 66 | 118 / 118 |
-| Attack (sword) | Knight | PA x WP x 0.65 -> same | 76 / 76 | 136 / 136 |
-| Attack (sword) | Agrias | PA x WP x 0.65 -> same | 79 / 79 | 142 / 142 |
-| Attack (fists) | Monk | punch (PA, Brave, Brawler) x 0.65 -> same | 38 / 38 | 49 / 49 |
-| Fire | Black Mage | MA x 9 x Faith x 0.65 -> same | 31 / 31 | 40 / 40 |
-| Fira | Black Mage | MA x 14 x Faith x 0.65 -> same | 49 / 49 | 62 / 62 |
-| Firaga | Black Mage | MA x 18 x Faith x 0.65 -> same | 63 / 63 | 80 / 80 |
-| Firaja | Black Mage | MA x 24 x Faith x 0.65 -> same | 83 / 83 | 107 / 107 |
-| Cyclone | Monk | 1.5PA x (PA + 0) / 2 -> 0.8 punch | 130 / 31 | 213 / 39 |
-| Aurablast | Monk | 1.5PA x (PA + 2) / 2 -> 0.9 punch | 149 / 35 | 238 / 44 |
-| Shockwave | Monk | 1.5PA x (PA + 0) / 2 -> 0.8 punch | 130 / 31 | 213 / 39 |
-| Pummel (average) | Monk | (1.5PA + PA / 2) x 1..9 hits -> 2-4 blows of half a punch | 132 / 58 | 168 / 74 |
-| Ashura (Iaido) | Samurai | PA x (PA + 2) / 2 -> 1.2 punch stat, no Brawler | 73 / 26 | 116 / 33 |
-| Chakra (HP) | Monk | PA x 5 x 1.5 -> PA x 3 x 1.5 | 99 / 59 | 126 / 76 |
-| Rush (average) | Squire | PA x 1..4 -> PA x 1..4 x 0.65 | 25 / 16 | 32 / 21 |
-| Throw Stone (average) | Squire | PA x 1..2 -> PA x 1..2 x 0.65 | 15 / 10 | 19 / 13 |
-| Kotetsu | Samurai | MA x 12 -> MA x 5 x 0.65 | 109 / 30 | 140 / 38 |
-| Ame-no-Murakumo | Samurai | MA x 14 -> MA x 4 x 0.65 | 127 / 24 | 163 / 30 |
-| Muramasa | Samurai | MA x 18 -> MA x 6 x 0.65 | 164 / 36 | 210 / 45 |
-| Kiku-ichimonji | Samurai | MA x 16 -> MA x 8 x 0.65 | 146 / 47 | 187 / 61 |
-| Chirijiraden | Samurai | MA x 30 -> MA x 10 x 0.65 | 273 / 59 | 350 / 76 |
-| Murasame | Samurai | MA x 12 -> MA x 10 x 0.65 | 109 / 59 | 140 / 76 |
-| Geomancy | Geomancer | MA x (PA + 2) / 2 -> (PA + MA) x 13/8 x 2 x 0.65 | 46 / 36 | 72 / 47 |
-| Geomancy | Knight | MA x (PA + 2) / 2 -> (PA + MA) x 13/8 x 2 x 0.65 | 52 / 41 | 82 / 52 |
-| Geomancy | Black Mage | MA x (PA + 2) / 2 -> (PA + MA) x 13/8 x 2 x 0.65 | 57 / 42 | 90 / 53 |
-| Jump (spear) | Dragoon | 1.5PA x WP -> 1.5PA x WP x 0.65 | 182 / 118 | 327 / 212 |
-| Cure | White Mage | MA x 11 x Faith x 0.65 -> MA x 19 x Faith x 0.65 | 37 / 63 | 47 / 81 |
-| Cura | White Mage | MA x 17 x Faith x 0.65 -> MA x 17 x Faith x 0.65 | 57 / 57 | 73 / 73 |
-| Curaga | White Mage | MA x 22 x Faith x 0.65 -> MA x 20 x Faith x 0.65 | 73 / 67 | 94 / 85 |
-| Curaja | White Mage | MA x 29 x Faith x 0.65 -> MA x 23 x Faith x 0.65 | 97 / 77 | 124 / 98 |
-| Moogle | Summoner | MA x 8 x Faith x 0.65 -> MA x 15 x Faith x 0.65 | 27 / 50 | 34 / 64 |
-| Potion | item | 20 + 10% max HP -> 25 + 15% max HP | 43 / 60 | 52 / 73 |
-| Hi-Potion | item | 40 + 20% max HP -> 30 + 18% max HP | 86 / 71 | 104 / 87 |
-| X-Potion | item | 80 + 30% max HP -> 40 + 22% max HP | 149 / 91 | 175 / 110 |
-| Seraph Song (HP) | Bard | MA + 20 -> MA x 6 | 30 / 58 | 32 / 74 |
-| Judgment Blade | Agrias | PA x (WP + 2) -> PA x (WP + 3) x 0.65 | 146 / 103 | 249 / 172 |
-| Cleansing Strike | Agrias | PA x (WP + 3) -> PA x (WP + 4) x 0.65 | 158 / 110 | 264 / 182 |
-| Hallowed Bolt | Agrias | PA x (WP + 4) -> PA x (WP + 5) x 0.65 | 170 / 118 | 280 / 192 |
-| Divine Ruination | Agrias | PA x (WP + 5) -> PA x (WP + 6) x 0.65 | 182 / 126 | 295 / 202 |
-| Crush / Duskblade / Shadowblade | Meliadoul | PA x WP -> PA x WP x 0.65 | 132 / 85 | 236 / 153 |
-| Infernal Strike | Dark Knight | PA x WP x 0.8 -> PA x WP x 0.65 (formula 47) | 97 / 79 | 174 / 142 |
-| Crushing Blow | Dark Knight | PA x (WP + 2) -> PA x (WP + 3) x 0.65 | 146 / 103 | 249 / 172 |
-| Abyssal Blade (adjacent) | Dark Knight | PA x (WP + 3) -> PA x (WP + 3) x 0.65 | 158 / 103 | 264 / 172 |
-| Unholy Sacrifice | Dark Knight | MA x (PA + 0.3 max HP / MA) -> same x 0.65 | 193 / 125 | 294 / 191 |
-| Braver | Cloud | MA x 8 -> MA x 4 x 0.65 | 93 / 30 | 119 / 39 |
-| Cross Slash | Cloud | MA x 12 -> MA x 6 x 0.65 | 140 / 45 | 179 / 58 |
-| Meteorain | Cloud | MA x 20 -> MA x 8 x 0.65 | 233 / 61 | 298 / 77 |
-| Omnislash | Cloud | MA x 30 -> MA x 9 x 0.65 | 349 / 68 | 447 / 87 |
-| Cherry Blossom | Cloud | MA x 42 -> MA x 11 x 0.65 | 489 / 83 | 626 / 107 |
-| Ice / Fire / Thunder Breath | Reis | MA x 12 -> MA x 5 x 0.65 | 170 / 46 | 218 / 59 |
-| Holy Breath | Reis | MA x (MA + 20) / 2 -> MA x 10 x 0.65 | 242 / 92 | 346 / 118 |
-| Celestial Void | Heaven/Nether user | MA x (MA + 8) / 2 -> MA x 9 x 0.65 | 106 / 65 | 159 / 83 |
-| Heaven's Wrath | Heaven/Nether user | MA x (MA + 10) / 2 -> MA x 10 x 0.65 | 118 / 72 | 173 / 93 |
-| Ashura (Heaven) | Heaven/Nether user | MA x (MA + 11) / 2 -> MA x 11 x 0.65 | 123 / 80 | 180 / 102 |
-| Adamantine Blade | Heaven/Nether user | MA x (MA + 12) / 2 -> MA x 11 x 0.65 | 129 / 80 | 187 / 102 |
-| Maelstrom | Heaven/Nether user | MA x (MA + 14) / 2 -> MA x 12 x 0.65 | 140 / 87 | 201 / 111 |
-| Divinity | Heaven/Nether user | MA x (MA + 22) / 2 -> MA x 16 x 0.65 | 184 / 116 | 258 / 148 |
-| Hell's Wrath | Heaven/Nether user | MA x 34 x inverse Faith -> same x 0.65 | 86 / 56 | 110 / 72 |
-| Nether Ashura | Heaven/Nether user | MA x 37 x inverse Faith -> same x 0.65 | 94 / 61 | 120 / 78 |
-| Nether Blade | Heaven/Nether user | MA x 40 x inverse Faith -> same x 0.65 | 101 / 66 | 130 / 84 |
-| Nether Maelstrom | Heaven/Nether user | MA x 46 x inverse Faith -> same x 0.65 | 116 / 76 | 149 / 97 |
-| Corporeal Void | Heaven/Nether user | MA x 27 x inverse Faith -> same x 0.65 | 68 / 44 | 88 / 57 |
-| Impiety | Heaven/Nether user | MA x 75 x inverse Faith -> same x 0.65 | 190 / 123 | 243 / 158 |
-| Destroy | Construct | PA x 10 -> PA x 5 x 0.65 | 132 / 43 | 168 / 55 |
-| Compress | Construct | PA x 12 -> PA x 6 x 0.65 | 158 / 51 | 202 / 66 |
-| Pulverize | Construct | PA x 16 -> PA x 8 x 0.65 | 210 / 68 | 270 / 88 |
-| Cat Scratch (average) | Monster | PA x 1..8 -> PA x 1..8 x 0.65 | 46 / 30 | 58 / 38 |
-| Tail Sweep (average) | Monster | PA x 1..15 -> PA x 1..15 x 0.65 | 81 / 53 | 104 / 67 |
-| Spin Punch / Bomblet / Heave | Monster | PA x (PA + Y) / 2 -> same x 0.65 | 56 / 37 | 90 / 59 |
-| Tri-Flame | Hydra line | MA x (MA + 24) / 2 -> MA x 9 x 0.65 | 244 / 77 | 344 / 99 |
-| Tri-Thunder | Hydra line | MA x (MA + 12) / 2 -> MA x 6 x 0.65 | 165 / 51 | 243 / 66 |
-| Steel Needle (trap) | map trap | max HP / 5 -> same | 46 / 46 | 64 / 64 |
+| Attack (sword) | Squire | PA x 5 x 0.65 -> same | 29 / 29 | 36 / 36 |
+| Attack (knight sword) | Knight | PA x 8 x 0.65 -> same | 57 / 57 | 78 / 78 |
+| Attack (knight sword) | Agrias | PA x 8 x 0.65 -> same | 62 / 62 | 78 / 78 |
+| Attack (fists) | Monk | punch (PA, Brave, Brawler) x 0.65 -> same | 38 / 38 | 50 / 50 |
+| Fire | Black Mage | MA x 9 x Faith x 0.65 -> same | 30 / 30 | 40 / 40 |
+| Fira | Black Mage | MA x 14 x Faith x 0.65 -> same | 46 / 46 | 62 / 62 |
+| Firaga | Black Mage | MA x 18 x Faith x 0.65 -> same | 59 / 59 | 79 / 79 |
+| Firaja | Black Mage | MA x 24 x Faith x 0.65 -> same | 79 / 79 | 105 / 105 |
+| Cyclone | Monk | 1.5PA x (PA + 0) / 2 -> 0.8 punch | 127 / 30 | 217 / 40 |
+| Aurablast | Monk | 1.5PA x (PA + 2) / 2 -> 0.9 punch | 146 / 34 | 242 / 45 |
+| Shockwave | Monk | 1.5PA x (PA + 0) / 2 -> 0.8 punch | 127 / 30 | 217 / 40 |
+| Pummel (average) | Monk | (1.5PA + PA / 2) x 1..9 hits -> 2-4 blows of half a punch | 130 / 57 | 170 / 75 |
+| Ashura (Iaido) | Samurai | PA x (PA + 2) / 2 -> 1.2 punch stat, no Brawler | 72 / 26 | 112 / 33 |
+| Chakra (HP) | Monk | PA x 5 x 1.5 -> PA x 3 x 1.5 | 98 / 58 | 128 / 76 |
+| Rush (average) | Squire | PA x 1..4 -> PA x 1..4 x 0.65 | 22 / 15 | 28 / 18 |
+| Throw Stone (average) | Squire | PA x 1..2 -> PA x 1..2 x 0.65 | 14 / 9 | 16 / 11 |
+| Kotetsu | Samurai | MA x 12 -> MA x 5 x 0.65 | 108 / 29 | 132 / 36 |
+| Ame-no-Murakumo | Samurai | MA x 14 -> MA x 4 x 0.65 | 126 / 23 | 154 / 29 |
+| Muramasa | Samurai | MA x 18 -> MA x 6 x 0.65 | 162 / 35 | 198 / 43 |
+| Kiku-ichimonji | Samurai | MA x 16 -> MA x 8 x 0.65 | 144 / 47 | 176 / 57 |
+| Chirijiraden | Samurai | MA x 30 -> MA x 10 x 0.65 | 270 / 58 | 330 / 72 |
+| Murasame | Samurai | MA x 12 -> MA x 10 x 0.65 | 108 / 58 | 132 / 72 |
+| Geomancy | Geomancer | MA x (PA + 2) / 2 -> (PA + MA) x 13/8 x 2 x 0.65 | 40 / 34 | 72 / 46 |
+| Geomancy | Knight | MA x (PA + 2) / 2 -> (PA + MA) x 13/8 x 2 x 0.65 | 46 / 38 | 76 / 51 |
+| Geomancy | Black Mage | MA x (PA + 2) / 2 -> (PA + MA) x 13/8 x 2 x 0.65 | 54 / 40 | 88 / 53 |
+| Jump (spear) | Dragoon | 1.5PA x WP -> 1.5PA x WP x 0.65 | 90 / 58 | 112 / 73 |
+| Cure | White Mage | MA x 11 x Faith x 0.65 -> MA x 19 x Faith x 0.65 | 36 / 63 | 45 / 78 |
+| Cura | White Mage | MA x 17 x Faith x 0.65 -> MA x 17 x Faith x 0.65 | 56 / 56 | 70 / 70 |
+| Curaga | White Mage | MA x 22 x Faith x 0.65 -> MA x 20 x Faith x 0.65 | 73 / 66 | 91 / 82 |
+| Curaja | White Mage | MA x 29 x Faith x 0.65 -> MA x 23 x Faith x 0.65 | 96 / 76 | 119 / 95 |
+| Moogle | Summoner | MA x 8 x Faith x 0.65 -> MA x 15 x Faith x 0.65 | 26 / 49 | 33 / 62 |
+| Potion | item | 20 + 10% max HP -> 25 + 15% max HP | 43 / 60 | 50 / 70 |
+| Hi-Potion | item | 40 + 20% max HP -> 30 + 18% max HP | 86 / 72 | 100 / 84 |
+| X-Potion | item | 80 + 30% max HP -> 40 + 22% max HP | 149 / 91 | 169 / 106 |
+| Seraph Song (HP) | Bard | MA + 20 -> MA x 6 | 29 / 54 | 32 / 72 |
+| Judgment Blade | Agrias | PA x (WP + 2) -> PA x (WP + 3) x 0.65 | 120 / 86 | 150 / 107 |
+| Cleansing Strike | Agrias | PA x (WP + 3) -> PA x (WP + 4) x 0.65 | 132 / 94 | 165 / 117 |
+| Hallowed Bolt | Agrias | PA x (WP + 4) -> PA x (WP + 5) x 0.65 | 144 / 101 | 180 / 127 |
+| Divine Ruination | Agrias | PA x (WP + 5) -> PA x (WP + 6) x 0.65 | 156 / 109 | 195 / 136 |
+| Crush / Duskblade / Shadowblade | Meliadoul | PA x WP -> PA x WP x 0.65 | 104 / 68 | 136 / 88 |
+| Infernal Strike | Dark Knight | PA x WP x 0.8 -> PA x WP x 0.65 (formula 47) | 48 / 39 | 60 / 49 |
+| Crushing Blow | Dark Knight | PA x (WP + 2) -> PA x (WP + 3) x 0.65 | 84 / 62 | 105 / 78 |
+| Abyssal Blade (adjacent) | Dark Knight | PA x (WP + 3) -> PA x (WP + 3) x 0.65 | 96 / 62 | 120 / 78 |
+| Unholy Sacrifice | Dark Knight | MA x (PA + 0.3 max HP / MA) -> same x 0.65 | 190 / 123 | 288 / 187 |
+| Braver | Cloud | MA x 8 -> MA x 4 x 0.65 | 88 / 29 | 120 / 39 |
+| Cross Slash | Cloud | MA x 12 -> MA x 6 x 0.65 | 132 / 43 | 180 / 58 |
+| Meteorain | Cloud | MA x 20 -> MA x 8 x 0.65 | 220 / 57 | 300 / 78 |
+| Omnislash | Cloud | MA x 30 -> MA x 9 x 0.65 | 330 / 64 | 450 / 88 |
+| Cherry Blossom | Cloud | MA x 42 -> MA x 11 x 0.65 | 462 / 79 | 630 / 107 |
+| Ice / Fire / Thunder Breath | Reis | MA x 12 -> MA x 5 x 0.65 | 168 / 46 | 216 / 58 |
+| Holy Breath | Reis | MA x (MA + 20) / 2 -> MA x 10 x 0.65 | 238 / 91 | 342 / 117 |
+| Celestial Void | Heaven/Nether user | MA x (MA + 8) / 2 -> MA x 9 x 0.65 | 104 / 64 | 154 / 82 |
+| Heaven's Wrath | Heaven/Nether user | MA x (MA + 10) / 2 -> MA x 10 x 0.65 | 116 / 72 | 168 / 91 |
+| Ashura (Heaven) | Heaven/Nether user | MA x (MA + 11) / 2 -> MA x 11 x 0.65 | 121 / 79 | 175 / 100 |
+| Adamantine Blade | Heaven/Nether user | MA x (MA + 12) / 2 -> MA x 11 x 0.65 | 126 / 79 | 182 / 100 |
+| Maelstrom | Heaven/Nether user | MA x (MA + 14) / 2 -> MA x 12 x 0.65 | 138 / 86 | 196 / 109 |
+| Divinity | Heaven/Nether user | MA x (MA + 22) / 2 -> MA x 16 x 0.65 | 182 / 114 | 252 / 146 |
+| Hell's Wrath | Heaven/Nether user | MA x 34 x inverse Faith -> same x 0.65 | 85 / 55 | 108 / 70 |
+| Nether Ashura | Heaven/Nether user | MA x 37 x inverse Faith -> same x 0.65 | 93 / 60 | 118 / 77 |
+| Nether Blade | Heaven/Nether user | MA x 40 x inverse Faith -> same x 0.65 | 100 / 65 | 127 / 83 |
+| Nether Maelstrom | Heaven/Nether user | MA x 46 x inverse Faith -> same x 0.65 | 115 / 75 | 147 / 95 |
+| Corporeal Void | Heaven/Nether user | MA x 27 x inverse Faith -> same x 0.65 | 68 / 44 | 86 / 56 |
+| Impiety | Heaven/Nether user | MA x 75 x inverse Faith -> same x 0.65 | 188 / 122 | 239 / 155 |
+| Destroy | Construct | PA x 10 -> PA x 5 x 0.65 | 130 / 42 | 170 / 55 |
+| Compress | Construct | PA x 12 -> PA x 6 x 0.65 | 156 / 51 | 204 / 66 |
+| Pulverize | Construct | PA x 16 -> PA x 8 x 0.65 | 208 / 68 | 272 / 88 |
+| Cat Scratch (average) | Monster | PA x 1..8 -> PA x 1..8 x 0.65 | 45 / 29 | 58 / 38 |
+| Tail Sweep (average) | Monster | PA x 1..15 -> PA x 1..15 x 0.65 | 80 / 52 | 104 / 68 |
+| Spin Punch / Bomblet / Heave | Monster | PA x (PA + Y) / 2 -> same x 0.65 | 55 / 36 | 91 / 59 |
+| Tri-Flame | Hydra line | MA x (MA + 24) / 2 -> MA x 9 x 0.65 | 240 / 76 | 348 / 99 |
+| Tri-Thunder | Hydra line | MA x (MA + 12) / 2 -> MA x 6 x 0.65 | 162 / 51 | 246 / 66 |
+| Steel Needle (trap) | map trap | max HP / 5 -> same | 46 / 46 | 60 / 60 |
 
 ## Heaven's and Nether lines against vanilla (Regabond 2026-12-30)
 
