@@ -90,5 +90,5 @@ Same stat model as tools/formula_curves.py:
   x1.7 and x2.0.
 - Other enabled mods:
   - Overwatch only adds 413 to the undead Archer's Aim (command 156).
-  - Rampart only touches the Knight. WotL Restoration and Antidote aren't enabled.
+  - Rampart only touches the Knight. WotL Restoration (mod id WotLCharacters) is enabled but has no Aim or Charge table. Antidote is not enabled.
 - The vanilla waits (3, 4, 5, 6, 7, 8, 10, 13) and +1/+3/+5 in my first table were wrong for this install.
