@@ -511,7 +511,8 @@ internal sealed unsafe class WeaponHooks
         if (attacker == null) { _gunHook!.OriginalFunction(); return; }
         byte wp = *(byte*)_wp;
         *(short*)_ya = wp;
-        *(short*)_xa = (short)((DamageCore.On ? CoreGunStat(attacker[0x29]) : GunBase + attacker[0x29] / GunLevelDivisor) + *(byte*)_bonus);
+        *(short*)_xa = DamageCore.On ? (short)ChargedStat(CoreGunStat(attacker[0x29]), *(byte*)_bonus)
+                                     : (short)(GunBase + attacker[0x29] / GunLevelDivisor + *(byte*)_bonus);
         _modifiers!(); // Attack Boost, Defense Boost, Protect, zodiac... as for any weapon
         _critical!();
         _damage!();    // XA x YA
@@ -605,6 +606,7 @@ internal sealed unsafe class WeaponHooks
         {
             byte* ca = *(byte**)_attacker;
             if (ca != null) CoreXa(id, ca);
+            ChargeAsPercent();
             return;
         }
         if (id == 0 || (_itemData != null && *(byte*)(_itemData(id) + 5) == 0))
@@ -650,6 +652,24 @@ internal sealed unsafe class WeaponHooks
                 if (BattleLog.On) BattleLog.Write($"axe side tile: {BattleLog.Unit(d)} takes half (XA {*(short*)_xa})");
             }
         }
+    }
+
+    /// <summary>N2 (2026-12-30): Aim's +K (1, 2, 3, 4, 5, 7, 10, 20) counts as +10% per point of the attack stat instead of
+    /// +K flat, so Charge +20 is 3x an attack at every level. Flat +K was 4.3x at Lv10 and 2.7x at Lv50 with a bow; 3x
+    /// is vanilla's ratio for a mid-game Archer, the same rule as Jump.</summary>
+    public const int ChargePercentPerPoint = 10;
+    public static int ChargedStat(int stat, int k) => k <= 0 ? stat : Math.Max(1, stat * (100 + k * ChargePercentPerPoint) / 100);
+
+    /// <summary>The weapon formulas add the charge byte to XA right after this routine: set XA so that XA + K equals the
+    /// charged stat.</summary>
+    private void ChargeAsPercent()
+    {
+        if (_bonus == 0) return;
+        int k = *(byte*)_bonus;
+        if (k <= 0) return;
+        int xa = *(short*)_xa;
+        *(short*)_xa = (short)(ChargedStat(xa, k) - k);
+        if (BattleLog.On) BattleLog.Write($"charge: +{k} as +{k * ChargePercentPerPoint}%: XA {xa} -> {ChargedStat(xa, k)} after the game adds {k}");
     }
 
     /// <summary>Roll 1..pa -> lo..pa, lo = 3/4 PA (axes) or 1/2 PA (flails), rounded.</summary>

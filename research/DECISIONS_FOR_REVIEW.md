@@ -452,3 +452,12 @@ Regabond picked "D1 + E2", "A2", "Q5a or none". What I built and the calls I mad
 - **A2 Guardian (483):** "the unit and every living ally directly next to it (1 tile, any height) can't have equipment destroyed or stolen". It lends the game's Safeguard bit for the one check. JP 250. The Squire learns it in Fundaments' support slot that held Evasive Stance (which every unit now has), using the Safeguard icon.
 - **Q5a dropped:** the equip menu always takes the acting unit and has no target step (research/squire_q5_safeguard.md). Redirecting it means new menu and UI hooks with possible inventory side effects, which is not safe enough. Per "Q5a or none": none.
 - **Test switch Tests\teststock.txt:** Defender (knight sword) is sold at every Outfitter from chapter 1 for 100 gil. Remove the file and restart to undo.
+
+## 2026-12-30: N2 Aim/Charge and Throw (research/aim_throw.md)
+- **Charge +K = +10% per point of the weapon stat**, no longer flat +K. Charge +20 is 3x an attack at every level, the
+  same fixed-ratio rule as Jump.
+  - Before, it was 3.5x at Lv10 and 2.4x at Lv50.
+  - Guns use the same rule (5 + 0.15 x level, then x(1 + K/10)).
+  - Untested. Undo: ChargePercentPerPoint = 0 is not enough; remove the ChargeAsPercent() call and restore the gun line.
+- **Throw unchanged:** a shuriken or bomb = one dual-wield Ninja attack (5.4 hits).
+- **Open:** AT1 (bow attack about 8 hits) and AT2 (Charge CT).

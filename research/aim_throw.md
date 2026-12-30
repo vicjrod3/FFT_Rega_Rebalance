@@ -1,0 +1,59 @@
+# N2: Aim/Charge and Throw vs the damage plan (2026-12-30, untested)
+
+Same stat model as tools/formula_curves.py:
+- PA base 6, growth C 40. Archer and Ninja are both PA 110 here.
+- Core x0.65.
+- Target: a same-level Squire (165 / 231 / 298 HP at Lv10 / 30 / 50).
+- Plan: a normal attack takes about 6 hits.
+
+## How each one works (fft-tic-reference)
+**Aim / Charge (406-413)**
+- Before: the game adds +K to A after the weapon's stat, so damage = (stat + K) x WP x 0.65.
+- K is 1, 2, 3, 4, 5, 7, 10 or 20 (formulas 1-7; g_FormulaBlock +0x17).
+- Charge is the Attack with a bigger A. Because K is flat, it is huge early and fades late.
+
+**Throw (formula 99)**
+- Vanilla is Speed x WP. Our ThrowAim already makes it PA x WP inside the core.
+- WP is the thrown item's: shuriken 6, Yagyu Darkrood 8, bombs 6, knives 4, ninja blades 3.
+- The catch reaction works as in vanilla.
+
+**Chemist**
+- The Chemist throws no damage items. Item and X-Potion are heals on their own formulas, already covered by the healing pass.
+- Bombs are thrown by the Ninja's Throw (Throw Bombs).
+
+## Numbers (hits to KO the Squire)
+
+| | Lv10 | Lv30 | Lv50 |
+|---|---|---|---|
+| Archer bow attack (WP 4) | 21 dmg, 7.9 hits | 29, 8.1 | 36, 8.2 |
+| Charge +10, before (flat) | 47, 3.5 | 55, 4.2 | 62, 4.8 |
+| Charge +10, now (+100%) | 42, 4.0 | 57, 4.0 | 73, 4.1 |
+| Charge +20, before (flat) | 73, 2.3 | 81, 2.9 | 88, 3.4 |
+| Charge +20, now (+200%) | 62, 2.6 | 86, 2.7 | 109, 2.7 |
+| Ninja attack, two blades (WP 3 x2) | 31, 5.3 | 43, 5.4 | 55, 5.5 |
+| Throw shuriken (WP 6) / bomb (WP 6) | 31, 5.3 | 43, 5.4 | 55, 5.5 |
+| Throw Yagyu Darkrood (WP 8) | 42, 4.0 | 57, 4.0 | 73, 4.1 |
+| Throw knife (WP 4) | 21, 7.9 | 29, 8.1 | 36, 8.2 |
+| Throw ninja blade (WP 3) | 16, 10.6 | 21, 10.8 | 27, 10.9 |
+
+## Applied
+- **Charge +K now counts as +10% per point** (WeaponHooks.ChargedStat; guns too).
+  - Charge +20 = 3x an attack at every level, like Jump's fixed ratio.
+  - Before, the same +20 was 3.5x at Lv10 and 2.4x at Lv50 (bow). Damage now depends on the level and not the order of
+    the fights.
+  - The weapon routine sets XA so that the game's own "+K" lands on the charged value. No new hook, no per-frame work.
+  - A "charge:" line goes in the battle log.
+
+## Left as is
+- **Throw:** shuriken and bombs = one dual-wield attack; Yagyu = 1.4 attacks. That fits the plan (a ranged single hit
+  paid for with the item).
+  - Thrown knives and blades are weak on purpose: they're melee weapons.
+
+## Options (design calls for Regabond)
+- **AT1:** the bow attack takes about 8 hits, slower than the plan's 6.
+  - a) Keep it; range is the price.
+  - b) Bow WP 4 -> 5 (6.5 hits).
+  - c) Bow XA = (PA + Speed)/2 as in vanilla.
+- **AT2:** Charge's CT (3-13) is unchanged.
+  - a) Keep it.
+  - b) Halve the CT at +10 and +20, since the burst no longer grows late.
