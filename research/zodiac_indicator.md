@@ -1,0 +1,74 @@
+# N7: zodiac compatibility at a glance (research, 2026-12-30; nothing built)
+
+Regabond: during a unit's turn, show how zodiac-compatible every other unit is with the active unit. Ideally an icon
+next to each unit, or a coloured or shaped ring around its base.
+
+Sources:
+- skeewirt's fft-tic-reference (CC BY 4.0): Formula_Zodiac, Zodiac_PairClass, BattleUI_SetZodiacPercent,
+  TileOverlay_*, TileMarks_ToOverlayIds, BattleTileMarkLooks, SceneUnit_CycleStatusIcon,
+  SceneUnit_BuildStatusIconPieces, CharaRender_UnitFlash.
+- The text-lookup routine 0x3DBD60 is not involved in any option below.
+
+## How the game computes it
+- **Sign:** the top nibble of the u16 at unit +8. 12 means no sign: the percent stays 100.
+- **Class:** byte table 0x682F20 indexed by |sign a - sign b|. For distances 0..11 it is
+  0, 0, 0, 1, 2, 0, 3, 0, 2, 1, 0, 0.
+  - Opposite signs (class 3) become 5, or 1 when either unit is a monster (+6 bit 0x20).
+- **Percent:** 0 = 100, 1 = 75, 2 = 125, 3 = 100, 5 = 150.
+  - Class 4 (50%) can't happen: no distance gives it.
+- **Gender:** TIC's rule ignores it. Opposite signs between two humans are always 150.
+- **So there are only four levels:**
+  - best 150 (opposite signs, both human);
+  - good 125;
+  - neutral 100;
+  - bad 75 (includes the opposite-sign monster pair).
+  - There is no "worst" in this version of the game, so a five-step scale would leave one colour unused.
+- **Code:** Zodiac_PairClass (0x305264) does exactly this for the preview, so the mod can do the same math with no
+  hook: a few byte reads per unit.
+
+## What the game can draw that we could reuse
+
+**Tile marks (the coloured panels)**
+- Each tile has a 96-bit mark word, set with TileOverlay_SetMarkBit(overlay, kind, on, tile) (0x0D9C44).
+- A changed flag makes TileOverlay_RefreshMarks redraw once. That is event-driven, not per frame.
+- Looks seen live:
+  - kind 2 blue (move range), 3 red, 4 yellow (target range);
+  - 6 / 7 / 8 small blue / red / yellow squares, drawn inside another range colour as a mixed look;
+  - 11 bright blue, 12 green, 14 faint white.
+- **Catch:**
+  - TileOverlay_Update clears kinds 2, 3, 4, 6, 7, 8, 9 and 10 on every battle state change.
+  - Kinds 11 and 12 replace the earlier range looks on the same tile, so on a unit's tile they would hide the yellow
+    target colour.
+  - A tile in another map group never shows marks (TileOverlay_RefreshMarks only walks group 0).
+
+**Overhead status icon**
+- One icon slot per unit (scene unit +881, indexes 0..21) cycles every 16 frames through the unit's real statuses.
+- Index 21 is the active unit's marker.
+- Using it would fight the real status icons and needs a new icon in the sprite sheet.
+
+**Unit flash**
+- CharaRender_UnitFlash pulses a unit in an orange-ish highlight (kinds 1..3). That is two shades, not four, and it is
+  used for selection.
+
+**Forecast panel**
+- The game already shows the pair's percent (node Textmatch) when an action is aimed at a unit.
+
+## Options
+
+| # | What the player sees | How | Effort | Risk |
+|---|---|---|---|---|
+| Z1 | A small coloured square on each unit's tile: blue = best, yellow = good, red = bad, none = neutral. It shows inside the move or target colour without hiding it. | At turn start and after each state-change clear, set kinds 6/7/8 on the other units' tiles (hook the clear step in TileOverlay_Update; one pass over 21 units). Cleared at turn end. | medium | low-medium: the square may sit under the sprite. Units on a non-group-0 tile show nothing. |
+| Z2 | A full panel under each unit: green = best, bright blue = good, faint white = bad. | Kinds 12 / 11 / 14. The game doesn't clear them, so they're set at turn start and cleared at turn end. Removed while a target range is open so they don't hide its yellow. | medium | medium: the extra hide/show step while targeting. Panels look like range tiles. |
+| Z3 | Z1 or Z2, but only while the player holds a key or has the tile cursor on the active unit | Same marks, shown on demand. | medium | low: no clutter. |
+| Z4 | An icon above each unit (heart / circle / cross) | A new overhead icon kind in the status cycle plus a sprite-sheet addition. | high | high: fights the real status icons, art needed. |
+| Z5 | The percent in the unit panel when the cursor is on a unit (already in the attack preview) | Add the pair percent to the hover panel. | medium | medium: UI node work |
+
+**My pick:** Z1, with the colours above (Z3 if the squares turn out to be clutter). Per-frame cost: none.
+- It runs on turn start and on the game's own state-change clear.
+- No per-frame or per-tile hooks.
+- Needs a test of how the small squares read under unit sprites.
+
+## Questions for Regabond
+1. Four levels (best / good / neutral / bad) are all this game has. Is that fine?
+2. Z1 colours: blue best, yellow good, red bad? Or Z2's full panels?
+3. Show for enemies too, or only allies? (The compatibility affects both: heals on allies, damage on enemies.)
