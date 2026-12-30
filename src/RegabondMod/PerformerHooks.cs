@@ -73,6 +73,7 @@ internal sealed unsafe class PerformerHooks
     private static IHook<VoidFn>? _f28, _f29, _crit; private static VoidFn? _f28Fn, _f29Fn, _critFn, _f56, _drainMp;
     private static IHook<ChargeFn>? _charge; private static ChargeFn? _chargeFn;
     private static IHook<TurnStartFn>? _turn; private static TurnStartFn? _turnFn;
+    public const int SeraphHp = 6, SeraphMp = 3;
     private static byte** _target, _attacker, _result; private static ushort* _ability, _a;
     private static readonly bool[] CritNext = new bool[21];
     private static int _swiftSlot = -1, _swiftMove;
@@ -186,10 +187,11 @@ internal sealed unsafe class PerformerHooks
             switch (*_ability)
             {
                 case 86: // Seraph Song: HP or MP, at random per target (Regabond, 2026-12-29; was HP if hurt, else MP)
-                    int amount = *(short*)(r + 0xC);
+                    // 2.40.x healing pass (Regabond: 1.5-2 hits): HP MA x 6, MP MA x 3 (was MA + 20, MP MA + 10)
+                    int amount = *_a * SeraphHp;
                     if (t != null && Random.Shared.Next(2) == 0)
                     { *(short*)(r + 8) = (short)amount; *(short*)(r + 0xC) = 0; r[0x27] = (byte)((r[0x27] & ~0x10) | 0x40); Log($"Seraph Song HP +{amount}"); }
-                    else { int y = amount - *_a; *(short*)(r + 0xC) = (short)(*_a + y / 2); Log($"Seraph Song MP +{*(short*)(r + 0xC)}"); }
+                    else { *(short*)(r + 0xC) = (short)(*_a * SeraphMp); Log($"Seraph Song MP +{*(short*)(r + 0xC)}"); }
                     break;
                 case 89: r[0x16] = 0; BraveOrFaith(r, true, "Battle Chant"); break;
                 case 92:

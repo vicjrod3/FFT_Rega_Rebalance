@@ -158,3 +158,6 @@ Repair test rows are off; restore by moving Tests/_off-20261227/repairtest.txt b
 - MP costs: Hallowed Bolt / Divine Ruination 10 (other Holy Sword 5); Dark Knight Sanguine Sword / Infernal Strike /
   Crushing Blow 5, Abyssal Blade / Unholy Sacrifice 10. Check a unique foe with low MP falls back to other actions
   (the menu greys out a skill it can't pay for; the AI should pick something else, not stall).
+- Healing pass (Regabond: 1.5-2 hits a heal): Cure about 62 at Lv30 (White Mage, Faith 65/65), Curaga 66, Curaja 75,
+  Moogle 49; Potion 25+15%, Hi-Potion 30+18%, X-Potion 40+22% of max HP; Murasame about 58 an ally ("core: formula 35"
+  line); Chakra about 58 HP and a quarter of that as MP; Seraph Song MA x 6 HP or MA x 3 MP; Bizen Osafune MA x 2 MP.

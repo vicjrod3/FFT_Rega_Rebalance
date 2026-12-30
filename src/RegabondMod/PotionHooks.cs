@@ -26,7 +26,7 @@ internal static unsafe class PotionHooks
     private const string PickSig = "41 8B C7 48 8D 0D ?? ?? ?? ?? 4C 8D 05 ?? ?? ?? ?? 0F B7 11 46 38 BC 02 ?? ?? ?? ?? 75 11 41 03 C4 48 83 C1 02 83 F8 03 72 E7 E9";
 
     // item id -> (fixed, percent of max)
-    private static readonly (int Fixed, int Pct)[] Hp = { (20, 10), (40, 20), (80, 30) };      // 0xF0..0xF2
+    private static readonly (int Fixed, int Pct)[] Hp = { (25, 15), (30, 18), (40, 22) };  // 2.40.x healing pass (Regabond: 1.5-2 hits); was 20+10, 40+20, 80+30      // 0xF0..0xF2
     private static readonly (int Fixed, int Pct)[] Mp = { (10, 10), (25, 20) };                // 0xF3..0xF4
 
     [Function(CallingConventions.Microsoft)] public delegate void VoidFn();
@@ -56,7 +56,7 @@ internal static unsafe class PotionHooks
         _result = (byte**)(hp + 0x2D + exe.Int32At(hp + 0x29));
         _hpHook = hooks.CreateHook<VoidFn>(_hpFn = OnHp, (long)hp).Activate();
         _mpHook = hooks.CreateHook<VoidFn>(_mpFn = OnMp, (long)mp).Activate();
-        log($"hybrid potions: Potion 20+10%, Hi-Potion 40+20%, X-Potion 80+30% of max HP; Ether 10+10%, Hi-Ether 25+20% of max MP (hooks at 0x{hp - baseAddress:X}, 0x{mp - baseAddress:X}).", false);
+        log($"hybrid potions: Potion 25+15%, Hi-Potion 30+18%, X-Potion 40+22% of max HP; Ether 10+10%, Hi-Ether 25+20% of max MP (hooks at 0x{hp - baseAddress:X}, 0x{mp - baseAddress:X}).", false);
         InstallPick(exe, baseAddress, log);
     }
 

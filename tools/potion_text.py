@@ -9,7 +9,7 @@ TOOL, WORK = sys.argv[1:3]
 MOD = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'FFT.Regabonds.Rebalance')
 C = '<color=151>{}</color> '
 # PotionHooks.Hp / Mp
-HP = {240: (20, 10), 241: (40, 20), 242: (80, 30)}
+HP = {240: (25, 15), 241: (30, 18), 242: (40, 22)}
 MP = {243: (10, 10), 244: (25, 20)}
 ITEM_TO_ABILITY = {240: 368, 241: 369, 242: 370, 243: 371, 244: 372}
 AUTO_POTION = ("Upon receiving damage, uses a potion from the inventory to restore one's own HP: the smallest potion "

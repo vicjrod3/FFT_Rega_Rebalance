@@ -41,6 +41,10 @@ internal static unsafe class MonkArts
     private static IHook<VoidFn>? _f50; private static VoidFn? _f50Fn; private static RandFn? _rand;
     private static byte** _result; private static int* _simulating;
     private static readonly byte[] Landed = new byte[ResultBytes];
+    // 2.40.x Chakra (106, healing pass): Y 3 (tools/heal_pass.py), MP a quarter of the HP heal instead of a half.
+    private const string ChakraSig = "48 83 EC 28 48 8B 05 ?? ?? ?? ?? 0F B6 48 3E 0F B6 05 ?? ?? ?? ?? 66 89 05 ?? ?? ?? ?? 66 89 0D ?? ?? ?? ?? " +
+                                     "E8 ?? ?? ?? ?? E8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B 0D ?? ?? ?? ?? 33 C9 41 0F BF 41 06";
+    private static IHook<VoidFn>? _chakra; private static VoidFn? _chakraFn; private static byte** _chakraResult;
 
     public static void Install(ExeImage exe, IReloadedHooks hooks, nint b, Action<string, bool> log, List<object> keep)
     {
@@ -50,6 +54,13 @@ internal static unsafe class MonkArts
         _b = b;
         _attacker = (byte**)(f + 11 + *(int*)(f + 7));
         _hook = hooks.CreateHook<VoidFn>(_fn = OnBoost, (long)f).Activate(); keep.Add(_hook);
+        nint ck = exe.Find(ChakraSig);
+        if (ck != 0)
+        {
+            _chakraResult = (byte**)(ck + 0x3A + *(int*)(ck + 0x36)); // mov r9, [result] at +0x33
+            _chakra = hooks.CreateHook<VoidFn>(_chakraFn = OnChakra, (long)ck).Activate(); keep.Add(_chakra);
+        }
+        else log("Chakra: formula not found - it keeps MP at half its HP heal.", true);
         nint p = exe.Find(F50Sig);
         if (p != 0)
         {
@@ -97,6 +108,12 @@ internal static unsafe class MonkArts
         }
         if (marks != null && (_simulating == null || *_simulating == 0))
             BattleLog.Write($"pummel: {blows} blows, each rolls to hit:{marks} -> {landed} landed, damage {total} (before the core's x0.65)");
+    }
+
+    private static void OnChakra()
+    {
+        _chakra!.OriginalFunction();
+        try { byte* r = *_chakraResult; if (r != null) *(short*)(r + 0xC) = (short)(*(short*)(r + 8) / 4); } catch { }
     }
 
     private static void OnBoost()
