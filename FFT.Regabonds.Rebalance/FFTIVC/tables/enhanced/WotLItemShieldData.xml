@@ -5,8 +5,8 @@
   <Entries>
     <ItemShield>
       <Id>288</Id>
-      <PhysicalEvasion>30</PhysicalEvasion>
-      <MagicalEvasion>30</MagicalEvasion>
+      <PhysicalEvasion>40</PhysicalEvasion>
+      <MagicalEvasion>40</MagicalEvasion>
     </ItemShield>
       <ItemShield>
       <Id>289</Id>

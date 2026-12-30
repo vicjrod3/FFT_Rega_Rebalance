@@ -185,8 +185,7 @@ Halves Dark (it nearly copies the Platinum Shield's 38/5 today), Genji Helm immu
   - The Onion Gloves (WotL bonus row 102) carry a long immunity list.
   - In WotL Restoration's own data the set is the end-game set: Onion Sword WP 50, Onion Shield 80/75, Helm HP 200,
     Armor HP 250.
-  - Our flat tables have cut it to WP 5, 30/30 (shields_cloaks rework, plain), Helm HP 16 and Armor HP 36. See
-    DECISIONS_FOR_REVIEW.
+  - Regabond 2026-12-30: Legendary tier, a bit above flat. It's now WP 7, 40/40, Helm HP 20 and Armor HP 44.
 - **Mythril rule:** Mythril Helm, Shield, Armor and Knife would join Mythril Sword and Mythril Vest at MA +1.
 - **Not flagged:** items whose only feature is small but real. Rod and Oak Staff (MA +1), Leather Cap and the plain
   early pieces where there is only one of a kind, Gokuu's Pole (range 3).

@@ -9,7 +9,7 @@
     </ItemArmor>
     <ItemArmor>
       <Id>293</Id>
-      <HPBonus>16</HPBonus>
+      <HPBonus>20</HPBonus>
     </ItemArmor>
     <ItemArmor>
       <Id>294</Id>
@@ -26,7 +26,7 @@
     </ItemArmor>
     <ItemArmor>
       <Id>301</Id>
-      <HPBonus>36</HPBonus>
+      <HPBonus>44</HPBonus>
     </ItemArmor>
     <ItemArmor>
       <Id>302</Id>

@@ -77,7 +77,7 @@ Clothes lean physical and robes lean magic, but each item can split its evasion 
 | Escutcheon II | 50/0 | 0 | none ("unrivaled blocking": the pure physical shield) |
 | ★ Kaiser Shield | 22/20 | 3 | Boosts Fire, Ice, Lightning |
 | ★ Venetian Shield | 12/30 | 3 | Halves Fire, Ice, Lightning |
-| ★ Onion Shield | 30/30 | 0 | none: the strongest plain evasion (its bonus row is WotL's, left alone) |
+| ★ Onion Shield | 40/40 | 0 | Onion Knight only. Regabond 2026-12-30: the Onion set is Legendary tier, a bit above the flat gear (sword WP 7, helm HP 20, armour HP 44, the gloves keep their immunities) |
 | ★ Reverie Shield | 12/12 | 8 | Halves all elements (floor 14 + 10) |
 
 ### Cloaks

@@ -604,3 +604,7 @@ My calls inside it:
 - WotL Restoration makes it the end-game set: WP 50, shield 80/75, HP 200 / 250.
 - Our flattening cut it to WP 5, 30/30 and HP 16 / 36.
 - Left as is for now, and asked Regabond whether the Onion Knight's set should stay an exception to flat gear.
+- **Decided** (Regabond's card): Legendary tier, a bit above flat.
+  - Onion Sword WP 7 and Onion Shield 40/40.
+  - Onion Helm HP 20 and Onion Armor HP 44.
+  - The Onion Gloves keep their immunities.

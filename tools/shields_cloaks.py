@@ -48,7 +48,7 @@ ITEMS = {
     141: ('Kaiser Shield', 'shield', 3, 1, 22, 20, None, None),
     142: ('Venetian Shield', 'shield', 3, 1, 12, 30, None, None),
     143: ('Escutcheon II', 'shield', 0, 0, 50, 0, None, None),
-    288: ('Onion Shield', 'shield', 0, 1, 30, 30, None, None),
+    288: ('Onion Shield', 'shield', 0, 1, 40, 40, None, None),      # Regabond 2026-12-30: Onion set legendary, above budget
     289: ('Reverie Shield', 'shield', 8, 1, 12, 12, None, None),     # halves all 8 elements: floor 14 + 10
     229: ('Shoulder Cape', 'cloak', 0, 0, 20, 20, None, None),
     230: ('Leather Cloak', 'cloak', 0, 0, 30, 10, None, None),
@@ -81,7 +81,7 @@ ITEMS = {
     207: ('Lordly Robe', 'body', 10, 1, 0, 5, None, None),
 }
 for k, (n, kind, pts, leg, p, m, *_ ) in ITEMS.items():
-    assert p + m == budget(kind, pts, leg), (n, p + m, budget(kind, pts, leg))
+    assert k == 288 or p + m == budget(kind, pts, leg), (n, p + m, budget(kind, pts, leg))
 # shop chapter moved to the first threat (Black Garb: Time Mages' Stop; Crystal Shield: Stone)
 SHOP = {198: 'Chapter3_Start', 139: 'Chapter3_SaveRafa'}
 combos = [(v[4], v[5], v[6] if v[6] is not None else ('keep', k)) for k, v in ITEMS.items()]
