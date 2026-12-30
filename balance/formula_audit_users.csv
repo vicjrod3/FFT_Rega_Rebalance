@@ -1,0 +1,505 @@
+formula,name,kind,id,user,side
+1,NormalAttack,ability,265,Choco Beak,monster
+1,NormalAttack,ability,270,Tackle,monster
+1,NormalAttack,ability,275,Bite,monster
+1,NormalAttack,ability,280,Claw,monster
+1,NormalAttack,ability,285,Tentacles,monster
+1,NormalAttack,ability,290,Chop,monster
+1,NormalAttack,ability,295,Ectoplasm,monster
+1,NormalAttack,ability,300,Wing Buffet,monster
+1,NormalAttack,ability,305,Talon Dive,monster
+1,NormalAttack,ability,310,Reckless Charge,monster
+1,NormalAttack,ability,320,Pickaxe,monster
+1,NormalAttack,ability,325,Tentacles,monster
+1,NormalAttack,ability,330,Gore,monster
+1,NormalAttack,ability,335,Charge,monster
+1,NormalAttack,ability,340,Tri-Attack,monster
+1,NormalAttack,weapon,1,Dagger,
+1,NormalAttack,weapon,2,Mythril Knife,
+1,NormalAttack,weapon,3,Blind Knife,
+1,NormalAttack,weapon,5,Platinum Dagger,
+1,NormalAttack,weapon,6,Main Gauche,
+1,NormalAttack,weapon,7,Orichalcum Dirk,
+1,NormalAttack,weapon,8,Assassin's Dagger,
+1,NormalAttack,weapon,9,Air Knife,
+1,NormalAttack,weapon,10,Zwill Straightblade,
+1,NormalAttack,weapon,11,Ninja Blade,
+1,NormalAttack,weapon,12,Kunai,
+1,NormalAttack,weapon,13,Kodachi,
+1,NormalAttack,weapon,14,Ninja Longblade,
+1,NormalAttack,weapon,15,Spellbinder,
+1,NormalAttack,weapon,16,★ Sasuke's Blade,
+1,NormalAttack,weapon,17,★ Iga Blade,
+1,NormalAttack,weapon,18,★ Koga Blade,
+1,NormalAttack,weapon,19,Broadsword,
+1,NormalAttack,weapon,20,Longsword,
+1,NormalAttack,weapon,21,Iron Sword,
+1,NormalAttack,weapon,22,Mythril Sword,
+1,NormalAttack,weapon,24,Coral Sword,
+1,NormalAttack,weapon,25,Ancient Sword,
+1,NormalAttack,weapon,26,Sleep Blade,
+1,NormalAttack,weapon,27,Platinum Sword,
+1,NormalAttack,weapon,28,Diamond Sword,
+1,NormalAttack,weapon,29,Icebrand,
+1,NormalAttack,weapon,30,Runeblade,
+1,NormalAttack,weapon,31,Nagnarok,
+1,NormalAttack,weapon,32,★ Materia Blade,
+1,NormalAttack,weapon,33,Defender,
+1,NormalAttack,weapon,34,★ Save the Queen,
+1,NormalAttack,weapon,35,★ Excalibur,
+1,NormalAttack,weapon,36,★ Ragnarok,
+1,NormalAttack,weapon,37,★ Chaos Blade,
+1,NormalAttack,weapon,38,Ashura,
+1,NormalAttack,weapon,39,Kotetsu,
+1,NormalAttack,weapon,42,Ame-no-Murakumo,
+1,NormalAttack,weapon,43,Kiyomori,
+1,NormalAttack,weapon,44,Muramasa,
+1,NormalAttack,weapon,45,Kiku-ichimonji,
+1,NormalAttack,weapon,46,★ Masamune,
+1,NormalAttack,weapon,48,Battle Axe,
+1,NormalAttack,weapon,49,Giant's Axe,
+1,NormalAttack,weapon,50,Slasher,
+1,NormalAttack,weapon,51,Rod,
+1,NormalAttack,weapon,57,Dragon Rod,
+1,NormalAttack,weapon,59,Oak Staff,
+1,NormalAttack,weapon,60,White Staff,
+1,NormalAttack,weapon,62,Serpent Staff,
+1,NormalAttack,weapon,66,★ Staff of the Magi,
+1,NormalAttack,weapon,68,Flail of Flame,
+1,NormalAttack,weapon,70,Scorpion Tail,
+1,NormalAttack,weapon,77,Bowgun,
+1,NormalAttack,weapon,78,Knightslayer,
+1,NormalAttack,weapon,79,Crossbow,
+1,NormalAttack,weapon,80,Poison Crossbow,
+1,NormalAttack,weapon,81,Hunting Crossbow,
+1,NormalAttack,weapon,82,Gastrophetes,
+1,NormalAttack,weapon,83,Longbow,
+1,NormalAttack,weapon,84,Silver Bow,
+1,NormalAttack,weapon,85,Ice Bow,
+1,NormalAttack,weapon,86,Lightning Bow,
+1,NormalAttack,weapon,87,Windslash Bow,
+1,NormalAttack,weapon,88,Mythril Bow,
+1,NormalAttack,weapon,89,Artemis Bow,
+1,NormalAttack,weapon,90,★ Yoichi Bow,
+1,NormalAttack,weapon,91,★ Perseus Bow,
+1,NormalAttack,weapon,92,Lamia's Harp,
+1,NormalAttack,weapon,99,Javelin,
+1,NormalAttack,weapon,100,Spear,
+1,NormalAttack,weapon,101,Mythril Spear,
+1,NormalAttack,weapon,102,Partisan,
+1,NormalAttack,weapon,103,Obelisk,
+1,NormalAttack,weapon,104,Holy Lance,
+1,NormalAttack,weapon,105,Dragon Whisker,
+1,NormalAttack,weapon,106,Javelin,
+1,NormalAttack,weapon,107,Cypress Pole,
+1,NormalAttack,weapon,109,Musk Pole,
+1,NormalAttack,weapon,111,Gokuu's Pole,
+1,NormalAttack,weapon,112,Ivory Pole,
+1,NormalAttack,weapon,113,Eight-fluted Pole,
+1,NormalAttack,weapon,114,Whale Whisker,
+1,NormalAttack,weapon,115,Catskin Bag,
+1,NormalAttack,weapon,116,Fallingstar Bag,
+1,NormalAttack,weapon,117,Proudhide Bag,
+1,NormalAttack,weapon,118,Hardscale Bag,
+1,NormalAttack,weapon,119,Damask Cloth,
+1,NormalAttack,weapon,120,Cashmere,
+1,NormalAttack,weapon,121,Wyrmweave Silk,
+1,NormalAttack,weapon,122,Shuriken,
+1,NormalAttack,weapon,123,Fuma Shuriken,
+1,NormalAttack,weapon,124,Yagyu Darkrood,
+1,NormalAttack,weapon,125,Flameburst Bomb,
+1,NormalAttack,weapon,126,Snowmelt Bomb,
+1,NormalAttack,weapon,127,Spark Bomb,
+2,WeaponCastsSpell,weapon,40,Bizen Osafune,
+2,WeaponCastsSpell,weapon,47,★ Chirijiraden,
+2,WeaponCastsSpell,weapon,52,Thunder Rod,
+2,WeaponCastsSpell,weapon,53,Flame Rod,
+2,WeaponCastsSpell,weapon,54,Ice Rod,
+2,WeaponCastsSpell,weapon,55,Poison Rod,
+2,WeaponCastsSpell,weapon,56,Wizard's Rod,
+2,WeaponCastsSpell,weapon,58,Rod of Faith,
+2,WeaponCastsSpell,weapon,63,Mage's Staff,
+2,WeaponCastsSpell,weapon,64,Golden Staff,
+2,WeaponCastsSpell,weapon,65,★ Zeus Mace,
+2,WeaponCastsSpell,weapon,67,Iron Flail,
+2,WeaponCastsSpell,weapon,69,Morning Star,
+2,WeaponCastsSpell,weapon,74,Glacial Gun,
+2,WeaponCastsSpell,weapon,75,Blaze Gun,
+2,WeaponCastsSpell,weapon,76,Blaster,
+2,WeaponCastsSpell,weapon,95,Battle Folio,
+2,WeaponCastsSpell,weapon,96,Bestiary,
+2,WeaponCastsSpell,weapon,97,Papyrus Codex,
+2,WeaponCastsSpell,weapon,98,Omnilex,
+2,WeaponCastsSpell,weapon,108,Battle Bamboo,
+2,WeaponCastsSpell,weapon,110,Iron Fan,
+3,WeaponPowerSquared,weapon,71,Romandan Pistol,
+3,WeaponPowerSquared,weapon,72,Mythril Gun,
+3,WeaponPowerSquared,weapon,73,Stoneshooter,
+6,WeaponDrainHP,weapon,23,Blood Sword,
+6,WeaponDrainHP,weapon,41,Murasame,
+6,WeaponDrainHP,weapon,93,Bloodstring Harp,
+7,WeaponHeal,weapon,61,Healing Staff,
+7,WeaponHeal,weapon,94,Faerie Harp,
+8,BlackMagickSummonDamage,ability,15,Holy,job
+8,BlackMagickSummonDamage,ability,16,Fire,job
+8,BlackMagickSummonDamage,ability,17,Fira,job
+8,BlackMagickSummonDamage,ability,18,Firaga,job
+8,BlackMagickSummonDamage,ability,19,Firaja,job
+8,BlackMagickSummonDamage,ability,20,Thunder,job
+8,BlackMagickSummonDamage,ability,21,Thundara,job
+8,BlackMagickSummonDamage,ability,22,Thundaga,job
+8,BlackMagickSummonDamage,ability,23,Thundaja,job
+8,BlackMagickSummonDamage,ability,24,Blizzard,job
+8,BlackMagickSummonDamage,ability,25,Blizzara,job
+8,BlackMagickSummonDamage,ability,26,Blizzaga,job
+8,BlackMagickSummonDamage,ability,27,Blizzaja,job
+8,BlackMagickSummonDamage,ability,31,Flare,job
+8,BlackMagickSummonDamage,ability,44,Meteor,job
+8,BlackMagickSummonDamage,ability,61,Shiva,job
+8,BlackMagickSummonDamage,ability,62,Ramuh,job
+8,BlackMagickSummonDamage,ability,63,Ifrit,job
+8,BlackMagickSummonDamage,ability,64,Titan,job
+8,BlackMagickSummonDamage,ability,67,Bahamut,job
+8,BlackMagickSummonDamage,ability,68,Odin,job
+8,BlackMagickSummonDamage,ability,69,Leviathan,job
+8,BlackMagickSummonDamage,ability,70,Salamander,job
+8,BlackMagickSummonDamage,ability,74,Cyclops,job
+8,BlackMagickSummonDamage,ability,75,Zodiark,job
+8,BlackMagickSummonDamage,ability,154,Ultima,job
+8,BlackMagickSummonDamage,ability,166,Unholy Darkness,job
+8,BlackMagickSummonDamage,ability,202,Bio,job
+8,BlackMagickSummonDamage,ability,203,Bio,job
+8,BlackMagickSummonDamage,ability,204,Bio,job
+8,BlackMagickSummonDamage,ability,209,Bioga,job
+8,BlackMagickSummonDamage,ability,210,Bioga,job
+8,BlackMagickSummonDamage,ability,211,Bioga,job
+8,BlackMagickSummonDamage,ability,216,Meltdown,job
+8,BlackMagickSummonDamage,ability,217,Tornado,job
+8,BlackMagickSummonDamage,ability,218,Quake,job
+8,BlackMagickSummonDamage,ability,223,Flareja,job
+8,BlackMagickSummonDamage,ability,229,Ultima,job
+8,BlackMagickSummonDamage,ability,230,Divine Ultima,job
+9,Gravity,ability,42,Gravity,job
+9,Gravity,ability,43,Graviga,job
+9,Gravity,ability,73,Lich,job
+10,FaithBasedStatus,ability,28,Poison,job
+10,FaithBasedStatus,ability,29,Toad,job
+10,FaithBasedStatus,ability,34,Slow,job
+10,FaithBasedStatus,ability,35,Slowja,job
+10,FaithBasedStatus,ability,36,Stop,job
+10,FaithBasedStatus,ability,37,Immobilize,job
+10,FaithBasedStatus,ability,46,Umbra,job
+10,FaithBasedStatus,ability,49,Belief,job
+10,FaithBasedStatus,ability,50,Disbelief,job
+10,FaithBasedStatus,ability,51,Corruption,job
+10,FaithBasedStatus,ability,52,Quiescence,job
+10,FaithBasedStatus,ability,53,Fervor,job
+10,FaithBasedStatus,ability,55,Delirium,job
+10,FaithBasedStatus,ability,56,Harmony,job
+10,FaithBasedStatus,ability,57,Hesitation,job
+10,FaithBasedStatus,ability,58,Repose,job
+10,FaithBasedStatus,ability,59,Induration,job
+10,FaithBasedStatus,ability,71,Sylph,job
+10,FaithBasedStatus,ability,205,Biora,job
+10,FaithBasedStatus,ability,206,Biora,job
+10,FaithBasedStatus,ability,207,Biora,job
+10,FaithBasedStatus,ability,208,Biora,job
+10,FaithBasedStatus,ability,221,Toadja,job
+10,FaithBasedStatus,ability,224,Blindja,job
+10,FaithBasedStatus,ability,227,Confuseja,job
+10,FaithBasedStatus,ability,228,Sleepja,job
+10,FaithBasedStatus,ability,232,Dispelja,job
+10,FaithBasedStatus,ability,234,Blind,job
+10,FaithBasedStatus,ability,237,Faith,job
+10,FaithBasedStatus,ability,238,Doubt,job
+10,FaithBasedStatus,ability,239,Zombie,job
+10,FaithBasedStatus,ability,240,Silence,job
+10,FaithBasedStatus,ability,241,Berserk,job
+10,FaithBasedStatus,ability,243,Confuse,job
+10,FaithBasedStatus,ability,244,Dispel,job
+10,FaithBasedStatus,ability,245,Disable,job
+10,FaithBasedStatus,ability,246,Sleep,job
+10,FaithBasedStatus,ability,247,Break,job
+11,FaithBasedBuff,ability,7,Reraise,job
+11,FaithBasedBuff,ability,8,Regen,job
+11,FaithBasedBuff,ability,9,Protect,job
+11,FaithBasedBuff,ability,10,Protectja,job
+11,FaithBasedBuff,ability,11,Shell,job
+11,FaithBasedBuff,ability,12,Shellja,job
+11,FaithBasedBuff,ability,13,Wall,job
+11,FaithBasedBuff,ability,14,Esuna,job
+11,FaithBasedBuff,ability,32,Haste,job
+11,FaithBasedBuff,ability,33,Hasteja,job
+11,FaithBasedBuff,ability,38,Float,job
+11,FaithBasedBuff,ability,39,Reflect,job
+11,FaithBasedBuff,ability,66,Carbuncle,job
+11,FaithBasedBuff,ability,167,Dispelna,job
+11,FaithBasedBuff,ability,212,Aegis,job
+12,MagicalHealing,ability,1,Cure,job
+12,MagicalHealing,ability,2,Cura,job
+12,MagicalHealing,ability,3,Curaga,job
+12,MagicalHealing,ability,4,Curaja,job
+12,MagicalHealing,ability,60,Moogle,job
+12,MagicalHealing,ability,72,Faerie,job
+13,RaiseRevive,ability,5,Raise,job
+13,RaiseRevive,ability,6,Arise,job
+14,DeathInstantKill,ability,30,Death,job
+15,MPDrainMagical,ability,47,Empowerment,job
+15,MPDrainMagical,ability,235,Syphon,job
+16,HPDrainMagical,ability,48,Invigoration,job
+16,HPDrainMagical,ability,236,Drain,job
+18,Quick,ability,41,Quick,job
+20,GolemShield,ability,65,Golem,job
+21,Return,ability,233,Return,job
+22,Disempower,ability,231,Disempower,job
+23,Gravija,ability,222,Gravija,job
+26,StatSap,ability,197,Speedsap,job
+26,StatSap,ability,198,Powersap,job
+26,StatSap,ability,199,Mindsap,job
+27,Magicksap,ability,196,Magicksap,job
+28,BardSongs,ability,86,Seraph Song,job
+28,BardSongs,ability,89,Battle Chant,job
+28,BardSongs,ability,91,Nameless Song,job
+28,BardSongs,ability,92,Finale,job
+29,DancerDances,ability,93,Witch Hunt,job
+29,DancerDances,ability,94,Mincing Minuet,job
+29,DancerDances,ability,95,Slow Dance,job
+29,DancerDances,ability,96,Magick Melody,job
+29,DancerDances,ability,97,Heathen Frolic,job
+29,DancerDances,ability,98,Distracting Dance,job
+29,DancerDances,ability,99,Last Waltz,job
+31,IaidoNether,ability,175,Hell's Wrath,job
+31,IaidoNether,ability,176,Nether Ashura,job
+31,IaidoNether,ability,177,Nether Blade,job
+31,IaidoNether,ability,178,Nether Maelstrom,job
+31,IaidoNether,ability,179,Corporeal Void,job
+31,IaidoNether,ability,180,Impiety,job
+32,DrawOutDamage,ability,77,Kotetsu,job
+32,DrawOutDamage,ability,80,Ame-no-Murakumo,job
+32,DrawOutDamage,ability,82,Muramasa,job
+32,DrawOutDamage,ability,83,Kiku-ichimonji,job
+32,DrawOutDamage,ability,85,Chirijiraden,job
+33,DrawOutDamageStatus,ability,78,Bizen Osafune,job
+34,DrawOutBuff,ability,81,Kiyomori,job
+34,DrawOutBuff,ability,84,Masamune,job
+35,DrawOutHeal,ability,79,Murasame,job
+36,Geomancy,ability,126,Sinkhole,job
+36,Geomancy,ability,127,Torrent,job
+36,Geomancy,ability,128,Tanglevine,job
+36,Geomancy,ability,129,Contortion,job
+36,Geomancy,ability,130,Tremor,job
+36,Geomancy,ability,131,Wind Slash,job
+36,Geomancy,ability,132,Will-o'-the-Wisp,job
+36,Geomancy,ability,133,Quicksand,job
+36,Geomancy,ability,134,Sandstorm,job
+36,Geomancy,ability,135,Snowstorm,job
+36,Geomancy,ability,136,Wind Blast,job
+36,Geomancy,ability,137,Magma Surge,job
+37,RendEquipment,ability,138,Rend Helm,job
+37,RendEquipment,ability,139,Rend Armor,job
+37,RendEquipment,ability,140,Rend Shield,job
+37,RendEquipment,ability,141,Rend Weapon,job
+38,StealEquipment,ability,110,Steal Helm,job
+38,StealEquipment,ability,111,Steal Armor,job
+38,StealEquipment,ability,112,Steal Shield,job
+38,StealEquipment,ability,113,Steal Weapon,job
+38,StealEquipment,ability,114,Steal Accessory,job
+38,StealEquipment,ability,361,Plunder Helm,job
+38,StealEquipment,ability,362,Plunder Armor,job
+38,StealEquipment,ability,363,Plunder Shield,job
+38,StealEquipment,ability,364,Plunder Weapon,job
+38,StealEquipment,ability,365,Plunder Accessory,job
+39,StealGil,ability,108,Steal Gil,job
+39,StealGil,ability,307,Glitterlust,monster
+39,StealGil,ability,359,Plunder Gil,job
+40,StealEXP,ability,366,Plunder EXP,job
+41,StealHeartCharm,ability,109,Steal Heart,job
+41,StealHeartCharm,ability,201,Charm,job
+41,StealHeartCharm,ability,311,Snort,monster
+41,StealHeartCharm,ability,360,Plunder Heart,job
+42,Speechcraft,ability,116,Entice,job
+42,Speechcraft,ability,117,Stall,job
+42,Speechcraft,ability,118,Praise,job
+42,Speechcraft,ability,119,Intimidate,job
+42,Speechcraft,ability,120,Preach,job
+42,Speechcraft,ability,121,Enlighten,job
+42,Speechcraft,ability,122,Condemn,job
+42,Speechcraft,ability,123,Defraud,job
+42,Speechcraft,ability,124,Insult,job
+42,Speechcraft,ability,125,Mimic Darlavon,job
+43,RendStats,ability,143,Rend Speed,job
+43,RendStats,ability,144,Rend Power,job
+43,RendStats,ability,145,Rend Magick,job
+44,RendMP,ability,142,Rend MP,job
+45,HolySword,ability,155,Judgment Blade,job
+45,HolySword,ability,156,Cleansing Strike,job
+45,HolySword,ability,157,Northswain's Strike,job
+45,HolySword,ability,158,Hallowed Bolt,job
+45,HolySword,ability,159,Divine Ruination,job
+46,DarkSwordCrush,ability,160,Crush Armor,job
+46,DarkSwordCrush,ability,161,Crush Helm,job
+46,DarkSwordCrush,ability,162,Crush Weapon,job
+46,DarkSwordCrush,ability,163,Crush Accessory,job
+47,DuskbladeMPDrain,ability,164,Duskblade,job
+47,DuskbladeMPDrain,ability,184,Infernal Strike,job
+47,DuskbladeMPDrain,weapon,4,Mage Masher,
+48,ShadowbladeHPDrain,ability,165,Shadowblade,job
+49,MonkPhysicalAveraged,ability,76,Ashura,job
+49,MonkPhysicalAveraged,ability,100,Cyclone,job
+49,MonkPhysicalAveraged,ability,102,Aurablast,job
+49,MonkPhysicalAveraged,ability,103,Shockwave,job
+49,MonkPhysicalAveraged,ability,225,Bomblet,monster
+49,MonkPhysicalAveraged,ability,266,Choco Pellets,monster
+49,MonkPhysicalAveraged,ability,272,Spin Punch,monster
+49,MonkPhysicalAveraged,ability,281,Cat Scratch,monster
+49,MonkPhysicalAveraged,ability,321,Feral Spin,monster
+49,MonkPhysicalAveraged,ability,331,Heave,monster
+49,MonkPhysicalAveraged,ability,336,Tail Sweep,monster
+49,MonkPhysicalAveraged,ability,345,Snakecharm,job
+50,PummelRandomHits,ability,101,Pummel,job
+51,Purification,ability,104,Doom Fist,job
+51,Purification,ability,105,Purification,job
+51,Purification,ability,273,Eye Gouge,monster
+51,Purification,ability,283,Venom Fang,monster
+51,Purification,ability,286,Ink,monster
+51,Purification,ability,296,Zombie Touch,monster
+51,Purification,ability,297,Sleep Touch,monster
+51,Purification,ability,299,Oily Touch,job
+51,Purification,ability,306,Beak,monster
+52,Chakra,ability,106,Chakra,job
+53,Revive,ability,107,Revive,job
+53,Revive,ability,312,Squeal,monster
+54,FocusAccumulate,ability,146,Focus,job
+54,FocusAccumulate,ability,323,Beef Up,monster
+55,RushBasicPhysical,ability,147,Rush,job
+55,RushBasicPhysical,ability,148,Throw Stone,job
+56,StatusOnlyApplication,ability,149,Salve,job
+56,StatusOnlyApplication,ability,181,Petrify,job
+56,StatusOnlyApplication,ability,182,Shadowbind,job
+56,StatusOnlyApplication,ability,183,Suffocate,job
+56,StatusOnlyApplication,ability,187,Petrify,job
+56,StatusOnlyApplication,ability,188,Fowlheart,job
+56,StatusOnlyApplication,ability,189,Embrace,job
+56,StatusOnlyApplication,ability,190,Darkness,job
+56,StatusOnlyApplication,ability,191,Aphony,job
+56,StatusOnlyApplication,ability,192,Befuddle,job
+56,StatusOnlyApplication,ability,193,Bind,job
+56,StatusOnlyApplication,ability,194,Nightmare,job
+56,StatusOnlyApplication,ability,195,Ague,job
+56,StatusOnlyApplication,ability,262,Finishing Touch,job
+56,StatusOnlyApplication,ability,287,Dischord,monster
+56,StatusOnlyApplication,ability,313,Toot,monster
+56,StatusOnlyApplication,ability,326,Lick,monster
+56,StatusOnlyApplication,ability,327,Goo,monster
+56,StatusOnlyApplication,ability,328,Bad Breath,monster
+56,StatusOnlyApplication,ability,346,Poisonous Frog,job
+56,StatusOnlyApplication,ability,350,Grand Cross,job
+56,StatusOnlyApplication,ability,356,Parasite,job
+56,StatusOnlyApplication,item,246,Antidote,
+56,StatusOnlyApplication,item,248,Oil Flask,
+56,StatusOnlyApplication,item,250,Gold Needle,
+56,StatusOnlyApplication,item,251,Holy Water,
+56,StatusOnlyApplication,item,252,Remedy,
+57,Tailwind,ability,150,Tailwind,job
+58,Steel,ability,40,Prayer,job
+58,Steel,ability,115,Inner Calm,job
+58,Steel,ability,151,Steel,job
+58,Steel,ability,226,Stand Fast,job
+58,Steel,item,242,Lion's Heart,
+58,Steel,item,245,Saint's Candle,
+58,Steel,item,247,Ash of Doubt,
+58,Steel,item,249,Hare's Foot,
+59,Shout,ability,153,Shout,job
+60,Chant,ability,45,Sanguine Sword,job
+60,Chant,ability,152,Chant,job
+60,Chant,ability,355,Energize,job
+61,MagicStatusOnly,ability,282,Blaster,monster
+61,MagicStatusOnly,ability,288,Mind Blast,monster
+61,MagicStatusOnly,ability,304,Doom,monster
+63,AimedShotSpeedBased,ability,213,Leg Shot,job
+63,AimedShotSpeedBased,ability,214,Arm Shot,job
+64,SealEvil,ability,215,Seal Evil,job
+65,CelestialStasis,ability,168,Celestial Stasis,job
+66,ConstructPhysical,ability,351,Destroy,job
+66,ConstructPhysical,ability,352,Compress,job
+66,ConstructPhysical,ability,353,Dispose,job
+66,ConstructPhysical,ability,354,Pulverize,job
+67,MissingHPDamage,ability,185,Revengeance,job
+67,MissingHPDamage,ability,256,Vengeance,job
+67,MissingHPDamage,ability,259,Blade Burst,job
+67,MissingHPDamage,ability,333,Almagest,job
+67,MissingHPDamage,ability,348,Karma,job
+68,CurrentMPDamage,ability,186,Manaburn,job
+69,MissingHPAlt,ability,260,Ascension,job
+71,HPDrain,ability,200,Blood Drain,job
+71,HPDrain,ability,284,Blood Drain,monster
+72,ItemRestoreHP,item,240,Potion,
+72,ItemRestoreHP,item,241,High Potion,
+73,ItemRestoreMP,item,243,Ether,
+73,ItemRestoreMP,item,244,High Ether,
+75,ItemRevive,item,253,Phoenix Down,
+76,MagicHealSimplified,ability,269,Choco Cure,monster
+76,MagicHealSimplified,ability,318,Life Nymph,monster
+77,PhysicalHPDrain,ability,274,Bloodfeast,monster
+77,PhysicalHPDrain,ability,298,Drain Touch,monster
+78,MAYPhysicalFullChain,ability,169,Heaven's Wrath,job
+78,MAYPhysicalFullChain,ability,170,Ashura,job
+78,MAYPhysicalFullChain,ability,171,Adamantine Blade,job
+78,MAYPhysicalFullChain,ability,172,Maelstrom,job
+78,MAYPhysicalFullChain,ability,173,Celestial Void,job
+78,MAYPhysicalFullChain,ability,174,Divinity,job
+78,MAYPhysicalFullChain,ability,248,Ice Breath,job
+78,MAYPhysicalFullChain,ability,249,Fire Breath,job
+78,MAYPhysicalFullChain,ability,250,Thunder Breath,job
+78,MAYPhysicalFullChain,ability,255,Holy Breath,job
+78,MAYPhysicalFullChain,ability,257,Braver,job
+78,MAYPhysicalFullChain,ability,258,Cross Slash,job
+78,MAYPhysicalFullChain,ability,261,Meteorain,job
+78,MAYPhysicalFullChain,ability,263,Omnislash,job
+78,MAYPhysicalFullChain,ability,264,Cherry Blossom,job
+78,MAYPhysicalFullChain,ability,267,Choco Meteor,monster
+78,MAYPhysicalFullChain,ability,276,Bomblet,monster
+78,MAYPhysicalFullChain,ability,278,Flame Attack,monster
+78,MAYPhysicalFullChain,ability,279,Spark,monster
+78,MAYPhysicalFullChain,ability,291,Thunder Anima,monster
+78,MAYPhysicalFullChain,ability,292,Water Anima,monster
+78,MAYPhysicalFullChain,ability,293,Ice Anima,monster
+78,MAYPhysicalFullChain,ability,294,Wind Anima,monster
+78,MAYPhysicalFullChain,ability,308,Featherbomb,monster
+78,MAYPhysicalFullChain,ability,315,Leaf Rain,monster
+78,MAYPhysicalFullChain,ability,322,Earthsplitter,monster
+78,MAYPhysicalFullChain,ability,324,Breathe Fire,monster
+78,MAYPhysicalFullChain,ability,334,Gigaflare,job
+78,MAYPhysicalFullChain,ability,337,Ice Breath,job
+78,MAYPhysicalFullChain,ability,338,Fire Breath,job
+78,MAYPhysicalFullChain,ability,339,Thunder Breath,job
+78,MAYPhysicalFullChain,ability,342,Tri-Thunder,monster
+78,MAYPhysicalFullChain,ability,343,Tri-Flame,monster
+78,MAYPhysicalFullChain,ability,347,Midgardsormr,job
+78,MAYPhysicalFullChain,ability,349,Nanoflare,job
+79,PhysicalMissingHP,ability,271,Goblin Punch,monster
+80,PhysicalStatus,ability,301,Bewitching Gaze,monster
+81,MonsterBuffHealMagicHitStatus,ability,268,Choco Esuna,monster
+81,MonsterBuffHealMagicHitStatus,ability,316,Guardian Nymph,monster
+81,MonsterBuffHealMagicHitStatus,ability,317,Shell Nymph,monster
+82,SelfDestructHPBasedDamage,ability,277,Self-Destruct,monster
+83,MonsterHPDamageMagicChain,ability,332,Twister,job
+83,MonsterHPDamageMagicChain,ability,341,Tri-Breath,monster
+84,MPRestorationMagicBased,ability,319,Magick Nymph,monster
+85,PeckPhysicalHitPADrain,ability,309,Peck,monster
+86,BeamPhysicalHitMADrain,ability,303,Beam,monster
+87,BequeathBaconSelfSacrifice,ability,314,Bequeath Bacon,monster
+88,MalboroSporesMagicHitRecruitment,ability,329,Malboro Spores,monster
+89,LevelDrainPhysicalHitLevelSteal,ability,289,Level Drain,monster
+90,DragonSCharmSpeciesGatedStatus,ability,251,Dragon's Charm,job
+91,DragonSGiftSpeciesGatedHPMPGift,ability,252,Dragon's Gift,job
+92,DragonSMightSpeciesGatedAllStatBoost,ability,253,Dragon's Might,job
+93,DragonSSpeedSpeciesGatedAllBuff,ability,254,Dragon's Speed,job
+94,TriElementReDispatchesToF30,ability,344,Dark Whisper,monster
+97,MagicBasedBraveModify,ability,54,Trepidation,job
+97,MagicBasedBraveModify,ability,242,Chicken,job
+98,PhysicalBasedBraveModify,ability,302,Dread Gaze,monster
+103,WotLHolySwordAlias,ability,219,Crushing Blow,job
+104,WotLDistanceScaledPhysical,ability,220,Abyssal Blade,job
+105,WotLLevelScaledPhysical,ability,357,Unholy Sacrifice,job
+106,ReDispatchChainFormula,ability,358,Barrage,job

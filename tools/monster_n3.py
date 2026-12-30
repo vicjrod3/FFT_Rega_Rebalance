@@ -23,6 +23,7 @@ OLD = {94: (86, 94), 95: (101, 105), 96: (90, 99), 97: (92, 85), 98: (98, 87), 9
        138: (82, 100), 139: (75, 100), 140: (77, 100), 141: (81, 120)}
 BIG = set(range(124, 142))  # Dryad .. Tiamat
 HIT_SMALL, HIT_BIG = 6.0, 8.5
+LO, HI = 1.05, 1.20  # PA / MA band vs a human (raw 6, C 40, M 100)
 MA78 = {267: 1.5, 276: 1.0, 278: 1.0, 279: 1.0, 291: 1.0, 292: 1.0, 293: 1.0, 294: 1.0, 308: 1.0, 315: 1.0, 322: 1.0,
         324: 1.5, 334: 1.5, 337: 1.5, 338: 1.5, 339: 1.5, 342: 1.5, 343: 1.5}
 TO49 = (281, 336)
@@ -44,7 +45,15 @@ for j, (pa, ma) in OLD.items():
     t = HIT_BIG if j in BIG else HIT_SMALL
     hits = lambda m: sum(stat(RAW_HP, c['HPGrowth'], m, l) / hit(l) for l in (10, 30, 50)) / 3
     hp = min(range(40, 256), key=lambda m: abs(hits(m) - t))
-    new[j] = dict(PAMultiplier=round(pa * PA_K), MAMultiplier=round(ma * MA_K), HPMultiplier=hp)
+    v = dict(PAMultiplier=round(pa * PA_K), MAMultiplier=round(ma * MA_K), HPMultiplier=hp)
+    # Regabond 2026-12-30 follow-up: every family's PA and MA within 105-120% of a human's (mean of Lv10/30/50), so the
+    # skills monsters share with player jobs land right without monster-only changes
+    for k in ('PA', 'MA'):
+        r = sum(stat(RAW, c[k + 'Growth'], v[k + 'Multiplier'], l) / stat(6, 40, 100, l) for l in (10, 30, 50)) / 3
+        if not LO <= r <= HI:
+            g = min(range(40, 256), key=lambda m: abs(sum(stat(RAW, c[k + 'Growth'], m, l) / stat(6, 40, 100, l) for l in (10, 30, 50)) / 3 - (LO if r < LO else HI)))
+            v[k + 'Multiplier'] = g
+    new[j] = v
 
 for p in (os.path.join(MOD, 'FFTIVC', 'tables', 'enhanced', 'JobData.xml'),
           os.path.join(MOD, 'Options', 'Base', 'FFTIVC', 'tables', 'enhanced', 'JobData.xml')):

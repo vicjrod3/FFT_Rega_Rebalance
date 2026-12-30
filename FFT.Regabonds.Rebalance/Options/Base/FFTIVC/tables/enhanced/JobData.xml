@@ -945,11 +945,11 @@
       <MPGrowth>12</MPGrowth>
       <SpeedMultiplier>100</SpeedMultiplier>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>135</PAMultiplier>
+      <PAMultiplier>128</PAMultiplier>
       <MAGrowth>25</MAGrowth>
       <CharacterEvasion>35</CharacterEvasion>
       <HalveElements>Wind</HalveElements>
-      <MAMultiplier>115</MAMultiplier>
+      <MAMultiplier>109</MAMultiplier>
     </Job>
     <Job>
       <Id>96</Id> <!-- Red Chocobo -->
@@ -976,7 +976,7 @@
       <MAGrowth>25</MAGrowth>
       <CharacterEvasion>30</CharacterEvasion>
       <HalveElements>Fire</HalveElements>
-      <MAMultiplier>93</MAMultiplier>
+      <MAMultiplier>95</MAMultiplier>
     </Job>
     <Job>
       <Id>98</Id> <!-- Black Goblin -->
@@ -1017,7 +1017,7 @@
       <PAMultiplier>132</PAMultiplier>
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>15</CharacterEvasion>
-      <MAMultiplier>102</MAMultiplier>
+      <MAMultiplier>114</MAMultiplier>
     </Job>
     <Job>
       <Id>101</Id> <!-- Grenade -->
@@ -1029,7 +1029,7 @@
       <PAMultiplier>125</PAMultiplier>
       <MAGrowth>37</MAGrowth> <!-- N3 M3: was the game's 7 (every other monster was raised to 25-37); Fira hit 2.6x a normal hit -->
       <CharacterEvasion>15</CharacterEvasion>
-      <MAMultiplier>103</MAMultiplier>
+      <MAMultiplier>114</MAMultiplier>
     </Job>
     <Job>
       <Id>102</Id> <!-- Exploder -->
@@ -1041,7 +1041,7 @@
       <PAMultiplier>119</PAMultiplier>
       <MAGrowth>34</MAGrowth>
       <CharacterEvasion>15</CharacterEvasion>
-      <MAMultiplier>105</MAMultiplier>
+      <MAMultiplier>110</MAMultiplier>
     </Job>
     <Job>
       <Id>103</Id> <!-- Red Panther -->
@@ -1054,7 +1054,7 @@
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>30</CharacterEvasion>
       <HalveElements>Lightning</HalveElements>
-      <MAMultiplier>99</MAMultiplier>
+      <MAMultiplier>114</MAMultiplier>
     </Job>
     <Job>
       <Id>104</Id> <!-- Coeurl -->
@@ -1080,7 +1080,7 @@
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>30</CharacterEvasion>
       <HalveElements>Lightning</HalveElements>
-      <MAMultiplier>93</MAMultiplier>
+      <MAMultiplier>114</MAMultiplier>
     </Job>
     <Job>
       <Id>106</Id> <!-- Piscodaemon -->
@@ -1092,7 +1092,7 @@
       <PAMultiplier>120</PAMultiplier>
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>15</CharacterEvasion>
-      <MAMultiplier>105</MAMultiplier>
+      <MAMultiplier>114</MAMultiplier>
     </Job>
     <Job>
       <Id>107</Id> <!-- Squidraken -->
@@ -1105,7 +1105,7 @@
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>15</CharacterEvasion>
       <PAMultiplier>123</PAMultiplier>
-      <MAMultiplier>105</MAMultiplier>
+      <MAMultiplier>114</MAMultiplier>
     </Job>
     <Job>
       <Id>108</Id> <!-- Mindflayer -->
@@ -1118,7 +1118,7 @@
       <PAMultiplier>124</PAMultiplier>
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>15</CharacterEvasion>
-      <MAMultiplier>100</MAMultiplier>
+      <MAMultiplier>114</MAMultiplier>
     </Job>
     <Job>
       <Id>109</Id> <!-- Skeleton -->
@@ -1141,7 +1141,7 @@
       <PAGrowth>36</PAGrowth>
       <PAMultiplier>124</PAMultiplier>
       <MAGrowth>25</MAGrowth>
-      <MAMultiplier>120</MAMultiplier>
+      <MAMultiplier>109</MAMultiplier>
       <CharacterEvasion>20</CharacterEvasion>
     </Job>
     <Job>
@@ -1153,7 +1153,7 @@
       <PAGrowth>36</PAGrowth>
       <PAMultiplier>116</PAMultiplier>
       <MAGrowth>37</MAGrowth>
-      <MAMultiplier>109</MAMultiplier>
+      <MAMultiplier>114</MAMultiplier>
       <CharacterEvasion>20</CharacterEvasion>
     </Job>
     <Job>
@@ -1167,7 +1167,7 @@
       <MAGrowth>25</MAGrowth>
       <CharacterEvasion>40</CharacterEvasion>
       <WeakElements>Holy</WeakElements>
-      <MAMultiplier>115</MAMultiplier>
+      <MAMultiplier>109</MAMultiplier>
     </Job>
     <Job>
       <Id>113</Id> <!-- Ghast -->
@@ -1181,7 +1181,7 @@
       <MAGrowth>25</MAGrowth>
       <CharacterEvasion>40</CharacterEvasion>
       <WeakElements>Holy</WeakElements>
-      <MAMultiplier>116</MAMultiplier>
+      <MAMultiplier>109</MAMultiplier>
     </Job>
     <Job>
       <Id>114</Id> <!-- Revenant -->
@@ -1195,7 +1195,7 @@
       <MAGrowth>25</MAGrowth>
       <CharacterEvasion>40</CharacterEvasion>
       <WeakElements>Holy</WeakElements>
-      <MAMultiplier>120</MAMultiplier>
+      <MAMultiplier>109</MAMultiplier>
     </Job>
     <Job>
       <Id>115</Id> <!-- Floating Eye -->
@@ -1208,7 +1208,7 @@
       <PAMultiplier>124</PAMultiplier>
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>25</CharacterEvasion>
-      <MAMultiplier>97</MAMultiplier>
+      <MAMultiplier>114</MAMultiplier>
     </Job>
     <Job>
       <Id>116</Id> <!-- Ahriman -->
@@ -1218,10 +1218,10 @@
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>38</PAGrowth>
-      <PAMultiplier>138</PAMultiplier>
+      <PAMultiplier>129</PAMultiplier>
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>25</CharacterEvasion>
-      <MAMultiplier>104</MAMultiplier>
+      <MAMultiplier>114</MAMultiplier>
     </Job>
     <Job>
       <Id>117</Id> <!-- Plague Horror -->
@@ -1246,7 +1246,7 @@
       <PAMultiplier>121</PAMultiplier>
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>50</CharacterEvasion>
-      <MAMultiplier>93</MAMultiplier>
+      <MAMultiplier>114</MAMultiplier>
     </Job>
     <Job>
       <Id>119</Id> <!-- Steelhawk -->
@@ -1259,7 +1259,7 @@
       <PAMultiplier>121</PAMultiplier>
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>50</CharacterEvasion>
-      <MAMultiplier>98</MAMultiplier>
+      <MAMultiplier>114</MAMultiplier>
     </Job>
     <Job>
       <Id>120</Id> <!-- Cockatrice -->
@@ -1272,7 +1272,7 @@
       <PAMultiplier>121</PAMultiplier>
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>50</CharacterEvasion>
-      <MAMultiplier>109</MAMultiplier>
+      <MAMultiplier>114</MAMultiplier>
     </Job>
     <Job>
       <Id>121</Id> <!-- Pig -->
@@ -1284,8 +1284,8 @@
       <MPMultiplier>100</MPMultiplier>
       <MAGrowth>25</MAGrowth>
       <Move>4</Move>
-      <PAMultiplier>93</PAMultiplier>
-      <MAMultiplier>120</MAMultiplier>
+      <PAMultiplier>116</PAMultiplier>
+      <MAMultiplier>109</MAMultiplier>
     </Job>
     <Job>
       <Id>122</Id> <!-- Swine -->
@@ -1297,8 +1297,8 @@
       <MPMultiplier>100</MPMultiplier>
       <MAGrowth>25</MAGrowth>
       <Move>4</Move>
-      <PAMultiplier>107</PAMultiplier>
-      <MAMultiplier>120</MAMultiplier>
+      <PAMultiplier>116</PAMultiplier>
+      <MAMultiplier>109</MAMultiplier>
     </Job>
     <Job>
       <Id>123</Id> <!-- Wild Boar -->
@@ -1310,8 +1310,8 @@
       <MPMultiplier>100</MPMultiplier>
       <MAGrowth>25</MAGrowth>
       <Move>4</Move>
-      <PAMultiplier>152</PAMultiplier>
-      <MAMultiplier>120</MAMultiplier>
+      <PAMultiplier>131</PAMultiplier>
+      <MAMultiplier>109</MAMultiplier>
     </Job>
     <Job>
       <Id>124</Id> <!-- Dryad -->
@@ -1320,7 +1320,7 @@
       <HPMultiplier>148</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <PAGrowth>38</PAGrowth>
-      <PAMultiplier>139</PAMultiplier>
+      <PAMultiplier>129</PAMultiplier>
       <MAGrowth>27</MAGrowth>
       <MAMultiplier>109</MAMultiplier>
     </Job>
@@ -1357,7 +1357,7 @@
       <MAGrowth>27</MAGrowth>
       <CharacterEvasion>20</CharacterEvasion>
       <HalveElements>Ice</HalveElements>
-      <PAMultiplier>108</PAMultiplier>
+      <PAMultiplier>111</PAMultiplier>
       <MAMultiplier>109</MAMultiplier>
     </Job>
     <Job>
@@ -1406,7 +1406,7 @@
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>37</PAGrowth>
       <PAMultiplier>116</PAMultiplier>
-      <MAMultiplier>120</MAMultiplier>
+      <MAMultiplier>111</MAMultiplier>
     </Job>
     <Job>
       <Id>132</Id> <!-- Greater Malboro -->
@@ -1416,7 +1416,7 @@
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>107</PAMultiplier>
+      <PAMultiplier>114</PAMultiplier>
       <MAMultiplier>104</MAMultiplier>
     </Job>
     <Job>
@@ -1427,8 +1427,8 @@
       <PAGrowth>35</PAGrowth>
       <MAGrowth>27</MAGrowth>
       <CharacterEvasion>20</CharacterEvasion>
-      <PAMultiplier>105</PAMultiplier>
-      <MAMultiplier>115</MAMultiplier>
+      <PAMultiplier>111</PAMultiplier>
+      <MAMultiplier>111</MAMultiplier>
     </Job>
     <Job>
       <Id>134</Id> <!-- Behemoth King -->
@@ -1438,7 +1438,7 @@
       <MPGrowth>12</MPGrowth>
       <MAGrowth>27</MAGrowth>
       <CharacterEvasion>20</CharacterEvasion>
-      <PAMultiplier>107</PAMultiplier>
+      <PAMultiplier>111</PAMultiplier>
       <MAMultiplier>109</MAMultiplier>
     </Job>
     <Job>
@@ -1447,7 +1447,7 @@
       <HPMultiplier>157</HPMultiplier>
       <MPGrowth>12</MPGrowth>
       <PAGrowth>35</PAGrowth>
-      <PAMultiplier>107</PAMultiplier>
+      <PAMultiplier>111</PAMultiplier>
       <MAGrowth>26</MAGrowth>
       <MAMultiplier>98</MAMultiplier>
       <CharacterEvasion>25</CharacterEvasion>
@@ -1474,8 +1474,8 @@
       <PAGrowth>35</PAGrowth>
       <MAGrowth>27</MAGrowth>
       <CharacterEvasion>15</CharacterEvasion>
-      <PAMultiplier>108</PAMultiplier>
-      <MAMultiplier>115</MAMultiplier>
+      <PAMultiplier>111</PAMultiplier>
+      <MAMultiplier>111</MAMultiplier>
     </Job>
     <Job>
       <Id>138</Id> <!-- Red Dragon -->
@@ -1486,7 +1486,7 @@
       <PAGrowth>35</PAGrowth>
       <MAGrowth>26</MAGrowth>
       <CharacterEvasion>15</CharacterEvasion>
-      <PAMultiplier>109</PAMultiplier>
+      <PAMultiplier>111</PAMultiplier>
       <MAMultiplier>109</MAMultiplier>
     </Job>
     <Job>
@@ -1498,7 +1498,7 @@
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>35</PAGrowth>
       <InnateStatus>Regen</InnateStatus>
-      <PAMultiplier>100</PAMultiplier>
+      <PAMultiplier>111</PAMultiplier>
       <MAMultiplier>109</MAMultiplier>
     </Job>
     <Job>
@@ -1509,7 +1509,7 @@
       <MPGrowth>12</MPGrowth>
       <PAGrowth>35</PAGrowth>
       <InnateStatus>Regen</InnateStatus>
-      <PAMultiplier>103</PAMultiplier>
+      <PAMultiplier>111</PAMultiplier>
       <MAMultiplier>109</MAMultiplier>
     </Job>
     <Job>
@@ -1520,8 +1520,8 @@
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>120</MPMultiplier>
       <InnateStatus>Regen</InnateStatus>
-      <PAMultiplier>108</PAMultiplier>
-      <MAMultiplier>131</MAMultiplier>
+      <PAMultiplier>111</PAMultiplier>
+      <MAMultiplier>112</MAMultiplier>
     </Job>
     <Job>
       <Id>142</Id> <!-- monster/boss job (vanilla HP 100/11); 2.10 monster base 120 -->

@@ -537,3 +537,20 @@ My calls inside it:
   - Cat Scratch and Tail Sweep moved to formula 49 (a fixed share of the attack), so they no longer vary.
 - **Untested:** the Y address 0x7B079E used by DamageCore.MonsterSkill. The log line "monster skill <id>: MA x Y -> MA x
   5.5" will confirm it in the next test.
+
+## 2026-12-30: monster PA / MA band (Regabond's follow-up)
+- **Decided (Regabond):** skills shared by humans and monsters get no monster-only changes, because monster stats are
+  balanced against humans.
+- Every family's PA and MA multiplier is now pulled into 105-120% of a same-level human's (mean of Lv10/30/50).
+  tools/monster_n3.py does it (LO/HI).
+- **35 families changed.** The bigger moves:
+  - Tiamat MA 131 -> 112.
+  - Wild Boar PA 152 -> 131. Pig PA 93 -> 116.
+  - The undead (Bonesnatch, Ghoul, Ghast, Revenant) MA about 115-120 -> 109.
+  - Most low-MA families (cats, squids, birds, Floating Eye) MA about 95-105 -> 114.
+  - The big monsters' PA (behemoths, dragons, hydras) 100-109 -> 111.
+- **Side effects:**
+  - The Pig line loses its "weak" identity and the Wild Boar its "strong" one.
+  - Monster MA-based status chances rise slightly for the low-MA families.
+- **Bahamut on the Greater Hydra stays about 2 hits.** Its MA is in the band; that's the summon's own power, the same for
+  a human with that MA. If Regabond wants 1.5, Bahamut's Y is the lever (it affects players too).
