@@ -113,3 +113,16 @@ Repair test rows are off; restore by moving Tests/_off-20261227/repairtest.txt b
 - Pass: Firestorm light. The game resets the colour lookup after the map-load step (first turn read 0.46 0.52 0.54, mid 0.5); the first-turn re-apply makes the battle visibly orange-brown.
 - Open: "using another ability will cancel the performance" notice. Probe: it is battle dialog row 100, the generic message window shared by several message paths (0xEE640, 0xEEC18, 0xEF12C, 0xEF5DC, 0xEF9EC); the caller that picks the performing text was not found. Left as is for now.
 - Not seen: Encore Step number (Jeanne moved with Encore Step, but no hurt ally was within 2 tiles).
+
+## 2026-12-30 run 2 (build a79a8bb, Tests\dialogprobe.txt)
+- Performing notice found. Opening Abilities on a performing unit runs the command-menu step at RVA 0x237494:
+  unit +0x61 & 0x08 (Readying) -> scene code 0x8001 (the charging notice); else +0x61 & 0x01 (Performing) -> 0x8002.
+  The code goes to scene block +0xC24, and the message routine 0xEF9EC shows it (record 0 / 2 / 0x10 / 0x8002, via
+  0x23286C or its twin 0x2E8E54). The Performing check is the single `test al,1` at 0x237554 (A8 01, je 0x237633).
+- Fix options: hide (make that test never match, 1 byte, no per-frame work) or reword the message text so it says
+  only non-song abilities cancel the dance (the text table holding it isn't located yet). Asked Regabond.
+- Leg Shot: the forecast read 0% "Will Not Hit Target" on a target below a ledge, and no "aimed shot:" log line, so the
+  game stopped before the hit formula (line of fire, I think). Not a valid test; retry on an open target.
+- Encore Step: moved, step result 0, still no hurt ally within 2 tiles. Untested.
+- Jeanne's Performance list now shows the Dancer dances too (Slow Dance ... Last Waltz), and Reequip shows.
+- The game was closed by killing my own PID mid-move (the system menu only allowed Units then). Nothing saved.
