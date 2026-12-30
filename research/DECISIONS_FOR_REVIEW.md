@@ -598,3 +598,9 @@ My calls inside it:
   - Ramza, Beowulf and Cloud get Swords.
   - Agrias, Meliadoul and Orlandeau get Swords and Knight Swords.
   - Reis and Construct 8 get none.
+
+## 2026-12-30: Onion set (needs Regabond)
+- The Onion set is locked to the Onion Knight by the game's equip check.
+- WotL Restoration makes it the end-game set: WP 50, shield 80/75, HP 200 / 250.
+- Our flattening cut it to WP 5, 30/30 and HP 16 / 36.
+- Left as is for now, and asked Regabond whether the Onion Knight's set should stay an exception to flat gear.

@@ -48,12 +48,12 @@ plain; the problem is when two or three of them are identical.
 
 | Slot | Items in a flagged row | Of which Legendary |
 |---|---|---|
-| Weapons | 41 | 12 |
-| Shields | 3 | 1 |
-| Helmets and hats | 18 | 2 |
+| Weapons | 40 | 11 |
+| Shields | 2 | 0 |
+| Helmets and hats | 17 | 1 |
 | Body armour, clothes and robes | 18 | 1 |
 | Accessories | 0 | 0 |
-| **Total** | **80** | **16** |
+| **Total** | **77** | **13** |
 
 **Corrected 2026-12-30 (evasion counted):**
 - Shields and cloaks have evade progressions.
@@ -67,7 +67,7 @@ These counts include the plain early items that sit next to a twin. Some of them
 
 ## Top 10 (my order: most visible or most wrong first)
 
-1. **B1. Legendary weapons that are only a number.** Onion Sword,
+1. **B1. Legendary weapons that are only a number.**
    Francisca, Golden Axe, Orochi, Moonsilk Blade, Ras Algethi, Fomalhaut, Gae Bolg, Gungnir, Sagittarius Bow. They break
    the "Legendary is unique" rule. The Materia Blade has W-Ev 30, but Cloud has no Parry of his own: see below.
 2. **B2. Maximillian:** a Legendary heavy armour with nothing but Move -1.
@@ -104,7 +104,6 @@ These counts include the plain early items that sit next to a twin. Some of them
 | # | Item | Tier | Now | Proposal |
 |---|---|---|---|---|
 | B1a | Materia Blade | L | evasion-only (W-Ev 30), see the table above | MA +2 and immune Stop, just under the Plus; or MA +3 like the Plus |
-| B1b | Onion Sword | L | WP only | the joke weapon: weak WP 3, but +1 to every stat while the whole Onion set is worn (needs a hook) - or plain "PA +1, MA +1, Speed +1" |
 | B1c | Francisca | L | WP only | thrown axe: the cleave hits both side tiles at full damage (no half) |
 | B1d | Golden Axe | L | WP only | Grants Reraise (battle start), "golden" |
 | B1e | Orochi | L | WP only | Ninja: Water element, 19% Poison (the serpent) |
@@ -138,7 +137,6 @@ These counts include the plain early items that sit next to a twin. Some of them
 |---|---|---|---|
 | B6a | Genji Shield | N | 40/5, nearly the Platinum Shield (38/5): see B10 |
 | B6b | Mythril Shield | N | has immune Silence; add MA +1 (Mythril rule) |
-| B6c | Onion Shield | L | see B1b (set bonus) |
 
 ### Helmets and hats
 | # | Item | Tier | Proposal |
@@ -149,7 +147,7 @@ These counts include the plain early items that sit next to a twin. Some of them
 | B5d | Mythril Helm | N | MA +1 (Mythril rule) |
 | B5e | Platinum Helm | N | Halves Holy |
 | B5f | Genji Helm | N | see B10 |
-| B5g | Vanguard Helm, Onion Helm | L | Vanguard Helm: Grants Protect + immune Stop; Onion Helm: set bonus (B1b) |
+| B5g | Vanguard Helm | L | Grants Protect + immune Stop |
 | B8a | Headgear / Headband | N/N | Headgear PA +1; Headband PA +1 and immune Confuse (focus) |
 | B8b | Green Beret / Lambent Hat | N/N | Green Beret Speed +1; Lambent Hat Speed +1 and immune Blind (light) |
 | B3 | Hairband / Barrette / Ribbon | N/N/N | Hairband: immune the mind statuses (Confuse, Charm, Berserk, Sleep); Barrette: the body statuses (Poison, Blind, Silence, Toad, Stone); Ribbon keeps all (the top one) |
@@ -180,7 +178,15 @@ than its class (HP or evade +10%) and the full set grants Haste... needs a set h
 Halves Dark (it nearly copies the Platinum Shield's 38/5 today), Genji Helm immune Confuse, Genji Armor Grants Protect.
 
 ## Notes
-- **Set bonuses** (Onion, Genji) need code: a check at battle start. No per-frame work.
+- **Set bonuses** (Genji) need code: a check at battle start. No per-frame work.
+- **The Onion set is already unique** and is off this list.
+  - The game's equip check locks items 262, 288, 293, 301 and 310 (Onion Sword, Shield, Helm, Armor, Gloves) to the
+    Onion Knight's job rows 161 and 164.
+  - The Onion Gloves (WotL bonus row 102) carry a long immunity list.
+  - In WotL Restoration's own data the set is the end-game set: Onion Sword WP 50, Onion Shield 80/75, Helm HP 200,
+    Armor HP 250.
+  - Our flat tables have cut it to WP 5, 30/30 (shields_cloaks rework, plain), Helm HP 16 and Armor HP 36. See
+    DECISIONS_FOR_REVIEW.
 - **Mythril rule:** Mythril Helm, Shield, Armor and Knife would join Mythril Sword and Mythril Vest at MA +1.
 - **Not flagged:** items whose only feature is small but real. Rod and Oak Staff (MA +1), Leather Cap and the plain
   early pieces where there is only one of a kind, Gokuu's Pole (range 3).
