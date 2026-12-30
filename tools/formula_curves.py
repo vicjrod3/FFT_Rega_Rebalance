@@ -31,7 +31,7 @@ U = {
     'Black Mage': (70, 125), 'White Mage': (80, 120), 'Summoner': (80, 120), 'Bard': (95, 95), 'Dragoon': (120, 75),
     'Agrias': (120, 110), 'Meliadoul': (130, 100), 'Dark Knight': (120, 100), 'Cloud': (115, 115), 'Reis': (140, 140),
     'Heaven/Nether user': (110, 110), 'Construct': (130, 80), 'Monster': (100, 100), 'Monster (rough)': (100, 100), 'Hydra line': (100, 130),
-    'Archer': (110, 80), 'Ninja': (110, 75), 'Chemist': (70, 75),
+    'Archer': (110, 80), 'Ninja': (110, 75), 'Chemist': (70, 75), 'Thief': (100, 60),
 }
 # flat weapon power by family (the mod's tables): sword 5, knight sword 7 (Regabond 2026-12-30), spear 5, fell sword 5
 WPU = {'Squire': 5, 'Knight': 7, 'Agrias': 7, 'Meliadoul': 7, 'Dark Knight': 5, 'Dragoon': 5}
@@ -162,6 +162,10 @@ add('Cat Scratch (average)', 'Red Panther', 'monster', 'PA x 1..8 x 0.65', 'M4b:
 add('Water Anima', 'Skeleton', 'monster', 'MA x 2 x 0.65', 'M4: MA x 5.5', lambda l: mma('Skeleton', l) * 2 * CORE, lambda l: mma('Skeleton', l, True) * 5.5 * CORE)
 add('Gigaflare', 'Behemoth', 'monster', 'MA x 11 x 0.65', 'M4: MA x 5.5 x 1.5', lambda l: mma('Behemoth', l) * 11 * CORE, lambda l: mma('Behemoth', l, True) * 8.25 * CORE)
 add('Fire Breath', 'Red Dragon', 'monster', 'MA x 8 x 0.65', 'M4: MA x 5.5 x 1.5', lambda l: mma('Red Dragon', l) * 8 * CORE, lambda l: mma('Red Dragon', l, True) * 8.25 * CORE)
+
+# knives WP 4 -> 3 (Regabond 2026-12-30: partly utility); Ninja Throw of a knife uses the same WP
+add('Attack (knife)', 'Thief', 'physical', 'PA x 4 x 0.65', 'PA x 3 x 0.65', lambda l: pa('Thief', l) * 4 * CORE, lambda l: pa('Thief', l) * 3 * CORE)
+add('Throw (knife)', 'Ninja', 'physical', 'PA x 4 x 0.65', 'PA x 3 x 0.65', lambda l: pa('Ninja', l) * 4 * CORE, lambda l: pa('Ninja', l) * 3 * CORE)
 
 # traps (Steel Needle: max HP / 5, unchanged; the status traps have no damage curve - see research/formula_map.md)
 add('Steel Needle (trap)', 'map trap', 'trap', 'max HP / 5', 'same', lambda l: squire_hp(l) / 5, lambda l: squire_hp(l) / 5)

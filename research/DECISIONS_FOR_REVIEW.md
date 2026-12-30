@@ -571,3 +571,7 @@ My calls inside it:
 ## 2026-12-30: knives WP 4 -> 3 (Regabond: "they're partially utility-ish")
 - Items 1-10 (Dagger .. Zwill Straightblade), in both ItemWeaponData copies.
 - They keep Speed +1 and their 19% procs. Descriptions show no WP, so no text changed.
+- **Knock-on:** a Ninja's Throw of a knife uses the same WP (Throw is PA x WP).
+  - A Thief's knife attack goes from about 9 hits to KO a same-level Squire to about 12 (Lv10-50).
+  - Knives have no WotL entries (the WotL weapons are swords, axes, ninja blades, spears and others).
+  - Dashboard rows were added: Attack (knife) and Throw (knife).
