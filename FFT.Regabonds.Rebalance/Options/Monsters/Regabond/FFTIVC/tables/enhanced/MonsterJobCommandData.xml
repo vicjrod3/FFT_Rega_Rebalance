@@ -53,6 +53,10 @@ NOTE: Innate abilities for monsters may be set with their Job Data
       <AbilityId4>17</AbilityId4>
     </MonsterJobCommand>
     <MonsterJobCommand>
+      <Id>184</Id> <!-- Exploder: 2.40.x Bomblet 225 (the Grenade's identical copy; only the explosion graphic differs) frees 226 for Stand Fast -->
+      <AbilityId4>225</AbilityId4>
+    </MonsterJobCommand>
+    <MonsterJobCommand>
       <Id>185</Id> <!-- Red Panther -->
       <AbilityId3>149</AbilityId3>
     </MonsterJobCommand>
