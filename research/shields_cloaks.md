@@ -32,7 +32,7 @@ be checked in N6 or in play.
 | Stop, Slow | Ch2 | Time Mages | Black Garb (Ch3) |
 | Earth | Ch2-3 | Geomancers | Diamond Shield (Ch3), Gaia Gear (Ch4) |
 | Vampire, Charm | Ch3 | Vampire-type monsters, Mediators, Lucavi | Vampire Cape (Ch3) |
-| Holy | Ch3-4 | Holy Swords, Holy | Platinum Shield (Ch4) |
+| Holy | Ch3-4 | Holy Swords, Holy | none on these items (Gold boosts Holy, it doesn't resist it) |
 | Doom, KO | Ch3-4 | Death and Lucavi skills | none on these items |
 
 **Changes from this table:**
@@ -70,10 +70,10 @@ Clothes lean physical and robes lean magic, but each item can split its evasion 
 | Ice Shield | 10/34 | 1 | Absorbs Ice, weak Lightning and Earth |
 | Flame Shield | 16/28 | 1 | Absorbs Fire, weak Ice and Water |
 | Aegis Shield | 4/28 | 3 | Shell (always) |
-| Diamond Shield | 38/6 | 1 | Halves Earth |
-| Platinum Shield | 28/16 | 1 | Halves Holy (new; pairs with the Golden Shield's Dark) |
+| Diamond Shield | 32/6 | 2 | Protect at battle start (Diamond = Protect family; was Halves Earth) |
+| Platinum Shield | 24/14 | 2 | Shell at battle start (Platinum = anti-magic family; first build had Halves Holy, which is Gold's) |
 | Crystal Shield | 18/20 | 2 | Immune Stone (new; shares the Crystal Helm's row). Shop moved from chapter 4 (Bethla) to chapter 3 (Save Rafa) |
-| Genji Shield | 32/6 | 2 | Protect at battle start (new) |
+| Genji Shield | 38/6 | 1 | Halves Earth (took the Diamond Shield's row; Protect went to Diamond) |
 | Escutcheon II | 50/0 | 0 | none ("unrivaled blocking": the pure physical shield) |
 | ★ Kaiser Shield | 22/20 | 3 | Boosts Fire, Ice, Lightning |
 | ★ Venetian Shield | 12/30 | 3 | Halves Fire, Ice, Lightning |
@@ -122,11 +122,22 @@ Clothes lean physical and robes lean magic, but each item can split its evasion 
 | ★ Lordly Robe | 0/5 | 10 | PA +2, MA +1, Protect and Shell (floor 0 + 5) |
 
 ## Notes and flags
-- **Bonus rows:** one new row (54, Halves Holy). The other new traits share existing rows; their comments now list
-  the extra item. The Hempen Robe left row 1. Free rows left: 70 only.
+- **Bonus rows:** no new row (54 was added and then dropped again). The other new traits share existing rows; their comments now list
+  the extra item. The Hempen Robe left row 1. Free rows: 54 and 70.
 - **Flags for Regabond:**
   - Ninja Gear ends at 0 evasion, because Speed +1 and Invisible are worth 6 points.
   - The Reverie Shield halves all elements, so it gets 12 / 12.
   - The Onion Shield is a plain 30 / 30.
 - Shield and cloak evasion isn't printed in the descriptions; the game shows it.
 - Clothes and robes print their evasion on the Equipped line.
+
+## Material families (Regabond 2026-12-30)
+- **Mythril:** related to magick somehow, but not all MA +1.
+- **Gold:** boosted Faith, resistance to unholy (Dark), Holy boost.
+- **Families I'd proposed earlier, still fitting:**
+  - **Platinum = anti-magic:** Platinum Armor has Shell always; the Platinum Shield now has Shell at battle start.
+  - **Crystal = Stone ward:** Crystal Helm and Crystal Shield are immune to Stone. The Crystal Mail's starting Shell
+    doesn't fit: flagged in bland_items.
+  - **Diamond = Protect:** Diamond Armor has Protect at battle start, and so does the Diamond Shield now. The Diamond
+    Helm's Confuse immunity doesn't fit: flagged.
+- **Checked against the families:** Mythril Shield (immune Silence) and Golden Shield (halves Dark) already fit.

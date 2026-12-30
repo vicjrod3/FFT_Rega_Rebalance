@@ -460,23 +460,19 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <StartingStatus>Invisible</StartingStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>82</Id> <!-- Kiyomori, Diamond Armor, Genji Shield -->
+      <Id>82</Id> <!-- Kiyomori, Diamond Armor, Diamond Shield -->
       <ImmuneStatus>None</ImmuneStatus>
       <StartingStatus>Protect</StartingStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>83</Id> <!-- Diamond Shield -->
+      <Id>83</Id> <!-- Genji Shield -->
       <InnateStatus>None</InnateStatus>
       <HalveElements>Earth</HalveElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>84</Id> <!-- Crystal Mail -->
+      <Id>84</Id> <!-- Crystal Mail, Platinum Shield -->
       <MABonus>0</MABonus>
       <StartingStatus>Shell</StartingStatus>
-    </ItemEquipBonus>
-      <ItemEquipBonus>
-      <Id>54</Id> <!-- Platinum Shield -->
-      <HalveElements>Holy</HalveElements>
     </ItemEquipBonus>
   </Entries>
 </ItemEquipBonusTable>

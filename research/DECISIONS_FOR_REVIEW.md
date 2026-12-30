@@ -608,3 +608,11 @@ My calls inside it:
   - Onion Sword WP 7 and Onion Shield 40/40.
   - Onion Helm HP 20 and Onion Armor HP 44.
   - The Onion Gloves keep their immunities.
+
+## 2026-12-30: material families (Regabond: Mythril = magick, not all MA +1; Gold = Faith / Dark resist / Holy boost)
+- **Built** (shields that were already in the value-budget build):
+  - Platinum Shield: Shell at battle start, 24/14 (was Halves Holy, which belongs to Gold).
+  - Diamond Shield: Protect at battle start, 32/6.
+  - Genji Shield: Halves Earth, 38/6.
+  - Row 54 is free again.
+- **Proposals** for the other Mythril and Gold items are in bland_items.md (not built).

@@ -41,10 +41,10 @@ ITEMS = {
     134: ('Ice Shield', 'shield', 1, 0, 10, 34, None, None),       # absorb 3, two weaknesses -2
     135: ('Flame Shield', 'shield', 1, 0, 16, 28, None, None),
     136: ('Aegis Shield', 'shield', 3, 0, 4, 28, None, None),
-    137: ('Diamond Shield', 'shield', 1, 0, 38, 6, None, None),
-    138: ('Platinum Shield', 'shield', 1, 0, 28, 16, 54, ('Halves', 'Holy')),
+    137: ('Diamond Shield', 'shield', 2, 0, 32, 6, 82, ('Grants', 'Protect (battle start)')),   # Diamond = Protect family
+    138: ('Platinum Shield', 'shield', 2, 0, 24, 14, 84, ('Grants', 'Shell (battle start)')),   # Platinum = anti-magic family
     139: ('Crystal Shield', 'shield', 2, 0, 18, 20, 63, ('Immune', 'Stone')),
-    140: ('Genji Shield', 'shield', 2, 0, 32, 6, 82, ('Grants', 'Protect (battle start)')),
+    140: ('Genji Shield', 'shield', 1, 0, 38, 6, 83, ('Halves', 'Earth')),
     141: ('Kaiser Shield', 'shield', 3, 1, 22, 20, None, None),
     142: ('Venetian Shield', 'shield', 3, 1, 12, 30, None, None),
     143: ('Escutcheon II', 'shield', 0, 0, 50, 0, None, None),
@@ -112,11 +112,12 @@ for fn, rng, off in (('ItemShieldData.xml', range(128, 144), 128), ('WotLItemShi
 
 # 2. bonus rows
 p = os.path.join(TAB, 'ItemEquipBonusData.xml'); s = rd(p)
-DROP = {52: ('Buckler',), 76: ('Round Shield',), 78: ('Leather Plate',), 58: ('Adamant Vest',)}   # first-threat swap
-s = set_fields(s, 'ItemEquipBonus', 54, [('HalveElements', 'Holy')])
-s = re.sub(r'(<Id>54</Id>)(?! <!--)', r'\1 <!-- Platinum Shield -->', s)
+DROP = {52: ('Buckler',), 76: ('Round Shield',), 78: ('Leather Plate',), 58: ('Adamant Vest',), 82: ('Genji Shield',), 83: ('Diamond Shield',)}   # first-threat swap
+# row 54 (Halves Holy, first build) is no longer used: drop it again
+s = re.sub(r'\s*<ItemEquipBonus>\s*<Id>54</Id>.*?</ItemEquipBonus>', '', s, flags=re.S)
 for row, add in ((52, 'Round Shield'), (76, 'Buckler'), (63, 'Crystal Shield'), (82, 'Genji Shield'),
-                 (61, 'Elven Cloak'), (74, 'Featherweave Cloak'), (78, 'Adamant Vest'), (58, 'Leather Plate')):
+                 (61, 'Elven Cloak'), (74, 'Featherweave Cloak'), (78, 'Adamant Vest'), (58, 'Leather Plate'),
+                 (84, 'Platinum Shield'), (83, 'Genji Shield'), (82, 'Diamond Shield')):
     def f(m):
         names = [x.strip() for x in m.group(2).split(',') if x.strip() not in DROP.get(row, ())]
         if add not in names: names.append(add)
@@ -159,6 +160,9 @@ def desc(k, d):
         new = '<color=151>Equipped:</color> ' + ', '.join(parts)
         if eq: lines[lines.index(eq[0])] = new
         else: lines.insert(1, new)
+    gone = {137: 'Halves', 138: 'Halves', 140: 'Grants'}   # material families (2026-12-30): old trait lines
+    if k in gone and v[7] and v[7][0] != gone[k]:
+        lines = [l for l in lines if not l.startswith(f'<color=151>{gone[k]}:</color>')]
     if v[7]:
         t = f'<color=151>{v[7][0]}:</color> {v[7][1]}'
         old = [i for i, l in enumerate(lines) if l.startswith(f'<color=151>{v[7][0]}:</color>')]

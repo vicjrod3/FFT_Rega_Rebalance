@@ -364,12 +364,12 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>137</Id> <!-- Diamond Shield / たいあしーると / bouclier de diamant / diamantschild -->
-      <EquipBonusId>83</EquipBonusId>
+      <EquipBonusId>82</EquipBonusId>
       <Price>4550</Price>
     </Item>
     <Item>
       <Id>140</Id> <!-- Genji Shield / けんしのたて / bouclier genji / genji-schild -->
-      <EquipBonusId>82</EquipBonusId>
+      <EquipBonusId>83</EquipBonusId>
       <RequiredLevel>50</RequiredLevel>
       <TypeFlags>Shield</TypeFlags>
       <Price>30000</Price>
@@ -1174,7 +1174,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>138</Id>
-      <EquipBonusId>54</EquipBonusId>
+      <EquipBonusId>84</EquipBonusId>
       <Price>6400</Price>
     </Item>
     <Item>

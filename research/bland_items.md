@@ -186,7 +186,31 @@ Halves Dark (it nearly copies the Platinum Shield's 38/5 today), Genji Helm immu
   - In WotL Restoration's own data the set is the end-game set: Onion Sword WP 50, Onion Shield 80/75, Helm HP 200,
     Armor HP 250.
   - Regabond 2026-12-30: Legendary tier, a bit above flat. It's now WP 7, 40/40, Helm HP 20 and Armor HP 44.
-- **Mythril rule:** Mythril Helm, Shield, Armor and Knife would join Mythril Sword and Mythril Vest at MA +1.
+- **Material families (Regabond 2026-12-30). Replaces the old blanket "Mythril = MA +1" rule.** Proposals only, not built:
+  - **Mythril = magick, each piece its own way:**
+    | Item | Now | Proposal |
+    |---|---|---|
+    | Mythril Knife | 19% Poison, Speed +1 | 19% Silence on hit instead of Poison (stops spells) |
+    | Mythril Sword | MA +1 | keep MA +1 |
+    | Mythril Spear | immune Silence | Halves Lightning (the dragoon's thunder) |
+    | Mythril Gun | MA +1 (guns scale by level, so it does little) | Halves Ice |
+    | Mythril Bow | MA +1 | keep MA +1 |
+    | Mythril Shield | immune Silence | keep (built) |
+    | Mythril Helm | nothing | MA +1 |
+    | Mythril Armor | Move -1 | Magic evasion +8% (ItemEvasion) |
+    | Mythril Vest | MA +1 | keep (built) |
+    So MA +1 stays on 4 pieces. The others get Silence, element halves or magic evasion.
+  - **Gold = Faith up, Dark resist, Holy boost:**
+    | Item | Now | Proposal |
+    |---|---|---|
+    | Golden Shield | halves Dark | keep (built) |
+    | Golden Armor | boosts Holy | keep |
+    | Golden Staff | halves and boosts Holy, casts Holy | keep |
+    | Golden Helm | immune Doom | halves Dark instead (shares the Golden Shield's row 72) |
+    | Gold Hairpin | immune Silence | Faith at battle start (a starting-status row; needs a free row: 54 or 70) |
+    | Golden Axe (L) | WP only | boosts Holy and halves Dark (a new row) |
+  - **Flagged by the families:** Crystal Mail (starting Shell: Crystal should be Stone) and Diamond Helm (immune Confuse:
+    Diamond should be Protect).
 - **Not flagged:** items whose only feature is small but real. Rod and Oak Staff (MA +1), Leather Cap and the plain
   early pieces where there is only one of a kind, Gokuu's Pole (range 3).
 - **WotL Legendary descriptions** use the game's old wording ("While equipped ..."). They were not rewritten in our
