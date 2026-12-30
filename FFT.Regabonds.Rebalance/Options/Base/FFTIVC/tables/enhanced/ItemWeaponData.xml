@@ -28,19 +28,19 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
   <Entries>
     <ItemWeapon>
       <Id>1</Id> <!-- Dagger -->
-      <Power>4</Power>
+      <Power>3</Power> <!-- knives WP 3: partly utility (Regabond 2026-12-30) -->
       <Evasion>15</Evasion>
       <OptionsAbilityId>22</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>2</Id> <!-- Mythril Knife -->
-      <Power>4</Power>
+      <Power>3</Power> <!-- knives WP 3: partly utility (Regabond 2026-12-30) -->
       <Evasion>15</Evasion>
       <OptionsAbilityId>22</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>3</Id> <!-- Blind Knife -->
-      <Power>4</Power>
+      <Power>3</Power> <!-- knives WP 3: partly utility (Regabond 2026-12-30) -->
       <Evasion>15</Evasion>
     </ItemWeapon>
     <ItemWeapon>
@@ -48,39 +48,39 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <Formula>47</Formula>
       <Evasion>15</Evasion>
       <OptionsAbilityId>0</OptionsAbilityId>
-      <Power>4</Power>
+      <Power>3</Power> <!-- knives WP 3: partly utility (Regabond 2026-12-30) -->
     </ItemWeapon>
     <ItemWeapon>
       <Id>5</Id> <!-- Platinum Dagger -->
-      <Power>4</Power>
+      <Power>3</Power> <!-- knives WP 3: partly utility (Regabond 2026-12-30) -->
       <Evasion>15</Evasion>
       <OptionsAbilityId>101</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>6</Id> <!-- Main Gauche -->
-      <Power>4</Power>
+      <Power>3</Power> <!-- knives WP 3: partly utility (Regabond 2026-12-30) -->
       <OptionsAbilityId>22</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>7</Id> <!-- Orichalcum Dirk -->
-      <Power>4</Power>
+      <Power>3</Power> <!-- knives WP 3: partly utility (Regabond 2026-12-30) -->
       <Evasion>15</Evasion>
       <OptionsAbilityId>14</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>8</Id> <!-- Assassin's Dagger -->
-      <Power>4</Power>
+      <Power>3</Power> <!-- knives WP 3: partly utility (Regabond 2026-12-30) -->
       <Evasion>15</Evasion>
     </ItemWeapon>
     <ItemWeapon>
       <Id>9</Id> <!-- Air Knife -->
-      <Power>4</Power>
+      <Power>3</Power> <!-- knives WP 3: partly utility (Regabond 2026-12-30) -->
       <Evasion>15</Evasion>
       <OptionsAbilityId>18</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>10</Id> <!-- Zwill Straightblade -->
-      <Power>4</Power>
+      <Power>3</Power> <!-- knives WP 3: partly utility (Regabond 2026-12-30) -->
       <Evasion>15</Evasion>
     </ItemWeapon>
     <ItemWeapon>

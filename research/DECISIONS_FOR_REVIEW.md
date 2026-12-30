@@ -567,3 +567,7 @@ My calls inside it:
   line "monster heal <id>: ..." will confirm it in the next test.
 - **Pig line exception (Regabond):** keep the Pig line's feel. The Pig, Swine and Wild Boar PA multipliers are left out of
   the band (KEEP_PA in tools/monster_n3.py): Pig 93, Swine 107, Wild Boar 152. Their HP and MA follow the general rules.
+
+## 2026-12-30: knives WP 4 -> 3 (Regabond: "they're partially utility-ish")
+- Items 1-10 (Dagger .. Zwill Straightblade), in both ItemWeaponData copies.
+- They keep Speed +1 and their 19% procs. Descriptions show no WP, so no text changed.
