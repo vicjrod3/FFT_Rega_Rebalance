@@ -518,9 +518,9 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <JPCost>200</JPCost>
     </Ability>
     <Ability>
-      <Id>115</Id> <!-- Steal EXP / ＥＸＰを盗む / Vol d'expérience / ERF stehlen -->
-      <JPCost>100</JPCost>
-      <ChanceToLearn>10</ChanceToLearn>
+      <Id>115</Id> <!-- 2.40.x Inner Calm (was Steal EXP / ＥＸＰを盗む / Vol d'expérience / ERF stehlen): Monk, self Brave +10 and Faith -10 -->
+      <JPCost>200</JPCost>
+      <ChanceToLearn>100</ChanceToLearn>
     </Ability>
     <Ability>
       <Id>116</Id> <!-- Entice / 勧誘 / Débauchage / Anwerben -->

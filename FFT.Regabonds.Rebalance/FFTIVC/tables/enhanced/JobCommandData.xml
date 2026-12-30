@@ -65,9 +65,16 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <AbilityId16>40</AbilityId16>
     </JobCommand>
     <JobCommand>
-      <Id>14</Id> <!-- Steal -->
+      <Id>9</Id> <!-- Martial Arts (Monk): 2.40.x adds Inner Calm (115, self Brave +10 and Faith -10) -->
+      <ExtendAbilityIdFlagBits>0</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <AbilityId9>115</AbilityId9>
+    </JobCommand>
+    <JobCommand>
+      <Id>14</Id> <!-- Steal: 2.40.x Steal EXP (115) taken out, it is the Monk's Inner Calm now -->
       <ExtendAbilityIdFlagBits>ExtendedAbility9</ExtendAbilityIdFlagBits>
       <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <AbilityId8>0</AbilityId8>
       <AbilityId9>299</AbilityId9>
     </JobCommand>
     <JobCommand>
