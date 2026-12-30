@@ -133,7 +133,6 @@ internal sealed unsafe class DamageCore
         bool monk = blk != null && MonkArts.Active(f); // 2.40.x Cyclone and Pummel scale like a punch
         if (blk == null || !(Scaled[f] || monk)) { _skipOnce = false; return; }
         int dmg = blk[3], heal = blk[4];
-        if (monk && f == 50 && dmg > 0) { int h = MonkArts.Hits; dmg = dmg * (h + 1) / h; } // Pummel: one more hit (2..4)
         if (_skipOnce && _inDrain == 0)
         {
             _skipOnce = false;

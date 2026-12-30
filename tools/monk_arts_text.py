@@ -7,7 +7,7 @@ MOD = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 
 TEXT = {
     100: 'Turns in a circle, striking with backhand blows to attack adjacent units, each for most of a punch.\n'
          '<color=151>Scaling:</color> PA and Brave',
-    101: 'Strikes two to four times in quick succession to attack an adjacent unit, each blow half a punch.\n'
+    101: 'Strikes two to four times in quick succession to attack an adjacent unit; each blow is half a punch and rolls to hit on its own.\n'
          '<color=151>Scaling:</color> PA and Brave',
 }
 def run(*a): subprocess.run([TOOL, *a, '-g', 'fft'], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
