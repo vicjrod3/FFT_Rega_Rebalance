@@ -7,8 +7,10 @@ namespace FFT.Regabonds.Rebalance;
 /// follows that system's limits, else battle Brave -3, floor 10). It replaces Swift Feet (488) in the Dark Knight
 /// skillset (the special skillset row 0, 224, inside the exe: patched once at load), both sexes.
 /// <list type="bullet">
-/// <item>Id 511 was empty; its ability record's type byte is 0, so the movement lists skip it. AbilityData.xml sets
-/// AbilityType Movement, and Install also sets the type nibble (9, as 486..509 have) if it is still 0.</item>
+/// <item>Id 511 was empty. The three tab filters (0x2867BC, 0x28A370, 0x392620: the screens that list a skillset's
+/// abilities by tab) keep movements only from 486 to 509 (mov 0x1FD, lower edge = it - 0x17); Install widens each to
+/// 486..511 (0x1FF, - 0x19). AbilityData.xml sets AbilityType Movement, and Install also sets the type nibble (9, as
+/// 486..509 have) if it is still 0.</item>
 /// <item>MoveHooks makes the after-move step run for it (stop-tile flag 2, as Encore Step) and calls AfterMove.</item>
 /// <item>A Dark Knight unit that had learned the old slot (Swift Feet) now has Dread March learned: learned abilities
 /// are kept per skillset slot.</item>
@@ -22,8 +24,28 @@ internal static unsafe class DreadMarch
 
     [DllImport("kernel32.dll")] private static extern bool VirtualProtect(nint a, nint size, uint prot, out uint old);
 
-    public static void Install(nint b, Action<string, bool> log)
+    // The movement tab's upper edge and the lea that makes its lower edge from it, in the three tab filters.
+    private static readonly string[] TabSigs =
     {
+        "B8 FD 01 00 00 3B DD 75 ?? 8D 48 E9",
+        "B8 FD 01 00 00 83 FB 01 75 ?? 8D 48 E9",
+        "B9 FD 01 00 00 83 FF 03 75 ?? 8D 51 E9",
+    };
+
+    public static void Install(ExeImage exe, nint b, Action<string, bool> log)
+    {
+        int widened = 0;
+        foreach (string sig in TabSigs)
+        {
+            nint a = exe.Find(sig);
+            if (a == 0) continue;
+            int lea = sig.Split(' ').Length - 1; // the lea's displacement byte is the sig's last
+            if (!VirtualProtect(a, lea + 1, 0x40, out uint old)) continue;
+            *(byte*)(a + 1) = 0xFF; *(byte*)(a + lea) = 0xE7; // 509 -> 511; lower edge stays 486 (511 - 25)
+            VirtualProtect(a, lea + 1, old, out _);
+            widened++;
+        }
+        if (widened < TabSigs.Length) log($"Dread March: {widened} of {TabSigs.Length} movement tab filters widened - it may not be listed everywhere.", true);
         byte* row = (byte*)(b + SpecialSkillsetRva); // special row 0 = Dark Knight (224): 3 flag bytes, 22 low bytes
         int done = -1;
         for (int s = SlotFirst; s < SlotFirst + SlotCount; s++)
