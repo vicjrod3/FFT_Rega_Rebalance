@@ -21,7 +21,7 @@ public static class OptionFiles
     private static readonly string Nxd = Path.Combine("FFTIVC", "data", "enhanced", "nxd");
     private static readonly string StatusFile = Path.Combine(Tables, "StatusEffectData.xml");
     private static readonly string SpellFile = Path.Combine(Nxd, "overrideabilityactiondata.nxd");
-    private static readonly string[] TextFiles = { "ability.en.nxd", "item.en.nxd", "jobcommand.en.nxd" };
+    private static readonly string[] TextFiles = { "ability.en.nxd", "item.en.nxd", "jobcommand.en.nxd", "c_mes_id_sample.en.nxd" }; // c_mes: row 16002, the performing notice (2.40.x)
 
     /// <summary>Starting HP of SpawnData rows 0-3 (male, female, Ramza, monster) in the shipped mod.</summary>
 
