@@ -1,5 +1,5 @@
 """2.40.x Stand Fast (Regabond 2026-12-30 picked "Bomblet only"): ability 226 (the Exploder's copy of Bomblet; the Exploder
-now uses 225) becomes a Knight Arts of War ability: self, Brave +10 for the battle and no knockback until its next turn
+now uses 225) becomes a Knight Arts of War ability: self; until its next turn no knockback, and Brave +10 to it and adjacent allies (aura)
 (StandFast.cs). The action row copies Shout's self-target shape with Steel's formula 58 (Brave + Y, always lands).
 Sets row 226 in every overrideabilityactiondata.nxd copy and the name, text, icon and JP cost in every ability.en.nxd
 copy. The Arts of War slot (skillset 7, slot 9) and the Exploder's skillset are in JobCommandData.xml /
@@ -10,8 +10,8 @@ TOOL, WORK = sys.argv[1:3]
 MOD = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'FFT.Regabonds.Rebalance')
 ID, JP = 226, 200
 NAME = 'Stand Fast'
-TEXT = ('Plants its feet and steels its resolve, raising its own bravery for the duration of battle. It can\'t be knocked '
-        'back until its next turn.\n<color=151>Grants:</color> Brave +10')
+TEXT = ('Plants its feet and rallies those beside it. Until its next turn it can\'t be knocked back, and it and every '
+        'ally directly next to it fight bravely; an ally that steps away loses the bonus.\n<color=151>Grants:</color> Brave +10 (adjacent, until its next turn)')
 ACTION = dict(Range=0, EffectArea=0, Vertical=0, Flags12='[2,16]', Flags34='[16,0]', Element=0, Formula=0x3A, X=0, Y=10,
               InflictStatus=0, CT=0, MPCost=0)
 def run(*a): subprocess.run([TOOL, *a, '-g', 'fft'], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

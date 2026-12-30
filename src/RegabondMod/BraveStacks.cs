@@ -136,6 +136,21 @@ internal sealed unsafe class BraveStacks
         if (BattleLog.On) BattleLog.Write($"brave: unit {slot} {why}: Brave {old} -> {now}");
     }
 
+    /// <summary>A Brave bonus that comes and goes (Stand Fast's aura): with the stacks test on it moves the drift target
+    /// with the value (as gear does), so drift doesn't eat it; else battle Brave directly (10..100). Returns what to pass
+    /// later to take it back exactly (the shift with the test on, the change actually made without).</summary>
+    public static int Adjust(int slot, int delta, string why)
+    {
+        byte* u = Unit(slot); int old = u[UBrave];
+        if (On && !_off) { Shift(slot, false, delta, why); return delta; }
+        else
+        {
+            int now = Math.Clamp(old + delta, 10, 100);
+            if (now != old) { u[UBrave] = (byte)now; if (BattleLog.On) BattleLog.Write($"brave: unit {slot} {why}: Brave {old} -> {now}"); }
+        }
+        return u[UBrave] - old;
+    }
+
     private static void Move(int slot, bool faith, int delta, string why)
     {
         byte* u = Unit(slot);

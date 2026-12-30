@@ -5,8 +5,17 @@ using IReloadedHooks = Reloaded.Hooks.ReloadedII.Interfaces.IReloadedHooks;
 
 namespace FFT.Regabonds.Rebalance;
 
-/// <summary>2.40.x Stand Fast (Knight, Arts of War; Regabond 2026-12-30 picked "Bomblet only"): the Knight braces, gaining
-/// Brave +10 for the battle, and can't be knocked back until its next turn.
+/// <summary>2.40.x Stand Fast (Knight, Arts of War; Regabond 2026-12-30 picked "Bomblet only"): the Knight braces until its
+/// next turn. While braced it can't be knocked back, and it and every ally directly next to it (1 tile) have Brave +10
+/// (Regabond 2026-12-30: "bonus Brave while directly adjacent to the knight, including for the knight"). An ally that
+/// steps away loses the bonus, one that steps in gains it; all of it ends when the Knight's next turn begins.
+/// <list type="bullet">
+/// <item>The aura is worked out again after the brace, after every move and at every turn start (event driven, no
+/// per-frame work). With the Brave stacks test on it shifts the drift target too (BraveStacks.Adjust), so the stacks'
+/// limits hold and drift doesn't eat it. Each unit's bonus is taken back exactly as given; a record whose unit is no
+/// longer the same (a new battle) is dropped without touching Brave.</item>
+/// <item>The formula 58 result's own Brave + Y is cleared (PrayerHooks), so the Knight's +10 comes only from the aura.</item>
+/// </list>
 /// <list type="bullet">
 /// <item>Id 226 was the Exploder's copy of Bomblet; the Exploder now uses 225 (the Grenade's identical copy, only the
 /// explosion graphic differs), MonsterJobCommandData.xml.</item>
@@ -27,7 +36,11 @@ internal static unsafe class StandFast
     [Function(CallingConventions.Microsoft)] public delegate void VoidFn();
     private static IHook<VoidFn>? _hook; private static VoidFn? _fn;
     private static byte** _target; private static int* _simulating;
+    public const int AuraBrave = 10, AuraRange = 1;
+    private const int UBrave = 0x2B, UStatus = 0x61, UX = 0x4F, UY = 0x50, UTeam = 0x1EE;
     private static readonly bool[] Braced = new bool[21];
+    private static readonly byte[] BracedId = new byte[21], GivenId = new byte[21];
+    private static readonly int[] Given = new int[21];
 
     [DllImport("kernel32.dll")] private static extern bool VirtualProtect(nint a, nint size, uint prot, out uint old);
 
@@ -65,8 +78,9 @@ internal static unsafe class StandFast
         if (ReactionHooks.AutoPtr != null && *ReactionHooks.AutoPtr != 0) return; // not in the AI-practice battle
         int s = Slot(target);
         if (s < 0) return;
-        Braced[s] = true;
-        if (BattleLog.On) BattleLog.Write($"Stand Fast: unit {s} braced (no knockback until its next turn)");
+        Braced[s] = true; BracedId[s] = target[1];
+        if (BattleLog.On) BattleLog.Write($"Stand Fast: unit {s} braced (no knockback, Brave +{AuraBrave} to it and adjacent allies until its next turn)");
+        Refresh();
     }
 
     /// <summary>From a turn-start hook: the brace ends when the unit's next turn begins.</summary>
@@ -74,6 +88,43 @@ internal static unsafe class StandFast
     {
         int s = Slot(unit);
         if (s >= 0 && Braced[s]) { Braced[s] = false; if (BattleLog.On) BattleLog.Write($"Stand Fast: unit {s} brace ends"); }
+        Refresh();
+    }
+
+    public static bool Simulating => _simulating != null && *_simulating != 0;
+    /// <summary>A Knight is braced: every move then runs the after-move step (MoveHooks' stop flag), so the aura follows.</summary>
+    public static bool AnyBraced { get { for (int k = 0; k < 21; k++) if (Braced[k]) return true; return false; } }
+
+    private static byte* Unit(int i) => ReactionHooks.Units + i * 0x200;
+    private static bool Present(byte* u) => u[1] != 0xFF && (u[UStatus] & 0x60) == 0;
+    private static bool Live(int k) { byte* u = Unit(k); return Braced[k] && u[1] == BracedId[k] && Present(u); }
+
+    /// <summary>Gives or takes back the aura's Brave so that exactly the units next to a braced Knight (and the Knight)
+    /// have it. Called after the brace, after every move (MoveHooks) and at every turn start.</summary>
+    public static void Refresh()
+    {
+        if (ReactionHooks.Units == null) return;
+        if (ReactionHooks.AutoPtr != null && *ReactionHooks.AutoPtr != 0) return; // not in the AI-practice battle
+        if (_simulating != null && *_simulating != 0) return;
+        try
+        {
+            for (int k = 0; k < 21; k++)
+            {
+                byte* u = Unit(k);
+                if (Given[k] != 0 && u[1] != GivenId[k]) { Given[k] = 0; continue; } // not the same unit (a new battle)
+                bool want = false;
+                if (Present(u))
+                    for (int b = 0; b < 21 && !want; b++)
+                    {
+                        if (!Live(b)) continue;
+                        byte* kn = Unit(b);
+                        want = (kn[UTeam] & 0x30) == (u[UTeam] & 0x30) && Math.Abs(kn[UX] - u[UX]) + Math.Abs(kn[UY] - u[UY]) <= AuraRange;
+                    }
+                if (want && Given[k] == 0) { Given[k] = BraveStacks.Adjust(k, AuraBrave, "Stand Fast (next to a braced Knight)"); GivenId[k] = u[1]; if (Given[k] == 0) Given[k] = int.MinValue; }
+                else if (!want && Given[k] != 0) { if (Given[k] != int.MinValue) BraveStacks.Adjust(k, -Given[k], "Stand Fast ends (left the Knight's side)"); Given[k] = 0; }
+            }
+        }
+        catch { }
     }
 
     private static void OnKnockback()

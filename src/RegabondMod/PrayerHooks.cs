@@ -55,7 +55,7 @@ internal static unsafe class PrayerHooks
         _hook!.OriginalFunction();
         try
         {
-            if (*_ability == StandFast.Id) { StandFast.Brace(*((byte**)_result - 1)); return; } // the target slot sits just before the result pointer
+            if (*_ability == StandFast.Id) { byte* q = *_result; if (q != null && !StandFast.Simulating) q[0x18] = 0; StandFast.Brace(*((byte**)_result - 1)); return; } // the target slot sits just before the result pointer
             if (*_ability == InnerCalm) { byte* q = *_result; if (q != null) q[0x19] = InnerCalmFaithLoss; return; } // Faith -10 (no raise bit)
             if (*_ability != Prayer) return;
             byte* r = *_result;
