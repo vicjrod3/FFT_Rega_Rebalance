@@ -15,6 +15,9 @@ namespace FFT.Regabonds.Rebalance;
 /// out for everyone. A unit already in job 92 (old saves, story/enemy units) keeps it; 92's data stays the same.</item>
 /// <item>Female-only gear (hair adornments, perfumes, Minerva Bustier): nothing to remove. This version has no sex test
 /// in the equip code, and Regabond confirmed in game (2026-12-28) that men can wear them all.</item>
+/// <item>Warriors' Guild (N4, 2026-12-30): the 15 candidates were capped at 8 of either sex (always 8/7 or 7/8). Both
+/// caps (Guild_MakeCandidates 0x2EFBE0, fft-tic-reference) are turned off, so each candidate is a fair coin flip.
+/// One-time patch, two bytes.</item>
 /// </list>
 /// </summary>
 internal static unsafe class GenderLocks
@@ -33,6 +36,22 @@ internal static unsafe class GenderLocks
         *(byte*)at = 0xEB;
         VirtualProtect(at, 1, old, out _);
         log($"gender locks: Charm-type abilities work on any target (patch at 0x{at - baseAddress:X}).", false);
+        GuildCap(exe, baseAddress, log);
+    }
+
+    // cmp ebp,8 / jne +5 / lea esi,[rbp-7] / jmp / cmp r14d,8 / jne +4 / mov esi,ebx / jmp
+    private const string GuildCapSig = "83 FD 08 75 05 8D 75 F9 EB 3F 41 83 FE 08 75 04 8B F3 EB 35";
+
+    private static void GuildCap(ExeImage exe, nint baseAddress, Action<string, bool> log)
+    {
+        nint site = exe.Find(GuildCapSig);
+        if (site == 0) { log("gender locks: guild candidate cap not found - the list stays 8/7.", true); return; }
+        nint a = site + 3, b = site + 14;
+        if (*(byte*)a != 0x75 || *(byte*)b != 0x75) { log("gender locks: unexpected bytes at the guild cap - left alone.", true); return; }
+        if (!VirtualProtect(site, 20, 0x40, out uint old)) { log("gender locks: memory is protected - guild cap unchanged.", true); return; }
+        *(byte*)a = 0xEB; *(byte*)b = 0xEB; // always skip the "8 made already" branches
+        VirtualProtect(site, 20, old, out _);
+        log($"gender locks: guild candidates are each a random sex, no 8/7 cap (patch at 0x{site - baseAddress:X}).", false);
     }
 
     private static readonly (string what, string sig, int off, byte[] was, byte[] now)[] PerformerPatches =

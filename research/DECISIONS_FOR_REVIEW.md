@@ -461,3 +461,10 @@ Regabond picked "D1 + E2", "A2", "Q5a or none". What I built and the calls I mad
   - Untested. Undo: ChargePercentPerPoint = 0 is not enough; remove the ChargeAsPercent() call and restore the gun line.
 - **Throw unchanged:** a shuriken or bomb = one dual-wield Ninja attack (5.4 hits).
 - **Open:** AT1 (bow attack about 8 hits) and AT2 (Charge CT).
+
+## 2026-12-30: N4 gender locks (research/gender_locks.md)
+- **Removed the Warriors' Guild 8/7 cap:** each recruit candidate is now a random sex. Untested.
+- Everything else was already free:
+  - gear is unisex in this version;
+  - Charm-type abilities have hit any sex since 2.21.0, and their text never mentioned sex;
+  - the Performer is one job.

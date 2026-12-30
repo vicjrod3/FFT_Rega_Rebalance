@@ -64,3 +64,16 @@ Steps 1-2 are small byte patches but change the job list for every save, so not 
 
 ## Resolved (2026-12-28)
 Regabond checked in game: every former women-only item (hair adornments, perfumes, Minerva Bustier) is already wearable by men and women in this version. The equip code has no sex test (research/community_findings.md). Nothing to remove. The only remaining restriction is Bags, which comes from job data (Bard/Dancer), not a gender rule.
+
+## N4 final pass (2026-12-30)
+- **Gear:** nothing to remove. Already unisex (see above). The Bags restriction is job data (the Performer's kit),
+  not a gender rule.
+- **Charm-type abilities** (Steal Heart 109, Charm 201, Snort 311, Plunder Heart 360): built in 2.21.0 and still on.
+  None of their four descriptions mentions sex, so the text needs no change.
+- **Bard/Dancer:** one Performer job (2.39.0). Recruit_GenerateUnit's Bard skip is already patched ("recruit Bard JP"
+  and "recruit Bard level").
+- **Guild cap: removed** (GenderLocks.GuildCap).
+  - Guild_MakeCandidates capped the 15 candidates at 8 of either sex, so every list was 8/7.
+  - Both `jne` become `jmp`, and each candidate is a fair coin flip. Two bytes, written once at start.
+  - Harmless: the counters only fed those two tests.
+- No other sex tests are left in the gameplay code I know of. The sprite and portrait per sex stays, as it should.
