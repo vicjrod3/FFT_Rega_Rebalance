@@ -45,7 +45,7 @@ internal sealed unsafe class MoveHooks
     private uint OnStopFlags(byte* u)
     {
         uint f = _stop!.OriginalFunction(u);
-        try { if (u != null && *(ushort*)(u + 0x18) is PerformerHooks.EncoreStep or DreadMarch.Id) f |= 2; } catch { } // 2.40.x: + Dread March
+        try { if (u != null && (*(ushort*)(u + 0x18) == PerformerHooks.EncoreStep || DreadMarch.Count(u) > 0)) f |= 2; } catch { } // 2.40.x: + Dread March
         return f;
     }
 

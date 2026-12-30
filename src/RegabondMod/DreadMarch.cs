@@ -12,15 +12,19 @@ namespace FFT.Regabonds.Rebalance;
 /// 486..511 (0x1FF, - 0x19). AbilityData.xml sets AbilityType Movement, and Install also sets the type nibble (9, as
 /// 486..509 have) if it is still 0.</item>
 /// <item>MoveHooks makes the after-move step run for it (stop-tile flag 2, as Encore Step) and calls AfterMove.</item>
+/// <item>Innate (Regabond 2026-12-30): every Dark Knight (job 160, both sexes) has it; one that also equips it as its
+/// movement ability stacks it (foes lose 6). The innate is given here by the job, not by the job table's innate list:
+/// the game keeps movement abilities as bits for 486..509 only, so 511 there would spill into the next byte.</item>
 /// <item>A Dark Knight unit that had learned the old slot (Swift Feet) now has Dread March learned: learned abilities
 /// are kept per skillset slot.</item>
 /// </list></summary>
 internal static unsafe class DreadMarch
 {
     public const ushort Id = 511, SwiftFeet = 488;
+    public const byte DarkKnightJob = 160;
     public const int Range = 2, BraveLoss = 3;
     private const int SpecialSkillsetRva = 0x67F340, AuxRva = 0x787F80, SlotFirst = 16, SlotCount = 6;
-    private const int UBrave = 0x2B, UStatus = 0x61, UX = 0x4F, UY = 0x50, UTeam = 0x1EE, UMoveAbility = 0x18;
+    private const int UJob = 3, UBrave = 0x2B, UStatus = 0x61, UX = 0x4F, UY = 0x50, UTeam = 0x1EE, UMoveAbility = 0x18;
 
     [DllImport("kernel32.dll")] private static extern bool VirtualProtect(nint a, nint size, uint prot, out uint old);
 
@@ -69,18 +73,22 @@ internal static unsafe class DreadMarch
     private static bool Foes(byte* a, byte* b) => (a[UTeam] & 0x30) != (b[UTeam] & 0x30);
     private static int Dist(byte* a, byte* b) => Math.Abs(a[UX] - b[UX]) + Math.Abs(a[UY] - b[UY]);
 
+    /// <summary>How many times Dread March works for this unit: 1 innate for a Dark Knight, 1 more when equipped.</summary>
+    public static int Count(byte* u) => u == null ? 0 : (u[UJob] == DarkKnightJob ? 1 : 0) + (*(ushort*)(u + UMoveAbility) == Id ? 1 : 0);
+
     /// <summary>From the after-move step (MoveHooks), once per move.</summary>
     public static void AfterMove(byte* u)
     {
         if (u == null || ReactionHooks.Units == null || ReactionHooks.AutoPtr == null || *ReactionHooks.AutoPtr != 0) return;
-        if (*(ushort*)(u + UMoveAbility) != Id) return;
+        int n = Count(u);
+        if (n == 0) return;
         try
         {
             for (int k = 0; k < 21; k++)
             {
                 byte* o = Unit(k);
                 if (o == u || !Present(o) || !Foes(o, u) || Dist(o, u) > Range) continue;
-                BraveStacks.Event(k, -BraveLoss, "Dread March (Shaken)");
+                BraveStacks.Event(k, -BraveLoss * n, n > 1 ? "Dread March x2 (Shaken)" : "Dread March (Shaken)");
             }
         }
         catch { }
