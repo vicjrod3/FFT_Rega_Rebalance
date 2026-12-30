@@ -66,6 +66,18 @@ internal sealed unsafe class DamageCore
     private int _inDrain, _inReaction;
     private bool _skipOnce; private byte _skipFormula; private int _skipSum;
 
+    /// <summary>2.40.x (Regabond 2026-12-30): Dark Knight abilities hit harder against low Brave. HP and MP damage
+    /// x clamp(1 + (70 - target's battle Brave) / 100, 0.8, 1.4): Brave 70 = x1.0, 50 = x1.2, 30 or less = x1.4,
+    /// 90 or more = x0.8 (research/dark_knight_brave.md). Applied in the same finish step as the core, before the game's
+    /// 999 clamp; the forecast runs it too, so the preview shows the scaled number. Drain results (Sanguine Sword) are
+    /// scaled once, in the drain's own finish, so the caster gets what the target lost.</summary>
+    public const int DkPivotBrave = 70, DkMinPercent = 80, DkMaxPercent = 140;
+    private static readonly HashSet<ushort> DarkKnightAbilities = new() { 45, 184, 219, 220, 357 }; // Sanguine Sword, Infernal Strike, Crushing Blow, Abyssal Blade, Unholy Sacrifice
+    private ushort* _ability;    // the ability the formula runs for (0x7B0778)
+    private byte** _target;      // the target unit (0x186AF68, the slot before the result block pointer)
+    private bool _dkSkip; private int _dkSum;
+    public static int DarkKnightPercent(int brave) => Math.Clamp(100 + DkPivotBrave - brave, DkMinPercent, DkMaxPercent);
+
     public static void Install(ExeImage exe, IReloadedHooks hooks, nint baseAddress, Action<string, bool> log, List<object> keep)
     {
         if (!On) { log("damage core OFF (Tests\\oldcore.txt): the old formulas apply.", true); return; }
@@ -81,7 +93,9 @@ internal sealed unsafe class DamageCore
             _block = (short**)(f + 0x12E + exe.Int32At(f + 0x12A)),
             _formula = (byte*)(f + 0x18A + exe.Int32At(f + 0x186)),
             _simulating = (int*)(r + 7 + exe.Int32At(r + 2)),
+            _ability = (ushort*)(baseAddress + 0x7B0778),
         };
+        c._target = (byte**)c._block - 1;
         c._rand = hooks.CreateWrapper<RandFn>((long)r, out _);
         c._finish = hooks.CreateHook<FinishFn>(c._finishFn = c.OnFinish, (long)f).Activate();
         c._drain = hooks.CreateHook<VoidFn>(c._drainFn = c.OnDrain, (long)d).Activate();
@@ -115,6 +129,7 @@ internal sealed unsafe class DamageCore
     {
         byte f = *_formula;
         short* blk = *_block;
+        if (blk != null && DarkKnight(blk)) return;
         if (blk == null || !Scaled[f]) { _skipOnce = false; return; }
         int dmg = blk[3], heal = blk[4];
         if (_skipOnce && _inDrain == 0)
@@ -146,5 +161,22 @@ internal sealed unsafe class DamageCore
         if (BattleLog.On && *_simulating == 0)
             BattleLog.Write($"core: formula {f}{(wide ? " (wide spread)" : "")}{(cantrip ? $" (rod {weapon} cantrip, power {CantripY})" : "")}: {(dmg > 0 ? $"damage {dmg} -> {nd}" : "")}" +
                             $"{(heal > 0 ? $" healing {heal} -> {nh}" : "")} (x0.{ScalePercent} x {(lo * 32768L + (hi - lo) * (long)roll) / 32768.0:0.#}%)");
+    }
+
+    private bool DarkKnight(short* blk)
+    {
+        if (!DarkKnightAbilities.Contains(*_ability) || ReactionHooks.AutoPtr == null || *ReactionHooks.AutoPtr != 0) return false; // not in the AI-practice battle
+        int dmg = blk[3], mp = blk[5];
+        if (_dkSkip && _inDrain == 0) { _dkSkip = false; if (dmg + mp == _dkSum) return true; }
+        if (dmg <= 0 && mp <= 0) return true;
+        byte* t = *_target;
+        if (t == null) return true;
+        int brave = t[0x2B], pct = DarkKnightPercent(brave);
+        int nd = dmg > 0 ? Math.Max(1, (dmg * pct + 50) / 100) : dmg, nm = mp > 0 ? Math.Max(1, (mp * pct + 50) / 100) : mp;
+        blk[3] = (short)nd; blk[5] = (short)nm;
+        if (_inDrain > 0) { _dkSkip = true; _dkSum = nd + nm; }
+        if (BattleLog.On && *_simulating == 0)
+            BattleLog.Write($"dark knight: ability {*_ability} vs Brave {brave} x{pct}%: {(dmg > 0 ? $"HP {dmg} -> {nd} " : "")}{(mp > 0 ? $"MP {mp} -> {nm}" : "")}");
+        return true;
     }
 }
