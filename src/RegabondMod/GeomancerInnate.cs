@@ -30,6 +30,8 @@ internal static unsafe class GeomancerInnate
     private const string TurnStartSig = "48 89 5C 24 08 57 48 83 EC 20 48 8D 9A BE 01 00 00 48 8B FA 48 8B CB E8";
     public const int GeomancerJob = 86, NatureWrath = 0x1B5, Queued = 0x1CE, Action = 0x1A0;
     public static bool On;
+    /// <summary>True while the on-hit cast runs (GeomancyCore halves it).</summary>
+    public static bool Proc;
 
     [Function(CallingConventions.Microsoft)] public delegate void VoidFn();
     [Function(CallingConventions.Microsoft)] public delegate int RunnerFn(nint outId);
@@ -293,9 +295,11 @@ internal static unsafe class GeomancerInnate
         catch (Exception e) { Off(e); return _runner!.OriginalFunction(outId); }
         int save = *_target, r;
         *_target = _victim;
+        Proc = true;
         try { r = _runner!.OriginalFunction(outId); }
         finally
         {
+            Proc = false;
             *_target = save;
             for (int i = _attacker + 1; i < 21; i++) if (held[i] != 0) *(ushort*)(Unit(i) + Queued) = held[i];
         }

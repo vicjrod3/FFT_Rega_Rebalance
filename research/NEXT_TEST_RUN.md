@@ -147,3 +147,7 @@ Repair test rows are off; restore by moving Tests/_off-20261227/repairtest.txt b
 - Rush (audit item 7): "rush: knockback 80% rolled/missed" after each hit; about 4 in 5 hits push. A braced Knight
   (Stand Fast) is still not moved. Throw Stone keeps the game's Brave rule.
 - Sanguine Sword: the exe row says formula 60 (Chant's), but the text says PA x WP drain. Note which happens.
+- Draw Out (audit item 1): now in the core, no Faith. Powers Kotetsu 5, Ame-no-Murakumo 4, Muramasa 6, Kiku-ichimonji 8,
+  Chirijiraden 10. Expect a Lv30 Samurai (MA about 9) to do about 29 / 23 / 35 / 47 / 59 a target.
+- Geomancy (G1): "geomancy: ... -> XA" lines; XA = (PA + MA) x 13 / 8, half on the innate's on-hit cast. Expect a Lv30
+  Geomancer about 36 direct, about 18 on the on-hit cast.
