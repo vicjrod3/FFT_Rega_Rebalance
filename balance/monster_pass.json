@@ -167,7 +167,7 @@
     "element": 0,
     "formula": 76,
     "x": 0,
-    "y": 3,
+    "y": 6,
     "inflict": 0,
     "ct": 0,
     "mp": 0
@@ -601,7 +601,7 @@
     "element": 0,
     "formula": 76,
     "x": 0,
-    "y": 3,
+    "y": 6,
     "inflict": 0,
     "ct": 0,
     "mp": 0
@@ -6320,7 +6320,7 @@
     "element": 0,
     "formula": 76,
     "x": 0,
-    "y": 2,
+    "y": 6,
     "inflict": 0,
     "ct": 0,
     "mp": 0
@@ -9458,9 +9458,9 @@
      },
      {
       "name": "Dark Whisper",
-      "dmg": null,
-      "ratio": null,
-      "hits": null,
+      "dmg": 42.9,
+      "ratio": 1.83,
+      "hits": 1.56,
       "note": ""
      }
     ]
@@ -9497,9 +9497,9 @@
      },
      {
       "name": "Dark Whisper",
-      "dmg": null,
-      "ratio": null,
-      "hits": null,
+      "dmg": 64.4,
+      "ratio": 1.77,
+      "hits": 1.67,
       "note": ""
      }
     ]
@@ -9536,9 +9536,9 @@
      },
      {
       "name": "Dark Whisper",
-      "dmg": null,
-      "ratio": null,
-      "hits": null,
+      "dmg": 85.8,
+      "ratio": 1.83,
+      "hits": 1.73,
       "note": ""
      }
     ]
@@ -9594,9 +9594,9 @@
     "area": 1,
     "vert": 0,
     "element": 1,
-    "formula": 94,
+    "formula": 78,
     "x": 5,
-    "y": 1,
+    "y": 8,
     "inflict": 113,
     "ct": 0,
     "mp": 0

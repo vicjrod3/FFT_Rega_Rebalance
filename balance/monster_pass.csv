@@ -554,12 +554,12 @@ job,monster,level,hp,pa,ma,speed,attack,attacks_to_ko_squire,player_hits_to_kill
 141,Tiamat,10,225,7,8,7,23.4,7.1,8.2,Tri-Breath,,,% of HP
 141,Tiamat,10,225,7,8,7,23.4,7.1,8.2,Tri-Thunder,42.9,1.83,
 141,Tiamat,10,225,7,8,7,23.4,7.1,8.2,Tri-Flame,42.9,1.83,
-141,Tiamat,10,225,7,8,7,23.4,7.1,8.2,Dark Whisper,,,
+141,Tiamat,10,225,7,8,7,23.4,7.1,8.2,Dark Whisper,42.9,1.83,
 141,Tiamat,30,330,11,12,9,36.4,6.3,8.6,Tri-Breath,,,% of HP
 141,Tiamat,30,330,11,12,9,36.4,6.3,8.6,Tri-Thunder,64.4,1.77,
 141,Tiamat,30,330,11,12,9,36.4,6.3,8.6,Tri-Flame,64.4,1.77,
-141,Tiamat,30,330,11,12,9,36.4,6.3,8.6,Dark Whisper,,,
+141,Tiamat,30,330,11,12,9,36.4,6.3,8.6,Dark Whisper,64.4,1.77,
 141,Tiamat,50,436,14,16,10,46.8,6.4,8.8,Tri-Breath,,,% of HP
 141,Tiamat,50,436,14,16,10,46.8,6.4,8.8,Tri-Thunder,85.8,1.83,
 141,Tiamat,50,436,14,16,10,46.8,6.4,8.8,Tri-Flame,85.8,1.83,
-141,Tiamat,50,436,14,16,10,46.8,6.4,8.8,Dark Whisper,,,
+141,Tiamat,50,436,14,16,10,46.8,6.4,8.8,Dark Whisper,85.8,1.83,

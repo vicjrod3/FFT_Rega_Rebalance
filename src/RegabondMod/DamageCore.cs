@@ -125,6 +125,7 @@ internal sealed unsafe class DamageCore
     private int OnFinish(byte runHook, nint a2, nint a3, nint a4)
     {
         try { if (_inReaction == 0) Scale(); } catch { }
+        try { if (_inReaction == 0 && *_formula is 76 or 84) MonsterHeal(); } catch { }
         try { Defend(); } catch { }
         return _finish!.OriginalFunction(runHook, a2, a3, a4);
     }
@@ -187,6 +188,26 @@ internal sealed unsafe class DamageCore
         int nd = (int)Math.Max(1, ((long)dmg * WeaponHooks.MonsterFistPower10 * pct + 500L * y) / (1000L * y));
         if (BattleLog.On && *_simulating == 0) BattleLog.Write($"monster skill {id}: MA x {y} -> MA x {WeaponHooks.MonsterFistPower10 * pct / 1000.0:0.##}: {dmg} -> {nd} (before the core)");
         return nd;
+    }
+
+    /// <summary>N3 (Regabond 2026-12-30): monster heals use the natural power too. Choco Cure and Life Nymph (formula 76, HP)
+    /// and Magick Nymph (formula 84, MP) are rescaled from MA x Y to MA x 5.5 x their percent (MonkArts.MonsterMagicPercent).
+    /// Not in the core (no x0.65, no spread), like the game's own heals of these formulas.</summary>
+    private void MonsterHeal()
+    {
+        short* blk = *_block;
+        if (blk == null) return;
+        ushort id = *_ability;
+        int pct = MonkArts.MonsterMagicPercent(id);
+        byte* a = MonkArts.Attacker;
+        int y = _y != null ? *_y : 0;
+        if (pct == 0 || a == null || (a[6] & 0x20) == 0 || y <= 0) return;
+        int field = *_formula == 84 ? 6 : 4; // +0xC MP healing, +8 HP healing
+        int old = blk[field];
+        if (old <= 0) return;
+        int nv = (int)Math.Max(1, ((long)old * WeaponHooks.MonsterFistPower10 * pct + 500L * y) / (1000L * y));
+        blk[field] = (short)Math.Min(nv, short.MaxValue);
+        if (BattleLog.On && *_simulating == 0) BattleLog.Write($"monster heal {id}: MA x {y} -> MA x {WeaponHooks.MonsterFistPower10 * pct / 1000.0:0.##}: {old} -> {nv}{(field == 6 ? " MP" : " HP")}");
     }
 
     /// <summary>2.41.x E2 (Regabond 2026-12-30): a target in Evasive Stance (Evading, +0x61 0x02) takes 25% less HP damage,

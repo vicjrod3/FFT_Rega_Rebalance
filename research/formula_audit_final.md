@@ -10,9 +10,9 @@ Regabond asked: every formula id, still used or not, by whom (after our tables, 
 
 ## Count
 - **107 formula ids** (0..106).
-- **93 in use**, 14 unused or empty (ids with no formula, or no user left).
-- **By status:** core (our 0.65 core) 23, hooked (our code changes it) 13, data only (Y / rows) 2,
-  vanilla (in use, unchanged) 55, unused 14.
+- **92 in use**, 15 unused or empty (ids with no formula, or no user left).
+- **By status:** core (our 0.65 core) 23, hooked (our code changes it) 15, data only (Y / rows) 2,
+  vanilla (in use, unchanged) 52, unused 15.
 - Every hooked or data formula is in use. "Unused" includes ids 0, 17, 19, 24, 25 and 70, which have no formula.
 
 ## In use, unchanged, and dealing damage or healing
@@ -34,21 +34,20 @@ These are the ones to check against the plan.
 | 69 | MissingHPAlt | Ascension | fits: by HP lost |
 | 71 | HPDrain | Blood Drain, Blood Drain (monster) | fits: % drain |
 | 75 | ItemRevive | Phoenix Down [item] | fits: Phoenix Down |
-| 76 | MagicHealSimplified | Choco Cure (monster), Life Nymph (monster) | **look at:** monster heals MA x 1-3 are tiny next to the new monster MA; could use MA x 5.5 like the other monster skills |
 | 77 | PhysicalHPDrain | Bloodfeast (monster), Drain Touch (monster) | fits: % drain |
 | 79 | PhysicalMissingHP | Goblin Punch (monster) | fits: Goblin Punch by HP lost |
 | 82 | SelfDestructHPBasedDamage | Self-Destruct (monster) | fits: Self-Destruct by HP |
 | 83 | MonsterHPDamageMagicChain | Twister, Tri-Breath (monster) | fits: % of HP (Twister, Tri-Breath) |
-| 84 | MPRestorationMagicBased | Magick Nymph (monster) | **look at:** Magick Nymph MP restore MA x 1, tiny |
 | 91 | DragonSGiftSpeciesGatedHPMPGift | Dragon's Gift | fits: Dragon's Gift |
-| 94 | TriElementReDispatchesToF30 | Dark Whisper (monster) | **look at:** Tiamat's Dark Whisper runs formula 30, MA x (MA + Y) / 2, outside the core: it grows with MA squared and skipped N3. Candidate: formula 78 + the monster rule (1.5) |
 | 106 | ReDispatchChainFormula | Barrage | fits: Barrage runs the weapon's formula, which is in the core |
 
-**Three to look at** (the rest fit the plan: percentages, by-HP-lost, revives):
-- **94, Dark Whisper (Tiamat).** It grows with MA squared and sits outside the core, so the monster pass missed it.
-  The fix would be formula 78 with the monster rule, 1.5 hits.
-- **76 / 84, monster heals and MP restore** (Choco Cure, Life Nymph, Magick Nymph). They stay at MA x 1-3, which is very
-  low now. They could use MA x 5.5 like the other monster skills.
+**All 20 fit the plan:** percentages, damage by HP lost, revives.
+
+**Fixed after the first audit** (Regabond, 2026-12-30):
+- **Dark Whisper (Tiamat)** moved from formula 94 to 78 under the monster rule: MA x 5.5 x 1.5, about 1.67 hits at Lv30.
+- **Choco Cure and Life Nymph** (formula 76) now heal MA x 5.5 x 1.05, about 1.5-1.9 hits at Lv10-50.
+- **Magick Nymph** (formula 84) now restores a quarter of that as MP, like Chakra's MP.
+- All three are rescaled in DamageCore.MonsterHeal / MonsterSkill, for monster casters only.
 
 ## All formulas
 
@@ -130,15 +129,15 @@ These are the ones to check against the plan.
 | 73 | ItemRestoreMP | heal | hooked | Ether [item], High Ether [item] | Ether / Hi-Ether (PotionHooks) |
 | 74 | ItemRestoreAll | heal | unused | - | Elixir slot is now the Saint's Candle (N1) |
 | 75 | ItemRevive | heal | vanilla | Phoenix Down [item] | Phoenix Down |
-| 76 | MagicHealSimplified | heal | vanilla | Choco Cure (monster), Life Nymph (monster) | monster heals MA x 1-3 |
+| 76 | MagicHealSimplified | heal | hooked | Choco Cure (monster), Life Nymph (monster) | Choco Cure, Life Nymph: MA x 5.5 x 1.05 (DamageCore.MonsterHeal, N3) |
 | 77 | PhysicalHPDrain | drain | vanilla | Bloodfeast (monster), Drain Touch (monster) | % drain |
-| 78 | MAYPhysicalFullChain | damage | core | Heaven's Wrath, Ashura, Adamantine Blade, Maelstrom, Celestial Void, Divinity (+29 more) | MA x Y in the core: Cloud, Reis, Heaven line, breaths; monster MA skills MA x 5.5 x 1.0/1.5 (N3) |
+| 78 | MAYPhysicalFullChain | damage | core | Heaven's Wrath, Ashura, Adamantine Blade, Maelstrom, Celestial Void, Divinity (+30 more) | MA x Y in the core: Cloud, Reis, Heaven line, breaths; monster MA skills and Dark Whisper MA x 5.5 x 1.0/1.5 (N3) |
 | 79 | PhysicalMissingHP | damage | vanilla | Goblin Punch (monster) | by HP lost |
 | 80 | PhysicalStatus | status | vanilla | Bewitching Gaze (monster) | physical status |
 | 81 | MonsterBuffHealMagicHitStatus | status | vanilla | Choco Esuna (monster), Guardian Nymph (monster), Shell Nymph (monster) | monster status by MA |
 | 82 | SelfDestructHPBasedDamage | damage | vanilla | Self-Destruct (monster) | self-destruct by HP |
 | 83 | MonsterHPDamageMagicChain | damage | vanilla | Twister, Tri-Breath (monster) | % of HP |
-| 84 | MPRestorationMagicBased | heal | vanilla | Magick Nymph (monster) | MP restore MA x Y |
+| 84 | MPRestorationMagicBased | heal | hooked | Magick Nymph (monster) | Magick Nymph MP: a quarter of the monster heal (DamageCore.MonsterHeal, N3) |
 | 85 | PeckPhysicalHitPADrain | status | vanilla | Peck (monster) | PA down |
 | 86 | BeamPhysicalHitMADrain | status | vanilla | Beam (monster) | MA down |
 | 87 | BequeathBaconSelfSacrifice | utility | vanilla | Bequeath Bacon (monster) | Bequeath Bacon |
@@ -148,7 +147,7 @@ These are the ones to check against the plan.
 | 91 | DragonSGiftSpeciesGatedHPMPGift | heal | vanilla | Dragon's Gift | Dragon's Gift |
 | 92 | DragonSMightSpeciesGatedAllStatBoost | buff | vanilla | Dragon's Might | Dragon's Might |
 | 93 | DragonSSpeedSpeciesGatedAllBuff | buff | vanilla | Dragon's Speed | Dragon's Speed |
-| 94 | TriElementReDispatchesToF30 | damage | vanilla | Dark Whisper (monster) | Dark Whisper: runs formula 30 (MA x (MA + Y) / 2, not in the core) |
+| 94 | TriElementReDispatchesToF30 | damage | unused | - | Dark Whisper moved to formula 78 and the monster rule (N3) |
 | 95 | NanoflareReDispatchesToF30 | damage | unused | - | Nanoflare moved to formula 78 |
 | 96 | MagicAveraged | damage | unused | - | no user |
 | 97 | MagicBasedBraveModify | status | vanilla | Trepidation, Chicken | Brave change by MA |

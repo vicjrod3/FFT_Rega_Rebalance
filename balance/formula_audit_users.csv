@@ -475,6 +475,7 @@ formula,name,kind,id,user,side
 78,MAYPhysicalFullChain,ability,339,Thunder Breath,job
 78,MAYPhysicalFullChain,ability,342,Tri-Thunder,monster
 78,MAYPhysicalFullChain,ability,343,Tri-Flame,monster
+78,MAYPhysicalFullChain,ability,344,Dark Whisper,monster
 78,MAYPhysicalFullChain,ability,347,Midgardsormr,job
 78,MAYPhysicalFullChain,ability,349,Nanoflare,job
 79,PhysicalMissingHP,ability,271,Goblin Punch,monster
@@ -495,7 +496,6 @@ formula,name,kind,id,user,side
 91,DragonSGiftSpeciesGatedHPMPGift,ability,252,Dragon's Gift,job
 92,DragonSMightSpeciesGatedAllStatBoost,ability,253,Dragon's Might,job
 93,DragonSSpeedSpeciesGatedAllBuff,ability,254,Dragon's Speed,job
-94,TriElementReDispatchesToF30,ability,344,Dark Whisper,monster
 97,MagicBasedBraveModify,ability,54,Trepidation,job
 97,MagicBasedBraveModify,ability,242,Chicken,job
 98,PhysicalBasedBraveModify,ability,302,Dread Gaze,monster

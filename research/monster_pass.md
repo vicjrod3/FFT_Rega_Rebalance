@@ -25,6 +25,12 @@
   - The basic formula-1 skills (Choco Beak, Tackle, Claw, Tentacles, Chop, Talon Dive, Charge ...) are the monster's
     attack, so they follow M1 by themselves.
   - Percentage, fixed, drain, status and self-KO skills, elements, statuses, Speed and Move.
+- **After the formula audit** (Regabond, 2026-12-30):
+  - Tiamat's Dark Whisper moved from formula 94 (MA x (MA + Y) / 2, outside the core) to formula 78 under the
+    monster rule, at 1.5.
+  - Choco Cure and Life Nymph heal MA x 5.5 x 1.05, about 1.5-1.9 hits.
+  - Magick Nymph restores a quarter of that as MP.
+  - The rescale is DamageCore.MonsterHeal; these heals are not in the core, so there is no x0.65.
 - **Tools:** tools/monster_n3.py (stats and skill data), tools/monster_n3_text.py (descriptions), tools/monster_pass.py
   (the model below).
 

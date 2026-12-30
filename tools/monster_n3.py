@@ -25,8 +25,10 @@ BIG = set(range(124, 142))  # Dryad .. Tiamat
 HIT_SMALL, HIT_BIG = 6.0, 8.5
 LO, HI = 1.05, 1.20  # PA / MA band vs a human (raw 6, C 40, M 100)
 MA78 = {267: 1.5, 276: 1.0, 278: 1.0, 279: 1.0, 291: 1.0, 292: 1.0, 293: 1.0, 294: 1.0, 308: 1.0, 315: 1.0, 322: 1.0,
-        324: 1.5, 334: 1.5, 337: 1.5, 338: 1.5, 339: 1.5, 342: 1.5, 343: 1.5}
+        324: 1.5, 334: 1.5, 337: 1.5, 338: 1.5, 339: 1.5, 342: 1.5, 343: 1.5, 344: 1.5}
 TO49 = (281, 336)
+TO78 = (344,)  # Dark Whisper: formula 94 (runs 30, MA x (MA + Y) / 2, outside the core) -> 78 and the monster rule
+HEALY = {269: 6, 318: 6, 319: 1}  # Choco Cure, Life Nymph, Magick Nymph: Y ~ 5.5 x percent (DamageCore.MonsterHeal rescales)
 RAW_HP, RAW = 121.5, 5.5
 
 
@@ -80,9 +82,9 @@ for p in sorted(glob.glob(os.path.join(MOD, '**', 'overrideabilityactiondata.nxd
     if os.path.exists(db): os.remove(db)
     run('nxd-to-sqlite', '-i', d, '-o', db)
     c = sqlite3.connect(db); n = 0; t = 'OverrideAbilityActionData'
-    want = {a: ('Y', y) for a, y in ys.items()}
-    want.update({a: ('Formula', 49) for a in TO49})
-    for k, (col, v) in want.items():
+    want = [(a, 'Y', y) for a, y in ys.items()] + [(a, 'Formula', 49) for a in TO49] + [(a, 'Formula', 78) for a in TO78] + \
+           [(a, 'Y', y) for a, y in HEALY.items()]
+    for k, col, v in want:
         row = c.execute(f'select {col} from {t} where Key=?', (k,)).fetchone()
         if row is None:
             c.execute(f'insert into {t} (Key, unused, Flags12, Flags34, Range, EffectArea, Vertical, Element, Formula, X, Y, '

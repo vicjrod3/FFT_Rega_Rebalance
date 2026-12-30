@@ -554,3 +554,14 @@ My calls inside it:
   - Monster MA-based status chances rise slightly for the low-MA families.
 - **Bahamut on the Greater Hydra stays about 2 hits.** Its MA is in the band; that's the summon's own power, the same for
   a human with that MA. If Regabond wants 1.5, Bahamut's Y is the lever (it affects players too).
+
+## 2026-12-30: audit follow-up (Regabond: fix both)
+- **Dark Whisper (Tiamat, 344):** formula 94 -> 78, Y 8, rescaled to MA x 5.5 x 1.5 (about 1.67 hits at Lv30).
+  - It keeps its inflict row (instant KO / Sleep chance), since formula 78 applies statuses.
+  - **Untested:** whether its random strikes in the area stay the same under formula 78. Tri-Flame does the same
+    thing on formula 78, so they should.
+- **Choco Cure (269), Life Nymph (318):** MA x 5.5 x 1.05, not in the core (no x0.65). About 1.47 / 1.75 / 1.86 hits
+  at Lv10 / 30 / 50.
+- **Magick Nymph (319):** MP = MA x 5.5 x 0.26, a quarter of the heal, like Chakra.
+- Y is set to 6 / 6 / 1 in the data. DamageCore.MonsterHeal rescales the result for monster casters only. The log
+  line "monster heal <id>: ..." will confirm it in the next test.

@@ -79,7 +79,7 @@ def action(a):
 POWER10 = 55  # WeaponHooks.MonsterFistPower10
 PHYS = {266: 130, 272: 130, 225: 130, 321: 130, 331: 130, 281: 130, 336: 150}                   # MonkArts.Percent49
 MAGIC = {a: 100 for a in (276, 278, 279, 291, 292, 293, 294, 308, 315, 322)}                     # MonkArts.MonsterMagicPercent
-MAGIC.update({a: 150 for a in (267, 324, 334, 337, 338, 339, 342, 343)})
+MAGIC.update({a: 150 for a in (267, 324, 334, 337, 338, 339, 342, 343, 344)})
 def xa(pa): return max(1, int(pa * (M_BRAVE + 130) * POWER10 / 4000))
 def attack(pa): return xa(pa) * 2 * CORE
 
