@@ -432,3 +432,9 @@ These are my calls, made under Regabond's "best call on ambiguous ones":
   The area ones are set at or near Agrias's own attack:
   - Judgment Blade 0, which is 1.0×;
   - Hallowed Bolt and Divine Ruination 1, which is 1.125×.
+- **Knight swords WP 8 -> 7 and spells S2 (Regabond 2026-12-30, "I agree to your proposed sword and spell changes"):**
+  - Knight swords: about 4.5 hits to KO a same-level Squire (was about 4.0), just under the Dual Wield / Doublehand
+    builds that spend a support slot. Holy Sword scales with WP, so its skills drop by the same 1/8.
+  - Spells: tiers 1-4 power 12 / 17 / 20 / 25 (was 9 / 14 / 18 / 24). I picked S2 over S1 because Regabond asked for more
+    on the lower tiers; S1 would raise tiers 1 and 2 only. The x1.0 spell option keeps its 1/1.3 meaning (9 / 13 / 15 / 19).
+    MP costs unchanged.

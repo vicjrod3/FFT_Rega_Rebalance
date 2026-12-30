@@ -181,3 +181,16 @@ Repair test rows are off; restore by moving Tests/_off-20261227/repairtest.txt b
 - F1-F3 / Holy Sword areas: Unholy Sacrifice about half of before (log "core:" then the halved number); Crushing Blow
   power 2, Abyssal Blade 1; Judgment Blade about Agrias's normal attack per target, Hallowed Bolt / Divine Ruination
   about 1.1x, Cleansing Strike about 1.4x, Northswain's about 1.25x.
+
+## 2026-12-30 run 4 (build ffb1510, unattended, resumed the suspended Lenalian Plateau battle on Auto-battle)
+- Pass: every hook installs (Limit any blade, traps 100%, Heaven/Nether, Dread March, core, guns, Cyclone/Pummel, Geomancy).
+- Pass: core lines for formulas 1, 49, 55 and 99 (monster skills in the core), Rush "knockback 80% rolled".
+- Pass: Throw uses PA; Dual Wield x0.8; fallen gear went back to the inventory when Zell fell.
+- Known: Encore Step heals by the fallback (no green number).
+- Odd, probably vanilla: a dragon's attack logged "boost: XA 13 -> 1" (it had status icons up; the game's own step).
+- Not covered (no such unit in the party): Monk arts, Holy/Dark Sword, Heaven/Nether, Cloud's Limit, traps, Draw Out,
+  heals. The battle menu offered only Units while on Auto-battle, so I closed my own game process; nothing saved.
+
+## Test 2 (knight swords WP 7, spells S2)
+- Ramza (Knight) attacks: forecast and "core: formula 1" about 7/8 of before for the same target.
+- Any tier-1 to tier-4 black magic: "core: formula 8" lines; tier 1 about 1/3 more than before.

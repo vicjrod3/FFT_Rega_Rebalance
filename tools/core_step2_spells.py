@@ -20,7 +20,8 @@ MOD = os.path.join(ROOT, 'FFT.Regabonds.Rebalance')
 NXD = os.path.join('FFTIVC', 'data', 'enhanced', 'nxd', 'overrideabilityactiondata.nxd')
 TABLE = 'OverrideAbilityActionData'
 
-TIER = {16: 9, 20: 9, 24: 9, 17: 14, 21: 14, 25: 14, 18: 18, 22: 18, 26: 18, 19: 24, 23: 24, 27: 24}
+# S2 (Regabond 2026-12-30, "spells may need a bit more damage, particularly the lower tier ones"): 12 / 17 / 20 / 25
+TIER = {16: 12, 20: 12, 24: 12, 17: 17, 21: 17, 25: 17, 18: 20, 22: 20, 26: 20, 19: 25, 23: 25, 27: 25}
 HEAL = {1: 11, 2: 17, 3: 22, 4: 29}          # Cure, Cura, Curaga, Curaja: 1.2 x the damage tier
 HEAL_FACTOR = 11 / 14                         # other formula-12 heals (Moogle, Faerie): Cure's vanilla 14 -> 11
 SCALE = 0.65                                  # other formula-8 spells: vanilla x 0.65

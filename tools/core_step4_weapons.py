@@ -8,7 +8,7 @@ import csv, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MOD = os.path.join(ROOT, 'FFT.Regabonds.Rebalance')
-WP = {'Knife': 4, 'NinjaBlade': 3, 'Sword': 5, 'KnightSword': 8, 'Katana': 4, 'Axe': 7, 'Rod': 2, 'Staff': 3, 'Flail': 7,
+WP = {'Knife': 4, 'NinjaBlade': 3, 'Sword': 5, 'KnightSword': 7, 'Katana': 4, 'Axe': 7, 'Rod': 2, 'Staff': 3, 'Flail': 7,
       'Gun': 5, 'Crossbow': 6, 'Bow': 4, 'Instrument': 4, 'Book': 4, 'Polearm': 5, 'Pole': 4, 'Bag': 4, 'Cloth': 4, 'FellSword': 5}
 RANGE = {'Crossbow': 3, 'Gun': 7}
 rows = list(csv.DictReader(open(os.path.join(ROOT, 'balance', 'equipment_audit.csv'), encoding='utf-8-sig')))

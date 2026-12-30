@@ -47,17 +47,19 @@ Regabond asked: check every damage formula in use, who uses it, and fit it to th
 
 The model was corrected on 2026-12-30: the game's growth rule, flat weapon power and flat armour. See
 balance/formula_curves_assumptions.md.
+Knight swords WP 7 and spell tiers 12 / 17 / 20 / 25 (S2) since the evening of 2026-12-30 (Regabond).
+
 
 | Ability | User | Old -> new | Lv30 old / new | Lv50 old / new |
 |---|---|---|---|---|
 | Attack (sword) | Squire | PA x 5 x 0.65 -> same | 29 / 29 | 36 / 36 |
-| Attack (knight sword) | Knight | PA x 8 x 0.65 -> same | 57 / 57 | 78 / 78 |
-| Attack (knight sword) | Agrias | PA x 8 x 0.65 -> same | 62 / 62 | 78 / 78 |
+| Attack (knight sword) | Knight | PA x 7 x 0.65 -> same | 50 / 50 | 68 / 68 |
+| Attack (knight sword) | Agrias | PA x 7 x 0.65 -> same | 55 / 55 | 68 / 68 |
 | Attack (fists) | Monk | punch (PA, Brave, Brawler) x 0.65 -> same | 38 / 38 | 50 / 50 |
-| Fire | Black Mage | MA x 9 x Faith x 0.65 -> same | 30 / 30 | 40 / 40 |
-| Fira | Black Mage | MA x 14 x Faith x 0.65 -> same | 46 / 46 | 62 / 62 |
-| Firaga | Black Mage | MA x 18 x Faith x 0.65 -> same | 59 / 59 | 79 / 79 |
-| Firaja | Black Mage | MA x 24 x Faith x 0.65 -> same | 79 / 79 | 105 / 105 |
+| Fire | Black Mage | MA x 12 x Faith x 0.65 -> same | 40 / 40 | 53 / 53 |
+| Fira | Black Mage | MA x 17 x Faith x 0.65 -> same | 56 / 56 | 75 / 75 |
+| Firaga | Black Mage | MA x 20 x Faith x 0.65 -> same | 66 / 66 | 88 / 88 |
+| Firaja | Black Mage | MA x 25 x Faith x 0.65 -> same | 82 / 82 | 110 / 110 |
 | Cyclone | Monk | 1.5PA x (PA + 0) / 2 -> 0.8 punch | 127 / 30 | 217 / 40 |
 | Aurablast | Monk | 1.5PA x (PA + 2) / 2 -> 0.9 punch | 146 / 34 | 242 / 45 |
 | Shockwave | Monk | 1.5PA x (PA + 0) / 2 -> 0.8 punch | 127 / 30 | 217 / 40 |
@@ -85,15 +87,16 @@ balance/formula_curves_assumptions.md.
 | Hi-Potion | item | 40 + 20% max HP -> 30 + 18% max HP | 86 / 72 | 100 / 84 |
 | X-Potion | item | 80 + 30% max HP -> 40 + 22% max HP | 149 / 91 | 169 / 106 |
 | Seraph Song (HP) | Bard | MA + 20 -> MA x 6 | 29 / 54 | 32 / 72 |
-| Judgment Blade | Agrias | PA x (WP + 2) -> PA x (WP + 3) x 0.65 | 120 / 86 | 150 / 107 |
-| Cleansing Strike | Agrias | PA x (WP + 3) -> PA x (WP + 4) x 0.65 | 132 / 94 | 165 / 117 |
-| Hallowed Bolt | Agrias | PA x (WP + 4) -> PA x (WP + 5) x 0.65 | 144 / 101 | 180 / 127 |
-| Divine Ruination | Agrias | PA x (WP + 5) -> PA x (WP + 6) x 0.65 | 156 / 109 | 195 / 136 |
-| Crush / Duskblade / Shadowblade | Meliadoul | PA x WP -> PA x WP x 0.65 | 104 / 68 | 136 / 88 |
+| Judgment Blade (area) | Agrias | PA x (WP + 3) -> PA x (WP + 0) x 0.65 | 120 / 55 | 150 / 68 |
+| Cleansing Strike | Agrias | PA x (WP + 4) -> PA x (WP + 3) x 0.65 | 132 / 78 | 165 / 98 |
+| Northswain's Strike | Agrias | PA x (WP + 3) -> PA x (WP + 2) x 0.65 | 120 / 70 | 150 / 88 |
+| Hallowed Bolt (area) | Agrias | PA x (WP + 5) -> PA x (WP + 1) x 0.65 | 144 / 62 | 180 / 78 |
+| Divine Ruination (area) | Agrias | PA x (WP + 6) -> PA x (WP + 1) x 0.65 | 156 / 62 | 195 / 78 |
+| Crush / Duskblade / Shadowblade | Meliadoul | PA x WP -> PA x WP x 0.65 | 91 / 59 | 119 / 77 |
 | Infernal Strike | Dark Knight | PA x WP x 0.8 -> PA x WP x 0.65 (formula 47) | 48 / 39 | 60 / 49 |
-| Crushing Blow | Dark Knight | PA x (WP + 2) -> PA x (WP + 3) x 0.65 | 84 / 62 | 105 / 78 |
-| Abyssal Blade (adjacent) | Dark Knight | PA x (WP + 3) -> PA x (WP + 3) x 0.65 | 96 / 62 | 120 / 78 |
-| Unholy Sacrifice | Dark Knight | MA x (PA + 0.3 max HP / MA) -> same x 0.65 | 190 / 123 | 288 / 187 |
+| Crushing Blow | Dark Knight | PA x (WP + 3) x 0.65 -> PA x (WP + 2) x 0.65 | 62 / 55 | 78 / 68 |
+| Abyssal Blade (adjacent) | Dark Knight | PA x (WP + 2) x 0.65 -> PA x (WP + 1) x 0.65 | 55 / 47 | 68 / 58 |
+| Unholy Sacrifice | Dark Knight | MA x (PA + 0.3 max HP / MA) x 0.65 -> same x 0.65 x 0.5 | 123 / 62 | 187 / 94 |
 | Braver | Cloud | MA x 8 -> MA x 4 x 0.65 | 88 / 29 | 120 / 39 |
 | Cross Slash | Cloud | MA x 12 -> MA x 6 x 0.65 | 132 / 43 | 180 / 58 |
 | Meteorain | Cloud | MA x 20 -> MA x 8 x 0.65 | 220 / 57 | 300 / 78 |

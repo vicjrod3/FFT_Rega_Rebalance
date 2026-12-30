@@ -197,25 +197,25 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>33</Id> <!-- Defender -->
-      <Power>8</Power>
+      <Power>7</Power>
       <Evasion>45</Evasion>
     </ItemWeapon>
     <ItemWeapon>
       <Id>34</Id> <!-- Save the Queen -->
-      <Power>8</Power>
+      <Power>7</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>35</Id> <!-- Excalibur -->
-      <Power>8</Power>
+      <Power>7</Power>
       <Elements>Holy</Elements>
     </ItemWeapon>
     <ItemWeapon>
       <Id>36</Id> <!-- Ragnarok -->
-      <Power>8</Power>
+      <Power>7</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>37</Id> <!-- Chaos Blade -->
-      <Power>8</Power>
+      <Power>7</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>38</Id> <!-- Ashura -->

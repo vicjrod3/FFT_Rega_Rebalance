@@ -42,7 +42,7 @@ doesn't: hits to KO stay flat from Lv1 to Lv99.
 | The Hydra line (estimate) | 100 | 130 |
 
 - **Weapons, flat by family as in our tables:**
-  - sword 5, knight sword 8, spear 5, fell sword 5;
+  - sword 5, knight sword 7 (8 until 2026-12-30), spear 5, fell sword 5;
   - the Squire holds a sword;
   - the Knight, Agrias and Meliadoul hold knight swords;
   - the Dark Knight holds a fell sword;

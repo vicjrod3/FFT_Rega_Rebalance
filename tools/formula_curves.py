@@ -32,8 +32,8 @@ U = {
     'Agrias': (120, 110), 'Meliadoul': (130, 100), 'Dark Knight': (120, 100), 'Cloud': (115, 115), 'Reis': (140, 140),
     'Heaven/Nether user': (110, 110), 'Construct': (130, 80), 'Monster': (100, 100), 'Hydra line': (100, 130),
 }
-# flat weapon power by family (the mod's tables): sword 5, knight sword 8, spear 5, fell sword 5
-WPU = {'Squire': 5, 'Knight': 8, 'Agrias': 8, 'Meliadoul': 8, 'Dark Knight': 5, 'Dragoon': 5}
+# flat weapon power by family (the mod's tables): sword 5, knight sword 7 (Regabond 2026-12-30), spear 5, fell sword 5
+WPU = {'Squire': 5, 'Knight': 7, 'Agrias': 7, 'Meliadoul': 7, 'Dark Knight': 5, 'Dragoon': 5}
 
 
 def pa(u, l): return stat(6, 40, U[u][0], l)
@@ -54,7 +54,7 @@ def add(name, user, cat, fo, fn, old, new, kind='damage'):
 for u in ('Squire', 'Knight', 'Agrias'):
     add('Attack (sword)' if u == 'Squire' else 'Attack (knight sword)', u, 'physical', f'PA x {WPU[u]} x 0.65', 'same', lambda l, u=u: attack(u, l), lambda l, u=u: attack(u, l))
 add('Attack (fists)', 'Monk', 'physical', 'punch (PA, Brave, Brawler) x 0.65', 'same', lambda l: punch(pa('Monk', l)), lambda l: punch(pa('Monk', l)))
-for nm, y in (('Fire', 9), ('Fira', 14), ('Firaga', 18), ('Firaja', 24)):
+for nm, y in (('Fire', 12), ('Fira', 17), ('Firaga', 20), ('Firaja', 25)):
     add(nm, 'Black Mage', 'magic', f'MA x {y} x Faith x 0.65', 'same', lambda l, y=y: ma('Black Mage', l) * y * FAITH_F * CORE,
         lambda l, y=y: ma('Black Mage', l) * y * FAITH_F * CORE)
 
