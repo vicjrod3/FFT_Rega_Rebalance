@@ -1,4 +1,33 @@
 # Results of the 2.31.0 run (2026-12-28, played by Claude; two random battles at Lenalian Plateau, nothing saved)
+
+## NEXT: short manual run for Regabond (written 2026-12-30; reaches what runs 1-3 couldn't)
+Setup before the game starts (all removable):
+1. Make `Logs\enable.txt` exist (battle log) and add `Tests\encoreapply.txt` (Encore Step number). Keep `Tests\hurtallies.txt` (allies start hurt, so heals show).
+2. Formation (normal play):
+   - Ramza: Knight. Check that Arts of War lists **Stand Fast**; if not, learn it (cheap). Equip a **knight sword** if any Outfitter sells one (Defender / Save the Queen class). If none is sold, tell me and I'll add a removable `Tests\teststock.txt` that stocks one at the Outfitter.
+   - Agrias: Holy Knight (already set) with her Diamond Sword.
+   - Zell: Monk (already set). Learn **Inner Calm** once he has the JP.
+   - Swift: Black Mage with White Magicks as her secondary (already set).
+   - Someone with Samurai JP (Agrias has Samurai Lv3, 417 JP): learn **Kotetsu** (and Murasame if affordable) and set Iaido as the secondary. Draw Out needs a katana in the inventory.
+   - Jeanne: Performer with Encore Step as her movement ability.
+3. Battle: any random battle (Lenalian Plateau works). Play by hand.
+
+In battle, once each (wait for each to resolve):
+- **Agrias:** walk next to an enemy, then Holy Sword > Judgment Blade on it (range 1 here: aim at an adjacent enemy). Then one area skill (Hallowed Bolt or Divine Ruination).
+- **Ramza:** Attack with the knight sword. Then Arts of War > Stand Fast with an ally next to him; screenshot the Brave numbers.
+- **Zell:** Pummel or Cyclone on an adjacent enemy (not diagonal), Chakra, then Inner Calm.
+- **Samurai:** Draw Out > Kotetsu on an enemy, then Murasame on a hurt ally.
+- **Jeanne:** move next to a hurt ally; screenshot right after the move (is there a green number on the ally?).
+- **Swift:** Cure on a hurt ally.
+- Then leave through Tab > System Menu > Return to World Map. No saving needed.
+
+Afterward, send me the battle log (Mods\FFT.Regabonds.Rebalance\Logs\battle-*.txt, the newest) plus the screenshots. I'll check for:
+- core lines for the Holy Sword skills, the knight sword (WP 7), Draw Out and Inner Calm
+- Stand Fast's "brace" and aura lines
+- "Encore Step: unit N record applied by the game's routine"
+- no "cast a spell (Devotion)" when a Monk or a Knight acts
+- Not reachable yet: **Dark Knight** and **Cloud** aren't in the roster. Possible next step: let `Tests\testbattle.txt` add an enemy Dark Knight, so its skills show in the log. Cloud stays untestable until he joins.
+
 - Pass: knife +1 Speed (Madison, Thief 9 -> 10), flail -1 Speed (Agrias 7 -> 6), Platinum Armor -1 Move (Ramza 5 -> 4); shown on the equip preview and status.
 - Pass: flail knockback rolls at 40% and Rush no longer casts (one roll, missed).
 - Pass: Dual Wield x0.8 (Zell, 13 strikes: XA 11 -> 9 before Attack Boost).
