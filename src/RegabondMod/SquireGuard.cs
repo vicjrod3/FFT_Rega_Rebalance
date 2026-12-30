@@ -27,7 +27,12 @@ internal static unsafe class SquireGuard
     private const int UStatus = 0x61, UX = 0x4F, UY = 0x50, UTeam = 0x1EE;
 
     [Function(CallingConventions.Microsoft)] public delegate long ListFn(uint slot, nint output);
-    [Function(CallingConventions.Microsoft)] public delegate void VoidFn();
+    /// <summary>The Safeguard test is a leaf: one caller (0x307F8D) keeps r10 across the call, so the hook saves r10 and r11
+    /// too (Microsoft convention would leave them to be clobbered - that crashed the first test).</summary>
+    [Function(new FunctionAttribute.Register[0], FunctionAttribute.Register.rax, true, new[] { FunctionAttribute.Register.rbx,
+        FunctionAttribute.Register.rsi, FunctionAttribute.Register.rdi, FunctionAttribute.Register.rbp, FunctionAttribute.Register.r12,
+        FunctionAttribute.Register.r13, FunctionAttribute.Register.r14, FunctionAttribute.Register.r15, FunctionAttribute.Register.r10,
+        FunctionAttribute.Register.r11 })] public delegate void VoidFn();
     private static IHook<ListFn>? _list; private static ListFn? _listFn;
     private static IHook<VoidFn>? _safe; private static VoidFn? _safeFn;
     private static byte** _target; private static int* _simulating;
