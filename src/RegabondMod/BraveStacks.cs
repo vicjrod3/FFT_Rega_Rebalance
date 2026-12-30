@@ -230,6 +230,11 @@ internal sealed unsafe class BraveStacks
                 int dmg = *(short*)(r + 6), heal = *(short*)(r + 8);
                 hpBefore = *(ushort*)(u + UHp);
                 ushort flags = *(ushort*)(r + 0x12);
+                // 2.39.x (test 3): every action ends with an empty apply on the actor (hit 0, no damage, no heal, kind 0). When the
+                // action itself touched no one (a Cyclone with no one adjacent), the formula block still holds the last worked-out
+                // ability - there it was another unit's charging Cure - so that empty apply read as "cast a spell". Martial Arts
+                // themselves carry no Silence bit (rec5 0x00). Spell checks skip the empty self-apply.
+                if (self && !hit && dmg == 0 && heal == 0 && r[39] == 0) spell = false;
                 if (_diag < 60) { _diag++; BattleLog.Write($"brave stacks diag: apply on unit {slot} by unit {actor} (turn {*_turnSlot}) ability {ab} (word {*_actionWord}) rec5 0x{(rec != null ? rec[5] : 0):X2} rec3 0x{(rec != null ? rec[3] : 0):X2} hit {r[0]} why {r[2]} dmg {dmg} heal {heal} kind 0x{r[39]:X2}"); }
 
                 if (spell && First(actor, OCast)) Move(actor, true, Step, "cast a spell (Devotion)");

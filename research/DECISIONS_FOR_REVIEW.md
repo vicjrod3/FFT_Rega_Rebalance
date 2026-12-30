@@ -438,3 +438,9 @@ These are my calls, made under Regabond's "best call on ambiguous ones":
   - Spells: tiers 1-4 power 12 / 17 / 20 / 25 (was 9 / 14 / 18 / 24). I picked S2 over S1 because Regabond asked for more
     on the lower tiers; S1 would raise tiers 1 and 2 only. The x1.0 spell option keeps its 1/1.3 meaning (9 / 13 / 15 / 19).
     MP costs unchanged.
+
+## 2026-12-30: Devotion "cast a spell" false trigger (test 3)
+- Seen: Zell's Cyclone (Monk) gave "cast a spell (Devotion): Faith 9 -> 12".
+- Cause: not Martial Arts. Their ability rows have no Silence bit (rec5 0x00 in the diag lines). Every action ends with an empty apply on the actor (no hit, no damage, no heal). Zell's Cyclone touched no one, so the formula block still held the last worked-out ability: Swift's charging Cure (ability 1). That empty apply was read as a cast.
+- Fix (coordinator's call under the overnight rule): the spell checks skip that empty self-apply. Real casts, heals and misses on other units count as before.
+- Not tested in game yet.

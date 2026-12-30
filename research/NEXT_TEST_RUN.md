@@ -220,3 +220,5 @@ Results:
 - Not seen: a Holy Sword hit resolving (the AI chose Northswain's Strike once but no action/core line followed), Stand Fast, Inner Calm, Draw Out (no one has it learned), knight swords (none in the inventory), Dark Knight and Cloud (not in the roster).
 - To check: Zell's Cyclone gave him "cast a spell (Devotion): Faith 9 -> 12". BraveStacks treats any action whose record has the Silence-blocked bit (rec[5] & 0x20) as a spell; Martial Arts may carry that bit in this version. Needs a look before changing.
 - To check: Pummel 102 and Cure 126-148 are big next to ~400 HP targets; compare with the 1.5-2 hit healing target and the curves.
+- Follow-up: the Devotion false trigger was a stale ability in an empty self-apply, not Martial Arts; fixed (see DECISIONS_FOR_REVIEW.md), untested.
+- Follow-up: Pummel ~102 and Cure 126-148 on ~400 HP targets are about 4 hits to KO and about 2 hits undone, in line with the targets (Pummel ~1.5 punches, heals 1.5-2 hits). No change.
