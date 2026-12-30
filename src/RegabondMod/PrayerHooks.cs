@@ -1,0 +1,51 @@
+using System.Runtime.InteropServices;
+using Reloaded.Hooks.Definitions;
+using Reloaded.Hooks.Definitions.X64;
+using IReloadedHooks = Reloaded.Hooks.ReloadedII.Interfaces.IReloadedHooks;
+
+namespace FFT.Regabonds.Rebalance;
+
+/// <summary>2.40.x Prayer (ability 40, White Magicks; Regabond 2026-12-29: yes to Brave/Faith abilities): one ally gains
+/// Faith +10. Its action row copies Steel (formula 58: always lands, writes Brave + Y into the target's result record
+/// +0x18, tools/prayer.py); this hook moves that change to the Faith byte (+0x19) when the formula runs for ability 40,
+/// so the forecast and the result both show Faith. The stock aux record of id 40 is empty, so its AI flags (the u32 at
+/// +4) are copied from Steel's (151) once at load.</summary>
+internal static unsafe class PrayerHooks
+{
+    public const ushort Prayer = 40, Steel = 151;
+    // Formula_58_Steel (0x306044, skeewirt): mov cl,[Y]; mov rax,[result]; or cl,80h; mov [rax+18h],cl; mov byte [rax+27h],1; ret
+    private const string F58Sig = "8A 0D ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 80 C9 80 88 48 18 C6 40 27 01 C3";
+    private const int AuxRva = 0x787F80, FormulaAbilityRva = 0x7B0778;
+
+    [Function(CallingConventions.Microsoft)] public delegate void VoidFn();
+    private static IHook<VoidFn>? _hook; private static VoidFn? _fn;
+    private static byte** _result; private static ushort* _ability;
+
+    [DllImport("kernel32.dll")] private static extern bool VirtualProtect(nint a, nint size, uint prot, out uint old);
+
+    public static void Install(ExeImage exe, IReloadedHooks hooks, nint b, Action<string, bool> log, List<object> keep)
+    {
+        nint f = exe.Find(F58Sig);
+        if (f == 0) { log("Prayer: formula 58 not found - Prayer raises Brave instead of Faith.", true); return; }
+        _result = (byte**)(f + 13 + *(int*)(f + 9));
+        _ability = (ushort*)(b + FormulaAbilityRva);
+        _hook = hooks.CreateHook<VoidFn>(_fn = OnSteel, (long)f).Activate(); keep.Add(_hook);
+        uint* aux40 = (uint*)(b + AuxRva + 8 * Prayer + 4), aux151 = (uint*)(b + AuxRva + 8 * Steel + 4);
+        if (*aux40 == 0 && VirtualProtect((nint)aux40, 4, 0x04, out uint old))
+        { *aux40 = *aux151; VirtualProtect((nint)aux40, 4, old, out _); }
+        log($"Prayer: ability 40 gives Faith (formula 58 hook at 0x{f - b:X}; AI flags 0x{*aux40:X8}).", false);
+    }
+
+    private static void OnSteel()
+    {
+        _hook!.OriginalFunction();
+        try
+        {
+            if (*_ability != Prayer) return;
+            byte* r = *_result;
+            if (r == null) return;
+            r[0x19] = r[0x18]; r[0x18] = 0;
+        }
+        catch { }
+    }
+}

@@ -1,0 +1,45 @@
+"""2.40.x Prayer (Regabond 2026-12-29: yes to Brave/Faith abilities): ability 40 (empty in the stock game) becomes a White
+Magicks spell: one ally within 4 tiles gains Faith +10 for the battle. The action row copies Steel (formula 58, always
+lands, Brave + Y); PrayerHooks moves the Brave change to Faith for ability 40. Sets row 40 in every
+overrideabilityactiondata.nxd copy and the name, text, icon, voices and JP cost in every ability.en.nxd copy. The White
+Magicks slot (skillset 10, slot 16) is in JobCommandData.xml and the JP cost / learn chance in AbilityData.xml.
+Idempotent.
+Usage: python -I -X utf8 tools/prayer.py <FF16Tools.CLI.exe> <work dir>"""
+import glob, os, shutil, sqlite3, subprocess, sys
+TOOL, WORK = sys.argv[1:3]
+MOD = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'FFT.Regabonds.Rebalance')
+ID, JP = 40, 150
+NAME = 'Prayer'
+TEXT = ('Prays over an ally within 4 tiles, deepening its faith for the duration of battle.\n'
+        '<color=151>Grants:</color> Faith +10')
+ACTION = dict(Range=4, EffectArea=0, Vertical=0, Flags12='[0,16]', Flags34='[16,0]', Element=0, Formula=0x3A, X=0, Y=10,
+              InflictStatus=0, CT=0, MPCost=6)
+def run(*a): subprocess.run([TOOL, *a, '-g', 'fft'], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+def edit(pattern, fn):
+    for p in sorted(glob.glob(os.path.join(MOD, '**', pattern), recursive=True)):
+        d = os.path.join(WORK, 'in'); shutil.rmtree(d, ignore_errors=True); os.makedirs(d); shutil.copy(p, d)
+        db = os.path.join(WORK, 'db.sqlite')
+        if os.path.exists(db): os.remove(db)
+        run('nxd-to-sqlite', '-i', d, '-o', db)
+        c = sqlite3.connect(db); n = fn(c); c.commit(); c.close()
+        if n:
+            out = os.path.join(WORK, 'out'); shutil.rmtree(out, ignore_errors=True)
+            run('sqlite-to-nxd', '-i', db, '-o', out); shutil.copy(os.path.join(out, os.path.basename(p)), p)
+        print(f'{n} row(s): {os.path.relpath(p, MOD)}')
+def action(c):
+    t = 'OverrideAbilityActionData'
+    row = c.execute(f'select {",".join(ACTION)} from {t} where Key=?', (ID,)).fetchone()
+    if row is None:
+        c.execute(f'insert into {t} (Key, unused, {",".join(ACTION)}) values (?, 0, {",".join("?" * len(ACTION))})',
+                  (ID, *ACTION.values())); return 1
+    if list(row) == list(ACTION.values()): return 0
+    c.execute(f'update {t} set {",".join(k + "=?" for k in ACTION)} where Key=?', (*ACTION.values(), ID)); return 1
+def text(c):
+    t = '"Ability-en"'
+    icon, voices = c.execute(f'select IconId, BattleVoiceIds from {t} where Key=1').fetchone()  # Cure's look
+    want = (icon, NAME, TEXT, voices, JP)
+    row = c.execute(f'select IconId, Name, Description, BattleVoiceIds, JpCost1 from {t} where Key=?', (ID,)).fetchone()
+    if row is not None and tuple(row) == want: return 0
+    c.execute(f'update {t} set IconId=?, Name=?, Description=?, BattleVoiceIds=?, JpCost1=? where Key=?', (*want, ID)); return 1
+edit('overrideabilityactiondata.nxd', action)
+edit('ability.en.nxd', text)

@@ -53,6 +53,12 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <AbilityId8>0</AbilityId8>
     </JobCommand>
     <JobCommand>
+      <Id>10</Id> <!-- White Magicks: 2.40.x adds Prayer (40, one ally Faith +10) in the free 16th slot -->
+      <ExtendAbilityIdFlagBits>0</ExtendAbilityIdFlagBits>
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <AbilityId16>40</AbilityId16>
+    </JobCommand>
+    <JobCommand>
       <Id>14</Id> <!-- Steal -->
       <ExtendAbilityIdFlagBits>ExtendedAbility9</ExtendAbilityIdFlagBits>
       <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>

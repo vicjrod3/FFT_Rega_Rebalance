@@ -186,6 +186,11 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <JPCost>120</JPCost>
     </Ability>
     <Ability>
+      <Id>40</Id> <!-- 2.40.x Prayer (was empty): White Magicks, one ally Faith +10 -->
+      <JPCost>150</JPCost>
+      <ChanceToLearn>100</ChanceToLearn>
+    </Ability>
+    <Ability>
       <Id>41</Id> <!-- Quick / クイック / Célérité / Beschleunigen -->
       <JPCost>360</JPCost>
       <ChanceToLearn>30</ChanceToLearn>
