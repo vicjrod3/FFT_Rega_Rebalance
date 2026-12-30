@@ -73,3 +73,9 @@ repairtest.txt (2.23.0) - shop Repair rows (TEST), works best with Logs\enable.t
   Open an Outfitter's Buy > weapons tab: both should show as extra rows marked new, the Dagger at 35% of its price
   and the Mythril Knife at its full price. Buy each once: the rows should go away and the log says "repair: bought".
   Delete the file afterwards (and Fallen\repair.txt if anything is left on it).
+
+dialogprobe.txt (2.40.x) - research, needs Logs\enable.txt: logs which battle message routine opens the generic message
+  window ("dialog probe:" lines). Changes nothing.
+
+hurtallies.txt (2.40.x) - test setup: a player unit that starts its turn at full HP drops to 70% (battle only, not saved),
+  so Encore Step and other heals have someone to heal. The log shows "test: unit N HP set to ...". Delete to go back.

@@ -313,6 +313,7 @@ internal sealed unsafe class PerformerHooks
         if (hide) u[0x9C] |= 0x20;
     }
 
+    public static bool HurtAllies; // Tests\hurtallies.txt (2.40.x test setup)
     private static int OnTurnStart(int ct, nint unit)
     {
         int res = _turn!.OriginalFunction(ct, unit);
@@ -328,6 +329,12 @@ internal sealed unsafe class PerformerHooks
             if (_encore.Count > 0) EncoreCheck();
             byte* u = (byte*)unit; int s = Slot(u);
             if (s < 0 || !Present(u)) return res;
+            if (HurtAllies && s >= 16 && s <= 20 && *(ushort*)(u + UHp) == *(ushort*)(u + UMaxHp))
+            {   // Tests\hurtallies.txt: a player unit starting its turn at full HP drops to 70% (battle copy only), so Encore
+                // Step and healing have someone to heal
+                *(ushort*)(u + UHp) = (ushort)Math.Max(1, *(ushort*)(u + UMaxHp) * 7 / 10);
+                Log($"test: unit {s} HP set to {*(ushort*)(u + UHp)} (hurtallies.txt)");
+            }
             for (int k = 0; k < 21; k++) if (PendingDance[k] != 0) RestoreDance(Unit(k), k); // the action is over by now
             { ushort c = *(ushort*)(u + UCharged); if ((u[UStatus] & 0x01) != 0 && c >= 93 && c <= 99) DanceOf[s] = c; } // also after a reload
             for (int k = 0; k < 21; k++)
