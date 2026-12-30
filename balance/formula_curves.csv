@@ -1070,111 +1070,132 @@ Holy Breath,Reis,unique,damage,MA x (MA + 20) / 2,MA x 10 x 0.65,85,566.0,163.1,
 Holy Breath,Reis,unique,damage,MA x (MA + 20) / 2,MA x 10 x 0.65,90,601.4,169.6,492.8,0.82,2.91,266.5,2.26,0.64
 Holy Breath,Reis,unique,damage,MA x (MA + 20) / 2,MA x 10 x 0.65,95,637.7,176.1,514.6,0.81,2.92,289.3,2.2,0.61
 Holy Breath,Reis,unique,damage,MA x (MA + 20) / 2,MA x 10 x 0.65,99,667.5,181.2,532.1,0.8,2.94,308.1,2.17,0.59
-Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 4 x 0.65,1,48.2,17.2,103.8,2.15,6.05,16.4,2.94,1.05
-Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 4 x 0.65,5,55.0,18.8,121.3,2.21,6.46,21.3,2.58,0.88
-Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 4 x 0.65,10,64.1,20.8,143.1,2.23,6.88,28.4,2.26,0.73
-Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 4 x 0.65,15,73.8,22.8,165.0,2.24,7.22,36.3,2.03,0.63
-Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 4 x 0.65,20,84.0,24.9,186.8,2.22,7.51,45.2,1.86,0.55
-Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 4 x 0.65,25,94.9,26.9,208.7,2.2,7.76,55.0,1.73,0.49
-Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 4 x 0.65,30,106.5,28.9,230.5,2.17,7.97,65.8,1.62,0.44
-Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 4 x 0.65,35,118.6,31.0,252.4,2.13,8.15,77.4,1.53,0.4
-Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 4 x 0.65,40,131.3,33.0,274.3,2.09,8.31,90.0,1.46,0.37
-Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 4 x 0.65,45,144.6,35.0,296.1,2.05,8.45,103.5,1.4,0.34
-Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 4 x 0.65,50,158.6,37.1,318.0,2.0,8.58,117.9,1.35,0.31
-Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 4 x 0.65,55,173.2,39.1,339.8,1.96,8.69,133.3,1.3,0.29
-Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 4 x 0.65,60,188.3,41.1,361.7,1.92,8.8,149.5,1.26,0.28
-Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 4 x 0.65,65,204.1,43.2,383.5,1.88,8.89,166.7,1.22,0.26
-Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 4 x 0.65,70,220.5,45.2,405.4,1.84,8.97,184.8,1.19,0.24
-Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 4 x 0.65,75,237.5,47.2,427.2,1.8,9.05,203.9,1.16,0.23
-Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 4 x 0.65,80,255.1,49.2,449.1,1.76,9.12,223.8,1.14,0.22
-Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 4 x 0.65,85,273.3,51.3,470.9,1.72,9.18,244.7,1.12,0.21
-Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 4 x 0.65,90,292.2,53.3,492.8,1.69,9.24,266.5,1.1,0.2
-Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 4 x 0.65,95,311.6,55.3,514.6,1.65,9.3,289.3,1.08,0.19
-Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 4 x 0.65,99,327.6,57.0,532.1,1.62,9.34,308.1,1.06,0.18
-Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 5 x 0.65,1,54.8,21.4,103.8,1.89,4.84,16.4,3.34,1.31
-Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 5 x 0.65,5,62.2,23.5,121.3,1.95,5.17,21.3,2.91,1.1
-Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 5 x 0.65,10,72.1,26.0,143.1,1.99,5.5,28.4,2.54,0.92
-Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 5 x 0.65,15,82.5,28.6,165.0,2.0,5.78,36.3,2.27,0.79
-Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 5 x 0.65,20,93.6,31.1,186.8,2.0,6.01,45.2,2.07,0.69
-Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 5 x 0.65,25,105.3,33.6,208.7,1.98,6.2,55.0,1.91,0.61
-Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 5 x 0.65,30,117.6,36.2,230.5,1.96,6.37,65.8,1.79,0.55
-Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 5 x 0.65,35,130.5,38.7,252.4,1.93,6.52,77.4,1.69,0.5
-Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 5 x 0.65,40,144.0,41.2,274.3,1.9,6.65,90.0,1.6,0.46
-Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 5 x 0.65,45,158.1,43.8,296.1,1.87,6.76,103.5,1.53,0.42
-Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 5 x 0.65,50,172.9,46.3,318.0,1.84,6.86,117.9,1.47,0.39
-Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 5 x 0.65,55,188.2,48.9,339.8,1.81,6.95,133.3,1.41,0.37
-Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 5 x 0.65,60,204.1,51.4,361.7,1.77,7.04,149.5,1.37,0.34
-Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 5 x 0.65,65,220.7,53.9,383.5,1.74,7.11,166.7,1.32,0.32
-Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 5 x 0.65,70,237.9,56.5,405.4,1.7,7.18,184.8,1.29,0.31
-Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 5 x 0.65,75,255.7,59.0,427.2,1.67,7.24,203.9,1.25,0.29
-Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 5 x 0.65,80,274.1,61.6,449.1,1.64,7.3,223.8,1.22,0.28
-Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 5 x 0.65,85,293.1,64.1,470.9,1.61,7.35,244.7,1.2,0.26
-Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 5 x 0.65,90,312.7,66.6,492.8,1.58,7.4,266.5,1.17,0.25
-Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 5 x 0.65,95,332.9,69.2,514.6,1.55,7.44,289.3,1.15,0.24
-Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 5 x 0.65,99,349.5,71.2,532.1,1.52,7.47,308.1,1.13,0.23
-Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 6 x 0.65,1,61.4,25.7,103.8,1.69,4.03,16.4,3.75,1.57
-Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 6 x 0.65,5,69.4,28.2,121.3,1.75,4.3,21.3,3.25,1.32
-Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 6 x 0.65,10,80.1,31.2,143.1,1.79,4.58,28.4,2.82,1.1
-Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 6 x 0.65,15,91.3,34.3,165.0,1.81,4.81,36.3,2.51,0.94
-Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 6 x 0.65,20,103.2,37.3,186.8,1.81,5.01,45.2,2.28,0.83
-Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 6 x 0.65,25,115.6,40.4,208.7,1.8,5.17,55.0,2.1,0.73
-Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 6 x 0.65,30,128.7,43.4,230.5,1.79,5.31,65.8,1.96,0.66
-Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 6 x 0.65,35,142.4,46.5,252.4,1.77,5.43,77.4,1.84,0.6
-Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 6 x 0.65,40,156.7,49.5,274.3,1.75,5.54,90.0,1.74,0.55
-Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 6 x 0.65,45,171.6,52.5,296.1,1.73,5.64,103.5,1.66,0.51
-Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 6 x 0.65,50,187.1,55.6,318.0,1.7,5.72,117.9,1.59,0.47
-Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 6 x 0.65,55,203.2,58.6,339.8,1.67,5.8,133.3,1.53,0.44
-Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 6 x 0.65,60,220.0,61.7,361.7,1.64,5.86,149.5,1.47,0.41
-Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 6 x 0.65,65,237.3,64.7,383.5,1.62,5.93,166.7,1.42,0.39
-Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 6 x 0.65,70,255.3,67.8,405.4,1.59,5.98,184.8,1.38,0.37
-Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 6 x 0.65,75,273.8,70.8,427.2,1.56,6.03,203.9,1.34,0.35
-Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 6 x 0.65,80,293.0,73.9,449.1,1.53,6.08,223.8,1.31,0.33
-Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 6 x 0.65,85,312.8,76.9,470.9,1.51,6.12,244.7,1.28,0.31
-Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 6 x 0.65,90,333.2,80.0,492.8,1.48,6.16,266.5,1.25,0.3
-Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 6 x 0.65,95,354.2,83.0,514.6,1.45,6.2,289.3,1.22,0.29
-Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 6 x 0.65,99,371.4,85.4,532.1,1.43,6.23,308.1,1.21,0.28
-Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 7 x 0.65,1,68.0,30.0,103.8,1.53,3.46,16.4,4.15,1.83
-Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 7 x 0.65,5,76.7,32.9,121.3,1.58,3.69,21.3,3.59,1.54
-Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 7 x 0.65,10,88.1,36.4,143.1,1.62,3.93,28.4,3.1,1.28
-Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 7 x 0.65,15,100.1,40.0,165.0,1.65,4.13,36.3,2.75,1.1
-Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 7 x 0.65,20,112.7,43.5,186.8,1.66,4.29,45.2,2.49,0.96
-Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 7 x 0.65,25,126.0,47.1,208.7,1.66,4.43,55.0,2.29,0.86
-Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 7 x 0.65,30,139.8,50.6,230.5,1.65,4.55,65.8,2.13,0.77
-Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 7 x 0.65,35,154.3,54.2,252.4,1.64,4.66,77.4,1.99,0.7
-Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 7 x 0.65,40,169.4,57.7,274.3,1.62,4.75,90.0,1.88,0.64
-Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 7 x 0.65,45,185.1,61.3,296.1,1.6,4.83,103.5,1.79,0.59
-Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 7 x 0.65,50,201.4,64.9,318.0,1.58,4.9,117.9,1.71,0.55
-Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 7 x 0.65,55,218.3,68.4,339.8,1.56,4.97,133.3,1.64,0.51
-Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 7 x 0.65,60,235.8,72.0,361.7,1.53,5.03,149.5,1.58,0.48
-Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 7 x 0.65,65,253.9,75.5,383.5,1.51,5.08,166.7,1.52,0.45
-Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 7 x 0.65,70,272.6,79.1,405.4,1.49,5.13,184.8,1.48,0.43
-Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 7 x 0.65,75,292.0,82.6,427.2,1.46,5.17,203.9,1.43,0.41
-Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 7 x 0.65,80,311.9,86.2,449.1,1.44,5.21,223.8,1.39,0.39
-Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 7 x 0.65,85,332.5,89.7,470.9,1.42,5.25,244.7,1.36,0.37
-Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 7 x 0.65,90,353.7,93.3,492.8,1.39,5.28,266.5,1.33,0.35
-Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 7 x 0.65,95,375.5,96.8,514.6,1.37,5.31,289.3,1.3,0.33
-Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 7 x 0.65,99,393.3,99.7,532.1,1.35,5.34,308.1,1.28,0.32
-Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 9 x 0.65,1,94.4,38.6,103.8,1.1,2.69,16.4,5.76,2.36
-Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 9 x 0.65,5,105.6,42.3,121.3,1.15,2.87,21.3,4.95,1.98
-Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 9 x 0.65,10,120.1,46.8,143.1,1.19,3.06,28.4,4.23,1.65
-Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 9 x 0.65,15,135.3,51.4,165.0,1.22,3.21,36.3,3.72,1.41
-Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 9 x 0.65,20,151.0,56.0,186.8,1.24,3.34,45.2,3.34,1.24
-Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 9 x 0.65,25,167.4,60.5,208.7,1.25,3.45,55.0,3.04,1.1
-Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 9 x 0.65,30,184.4,65.1,230.5,1.25,3.54,65.8,2.8,0.99
-Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 9 x 0.65,35,202.0,69.7,252.4,1.25,3.62,77.4,2.61,0.9
-Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 9 x 0.65,40,220.2,74.2,274.3,1.25,3.69,90.0,2.45,0.83
-Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 9 x 0.65,45,239.0,78.8,296.1,1.24,3.76,103.5,2.31,0.76
-Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 9 x 0.65,50,258.4,83.4,318.0,1.23,3.81,117.9,2.19,0.71
-Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 9 x 0.65,55,278.4,88.0,339.8,1.22,3.86,133.3,2.09,0.66
-Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 9 x 0.65,60,299.0,92.5,361.7,1.21,3.91,149.5,2.0,0.62
-Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 9 x 0.65,65,320.3,97.1,383.5,1.2,3.95,166.7,1.92,0.58
-Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 9 x 0.65,70,342.1,101.7,405.4,1.18,3.99,184.8,1.85,0.55
-Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 9 x 0.65,75,364.6,106.2,427.2,1.17,4.02,203.9,1.79,0.52
-Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 9 x 0.65,80,387.7,110.8,449.1,1.16,4.05,223.8,1.73,0.5
-Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 9 x 0.65,85,411.4,115.4,470.9,1.14,4.08,244.7,1.68,0.47
-Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 9 x 0.65,90,435.7,119.9,492.8,1.13,4.11,266.5,1.63,0.45
-Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 9 x 0.65,95,460.6,124.5,514.6,1.12,4.13,289.3,1.59,0.43
-Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 9 x 0.65,99,481.0,128.2,532.1,1.11,4.15,308.1,1.56,0.42
+Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 9 x 0.65,1,48.2,38.6,103.8,2.15,2.69,16.4,2.94,2.36
+Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 9 x 0.65,5,55.0,42.3,121.3,2.21,2.87,21.3,2.58,1.98
+Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 9 x 0.65,10,64.1,46.8,143.1,2.23,3.06,28.4,2.26,1.65
+Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 9 x 0.65,15,73.8,51.4,165.0,2.24,3.21,36.3,2.03,1.41
+Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 9 x 0.65,20,84.0,56.0,186.8,2.22,3.34,45.2,1.86,1.24
+Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 9 x 0.65,25,94.9,60.5,208.7,2.2,3.45,55.0,1.73,1.1
+Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 9 x 0.65,30,106.5,65.1,230.5,2.17,3.54,65.8,1.62,0.99
+Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 9 x 0.65,35,118.6,69.7,252.4,2.13,3.62,77.4,1.53,0.9
+Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 9 x 0.65,40,131.3,74.2,274.3,2.09,3.69,90.0,1.46,0.83
+Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 9 x 0.65,45,144.6,78.8,296.1,2.05,3.76,103.5,1.4,0.76
+Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 9 x 0.65,50,158.6,83.4,318.0,2.0,3.81,117.9,1.35,0.71
+Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 9 x 0.65,55,173.2,88.0,339.8,1.96,3.86,133.3,1.3,0.66
+Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 9 x 0.65,60,188.3,92.5,361.7,1.92,3.91,149.5,1.26,0.62
+Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 9 x 0.65,65,204.1,97.1,383.5,1.88,3.95,166.7,1.22,0.58
+Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 9 x 0.65,70,220.5,101.7,405.4,1.84,3.99,184.8,1.19,0.55
+Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 9 x 0.65,75,237.5,106.2,427.2,1.8,4.02,203.9,1.16,0.52
+Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 9 x 0.65,80,255.1,110.8,449.1,1.76,4.05,223.8,1.14,0.5
+Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 9 x 0.65,85,273.3,115.4,470.9,1.72,4.08,244.7,1.12,0.47
+Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 9 x 0.65,90,292.2,119.9,492.8,1.69,4.11,266.5,1.1,0.45
+Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 9 x 0.65,95,311.6,124.5,514.6,1.65,4.13,289.3,1.08,0.43
+Celestial Void,Heaven/Nether user,unique,damage,MA x (MA + 8) / 2,MA x 9 x 0.65,99,327.6,128.2,532.1,1.62,4.15,308.1,1.06,0.42
+Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 10 x 0.65,1,54.8,42.9,103.8,1.89,2.42,16.4,3.34,2.62
+Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 10 x 0.65,5,62.2,47.0,121.3,1.95,2.58,21.3,2.91,2.2
+Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 10 x 0.65,10,72.1,52.0,143.1,1.99,2.75,28.4,2.54,1.83
+Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 10 x 0.65,15,82.5,57.1,165.0,2.0,2.89,36.3,2.27,1.57
+Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 10 x 0.65,20,93.6,62.2,186.8,2.0,3.0,45.2,2.07,1.38
+Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 10 x 0.65,25,105.3,67.3,208.7,1.98,3.1,55.0,1.91,1.22
+Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 10 x 0.65,30,117.6,72.3,230.5,1.96,3.19,65.8,1.79,1.1
+Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 10 x 0.65,35,130.5,77.4,252.4,1.93,3.26,77.4,1.69,1.0
+Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 10 x 0.65,40,144.0,82.5,274.3,1.9,3.32,90.0,1.6,0.92
+Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 10 x 0.65,45,158.1,87.6,296.1,1.87,3.38,103.5,1.53,0.85
+Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 10 x 0.65,50,172.9,92.6,318.0,1.84,3.43,117.9,1.47,0.79
+Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 10 x 0.65,55,188.2,97.7,339.8,1.81,3.48,133.3,1.41,0.73
+Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 10 x 0.65,60,204.1,102.8,361.7,1.77,3.52,149.5,1.37,0.69
+Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 10 x 0.65,65,220.7,107.9,383.5,1.74,3.56,166.7,1.32,0.65
+Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 10 x 0.65,70,237.9,113.0,405.4,1.7,3.59,184.8,1.29,0.61
+Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 10 x 0.65,75,255.7,118.0,427.2,1.67,3.62,203.9,1.25,0.58
+Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 10 x 0.65,80,274.1,123.1,449.1,1.64,3.65,223.8,1.22,0.55
+Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 10 x 0.65,85,293.1,128.2,470.9,1.61,3.67,244.7,1.2,0.52
+Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 10 x 0.65,90,312.7,133.3,492.8,1.58,3.7,266.5,1.17,0.5
+Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 10 x 0.65,95,332.9,138.3,514.6,1.55,3.72,289.3,1.15,0.48
+Heaven's Wrath,Heaven/Nether user,unique,damage,MA x (MA + 10) / 2,MA x 10 x 0.65,99,349.5,142.4,532.1,1.52,3.74,308.1,1.13,0.46
+Ashura (Heaven),Heaven/Nether user,unique,damage,MA x (MA + 11) / 2,MA x 11 x 0.65,1,58.1,47.2,103.8,1.79,2.2,16.4,3.55,2.88
+Ashura (Heaven),Heaven/Nether user,unique,damage,MA x (MA + 11) / 2,MA x 11 x 0.65,5,65.8,51.7,121.3,1.84,2.35,21.3,3.08,2.42
+Ashura (Heaven),Heaven/Nether user,unique,damage,MA x (MA + 11) / 2,MA x 11 x 0.65,10,76.1,57.2,143.1,1.88,2.5,28.4,2.68,2.02
+Ashura (Heaven),Heaven/Nether user,unique,damage,MA x (MA + 11) / 2,MA x 11 x 0.65,15,86.9,62.8,165.0,1.9,2.63,36.3,2.39,1.73
+Ashura (Heaven),Heaven/Nether user,unique,damage,MA x (MA + 11) / 2,MA x 11 x 0.65,20,98.4,68.4,186.8,1.9,2.73,45.2,2.18,1.51
+Ashura (Heaven),Heaven/Nether user,unique,damage,MA x (MA + 11) / 2,MA x 11 x 0.65,25,110.5,74.0,208.7,1.89,2.82,55.0,2.01,1.34
+Ashura (Heaven),Heaven/Nether user,unique,damage,MA x (MA + 11) / 2,MA x 11 x 0.65,30,123.2,79.6,230.5,1.87,2.9,65.8,1.87,1.21
+Ashura (Heaven),Heaven/Nether user,unique,damage,MA x (MA + 11) / 2,MA x 11 x 0.65,35,136.4,85.2,252.4,1.85,2.96,77.4,1.76,1.1
+Ashura (Heaven),Heaven/Nether user,unique,damage,MA x (MA + 11) / 2,MA x 11 x 0.65,40,150.3,90.7,274.3,1.82,3.02,90.0,1.67,1.01
+Ashura (Heaven),Heaven/Nether user,unique,damage,MA x (MA + 11) / 2,MA x 11 x 0.65,45,164.9,96.3,296.1,1.8,3.07,103.5,1.59,0.93
+Ashura (Heaven),Heaven/Nether user,unique,damage,MA x (MA + 11) / 2,MA x 11 x 0.65,50,180.0,101.9,318.0,1.77,3.12,117.9,1.53,0.86
+Ashura (Heaven),Heaven/Nether user,unique,damage,MA x (MA + 11) / 2,MA x 11 x 0.65,55,195.7,107.5,339.8,1.74,3.16,133.3,1.47,0.81
+Ashura (Heaven),Heaven/Nether user,unique,damage,MA x (MA + 11) / 2,MA x 11 x 0.65,60,212.1,113.1,361.7,1.71,3.2,149.5,1.42,0.76
+Ashura (Heaven),Heaven/Nether user,unique,damage,MA x (MA + 11) / 2,MA x 11 x 0.65,65,229.0,118.7,383.5,1.67,3.23,166.7,1.37,0.71
+Ashura (Heaven),Heaven/Nether user,unique,damage,MA x (MA + 11) / 2,MA x 11 x 0.65,70,246.6,124.3,405.4,1.64,3.26,184.8,1.33,0.67
+Ashura (Heaven),Heaven/Nether user,unique,damage,MA x (MA + 11) / 2,MA x 11 x 0.65,75,264.7,129.8,427.2,1.61,3.29,203.9,1.3,0.64
+Ashura (Heaven),Heaven/Nether user,unique,damage,MA x (MA + 11) / 2,MA x 11 x 0.65,80,283.5,135.4,449.1,1.58,3.32,223.8,1.27,0.61
+Ashura (Heaven),Heaven/Nether user,unique,damage,MA x (MA + 11) / 2,MA x 11 x 0.65,85,302.9,141.0,470.9,1.55,3.34,244.7,1.24,0.58
+Ashura (Heaven),Heaven/Nether user,unique,damage,MA x (MA + 11) / 2,MA x 11 x 0.65,90,322.9,146.6,492.8,1.53,3.36,266.5,1.21,0.55
+Ashura (Heaven),Heaven/Nether user,unique,damage,MA x (MA + 11) / 2,MA x 11 x 0.65,95,343.5,152.2,514.6,1.5,3.38,289.3,1.19,0.53
+Ashura (Heaven),Heaven/Nether user,unique,damage,MA x (MA + 11) / 2,MA x 11 x 0.65,99,360.5,156.6,532.1,1.48,3.4,308.1,1.17,0.51
+Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 11 x 0.65,1,61.4,47.2,103.8,1.69,2.2,16.4,3.75,2.88
+Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 11 x 0.65,5,69.4,51.7,121.3,1.75,2.35,21.3,3.25,2.42
+Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 11 x 0.65,10,80.1,57.2,143.1,1.79,2.5,28.4,2.82,2.02
+Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 11 x 0.65,15,91.3,62.8,165.0,1.81,2.63,36.3,2.51,1.73
+Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 11 x 0.65,20,103.2,68.4,186.8,1.81,2.73,45.2,2.28,1.51
+Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 11 x 0.65,25,115.6,74.0,208.7,1.8,2.82,55.0,2.1,1.34
+Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 11 x 0.65,30,128.7,79.6,230.5,1.79,2.9,65.8,1.96,1.21
+Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 11 x 0.65,35,142.4,85.2,252.4,1.77,2.96,77.4,1.84,1.1
+Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 11 x 0.65,40,156.7,90.7,274.3,1.75,3.02,90.0,1.74,1.01
+Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 11 x 0.65,45,171.6,96.3,296.1,1.73,3.07,103.5,1.66,0.93
+Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 11 x 0.65,50,187.1,101.9,318.0,1.7,3.12,117.9,1.59,0.86
+Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 11 x 0.65,55,203.2,107.5,339.8,1.67,3.16,133.3,1.53,0.81
+Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 11 x 0.65,60,220.0,113.1,361.7,1.64,3.2,149.5,1.47,0.76
+Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 11 x 0.65,65,237.3,118.7,383.5,1.62,3.23,166.7,1.42,0.71
+Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 11 x 0.65,70,255.3,124.3,405.4,1.59,3.26,184.8,1.38,0.67
+Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 11 x 0.65,75,273.8,129.8,427.2,1.56,3.29,203.9,1.34,0.64
+Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 11 x 0.65,80,293.0,135.4,449.1,1.53,3.32,223.8,1.31,0.61
+Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 11 x 0.65,85,312.8,141.0,470.9,1.51,3.34,244.7,1.28,0.58
+Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 11 x 0.65,90,333.2,146.6,492.8,1.48,3.36,266.5,1.25,0.55
+Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 11 x 0.65,95,354.2,152.2,514.6,1.45,3.38,289.3,1.22,0.53
+Adamantine Blade,Heaven/Nether user,unique,damage,MA x (MA + 12) / 2,MA x 11 x 0.65,99,371.4,156.6,532.1,1.43,3.4,308.1,1.21,0.51
+Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 12 x 0.65,1,68.0,51.5,103.8,1.53,2.02,16.4,4.15,3.14
+Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 12 x 0.65,5,76.7,56.4,121.3,1.58,2.15,21.3,3.59,2.64
+Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 12 x 0.65,10,88.1,62.4,143.1,1.62,2.29,28.4,3.1,2.2
+Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 12 x 0.65,15,100.1,68.5,165.0,1.65,2.41,36.3,2.75,1.89
+Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 12 x 0.65,20,112.7,74.6,186.8,1.66,2.5,45.2,2.49,1.65
+Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 12 x 0.65,25,126.0,80.7,208.7,1.66,2.59,55.0,2.29,1.47
+Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 12 x 0.65,30,139.8,86.8,230.5,1.65,2.66,65.8,2.13,1.32
+Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 12 x 0.65,35,154.3,92.9,252.4,1.64,2.72,77.4,1.99,1.2
+Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 12 x 0.65,40,169.4,99.0,274.3,1.62,2.77,90.0,1.88,1.1
+Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 12 x 0.65,45,185.1,105.1,296.1,1.6,2.82,103.5,1.79,1.02
+Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 12 x 0.65,50,201.4,111.2,318.0,1.58,2.86,117.9,1.71,0.94
+Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 12 x 0.65,55,218.3,117.3,339.8,1.56,2.9,133.3,1.64,0.88
+Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 12 x 0.65,60,235.8,123.4,361.7,1.53,2.93,149.5,1.58,0.82
+Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 12 x 0.65,65,253.9,129.5,383.5,1.51,2.96,166.7,1.52,0.78
+Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 12 x 0.65,70,272.6,135.5,405.4,1.49,2.99,184.8,1.48,0.73
+Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 12 x 0.65,75,292.0,141.6,427.2,1.46,3.02,203.9,1.43,0.69
+Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 12 x 0.65,80,311.9,147.7,449.1,1.44,3.04,223.8,1.39,0.66
+Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 12 x 0.65,85,332.5,153.8,470.9,1.42,3.06,244.7,1.36,0.63
+Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 12 x 0.65,90,353.7,159.9,492.8,1.39,3.08,266.5,1.33,0.6
+Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 12 x 0.65,95,375.5,166.0,514.6,1.37,3.1,289.3,1.3,0.57
+Maelstrom,Heaven/Nether user,unique,damage,MA x (MA + 14) / 2,MA x 12 x 0.65,99,393.3,170.9,532.1,1.35,3.11,308.1,1.28,0.55
+Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 16 x 0.65,1,94.4,68.6,103.8,1.1,1.51,16.4,5.76,4.19
+Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 16 x 0.65,5,105.6,75.1,121.3,1.15,1.61,21.3,4.95,3.52
+Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 16 x 0.65,10,120.1,83.3,143.1,1.19,1.72,28.4,4.23,2.93
+Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 16 x 0.65,15,135.3,91.4,165.0,1.22,1.81,36.3,3.72,2.51
+Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 16 x 0.65,20,151.0,99.5,186.8,1.24,1.88,45.2,3.34,2.2
+Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 16 x 0.65,25,167.4,107.6,208.7,1.25,1.94,55.0,3.04,1.96
+Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 16 x 0.65,30,184.4,115.7,230.5,1.25,1.99,65.8,2.8,1.76
+Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 16 x 0.65,35,202.0,123.9,252.4,1.25,2.04,77.4,2.61,1.6
+Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 16 x 0.65,40,220.2,132.0,274.3,1.25,2.08,90.0,2.45,1.47
+Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 16 x 0.65,45,239.0,140.1,296.1,1.24,2.11,103.5,2.31,1.35
+Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 16 x 0.65,50,258.4,148.2,318.0,1.23,2.14,117.9,2.19,1.26
+Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 16 x 0.65,55,278.4,156.4,339.8,1.22,2.17,133.3,2.09,1.17
+Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 16 x 0.65,60,299.0,164.5,361.7,1.21,2.2,149.5,2.0,1.1
+Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 16 x 0.65,65,320.3,172.6,383.5,1.2,2.22,166.7,1.92,1.04
+Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 16 x 0.65,70,342.1,180.7,405.4,1.18,2.24,184.8,1.85,0.98
+Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 16 x 0.65,75,364.6,188.9,427.2,1.17,2.26,203.9,1.79,0.93
+Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 16 x 0.65,80,387.7,197.0,449.1,1.16,2.28,223.8,1.73,0.88
+Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 16 x 0.65,85,411.4,205.1,470.9,1.14,2.3,244.7,1.68,0.84
+Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 16 x 0.65,90,435.7,213.2,492.8,1.13,2.31,266.5,1.63,0.8
+Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 16 x 0.65,95,460.6,221.3,514.6,1.12,2.33,289.3,1.59,0.77
+Divinity,Heaven/Nether user,unique,damage,MA x (MA + 22) / 2,MA x 16 x 0.65,99,481.0,227.8,532.1,1.11,2.34,308.1,1.56,0.74
 Hell's Wrath,Heaven/Nether user,unique,damage,MA x 34 x inverse Faith,same x 0.65,1,51.1,33.2,103.8,2.03,3.13,16.4,3.12,2.03
 Hell's Wrath,Heaven/Nether user,unique,damage,MA x 34 x inverse Faith,same x 0.65,5,55.9,36.3,121.3,2.17,3.34,21.3,2.62,1.7
 Hell's Wrath,Heaven/Nether user,unique,damage,MA x 34 x inverse Faith,same x 0.65,10,61.9,40.3,143.1,2.31,3.56,28.4,2.18,1.42
@@ -1196,6 +1217,27 @@ Hell's Wrath,Heaven/Nether user,unique,damage,MA x 34 x inverse Faith,same x 0.6
 Hell's Wrath,Heaven/Nether user,unique,damage,MA x 34 x inverse Faith,same x 0.65,90,158.6,103.1,492.8,3.11,4.78,266.5,0.6,0.39
 Hell's Wrath,Heaven/Nether user,unique,damage,MA x 34 x inverse Faith,same x 0.65,95,164.6,107.0,514.6,3.13,4.81,289.3,0.57,0.37
 Hell's Wrath,Heaven/Nether user,unique,damage,MA x 34 x inverse Faith,same x 0.65,99,169.5,110.1,532.1,3.14,4.83,308.1,0.55,0.36
+Nether Ashura,Heaven/Nether user,unique,damage,MA x 37 x inverse Faith,same x 0.65,1,55.6,36.1,103.8,1.87,2.87,16.4,3.39,2.2
+Nether Ashura,Heaven/Nether user,unique,damage,MA x 37 x inverse Faith,same x 0.65,5,60.8,39.5,121.3,1.99,3.07,21.3,2.85,1.85
+Nether Ashura,Heaven/Nether user,unique,damage,MA x 37 x inverse Faith,same x 0.65,10,67.4,43.8,143.1,2.12,3.27,28.4,2.37,1.54
+Nether Ashura,Heaven/Nether user,unique,damage,MA x 37 x inverse Faith,same x 0.65,15,74.0,48.1,165.0,2.23,3.43,36.3,2.03,1.32
+Nether Ashura,Heaven/Nether user,unique,damage,MA x 37 x inverse Faith,same x 0.65,20,80.5,52.3,186.8,2.32,3.57,45.2,1.78,1.16
+Nether Ashura,Heaven/Nether user,unique,damage,MA x 37 x inverse Faith,same x 0.65,25,87.1,56.6,208.7,2.4,3.69,55.0,1.58,1.03
+Nether Ashura,Heaven/Nether user,unique,damage,MA x 37 x inverse Faith,same x 0.65,30,93.7,60.9,230.5,2.46,3.79,65.8,1.42,0.93
+Nether Ashura,Heaven/Nether user,unique,damage,MA x 37 x inverse Faith,same x 0.65,35,100.3,65.2,252.4,2.52,3.87,77.4,1.3,0.84
+Nether Ashura,Heaven/Nether user,unique,damage,MA x 37 x inverse Faith,same x 0.65,40,106.8,69.4,274.3,2.57,3.95,90.0,1.19,0.77
+Nether Ashura,Heaven/Nether user,unique,damage,MA x 37 x inverse Faith,same x 0.65,45,113.4,73.7,296.1,2.61,4.02,103.5,1.1,0.71
+Nether Ashura,Heaven/Nether user,unique,damage,MA x 37 x inverse Faith,same x 0.65,50,120.0,78.0,318.0,2.65,4.08,117.9,1.02,0.66
+Nether Ashura,Heaven/Nether user,unique,damage,MA x 37 x inverse Faith,same x 0.65,55,126.6,82.3,339.8,2.69,4.13,133.3,0.95,0.62
+Nether Ashura,Heaven/Nether user,unique,damage,MA x 37 x inverse Faith,same x 0.65,60,133.1,86.5,361.7,2.72,4.18,149.5,0.89,0.58
+Nether Ashura,Heaven/Nether user,unique,damage,MA x 37 x inverse Faith,same x 0.65,65,139.7,90.8,383.5,2.75,4.22,166.7,0.84,0.54
+Nether Ashura,Heaven/Nether user,unique,damage,MA x 37 x inverse Faith,same x 0.65,70,146.3,95.1,405.4,2.77,4.26,184.8,0.79,0.51
+Nether Ashura,Heaven/Nether user,unique,damage,MA x 37 x inverse Faith,same x 0.65,75,152.9,99.4,427.2,2.8,4.3,203.9,0.75,0.49
+Nether Ashura,Heaven/Nether user,unique,damage,MA x 37 x inverse Faith,same x 0.65,80,159.4,103.6,449.1,2.82,4.33,223.8,0.71,0.46
+Nether Ashura,Heaven/Nether user,unique,damage,MA x 37 x inverse Faith,same x 0.65,85,166.0,107.9,470.9,2.84,4.36,244.7,0.68,0.44
+Nether Ashura,Heaven/Nether user,unique,damage,MA x 37 x inverse Faith,same x 0.65,90,172.6,112.2,492.8,2.86,4.39,266.5,0.65,0.42
+Nether Ashura,Heaven/Nether user,unique,damage,MA x 37 x inverse Faith,same x 0.65,95,179.1,116.4,514.6,2.87,4.42,289.3,0.62,0.4
+Nether Ashura,Heaven/Nether user,unique,damage,MA x 37 x inverse Faith,same x 0.65,99,184.4,119.9,532.1,2.89,4.44,308.1,0.6,0.39
 Nether Blade,Heaven/Nether user,unique,damage,MA x 40 x inverse Faith,same x 0.65,1,60.1,39.0,103.8,1.73,2.66,16.4,3.67,2.38
 Nether Blade,Heaven/Nether user,unique,damage,MA x 40 x inverse Faith,same x 0.65,5,65.7,42.7,121.3,1.84,2.84,21.3,3.08,2.0
 Nether Blade,Heaven/Nether user,unique,damage,MA x 40 x inverse Faith,same x 0.65,10,72.9,47.4,143.1,1.96,3.02,28.4,2.57,1.67
@@ -1217,6 +1259,48 @@ Nether Blade,Heaven/Nether user,unique,damage,MA x 40 x inverse Faith,same x 0.6
 Nether Blade,Heaven/Nether user,unique,damage,MA x 40 x inverse Faith,same x 0.65,90,186.6,121.3,492.8,2.64,4.06,266.5,0.7,0.46
 Nether Blade,Heaven/Nether user,unique,damage,MA x 40 x inverse Faith,same x 0.65,95,193.7,125.9,514.6,2.66,4.09,289.3,0.67,0.44
 Nether Blade,Heaven/Nether user,unique,damage,MA x 40 x inverse Faith,same x 0.65,99,199.4,129.6,532.1,2.67,4.11,308.1,0.65,0.42
+Nether Maelstrom,Heaven/Nether user,unique,damage,MA x 46 x inverse Faith,same x 0.65,1,69.1,44.9,103.8,1.5,2.31,16.4,4.22,2.74
+Nether Maelstrom,Heaven/Nether user,unique,damage,MA x 46 x inverse Faith,same x 0.65,5,75.6,49.1,121.3,1.6,2.47,21.3,3.54,2.3
+Nether Maelstrom,Heaven/Nether user,unique,damage,MA x 46 x inverse Faith,same x 0.65,10,83.8,54.5,143.1,1.71,2.63,28.4,2.95,1.92
+Nether Maelstrom,Heaven/Nether user,unique,damage,MA x 46 x inverse Faith,same x 0.65,15,92.0,59.8,165.0,1.79,2.76,36.3,2.53,1.64
+Nether Maelstrom,Heaven/Nether user,unique,damage,MA x 46 x inverse Faith,same x 0.65,20,100.1,65.1,186.8,1.87,2.87,45.2,2.21,1.44
+Nether Maelstrom,Heaven/Nether user,unique,damage,MA x 46 x inverse Faith,same x 0.65,25,108.3,70.4,208.7,1.93,2.96,55.0,1.97,1.28
+Nether Maelstrom,Heaven/Nether user,unique,damage,MA x 46 x inverse Faith,same x 0.65,30,116.5,75.7,230.5,1.98,3.05,65.8,1.77,1.15
+Nether Maelstrom,Heaven/Nether user,unique,damage,MA x 46 x inverse Faith,same x 0.65,35,124.6,81.0,252.4,2.02,3.12,77.4,1.61,1.05
+Nether Maelstrom,Heaven/Nether user,unique,damage,MA x 46 x inverse Faith,same x 0.65,40,132.8,86.3,274.3,2.06,3.18,90.0,1.48,0.96
+Nether Maelstrom,Heaven/Nether user,unique,damage,MA x 46 x inverse Faith,same x 0.65,45,141.0,91.6,296.1,2.1,3.23,103.5,1.36,0.89
+Nether Maelstrom,Heaven/Nether user,unique,damage,MA x 46 x inverse Faith,same x 0.65,50,149.2,97.0,318.0,2.13,3.28,117.9,1.27,0.82
+Nether Maelstrom,Heaven/Nether user,unique,damage,MA x 46 x inverse Faith,same x 0.65,55,157.3,102.3,339.8,2.16,3.32,133.3,1.18,0.77
+Nether Maelstrom,Heaven/Nether user,unique,damage,MA x 46 x inverse Faith,same x 0.65,60,165.5,107.6,361.7,2.19,3.36,149.5,1.11,0.72
+Nether Maelstrom,Heaven/Nether user,unique,damage,MA x 46 x inverse Faith,same x 0.65,65,173.7,112.9,383.5,2.21,3.4,166.7,1.04,0.68
+Nether Maelstrom,Heaven/Nether user,unique,damage,MA x 46 x inverse Faith,same x 0.65,70,181.9,118.2,405.4,2.23,3.43,184.8,0.98,0.64
+Nether Maelstrom,Heaven/Nether user,unique,damage,MA x 46 x inverse Faith,same x 0.65,75,190.0,123.5,427.2,2.25,3.46,203.9,0.93,0.61
+Nether Maelstrom,Heaven/Nether user,unique,damage,MA x 46 x inverse Faith,same x 0.65,80,198.2,128.8,449.1,2.27,3.49,223.8,0.89,0.58
+Nether Maelstrom,Heaven/Nether user,unique,damage,MA x 46 x inverse Faith,same x 0.65,85,206.4,134.1,470.9,2.28,3.51,244.7,0.84,0.55
+Nether Maelstrom,Heaven/Nether user,unique,damage,MA x 46 x inverse Faith,same x 0.65,90,214.6,139.5,492.8,2.3,3.53,266.5,0.81,0.52
+Nether Maelstrom,Heaven/Nether user,unique,damage,MA x 46 x inverse Faith,same x 0.65,95,222.7,144.8,514.6,2.31,3.55,289.3,0.77,0.5
+Nether Maelstrom,Heaven/Nether user,unique,damage,MA x 46 x inverse Faith,same x 0.65,99,229.3,149.0,532.1,2.32,3.57,308.1,0.74,0.48
+Corporeal Void,Heaven/Nether user,unique,damage,MA x 27 x inverse Faith,same x 0.65,1,40.5,26.4,103.8,2.56,3.94,16.4,2.48,1.61
+Corporeal Void,Heaven/Nether user,unique,damage,MA x 27 x inverse Faith,same x 0.65,5,44.4,28.8,121.3,2.73,4.2,21.3,2.08,1.35
+Corporeal Void,Heaven/Nether user,unique,damage,MA x 27 x inverse Faith,same x 0.65,10,49.2,32.0,143.1,2.91,4.48,28.4,1.73,1.13
+Corporeal Void,Heaven/Nether user,unique,damage,MA x 27 x inverse Faith,same x 0.65,15,54.0,35.1,165.0,3.06,4.7,36.3,1.49,0.97
+Corporeal Void,Heaven/Nether user,unique,damage,MA x 27 x inverse Faith,same x 0.65,20,58.8,38.2,186.8,3.18,4.89,45.2,1.3,0.84
+Corporeal Void,Heaven/Nether user,unique,damage,MA x 27 x inverse Faith,same x 0.65,25,63.6,41.3,208.7,3.28,5.05,55.0,1.16,0.75
+Corporeal Void,Heaven/Nether user,unique,damage,MA x 27 x inverse Faith,same x 0.65,30,68.4,44.4,230.5,3.37,5.19,65.8,1.04,0.68
+Corporeal Void,Heaven/Nether user,unique,damage,MA x 27 x inverse Faith,same x 0.65,35,73.2,47.6,252.4,3.45,5.31,77.4,0.95,0.61
+Corporeal Void,Heaven/Nether user,unique,damage,MA x 27 x inverse Faith,same x 0.65,40,78.0,50.7,274.3,3.52,5.41,90.0,0.87,0.56
+Corporeal Void,Heaven/Nether user,unique,damage,MA x 27 x inverse Faith,same x 0.65,45,82.8,53.8,296.1,3.58,5.5,103.5,0.8,0.52
+Corporeal Void,Heaven/Nether user,unique,damage,MA x 27 x inverse Faith,same x 0.65,50,87.6,56.9,318.0,3.63,5.59,117.9,0.74,0.48
+Corporeal Void,Heaven/Nether user,unique,damage,MA x 27 x inverse Faith,same x 0.65,55,92.4,60.0,339.8,3.68,5.66,133.3,0.69,0.45
+Corporeal Void,Heaven/Nether user,unique,damage,MA x 27 x inverse Faith,same x 0.65,60,97.1,63.1,361.7,3.72,5.73,149.5,0.65,0.42
+Corporeal Void,Heaven/Nether user,unique,damage,MA x 27 x inverse Faith,same x 0.65,65,101.9,66.3,383.5,3.76,5.79,166.7,0.61,0.4
+Corporeal Void,Heaven/Nether user,unique,damage,MA x 27 x inverse Faith,same x 0.65,70,106.7,69.4,405.4,3.8,5.84,184.8,0.58,0.38
+Corporeal Void,Heaven/Nether user,unique,damage,MA x 27 x inverse Faith,same x 0.65,75,111.5,72.5,427.2,3.83,5.89,203.9,0.55,0.36
+Corporeal Void,Heaven/Nether user,unique,damage,MA x 27 x inverse Faith,same x 0.65,80,116.3,75.6,449.1,3.86,5.94,223.8,0.52,0.34
+Corporeal Void,Heaven/Nether user,unique,damage,MA x 27 x inverse Faith,same x 0.65,85,121.1,78.7,470.9,3.89,5.98,244.7,0.49,0.32
+Corporeal Void,Heaven/Nether user,unique,damage,MA x 27 x inverse Faith,same x 0.65,90,125.9,81.9,492.8,3.91,6.02,266.5,0.47,0.31
+Corporeal Void,Heaven/Nether user,unique,damage,MA x 27 x inverse Faith,same x 0.65,95,130.7,85.0,514.6,3.94,6.06,289.3,0.45,0.29
+Corporeal Void,Heaven/Nether user,unique,damage,MA x 27 x inverse Faith,same x 0.65,99,134.6,87.5,532.1,3.95,6.08,308.1,0.44,0.28
 Impiety,Heaven/Nether user,unique,damage,MA x 75 x inverse Faith,same x 0.65,1,112.6,73.2,103.8,0.92,1.42,16.4,6.88,4.47
 Impiety,Heaven/Nether user,unique,damage,MA x 75 x inverse Faith,same x 0.65,5,123.3,80.1,121.3,0.98,1.51,21.3,5.78,3.75
 Impiety,Heaven/Nether user,unique,damage,MA x 75 x inverse Faith,same x 0.65,10,136.6,88.8,143.1,1.05,1.61,28.4,4.81,3.13
@@ -1406,3 +1490,24 @@ Tri-Thunder,Hydra line,monster,damage,MA x (MA + 12) / 2,MA x 6 x 0.65,85,411.4,
 Tri-Thunder,Hydra line,monster,damage,MA x (MA + 12) / 2,MA x 6 x 0.65,90,438.9,94.5,492.8,1.12,5.21,266.5,1.65,0.35
 Tri-Thunder,Hydra line,monster,damage,MA x (MA + 12) / 2,MA x 6 x 0.65,95,467.2,98.1,514.6,1.1,5.25,289.3,1.62,0.34
 Tri-Thunder,Hydra line,monster,damage,MA x (MA + 12) / 2,MA x 6 x 0.65,99,490.5,101.0,532.1,1.08,5.27,308.1,1.59,0.33
+Steel Needle (trap),map trap,trap,damage,max HP / 5,same,1,20.8,20.8,103.8,5.0,5.0,16.4,1.27,1.27
+Steel Needle (trap),map trap,trap,damage,max HP / 5,same,5,24.3,24.3,121.3,5.0,5.0,21.3,1.14,1.14
+Steel Needle (trap),map trap,trap,damage,max HP / 5,same,10,28.6,28.6,143.1,5.0,5.0,28.4,1.01,1.01
+Steel Needle (trap),map trap,trap,damage,max HP / 5,same,15,33.0,33.0,165.0,5.0,5.0,36.3,0.91,0.91
+Steel Needle (trap),map trap,trap,damage,max HP / 5,same,20,37.4,37.4,186.8,5.0,5.0,45.2,0.83,0.83
+Steel Needle (trap),map trap,trap,damage,max HP / 5,same,25,41.7,41.7,208.7,5.0,5.0,55.0,0.76,0.76
+Steel Needle (trap),map trap,trap,damage,max HP / 5,same,30,46.1,46.1,230.5,5.0,5.0,65.8,0.7,0.7
+Steel Needle (trap),map trap,trap,damage,max HP / 5,same,35,50.5,50.5,252.4,5.0,5.0,77.4,0.65,0.65
+Steel Needle (trap),map trap,trap,damage,max HP / 5,same,40,54.9,54.9,274.3,5.0,5.0,90.0,0.61,0.61
+Steel Needle (trap),map trap,trap,damage,max HP / 5,same,45,59.2,59.2,296.1,5.0,5.0,103.5,0.57,0.57
+Steel Needle (trap),map trap,trap,damage,max HP / 5,same,50,63.6,63.6,318.0,5.0,5.0,117.9,0.54,0.54
+Steel Needle (trap),map trap,trap,damage,max HP / 5,same,55,68.0,68.0,339.8,5.0,5.0,133.3,0.51,0.51
+Steel Needle (trap),map trap,trap,damage,max HP / 5,same,60,72.3,72.3,361.7,5.0,5.0,149.5,0.48,0.48
+Steel Needle (trap),map trap,trap,damage,max HP / 5,same,65,76.7,76.7,383.5,5.0,5.0,166.7,0.46,0.46
+Steel Needle (trap),map trap,trap,damage,max HP / 5,same,70,81.1,81.1,405.4,5.0,5.0,184.8,0.44,0.44
+Steel Needle (trap),map trap,trap,damage,max HP / 5,same,75,85.4,85.4,427.2,5.0,5.0,203.9,0.42,0.42
+Steel Needle (trap),map trap,trap,damage,max HP / 5,same,80,89.8,89.8,449.1,5.0,5.0,223.8,0.4,0.4
+Steel Needle (trap),map trap,trap,damage,max HP / 5,same,85,94.2,94.2,470.9,5.0,5.0,244.7,0.38,0.38
+Steel Needle (trap),map trap,trap,damage,max HP / 5,same,90,98.6,98.6,492.8,5.0,5.0,266.5,0.37,0.37
+Steel Needle (trap),map trap,trap,damage,max HP / 5,same,95,102.9,102.9,514.6,5.0,5.0,289.3,0.36,0.36
+Steel Needle (trap),map trap,trap,damage,max HP / 5,same,99,106.4,106.4,532.1,5.0,5.0,308.1,0.35,0.35

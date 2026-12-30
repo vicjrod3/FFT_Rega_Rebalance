@@ -172,3 +172,7 @@ Repair test rows are off; restore by moving Tests/_off-20261227/repairtest.txt b
 - Formula map batch (research/formula_map.md): Jump (spear) about 1.5x an attack; constructs, Cat Scratch, Tail
   Sweep, Bomblet and friends show "core: formula 66 / 55 / 49" lines; the Heaven's and Nether lines and the Hydra
   line's Tri-Flame land on spell tiers.
+- Traps (TrapHooks): on a Deep Dungeon floor or map 71/72/75/76, stop on a trap tile. The battle log should show a
+  "trap:" line; a missed Death Trap / Sleeping Gas / Degenerator shows the game's miss and leaves no status or level
+  loss. Steel Needle still takes max HP / 5.
+- Heaven's line retuned to vanilla ratios (Y 9/10/11/11/12/16): about 1.0-1.3x a normal attack at Lv30.

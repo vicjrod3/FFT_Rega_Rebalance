@@ -419,3 +419,9 @@ These are my calls, made under Regabond's "best call on ambiguous ones":
   - The percentage formulas.
   - The monster heals (MA × 1–3).
   - Zodiark (Y58, about 2× Bahamut). It's in the core already, and it's Regabond's number.
+- **Heaven's line:** re-set to vanilla's ratio vs a normal attack, as Regabond asked. Y is 9 / 10 / 11 / 11 / 12 / 16.
+  The Nether line and Impiety already match vanilla's ratio through the core, so I left them unchanged.
+- **Traps:**
+  - Death Trap and Degenerator now roll 50%, and Sleeping Gas 75%. They used to always land.
+  - Steel Needle is unchanged at max HP / 5 (1.2 hits).
+  - The chances are my call. They're constants in TrapHooks.cs.

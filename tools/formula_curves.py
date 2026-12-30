@@ -106,11 +106,12 @@ for nm, yo, yn in (('Braver', 8, 4), ('Cross Slash', 12, 6), ('Meteorain', 20, 8
 add('Ice / Fire / Thunder Breath', 'Reis', 'unique', 'MA x 12', 'MA x 5 x 0.65', lambda l: ma('Reis', l) * 12, lambda l: ma('Reis', l) * 5 * CORE)
 add('Holy Breath', 'Reis', 'unique', 'MA x (MA + 20) / 2', 'MA x 10 x 0.65', lambda l: ma('Reis', l) * (ma('Reis', l) + 20) / 2,
     lambda l: ma('Reis', l) * 10 * CORE)
-for nm, yo, yn in (('Celestial Void', 8, 4), ("Heaven's Wrath", 10, 5), ('Adamantine Blade', 12, 6), ('Maelstrom', 14, 7), ('Divinity', 22, 9)):
+for nm, yo, yn in (('Celestial Void', 8, 9), ("Heaven's Wrath", 10, 10), ('Ashura (Heaven)', 11, 11), ('Adamantine Blade', 12, 11),
+                   ('Maelstrom', 14, 12), ('Divinity', 22, 16)):
     add(nm, 'Heaven/Nether user', 'unique', f'MA x (MA + {yo}) / 2', f'MA x {yn} x 0.65',
         lambda l, y=yo: ma('Heaven/Nether user', l) * (ma('Heaven/Nether user', l) + y) / 2, lambda l, y=yn: ma('Heaven/Nether user', l) * y * CORE)
 inv = (100 - 35) * (100 - FAITH) / 10000  # a 35-Faith caster against a 65-Faith target
-for nm, y in (("Hell's Wrath", 34), ('Nether Blade', 40), ('Impiety', 75)):
+for nm, y in (("Hell's Wrath", 34), ('Nether Ashura', 37), ('Nether Blade', 40), ('Nether Maelstrom', 46), ('Corporeal Void', 27), ('Impiety', 75)):
     add(nm, 'Heaven/Nether user', 'unique', f'MA x {y} x inverse Faith', 'same x 0.65', lambda l, y=y: ma('Heaven/Nether user', l) * y * inv,
         lambda l, y=y: ma('Heaven/Nether user', l) * y * inv * CORE)
 
@@ -125,6 +126,9 @@ add('Tri-Flame', 'Hydra line', 'monster', 'MA x (MA + 24) / 2', 'MA x 9 x 0.65',
     lambda l: ma('Hydra line', l) * 9 * CORE)
 add('Tri-Thunder', 'Hydra line', 'monster', 'MA x (MA + 12) / 2', 'MA x 6 x 0.65', lambda l: ma('Hydra line', l) * (ma('Hydra line', l) + 12) / 2,
     lambda l: ma('Hydra line', l) * 6 * CORE)
+
+# traps (Steel Needle: max HP / 5, unchanged; the status traps have no damage curve - see research/formula_map.md)
+add('Steel Needle (trap)', 'map trap', 'trap', 'max HP / 5', 'same', lambda l: squire_hp(l) / 5, lambda l: squire_hp(l) / 5)
 
 
 def main():

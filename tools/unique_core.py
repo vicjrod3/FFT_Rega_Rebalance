@@ -15,7 +15,8 @@ POWER = {155: 3, 156: 4, 157: 3, 158: 5, 159: 6, 219: 3,   # Holy Sword (formula
          337: 8, 338: 8, 339: 8, 334: 11, 347: 12,
          # formula map (research/formula_map.md): Heaven's line moved to formula 78 on spell tiers, constructs halved
          # (formula 66, now in the core), the Hydra line's Tri-Thunder / Tri-Flame and Nanoflare moved to formula 78
-         173: 4, 169: 5, 170: 5, 171: 6, 172: 7, 174: 9,
+         # Heaven's line Y set so the ratio to a normal attack matches vanilla's at Lv30/50 (Regabond 2026-12-30)
+         173: 9, 169: 10, 170: 11, 171: 11, 172: 12, 174: 16,
          351: 5, 352: 6, 353: 5, 354: 8,
          342: 6, 343: 9, 349: 10}       # monster breaths and Gigaflare kept about as before; Midgardsormr a top summon
 # MP costs on Cloud's pattern (Regabond's: Braver / Cross Slash 5, Meteorain / Omnislash / Cherry Blossom 10): the lower
