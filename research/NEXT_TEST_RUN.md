@@ -194,3 +194,12 @@ Repair test rows are off; restore by moving Tests/_off-20261227/repairtest.txt b
 ## Test 2 (knight swords WP 7, spells S2)
 - Ramza (Knight) attacks: forecast and "core: formula 1" about 7/8 of before for the same target.
 - Any tier-1 to tier-4 black magic: "core: formula 8" lines; tier 1 about 1/3 more than before.
+
+## Test 2 results (build d64ea87, 2026-12-30; fresh Lenalian Plateau battle, nothing saved, left via the battle menu)
+- Pass: S2. Fire logs "ability 16 formula 8; ... YA 12" and "core: formula 8: damage 60 -> 40".
+- Pass: Firestorm with ember flakes ("ember/ash flakes on", "firestorm boosts Fire 240 -> 300"), orange tint on turn 1.
+- Pass: Geomancy G1 (Agrias PA 5 MA 7 -> XA 19, core 38 -> 25) and the Geomancer's Tanglevine bonus (+46 HP).
+- Pass: Leg Shot uses the gun stat ("uses 6 in place of Speed 8"); guns WP 5 x 6.
+- Pass: core lines for formulas 2, 3, 8, 36 and 49. Nameless Song cast (no error); Encore Step fallback as before.
+- Not seen: a knight-sword hit (Ramza stayed on Protect Ally). The WP 7 data change is in the installed tables.
+- Note: the battle menu's options only look grey; they are selectable (I misread that in runs 2 and 4).
