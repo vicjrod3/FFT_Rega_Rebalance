@@ -87,6 +87,7 @@ public class Mod : IMod
         try { GeomancyCore.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Geomancy core failed: {e.Message}", true); }
         try { LimitBlades.Install(exe, exeBase, log); } catch (Exception e) { log($"Limit blades failed: {e.Message}", true); }
         try { TrapHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Traps failed: {e.Message}", true); }
+        try { HeavenNether.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Heaven/Nether failed: {e.Message}", true); }
         try { StandFast.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Stand Fast failed: {e.Message}", true); }
         try { DreadMarch.Install(exe, exeBase, log); } catch (Exception e) { log($"Dread March failed: {e.Message}", true); }
         try { AxeCleave.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"axe cleave failed: {e.Message}", true); }

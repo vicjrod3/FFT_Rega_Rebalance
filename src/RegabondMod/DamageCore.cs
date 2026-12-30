@@ -158,6 +158,7 @@ internal sealed unsafe class DamageCore
         long Den = 100L * 100 * 32768;
         if (cantrip) { num *= CantripY; Den *= TierOneY; }
         int nd = dmg > 0 ? (int)Math.Max(1, (dmg * num + Den / 2) / Den) : dmg;
+        nd = HeavenNether.Scale(nd); // 2.40.x Heaven's / Nether lines: x units / tiles of the area
         int nh = heal > 0 ? (int)Math.Max(1, (heal * num + Den / 2) / Den) : heal;
         blk[3] = (short)nd; blk[4] = (short)nh;
         if (_inDrain > 0) { _skipOnce = true; _skipFormula = f; _skipSum = nd + nh; }

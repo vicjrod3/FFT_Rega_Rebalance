@@ -166,3 +166,25 @@ TrapHooks.cs only logs: the battle log writes a "trap:" line for each one. Its c
 ## Still open
 
 - **Sanguine Sword:** the exe row says formula 60 (Chant's code). Check in the test what it really does.
+
+## Heaven's and Nether strikes (Regabond 2026-12-30: hits only on targets, vanilla-comparable)
+
+- **Vanilla** (skeewirt's fft-tic-reference):
+  - Formulas 30 and 31 strike 1–10 times, weighted 5/5/10/10/20/20/10/10/5/5 %, so 5.5 on average.
+  - Each strike lands on a random tile of the area: up to 5 tiles, because the area is 1 around the aimed tile.
+  - Every unit in the area therefore takes 5.5 / 5 = 1.1 strikes on average, whether it stands alone or in a crowd.
+    Strikes on empty tiles are wasted.
+- **Now** (HeavenNether.cs):
+  - Each strike picks only area tiles that hold a unit, of any team, as vanilla hits anyone there.
+  - Each strike's damage is × units / tiles of the area. That keeps every unit at 1.1 strikes' worth on average.
+
+| Units in a 5-tile area | Vanilla strikes per unit | New strikes per unit | New damage per strike | Expected per unit |
+|---|---|---|---|---|
+| 1 | 1.1 | 5.5 | × 1/5 | 1.1 strikes' worth, same as vanilla |
+| 2 | 1.1 | 2.75 | × 2/5 | same |
+| 3 | 1.1 | 1.83 | × 3/5 | same |
+| 5 | 1.1 | 1.1 | × 1 | same |
+
+- **Why the Heaven's line needed a strike count:** it now runs on formula 78, which the game strikes once, so the hook
+  rolls the same weighted count for it. Without that it would have struck only once.
+- **The tables above show one strike.** A unit takes 1.1 of them on average, before and after.

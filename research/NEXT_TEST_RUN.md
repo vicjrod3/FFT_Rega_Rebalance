@@ -175,3 +175,6 @@ Repair test rows are off; restore by moving Tests/_off-20261227/repairtest.txt b
 - Traps (TrapHooks): on a Deep Dungeon floor or map 71/72/75/76, stop on a trap tile. The battle log should show a
   "trap:" line; the traps behave as vanilla (always land unless immune; Steel Needle takes max HP / 5).
 - Heaven's line retuned to vanilla ratios (Y 9/10/11/11/12/16): about 1.0-1.3x a normal attack at Lv30.
+- Heaven/Nether (HeavenNether.cs): an Elmdore / Celia / Lede style caster. Log lines "heaven/nether: ability N strikes
+  K" (Heaven's line only), then one "strike on (x,y) - U unit(s) in T tile(s)" per strike, landing only on occupied
+  tiles; each strike's core damage is x U / T. No strike should land on an empty tile while a unit is in the area.
