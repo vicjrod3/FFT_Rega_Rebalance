@@ -30,7 +30,7 @@ U = {
     'Squire': (90, 80), 'Knight': (115, 75), 'Monk': (130, 80), 'Samurai': (110, 90), 'Geomancer': (85, 85),
     'Black Mage': (70, 125), 'White Mage': (80, 120), 'Summoner': (80, 120), 'Bard': (95, 95), 'Dragoon': (120, 75),
     'Agrias': (120, 110), 'Meliadoul': (130, 100), 'Dark Knight': (120, 100), 'Cloud': (115, 115), 'Reis': (140, 140),
-    'Heaven/Nether user': (110, 110), 'Construct': (130, 80), 'Monster': (100, 100), 'Hydra line': (100, 130),
+    'Heaven/Nether user': (110, 110), 'Construct': (130, 80), 'Monster': (100, 100), 'Monster (rough)': (100, 100), 'Hydra line': (100, 130),
     'Archer': (110, 80), 'Ninja': (110, 75), 'Chemist': (70, 75),
 }
 # flat weapon power by family (the mod's tables): sword 5, knight sword 7 (Regabond 2026-12-30), spear 5, fell sword 5
@@ -129,9 +129,9 @@ for nm, y in (("Hell's Wrath", 34), ('Nether Ashura', 37), ('Nether Blade', 40),
 # monsters
 for nm, yo, yn in (('Destroy', 10, 5), ('Compress', 12, 6), ('Pulverize', 16, 8)):
     add(nm, 'Construct', 'monster', f'PA x {yo}', f'PA x {yn} x 0.65', lambda l, y=yo: pa('Construct', l) * y, lambda l, y=yn: pa('Construct', l) * y * CORE)
-add('Cat Scratch (average)', 'Monster', 'monster', 'PA x 1..8', 'PA x 1..8 x 0.65', lambda l: pa('Monster', l) * 4.5, lambda l: pa('Monster', l) * 4.5 * CORE)
-add('Tail Sweep (average)', 'Monster', 'monster', 'PA x 1..15', 'PA x 1..15 x 0.65', lambda l: pa('Monster', l) * 8, lambda l: pa('Monster', l) * 8 * CORE)
-add('Spin Punch / Bomblet / Heave', 'Monster', 'monster', 'PA x (PA + Y) / 2', 'same x 0.65', lambda l: pa('Monster', l) * (pa('Monster', l) + 1) / 2,
+add('Cat Scratch (average)', 'Monster (rough)', 'monster', 'PA x 1..8', 'PA x 1..8 x 0.65', lambda l: pa('Monster', l) * 4.5, lambda l: pa('Monster', l) * 4.5 * CORE)
+add('Tail Sweep (average)', 'Monster (rough)', 'monster', 'PA x 1..15', 'PA x 1..15 x 0.65', lambda l: pa('Monster', l) * 8, lambda l: pa('Monster', l) * 8 * CORE)
+add('Spin Punch / Bomblet / Heave', 'Monster (rough)', 'monster', 'PA x (PA + Y) / 2', 'same x 0.65', lambda l: pa('Monster', l) * (pa('Monster', l) + 1) / 2,
     lambda l: pa('Monster', l) * (pa('Monster', l) + 1) / 2 * CORE)
 add('Tri-Flame', 'Hydra line', 'monster', 'MA x (MA + 24) / 2', 'MA x 9 x 0.65', lambda l: ma('Hydra line', l) * (ma('Hydra line', l) + 24) / 2,
     lambda l: ma('Hydra line', l) * 9 * CORE)
@@ -146,6 +146,20 @@ add('Throw shuriken (WP 6)', 'Ninja', 'physical', 'PA x 6 x 0.65', 'same', lambd
 def bomb_stat(l): return stat(6, 40, 95, l)  # ThrowAim.BombStat: PA of a 95% unit at that level, whoever throws
 for u in ('Ninja', 'Chemist'):
     add('Throw bomb (WP 6)', u, 'physical', 'PA x 6 x 0.65', 'level stat x 6 x 0.65 (AT3)', lambda l, u=u: pa(u, l) * 6 * CORE, lambda l: bomb_stat(l) * 6 * CORE)
+
+# N3 monster pass (2026-12-30, research/monster_pass.md): real monster stats (spawn raw PA / MA 5.5, HP 121.5, the job's own C
+# and M%, Brave 60). Old = the mod now; new = the proposals (M1 monster fist power 7.5, M4 skill powers), not applied.
+MON = {'Goblin': (37, 92, 25, 85), 'Red Panther': (39, 89, 37, 91), 'Skeleton': (36, 92, 25, 90), 'Behemoth': (35, 79, 27, 105),
+       'Red Dragon': (35, 82, 26, 100)}
+def mpa(m, l): return stat(5.5, MON[m][0], MON[m][1], l)
+def mma(m, l): return stat(5.5, MON[m][2], MON[m][3], l)
+def mattack(m, l, power=3): return mpa(m, l) * (60 + 130) / 200 * power * CORE
+for m in MON:
+    add('Attack (monster)', m, 'monster', 'PA x (Brave+130)/200 x 3 x 0.65', 'M1: power 7.5', lambda l, m=m: mattack(m, l), lambda l, m=m: mattack(m, l, 7.5))
+add('Cat Scratch (average)', 'Red Panther', 'monster', 'PA x 1..8 x 0.65', 'M4: PA x 1..18', lambda l: mpa('Red Panther', l) * 4.5 * CORE, lambda l: mpa('Red Panther', l) * 9.5 * CORE)
+add('Water Anima', 'Skeleton', 'monster', 'MA x 2 x 0.65', 'M4: MA x 6', lambda l: mma('Skeleton', l) * 2 * CORE, lambda l: mma('Skeleton', l) * 6 * CORE)
+add('Gigaflare', 'Behemoth', 'monster', 'MA x 11 x 0.65', 'M4: MA x 8', lambda l: mma('Behemoth', l) * 11 * CORE, lambda l: mma('Behemoth', l) * 8 * CORE)
+add('Fire Breath', 'Red Dragon', 'monster', 'MA x 8 x 0.65', 'same', lambda l: mma('Red Dragon', l) * 8 * CORE, lambda l: mma('Red Dragon', l) * 8 * CORE)
 
 # traps (Steel Needle: max HP / 5, unchanged; the status traps have no damage curve - see research/formula_map.md)
 add('Steel Needle (trap)', 'map trap', 'trap', 'max HP / 5', 'same', lambda l: squire_hp(l) / 5, lambda l: squire_hp(l) / 5)

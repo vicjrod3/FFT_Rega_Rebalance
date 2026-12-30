@@ -1020,6 +1020,7 @@
       <MPMultiplier>100</MPMultiplier>
       <PAGrowth>37</PAGrowth>
       <PAMultiplier>94</PAMultiplier>
+      <MAGrowth>37</MAGrowth> <!-- N3 M3: was the game's 7 (every other monster was raised to 25-37); Fira hit 2.6x a normal hit -->
       <CharacterEvasion>15</CharacterEvasion>
     </Job>
     <Job>

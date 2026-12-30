@@ -509,3 +509,12 @@ My calls inside it:
 - **Shop lists checked:** consumables aren't in ItemShopsData; every shop sells them by ItemData's chapter.
 - **Save carry-over:** stock and learned abilities move by id: X-Potions in stock become Lion's Hearts, and so on.
 - The old Tests\oilbomb.txt (Snowmelt as the Oil Bomb) is obsolete; the file isn't present.
+
+## 2026-12-30: N3 monster pass (research/monster_pass.md), model only
+- **Applied M3 (a clear bug):** Grenade MA growth 7 -> 37 (like the Bomb). It was the only monster still on the game's
+  7, which made its Fira 2.6 hits.
+- **Everything else is proposed, not built:**
+  - M1 monster fist power 3 -> 7.5: their attacks are now 13-22 hits to KO a Squire.
+  - M2 HP multipliers to 6.5 (small) / 8 (big) hits.
+  - M4 skill powers.
+- The dashboard now has real monster rows; the old generic monster rows are labelled "Monster (rough)".
