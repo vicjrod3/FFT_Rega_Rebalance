@@ -16,6 +16,16 @@ Regabond: now that weapon power and armour are flat, which items feel bland?
     Escutcheon II 45/35, so they have a progression.
   - **Cloak evade.** Cloaks are not flat either: Leather Cloak 18/8, Mage's Cloak 8/20, Elven Cloak 28/12,
     Vampire Cape 15/35, Featherweave Cloak 40/15.
+  - **Item evasion (ItemEvasion.txt, our battle code):**
+    - Clothes: physical 5 / 8 / 10 / 12 / 15.
+    - Robes: magic 5 / 8 / 10 / 12 / 15.
+    - Thief's Cap: physical 10.
+    - Platinum Sword: magic 10.
+    - Helmets, hats and heavy armour: 0.
+    - It's shown in the descriptions ("Evasion +5%").
+  - **When W-Ev matters:** only with a Parry reaction. The Knight has Parry built in (EvasionHooks, with the Generic
+    innates option), so knight swords and swords on a Knight parry with their W-Ev. Everyone else needs Parry
+    equipped.
   - The WotL Legendaries' W-Ev wasn't read (their base table is the game's); their descriptions show no
     evade line.
 - So an item with no line under its description (no proc, element, stat, status, grant or range) is a copy of every
@@ -38,25 +48,28 @@ plain; the problem is when two or three of them are identical.
 
 | Slot | Items in a flagged row | Of which Legendary |
 |---|---|---|
-| Weapons | 43 | 13 |
+| Weapons | 41 | 12 |
 | Shields | 3 | 1 |
 | Helmets and hats | 18 | 2 |
 | Body armour, clothes and robes | 18 | 1 |
 | Accessories | 0 | 0 |
-| **Total** | **82** | **17** |
+| **Total** | **80** | **16** |
 
-Corrected 2026-12-30: shields and cloaks have evade progressions, and the Main Gauche has its W-Ev 40 parry, so
-they're off the list.
+**Corrected 2026-12-30 (evasion counted):**
+- Shields and cloaks have evade progressions.
+- Items whose evasion differs from their neighbours are not counted as bland. The Main Gauche, Kodachi and Materia
+  Blade are off the list (see "Evasion is the only identity" below).
+- Same-type items with the same evasion are still twins: the swords at 15, the clothes trio at 5, Hempen / Silken
+  Robe at 5.
 
 These counts include the plain early items that sit next to a twin. Some of them can stay plain (marked "fine" or
-"plain" in the proposal), so the number that really needs a change is about 60.
+"plain" in the proposal), so the number that really needs a change is about 58.
 
 ## Top 10 (my order: most visible or most wrong first)
 
-1. **B1. Legendary weapons that are only a number.** Materia Blade (WP 5 like a Broadsword; W-Ev 30, which only
-   counts with Parry), Onion Sword,
+1. **B1. Legendary weapons that are only a number.** Onion Sword,
    Francisca, Golden Axe, Orochi, Moonsilk Blade, Ras Algethi, Fomalhaut, Gae Bolg, Gungnir, Sagittarius Bow. They break
-   the "Legendary is unique" rule.
+   the "Legendary is unique" rule. The Materia Blade has W-Ev 30, but Cloud has no Parry of his own: see below.
 2. **B2. Maximillian:** a Legendary heavy armour with nothing but Move -1.
 3. **B3. Ribbon, Barrette and Hairband:** three identical "most status ailments" pieces.
 4. **B4. Seven plain heavy armours** (Leather Armor .. Genji Armor): all identical, all Move -1.
@@ -75,12 +88,22 @@ These counts include the plain early items that sit next to a twin. Some of them
    Whale Whisker, Wyrmweave Silk. These are mid- or late-game buys with no reason to pick them.
 10. **B10. The Genji set:** Genji Shield, Helm and Armor are plain. Only the Gloves do something.
 
+## Evasion is the only identity (not counted as bland)
+| Item | Evasion | Meaningful? | Optional |
+|---|---|---|---|
+| Materia Blade (L) | W-Ev 30 (swords 15) | Only with Parry equipped; Cloud has none built in. The bonus Materia Blade+ (256) has MA +3 (bonus row 21, shared with the Staff of the Magi) | B1a: MA +2 and immune Stop (SOLDIER), or MA +3 like the Plus |
+| Main Gauche | W-Ev 40 (knives 15) | Only with Parry; knife users (Thief, Chemist, Ninja) have none built in | swap its Poison for "Evasion +5%" so it shows without Parry |
+| Kodachi | W-Ev 20 (ninja blades 5-10) | Only with Parry | none needed |
+| Defender, Save the Queen, Excalibur | W-Ev 45 / 30 / 35 | Yes: knight swords on a Knight, who parries built in | they have grants too |
+| Platinum Sword | magic evasion 10 | Yes, always (ItemEvasion) | B18 adds immune Silence |
+| Shields, cloaks | their own physical / magic evade | Yes, always | none |
+
 ## Proposals
 
 ### Weapons
 | # | Item | Tier | Now | Proposal |
 |---|---|---|---|---|
-| B1a | Materia Blade | L | WP 5, W-Ev 30 (Parry only), no MA. (The bonus item Materia Blade+ (256) has MA +3: bonus row 21, shared with the Staff of the Magi.) | MA +2 and immune Stop (SOLDIER), just under the Plus; or MA +3 like the Plus |
+| B1a | Materia Blade | L | evasion-only (W-Ev 30), see the table above | MA +2 and immune Stop, just under the Plus; or MA +3 like the Plus |
 | B1b | Onion Sword | L | WP only | the joke weapon: weak WP 3, but +1 to every stat while the whole Onion set is worn (needs a hook) - or plain "PA +1, MA +1, Speed +1" |
 | B1c | Francisca | L | WP only | thrown axe: the cleave hits both side tiles at full damage (no half) |
 | B1d | Golden Axe | L | WP only | Grants Reraise (battle start), "golden" |
@@ -95,10 +118,10 @@ These counts include the plain early items that sit next to a twin. Some of them
 | B12 | Vesper | L | Speed -1 only | flail: knockback 80% instead of 40% |
 | B7 | Battle Axe / Giant's Axe / Slasher | E/N/N | identical | Battle Axe plain (early); Giant's Axe Speed -1 but PA +1 (heavy); Slasher 19% Disable (hamstring) |
 | B13 | Iron Flail / Morning Star | E/N | identical | Iron Flail plain (early); Morning Star 19% Stun-like: Immobilize |
-| B14 | Broadsword / Longsword / Iron Sword | E/E/E | identical | Broadsword plain; Longsword Evasion +5% (reach and parry); Iron Sword PA +1, Speed -1 (heavy) |
-| B15 | Ninja Blade / Kodachi | N/N | plain (Kodachi has W-Ev 20, Parry only) | Ninja Blade Speed +1; Kodachi keeps its parry, add Evasion +5% so it shows without Parry |
+| B14 | Broadsword / Longsword / Iron Sword | E/E/E | identical, all W-Ev 15 (the Knight parries with it) | Broadsword plain; Longsword Evasion +5% (reach and parry); Iron Sword PA +1, Speed -1 (heavy) |
+| B15 | Ninja Blade | N | plain, W-Ev 5 (Kunai 10, Kodachi 20) | Speed +1. (The Kodachi is off the list: W-Ev 20) |
 | B16 | Mythril Knife | E | copies the Dagger (Poison) | MA +1 instead of Poison (Mythril rule). The Main Gauche is fine: W-Ev 40, the parrying dagger |
-| B17 | Diamond Sword | N | plain | Halves Earth (stone-hard) |
+| B17 | Diamond Sword | N | plain, W-Ev 15 like every sword | Halves Earth (stone-hard) |
 | B18 | Platinum Sword | N | M-Ev +10% only | keep, add immune Silence (the white metal theme) |
 | B19 | Ashura / Kiku-ichimonji | N/N | plain katanas | Ashura Fire element; Kiku-ichimonji Wind element + boosts Wind |
 | B20 | Partisan / Obelisk | N/N | both Immobilize | Partisan keeps Immobilize; Obelisk 19% Stone (the stone pillar) |
