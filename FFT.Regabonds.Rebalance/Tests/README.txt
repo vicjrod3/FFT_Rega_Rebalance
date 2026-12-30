@@ -91,3 +91,7 @@ freejp.txt (2.41.x) - Guardian, Stand Fast, Inner Calm, Kotetsu and Murasame cos
 
 oilbomb.txt (2.41.x) - the Snowmelt Bomb stands in for the Oil Bomb (no element, on-hit Oil, options row 101); its name
   stays Snowmelt. Tells whether a thrown bomb applies its weapon's on-hit status (research/new_items.md).
+
+nozodiacmarks.txt - turns OFF the zodiac compatibility squares (on by default since 2026-12-30). With the file
+  present and the game restarted, no squares are drawn. The squares: during a unit's turn, every other unit's tile
+  shows a small blue (150%), yellow (125%) or red (75%) square for its compatibility with the active unit.

@@ -100,6 +100,7 @@ public class Mod : IMod
         PerformerHooks.HurtAllies = File.Exists(Path.Combine(modDir, "Tests", "hurtallies.txt"));
         PerformerHooks.EncoreApply = File.Exists(Path.Combine(modDir, "Tests", "encoreapply.txt"));
         try { DialogProbe.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"dialog probe failed: {e.Message}", true); }
+        try { ZodiacMarks.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"zodiac marks failed: {e.Message}", true); }
         try { PerformerHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Performer hooks failed: {e.Message}", true); }
         try { BraveStacks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Brave/Faith stacks failed: {e.Message}", true); }
         GeomancerInnate.On = config.GenericInnates == OnOff.On;

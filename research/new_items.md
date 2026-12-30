@@ -281,7 +281,8 @@ aside).
   - A second Lion's Heart on the same unit does nothing.
   - Plan: the target list skips that unit, or the use shows "no effect". It's tracked by a 21 x 4 bit table that is
     cleared at battle start.
-- **Opposites cancel** (my proposal): Lion's Heart + Hare's Foot on one unit = net 0, and each still counts as used.
+- **Usable on any unit, enemies included** (Regabond, after a correction). For example, Hare's Foot on an enemy lowers its Brave.
+- **Opposites cancel** (confirmed by Regabond): Lion's Heart + Hare's Foot on one unit = net 0, and each still counts as used.
   Same for Saint's Candle + Ash of Doubt.
-- **They stack with abilities** (my proposal): Stand Fast, Inner Calm, Dread March, Steel/Scream and the rest work as
+- **They stack with abilities** (confirmed by Regabond): Stand Fast, Inner Calm, Dread March, Steel/Scream and the rest work as
   usual on top of the item's ±6. The game's 0..100 clamp still applies.

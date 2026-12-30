@@ -322,6 +322,7 @@ internal sealed unsafe class PerformerHooks
         int res = _turn!.OriginalFunction(ct, unit);
         try { StandFast.TurnStart((byte*)unit); } catch { } // 2.40.x: Stand Fast's brace ends at the unit's next turn
         if (Trial) return res;
+        ZodiacMarks.TurnStart((byte*)unit); // N7 / Z1: compatibility squares with this unit
         try
         {
             if (_swiftSlot >= 0) // the last bonus ends with that unit's turn

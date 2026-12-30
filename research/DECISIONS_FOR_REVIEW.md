@@ -470,3 +470,9 @@ Regabond picked "D1 + E2", "A2", "Q5a or none". What I built and the calls I mad
   - gear is unisex in this version;
   - Charm-type abilities have hit any sex since 2.21.0, and their text never mentioned sex;
   - the Performer is one job.
+
+## 2026-12-30: N7 Z1 built (ZodiacMarks.cs, untested)
+- On by default (Regabond approved). File switch Tests\nozodiacmarks.txt turns it off. No Configure Mod option, per the
+  "no option changes until the final pass" rule.
+- Squares are refreshed at turn start and after the game's own clear. A unit that moves during the active unit's turn
+  (knockback) keeps its old square until the next refresh. This is accepted to keep it off per-frame work.

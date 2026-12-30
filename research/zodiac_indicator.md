@@ -72,3 +72,22 @@ Sources:
 1. Four levels (best / good / neutral / bad) are all this game has. Is that fine?
 2. Z1 colours: blue best, yellow good, red bad? Or Z2's full panels?
 3. Show for enemies too, or only allies? (The compatibility affects both: heals on allies, damage on enemies.)
+
+## Built: Z1 (2026-12-30, untested) - src/RegabondMod/ZodiacMarks.cs
+- Regabond approved Z1 for allies and enemies: blue = 150, yellow = 125, red = 75, nothing = neutral.
+- Kinds 6 (small blue), 8 (small yellow) and 7 (small red) go on the other units' tiles.
+- Refreshed at turn start (the Performer turn hook; skipped in AI practice runs) and right after the game's own
+  ClearKind(8). No per-frame work.
+- Only bits this code set are cleared. A bit the game had already set on that tile is left alone and never taken
+  back.
+- **Treasure Master (prawl):**
+  - Its data file and log show that it lights treasure tiles by writing map-mesh face bytes (address lists per map in
+    its treasure.json), not the tile-panel mark word.
+  - So neither touches the other's data. A unit on a treasure tile shows both looks.
+  - I read only its config, log, data file and description. I didn't open its code.
+- **To check in the next test:**
+  - the squares appear and read well under sprites;
+  - they refresh on each turn;
+  - no stale squares after a unit moves on its own turn (they refresh at the next turn start or state reset);
+  - the look over move/target ranges.
+- Off with Tests\nozodiacmarks.txt.
