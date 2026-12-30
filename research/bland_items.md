@@ -5,7 +5,19 @@ Regabond: now that weapon power and armour are flat, which items feel bland?
 **What "flat" means now:**
 - Every weapon of a type has the same WP. Swords 5, knight swords 7, katanas 4, knives 4, ninja blades 3, axes and
   flails 7, bows 4, spears 5, crossbows 6, guns 5.
-- Every armour piece of a class has the same HP/MP. WotL Legendary weapons keep their own WP.
+- Every armour piece of a class has the same HP/MP. The WotL weapons are flattened too (WotLItemWeaponData:
+  swords 5, knight swords and axes 7, ninja blades 3, spears 5).
+- **Still different between items (checked 2026-12-30 after Regabond's Materia Blade question):**
+  - **Weapon evade (W-Ev).** It only counts with Parry: Main Gauche 40, Kodachi 20, Nagnarok 50, Defender 45,
+    Materia Blade 30, Save the Queen 30, Excalibur 35, Ragnarok and Chaos Blade 20, cloths 50, staves and poles 20,
+    most others 5-15.
+  - **Range.** Guns 7, bows 5 (Yoichi and Perseus 6), harps and books 3, spears and poles 2 (Gokuu's Pole 3).
+  - **Shield evade.** Shields are NOT flat: each has its own physical / magic evade, from Escutcheon 0/5 up to
+    Escutcheon II 45/35, so they have a progression.
+  - **Cloak evade.** Cloaks are not flat either: Leather Cloak 18/8, Mage's Cloak 8/20, Elven Cloak 28/12,
+    Vampire Cape 15/35, Featherweave Cloak 40/15.
+  - The WotL Legendaries' W-Ev wasn't read (their base table is the game's); their descriptions show no
+    evade line.
 - So an item with no line under its description (no proc, element, stat, status, grant or range) is a copy of every
   other plain item of its type.
 
@@ -26,26 +38,31 @@ plain; the problem is when two or three of them are identical.
 
 | Slot | Items in a flagged row | Of which Legendary |
 |---|---|---|
-| Weapons | 44 | 13 |
-| Shields | 9 | 1 |
+| Weapons | 43 | 13 |
+| Shields | 3 | 1 |
 | Helmets and hats | 18 | 2 |
 | Body armour, clothes and robes | 18 | 1 |
-| Accessories | 4 | 0 |
-| **Total** | **93** | **17** |
+| Accessories | 0 | 0 |
+| **Total** | **82** | **17** |
+
+Corrected 2026-12-30: shields and cloaks have evade progressions, and the Main Gauche has its W-Ev 40 parry, so
+they're off the list.
 
 These counts include the plain early items that sit next to a twin. Some of them can stay plain (marked "fine" or
-"plain" in the proposal), so the number that really needs a change is about 70.
+"plain" in the proposal), so the number that really needs a change is about 60.
 
 ## Top 10 (my order: most visible or most wrong first)
 
-1. **B1. Legendary weapons that are only a number.** Materia Blade (WP 5, the same as a Broadsword), Onion Sword,
+1. **B1. Legendary weapons that are only a number.** Materia Blade (WP 5 like a Broadsword; W-Ev 30, which only
+   counts with Parry), Onion Sword,
    Francisca, Golden Axe, Orochi, Moonsilk Blade, Ras Algethi, Fomalhaut, Gae Bolg, Gungnir, Sagittarius Bow. They break
    the "Legendary is unique" rule.
 2. **B2. Maximillian:** a Legendary heavy armour with nothing but Move -1.
 3. **B3. Ribbon, Barrette and Hairband:** three identical "most status ailments" pieces.
 4. **B4. Seven plain heavy armours** (Leather Armor .. Genji Armor): all identical, all Move -1.
 5. **B5. Seven plain helmets** (Leather Helm .. Genji Helm).
-6. **B6. Seven plain shields** (Escutcheon .. Genji Shield).
+6. **B6. Shields:** Genji Shield (40/5) nearly copies the Platinum Shield (38/5); the Mythril Shield misses the
+   Mythril rule. The rest have an evade progression.
 7. **B7. Axes:** Battle Axe, Giant's Axe and Slasher are identical.
 8. **B8. Exact twins:**
    - PA +1: Headgear = Headband; Jujitsu Gi = Power Garb.
@@ -63,7 +80,7 @@ These counts include the plain early items that sit next to a twin. Some of them
 ### Weapons
 | # | Item | Tier | Now | Proposal |
 |---|---|---|---|---|
-| B1a | Materia Blade | L | WP 5, nothing | Cloud's sword: WP 7 like a knight sword, and his Limits cost no Limit charge... or simply MA +2 and immune Stop (SOLDIER). My pick: MA +2, immune Stop |
+| B1a | Materia Blade | L | WP 5, W-Ev 30 (Parry only), no MA. (The bonus item Materia Blade+ (256) has MA +3: bonus row 21, shared with the Staff of the Magi.) | MA +2 and immune Stop (SOLDIER), just under the Plus; or MA +3 like the Plus |
 | B1b | Onion Sword | L | WP only | the joke weapon: weak WP 3, but +1 to every stat while the whole Onion set is worn (needs a hook) - or plain "PA +1, MA +1, Speed +1" |
 | B1c | Francisca | L | WP only | thrown axe: the cleave hits both side tiles at full damage (no half) |
 | B1d | Golden Axe | L | WP only | Grants Reraise (battle start), "golden" |
@@ -79,8 +96,8 @@ These counts include the plain early items that sit next to a twin. Some of them
 | B7 | Battle Axe / Giant's Axe / Slasher | E/N/N | identical | Battle Axe plain (early); Giant's Axe Speed -1 but PA +1 (heavy); Slasher 19% Disable (hamstring) |
 | B13 | Iron Flail / Morning Star | E/N | identical | Iron Flail plain (early); Morning Star 19% Stun-like: Immobilize |
 | B14 | Broadsword / Longsword / Iron Sword | E/E/E | identical | Broadsword plain; Longsword Evasion +5% (reach and parry); Iron Sword PA +1, Speed -1 (heavy) |
-| B15 | Ninja Blade / Kodachi | N/N | plain | Ninja Blade Speed +1; Kodachi Evasion +10% (parry) |
-| B16 | Mythril Knife / Main Gauche | E/N | copy Dagger (Poison) | Mythril Knife MA +1 instead of Poison (Mythril rule); Main Gauche Evasion +15% instead of Poison (parrying dagger) |
+| B15 | Ninja Blade / Kodachi | N/N | plain (Kodachi has W-Ev 20, Parry only) | Ninja Blade Speed +1; Kodachi keeps its parry, add Evasion +5% so it shows without Parry |
+| B16 | Mythril Knife | E | copies the Dagger (Poison) | MA +1 instead of Poison (Mythril rule). The Main Gauche is fine: W-Ev 40, the parrying dagger |
 | B17 | Diamond Sword | N | plain | Halves Earth (stone-hard) |
 | B18 | Platinum Sword | N | M-Ev +10% only | keep, add immune Silence (the white metal theme) |
 | B19 | Ashura / Kiku-ichimonji | N/N | plain katanas | Ashura Fire element; Kiku-ichimonji Wind element + boosts Wind |
@@ -93,16 +110,12 @@ These counts include the plain early items that sit next to a twin. Some of them
 | B26 | Wyrmweave Silk | N | plain | 19% Slow (binding silk) |
 | B27 | Javelin (106) | - | duplicate name and stats of 99 | rename to "Pike" or drop from shops (it is the throwing-ammo javelin) |
 
-### Shields (shields are flat; evade is the only stat)
+### Shields (each has its own physical / magic evade: not flat)
 | # | Item | Tier | Proposal |
 |---|---|---|---|
-| B6a | Escutcheon, Buckler | E | Escutcheon plain; Buckler Evasion +5% more (small and quick) |
-| B6b | Bronze Shield, Round Shield | E/N | Bronze plain; Round Shield immune Immobilize |
-| B6c | Platinum Shield | N | Halves Holy (white metal) |
-| B6d | Crystal Shield | N | Grants Reflect-lite: immune Silence + MP +10 |
-| B6e | Genji Shield | N | see B10 |
-| B6f | Mythril Shield | N | has immune Silence; add MA +1 (Mythril rule) |
-| B6g | Onion Shield | L | see B1b (set bonus) |
+| B6a | Genji Shield | N | 40/5, nearly the Platinum Shield (38/5): see B10 |
+| B6b | Mythril Shield | N | has immune Silence; add MA +1 (Mythril rule) |
+| B6c | Onion Shield | L | see B1b (set bonus) |
 
 ### Helmets and hats
 | # | Item | Tier | Proposal |
@@ -135,16 +148,13 @@ These counts include the plain early items that sit next to a twin. Some of them
 | B30 | Luminous Robe | N | Halves Holy, Dark (light and shadow) |
 
 ### Accessories
-| # | Item | Tier | Proposal |
-|---|---|---|---|
-| B31 | Shoulder Cape, Leather Cloak | E | plain early is fine (cloak evade) |
-| B32 | Elven Cloak | N | immune Slow (light-footed) |
-| B33 | Featherweave Cloak | N | Grants Float (feather) - Winged Boots also do; or Halves Wind |
+None flagged. The cloaks have an evade progression (Leather 18/8, Mage's 8/20, Elven 28/12, Vampire 15/35,
+Featherweave 40/15), and the other accessories each carry a stat, status or grant.
 
 ### B10. The Genji set
 Genji Shield, Helm and Armor are plain; the Gloves have PA +2, MA +2. Proposal: each Genji piece is a little better
 than its class (HP or evade +10%) and the full set grants Haste... needs a set hook. Without a hook: Genji Shield
-Evasion +5% more, Genji Helm immune Confuse, Genji Armor Grants Protect.
+Halves Dark (it nearly copies the Platinum Shield's 38/5 today), Genji Helm immune Confuse, Genji Armor Grants Protect.
 
 ## Notes
 - **Set bonuses** (Onion, Genji) need code: a check at battle start. No per-frame work.
