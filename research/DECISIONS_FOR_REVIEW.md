@@ -424,3 +424,11 @@ These are my calls, made under Regabond's "best call on ambiguous ones":
 - **Traps:**
   - Death Trap, Sleeping Gas and Degenerator: reverted to always land (Regabond 2026-12-30, keep vanilla).
   - Steel Needle is unchanged at max HP / 5 (1.2 hits).
+- **F1–F3, applied (Regabond 2026-12-30):**
+  - Unholy Sacrifice: × 0.5 after the core (DamageCore).
+  - Crushing Blow: power 2. Abyssal Blade: power 1.
+  - Holy Sword: Cleansing Strike 3, Northswain's Strike 2.
+- **Judgment Blade and the other area Holy Swords:** Regabond said Judgment Blade is much too hard as an area skill.
+  The area ones are set at or near Agrias's own attack:
+  - Judgment Blade 0, which is 1.0×;
+  - Hallowed Bolt and Divine Ruination 1, which is 1.125×.

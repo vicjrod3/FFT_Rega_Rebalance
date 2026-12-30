@@ -178,3 +178,6 @@ Repair test rows are off; restore by moving Tests/_off-20261227/repairtest.txt b
 - Heaven/Nether (HeavenNether.cs): an Elmdore / Celia / Lede style caster. Log lines "heaven/nether: ability N strikes
   K" (Heaven's line only), then one "strike on (x,y) - U unit(s) in T tile(s)" per strike, landing only on occupied
   tiles; each strike's core damage is x U / T. No strike should land on an empty tile while a unit is in the area.
+- F1-F3 / Holy Sword areas: Unholy Sacrifice about half of before (log "core:" then the halved number); Crushing Blow
+  power 2, Abyssal Blade 1; Judgment Blade about Agrias's normal attack per target, Hallowed Bolt / Divine Ruination
+  about 1.1x, Cleansing Strike about 1.4x, Northswain's about 1.25x.

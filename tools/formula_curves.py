@@ -98,7 +98,8 @@ for nm, o, n in (('Potion', (20, 10), (25, 15)), ('Hi-Potion', (40, 20), (30, 18
 add('Seraph Song (HP)', 'Bard', 'heal', 'MA + 20', 'MA x 6', lambda l: ma('Bard', l) + 20, lambda l: ma('Bard', l) * 6, 'heal')
 
 # uniques
-for nm, yo, yn in (('Judgment Blade', 2, 3), ('Cleansing Strike', 3, 4), ('Hallowed Bolt', 4, 5), ('Divine Ruination', 5, 6)):
+for nm, yo, yn in (('Judgment Blade (area)', 3, 0), ('Cleansing Strike', 4, 3), ("Northswain's Strike", 3, 2), ('Hallowed Bolt (area)', 5, 1),
+                   ('Divine Ruination (area)', 6, 1)):
     add(nm, 'Agrias', 'unique', f'PA x (WP + {yo})', f'PA x (WP + {yn}) x 0.65', lambda l, y=yo: pa('Agrias', l) * (WPU['Agrias'] + y),
         lambda l, y=yn: pa('Agrias', l) * (WPU['Agrias'] + y) * CORE)
 add('Crush / Duskblade / Shadowblade', 'Meliadoul', 'unique', 'PA x WP', 'PA x WP x 0.65', lambda l: pa('Meliadoul', l) * WPU['Meliadoul'],
@@ -106,10 +107,10 @@ add('Crush / Duskblade / Shadowblade', 'Meliadoul', 'unique', 'PA x WP', 'PA x W
 dk = lambda l: pa('Dark Knight', l)
 dk_hp = lambda l: hp_of(186, l)
 add('Infernal Strike', 'Dark Knight', 'unique', 'PA x WP x 0.8', 'PA x WP x 0.65 (formula 47)', lambda l: dk(l) * WPU['Dark Knight'] * 0.8, lambda l: dk(l) * WPU['Dark Knight'] * CORE)
-add('Crushing Blow', 'Dark Knight', 'unique', 'PA x (WP + 2)', 'PA x (WP + 3) x 0.65', lambda l: dk(l) * (WPU['Dark Knight'] + 2), lambda l: dk(l) * (WPU['Dark Knight'] + 3) * CORE)
-add('Abyssal Blade (adjacent)', 'Dark Knight', 'unique', 'PA x (WP + 3)', 'PA x (WP + 3) x 0.65', lambda l: dk(l) * (WPU['Dark Knight'] + 3), lambda l: dk(l) * (WPU['Dark Knight'] + 3) * CORE)
-add('Unholy Sacrifice', 'Dark Knight', 'unique', 'MA x (PA + 0.3 max HP / MA)', 'same x 0.65',
-    lambda l: ma('Dark Knight', l) * dk(l) + 0.3 * dk_hp(l), lambda l: (ma('Dark Knight', l) * dk(l) + 0.3 * dk_hp(l)) * CORE)
+add('Crushing Blow', 'Dark Knight', 'unique', 'PA x (WP + 3) x 0.65', 'PA x (WP + 2) x 0.65', lambda l: dk(l) * (WPU['Dark Knight'] + 3) * CORE, lambda l: dk(l) * (WPU['Dark Knight'] + 2) * CORE)
+add('Abyssal Blade (adjacent)', 'Dark Knight', 'unique', 'PA x (WP + 2) x 0.65', 'PA x (WP + 1) x 0.65', lambda l: dk(l) * (WPU['Dark Knight'] + 2) * CORE, lambda l: dk(l) * (WPU['Dark Knight'] + 1) * CORE)
+add('Unholy Sacrifice', 'Dark Knight', 'unique', 'MA x (PA + 0.3 max HP / MA) x 0.65', 'same x 0.65 x 0.5',
+    lambda l: (ma('Dark Knight', l) * dk(l) + 0.3 * dk_hp(l)) * CORE, lambda l: (ma('Dark Knight', l) * dk(l) + 0.3 * dk_hp(l)) * CORE * 0.5)
 for nm, yo, yn in (('Braver', 8, 4), ('Cross Slash', 12, 6), ('Meteorain', 20, 8), ('Omnislash', 30, 9), ('Cherry Blossom', 42, 11)):
     add(nm, 'Cloud', 'unique', f'MA x {yo}', f'MA x {yn} x 0.65', lambda l, y=yo: ma('Cloud', l) * y, lambda l, y=yn: ma('Cloud', l) * y * CORE)
 add('Ice / Fire / Thunder Breath', 'Reis', 'unique', 'MA x 12', 'MA x 5 x 0.65', lambda l: ma('Reis', l) * 12, lambda l: ma('Reis', l) * 5 * CORE)

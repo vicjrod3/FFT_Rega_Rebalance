@@ -72,6 +72,7 @@ internal sealed unsafe class DamageCore
     /// 999 clamp; the forecast runs it too, so the preview shows the scaled number. Drain results (Sanguine Sword) are
     /// scaled once, in the drain's own finish, so the caster gets what the target lost.</summary>
     public const int DkPivotBrave = 70, DkMinPercent = 80, DkMaxPercent = 140;
+    private const ushort UnholySacrifice = 357; private const int UnholyPercent = 50;
     private static readonly HashSet<ushort> DarkKnightAbilities = new() { 45, 184, 219, 220, 357 }; // Sanguine Sword, Infernal Strike, Crushing Blow, Abyssal Blade, Unholy Sacrifice
     private ushort* _ability;    // the ability the formula runs for (0x7B0778)
     private byte** _target;      // the target unit (0x186AF68, the slot before the result block pointer)
@@ -159,6 +160,7 @@ internal sealed unsafe class DamageCore
         if (cantrip) { num *= CantripY; Den *= TierOneY; }
         int nd = dmg > 0 ? (int)Math.Max(1, (dmg * num + Den / 2) / Den) : dmg;
         nd = HeavenNether.Scale(nd); // 2.40.x Heaven's / Nether lines: x units / tiles of the area
+        if (nd > 0 && *_ability == UnholySacrifice) nd = Math.Max(1, nd * UnholyPercent / 100); // Regabond 2026-12-30 (F1): halved
         int nh = heal > 0 ? (int)Math.Max(1, (heal * num + Den / 2) / Den) : heal;
         blk[3] = (short)nd; blk[4] = (short)nh;
         if (_inDrain > 0) { _skipOnce = true; _skipFormula = f; _skipSum = nd + nh; }

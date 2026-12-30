@@ -734,90 +734,111 @@ Seraph Song (HP),Bard,heal,heal,MA + 20,MA x 6,85,37,102,413,0.54,1.48,52.0,0.71
 Seraph Song (HP),Bard,heal,heal,MA + 20,MA x 6,90,38,108,430,0.53,1.51,55.2,0.69,1.95
 Seraph Song (HP),Bard,heal,heal,MA + 20,MA x 6,95,38,108,447,0.51,1.45,55.2,0.69,1.95
 Seraph Song (HP),Bard,heal,heal,MA + 20,MA x 6,99,39,114,460,0.51,1.49,58.5,0.67,1.95
-Judgment Blade,Agrias,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,1,70,50.1,135,1.93,2.7,16.2,4.31,3.08
-Judgment Blade,Agrias,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,5,70,50.1,148,2.11,2.96,16.2,4.31,3.08
-Judgment Blade,Agrias,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,10,80,57.2,165,2.06,2.88,19.5,4.1,2.93
-Judgment Blade,Agrias,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,15,90,64.4,182,2.02,2.83,22.8,3.96,2.83
-Judgment Blade,Agrias,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,20,100,71.5,198,1.98,2.77,22.8,4.4,3.14
-Judgment Blade,Agrias,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,25,110,78.7,215,1.95,2.73,26.0,4.23,3.03
-Judgment Blade,Agrias,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,30,120,85.8,231,1.93,2.69,29.2,4.1,2.93
-Judgment Blade,Agrias,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,35,130,93.0,248,1.91,2.67,29.2,4.44,3.18
-Judgment Blade,Agrias,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,40,140,100.1,264,1.89,2.64,32.5,4.31,3.08
-Judgment Blade,Agrias,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,45,140,100.1,281,2.01,2.81,35.8,3.92,2.8
-Judgment Blade,Agrias,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,50,150,107.2,298,1.99,2.78,35.8,4.2,3.0
-Judgment Blade,Agrias,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,55,160,114.4,314,1.96,2.74,39.0,4.1,2.93
-Judgment Blade,Agrias,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,60,170,121.5,331,1.95,2.72,42.2,4.02,2.88
-Judgment Blade,Agrias,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,65,180,128.7,347,1.93,2.7,42.2,4.26,3.05
-Judgment Blade,Agrias,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,70,190,135.8,364,1.92,2.68,45.5,4.18,2.99
-Judgment Blade,Agrias,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,75,200,143.0,380,1.9,2.66,48.8,4.1,2.93
-Judgment Blade,Agrias,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,80,210,150.2,397,1.89,2.64,48.8,4.31,3.08
-Judgment Blade,Agrias,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,85,210,150.2,413,1.97,2.75,52.0,4.04,2.89
-Judgment Blade,Agrias,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,90,220,157.3,430,1.95,2.73,55.2,3.98,2.85
-Judgment Blade,Agrias,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,95,230,164.5,447,1.94,2.72,55.2,4.16,2.98
-Judgment Blade,Agrias,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,99,240,171.6,460,1.92,2.68,58.5,4.1,2.93
-Cleansing Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 4) x 0.65,1,77,54.6,135,1.75,2.47,16.2,4.74,3.36
-Cleansing Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 4) x 0.65,5,77,54.6,148,1.92,2.71,16.2,4.74,3.36
-Cleansing Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 4) x 0.65,10,88,62.4,165,1.88,2.64,19.5,4.51,3.2
-Cleansing Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 4) x 0.65,15,99,70.2,182,1.84,2.59,22.8,4.35,3.09
-Cleansing Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 4) x 0.65,20,110,78.0,198,1.8,2.54,22.8,4.84,3.43
-Cleansing Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 4) x 0.65,25,121,85.8,215,1.78,2.51,26.0,4.65,3.3
-Cleansing Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 4) x 0.65,30,132,93.6,231,1.75,2.47,29.2,4.51,3.2
-Cleansing Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 4) x 0.65,35,143,101.4,248,1.73,2.45,29.2,4.89,3.47
-Cleansing Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 4) x 0.65,40,154,109.2,264,1.71,2.42,32.5,4.74,3.36
-Cleansing Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 4) x 0.65,45,154,109.2,281,1.82,2.57,35.8,4.31,3.05
-Cleansing Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 4) x 0.65,50,165,117.0,298,1.81,2.55,35.8,4.62,3.27
-Cleansing Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 4) x 0.65,55,176,124.8,314,1.78,2.52,39.0,4.51,3.2
-Cleansing Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 4) x 0.65,60,187,132.6,331,1.77,2.5,42.2,4.43,3.14
-Cleansing Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 4) x 0.65,65,198,140.4,347,1.75,2.47,42.2,4.69,3.32
-Cleansing Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 4) x 0.65,70,209,148.2,364,1.74,2.46,45.5,4.59,3.26
-Cleansing Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 4) x 0.65,75,220,156.0,380,1.73,2.44,48.8,4.51,3.2
-Cleansing Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 4) x 0.65,80,231,163.8,397,1.72,2.42,48.8,4.74,3.36
-Cleansing Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 4) x 0.65,85,231,163.8,413,1.79,2.52,52.0,4.44,3.15
-Cleansing Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 4) x 0.65,90,242,171.6,430,1.78,2.51,55.2,4.38,3.11
-Cleansing Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 4) x 0.65,95,253,179.4,447,1.77,2.49,55.2,4.58,3.25
-Cleansing Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 4) x 0.65,99,264,187.2,460,1.74,2.46,58.5,4.51,3.2
-Hallowed Bolt,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 5) x 0.65,1,84,59.1,135,1.61,2.28,16.2,5.17,3.64
-Hallowed Bolt,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 5) x 0.65,5,84,59.1,148,1.76,2.5,16.2,5.17,3.64
-Hallowed Bolt,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 5) x 0.65,10,96,67.6,165,1.72,2.44,19.5,4.92,3.47
-Hallowed Bolt,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 5) x 0.65,15,108,76.0,182,1.69,2.39,22.8,4.75,3.34
-Hallowed Bolt,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 5) x 0.65,20,120,84.5,198,1.65,2.34,22.8,5.27,3.71
-Hallowed Bolt,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 5) x 0.65,25,132,93.0,215,1.63,2.31,26.0,5.08,3.58
-Hallowed Bolt,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 5) x 0.65,30,144,101.4,231,1.6,2.28,29.2,4.92,3.47
-Hallowed Bolt,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 5) x 0.65,35,156,109.9,248,1.59,2.26,29.2,5.33,3.76
-Hallowed Bolt,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 5) x 0.65,40,168,118.3,264,1.57,2.23,32.5,5.17,3.64
-Hallowed Bolt,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 5) x 0.65,45,168,118.3,281,1.67,2.38,35.8,4.7,3.31
-Hallowed Bolt,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 5) x 0.65,50,180,126.8,298,1.66,2.35,35.8,5.03,3.55
-Hallowed Bolt,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 5) x 0.65,55,192,135.2,314,1.64,2.32,39.0,4.92,3.47
-Hallowed Bolt,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 5) x 0.65,60,204,143.7,331,1.62,2.3,42.2,4.83,3.4
-Hallowed Bolt,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 5) x 0.65,65,216,152.1,347,1.61,2.28,42.2,5.11,3.6
-Hallowed Bolt,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 5) x 0.65,70,228,160.6,364,1.6,2.27,45.5,5.01,3.53
-Hallowed Bolt,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 5) x 0.65,75,240,169.0,380,1.58,2.25,48.8,4.92,3.47
-Hallowed Bolt,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 5) x 0.65,80,252,177.5,397,1.58,2.24,48.8,5.17,3.64
-Hallowed Bolt,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 5) x 0.65,85,252,177.5,413,1.64,2.33,52.0,4.85,3.41
-Hallowed Bolt,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 5) x 0.65,90,264,185.9,430,1.63,2.31,55.2,4.78,3.36
-Hallowed Bolt,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 5) x 0.65,95,276,194.3,447,1.62,2.3,55.2,5.0,3.52
-Hallowed Bolt,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 5) x 0.65,99,288,202.8,460,1.6,2.27,58.5,4.92,3.47
-Divine Ruination,Agrias,unique,damage,PA x (WP + 5),PA x (WP + 6) x 0.65,1,91,63.7,135,1.48,2.12,16.2,5.6,3.92
-Divine Ruination,Agrias,unique,damage,PA x (WP + 5),PA x (WP + 6) x 0.65,5,91,63.7,148,1.63,2.32,16.2,5.6,3.92
-Divine Ruination,Agrias,unique,damage,PA x (WP + 5),PA x (WP + 6) x 0.65,10,104,72.8,165,1.59,2.27,19.5,5.33,3.73
-Divine Ruination,Agrias,unique,damage,PA x (WP + 5),PA x (WP + 6) x 0.65,15,117,81.9,182,1.56,2.22,22.8,5.14,3.6
-Divine Ruination,Agrias,unique,damage,PA x (WP + 5),PA x (WP + 6) x 0.65,20,130,91.0,198,1.52,2.18,22.8,5.71,4.0
-Divine Ruination,Agrias,unique,damage,PA x (WP + 5),PA x (WP + 6) x 0.65,25,143,100.1,215,1.5,2.15,26.0,5.5,3.85
-Divine Ruination,Agrias,unique,damage,PA x (WP + 5),PA x (WP + 6) x 0.65,30,156,109.2,231,1.48,2.12,29.2,5.33,3.73
-Divine Ruination,Agrias,unique,damage,PA x (WP + 5),PA x (WP + 6) x 0.65,35,169,118.3,248,1.47,2.1,29.2,5.78,4.04
-Divine Ruination,Agrias,unique,damage,PA x (WP + 5),PA x (WP + 6) x 0.65,40,182,127.4,264,1.45,2.07,32.5,5.6,3.92
-Divine Ruination,Agrias,unique,damage,PA x (WP + 5),PA x (WP + 6) x 0.65,45,182,127.4,281,1.54,2.21,35.8,5.09,3.56
-Divine Ruination,Agrias,unique,damage,PA x (WP + 5),PA x (WP + 6) x 0.65,50,195,136.5,298,1.53,2.18,35.8,5.45,3.82
-Divine Ruination,Agrias,unique,damage,PA x (WP + 5),PA x (WP + 6) x 0.65,55,208,145.6,314,1.51,2.16,39.0,5.33,3.73
-Divine Ruination,Agrias,unique,damage,PA x (WP + 5),PA x (WP + 6) x 0.65,60,221,154.7,331,1.5,2.14,42.2,5.23,3.66
-Divine Ruination,Agrias,unique,damage,PA x (WP + 5),PA x (WP + 6) x 0.65,65,234,163.8,347,1.48,2.12,42.2,5.54,3.88
-Divine Ruination,Agrias,unique,damage,PA x (WP + 5),PA x (WP + 6) x 0.65,70,247,172.9,364,1.47,2.11,45.5,5.43,3.8
-Divine Ruination,Agrias,unique,damage,PA x (WP + 5),PA x (WP + 6) x 0.65,75,260,182.0,380,1.46,2.09,48.8,5.33,3.73
-Divine Ruination,Agrias,unique,damage,PA x (WP + 5),PA x (WP + 6) x 0.65,80,273,191.1,397,1.45,2.08,48.8,5.6,3.92
-Divine Ruination,Agrias,unique,damage,PA x (WP + 5),PA x (WP + 6) x 0.65,85,273,191.1,413,1.51,2.16,52.0,5.25,3.67
-Divine Ruination,Agrias,unique,damage,PA x (WP + 5),PA x (WP + 6) x 0.65,90,286,200.2,430,1.5,2.15,55.2,5.18,3.62
-Divine Ruination,Agrias,unique,damage,PA x (WP + 5),PA x (WP + 6) x 0.65,95,299,209.3,447,1.49,2.14,55.2,5.41,3.79
-Divine Ruination,Agrias,unique,damage,PA x (WP + 5),PA x (WP + 6) x 0.65,99,312,218.4,460,1.47,2.11,58.5,5.33,3.73
+Judgment Blade (area),Agrias,unique,damage,PA x (WP + 3),PA x (WP + 0) x 0.65,1,77,36.4,135,1.75,3.71,16.2,4.74,2.24
+Judgment Blade (area),Agrias,unique,damage,PA x (WP + 3),PA x (WP + 0) x 0.65,5,77,36.4,148,1.92,4.07,16.2,4.74,2.24
+Judgment Blade (area),Agrias,unique,damage,PA x (WP + 3),PA x (WP + 0) x 0.65,10,88,41.6,165,1.88,3.97,19.5,4.51,2.13
+Judgment Blade (area),Agrias,unique,damage,PA x (WP + 3),PA x (WP + 0) x 0.65,15,99,46.8,182,1.84,3.89,22.8,4.35,2.06
+Judgment Blade (area),Agrias,unique,damage,PA x (WP + 3),PA x (WP + 0) x 0.65,20,110,52.0,198,1.8,3.81,22.8,4.84,2.29
+Judgment Blade (area),Agrias,unique,damage,PA x (WP + 3),PA x (WP + 0) x 0.65,25,121,57.2,215,1.78,3.76,26.0,4.65,2.2
+Judgment Blade (area),Agrias,unique,damage,PA x (WP + 3),PA x (WP + 0) x 0.65,30,132,62.4,231,1.75,3.7,29.2,4.51,2.13
+Judgment Blade (area),Agrias,unique,damage,PA x (WP + 3),PA x (WP + 0) x 0.65,35,143,67.6,248,1.73,3.67,29.2,4.89,2.31
+Judgment Blade (area),Agrias,unique,damage,PA x (WP + 3),PA x (WP + 0) x 0.65,40,154,72.8,264,1.71,3.63,32.5,4.74,2.24
+Judgment Blade (area),Agrias,unique,damage,PA x (WP + 3),PA x (WP + 0) x 0.65,45,154,72.8,281,1.82,3.86,35.8,4.31,2.04
+Judgment Blade (area),Agrias,unique,damage,PA x (WP + 3),PA x (WP + 0) x 0.65,50,165,78.0,298,1.81,3.82,35.8,4.62,2.18
+Judgment Blade (area),Agrias,unique,damage,PA x (WP + 3),PA x (WP + 0) x 0.65,55,176,83.2,314,1.78,3.77,39.0,4.51,2.13
+Judgment Blade (area),Agrias,unique,damage,PA x (WP + 3),PA x (WP + 0) x 0.65,60,187,88.4,331,1.77,3.74,42.2,4.43,2.09
+Judgment Blade (area),Agrias,unique,damage,PA x (WP + 3),PA x (WP + 0) x 0.65,65,198,93.6,347,1.75,3.71,42.2,4.69,2.22
+Judgment Blade (area),Agrias,unique,damage,PA x (WP + 3),PA x (WP + 0) x 0.65,70,209,98.8,364,1.74,3.68,45.5,4.59,2.17
+Judgment Blade (area),Agrias,unique,damage,PA x (WP + 3),PA x (WP + 0) x 0.65,75,220,104.0,380,1.73,3.65,48.8,4.51,2.13
+Judgment Blade (area),Agrias,unique,damage,PA x (WP + 3),PA x (WP + 0) x 0.65,80,231,109.2,397,1.72,3.64,48.8,4.74,2.24
+Judgment Blade (area),Agrias,unique,damage,PA x (WP + 3),PA x (WP + 0) x 0.65,85,231,109.2,413,1.79,3.78,52.0,4.44,2.1
+Judgment Blade (area),Agrias,unique,damage,PA x (WP + 3),PA x (WP + 0) x 0.65,90,242,114.4,430,1.78,3.76,55.2,4.38,2.07
+Judgment Blade (area),Agrias,unique,damage,PA x (WP + 3),PA x (WP + 0) x 0.65,95,253,119.6,447,1.77,3.74,55.2,4.58,2.16
+Judgment Blade (area),Agrias,unique,damage,PA x (WP + 3),PA x (WP + 0) x 0.65,99,264,124.8,460,1.74,3.69,58.5,4.51,2.13
+Cleansing Strike,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 3) x 0.65,1,84,50.1,135,1.61,2.7,16.2,5.17,3.08
+Cleansing Strike,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 3) x 0.65,5,84,50.1,148,1.76,2.96,16.2,5.17,3.08
+Cleansing Strike,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 3) x 0.65,10,96,57.2,165,1.72,2.88,19.5,4.92,2.93
+Cleansing Strike,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 3) x 0.65,15,108,64.4,182,1.69,2.83,22.8,4.75,2.83
+Cleansing Strike,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 3) x 0.65,20,120,71.5,198,1.65,2.77,22.8,5.27,3.14
+Cleansing Strike,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 3) x 0.65,25,132,78.7,215,1.63,2.73,26.0,5.08,3.03
+Cleansing Strike,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 3) x 0.65,30,144,85.8,231,1.6,2.69,29.2,4.92,2.93
+Cleansing Strike,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 3) x 0.65,35,156,93.0,248,1.59,2.67,29.2,5.33,3.18
+Cleansing Strike,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 3) x 0.65,40,168,100.1,264,1.57,2.64,32.5,5.17,3.08
+Cleansing Strike,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 3) x 0.65,45,168,100.1,281,1.67,2.81,35.8,4.7,2.8
+Cleansing Strike,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 3) x 0.65,50,180,107.2,298,1.66,2.78,35.8,5.03,3.0
+Cleansing Strike,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 3) x 0.65,55,192,114.4,314,1.64,2.74,39.0,4.92,2.93
+Cleansing Strike,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 3) x 0.65,60,204,121.5,331,1.62,2.72,42.2,4.83,2.88
+Cleansing Strike,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 3) x 0.65,65,216,128.7,347,1.61,2.7,42.2,5.11,3.05
+Cleansing Strike,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 3) x 0.65,70,228,135.8,364,1.6,2.68,45.5,5.01,2.99
+Cleansing Strike,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 3) x 0.65,75,240,143.0,380,1.58,2.66,48.8,4.92,2.93
+Cleansing Strike,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 3) x 0.65,80,252,150.2,397,1.58,2.64,48.8,5.17,3.08
+Cleansing Strike,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 3) x 0.65,85,252,150.2,413,1.64,2.75,52.0,4.85,2.89
+Cleansing Strike,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 3) x 0.65,90,264,157.3,430,1.63,2.73,55.2,4.78,2.85
+Cleansing Strike,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 3) x 0.65,95,276,164.5,447,1.62,2.72,55.2,5.0,2.98
+Cleansing Strike,Agrias,unique,damage,PA x (WP + 4),PA x (WP + 3) x 0.65,99,288,171.6,460,1.6,2.68,58.5,4.92,2.93
+Northswain's Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 2) x 0.65,1,77,45.5,135,1.75,2.97,16.2,4.74,2.8
+Northswain's Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 2) x 0.65,5,77,45.5,148,1.92,3.25,16.2,4.74,2.8
+Northswain's Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 2) x 0.65,10,88,52.0,165,1.88,3.17,19.5,4.51,2.67
+Northswain's Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 2) x 0.65,15,99,58.5,182,1.84,3.11,22.8,4.35,2.57
+Northswain's Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 2) x 0.65,20,110,65.0,198,1.8,3.05,22.8,4.84,2.86
+Northswain's Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 2) x 0.65,25,121,71.5,215,1.78,3.01,26.0,4.65,2.75
+Northswain's Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 2) x 0.65,30,132,78.0,231,1.75,2.96,29.2,4.51,2.67
+Northswain's Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 2) x 0.65,35,143,84.5,248,1.73,2.93,29.2,4.89,2.89
+Northswain's Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 2) x 0.65,40,154,91.0,264,1.71,2.9,32.5,4.74,2.8
+Northswain's Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 2) x 0.65,45,154,91.0,281,1.82,3.09,35.8,4.31,2.55
+Northswain's Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 2) x 0.65,50,165,97.5,298,1.81,3.06,35.8,4.62,2.73
+Northswain's Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 2) x 0.65,55,176,104.0,314,1.78,3.02,39.0,4.51,2.67
+Northswain's Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 2) x 0.65,60,187,110.5,331,1.77,3.0,42.2,4.43,2.62
+Northswain's Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 2) x 0.65,65,198,117.0,347,1.75,2.97,42.2,4.69,2.77
+Northswain's Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 2) x 0.65,70,209,123.5,364,1.74,2.95,45.5,4.59,2.71
+Northswain's Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 2) x 0.65,75,220,130.0,380,1.73,2.92,48.8,4.51,2.67
+Northswain's Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 2) x 0.65,80,231,136.5,397,1.72,2.91,48.8,4.74,2.8
+Northswain's Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 2) x 0.65,85,231,136.5,413,1.79,3.03,52.0,4.44,2.62
+Northswain's Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 2) x 0.65,90,242,143.0,430,1.78,3.01,55.2,4.38,2.59
+Northswain's Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 2) x 0.65,95,253,149.5,447,1.77,2.99,55.2,4.58,2.71
+Northswain's Strike,Agrias,unique,damage,PA x (WP + 3),PA x (WP + 2) x 0.65,99,264,156.0,460,1.74,2.95,58.5,4.51,2.67
+Hallowed Bolt (area),Agrias,unique,damage,PA x (WP + 5),PA x (WP + 1) x 0.65,1,91,41.0,135,1.48,3.3,16.2,5.6,2.52
+Hallowed Bolt (area),Agrias,unique,damage,PA x (WP + 5),PA x (WP + 1) x 0.65,5,91,41.0,148,1.63,3.61,16.2,5.6,2.52
+Hallowed Bolt (area),Agrias,unique,damage,PA x (WP + 5),PA x (WP + 1) x 0.65,10,104,46.8,165,1.59,3.53,19.5,5.33,2.4
+Hallowed Bolt (area),Agrias,unique,damage,PA x (WP + 5),PA x (WP + 1) x 0.65,15,117,52.6,182,1.56,3.46,22.8,5.14,2.31
+Hallowed Bolt (area),Agrias,unique,damage,PA x (WP + 5),PA x (WP + 1) x 0.65,20,130,58.5,198,1.52,3.38,22.8,5.71,2.57
+Hallowed Bolt (area),Agrias,unique,damage,PA x (WP + 5),PA x (WP + 1) x 0.65,25,143,64.4,215,1.5,3.34,26.0,5.5,2.48
+Hallowed Bolt (area),Agrias,unique,damage,PA x (WP + 5),PA x (WP + 1) x 0.65,30,156,70.2,231,1.48,3.29,29.2,5.33,2.4
+Hallowed Bolt (area),Agrias,unique,damage,PA x (WP + 5),PA x (WP + 1) x 0.65,35,169,76.0,248,1.47,3.26,29.2,5.78,2.6
+Hallowed Bolt (area),Agrias,unique,damage,PA x (WP + 5),PA x (WP + 1) x 0.65,40,182,81.9,264,1.45,3.22,32.5,5.6,2.52
+Hallowed Bolt (area),Agrias,unique,damage,PA x (WP + 5),PA x (WP + 1) x 0.65,45,182,81.9,281,1.54,3.43,35.8,5.09,2.29
+Hallowed Bolt (area),Agrias,unique,damage,PA x (WP + 5),PA x (WP + 1) x 0.65,50,195,87.8,298,1.53,3.4,35.8,5.45,2.45
+Hallowed Bolt (area),Agrias,unique,damage,PA x (WP + 5),PA x (WP + 1) x 0.65,55,208,93.6,314,1.51,3.35,39.0,5.33,2.4
+Hallowed Bolt (area),Agrias,unique,damage,PA x (WP + 5),PA x (WP + 1) x 0.65,60,221,99.5,331,1.5,3.33,42.2,5.23,2.35
+Hallowed Bolt (area),Agrias,unique,damage,PA x (WP + 5),PA x (WP + 1) x 0.65,65,234,105.3,347,1.48,3.3,42.2,5.54,2.49
+Hallowed Bolt (area),Agrias,unique,damage,PA x (WP + 5),PA x (WP + 1) x 0.65,70,247,111.2,364,1.47,3.27,45.5,5.43,2.44
+Hallowed Bolt (area),Agrias,unique,damage,PA x (WP + 5),PA x (WP + 1) x 0.65,75,260,117.0,380,1.46,3.25,48.8,5.33,2.4
+Hallowed Bolt (area),Agrias,unique,damage,PA x (WP + 5),PA x (WP + 1) x 0.65,80,273,122.9,397,1.45,3.23,48.8,5.6,2.52
+Hallowed Bolt (area),Agrias,unique,damage,PA x (WP + 5),PA x (WP + 1) x 0.65,85,273,122.9,413,1.51,3.36,52.0,5.25,2.36
+Hallowed Bolt (area),Agrias,unique,damage,PA x (WP + 5),PA x (WP + 1) x 0.65,90,286,128.7,430,1.5,3.34,55.2,5.18,2.33
+Hallowed Bolt (area),Agrias,unique,damage,PA x (WP + 5),PA x (WP + 1) x 0.65,95,299,134.6,447,1.49,3.32,55.2,5.41,2.44
+Hallowed Bolt (area),Agrias,unique,damage,PA x (WP + 5),PA x (WP + 1) x 0.65,99,312,140.4,460,1.47,3.28,58.5,5.33,2.4
+Divine Ruination (area),Agrias,unique,damage,PA x (WP + 6),PA x (WP + 1) x 0.65,1,98,41.0,135,1.38,3.3,16.2,6.03,2.52
+Divine Ruination (area),Agrias,unique,damage,PA x (WP + 6),PA x (WP + 1) x 0.65,5,98,41.0,148,1.51,3.61,16.2,6.03,2.52
+Divine Ruination (area),Agrias,unique,damage,PA x (WP + 6),PA x (WP + 1) x 0.65,10,112,46.8,165,1.47,3.53,19.5,5.74,2.4
+Divine Ruination (area),Agrias,unique,damage,PA x (WP + 6),PA x (WP + 1) x 0.65,15,126,52.6,182,1.44,3.46,22.8,5.54,2.31
+Divine Ruination (area),Agrias,unique,damage,PA x (WP + 6),PA x (WP + 1) x 0.65,20,140,58.5,198,1.41,3.38,22.8,6.15,2.57
+Divine Ruination (area),Agrias,unique,damage,PA x (WP + 6),PA x (WP + 1) x 0.65,25,154,64.4,215,1.4,3.34,26.0,5.92,2.48
+Divine Ruination (area),Agrias,unique,damage,PA x (WP + 6),PA x (WP + 1) x 0.65,30,168,70.2,231,1.38,3.29,29.2,5.74,2.4
+Divine Ruination (area),Agrias,unique,damage,PA x (WP + 6),PA x (WP + 1) x 0.65,35,182,76.0,248,1.36,3.26,29.2,6.22,2.6
+Divine Ruination (area),Agrias,unique,damage,PA x (WP + 6),PA x (WP + 1) x 0.65,40,196,81.9,264,1.35,3.22,32.5,6.03,2.52
+Divine Ruination (area),Agrias,unique,damage,PA x (WP + 6),PA x (WP + 1) x 0.65,45,196,81.9,281,1.43,3.43,35.8,5.48,2.29
+Divine Ruination (area),Agrias,unique,damage,PA x (WP + 6),PA x (WP + 1) x 0.65,50,210,87.8,298,1.42,3.4,35.8,5.87,2.45
+Divine Ruination (area),Agrias,unique,damage,PA x (WP + 6),PA x (WP + 1) x 0.65,55,224,93.6,314,1.4,3.35,39.0,5.74,2.4
+Divine Ruination (area),Agrias,unique,damage,PA x (WP + 6),PA x (WP + 1) x 0.65,60,238,99.5,331,1.39,3.33,42.2,5.63,2.35
+Divine Ruination (area),Agrias,unique,damage,PA x (WP + 6),PA x (WP + 1) x 0.65,65,252,105.3,347,1.38,3.3,42.2,5.96,2.49
+Divine Ruination (area),Agrias,unique,damage,PA x (WP + 6),PA x (WP + 1) x 0.65,70,266,111.2,364,1.37,3.27,45.5,5.85,2.44
+Divine Ruination (area),Agrias,unique,damage,PA x (WP + 6),PA x (WP + 1) x 0.65,75,280,117.0,380,1.36,3.25,48.8,5.74,2.4
+Divine Ruination (area),Agrias,unique,damage,PA x (WP + 6),PA x (WP + 1) x 0.65,80,294,122.9,397,1.35,3.23,48.8,6.03,2.52
+Divine Ruination (area),Agrias,unique,damage,PA x (WP + 6),PA x (WP + 1) x 0.65,85,294,122.9,413,1.4,3.36,52.0,5.65,2.36
+Divine Ruination (area),Agrias,unique,damage,PA x (WP + 6),PA x (WP + 1) x 0.65,90,308,128.7,430,1.4,3.34,55.2,5.57,2.33
+Divine Ruination (area),Agrias,unique,damage,PA x (WP + 6),PA x (WP + 1) x 0.65,95,322,134.6,447,1.39,3.32,55.2,5.83,2.44
+Divine Ruination (area),Agrias,unique,damage,PA x (WP + 6),PA x (WP + 1) x 0.65,99,336,140.4,460,1.37,3.28,58.5,5.74,2.4
 Crush / Duskblade / Shadowblade,Meliadoul,unique,damage,PA x WP,PA x WP x 0.65,1,56,36.4,135,2.41,3.71,16.2,3.45,2.24
 Crush / Duskblade / Shadowblade,Meliadoul,unique,damage,PA x WP,PA x WP x 0.65,5,64,41.6,148,2.31,3.56,16.2,3.94,2.56
 Crush / Duskblade / Shadowblade,Meliadoul,unique,damage,PA x WP,PA x WP x 0.65,10,72,46.8,165,2.29,3.53,19.5,3.69,2.4
@@ -860,69 +881,69 @@ Infernal Strike,Dark Knight,unique,damage,PA x WP x 0.8,PA x WP x 0.65 (formula 
 Infernal Strike,Dark Knight,unique,damage,PA x WP x 0.8,PA x WP x 0.65 (formula 47),90,88.0,71.5,430,4.89,6.01,55.2,1.59,1.29
 Infernal Strike,Dark Knight,unique,damage,PA x WP x 0.8,PA x WP x 0.65 (formula 47),95,92.0,74.8,447,4.86,5.98,55.2,1.67,1.35
 Infernal Strike,Dark Knight,unique,damage,PA x WP x 0.8,PA x WP x 0.65 (formula 47),99,96.0,78.0,460,4.79,5.9,58.5,1.64,1.33
-Crushing Blow,Dark Knight,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,1,49,36.4,135,2.76,3.71,16.2,3.02,2.24
-Crushing Blow,Dark Knight,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,5,49,36.4,148,3.02,4.07,16.2,3.02,2.24
-Crushing Blow,Dark Knight,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,10,56,41.6,165,2.95,3.97,19.5,2.87,2.13
-Crushing Blow,Dark Knight,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,15,63,46.8,182,2.89,3.89,22.8,2.77,2.06
-Crushing Blow,Dark Knight,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,20,70,52.0,198,2.83,3.81,22.8,3.08,2.29
-Crushing Blow,Dark Knight,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,25,77,57.2,215,2.79,3.76,26.0,2.96,2.2
-Crushing Blow,Dark Knight,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,30,84,62.4,231,2.75,3.7,29.2,2.87,2.13
-Crushing Blow,Dark Knight,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,35,91,67.6,248,2.73,3.67,29.2,3.11,2.31
-Crushing Blow,Dark Knight,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,40,98,72.8,264,2.69,3.63,32.5,3.02,2.24
-Crushing Blow,Dark Knight,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,45,98,72.8,281,2.87,3.86,35.8,2.74,2.04
-Crushing Blow,Dark Knight,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,50,105,78.0,298,2.84,3.82,35.8,2.94,2.18
-Crushing Blow,Dark Knight,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,55,112,83.2,314,2.8,3.77,39.0,2.87,2.13
-Crushing Blow,Dark Knight,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,60,119,88.4,331,2.78,3.74,42.2,2.82,2.09
-Crushing Blow,Dark Knight,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,65,126,93.6,347,2.75,3.71,42.2,2.98,2.22
-Crushing Blow,Dark Knight,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,70,133,98.8,364,2.74,3.68,45.5,2.92,2.17
-Crushing Blow,Dark Knight,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,75,140,104.0,380,2.71,3.65,48.8,2.87,2.13
-Crushing Blow,Dark Knight,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,80,147,109.2,397,2.7,3.64,48.8,3.02,2.24
-Crushing Blow,Dark Knight,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,85,147,109.2,413,2.81,3.78,52.0,2.83,2.1
-Crushing Blow,Dark Knight,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,90,154,114.4,430,2.79,3.76,55.2,2.79,2.07
-Crushing Blow,Dark Knight,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,95,161,119.6,447,2.78,3.74,55.2,2.91,2.16
-Crushing Blow,Dark Knight,unique,damage,PA x (WP + 2),PA x (WP + 3) x 0.65,99,168,124.8,460,2.74,3.69,58.5,2.87,2.13
-Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 3),PA x (WP + 3) x 0.65,1,56,36.4,135,2.41,3.71,16.2,3.45,2.24
-Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 3),PA x (WP + 3) x 0.65,5,56,36.4,148,2.64,4.07,16.2,3.45,2.24
-Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 3),PA x (WP + 3) x 0.65,10,64,41.6,165,2.58,3.97,19.5,3.28,2.13
-Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 3),PA x (WP + 3) x 0.65,15,72,46.8,182,2.53,3.89,22.8,3.16,2.06
-Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 3),PA x (WP + 3) x 0.65,20,80,52.0,198,2.48,3.81,22.8,3.52,2.29
-Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 3),PA x (WP + 3) x 0.65,25,88,57.2,215,2.44,3.76,26.0,3.38,2.2
-Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 3),PA x (WP + 3) x 0.65,30,96,62.4,231,2.41,3.7,29.2,3.28,2.13
-Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 3),PA x (WP + 3) x 0.65,35,104,67.6,248,2.38,3.67,29.2,3.56,2.31
-Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 3),PA x (WP + 3) x 0.65,40,112,72.8,264,2.36,3.63,32.5,3.45,2.24
-Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 3),PA x (WP + 3) x 0.65,45,112,72.8,281,2.51,3.86,35.8,3.13,2.04
-Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 3),PA x (WP + 3) x 0.65,50,120,78.0,298,2.48,3.82,35.8,3.36,2.18
-Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 3),PA x (WP + 3) x 0.65,55,128,83.2,314,2.45,3.77,39.0,3.28,2.13
-Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 3),PA x (WP + 3) x 0.65,60,136,88.4,331,2.43,3.74,42.2,3.22,2.09
-Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 3),PA x (WP + 3) x 0.65,65,144,93.6,347,2.41,3.71,42.2,3.41,2.22
-Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 3),PA x (WP + 3) x 0.65,70,152,98.8,364,2.39,3.68,45.5,3.34,2.17
-Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 3),PA x (WP + 3) x 0.65,75,160,104.0,380,2.38,3.65,48.8,3.28,2.13
-Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 3),PA x (WP + 3) x 0.65,80,168,109.2,397,2.36,3.64,48.8,3.45,2.24
-Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 3),PA x (WP + 3) x 0.65,85,168,109.2,413,2.46,3.78,52.0,3.23,2.1
-Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 3),PA x (WP + 3) x 0.65,90,176,114.4,430,2.44,3.76,55.2,3.19,2.07
-Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 3),PA x (WP + 3) x 0.65,95,184,119.6,447,2.43,3.74,55.2,3.33,2.16
-Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 3),PA x (WP + 3) x 0.65,99,192,124.8,460,2.4,3.69,58.5,3.28,2.13
-Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA),same x 0.65,1,78.0,50.7,135,1.73,2.66,16.2,4.8,3.12
-Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA),same x 0.65,5,82.8,53.8,148,1.79,2.75,16.2,5.1,3.31
-Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA),same x 0.65,10,102.5,66.6,165,1.61,2.48,19.5,5.26,3.42
-Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA),same x 0.65,15,124.5,80.9,182,1.46,2.25,22.8,5.47,3.56
-Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA),same x 0.65,20,138.2,89.8,198,1.43,2.2,22.8,6.07,3.95
-Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA),same x 0.65,25,163.2,106.1,215,1.32,2.03,26.0,6.28,4.08
-Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA),same x 0.65,30,189.9,123.4,231,1.22,1.87,29.2,6.49,4.22
-Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA),same x 0.65,35,205.9,133.8,248,1.2,1.85,29.2,7.04,4.58
-Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA),same x 0.65,40,235.6,153.1,264,1.12,1.72,32.5,7.25,4.71
-Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA),same x 0.65,45,255.6,166.1,281,1.1,1.69,35.8,7.15,4.65
-Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA),same x 0.65,50,288.3,187.4,298,1.03,1.59,35.8,8.06,5.24
-Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA),same x 0.65,55,307.3,199.7,314,1.02,1.57,39.0,7.88,5.12
-Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA),same x 0.65,60,343.0,223.0,331,0.97,1.48,42.2,8.12,5.28
-Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA),same x 0.65,65,381.0,247.7,347,0.91,1.4,42.2,9.02,5.86
-Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA),same x 0.65,70,420.7,273.5,364,0.87,1.33,45.5,9.25,6.01
-Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA),same x 0.65,75,442.7,287.8,380,0.86,1.32,48.8,9.08,5.9
-Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA),same x 0.65,80,485.4,315.5,397,0.82,1.26,48.8,9.96,6.47
-Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA),same x 0.65,85,512.4,333.1,413,0.81,1.24,52.0,9.85,6.41
-Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA),same x 0.65,90,558.1,362.8,430,0.77,1.19,55.2,10.1,6.57
-Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA),same x 0.65,95,583.1,379.0,447,0.77,1.18,55.2,10.55,6.86
-Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA),same x 0.65,99,630.9,410.1,460,0.73,1.12,58.5,10.78,7.01
+Crushing Blow,Dark Knight,unique,damage,PA x (WP + 3) x 0.65,PA x (WP + 2) x 0.65,1,36.4,31.9,135,3.71,4.24,16.2,2.24,1.96
+Crushing Blow,Dark Knight,unique,damage,PA x (WP + 3) x 0.65,PA x (WP + 2) x 0.65,5,36.4,31.9,148,4.07,4.65,16.2,2.24,1.96
+Crushing Blow,Dark Knight,unique,damage,PA x (WP + 3) x 0.65,PA x (WP + 2) x 0.65,10,41.6,36.4,165,3.97,4.53,19.5,2.13,1.87
+Crushing Blow,Dark Knight,unique,damage,PA x (WP + 3) x 0.65,PA x (WP + 2) x 0.65,15,46.8,41.0,182,3.89,4.44,22.8,2.06,1.8
+Crushing Blow,Dark Knight,unique,damage,PA x (WP + 3) x 0.65,PA x (WP + 2) x 0.65,20,52.0,45.5,198,3.81,4.35,22.8,2.29,2.0
+Crushing Blow,Dark Knight,unique,damage,PA x (WP + 3) x 0.65,PA x (WP + 2) x 0.65,25,57.2,50.1,215,3.76,4.3,26.0,2.2,1.93
+Crushing Blow,Dark Knight,unique,damage,PA x (WP + 3) x 0.65,PA x (WP + 2) x 0.65,30,62.4,54.6,231,3.7,4.23,29.2,2.13,1.87
+Crushing Blow,Dark Knight,unique,damage,PA x (WP + 3) x 0.65,PA x (WP + 2) x 0.65,35,67.6,59.1,248,3.67,4.19,29.2,2.31,2.02
+Crushing Blow,Dark Knight,unique,damage,PA x (WP + 3) x 0.65,PA x (WP + 2) x 0.65,40,72.8,63.7,264,3.63,4.14,32.5,2.24,1.96
+Crushing Blow,Dark Knight,unique,damage,PA x (WP + 3) x 0.65,PA x (WP + 2) x 0.65,45,72.8,63.7,281,3.86,4.41,35.8,2.04,1.78
+Crushing Blow,Dark Knight,unique,damage,PA x (WP + 3) x 0.65,PA x (WP + 2) x 0.65,50,78.0,68.2,298,3.82,4.37,35.8,2.18,1.91
+Crushing Blow,Dark Knight,unique,damage,PA x (WP + 3) x 0.65,PA x (WP + 2) x 0.65,55,83.2,72.8,314,3.77,4.31,39.0,2.13,1.87
+Crushing Blow,Dark Knight,unique,damage,PA x (WP + 3) x 0.65,PA x (WP + 2) x 0.65,60,88.4,77.4,331,3.74,4.28,42.2,2.09,1.83
+Crushing Blow,Dark Knight,unique,damage,PA x (WP + 3) x 0.65,PA x (WP + 2) x 0.65,65,93.6,81.9,347,3.71,4.24,42.2,2.22,1.94
+Crushing Blow,Dark Knight,unique,damage,PA x (WP + 3) x 0.65,PA x (WP + 2) x 0.65,70,98.8,86.5,364,3.68,4.21,45.5,2.17,1.9
+Crushing Blow,Dark Knight,unique,damage,PA x (WP + 3) x 0.65,PA x (WP + 2) x 0.65,75,104.0,91.0,380,3.65,4.18,48.8,2.13,1.87
+Crushing Blow,Dark Knight,unique,damage,PA x (WP + 3) x 0.65,PA x (WP + 2) x 0.65,80,109.2,95.5,397,3.64,4.15,48.8,2.24,1.96
+Crushing Blow,Dark Knight,unique,damage,PA x (WP + 3) x 0.65,PA x (WP + 2) x 0.65,85,109.2,95.5,413,3.78,4.32,52.0,2.1,1.84
+Crushing Blow,Dark Knight,unique,damage,PA x (WP + 3) x 0.65,PA x (WP + 2) x 0.65,90,114.4,100.1,430,3.76,4.3,55.2,2.07,1.81
+Crushing Blow,Dark Knight,unique,damage,PA x (WP + 3) x 0.65,PA x (WP + 2) x 0.65,95,119.6,104.7,447,3.74,4.27,55.2,2.16,1.89
+Crushing Blow,Dark Knight,unique,damage,PA x (WP + 3) x 0.65,PA x (WP + 2) x 0.65,99,124.8,109.2,460,3.69,4.21,58.5,2.13,1.87
+Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 2) x 0.65,PA x (WP + 1) x 0.65,1,31.9,27.3,135,4.24,4.95,16.2,1.96,1.68
+Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 2) x 0.65,PA x (WP + 1) x 0.65,5,31.9,27.3,148,4.65,5.42,16.2,1.96,1.68
+Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 2) x 0.65,PA x (WP + 1) x 0.65,10,36.4,31.2,165,4.53,5.29,19.5,1.87,1.6
+Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 2) x 0.65,PA x (WP + 1) x 0.65,15,41.0,35.1,182,4.44,5.19,22.8,1.8,1.54
+Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 2) x 0.65,PA x (WP + 1) x 0.65,20,45.5,39.0,198,4.35,5.08,22.8,2.0,1.71
+Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 2) x 0.65,PA x (WP + 1) x 0.65,25,50.1,42.9,215,4.3,5.01,26.0,1.93,1.65
+Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 2) x 0.65,PA x (WP + 1) x 0.65,30,54.6,46.8,231,4.23,4.94,29.2,1.87,1.6
+Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 2) x 0.65,PA x (WP + 1) x 0.65,35,59.1,50.7,248,4.19,4.89,29.2,2.02,1.73
+Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 2) x 0.65,PA x (WP + 1) x 0.65,40,63.7,54.6,264,4.14,4.84,32.5,1.96,1.68
+Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 2) x 0.65,PA x (WP + 1) x 0.65,45,63.7,54.6,281,4.41,5.15,35.8,1.78,1.53
+Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 2) x 0.65,PA x (WP + 1) x 0.65,50,68.2,58.5,298,4.37,5.09,35.8,1.91,1.64
+Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 2) x 0.65,PA x (WP + 1) x 0.65,55,72.8,62.4,314,4.31,5.03,39.0,1.87,1.6
+Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 2) x 0.65,PA x (WP + 1) x 0.65,60,77.4,66.3,331,4.28,4.99,42.2,1.83,1.57
+Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 2) x 0.65,PA x (WP + 1) x 0.65,65,81.9,70.2,347,4.24,4.94,42.2,1.94,1.66
+Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 2) x 0.65,PA x (WP + 1) x 0.65,70,86.5,74.1,364,4.21,4.91,45.5,1.9,1.63
+Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 2) x 0.65,PA x (WP + 1) x 0.65,75,91.0,78.0,380,4.18,4.87,48.8,1.87,1.6
+Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 2) x 0.65,PA x (WP + 1) x 0.65,80,95.5,81.9,397,4.15,4.85,48.8,1.96,1.68
+Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 2) x 0.65,PA x (WP + 1) x 0.65,85,95.5,81.9,413,4.32,5.04,52.0,1.84,1.58
+Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 2) x 0.65,PA x (WP + 1) x 0.65,90,100.1,85.8,430,4.3,5.01,55.2,1.81,1.55
+Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 2) x 0.65,PA x (WP + 1) x 0.65,95,104.7,89.7,447,4.27,4.98,55.2,1.89,1.62
+Abyssal Blade (adjacent),Dark Knight,unique,damage,PA x (WP + 2) x 0.65,PA x (WP + 1) x 0.65,99,109.2,93.6,460,4.21,4.91,58.5,1.87,1.6
+Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA) x 0.65,same x 0.65 x 0.5,1,50.7,25.4,135,2.66,5.33,16.2,3.12,1.56
+Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA) x 0.65,same x 0.65 x 0.5,5,53.8,26.9,148,2.75,5.5,16.2,3.31,1.66
+Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA) x 0.65,same x 0.65 x 0.5,10,66.6,33.3,165,2.48,4.95,19.5,3.42,1.71
+Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA) x 0.65,same x 0.65 x 0.5,15,80.9,40.5,182,2.25,4.5,22.8,3.56,1.78
+Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA) x 0.65,same x 0.65 x 0.5,20,89.8,44.9,198,2.2,4.41,22.8,3.95,1.97
+Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA) x 0.65,same x 0.65 x 0.5,25,106.1,53.0,215,2.03,4.05,26.0,4.08,2.04
+Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA) x 0.65,same x 0.65 x 0.5,30,123.4,61.7,231,1.87,3.74,29.2,4.22,2.11
+Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA) x 0.65,same x 0.65 x 0.5,35,133.8,66.9,248,1.85,3.71,29.2,4.58,2.29
+Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA) x 0.65,same x 0.65 x 0.5,40,153.1,76.6,264,1.72,3.45,32.5,4.71,2.36
+Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA) x 0.65,same x 0.65 x 0.5,45,166.1,83.1,281,1.69,3.38,35.8,4.65,2.32
+Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA) x 0.65,same x 0.65 x 0.5,50,187.4,93.7,298,1.59,3.18,35.8,5.24,2.62
+Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA) x 0.65,same x 0.65 x 0.5,55,199.7,99.9,314,1.57,3.14,39.0,5.12,2.56
+Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA) x 0.65,same x 0.65 x 0.5,60,223.0,111.5,331,1.48,2.97,42.2,5.28,2.64
+Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA) x 0.65,same x 0.65 x 0.5,65,247.7,123.8,347,1.4,2.8,42.2,5.86,2.93
+Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA) x 0.65,same x 0.65 x 0.5,70,273.5,136.7,364,1.33,2.66,45.5,6.01,3.0
+Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA) x 0.65,same x 0.65 x 0.5,75,287.8,143.9,380,1.32,2.64,48.8,5.9,2.95
+Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA) x 0.65,same x 0.65 x 0.5,80,315.5,157.8,397,1.26,2.52,48.8,6.47,3.24
+Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA) x 0.65,same x 0.65 x 0.5,85,333.1,166.5,413,1.24,2.48,52.0,6.41,3.2
+Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA) x 0.65,same x 0.65 x 0.5,90,362.8,181.4,430,1.19,2.37,55.2,6.57,3.28
+Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA) x 0.65,same x 0.65 x 0.5,95,379.0,189.5,447,1.18,2.36,55.2,6.86,3.43
+Unholy Sacrifice,Dark Knight,unique,damage,MA x (PA + 0.3 max HP / MA) x 0.65,same x 0.65 x 0.5,99,410.1,205.0,460,1.12,2.24,58.5,7.01,3.5
 Braver,Cloud,unique,damage,MA x 8,MA x 4 x 0.65,1,48,15.6,135,2.81,8.65,16.2,2.95,0.96
 Braver,Cloud,unique,damage,MA x 8,MA x 4 x 0.65,5,56,18.2,148,2.64,8.13,16.2,3.45,1.12
 Braver,Cloud,unique,damage,MA x 8,MA x 4 x 0.65,10,64,20.8,165,2.58,7.93,19.5,3.28,1.07

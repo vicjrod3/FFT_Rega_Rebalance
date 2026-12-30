@@ -9,7 +9,10 @@ Usage: python -I -X utf8 tools/unique_core.py <FF16Tools.CLI.exe> <work dir>"""
 import glob, os, shutil, sqlite3, subprocess, sys
 TOOL, WORK = sys.argv[1:3]
 MOD = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'FFT.Regabonds.Rebalance')
-POWER = {155: 3, 156: 4, 157: 3, 158: 5, 159: 6, 219: 3,   # Holy Sword (formula 45) +1 each; Crushing Blow (103)
+# Regabond 2026-12-30 (F2, F3, Judgment Blade): Holy Sword on flat knight swords (WP 8): single-target x2/3 (Cleansing 3,
+# Northswain 2); the area ones at or near Agrias's own attack (Judgment Blade 0 = 1.0x, Hallowed Bolt and Divine
+# Ruination 1 = 1.125x); Crushing Blow 2, Abyssal Blade 1.
+POWER = {155: 0, 156: 3, 157: 2, 158: 1, 159: 1, 219: 2, 220: 1,   # Holy Sword (formula 45) +1 each; Crushing Blow (103)
          257: 4, 258: 6, 261: 8, 263: 9, 264: 11,         # Cloud: Braver, Cross Slash, Meteorain, Omnislash, Cherry Blossom (78)
          248: 5, 249: 5, 250: 5, 255: 10,                 # Reis: Ice/Fire/Thunder Breath (78), Holy Breath (now 78)
          337: 8, 338: 8, 339: 8, 334: 11, 347: 12,
