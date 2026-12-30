@@ -47,6 +47,38 @@ headers of WotL Restoration's reference tables (its TableData comments, by Dana 
 - Status byte 0, so no on-hit row.
 - Whether Throw (ability 393) runs the weapon's on-hit status is **not known**.
 
+## How an item is put together (the how-to, for whichever slots Regabond frees)
+
+**Item record (ItemData.xml, modloader; ids 0-260)**
+- Category (bomb 0x21, consumable 0x22, ...), type flags (weapon slot, rare), AdditionalDataId (the sub-table row),
+  EquipBonusId, Price, ShopAvailability.
+- WotL Restoration's WotLItemData.xml does the same for 261-315 (its ItemCategory adds FellSword 35).
+
+**Sub-record by kind**
+- Weapon or throwable: ItemWeaponData (8 bytes: range, flags, formula, power, evade, element, on-hit options row).
+  - The on-hit row points at ItemOptionsData (which statuses, all/random/separate/cancel).
+  - The chance is fixed in code (19%), except where our proc hook sets it.
+- Consumable: its 3-byte chemist row (formula id, amount, inflicted status).
+  - Its animation and effect come from the paired Item ability (368 + n for item 240 + n), so a retheme also renames
+    that ability.
+- Shield, armour, accessory: their own sub-tables (evade, HP/MP bonus).
+
+**Text**
+- item.en.nxd (all 6 copies, as with abilities): Name, NameSingular, NamePlural, Description, UiItemCategoryId,
+  SortOrder.
+- A retheme of a consumable also needs the paired ability's row in ability.en.nxd (name, description).
+
+**Shops**
+- ItemShopsData.xml: Shops is the list of towns.
+- ItemData ShopAvailability: the chapter or story point.
+- teststock (test 4) showed both can be "set" and the item still hidden. Defender stayed out of Gariland, so a third
+  gate exists (likely a rare flag or the item-order lists, which are filled for ids 1..260 only). Check it before
+  relying on shops for a new item.
+
+**Item command and Throw**
+- The Item command lists only items 240-253 that the unit carries (inventory count).
+- Throw and Throw Bombs list weapon-slot items 0-255 of the throw categories. Enemies skip the count check.
+
 ## Options
 
 **I1-I4 (Brave/Faith items)**
@@ -71,13 +103,14 @@ headers of WotL Restoration's reference tables (its TableData comments, by Dana 
 
 Chemists already have Throw Bombs (393, Items slot 15, 2.39.1), and Ninjas have it in Throw.
 
-## Built (removable test switch, off unless the file exists)
+## Built (removable test switch, off unless the file exists; it claims no item id)
 - **Tests\oilbomb.txt:** Snowmelt Bomb (126) gets Elements None and OptionsAbilityId 101 (Oil).
   - The name and text stay Snowmelt's for the test.
   - The test: throw it at an enemy. Watch for Oil on the target and for a proc line in the battle log.
   - The result decides between data-only (O-A as is) and O-A plus the small ability-393 hook.
 
 ## Needs from Regabond
-1. Which four consumables I1-I4 replace, or the paired two-item version.
+(Regabond is choosing which items to scavenge or merge to free slots, 2026-12-30. Nothing is claimed or built until then.)
+1. Which slots I1-I4 take (the I-A list above is only a suggestion), or the paired two-item version.
 2. O-A: Snowmelt (or Flameburst / Spark) becomes the Oil Bomb?
 3. Test: `oilbomb.txt` in the next batched run.
