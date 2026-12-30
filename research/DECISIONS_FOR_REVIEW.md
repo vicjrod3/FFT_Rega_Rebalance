@@ -394,3 +394,28 @@ Each entry: the question, what I chose, why. Everything here can be changed with
 - Oil Bomb id-283 probe: approved in principle; folded into the next batched test run, no launch for it alone.
 - Brave/Faith abilities: only action id 40 is free (research/brave_faith_ids.md); Regabond to pick which slots to
   repurpose for the other two.
+
+## 2026-12-30 formula map (research/formula_map.md)
+
+These are my calls, made under Regabond's "best call on ambiguous ones":
+- **Monster formula 49 users (Bomblet, Choco Pellets, Spin Punch, Feral Spin, Heave, Snakecharm):** put in the core,
+  but they keep the game's PA × (PA + Y) / 2. That's about 0.65× of what they did. They hit about like a monster's
+  normal attack.
+- **Formula 55 is now in the core.**
+  - Rush goes from an average of 25 to 16 at Lv30. Fine: Regabond wanted Rush for its knockback.
+  - Throw Stone goes from 15 to 10. It stays weak on purpose.
+  - Cat Scratch is 30 and Tail Sweep 53.
+- **Constructs (Destroy, Compress, Dispose, Pulverize):** put in the core with Y halved, at about 43–68 at Lv30. They
+  were 132–210.
+- **Jump:** put in the core. A spear Jump is 1.5× a normal attack (118 at Lv30), which is the vanilla ratio. It was
+  2.3×.
+- **Heaven's line (Celestial Void .. Divinity):** moved to formula 78 (MA × Y) on spell tiers 1–3. That's 29–65 at
+  Lv30; it was 106–184.
+- **Nether line:** put in the core, Y kept. Its inverse Faith already keeps it moderate against normal Faith.
+- **Tri-Thunder, Tri-Flame and Nanoflare:** moved off the formula 30 re-dispatch to formula 78. Tri-Flame goes from
+  244 to 77 at Lv30.
+- **Left as they are:**
+  - Missing-HP damage (Revengeance and others).
+  - The percentage formulas.
+  - The monster heals (MA × 1–3).
+  - Zodiark (Y58, about 2× Bahamut). It's in the core already, and it's Regabond's number.

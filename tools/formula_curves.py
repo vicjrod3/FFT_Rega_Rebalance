@@ -1,0 +1,151 @@
+"""Formula curves (2026-12-30): before/after damage and heal numbers per level for every ability family the formula pass
+touched, from one stat model. Writes balance/formula_curves.csv and balance/formula_curves_assumptions.md, and prints a
+Lv30 / Lv50 table for research/formula_map.md. Old = the mod before the 2026-12-30 formula pass; new = after it.
+Usage: python -I -X utf8 tools/formula_curves.py"""
+import csv, os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, 'balance')
+LEVELS = [1] + list(range(5, 100, 5)) + [99]
+CORE = 0.65            # DamageCore x0.65 (spread averages to 1)
+BRAVE, FAITH = 70, 65
+FAITH_F = FAITH * FAITH / 10000
+
+
+def raw(l): return 6 + 0.142 * (l - 1)            # raw PA / MA before the job multiplier (base 6, growth C = 40)
+def raw_hp(l): return 65 + 2.07 * (l - 1)          # raw HP before the job multiplier (base 65, growth C = 30)
+def wp(l): return 4 + 0.2 * l                      # a same-level weapon's WP (10 at Lv30, 14 at Lv50)
+def squire_hp(l): return raw_hp(l) * 1.58 + 1.1 * l  # target: a same-level Squire with level-appropriate armour
+
+
+# users: PA, MA multipliers (and HP for the Dark Knight)
+U = {
+    'Squire': (1.0, 1.0), 'Knight': (1.15, 0.75), 'Monk': (1.3, 1.0), 'Samurai': (1.1, 0.9), 'Geomancer': (0.85, 0.85),
+    'Black Mage': (0.7, 1.25), 'White Mage': (0.8, 1.2), 'Summoner': (0.8, 1.2), 'Bard': (0.95, 0.95), 'Dragoon': (1.2, 0.75),
+    'Agrias': (1.2, 1.1), 'Meliadoul': (1.3, 1.0), 'Dark Knight': (1.2, 1.0), 'Cloud': (1.15, 1.15), 'Reis': (1.4, 1.4),
+    'Heaven/Nether user': (1.1, 1.1), 'Construct': (1.3, 0.8), 'Monster': (1.0, 1.0), 'Hydra line': (1.0, 1.3),
+}
+
+
+def pa(u, l): return raw(l) * U[u][0]
+def ma(u, l): return raw(l) * U[u][1]
+def punch_xa(p, brawler=True): return p * (BRAVE + 130) * 3 / 400 * (1.5 if brawler else 1)
+def punch(p): return punch_xa(p) * 2 * CORE
+def attack(u, l): return pa(u, l) * wp(l) * CORE      # a normal sword attack, in the core (unchanged by this pass)
+
+
+ROWS = []  # (ability, user, category, formula_old, formula_new, old(l), new(l), kind)
+
+
+def add(name, user, cat, fo, fn, old, new, kind='damage'):
+    ROWS.append((name, user, cat, fo, fn, old, new, kind))
+
+
+# reference rows (unchanged)
+for u in ('Squire', 'Knight', 'Agrias'):
+    add(f'Attack (sword)', u, 'physical', 'PA x WP x 0.65', 'same', lambda l, u=u: attack(u, l), lambda l, u=u: attack(u, l))
+add('Attack (fists)', 'Monk', 'physical', 'punch (PA, Brave, Brawler) x 0.65', 'same', lambda l: punch(pa('Monk', l)), lambda l: punch(pa('Monk', l)))
+for nm, y in (('Fire', 9), ('Fira', 14), ('Firaga', 18), ('Firaja', 24)):
+    add(nm, 'Black Mage', 'magic', f'MA x {y} x Faith x 0.65', 'same', lambda l, y=y: ma('Black Mage', l) * y * FAITH_F * CORE,
+        lambda l, y=y: ma('Black Mage', l) * y * FAITH_F * CORE)
+
+# Monk
+for nm, yo, pct in (('Cyclone', 0, 0.8), ('Aurablast', 2, 0.9), ('Shockwave', 0, 0.8)):
+    add(nm, 'Monk', 'physical', f'1.5PA x (PA + {yo}) / 2', f'{pct} punch', lambda l, yo=yo: 1.5 * pa('Monk', l) * (pa('Monk', l) + yo) / 2,
+        lambda l, pct=pct: punch(pa('Monk', l)) * pct)
+add('Pummel (average)', 'Monk', 'physical', '(1.5PA + PA / 2) x 1..9 hits', '2-4 blows of half a punch',
+    lambda l: (1.5 * pa('Monk', l) + pa('Monk', l) / 2) * 5, lambda l: punch(pa('Monk', l)) * 0.5 * 3)
+add('Ashura (Iaido)', 'Samurai', 'physical', 'PA x (PA + 2) / 2', '1.2 punch stat, no Brawler',
+    lambda l: pa('Samurai', l) * (pa('Samurai', l) + 2) / 2, lambda l: punch_xa(pa('Samurai', l), False) * 1.2 * 2 * CORE)
+add('Chakra (HP)', 'Monk', 'heal', 'PA x 5 x 1.5', 'PA x 3 x 1.5', lambda l: pa('Monk', l) * 7.5, lambda l: pa('Monk', l) * 4.5, 'heal')
+
+# Squire
+add('Rush (average)', 'Squire', 'physical', 'PA x 1..4', 'PA x 1..4 x 0.65', lambda l: pa('Squire', l) * 2.5, lambda l: pa('Squire', l) * 2.5 * CORE)
+add('Throw Stone (average)', 'Squire', 'physical', 'PA x 1..2', 'PA x 1..2 x 0.65', lambda l: pa('Squire', l) * 1.5, lambda l: pa('Squire', l) * 1.5 * CORE)
+
+# Samurai
+for nm, yo, yn in (('Kotetsu', 12, 5), ('Ame-no-Murakumo', 14, 4), ('Muramasa', 18, 6), ('Kiku-ichimonji', 16, 8), ('Chirijiraden', 30, 10)):
+    add(nm, 'Samurai', 'magic', f'MA x {yo}', f'MA x {yn} x 0.65', lambda l, y=yo: ma('Samurai', l) * y, lambda l, y=yn: ma('Samurai', l) * y * CORE)
+add('Murasame', 'Samurai', 'heal', 'MA x 12', 'MA x 10 x 0.65', lambda l: ma('Samurai', l) * 12, lambda l: ma('Samurai', l) * 10 * CORE, 'heal')
+
+# Geomancer
+for u in ('Geomancer', 'Knight', 'Black Mage'):
+    add('Geomancy', u, 'magic', 'MA x (PA + 2) / 2', '(PA + MA) x 13/8 x 2 x 0.65',
+        lambda l, u=u: ma(u, l) * (pa(u, l) + 2) / 2, lambda l, u=u: (pa(u, l) + ma(u, l)) * 13 / 8 * 2 * CORE)
+
+# Dragoon
+add('Jump (spear)', 'Dragoon', 'physical', '1.5PA x WP', '1.5PA x WP x 0.65', lambda l: 1.5 * pa('Dragoon', l) * wp(l),
+    lambda l: 1.5 * pa('Dragoon', l) * wp(l) * CORE)
+
+# heals
+for nm, yo, yn in (('Cure', 11, 19), ('Cura', 17, 17), ('Curaga', 22, 20), ('Curaja', 29, 23)):
+    add(nm, 'White Mage', 'heal', f'MA x {yo} x Faith x 0.65', f'MA x {yn} x Faith x 0.65', lambda l, y=yo: ma('White Mage', l) * y * FAITH_F * CORE,
+        lambda l, y=yn: ma('White Mage', l) * y * FAITH_F * CORE, 'heal')
+add('Moogle', 'Summoner', 'heal', 'MA x 8 x Faith x 0.65', 'MA x 15 x Faith x 0.65', lambda l: ma('Summoner', l) * 8 * FAITH_F * CORE,
+    lambda l: ma('Summoner', l) * 15 * FAITH_F * CORE, 'heal')
+for nm, o, n in (('Potion', (20, 10), (25, 15)), ('Hi-Potion', (40, 20), (30, 18)), ('X-Potion', (80, 30), (40, 22))):
+    add(nm, 'item', 'item', f'{o[0]} + {o[1]}% max HP', f'{n[0]} + {n[1]}% max HP', lambda l, o=o: o[0] + squire_hp(l) * o[1] / 100,
+        lambda l, n=n: n[0] + squire_hp(l) * n[1] / 100, 'heal')
+add('Seraph Song (HP)', 'Bard', 'heal', 'MA + 20', 'MA x 6', lambda l: ma('Bard', l) + 20, lambda l: ma('Bard', l) * 6, 'heal')
+
+# uniques
+for nm, yo, yn in (('Judgment Blade', 2, 3), ('Cleansing Strike', 3, 4), ('Hallowed Bolt', 4, 5), ('Divine Ruination', 5, 6)):
+    add(nm, 'Agrias', 'unique', f'PA x (WP + {yo})', f'PA x (WP + {yn}) x 0.65', lambda l, y=yo: pa('Agrias', l) * (wp(l) + y),
+        lambda l, y=yn: pa('Agrias', l) * (wp(l) + y) * CORE)
+add('Crush / Duskblade / Shadowblade', 'Meliadoul', 'unique', 'PA x WP', 'PA x WP x 0.65', lambda l: pa('Meliadoul', l) * wp(l),
+    lambda l: pa('Meliadoul', l) * wp(l) * CORE)
+dk = lambda l: pa('Dark Knight', l)
+dk_hp = lambda l: raw_hp(l) * 1.86
+add('Infernal Strike', 'Dark Knight', 'unique', 'PA x WP x 0.8', 'PA x WP x 0.65 (formula 47)', lambda l: dk(l) * wp(l) * 0.8, lambda l: dk(l) * wp(l) * CORE)
+add('Crushing Blow', 'Dark Knight', 'unique', 'PA x (WP + 2)', 'PA x (WP + 3) x 0.65', lambda l: dk(l) * (wp(l) + 2), lambda l: dk(l) * (wp(l) + 3) * CORE)
+add('Abyssal Blade (adjacent)', 'Dark Knight', 'unique', 'PA x (WP + 3)', 'PA x (WP + 3) x 0.65', lambda l: dk(l) * (wp(l) + 3), lambda l: dk(l) * (wp(l) + 3) * CORE)
+add('Unholy Sacrifice', 'Dark Knight', 'unique', 'MA x (PA + 0.3 max HP / MA)', 'same x 0.65',
+    lambda l: ma('Dark Knight', l) * dk(l) + 0.3 * dk_hp(l), lambda l: (ma('Dark Knight', l) * dk(l) + 0.3 * dk_hp(l)) * CORE)
+for nm, yo, yn in (('Braver', 8, 4), ('Cross Slash', 12, 6), ('Meteorain', 20, 8), ('Omnislash', 30, 9), ('Cherry Blossom', 42, 11)):
+    add(nm, 'Cloud', 'unique', f'MA x {yo}', f'MA x {yn} x 0.65', lambda l, y=yo: ma('Cloud', l) * y, lambda l, y=yn: ma('Cloud', l) * y * CORE)
+add('Ice / Fire / Thunder Breath', 'Reis', 'unique', 'MA x 12', 'MA x 5 x 0.65', lambda l: ma('Reis', l) * 12, lambda l: ma('Reis', l) * 5 * CORE)
+add('Holy Breath', 'Reis', 'unique', 'MA x (MA + 20) / 2', 'MA x 10 x 0.65', lambda l: ma('Reis', l) * (ma('Reis', l) + 20) / 2,
+    lambda l: ma('Reis', l) * 10 * CORE)
+for nm, yo, yn in (('Celestial Void', 8, 4), ("Heaven's Wrath", 10, 5), ('Adamantine Blade', 12, 6), ('Maelstrom', 14, 7), ('Divinity', 22, 9)):
+    add(nm, 'Heaven/Nether user', 'unique', f'MA x (MA + {yo}) / 2', f'MA x {yn} x 0.65',
+        lambda l, y=yo: ma('Heaven/Nether user', l) * (ma('Heaven/Nether user', l) + y) / 2, lambda l, y=yn: ma('Heaven/Nether user', l) * y * CORE)
+inv = (100 - 35) * (100 - FAITH) / 10000  # a 35-Faith caster against a 65-Faith target
+for nm, y in (("Hell's Wrath", 34), ('Nether Blade', 40), ('Impiety', 75)):
+    add(nm, 'Heaven/Nether user', 'unique', f'MA x {y} x inverse Faith', 'same x 0.65', lambda l, y=y: ma('Heaven/Nether user', l) * y * inv,
+        lambda l, y=y: ma('Heaven/Nether user', l) * y * inv * CORE)
+
+# monsters
+for nm, yo, yn in (('Destroy', 10, 5), ('Compress', 12, 6), ('Pulverize', 16, 8)):
+    add(nm, 'Construct', 'monster', f'PA x {yo}', f'PA x {yn} x 0.65', lambda l, y=yo: pa('Construct', l) * y, lambda l, y=yn: pa('Construct', l) * y * CORE)
+add('Cat Scratch (average)', 'Monster', 'monster', 'PA x 1..8', 'PA x 1..8 x 0.65', lambda l: pa('Monster', l) * 4.5, lambda l: pa('Monster', l) * 4.5 * CORE)
+add('Tail Sweep (average)', 'Monster', 'monster', 'PA x 1..15', 'PA x 1..15 x 0.65', lambda l: pa('Monster', l) * 8, lambda l: pa('Monster', l) * 8 * CORE)
+add('Spin Punch / Bomblet / Heave', 'Monster', 'monster', 'PA x (PA + Y) / 2', 'same x 0.65', lambda l: pa('Monster', l) * (pa('Monster', l) + 1) / 2,
+    lambda l: pa('Monster', l) * (pa('Monster', l) + 1) / 2 * CORE)
+add('Tri-Flame', 'Hydra line', 'monster', 'MA x (MA + 24) / 2', 'MA x 9 x 0.65', lambda l: ma('Hydra line', l) * (ma('Hydra line', l) + 24) / 2,
+    lambda l: ma('Hydra line', l) * 9 * CORE)
+add('Tri-Thunder', 'Hydra line', 'monster', 'MA x (MA + 12) / 2', 'MA x 6 x 0.65', lambda l: ma('Hydra line', l) * (ma('Hydra line', l) + 12) / 2,
+    lambda l: ma('Hydra line', l) * 6 * CORE)
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    with open(os.path.join(OUT, 'formula_curves.csv'), 'w', newline='', encoding='utf-8') as f:
+        w = csv.writer(f)
+        w.writerow(['ability', 'user', 'category', 'kind', 'formula_old', 'formula_new', 'level', 'old', 'new', 'target_hp',
+                    'old_hits', 'new_hits', 'normal_attack', 'old_ratio_vs_attack', 'new_ratio_vs_attack'])
+        for nm, u, cat, fo, fn, old, new, kind in ROWS:
+            for l in LEVELS:
+                hp = squire_hp(l); o, n = old(l), new(l); atk = attack('Squire', l)
+                hit = hp / 6  # one "hit" of the 6-hit pacing
+                oh = (o / hit) if kind == 'heal' else (hp / o)
+                nh = (n / hit) if kind == 'heal' else (hp / n)
+                w.writerow([nm, u, cat, kind, fo, fn, l, round(o, 1), round(n, 1), round(hp, 1), round(oh, 2), round(nh, 2),
+                            round(atk, 1), round(o / atk, 2), round(n / atk, 2)])
+    print('| Ability | User | Old -> new | Lv30 old / new | Lv50 old / new |')
+    print('|---|---|---|---|---|')
+    for nm, u, cat, fo, fn, old, new, kind in ROWS:
+        print(f'| {nm} | {u} | {fo} -> {fn} | {old(30):.0f} / {new(30):.0f} | {old(50):.0f} / {new(50):.0f} |')
+
+
+if __name__ == '__main__':
+    main()

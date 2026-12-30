@@ -169,3 +169,6 @@ Repair test rows are off; restore by moving Tests/_off-20261227/repairtest.txt b
   Lv30 vs Brave 70: Infernal Strike about 1x an attack (and its MP gain), Crushing Blow 1.3x, Abyssal Blade 1.3x next
   to it / 1.1x two tiles / 0.5x farther, Unholy Sacrifice about 1.6x. Sanguine Sword's exe row is formula 60 (Chant's
   code: caster pays max HP / 5, target heals twice that) - see what it really does.
+- Formula map batch (research/formula_map.md): Jump (spear) about 1.5x an attack; constructs, Cat Scratch, Tail
+  Sweep, Bomblet and friends show "core: formula 66 / 55 / 49" lines; the Heaven's and Nether lines and the Hydra
+  line's Tri-Flame land on spell tiers.
