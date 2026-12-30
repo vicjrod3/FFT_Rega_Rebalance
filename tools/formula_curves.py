@@ -150,8 +150,8 @@ for u in ('Ninja', 'Chemist'):
 # N3 monster pass (2026-12-30, research/monster_pass.md): real monster stats (spawn raw PA / MA 5.5, HP 121.5, the job's own C
 # and M%, Brave 60). Old = before N3 (fist power 3, the 2.4 PA cut); new = built (M1 PA x1.335 / MA x1.092, natural power
 # 5.5; M4b physical specials 1.3 attacks; M4 monster MA skills MA x 5.5 x 1.0 / 1.5).
-MON = {'Goblin': (37, 92, 123, 25, 85, 93), 'Red Panther': (39, 89, 119, 37, 91, 99), 'Skeleton': (36, 92, 123, 25, 90, 98),
-       'Behemoth': (35, 79, 105, 27, 105, 115), 'Red Dragon': (35, 82, 109, 26, 100, 109)}
+MON = {'Goblin': (37, 92, 123, 25, 85, 95), 'Red Panther': (39, 89, 119, 37, 91, 114), 'Skeleton': (36, 92, 123, 25, 90, 98),
+       'Behemoth': (35, 79, 111, 27, 105, 111), 'Red Dragon': (35, 82, 111, 26, 100, 109)}
 def mpa(m, l, new=False): return stat(5.5, MON[m][0], MON[m][2 if new else 1], l)
 def mma(m, l, new=False): return stat(5.5, MON[m][3], MON[m][5 if new else 4], l)
 def mxa(m, l, new): return max(1, int(mpa(m, l, new) * 190 * (55 if new else 30) / 4000))

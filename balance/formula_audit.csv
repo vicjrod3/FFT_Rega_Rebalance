@@ -1,0 +1,108 @@
+formula,name,kind,status,in_use,user_count,monster_only,users,note
+0,,none,unused,no,0,no,,no formula in the table
+1,NormalAttack,damage,core,yes,111,no,Choco Beak (monster); Tackle (monster); Bite (monster); Claw (monster); Tentacles (monster); Chop (monster); Ectoplasm (monster); Wing Buffet (monster); Talon Dive (monster); Reckless Charge (monster); Pickaxe (monster); Tentacles (monster); Gore (monster); Charge (monster); Tri-Attack (monster); Dagger [weapon]; Mythril Knife [weapon]; Blind Knife [weapon]; Platinum Dagger [weapon]; Main Gauche [weapon]; Orichalcum Dirk [weapon]; Assassin's Dagger [weapon]; Air Knife [weapon]; Zwill Straightblade [weapon]; Ninja Blade [weapon]; Kunai [weapon]; Kodachi [weapon]; Ninja Longblade [weapon]; Spellbinder [weapon]; ★ Sasuke's Blade [weapon]; ★ Iga Blade [weapon]; ★ Koga Blade [weapon]; Broadsword [weapon]; Longsword [weapon]; Iron Sword [weapon]; Mythril Sword [weapon]; Coral Sword [weapon]; Ancient Sword [weapon]; Sleep Blade [weapon]; Platinum Sword [weapon]; Diamond Sword [weapon]; Icebrand [weapon]; Runeblade [weapon]; Nagnarok [weapon]; ★ Materia Blade [weapon]; Defender [weapon]; ★ Save the Queen [weapon]; ★ Excalibur [weapon]; ★ Ragnarok [weapon]; ★ Chaos Blade [weapon]; Ashura [weapon]; Kotetsu [weapon]; Ame-no-Murakumo [weapon]; Kiyomori [weapon]; Muramasa [weapon]; Kiku-ichimonji [weapon]; ★ Masamune [weapon]; Battle Axe [weapon]; Giant's Axe [weapon]; Slasher [weapon]; Rod [weapon]; Dragon Rod [weapon]; Oak Staff [weapon]; White Staff [weapon]; Serpent Staff [weapon]; ★ Staff of the Magi [weapon]; Flail of Flame [weapon]; Scorpion Tail [weapon]; Bowgun [weapon]; Knightslayer [weapon]; Crossbow [weapon]; Poison Crossbow [weapon]; Hunting Crossbow [weapon]; Gastrophetes [weapon]; Longbow [weapon]; Silver Bow [weapon]; Ice Bow [weapon]; Lightning Bow [weapon]; Windslash Bow [weapon]; Mythril Bow [weapon]; Artemis Bow [weapon]; ★ Yoichi Bow [weapon]; ★ Perseus Bow [weapon]; Lamia's Harp [weapon]; Javelin [weapon]; Spear [weapon]; Mythril Spear [weapon]; Partisan [weapon]; Obelisk [weapon]; Holy Lance [weapon]; Dragon Whisker [weapon]; Javelin [weapon]; Cypress Pole [weapon]; Musk Pole [weapon]; Gokuu's Pole [weapon]; Ivory Pole [weapon]; Eight-fluted Pole [weapon]; Whale Whisker [weapon]; Catskin Bag [weapon]; Fallingstar Bag [weapon]; Proudhide Bag [weapon]; Hardscale Bag [weapon]; Damask Cloth [weapon]; Cashmere [weapon]; Wyrmweave Silk [weapon]; Shuriken [weapon]; Fuma Shuriken [weapon]; Yagyu Darkrood [weapon]; Flameburst Bomb [weapon]; Snowmelt Bomb [weapon]; Spark Bomb [weapon],WeaponHooks family stat + DamageCore x0.65; monsters use natural power 5.5 (N3)
+2,WeaponCastsSpell,damage,core,yes,22,no,Bizen Osafune [weapon]; ★ Chirijiraden [weapon]; Thunder Rod [weapon]; Flame Rod [weapon]; Ice Rod [weapon]; Poison Rod [weapon]; Wizard's Rod [weapon]; Rod of Faith [weapon]; Mage's Staff [weapon]; Golden Staff [weapon]; ★ Zeus Mace [weapon]; Iron Flail [weapon]; Morning Star [weapon]; Glacial Gun [weapon]; Blaze Gun [weapon]; Blaster [weapon]; Battle Folio [weapon]; Bestiary [weapon]; Papyrus Codex [weapon]; Omnilex [weapon]; Battle Bamboo [weapon]; Iron Fan [weapon],weapon attack in the core; the spell cast is a proc on every hit (WeaponHooks); magic guns go back to formula 4
+3,WeaponPowerSquared,damage,core,yes,3,no,Romandan Pistol [weapon]; Mythril Gun [weapon]; Stoneshooter [weapon],guns: 5 + 0.15 x level as the stat (WeaponHooks); Charge in the core
+4,MagicGun,damage,hooked,yes,1,no,magic guns via WeaponHooks,"magic guns: WP x spell power x Faith x Faith, sent here by WeaponHooks (no table users)"
+5,WeaponAttackNoElement,damage,unused,no,0,no,,weapon attack without element; no current user
+6,WeaponDrainHP,drain,core,yes,3,no,Blood Sword [weapon]; Murasame [weapon]; Bloodstring Harp [weapon],weapon drain in the core; the drain finish is scaled once
+7,WeaponHeal,heal,core,yes,2,no,Healing Staff [weapon]; Faerie Harp [weapon],healing weapons in the core
+8,BlackMagickSummonDamage,damage,core,yes,39,no,Holy; Fire; Fira; Firaga; Firaja; Thunder; Thundara; Thundaga; Thundaja; Blizzard; Blizzara; Blizzaga; Blizzaja; Flare; Meteor; Shiva; Ramuh; Ifrit; Titan; Bahamut; Odin; Leviathan; Salamander; Cyclops; Zodiark; Ultima; Unholy Darkness; Bio; Bio; Bio; Bioga; Bioga; Bioga; Meltdown; Tornado; Quake; Flareja; Ultima; Divine Ultima,spells in the core; tiers 12/17/20/25 (data); rod cantrip
+9,Gravity,damage,vanilla,yes,3,no,Gravity; Graviga; Lich,% of max HP; scales with the target by design
+10,FaithBasedStatus,status,vanilla,yes,38,no,Poison; Toad; Slow; Slowja; Stop; Immobilize; Umbra; Belief; Disbelief; Corruption; Quiescence; Fervor; Delirium; Harmony; Hesitation; Repose; Induration; Sylph; Biora; Biora; Biora; Biora; Toadja; Blindja; Confuseja; Sleepja; Dispelja; Blind; Faith; Doubt; Zombie; Silence; Berserk; Confuse; Dispel; Disable; Sleep; Break,Faith status
+11,FaithBasedBuff,buff,vanilla,yes,15,no,Reraise; Regen; Protect; Protectja; Shell; Shellja; Wall; Esuna; Haste; Hasteja; Float; Reflect; Carbuncle; Dispelna; Aegis,Faith buff
+12,MagicalHealing,heal,core,yes,6,no,Cure; Cura; Curaga; Curaja; Moogle; Faerie,healing magic in the core; Cure line Y set by heal_pass
+13,RaiseRevive,heal,vanilla,yes,2,no,Raise; Arise,"revive, % of max HP"
+14,DeathInstantKill,status,vanilla,yes,1,no,Death,instant death
+15,MPDrainMagical,drain,vanilla,yes,2,no,Empowerment; Syphon,% MP drain
+16,HPDrainMagical,drain,vanilla,yes,2,no,Invigoration; Drain,% HP drain
+17,,none,unused,no,0,no,,no formula in the table
+18,Quick,buff,vanilla,yes,1,no,Quick,Quick
+19,,none,unused,no,0,no,,no formula in the table
+20,GolemShield,buff,vanilla,yes,1,no,Golem,Golem
+21,Return,utility,vanilla,yes,1,no,Return,Return
+22,Disempower,utility,vanilla,yes,1,no,Disempower,MP to 0
+23,Gravija,damage,vanilla,yes,1,no,Gravija,to 1 HP
+24,,none,unused,no,0,no,,no formula in the table
+25,,none,unused,no,0,no,,no formula in the table
+26,StatSap,status,vanilla,yes,3,no,Speedsap; Powersap; Mindsap,stat sap
+27,Magicksap,drain,vanilla,yes,1,no,Magicksap,% MP damage
+28,BardSongs,heal,hooked,yes,4,no,Seraph Song; Battle Chant; Nameless Song; Finale,"songs: PerformerHooks (Seraph Song MA x 6, songs while dancing)"
+29,DancerDances,damage,hooked,yes,7,no,Witch Hunt; Mincing Minuet; Slow Dance; Magick Melody; Heathen Frolic; Distracting Dance; Last Waltz,dances: PerformerHooks
+30,IaidoHeaven,damage,unused,no,0,no,,Heaven line moved to formula 78 (unique_core); HeavenNether strike rule
+31,IaidoNether,damage,core,yes,6,no,Hell's Wrath; Nether Ashura; Nether Blade; Nether Maelstrom; Corporeal Void; Impiety,"Nether line, inverse Faith, in the core; HeavenNether strikes x units/tiles"
+32,DrawOutDamage,damage,core,yes,5,no,Kotetsu; Ame-no-Murakumo; Muramasa; Kiku-ichimonji; Chirijiraden,"Draw Out, MA x Y no Faith (draw_out.py)"
+33,DrawOutDamageStatus,damage,data,yes,1,no,Bizen Osafune,"Bizen Osafune: MP damage MA x 2 (heal_pass); MP damage, not in the core"
+34,DrawOutBuff,buff,vanilla,yes,2,no,Kiyomori; Masamune,Draw Out buffs
+35,DrawOutHeal,heal,core,yes,1,no,Murasame,"Murasame, MA x 10 in the core"
+36,Geomancy,damage,core,yes,12,no,Sinkhole; Torrent; Tanglevine; Contortion; Tremor; Wind Slash; Will-o'-the-Wisp; Quicksand; Sandstorm; Snowstorm; Wind Blast; Magma Surge,GeomancyCore: (PA + MA) x 13/8 x 2; status chance per terrain
+37,RendEquipment,utility,vanilla,yes,4,no,Rend Helm; Rend Armor; Rend Shield; Rend Weapon,rend equipment
+38,StealEquipment,utility,hooked,yes,10,no,Steal Helm; Steal Armor; Steal Shield; Steal Weapon; Steal Accessory; Plunder Helm; Plunder Armor; Plunder Shield; Plunder Weapon; Plunder Accessory,steal: success marked for our steal rules
+39,StealGil,utility,vanilla,yes,3,no,Steal Gil; Glitterlust (monster); Plunder Gil,steal gil
+40,StealEXP,utility,vanilla,yes,1,no,Plunder EXP,steal EXP
+41,StealHeartCharm,status,hooked,yes,4,no,Steal Heart; Charm; Snort (monster); Plunder Heart,Charm / Steal Heart work on any target
+42,Speechcraft,status,hooked,yes,10,no,Entice; Stall; Praise; Intimidate; Preach; Enlighten; Condemn; Defraud; Insult; Mimic Darlavon,Speechcraft Brave talk uses MA
+43,RendStats,status,vanilla,yes,3,no,Rend Speed; Rend Power; Rend Magick,rend stats
+44,RendMP,drain,vanilla,yes,1,no,Rend MP,rend MP %
+45,HolySword,damage,core,yes,5,no,Judgment Blade; Cleansing Strike; Northswain's Strike; Hallowed Bolt; Divine Ruination,"Holy Sword PA x (WP + Y), Y lowered"
+46,DarkSwordCrush,damage,core,yes,4,no,Crush Armor; Crush Helm; Crush Weapon; Crush Accessory,Crush
+47,DuskbladeMPDrain,damage,core,yes,3,no,Duskblade; Infernal Strike; Mage Masher [weapon],"Duskblade, Infernal Strike; Mage Masher poison hook"
+48,ShadowbladeHPDrain,damage,core,yes,1,no,Shadowblade,Shadowblade
+49,MonkPhysicalAveraged,damage,hooked,yes,12,no,Ashura; Cyclone; Aurablast; Shockwave; Bomblet (monster); Choco Pellets (monster); Spin Punch (monster); Cat Scratch (monster); Feral Spin (monster); Heave (monster); Tail Sweep (monster); Snakecharm,MonkArts: Monk moves on the punch; monster physical specials 1.3/1.5 x their attack (N3)
+50,PummelRandomHits,damage,hooked,yes,1,no,Pummel,"Pummel: 2-4 half punches, each rolls to hit"
+51,Purification,status,vanilla,yes,9,no,Doom Fist; Purification; Eye Gouge (monster); Venom Fang (monster); Ink (monster); Zombie Touch (monster); Sleep Touch (monster); Oily Touch; Beak (monster),status by PA + X
+52,Chakra,heal,hooked,yes,1,no,Chakra,"Chakra PA x 3, MP a quarter"
+53,Revive,heal,vanilla,yes,2,no,Revive; Squeal (monster),revive by PA
+54,FocusAccumulate,buff,vanilla,yes,2,no,Focus; Beef Up (monster),Focus
+55,RushBasicPhysical,damage,core,yes,2,no,Rush; Throw Stone,Rush / Throw Stone PA x 1..Y in the core; Rush knockback hook
+56,StatusOnlyApplication,status,data,yes,27,no,Salve; Petrify; Shadowbind; Suffocate; Petrify; Fowlheart; Embrace; Darkness; Aphony; Befuddle; Bind; Nightmare; Ague; Finishing Touch; Dischord (monster); Toot (monster); Lick (monster); Goo (monster); Bad Breath (monster); Poisonous Frog; Grand Cross; Parasite; Antidote [item]; Oil Flask [item]; Gold Needle [item]; Holy Water [item]; Remedy [item],"status only; Oil Flask uses new inflict row 127, Antidote + Blind, Gold Needle + Silence"
+57,Tailwind,buff,vanilla,yes,1,no,Tailwind,Tailwind
+58,Steel,buff,hooked,yes,8,no,Prayer; Inner Calm; Steel; Stand Fast; Lion's Heart [item]; Saint's Candle [item]; Ash of Doubt [item]; Hare's Foot [item],"Steel, Prayer, Inner Calm, Stand Fast; the four Brave/Faith items (BattleItems)"
+59,Shout,buff,vanilla,yes,1,no,Shout,Shout
+60,Chant,heal,vanilla,yes,3,no,Sanguine Sword; Chant; Energize,Chant / Energize: user pays HP; Sanguine Sword gets the Dark Knight Brave multiplier
+61,MagicStatusOnly,status,vanilla,yes,3,yes,Blaster (monster); Mind Blast (monster); Doom (monster),magic status
+62,ReduceTo1HP,damage,unused,no,0,no,,"to 1 HP, no user"
+63,AimedShotSpeedBased,status,hooked,yes,2,no,Leg Shot; Arm Shot,Leg / Arm Shot hit rule
+64,SealEvil,status,vanilla,yes,1,no,Seal Evil,Seal Evil
+65,CelestialStasis,status,vanilla,yes,1,no,Celestial Stasis,Celestial Stasis
+66,ConstructPhysical,damage,core,yes,4,no,Destroy; Compress; Dispose; Pulverize,"constructs PA x Y, Y halved"
+67,MissingHPDamage,damage,vanilla,yes,5,no,Revengeance; Vengeance; Blade Burst; Almagest; Karma,by HP lost
+68,CurrentMPDamage,damage,vanilla,yes,1,no,Manaburn,current MP
+69,MissingHPAlt,damage,vanilla,yes,1,no,Ascension,by HP lost
+70,,none,unused,no,0,no,,no formula in the table
+71,HPDrain,drain,vanilla,yes,2,no,Blood Drain; Blood Drain (monster),% HP drain
+72,ItemRestoreHP,heal,hooked,yes,2,no,Potion [item]; High Potion [item],Potion / Hi-Potion: flat + % max HP (PotionHooks)
+73,ItemRestoreMP,heal,hooked,yes,2,no,Ether [item]; High Ether [item],Ether / Hi-Ether (PotionHooks)
+74,ItemRestoreAll,heal,unused,no,0,no,,Elixir slot is now the Saint's Candle (N1)
+75,ItemRevive,heal,vanilla,yes,1,no,Phoenix Down [item],Phoenix Down
+76,MagicHealSimplified,heal,vanilla,yes,2,yes,Choco Cure (monster); Life Nymph (monster),monster heals MA x 1-3
+77,PhysicalHPDrain,drain,vanilla,yes,2,yes,Bloodfeast (monster); Drain Touch (monster),% drain
+78,MAYPhysicalFullChain,damage,core,yes,35,no,Heaven's Wrath; Ashura; Adamantine Blade; Maelstrom; Celestial Void; Divinity; Ice Breath; Fire Breath; Thunder Breath; Holy Breath; Braver; Cross Slash; Meteorain; Omnislash; Cherry Blossom; Choco Meteor (monster); Bomblet (monster); Flame Attack (monster); Spark (monster); Thunder Anima (monster); Water Anima (monster); Ice Anima (monster); Wind Anima (monster); Featherbomb (monster); Leaf Rain (monster); Earthsplitter (monster); Breathe Fire (monster); Gigaflare; Ice Breath; Fire Breath; Thunder Breath; Tri-Thunder (monster); Tri-Flame (monster); Midgardsormr; Nanoflare,"MA x Y in the core: Cloud, Reis, Heaven line, breaths; monster MA skills MA x 5.5 x 1.0/1.5 (N3)"
+79,PhysicalMissingHP,damage,vanilla,yes,1,yes,Goblin Punch (monster),by HP lost
+80,PhysicalStatus,status,vanilla,yes,1,yes,Bewitching Gaze (monster),physical status
+81,MonsterBuffHealMagicHitStatus,status,vanilla,yes,3,yes,Choco Esuna (monster); Guardian Nymph (monster); Shell Nymph (monster),monster status by MA
+82,SelfDestructHPBasedDamage,damage,vanilla,yes,1,yes,Self-Destruct (monster),self-destruct by HP
+83,MonsterHPDamageMagicChain,damage,vanilla,yes,2,no,Twister; Tri-Breath (monster),% of HP
+84,MPRestorationMagicBased,heal,vanilla,yes,1,yes,Magick Nymph (monster),MP restore MA x Y
+85,PeckPhysicalHitPADrain,status,vanilla,yes,1,yes,Peck (monster),PA down
+86,BeamPhysicalHitMADrain,status,vanilla,yes,1,yes,Beam (monster),MA down
+87,BequeathBaconSelfSacrifice,utility,vanilla,yes,1,yes,Bequeath Bacon (monster),Bequeath Bacon
+88,MalboroSporesMagicHitRecruitment,status,vanilla,yes,1,yes,Malboro Spores (monster),Malboro Spores
+89,LevelDrainPhysicalHitLevelSteal,status,vanilla,yes,1,yes,Level Drain (monster),Level Drain
+90,DragonSCharmSpeciesGatedStatus,status,vanilla,yes,1,no,Dragon's Charm,Dragon's Charm
+91,DragonSGiftSpeciesGatedHPMPGift,heal,vanilla,yes,1,no,Dragon's Gift,Dragon's Gift
+92,DragonSMightSpeciesGatedAllStatBoost,buff,vanilla,yes,1,no,Dragon's Might,Dragon's Might
+93,DragonSSpeedSpeciesGatedAllBuff,buff,vanilla,yes,1,no,Dragon's Speed,Dragon's Speed
+94,TriElementReDispatchesToF30,damage,vanilla,yes,1,yes,Dark Whisper (monster),"Dark Whisper: runs formula 30 (MA x (MA + Y) / 2, not in the core)"
+95,NanoflareReDispatchesToF30,damage,unused,no,0,no,,Nanoflare moved to formula 78
+96,MagicAveraged,damage,unused,no,0,no,,no user
+97,MagicBasedBraveModify,status,vanilla,yes,2,no,Trepidation; Chicken,Brave change by MA
+98,PhysicalBasedBraveModify,status,vanilla,yes,1,yes,Dread Gaze (monster),Brave change
+99,SpeedTimesWeaponPower,damage,core,yes,2,no,"Throw (Ninja, items); Throw Bombs",Throw: PA x WP (ThrowAim) in the core; bombs by level
+100,JumpDamage,damage,core,yes,1,no,Jump (Dragoon),Jump: spear 1.5 x attack in the core
+101,Physical80HPDrain,drain,unused,no,0,no,,no user (Infernal Strike moved to 47)
+102,WotLPhysical80MPDrain,drain,unused,no,0,no,,no user
+103,WotLHolySwordAlias,damage,core,yes,1,no,Crushing Blow,Crushing Blow + Dark Knight Brave multiplier
+104,WotLDistanceScaledPhysical,damage,core,yes,1,no,Abyssal Blade,Abyssal Blade + Dark Knight multiplier
+105,WotLLevelScaledPhysical,damage,core,yes,1,no,Unholy Sacrifice,"Unholy Sacrifice + Dark Knight multiplier, halved"
+106,ReDispatchChainFormula,damage,vanilla,yes,1,no,Barrage,Barrage: re-dispatch to another formula (the weapon's)
