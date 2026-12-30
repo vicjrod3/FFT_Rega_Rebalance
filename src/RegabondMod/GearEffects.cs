@@ -29,7 +29,7 @@ internal sealed unsafe class GearEffects
                                     "66 83 61 3C 00 4C 8D 71 3B FF C2 41 C6 06 00 48 8B D9 E8";
     private const string ItemDataSig = "0F B7 C1 BA 00 01 00 00 66 3B CA 48 8D 0D ?? ?? ?? ?? 48 8D 04 40 73 0A";
 
-    [Function(CallingConventions.Microsoft)] public delegate nint ApplyFn(byte* unit, int mode);
+    [Function(CallingConventions.Microsoft)] public delegate nint ApplyFn(byte* unit, int mode, nint extra, nint d); // 2.40.x fix: r8 (extra) must pass through - Unit_ComputeStats adds the word at extra+0x80 to Speed, so a dropped r8 pushed every Speed to the cap 50
     [Function(CallingConventions.Microsoft)] public delegate nint ItemDataFn(ushort itemId);
 
     private IHook<ApplyFn>? _hook; private ApplyFn? _fn; private ItemDataFn? _itemData;
@@ -48,9 +48,9 @@ internal sealed unsafe class GearEffects
 
     private byte Type(ushort id) => id == 0 || id >= 0xFF ? (byte)0 : *(byte*)(_itemData!(id) + 5);
 
-    private nint OnApply(byte* u, int mode)
+    private nint OnApply(byte* u, int mode, nint extra, nint d)
     {
-        nint r = _hook!.OriginalFunction(u, mode);
+        nint r = _hook!.OriginalFunction(u, mode, extra, d);
         if (u == null) return r;
         byte a = Type(*(ushort*)(u + URight)), b = Type(*(ushort*)(u + ULeft));
         int speed = (a == TypeKnife || b == TypeKnife ? 1 : 0) - (a == TypeFlail || b == TypeFlail ? 1 : 0);
