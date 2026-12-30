@@ -151,8 +151,8 @@ MoveFindItems).
 **Who triggers them:** any unit, of either team, that stops on a hidden tile and doesn't have Move-Find Item. A
 unit with Move-Find Item gets the tile's item instead.
 
-**Where:** 52 traps on 13 maps: maps 71, 72, 75 and 76 (the Mount Bervenia and Mullonde-area maps, one of each kind
-on most), and the Deep Dungeon floors (maps 105–113, four each).
+**Where:** 52 traps on 13 maps: maps 71, 72, 75 (Mount Bervenia) and 76, with three or four
+each, and the Deep Dungeon floors (maps 105–113, four each).
 
 | Trap | Count | Vanilla | Now |
 |---|---|---|---|
