@@ -16,6 +16,8 @@ namespace FFT.Regabonds.Rebalance;
 /// the game's own. DamageCore then applies x0.65 and the spread to these two abilities (not to the other formula 49/50
 /// users: Aurablast, Shockwave keep the game's formula).</item>
 /// <item>Cyclone: A = 0.8 x the punch's XA, B = 2: 0.8 of a punch to each adjacent unit.</item>
+/// <item>The other formula 49 users get the same (Regabond 2026-12-30, audit item 2): Aurablast (102, range 3) 0.9 of a
+/// punch, Shockwave (103, a line) 0.8, the Samurai's Ashura (76, area; no Brawler with a katana) 1.2 of the punch stat.</item>
 /// <item>Pummel: A = the punch's XA, B = 0 (formula 50 adds A + B), so each blow is half a punch. 2..4 blows (drawn with
 /// the game's battle random number), and each blow rolls to hit on its own (Regabond 2026-12-30: "make each hit have a
 /// hit-roll", good against high evasion): a hook on formula 50 runs the game's formula once per blow with X = 1 (one
@@ -25,7 +27,7 @@ namespace FFT.Regabonds.Rebalance;
 /// </list></summary>
 internal static unsafe class MonkArts
 {
-    public const ushort Cyclone = 100, Pummel = 101;
+    public const ushort Cyclone = 100, Pummel = 101, Aurablast = 102, Shockwave = 103, Ashura = 76;
     public const int CyclonePercent = 80, CycloneB = 2, PummelX = 1, PummelMin = 2, PummelMax = 4, ResultBytes = 0x40;
     private const string BoostSig = "48 83 EC 28 4C 8B 0D ?? ?? ?? ?? 41 F6 81 99 00 00 00 10 74 25 0F BF 0D";
     private const int XaRva = 0x7B0770, YaRva = 0x7B0772, AbilityRva = 0x7B0778, FormulaRva = 0x7B0788, HitsRva = 0x7B078D, XRva = 0x7B079D;
@@ -65,8 +67,11 @@ internal static unsafe class MonkArts
     {
         if (_hook == null) return false;
         ushort id = *(ushort*)(_b + AbilityRva);
-        return (formula == 49 && id == Cyclone) || (formula == 50 && id == Pummel);
+        return (formula == 49 && Percent49(id) > 0) || (formula == 50 && id == Pummel);
     }
+
+    /// <summary>Power of a formula 49 ability, in percent of the punch's XA (0 = not ours).</summary>
+    public static int Percent49(ushort id) => id switch { Cyclone => CyclonePercent, Aurablast => 90, Shockwave => 80, Ashura => 120, _ => 0 };
 
 
     /// <summary>Formula 50 for Pummel: one run of the game's formula per blow, each with its own hit roll.</summary>
@@ -103,7 +108,7 @@ internal static unsafe class MonkArts
             if (a != null && Active(f))
             {
                 int xa = Math.Max(1, a[0x3E] * (a[0x2B] + WeaponHooks.CoreBraveAdd) * WeaponHooks.CoreFistPower / (WeaponHooks.CoreBraveDiv * 2));
-                if (f == 49) { *(short*)(_b + XaRva) = (short)Math.Max(1, xa * CyclonePercent / 100); *(short*)(_b + YaRva) = CycloneB; }
+                if (f == 49) { *(short*)(_b + XaRva) = (short)Math.Max(1, xa * Percent49(*(ushort*)(_b + AbilityRva)) / 100); *(short*)(_b + YaRva) = CycloneB; }
                 else { *(short*)(_b + XaRva) = (short)xa; *(short*)(_b + YaRva) = 0; *(byte*)(_b + XRva) = PummelX; }
             }
         }

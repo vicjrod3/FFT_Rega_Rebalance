@@ -142,3 +142,8 @@ Repair test rows are off; restore by moving Tests/_off-20261227/repairtest.txt b
 ## Watch (Regabond 2026-12-30)
 
 - Dread March: Brave -3 per foe (x2 when a Dark Knight also equips it) may feel too weak. Note how much it moves foes and the Dark Knight damage that follows; raise BraveLoss in DreadMarch.cs if it does not feel effective.
+- Aurablast / Shockwave / Ashura (audit item 2): the log's "monk arts" lines should show XA = 0.9 / 0.8 / 1.2 x the punch
+  XA. Expect about 33 / 29 a target from a Lv30 Monk; Ashura about 1.2 x a Samurai's punch stat.
+- Rush (audit item 7): "rush: knockback 80% rolled/missed" after each hit; about 4 in 5 hits push. A braced Knight
+  (Stand Fast) is still not moved. Throw Stone keeps the game's Brave rule.
+- Sanguine Sword: the exe row says formula 60 (Chant's), but the text says PA x WP drain. Note which happens.

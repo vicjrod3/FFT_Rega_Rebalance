@@ -1,4 +1,4 @@
-"""2.40.x Cyclone (100) and Pummel (101) in the damage core (Regabond 2026-12-30, fix 1; MonkArts.cs): their text in every
+"""2.40.x Cyclone (100), Pummel (101), Aurablast (102), Shockwave (103), Ashura (76) and Rush (147) in the damage core (Regabond 2026-12-30, fix 1; MonkArts.cs): their text in every
 ability.en.nxd copy says they scale like a punch (PA and Brave) and how much. Idempotent.
 Usage: python -I -X utf8 tools/monk_arts_text.py <FF16Tools.CLI.exe> <work dir>"""
 import glob, os, shutil, sqlite3, subprocess, sys
@@ -9,6 +9,16 @@ TEXT = {
          '<color=151>Scaling:</color> PA and Brave',
     101: 'Strikes two to four times in quick succession to attack an adjacent unit; each blow is half a punch and rolls to hit on its own.\n'
          '<color=151>Scaling:</color> PA and Brave',
+    # audit item 2 (Regabond 2026-12-30): the other formula 49 users get the Cyclone fix
+    102: "Unleashes one's martial spirit to attack a distant unit, for most of a punch.\n"
+         '<color=151>Scaling:</color> PA and Brave',
+    103: 'Releases spiritual energy mighty enough to rend the earth. Deals earth damage to units in a straight line, '
+         'each for most of a punch.\n<color=151>Scaling:</color> PA and Brave',
+    76: 'Invokes Spirit Blade, the spirit of the Ashura, causing an unseen specter-sword to slash at surrounding foes.\n'
+        '<color=151>Scaling:</color> PA and Brave',
+    # audit item 7: Rush's knockback lands 80% of the time (StandFast.cs)
+    147: 'Attacks by ramming an adjacent unit; the hit knocks it back 80% of the time. The damage dealt varies greatly.\n'
+         '<color=151>Scaling:</color> PA',
 }
 def run(*a): subprocess.run([TOOL, *a, '-g', 'fft'], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 for p in sorted(glob.glob(os.path.join(MOD, '**', 'ability.en.nxd'), recursive=True)):

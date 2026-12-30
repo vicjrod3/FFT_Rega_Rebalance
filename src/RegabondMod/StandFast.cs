@@ -25,6 +25,11 @@ namespace FFT.Regabonds.Rebalance;
 /// ends at the start of the unit's next turn (PerformerHooks' turn-start hook).</item>
 /// <item>The stock aux, animation and effect entries of 226 are the monster's (explosion); Install copies Steel's (151)
 /// AI flags, animation and effect over them once at load.</item>
+/// <item>2.40.x Rush (147, Regabond 2026-12-30): its knockback lands 80% of the time on a hit, instead of the game's Brave
+/// test (a random share of the attacker's Brave against the target's). A hook on formula 55 holds the game's own
+/// knockback call back for Rush and makes the 80% roll itself (the game's battle random number) after the hit, then
+/// calls the same knockback step, so a braced Knight still isn't moved. Damage is unchanged; Throw Stone (148) keeps the
+/// game's rule.</item>
 /// </list></summary>
 internal static unsafe class StandFast
 {
@@ -41,6 +46,11 @@ internal static unsafe class StandFast
     private static readonly bool[] Braced = new bool[21];
     private static readonly byte[] BracedId = new byte[21], GivenId = new byte[21];
     private static readonly int[] Given = new int[21];
+    public const ushort Rush = 147; public const int RushKnockbackPercent = 80;
+    private const string F55Sig = "40 53 48 83 EC 20 E8 ?? ?? ?? ?? 85 C0 0F 85 ?? ?? ?? ?? 48 8B 1D ?? ?? ?? ?? 0F B6 43 3E 66 89 05 ?? ?? ?? ?? 0F B6 05";
+    [Function(CallingConventions.Microsoft)] public delegate int RandFn();
+    private static IHook<VoidFn>? _f55; private static VoidFn? _f55Fn, _knock; private static RandFn? _rand;
+    private static ushort* _abilityNow; private static byte** _resultNow; private static bool _holdKnock;
 
     [DllImport("kernel32.dll")] private static extern bool VirtualProtect(nint a, nint size, uint prot, out uint old);
 
@@ -61,6 +71,16 @@ internal static unsafe class StandFast
         if (kb == 0) { log("Stand Fast: knockback step not found - Stand Fast gives Brave only.", true); return; }
         _target = (byte**)(kb + 45 + *(int*)(kb + 41));
         _hook = hooks.CreateHook<VoidFn>(_fn = OnKnockback, (long)kb).Activate(); keep.Add(_hook);
+        nint r = exe.Find(F55Sig);
+        if (r != 0)
+        {
+            _rand = hooks.CreateWrapper<RandFn>((long)(r + 0x51 + *(int*)(r + 0x4D)), out _); // Battle_Rand15, called at +0x4C
+            _knock = hooks.CreateWrapper<VoidFn>((long)kb, out _);                              // through our knockback hook
+            _abilityNow = (ushort*)(b + 0x7B0778); _resultNow = (byte**)(b + 0x186AF70);
+            _f55 = hooks.CreateHook<VoidFn>(_f55Fn = OnRush, (long)r).Activate(); keep.Add(_f55);
+            log($"Rush: knockback {RushKnockbackPercent}% on a hit (hook at 0x{r - b:X}).", false);
+        }
+        else log("Rush: formula 55 not found - Rush keeps the game's knockback rule.", true);
         log($"Stand Fast: ability {Id}, Brave +10 and no knockback until its next turn (hook at 0x{kb - b:X}).", false);
     }
 
@@ -127,8 +147,27 @@ internal static unsafe class StandFast
         catch { }
     }
 
+    private static void OnRush()
+    {
+        if (_abilityNow == null || *_abilityNow != Rush) { _f55!.OriginalFunction(); return; }
+        _holdKnock = true;
+        try { _f55!.OriginalFunction(); } finally { _holdKnock = false; }
+        try
+        {
+            if (Simulating) return;
+            byte* res = *_resultNow;
+            if (res == null || res[0] == 0) return; // missed
+            int roll = (_rand!() & 0x7FFF) * 100 >> 15;
+            bool push = roll < RushKnockbackPercent;
+            if (BattleLog.On) BattleLog.Write($"rush: knockback {RushKnockbackPercent}% {(push ? "rolled" : "missed")} ({roll})");
+            if (push) _knock!();
+        }
+        catch { }
+    }
+
     private static void OnKnockback()
     {
+        if (_holdKnock) return; // Rush: the hook below rolls its own 80%
         try
         {
             int s = Slot(*_target);

@@ -80,7 +80,7 @@ This is the same formula Cyclone had. A is PA × Brawler.
 - **Fix idea:** put them in the core as weapon attacks × a power. Read Sanguine Sword's formula 60 path before the
   next test.
 
-### 5. Geomancer: Geomancy (formula 36) = MA × (MA + Y) / 2, Y2
+### 5. Geomancer: Geomancy (formula 36) = MA × (PA + Y) / 2, Y2 (corrected; see the follow-up, item 6)
 
 - Lv30 about 40, Lv50 about 66: about 1.05× and 1.3× the yardstick. It always hits and can add a status.
 - The Geomancer innate also casts it on every weapon hit.
@@ -164,3 +164,88 @@ This is the same formula Cyclone had. A is PA × Brawler.
 
 Each is a hook or a data change of the same kind as MonkArts.cs. Every number above should be checked in the test
 log before tuning.
+
+## Follow-up (Regabond's answers, 2026-12-30)
+
+Numbers keep Regabond's 1-8. Raw stats before the job multiplier: PA and MA about 10 at Lv30 and 13 at Lv50. Weapon WP
+about 10 at Lv30 and 14 at Lv50. A same-level Squire has about 231 / 298 HP, so the 6-hit target is about 38 / 50.
+
+### 1. "Ignores Faith"
+
+The game's magic damage (formula 8: Fire, Bolt, summons) is MA x Y x Faith(caster) x Faith(target) / 10000.
+Draw Out (32), Geomancy (36), the Heaven's line (30) and formula 78 are MA x Y with no Faith step: a 30-Faith caster
+and a 90-Faith one hit the same, and a 30-Faith target takes as much as a 90-Faith one. Vanilla is still MA-based.
+
+### 2. Built: the Cyclone fix for Aurablast, Shockwave and Ashura
+
+MonkArts.cs: formula 49 now runs through the punch stat for all of them. XA = power x the punch XA
+(PA x (Brave + 130) x 3/400, with Brawler bare-handed), YA = 2, then the core's x0.65 and spread.
+
+| Ability | Power | Lv30 Monk, Brave 70 | Lv50 Monk |
+|---|---|---|---|
+| Cyclone (adjacent ring) | 0.8 | about 29 each | about 38 |
+| Aurablast (range 3, one target) | 0.9 | about 33 | about 43 |
+| Shockwave (line) | 0.8 | about 29 each | about 38 |
+| Ashura (Samurai, ring; no Brawler with a katana) | 1.2 | about 26 each (PA 11) | about 34 |
+
+### 3. Holy Sword and Dark Sword, as they are now (no change made)
+
+None is in the core. Our hooks change only Crushing Blow (the Dark Knight Brave multiplier).
+
+| Ability (users) | Formula | Y | Damage |
+|---|---|---|---|
+| Judgment Blade, Northswain's Strike | 45 Holy Sword | 2 | PA x (WP + Y), then a status |
+| Cleansing Strike | 45 | 3 | same |
+| Hallowed Bolt | 45 | 4 | same |
+| Divine Ruination | 45 | 5 | same |
+| Crush Armor / Helm / Weapon / Accessory (Meliadoul, Orlandeau) | 46 | 2-5 | PA x WP, then breaks a piece of gear |
+| Duskblade | 47 | 0 | PA x WP, the caster recovers that much MP |
+| Shadowblade | 48 | 0 | PA x WP, the caster heals that much HP |
+| Crushing Blow (Dark Knight) | 103 = alias of 45 | 2 | PA x (WP + 2) x our Brave multiplier (0.8-1.4) |
+
+Users: Agrias (Holy Knight, PA x1.2), Orlandeau (Sword Saint, x1.2), Meliadoul (Divine Knight, x1.3), plus story units.
+
+| | Lv30 (PA 12, WP 10) | Lv50 (PA 15.6, WP 14) | Squire hits to KO, Lv30 / Lv50 |
+|---|---|---|---|
+| Normal attack in the core (PA x WP x 0.65) | 78 | 142 | 3 / 2.1 |
+| Holy Sword Y2 | 144 | 250 | 1.6 / 1.2 |
+| Holy Sword Y5 | 180 | 296 | 1.3 / 1.0 |
+| Crush, Duskblade, Shadowblade | 120 | 218 | 1.9 / 1.4 |
+
+### 5. Cloud's limits and the breaths, as they are now (no change made)
+
+Formula 78 = MA x Y with the magic chain (element, Shell, Zodiac, weather) and no Faith; not in the core. Holy Breath is
+formula 30 = MA x (MA + Y) / 2.
+
+| Ability (user) | Y | Lv30 | Lv50 |
+|---|---|---|---|
+| Braver (Cloud, MA x1.15) | 8 | 92 | 120 |
+| Cross Slash | 12 | 138 | 180 |
+| Meteorain | 20 | 230 | 300 |
+| Omnislash | 30 | 345 | 450 |
+| Cherry Blossom | 42 | 483 | 630 |
+| Ice / Fire / Thunder Breath (Reis, MA x1.4) | 12 | 168 | 218 |
+| Holy Breath (Reis) | 20, formula 30 | 238 | 348 |
+| Ice / Fire / Thunder Breath (monster dragons) | 5 | about 50-65 | about 65-85 |
+| Gigaflare (monster) | 7 | about 70-90 | about 90-120 |
+| Midgardsormr | 24 | about 240+ | about 310+ |
+
+Cloud's limits need the Materia Blade and charge. Monster numbers depend on the monster's MA, so they're rough.
+
+### 6. Geomancy redesign options (nothing built)
+
+The game's formula 36 is MA x (PA + Y) / 2, Y 2: it already mixes PA and MA, but it multiplies them, so it grows with
+level squared and favours units high in both. Geomancer stats (our x0.85 / x0.85): PA 8.5 / 11, MA 8.5 / 11.
+Knight PA 11.5 / 15, MA 7.5 / 9.75. Black Mage PA 7 / 9.1, MA 12.5 / 16.25.
+
+| Option | Geomancer Lv30 / Lv50 | Knight secondary | Black Mage secondary |
+|---|---|---|---|
+| Today (vanilla, outside the core) | 45 / 72 | 39 / 64 | 45 / 73 |
+| G1: (PA + MA) / 2 x 6.5 x 0.65, in the core | 36 / 46 | 40 / 52 | 41 / 53 |
+| G2: G1, and x1.25 when a Geomancer casts it | 45 / 58 | 40 / 52 | 41 / 53 |
+| G3: the game's shape in the core, MA x (PA + 2) / 2 x 0.65 | 29 / 46 | 33 / 54 | 37 / 59 |
+
+- G1 and G2 are flat across levels (like the 6-hit target) and don't care which of PA or MA is high.
+- The Geomancer's on-hit cast (its innate) would run at half power in G1 and G2: +18 / +23 on top of its weapon hit.
+- G2 gives the Geomancer its edge on its own; G1 leaves the edge to the innate.
+- G3 is the smallest change, but still grows faster than HP between Lv30 and Lv50.
