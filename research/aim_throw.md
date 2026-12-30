@@ -82,3 +82,13 @@ Same stat model as tools/formula_curves.py:
   - Text (tools/bomb_level.py): items 125-127 say "Scaling: Level"; Throw Bombs gets "Scaling: Level".
   - Curves: tools/formula_curves.py now has the bow, Charge +10, shuriken and bomb rows. balance/formula_curves.csv and
     .html are regenerated.
+
+## Charge list as installed (checked 2026-12-30)
+- The Archer's Aim command (JobCommandData 8, ours) lists +2 (407), +4 (409), +7 (411), +10 (412) and Overwatch (413).
+- Our AbilityChargeAimData sets their waits: 3, 5, 6, 8 and 10 ticks.
+- The bonuses come from the exe's own byte (2, 4, 7, 10), which our table doesn't change. So the damage is x1.2, x1.4,
+  x1.7 and x2.0.
+- Other enabled mods:
+  - Overwatch only adds 413 to the undead Archer's Aim (command 156).
+  - Rampart only touches the Knight. WotL Restoration and Antidote aren't enabled.
+- The vanilla waits (3, 4, 5, 6, 7, 8, 10, 13) and +1/+3/+5 in my first table were wrong for this install.
