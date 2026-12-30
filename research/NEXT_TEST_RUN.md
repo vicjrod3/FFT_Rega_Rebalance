@@ -105,3 +105,11 @@ Repair test rows are off; restore by moving Tests/_off-20261227/repairtest.txt b
   Bracers/Japa Mala/Cursed Ring tick 1 per turn up to 6 and don't drift back.
 - Throw (Ninja): log "throw: ... uses PA in place of Speed", forecast = PA x WP x 0.65. Leg/Arm Shot: log "aimed shot:
   ... uses N" (bow = PA); hit % in the forecast = N + X.
+
+## 2026-12-30 run (build f899518)
+- Pass: Seraph Song random HP/MP (log: HP +32 on two allies, MP +22 on three).
+- Pass: song mid-dance keeps the dance; the dance goes back as soon as the caster's own result is applied, and the turn list shows "Witch Hunt" again.
+- Pass: Finale forecast shows the ability name, no "CT = 100".
+- Pass: Firestorm light. The game resets the colour lookup after the map-load step (first turn read 0.46 0.52 0.54, mid 0.5); the first-turn re-apply makes the battle visibly orange-brown.
+- Open: "using another ability will cancel the performance" notice. Probe: it is battle dialog row 100, the generic message window shared by several message paths (0xEE640, 0xEEC18, 0xEF12C, 0xEF5DC, 0xEF9EC); the caller that picks the performing text was not found. Left as is for now.
+- Not seen: Encore Step number (Jeanne moved with Encore Step, but no hurt ally was within 2 tiles).
