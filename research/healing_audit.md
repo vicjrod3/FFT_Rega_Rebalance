@@ -148,3 +148,34 @@ in the core.
 - **H9. Check in the test:** Phoenix Down's HP roll, Lifefont's heal and the real max MP. I couldn't read those here.
 
 Pick by number. None of these is built.
+
+## Revision: Regabond's target (2026-12-30)
+
+Regabond: a heal should feel meaningful but not overly strong, about 1.5–2.0 hits for one action. One hit is about 38 at
+Lv30 and 50 at Lv50.
+
+The goals:
+- A single-target heal is about 1.75 hits.
+- An area or free heal is about 1.5.
+- A costly top-tier heal is about 2.0.
+- Revives, Chant (it has an HP cost), the per-turn ticks (Regen, Life's Anthem, Encore Step) and the drains are left
+  out.
+
+| # | Heal | Now (hits) | New | Lv30 | Lv50 | Hits |
+|---|---|---|---|---|---|---|
+| H1 | Murasame (area, free) | MA × 12, outside the core (2.8) | MA × 10 in the core (no Faith) | 58 | 76 | 1.5 |
+| H2 | Chakra (Monk and neighbours, free) | PA × 5 (2.6), MP half | PA × 3.5 (Brawler kept), MP a quarter | 68 | 89 | 1.8 |
+| H3 | Seraph Song (allies within 4, free) | MA + 20 (0.8) | MA × 6 | 60 | 78 | 1.6 |
+| H3b | Life's Anthem (each turn performing) | MA + 10 | MA × 2 | 20 | 26 | 0.5 a turn |
+| H8 | Cure (single, 6 MP) | Y11 (0.95) | Y19 | 62 | 81 | 1.6 |
+| H8b | Cura (area 1, 10 MP) | Y17 (1.5) | no change | 56 | 73 | 1.5 |
+| H8c | Curaga (area 2, 24 MP) | Y22 (1.9) | Y20 | 66 | 86 | 1.7 |
+| H8d | Curaja (area 1, 24 MP) | Y29 (2.5) | Y23 | 75 | 98 | 2.0 |
+| H8e | Moogle (area 3, 35 MP) | Y8 (0.7) | Y15 | 49 | 64 | 1.3 |
+| H7 | Potion | 20 + 10% (1.1) | 25 + 15% | 60 | 70 | 1.6 / 1.4 |
+| H7b | High Potion | 40 + 20% (2.3) | 30 + 20% | 76 | 90 | 2.0 / 1.8 |
+| H7c | X-Potion | 80 + 30% (3.9) | 40 + 25% | 98 | 115 | 2.6 / 2.3, the premium item |
+| H4 | Bizen Osafune (MP damage) | MA × 4 | MA × 2 in the core | 18 MP | 23 MP | |
+
+The spell heals keep Faith, so low-Faith casters and targets heal less. Raise, Arise, Chant, Regen, Encore Step and
+the drains stay as they are.
