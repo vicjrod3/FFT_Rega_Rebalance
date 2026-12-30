@@ -271,3 +271,17 @@ aside).
 - Plus: Auto-Potion Pick to 240-241; the hybrid-potion table without X-Potion; the Brave/Faith hook; the Oil Bomb's
   overrideabilityactiondata row (area 1); the Throw Items text.
 - All behind one removable switch until tested.
+
+## I1-I4 rules (Regabond, 2026-12-30)
+- **Battle-only.** The change lasts the whole battle and is not carried over.
+  - The game's 1/4 permanent carry-over of in-battle Brave and Faith changes must not apply to these items.
+  - Plan: keep a per-unit record of the item deltas and take them back out before the end-of-battle carry-over
+    step, or apply them to the battle copy only.
+- **One use per item type per unit per battle.**
+  - A second Lion's Heart on the same unit does nothing.
+  - Plan: the target list skips that unit, or the use shows "no effect". It's tracked by a 21 x 4 bit table that is
+    cleared at battle start.
+- **Opposites cancel** (my proposal): Lion's Heart + Hare's Foot on one unit = net 0, and each still counts as used.
+  Same for Saint's Candle + Ash of Doubt.
+- **They stack with abilities** (my proposal): Stand Fast, Inner Calm, Dread March, Steel/Scream and the rest work as
+  usual on top of the item's ±6. The game's 0..100 clamp still applies.
