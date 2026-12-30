@@ -126,3 +126,15 @@ Repair test rows are off; restore by moving Tests/_off-20261227/repairtest.txt b
 - Encore Step: moved, step result 0, still no hurt ally within 2 tiles. Untested.
 - Jeanne's Performance list now shows the Dancer dances too (Slow Dance ... Last Waltz), and Reequip shows.
 - The game was closed by killing my own PID mid-move (the system menu only allowed Units then). Nothing saved.
+
+## 2026-12-30 run 3 (build 33fa113; resumed the game's own mid-battle suspend, rain, not a firestorm)
+- PASS: performing notice shows the new text ("...any ability other than a song will cancel the performance.").
+- PASS: hurtallies.txt drops player units to 70% at their turn start.
+- Encore Step: heals written to the allies' result records (+9, +13), but the game didn't apply them; the fallback
+  healed directly at the next turn start. So HP rises but no green number. Needs another way to show the number.
+- Leg Shot (Mustadio, gun, Lv12): forecast 56% Immobilize. Log: "uses 6 in place of Speed 50". Speed (+0x40, capped 50)
+  was 50, so vanilla would have shown 100%; the gun's stat (5 + 0.15 x level) is 6. Asked Regabond whether that's the drop
+  he wants for guns.
+- Zell's Throw list shows Flameburst/Snowmelt/Spark Bomb; the bomb help still says "Scaling: Speed" (Throw now uses PA x WP).
+  Couldn't steer the target cursor onto a foe in time; bombs not thrown.
+- Embers not seen: a resumed battle doesn't roll weather. Needs a fresh Firestorm battle.
