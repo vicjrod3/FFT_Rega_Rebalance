@@ -91,6 +91,7 @@ public class Mod : IMod
         try { StandFast.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Stand Fast failed: {e.Message}", true); }
         try { SquireGuard.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Defend / Guardian failed: {e.Message}", true); }
         try { DreadMarch.Install(exe, exeBase, log); } catch (Exception e) { log($"Dread March failed: {e.Message}", true); }
+        try { SignatureGear.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"signature weapons failed: {e.Message}", true); }
         try { AxeCleave.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"axe cleave failed: {e.Message}", true); }
         try { MoveHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"after-move hooks failed: {e.Message}", true); }
         try { ShopRepair.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"Repair failed: {e.Message}", true); }

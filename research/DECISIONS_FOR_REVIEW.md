@@ -589,3 +589,12 @@ My calls inside it:
   - Buckler and Round Shield swapped traits: Blind is chapter 1, Disable is chapter 2.
   - Leather Plate and Adamant Vest swapped traits: Poison is chapter 1, Immobilize is chapter 2.
   - The Black Garb shop moved to Chapter3_Start, and the Crystal Shield's to Chapter3_SaveRafa.
+
+## 2026-12-30: signature weapons for unique characters (research/unique_signature_gear.md)
+- Done in code at Unit_ApplyEquipAbilities, by character id.
+- My calls:
+  - Rapha gets Rods and Marach gets Poles (split, so each has their own).
+  - Luso gets Swords and Balthier gets Guns.
+  - Ramza, Beowulf and Cloud get Swords.
+  - Agrias, Meliadoul and Orlandeau get Swords and Knight Swords.
+  - Reis and Construct 8 get none.
