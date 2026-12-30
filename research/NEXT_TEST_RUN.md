@@ -138,3 +138,7 @@ Repair test rows are off; restore by moving Tests/_off-20261227/repairtest.txt b
 - Zell's Throw list shows Flameburst/Snowmelt/Spark Bomb; the bomb help still says "Scaling: Speed" (Throw now uses PA x WP).
   Couldn't steer the target cursor onto a foe in time; bombs not thrown.
 - Embers not seen: a resumed battle doesn't roll weather. Needs a fresh Firestorm battle.
+
+## Watch (Regabond 2026-12-30)
+
+- Dread March: Brave -3 per foe (x2 when a Dark Knight also equips it) may feel too weak. Note how much it moves foes and the Dark Knight damage that follows; raise BraveLoss in DreadMarch.cs if it does not feel effective.
