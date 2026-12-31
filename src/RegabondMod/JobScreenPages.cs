@@ -243,10 +243,9 @@ internal static unsafe class JobScreenPages
         _menu = menu;
         DrawList();
         *(int*)(menu + Cursor) = index;
-        bool keep = _dontReset;
         _dontReset = true;
         _build!.OriginalFunction();
-        _dontReset = keep;
+        _dontReset = false;     // as after SetPage: the next build of the screen starts again from page one
         _select!(menu, index, 0);
         *(int*)(menu + Cursor) = index;
         _cursor!(menu);
