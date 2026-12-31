@@ -138,7 +138,15 @@ Format: generic jobs now → BA swap. Named units stay. Gear stays auto unless s
 Swaps rework (Regabond, 2026-12-31): spread the swaps over the full chapter-appropriate roster. Oil Flask Chemists
 are rare, two in the whole game (BA36, BA38), both next to Black Mages. Each swap adds at most one look; every battle
 stays inside its 9-look story budget. Letters (BA15b) mark the extra swaps of one battle.
-Roster by chapter:
+**Tier rule (Regabond, 2026-12-31):** a battle's swaps use only jobs at or below the job-tree tier a party could
+plausibly have by then:
+- Ch1 (L1–8): base jobs only (Squire, Chemist, Knight, Archer, Monk, White/Black Mage, Thief). A Time Mage is allowed
+  only where vanilla already fields one.
+- Ch2 from L13: tier 2 (Time Mage, Mystic, Orator, Geomancer, Lancer).
+- Ch3 from L24: Samurai, Ninja, Summoner. Arithmetician and Performer start in Ch4.
+- Ch4: Mime from L36, Dark Knight (WotL) from L45.
+"(tier)" marks a swap changed by this rule.
+Roster by chapter (the jobs available in principle):
 - Ch1: Squire, Chemist, Knight, Archer, Monk, White/Black/Time Mage, Thief, Orator, Geomancer, Lancer.
 - Ch2 adds Mystic and Summoner.
 - Ch3 adds Samurai, Ninja, Arithmetician and Performer.
@@ -149,19 +157,19 @@ Roster by chapter:
 |---|---|---|
 | 388 Gariland (L1) | Squire ×4, Chemist | **BA6** keep vanilla. |
 | 389 Mandalia (L1) | Squire ×4, Thief, Red Panther | **BA7** one Squire → Archer. |
-| 385 Dorter Slums (L3) | Archer ×3, Black Mage ×2, Knight; White Knight | **BA8** one Archer → Orator. |
+| 385 Dorter Slums (L3) | Archer ×3, Black Mage ×2, Knight; White Knight | **BA8** one Archer → White Mage (Regabond). |
 | 386 Sand Rat's Sietch (L3) | Knight ×3, Monk ×2, Archer | **BA9** one Knight → Squire (Stand Fast / Defend). |
-| 395 Brigands' Den (L5) | Thief ×3, White Mage ×2; Knight | **BA10** one Thief → Time Mage. |
-| 399 Lenalian Plateau (L5) | Knight ×2, Black Mage ×2, Time Mage; Knight | **BA11** one Knight → Geomancer. |
+| 395 Brigands' Den (L5) | Thief ×3, White Mage ×2; Knight | **BA10** one Thief → Archer (tier: no Time Mage in the vanilla fight). |
+| 399 Lenalian Plateau (L5) | Knight ×2, Black Mage ×2, Time Mage; Knight | **BA11** one Knight → Monk (tier). |
 | 400 Windmill Shed (L6) | Monk ×2, Knight; White Knight, Chocobo | **BA12** the two Monks get different ability sets (one with Inner Calm). |
-| 401 Ziekden (L8) | Knight ×4, Black Mage ×2; Knights, Zalbag | **BA13** one Knight → Lancer, one Knight → Squire (Defend). BA1 for Zalbag. |
+| 401 Ziekden (L8) | Knight ×4, Black Mage ×2; Knights, Zalbag | **BA13** one Knight → Archer (tier), one Knight → Squire (Defend). BA1 for Zalbag. |
 
 ### Chapter 2
 | Battle | Enemies now | Recommendation |
 |---|---|---|
-| 403 Dorter (L9) | Thief ×2, Archer ×2, Black Mage ×2; Divine Knight | **BA14** one Thief → Mystic; **BA14b** one Archer → Chemist (Potion/Phoenix Down support). BA1. |
-| 405 Zeirchele Falls (L9) | Knight ×5; Gafgarion | **BA15** one Knight → Archer; **BA15b** one → White Mage; **BA15c** one → Lancer. Three Knights stay as Gafgarion's guard. |
-| 407 Zaland (L11) | Knight ×2, Black Mage ×2, Archer ×2 | **BA16** one Archer → Geomancer; **BA16b** one Black Mage → Orator. |
+| 403 Dorter (L9) | Thief ×2, Archer ×2, Black Mage ×2; Divine Knight | **BA14** one Thief → Monk (tier); **BA14b** one Archer → Chemist (Potion/Phoenix Down support). BA1. |
+| 405 Zeirchele Falls (L9) | Knight ×5; Gafgarion | **BA15** one Knight → Archer; **BA15b** one → White Mage; **BA15c** one → Monk (tier). Three Knights stay as Gafgarion's guard. |
+| 407 Zaland (L11) | Knight ×2, Black Mage ×2, Archer ×2 | **BA16** one Archer → Monk; **BA16b** one Black Mage → White Mage (tier: L11 is before tier-2 jobs). |
 | 409 Balias Tor (L12) | Knight ×2, Archer ×2, Summoner ×2 | **BA17** one Summoner → Time Mage; **BA17b** one Knight → Monk. |
 | 411 Goug Lowtown (L13) | Thief ×4, Archer ×2, Summoner ×2 | **BA18** one Thief → Orator; **BA18b** one Thief → Chemist; **BA18c** one Archer → Mystic. |
 | 413 Balias Swale (L14) | Knight ×2, Archer ×2, Black Mage ×2 | **BA19** one Knight → Squire (Stand Fast); **BA19b** one Archer → Lancer. |
@@ -172,14 +180,14 @@ Roster by chapter:
 ### Chapter 3
 | Battle | Enemies now | Recommendation |
 |---|---|---|
-| 417 Gollund (L20) | Thief ×3, Chemist ×2, Orator | **BA22** one Thief → Performer; **BA22b** one Chemist → Arithmetician. |
-| 420 Lesalia Postern (L21) | Knight ×3, Monk ×2; Zalmo | **BA23** one Knight → Squire (Defend); **BA23b** one → Time Mage (Haste on Zalmo); **BA23c** one Monk → Samurai. |
+| 417 Gollund (L20) | Thief ×3, Chemist ×2, Orator | **BA22** one Thief → Geomancer; **BA22b** one Chemist → Time Mage (tier). |
+| 420 Lesalia Postern (L21) | Knight ×3, Monk ×2; Zalmo | **BA23** one Knight → Squire (Defend); **BA23b** one → Time Mage (Haste on Zalmo); **BA23c** one Monk → Geomancer (tier: Samurai from L24). |
 | 422 Vaults 2nd (L24) | Dragoon ×3, Time Mage ×2, Chemist; Izlude | **BA24** one Dragoon → Ninja. |
 | 423 Vaults 3rd (L23) | Knight ×2, Archer ×2, Summoner; Izlude | **BA25** one Knight → Geomancer; **BA25b** one Archer → Mystic. |
-| 424 Vaults 1st (L23) | Knight ×4, Archer ×2, Black Mage; Wiegraf | **BA26** one Knight → Monk; **BA26b** one → Samurai; **BA26c** one Archer → White Mage. BA1. |
-| 426 Grogh Heights (L26) | Squire ×2, Chemist ×2, Archer, Thief, Knight, Chocobo | **BA27** one Squire → Performer; **BA27b** one Chemist → Orator. |
+| 424 Vaults 1st (L23) | Knight ×4, Archer ×2, Black Mage; Wiegraf | **BA26** one Knight → Monk; **BA26b** one → Lancer (tier); **BA26c** one Archer → White Mage. BA1. |
+| 426 Grogh Heights (L26) | Squire ×2, Chemist ×2, Archer, Thief, Knight, Chocobo | **BA27** one Squire → Summoner (tier: Performer from Ch4); **BA27b** one Chemist → Orator. |
 | 428 Yardrow (L26) | Ninja ×3, Summoner ×2; Malak | **BA28** one Summoner → Time Mage; **BA28b** one Ninja → Thief. |
-| 430 Yuguewood (L27) | Black Mage ×2, Time Mage ×2, undead ×3 | **BA29** one Black Mage → Arithmetician; **BA29b** one Time Mage → Mystic. |
+| 430 Yuguewood (L27) | Black Mage ×2, Time Mage ×2, undead ×3 | **BA29** one Black Mage → Summoner (tier: Arithmetician from Ch4); **BA29b** one Time Mage → Mystic. |
 | 431 Riovanes Gate (L28) | Knight ×4, Archer ×3; Malak | **BA30** one Knight → Samurai; **BA30b** one → Lancer; **BA30c** one Archer → Geomancer. |
 | 432 Riovanes Keep | Belias summons, Wiegraf | BA1, BA3 (built). |
 | 433 Riovanes Roof | Elmdor, Celia, Lettie | BA1 (built). |
@@ -193,18 +201,18 @@ Roster by chapter:
 | 439 Lost Halidom (L49) | Chemist, Hydras, Tiamat, Dark Behemoth; Balk | keep (the Chemist stays vanilla). BA1. |
 | 440 Airship 1 (L58) | Cleric ×3; Divine Knight, Hashmal | BA1, BA2 (built). |
 | 441 Airship 2 | Ultima Demons, Ultima | BA2, BA3 (built). |
-| 442 Dugeura Pass (L31) | Black Mage ×2, Dragoon ×2, Knight, Archer | **BA33** the Knight → Dark Knight (Squire); **BA33b** one Black Mage → Orator. |
+| 442 Dugeura Pass (L31) | Black Mage ×2, Dragoon ×2, Knight, Archer | **BA33** the Knight → Samurai (tier: Dark Knight from L45); **BA33b** one Black Mage → Orator. |
 | 443 Bervenia (L32) | Summoner ×2, Archer ×2, Ninja; Meliadoul | **BA34** one Summoner → Performer; **BA34b** one Archer → Samurai. |
 | 445 Outlying Church (L33) | Knight ×3, Mystic ×2; Zalmo | **BA35** one Knight → Geomancer; **BA35b** one → Time Mage; **BA35c** one Mystic → White Mage. |
 | 447 Beddha (L32) | Knight ×2, Archer ×2, Machinist ×2, Black Mage; Balk | **BA36** one Knight → Chemist with Oil Flask (next to the Black Mage: one of the game's two Oil Chemists). BA1. |
-| 448 Besselat South (L34) | Knight ×3, Archer ×2, Ninja, Thief | **BA37** one Knight → Dark Knight (Monk); **BA37b** one → Squire (Defend); **BA37c** one Archer → Mystic. |
+| 448 Besselat South (L34) | Knight ×3, Archer ×2, Ninja, Thief | **BA37** one Knight → Monk (tier); **BA37b** one → Squire (Defend); **BA37c** one Archer → Mystic. |
 | 449 Besselat North (L35) | Archer ×2, Dragoon ×2, Summoner, Monk | **BA37d** one Archer → Arithmetician. |
 | 450 Besselat Sluice (L36) | Knight ×4, Archer ×2, Black Mage ×2 | **BA38** one Knight → Chemist with Oil Flask (the second and last Oil Chemist); **BA38b** one → Geomancer; **BA38c** one → Samurai. |
 | 452 Mount Germinas (L36) | Archer ×3, Thief ×2, Ninja | **BA39** one Archer → Performer; **BA39b** one Thief → Mime; **BA39c** one Archer → Orator. |
 | 453 Lake Poescas (L37) | Archer ×2, Revenant ×2, Mystic, Summoner | **BA39d** one Archer → Time Mage. |
 | 454 Limberry Gate (L37) | Reaver ×4; Celia, Lettie | keep (story). BA1. |
 | 456 Limberry Keep (L39) | Elmdor, Celia, Lettie, Ultima Demons | BA1, BA3 (built). Genji set award and Safeguard are built. |
-| 457 Undercroft (L43) | undead, Knight ×2; Elmdor, Zalera | **BA40** one Knight → Dark Knight (Squire); **BA40b** the other → Samurai. BA1, BA2. |
+| 457 Undercroft (L43) | undead, Knight ×2; Elmdor, Zalera | **BA40** one Knight → Ninja (tier); **BA40b** the other → Samurai. BA1, BA2. |
 | 459 Eagrose Keep (L38) | Knight ×5; Dycedarg, Adrammelech | **BA41** one Knight → Squire (Defend); **BA41b** one → Monk; **BA41c** one → Lancer. BA1, BA3. |
 | 460 Mullonde Cathedral (L39) | Geomancer ×2, Orator ×2, White Mage, Summoner | **BA42** one Orator → Performer; **BA42b** one Geomancer → Mime. |
 | 461 Nave / 462 Sanctuary | Divine Knights, Kletian, Elmdor's Ch4 row | BA1 (built). |
