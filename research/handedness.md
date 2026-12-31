@@ -6,6 +6,8 @@
 - **1H or 2H:** can be held in two hands (Doublehand / Two-hand support).
 - **Dual wield:** a Dual Wield unit can carry two.
 
+Notes, anomalies and decisions: research/handedness_notes.md (hand-written; this file is regenerated).
+
 ## Knife
 - **1H only, dual wield:** Dagger, Mythril Knife, Blind Knife, Mage Masher, Platinum Dagger, Main Gauche, Orichalcum Dirk, Assassin's Dagger, Air Knife, Zwill Straightblade
 
@@ -70,18 +72,3 @@
 ## FellSword
 - **2H only:** Chaosbringer, Deathbringer, Arondight, Balmung, Valhalla
 
-
-## Doublehand skips two-handed-only weapons (Regabond, relayed 2026-12-31)
-- **What changed:** the weapons that are two-handed only lose the "may be held in both hands" flag (TwoHands, 0x04):
-  axes, bows, fell swords and flails (WotL ones included).
-- **How it works:**
-  - Doublehand needs that flag, so these weapons get no Doublehand bonus.
-  - The grip still comes from ForcedTwoHands (0x01) alone, through Hands_IsTwoHandGrip.
-  - The shield rule reads only 0x01, so equipping is unchanged.
-- **Base hits are unchanged:**
-  - Iron Flail about 5.3 hits to KO a same-level Squire.
-  - With Doublehand it was about 3.5 (x1.5). It's now 5.3 too.
-- **To test:**
-  - Doublehand gives no bonus with an axe, bow or flail.
-  - The two-handed sprite and grip still show.
-- Knight swords join this once H2's no-shield step is approved.

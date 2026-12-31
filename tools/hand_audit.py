@@ -40,7 +40,7 @@ for i, it in sorted(items.items()):
 out = ['# Weapon grips (as loaded)', '', '*(tools/hand_audit.py)*', '',
        '- **2H only:** both hands, no shield.',
        '- **1H or 2H:** can be held in two hands (Doublehand / Two-hand support).',
-       '- **Dual wield:** a Dual Wield unit can carry two.', '']
+       '- **Dual wield:** a Dual Wield unit can carry two.', '', 'Notes, anomalies and decisions: research/handedness_notes.md (hand-written; this file is regenerated).', '']
 for cat, L in rows.items():
     g = defaultdict(list)
     for n, k in L: g[k].append(n)
