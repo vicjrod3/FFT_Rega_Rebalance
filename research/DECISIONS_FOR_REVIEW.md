@@ -759,3 +759,10 @@ My calls inside it:
 - The party level used for relative and random enemy levels is +2 on Tactician. Bosses (fixed levels) are unchanged;
   bosses +2 is proposed.
 - Champion rule: research/battle_audit.md, "Hard picks".
+
+## New player jobs: plan (Regabond 2026-12-31)
+- At minimum: the Job Tree working for Dark Knight and Onion Knight, and prestige jobs (J3,
+  research/new_player_jobs.md).
+- The tree is built from GenericJobs' tree patches (MIT) plus our own runtime copy of a job box in place of the
+  missing layout file. That's Regabond's option A, done without copying the framework's GPL-3 code.
+- **To-do, future option (B):** load Mod Studio Framework for fully separate new jobs; GJP would move off slot 22.
