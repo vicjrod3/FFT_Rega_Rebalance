@@ -110,7 +110,7 @@ internal static unsafe class HardMode
 
     /// <summary>Hard level shift (Regabond 2026-12-31): the party level the game bases relative and random enemy levels on is
     /// raised by this on Tactician, so every relative/random enemy is 2 levels higher and the E5 floor of story generics
-    /// becomes party level - 0. Fixed-level units (bosses, named characters) are unchanged.</summary>
+    /// becomes party level - 0. Fixed levels (bosses, named characters) get +2 too in PartyScale.Floor, so they keep their gap.</summary>
     public const int LevelShift = 2, ChampionAbove = 5;
 
     public static bool HardNow => On && PlayMode() == Tactician;

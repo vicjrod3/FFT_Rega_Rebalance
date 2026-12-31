@@ -84,6 +84,7 @@ internal sealed unsafe class DenReturns
             _units = (byte*)(baseAddress + *(int*)(a + 0x46) - 1),
         };
         _file = Path.Combine(modDir, "Fallen", "den.txt");
+        if (File.Exists(Path.Combine(modDir, "Tests", "nomasamune.txt"))) GenjiSet = GenjiSet.Where(id => id != Masamune).ToArray();
         nint ai = exe.Find(AddItemSig);
         if (ai != 0) _addItem = hooks.CreateWrapper<AddItemFn>((long)ai, out _);
         h._hook = hooks.CreateHook<PassFn>(h._fn = h.OnBattleEnd, (long)e).Activate();
@@ -177,12 +178,15 @@ internal sealed unsafe class DenReturns
         var given = GenjiSet.Where(id => !listed.Remove(id)).ToList();
         foreach (int id in given) _addItem(id, 1);
         if (BattleLog.On)
-            BattleLog.Write(given.Count == 0 ? "Genji set: Elmdor beaten - all four pieces were on the victory list."
+            BattleLog.Write(given.Count == 0 ? "Genji set: Elmdor beaten - all pieces (and the Masamune unless switched off) were on the victory list."
                 : $"Genji set: Elmdor beaten - {given.Count} piece(s) given directly ({(ExtraSpoils.On ? "victory list full or not shown" : "victory-list hook missing")}).");
     }
 
     private const byte ElmdorJob = 27;
-    private static readonly int[] GenjiSet = { 140, 155, 183, 216 };
+    // The Genji set, plus his Masamune (46; Regabond 2026-12-31: Safeguard keeps it from being stolen and no other source
+    // can be reached, so it comes with the set). Tests\nomasamune.txt leaves the Masamune out.
+    private static int[] GenjiSet = { 140, 155, 183, 216, Masamune };
+    private const int Masamune = 46;
 
     private nint OnBattleEnd(nint a, nint b, nint c, nint d)
     {

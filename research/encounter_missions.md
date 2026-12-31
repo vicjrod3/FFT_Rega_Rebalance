@@ -57,7 +57,7 @@ The game's own check does the rest. That still has to be confirmed in play (prob
 | Id | Mission | How | Data / code |
 |---|---|---|---|
 | R1 | **Defeat the leader**: a named or strongest enemy; beating it wins | ENTD byte 24 \|= 0x03 on one always-present enemy (level party+2, better gear, a trophy). The others may flee or keep fighting, but the battle ends when the leader falls. | **Data** (probe P1) |
-| R2 | **Protect the VIP**: a guest (merchant, chocobo, injured knight) must survive | A guest-team unit (team 2, AI "defensive" 0x08) with \|= 0x03. Losing it loses the battle. It needs one look, and the enemies must target it, so give it low HP or "focus unit". | **Data**, with AI risk (P2) |
+| R2 | **Protect the VIP**: a guest (merchant, chocobo, injured knight) must survive | A guest-team unit (team 2, AI "defensive" 0x08) with \|= 0x03. Losing it loses the battle. It needs one look. Regabond 2026-12-31: no "focus unit" or low-HP bait; the VIP ranks lower in the AI's threat evaluation instead (a target-score penalty, e.g. x0.5, through the AI2 target-score hook), so enemies hit it when it's exposed or low but prefer fighters. | **Data**, with AI risk (P2) |
 | R3 | **Survive N turns**: a strong formation that you hold off for N rounds | Hook Battle_CheckOutcome: after N of Ramza's turns, return 0 (win). Turns come from TurnCheck, which we already hook. | **Code** (small) |
 | R4 | **Reach the tile / escape**: get any unit to a marked tile | Hook Battle_CheckOutcome: win when a party unit stands on (x, y). Marking the tile needs the area preview (AreaPreview.cs) or a trap tile. | **Code** + UI |
 | R5 | **Treasure hunt**: open N chests or Move-Find tiles before the enemies do | Count Move-Find pickups (TrapHooks) and win at N. | **Code** |
@@ -130,8 +130,8 @@ problem above). Until that's solved, R7 and R8 work silently and show up in the 
 ## Risks
 - Key units are a stock rule that no stock random battle uses, so P1 must confirm it.
 - An R1 leader that flees (AI) could drag a fight out. R6 is the fallback.
-- R2 VIPs: the AI may ignore the VIP, which makes the mission free, or rush it, which makes it unfair. Tune with the
-  AI flags (byte 35).
+- R2 VIPs: the AI may ignore the VIP, which makes the mission free, or rush it, which makes it unfair. Tune the
+  target-score penalty (x0.5 to start) and the AI flags (byte 35) after P2.
 - Another mod's ENTD files override formation missions (same exposure as N6).
 
 ## For Regabond's picks

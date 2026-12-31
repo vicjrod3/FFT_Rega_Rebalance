@@ -395,13 +395,20 @@ Summary:
 ### Difficulty levels (Battle pacing)
 - **Regabond** (default) or **Vanilla**.
 - File: `difficultylevel`.
-- Each level has four percentage modifiers. Their exact meaning isn't documented; they look like damage dealt /
-  damage taken pairs. Normal is 100/100/100/100 in both.
+- Each level has four damage modifiers: damage to enemies, damage to the party, and the same two for command 21.
+  Normal is 100/100/100/100 in both.
 
 | Level | Regabond | Vanilla |
 |---|---|---|
 | Easy | 110 / 70 / 110 / 70 | 110 / 50 / 110 / 50 |
-| Tactician | 90 / 110 / 80 / 100 | 70 / 120 / 35 / 120 |
+| Tactician | 100 / 100 / 100 / 100 (like Normal) | 70 / 120 / 35 / 120 |
+
+- **Tactician (Hard), with either choice** ([research/hard_mode.md](research/hard_mode.md)); `Tests\nohard.txt`
+  turns these off:
+  - no Tactician-only Speed bonuses for Ch3-4 story enemies (vanilla gives 56 of them +10 to +40);
+  - enemy levels 2 higher (fixed-level bosses and named units too, so they keep their gap);
+  - random battles: +1 champion (the battle's top job, party level +5, gear by level, a synergy secondary) and one
+    upgraded loadout.
 
 ### Spell power (Magic)
 - **Times1_3** (default) or **Times1_0**.

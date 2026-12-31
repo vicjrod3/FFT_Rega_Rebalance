@@ -64,9 +64,11 @@ public class Config : Configurable<Config>
 
     [Category("Battle pacing")]
     [DisplayName("Difficulty levels")]
-    [Description("The four percentage modifiers of the game's difficulty levels (Normal is 100/100/100/100 either way). " +
-                 "Regabond: Easy 110/70/110/70, Tactician 90/110/80/100. Vanilla: Easy 110/50/110/50, Tactician 70/120/35/120. " +
-                 "File: difficultylevel.")]
+    [Description("The four damage modifiers of the game's difficulty levels (Normal is 100/100/100/100 either way). " +
+                 "Regabond: Easy 110/70/110/70 (vanilla 110/50/110/50); Tactician 100/100/100/100 like Normal (vanilla " +
+                 "70/120/35/120). Vanilla: the game's table. File: difficultylevel. Tactician (Hard) also, with either choice: " +
+                 "no Tactician-only Speed bonuses for Ch3-4 story enemies (vanilla up to +40), enemy levels 2 higher " +
+                 "(bosses too), and random battles get +1 champion (party level +5) and one upgraded loadout.")]
     [DefaultValue(RegabondOrVanilla.Regabond)]
     public RegabondOrVanilla Difficulty { get; set; } = RegabondOrVanilla.Regabond;
 

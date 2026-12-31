@@ -68,7 +68,7 @@ Delete `enable.txt` to turn it off.
 - Each element plays differently; spell ranges are shorter, and higher tiers cost more MP and cast more slowly.
 - JP costs −60%, but JP Boost costs 4× and Accrue JP 2×; Tame, Poach, JP Boost and EXP Boost are 5% to learn by being hit.
 - Monsters: each family resists an element, has its own reaction instead of Counter, gets extra skills, and more HP/PA.
-- Difficulty table (`difficultylevel.nxd`) already tuned: easy 110/70/110/70, Tactician 90/110/80/100
+- Difficulty table (`difficultylevel.nxd`) already tuned: easy 110/70/110/70, Tactician 100/100/100/100 (since 2026-12-31; Hard's challenge is units)
   (vanilla 110/50/110/50 and 70/120/35/120).
 
 ## Known issues to fix

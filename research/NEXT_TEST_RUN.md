@@ -402,3 +402,11 @@ With Logs\enable.txt:
       Aimed Shot, Sacred Rites, Mantras).
     - Its level and JP are the parent's; its ability list is its own skillset.
     - Without prestigelist.txt nothing is listed. Tests\noprestigelooks.txt turns the look swap off.
+
+## 2026-12-31 evening builds (bridges, Masamune, Hard text)
+23. **Masamune with the Genji set:** beat Elmdor at Limberry Castle Keep (check 2). The victory list shows the
+    Masamune along with the four Genji pieces. Tests\nomasamune.txt leaves it out.
+24. **Hard description:** Configure Mod -> Difficulty levels reads "Tactician 100/100/100/100 like Normal" and lists the
+    Hard unit changes (no Speed bonuses, enemy levels +2, champion).
+25. **Job Tree bridges:** seen in game 2026-12-31 on a man's tree. On a woman's tree without WotL Restoration, Orator ->
+    Dancer shows with its bridges and Geomancer -> Bard is hidden with its bridges.

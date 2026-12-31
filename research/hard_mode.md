@@ -86,8 +86,8 @@ upgraded units per story battle, in the same team style as the loadouts. Example
 
 ## Built 2026-12-31 (Regabond picked "100/100, drop Speed bonus"; untested)
 - **Damage:** row 2 (Tactician) of our difficultylevel.nxd is now 100/100/100/100, in the shipped copy and in
-  Options/Difficulty/Regabond. The Vanilla option keeps vanilla's 70/120/35/120. The Configure Mod description still
-  says 90/110 and will be fixed in the final options pass (no option changes until then).
+  Options/Difficulty/Regabond. The Vanilla option keeps vanilla's 70/120/35/120. The Configure Mod description and
+  OPTIONS.md now say 100/100 and list the Hard unit changes (fixed 2026-12-31, Regabond's call).
 - **Speed and HP growth bonuses:** HardMode.cs patches sub_1401EA910 (0x1EA93B), so play mode 2 reads element 0 (as
   Knight). The Tactician-only Speed bonuses are gone. Squire keeps its element.
 - **Units:** HardMode.Apply runs from the battle-load call, after the squad redraw, on Tactician only.
