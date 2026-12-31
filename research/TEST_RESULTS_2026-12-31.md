@@ -67,3 +67,11 @@ when the Mandalia battle started, and I closed the game from that battle's Syste
 | 22 | Prestige in battle | **Pass (start).** The battle loads. Her panel says Sacred Blade Lv. 5 and her menu lists Sacred Rites. Choosing it says no usable abilities (none learned yet, as expected). |
 | 22 | Minor | After the unit's job changed, a page-two cell figure can show the unit's current look (Sacred Blade's cell showed the Dark Knight figure). |
 | E14 | HD looks | Not exercised (needs a human random battle in chapters 3–4). |
+
+### Follow-up fixes (builds 7480824 .. 4821c55, verified in game the same afternoon)
+
+| Issue | Fix | Result |
+|---|---|---|
+| Unplayed Dark Knight header "Lv. -- Next -- JP --" | The game packs job levels from total JP for job indices 0..19 only, so 20 / 21 stay 0. When the job list opens, an unlocked Dark Knight / Onion Knight at level 0 gets level 1, in both the party record and the save record (the party record is refilled from it). Tests\nohiddenlevel.txt turns it off. | **Pass.** Header: "Dark Knight Lv. 1, Next 6, JP 0". |
+| Cursor on page one after a page-two job change | When the unit's job is on page two, the list opens there with the cursor on that job. | **Pass.** Moving from there still works. One intermediate build hid the figures from the tenth cell on (page reset flag); fixed in 438dcbb. |
+| Prestige cell showing the unit's current look | For a job outside the generic range, the cell (0x3689B3) asked the shape function for the unit's own job byte, not the cell's. A prestige cell now takes the game's generic-cell path with its parent job. | **Pass.** With Jeanne as a Dark Knight, the Sacred Blade cell shows the Thief figure. |
