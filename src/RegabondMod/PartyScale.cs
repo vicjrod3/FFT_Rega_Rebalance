@@ -119,6 +119,7 @@ internal static unsafe class PartyScale
             }
         }
         catch { }
+        try { if (entries != 0) StoryLoadouts.Apply((byte*)entries, *(int*)(_b + KeyRva)); } catch { } // Ch1-4 loadouts
         try { if (entries != 0) HardMode.Apply((byte*)entries, *(int*)(_b + KeyRva)); } catch { } // after the redraw
         if (!_levelScale) return 0;
         byte h = PartyLevelOf();

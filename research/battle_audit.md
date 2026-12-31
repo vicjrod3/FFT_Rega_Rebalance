@@ -581,3 +581,17 @@ Bosses and named units are never raised (E6).
 2. BA6–BA42 swaps through tools/gen_entd.py (writes Options/Encounters copies like the level options; vanilla files
    kept for rollback).
 3. Random squads (N6 E8) and missions, after the next test confirms the look rules.
+
+## Built 2026-12-31: Ch1-4 loadouts (Regabond: "Your ch1-4 revisions look good. Let's use them.")
+- `tools/story_loadouts.py` holds the picks above as per-slot edits (the Ch1 list with its rev changes, the locked Ch2
+  table with BA18/BA21 rev, the Ch3 table with its revised secondaries, the Ch4 table) and writes
+  `src/RegabondMod/StoryLoadoutsData.cs`: 469 edits on 199 units in 40 battles. `StoryLoadouts.cs` applies them to the
+  battle's entries in memory at battle load, before Hard's edits; the battle files stay vanilla.
+- Each edit checks the slot still holds the vanilla job (another mod's battle files are left alone). Dark Knight falls
+  back to Samurai without WotL Restoration; a Performer on a woman is the Dancer without it.
+- Lesson units (385 slots 4 and 6, 411 slot 10, 413 slot 2, 417 slot 6) and lieutenants' E3 trophy pieces are untouched.
+- Left out where the ENTD has one support slot: 403 slot 4 keeps Throw Items (not also Concentration); 417 slot 3 keeps
+  Throw Items (not also Safeguard). Performers keep their own Performance kit (no second Performance secondary).
+  "Stays a Knight with Arts of War" picks (BA8, BA15 Knight E) are the unit's own primary, so no edit.
+- The Hard (Tactician) elite/champion picks per battle are not built yet (section "Hard picks").
+- Tests\nostoryloadouts.txt turns them off. Untested.

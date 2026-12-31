@@ -410,3 +410,7 @@ With Logs\enable.txt:
     Hard unit changes (no Speed bonuses, enemy levels +2, champion).
 25. **Job Tree bridges:** seen in game 2026-12-31 on a man's tree. On a woman's tree without WotL Restoration, Orator ->
     Dancer shows with its bridges and Geomancer -> Bard is hidden with its bridges.
+26. **Story loadouts (Ch1-4):** the console shows "Story loadouts: 469 edits in 40 story battles". In any story battle
+    from Ch2 on (e.g. Dugeura Pass, Bervenia), the log shows "story loadouts: battle K: N edits" and the units match
+    research/battle_audit.md (e.g. Dugeura Pass: a Samurai with Doublehand / Shirahadori, a Swiftspell Black Mage in a
+    Black Robe). No missing sprites. Tests\nostoryloadouts.txt turns it off.
