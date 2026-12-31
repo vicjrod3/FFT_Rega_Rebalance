@@ -40,6 +40,8 @@ internal static unsafe class PrestigeLooks
         (0x32AC04, new byte[] { 0x0F, 0xB6, 0x43, 0x02, 0x8A, 0xD0 }, 0),                            // movzx eax, [rbx+2]; mov dl, al
         (0x2C0833, new byte[] { 0x0F, 0xB6, 0x50, 0x02, 0xC1, 0xE9, 0x07 }, 2),                      // movzx edx, [rax+2]; shr ecx, 7
     };
+    private const int CellShape = 0x3689B3, CellGeneric = 0x3689C8;
+    private static readonly byte[] CellOrig = { 0x44, 0x8A, 0x46, 0x03, 0x48, 0x8D, 0x54, 0x24, 0x41 };
     private const int Preview = 0x278EDC;
     private static readonly byte[] PreviewOrig = { 0x45, 0x0F, 0xB6, 0xC8, 0x4C, 0x8B, 0xD1 };     // movzx r9d, r8b; mov r10, rcx
 
@@ -84,7 +86,30 @@ internal static unsafe class PrestigeLooks
         }
         a.Raw(PreviewOrig);
         a.Jmp(b + Preview + PreviewOrig.Length);
+
+        // Job-change cells (JobTree_FillJobRecords, 0x3689B3): for a job outside the generic range the cell asks
+        // Unit_ResolvePreviewShape with the unit's own job byte (+3), not the cell's, so a prestige cell showed the
+        // unit's current look (the Dark Knight figure for a Dark Knight, 2026-12-31). A prestige cell (job in cl) goes
+        // down the game's own generic-cell path (0x3689C8) with its parent job instead.
+        bool cellOk = Same(b + CellShape, CellOrig);
+        nint cs = a.Here;
+        if (cellOk)
+        {
+            for (int m = 0; m < Map.Length; m++)
+            {
+                string next = $"cm{m}";
+                a.Raw(0x80, 0xF9, (byte)Map[m].job); a.JccL(0x85, next);                        // cmp cl, job; jne
+                a.Raw(0xB9); a.Raw(BitConverter.GetBytes(Map[m].parent));                        // mov ecx, parent
+                a.Raw(0xBA); a.Raw(BitConverter.GetBytes(Map[m].parent));                        // mov edx, parent
+                a.Jmp(b + CellGeneric);
+                a.Label(next);
+            }
+            a.Raw(CellOrig);                                                                     // mov r8b, [rsi+3]; lea rdx, [rsp+0x41]
+            a.Jmp(b + CellShape + CellOrig.Length);
+        }
         a.Done();
+        if (cellOk) LookPoolWide.JumpTo(b + CellShape, CellOrig.Length, cs);
+        else log($"Prestige looks: job-change cells left as they are - unexpected bytes at 0x{CellShape:X}.", true);
 
         for (int s = 0; s < Sites.Length; s++) LookPoolWide.JumpTo(b + Sites[s].at, Sites[s].orig.Length, stubs[s]);
         LookPoolWide.JumpTo(b + Preview, PreviewOrig.Length, pv);
