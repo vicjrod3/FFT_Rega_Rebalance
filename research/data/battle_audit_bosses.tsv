@@ -7,9 +7,9 @@ battle	name	boss	job	level	party_level	van_hp	van_pa	van_ma	van_party_hits_to_ko
 261	Releasing Miluda BS	Squire Ramza	1	20	20	90	6.5	5.5	1.5	4.5	4.8	199	9.0	9.0	6.1	9.2	5.2	4.07	0.49
 263	Returning to Igros and BS	Squire Ramza	1	20	20	90	6.5	5.5	1.5	4.5	4.8	199	9.0	9.0	6.1	9.2	5.2	4.07	0.49
 264	Attack on the Beoulves BS	Knight	76	20	20	94	7.5	4.5	1.6	3.9	5.9	214	10.0	6.0	6.6	8.2	7.8	4.12	0.48
-264	Attack on the Beoulves BS	Ark Knight (Zalbag)	8	20	20	132	7.5	5.5	2.2	7.8	4.8	267	10.0	8.0	8.2	10.3	5.8	3.73	0.76
+264	Attack on the Beoulves BS	Ark Knight (Zalbag)	8	20	20	132	7.5	5.5	2.2	7.8	4.8	340	10.0	8.0	10.5	10.3	5.8	4.77	0.76
 265	Interrogation BS	Squire Ramza	1	20	20	90	6.5	5.5	1.5	4.5	4.8	199	9.0	9.0	6.1	9.2	5.2	4.07	0.49
-266	Gustav vs Wiegraf	Ark Knight	27	20	20	160	7.5	6.0	2.7	3.9	4.4	267	10.0	8.0	8.2	8.2	5.8	3.04	0.48
+266	Gustav vs Wiegraf	Ark Knight	27	20	20	160	7.5	6.0	2.7	3.9	4.4	340	10.0	8.0	10.5	8.2	5.8	3.89	0.48
 266	Gustav vs Wiegraf	White Knight	32	20	20	112	7.0	5.5	1.9	4.2	4.8	265	10.0	8.0	8.2	8.2	5.8	4.32	0.51
 266	Gustav vs Wiegraf	Knight	76	20	20	94	7.5	4.5	1.6	3.9	5.9	214	10.0	6.0	6.6	8.2	7.8	4.12	0.48
 267	Bedridden Dycedarg and BS	Squire Ramza	1	20	20	90	6.5	5.5	1.5	4.5	4.8	199	9.0	9.0	6.1	9.2	5.2	4.07	0.49
@@ -39,10 +39,10 @@ battle	name	boss	job	level	party_level	van_hp	van_pa	van_ma	van_party_hits_to_ko
 294	Talk with Zalbag in Lesalia and BS	Squire Ramza	2	20	20	90	6.5	5.5	1.5	4.5	4.8	210	9.0	9.0	6.5	9.2	5.2	4.33	0.49
 295	Lesalia Gate Talk with Alma BS	Squire Ramza	2	20	20	90	6.5	5.5	1.5	4.5	4.8	210	9.0	9.0	6.5	9.2	5.2	4.33	0.49
 296	Orbonne Monastery (Ch3) and BS	Squire Ramza	2	20	20	90	6.5	5.5	1.5	4.5	4.8	210	9.0	9.0	6.5	9.2	5.2	4.33	0.49
-297	Meet Velius BS	White Knight	40	25	25	184	8.0	6.0	2.6	3.9	5.3	294	11.0	9.0	9.0	8.1	5.6	3.46	0.48
-297	Meet Velius BS	Gigas	60	25	25	89	11.0	10.0	1.2	2.8	3.2	191	11.0	11.0	5.9	8.1	4.6	4.92	0.35
+297	Meet Velius BS	White Knight	40	25	25	184	8.0	6.0	2.6	3.9	5.3	386	11.0	9.0	11.9	8.1	5.6	4.58	0.48
+297	Meet Velius BS	Gigas	60	25	25	89	11.0	10.0	1.2	2.8	3.2	191	13.0	11.0	5.9	6.9	4.6	4.92	0.41
 300	Meet Again with Olan BS	Astrologer (Orrin)	21	20	20	85	5.5	7.0	1.4	5.3	3.8	182	8.0	10.0	5.6	10.3	4.7	4.0	0.51
-302	Barinten threatens Vormav and BS	White Knight	40	20	20	158	7.0	5.5	2.6	4.2	4.8	267	10.0	8.0	8.2	8.2	5.8	3.15	0.51
+302	Barinten threatens Vormav and BS	White Knight	40	20	20	158	7.0	5.5	2.6	4.2	4.8	340	10.0	8.0	10.5	8.2	5.8	4.04	0.51
 302	Barinten threatens Vormav and BS	Nightblade (Izlude)	38	20	20	122	7.0	2.5	2.0	4.2	10.6	267	10.0	4.0	8.2	8.2	11.7	4.1	0.51
 305	Reviving Malak BS	Skyseer (Rafa)	41	20	20	74	5.5	5.5	1.2	5.3	4.8	165	8.0	9.0	5.1	10.3	5.2	4.25	0.51
 307	Things Obtained and BS	Gallant Knight Ramza	3	20	20	90	6.5	6.5	1.5	4.5	4.1	210	10.0	10.0	6.5	8.2	4.7	4.33	0.55
@@ -54,22 +54,22 @@ battle	name	boss	job	level	party_level	van_hp	van_pa	van_ma	van_party_hits_to_ko
 327	Requiem and BS	14	14	20	20	74	5.5	5.5	1.2	5.3	4.8	165	8.0	8.0	5.1	10.3	5.8	4.25	0.51
 331		Dragonkin (Reis)	15	20	20	169	7.5	7.0	2.8	3.9	3.8	146	10.0	10.0	4.5	8.2	4.7	1.61	0.48
 331		Cleric	20	20	20	74	5.5	9.0	1.2	5.3	3.0	165	8.0	14.0	5.1	10.3	3.3	4.25	0.51
-331		Rune Knight (Dycedarg)	9	20	20	134	6.0	6.0	2.2	9.8	4.4	267	9.0	8.0	8.2	11.5	5.8	3.73	0.85
-331		Machinist	43	20	20	126	5.5	7.0	2.1	2.0	3.8	246	8.0	10.0	7.6	10.3	4.7	3.62	0.19
+331		Rune Knight (Dycedarg)	9	20	20	134	6.0	6.0	2.2	9.8	4.4	291	9.0	8.0	9.0	11.5	5.8	4.09	0.85
+331		Machinist	43	20	20	126	5.5	7.0	2.1	2.0	3.8	278	8.0	10.0	8.6	10.3	4.7	4.1	0.19
 331		Divine Knight	42	20	20	98	7.5	5.0	1.6	7.8	5.3	219	11.0	8.0	6.7	9.4	5.8	4.19	0.83
 339		Holy Dragon (Reis)	72	99	99	682	25.0	82.0	2.7	1.7	0.8	1273	23.0	23.0	17.0	8.1	4.6	6.3	0.21
 339		Holy Dragon (Reis)	72	99	99	682	25.0	82.0	2.7	1.7	0.8	1273	23.0	23.0	17.0	8.1	4.6	6.3	0.21
-340		Gigas	60	25	25	89	11.0	10.0	1.2	2.8	3.2	191	11.0	11.0	5.9	8.1	4.6	4.92	0.35
-341		Death Seraph	62	25	25	84	11.0	10.0	1.2	2.8	3.2	378	11.0	11.0	11.6	8.1	4.6	9.67	0.35
-341		Ark Knight	27	25	25	186	8.0	6.5	2.6	3.9	4.9	294	11.0	9.0	9.0	8.1	5.6	3.46	0.48
-342		Bringer of Order	64	25	25	82	11.0	9.0	1.1	2.8	3.5	378	11.0	9.0	11.6	8.1	5.6	10.55	0.35
+340		Gigas	60	25	25	89	11.0	10.0	1.2	2.8	3.2	191	13.0	11.0	5.9	6.9	4.6	4.92	0.41
+341		Death Seraph	62	25	25	84	11.0	10.0	1.2	2.8	3.2	270	11.0	11.0	8.3	8.1	4.6	6.92	0.35
+341		Ark Knight	27	25	25	186	8.0	6.5	2.6	3.9	4.9	386	11.0	9.0	11.9	8.1	5.6	4.58	0.48
+342		Bringer of Order	64	25	25	82	11.0	9.0	1.1	2.8	3.5	261	11.0	9.0	8.0	8.1	5.6	7.27	0.35
 342		Holy Knight (Agrias)	30	25	25	128	6.0	6.0	1.8	5.2	5.3	271	11.0	10.0	8.3	8.1	5.1	4.61	0.64
-343		The Impure	67	25	25	64	11.0	11.0	0.9	2.8	2.9	336	11.0	11.0	10.3	8.1	4.6	11.44	0.35
-344		The Wroth	69	25	25	89	10.0	8.0	1.2	3.1	4.0	191	11.0	8.0	5.9	8.1	6.3	4.92	0.38
+343		The Impure	67	25	25	64	11.0	11.0	0.9	2.8	2.9	210	11.0	11.0	6.5	8.1	4.6	7.22	0.35
+344		The Wroth	69	25	25	89	10.0	8.0	1.2	3.1	4.0	191	13.0	8.0	5.9	6.9	6.3	4.92	0.45
 344		14	14	25	25	86	6.0	6.0	1.2	5.2	5.3	182	9.0	9.0	5.6	9.9	5.6	4.67	0.53
-345		High Seraph	65	25	25	69	8.0	9.0	1.0	3.9	3.5	336	8.0	9.0	10.3	11.2	5.6	10.3	0.35
+345		High Seraph	65	25	25	69	8.0	9.0	1.0	3.9	3.5	144	11.0	9.0	4.4	8.1	5.6	4.4	0.48
 345		49	49	25	25	86	6.0	6.0	1.2	5.2	5.3	182	9.0	9.0	5.6	9.9	5.6	4.67	0.53
-346		Arch Seraph	73	99	74	433	21.0	19.0	2.1	1.8	3.1	624	20.0	22.0	10.1	7.7	4.0	4.81	0.23
+346		Arch Seraph	73	99	74	433	21.0	19.0	2.1	1.8	3.1	624	26.0	22.0	10.1	5.9	4.0	4.81	0.31
 346		49	49	50	74	147	8.0	8.0	0.7	4.6	7.3	265	13.0	13.0	4.3	11.9	6.7	6.14	0.39
 366		Netherseer (Malak)	26	30	30	105	7.0	6.5	1.0	4.1	6.0	198	11.0	11.0	5.5	8.7	4.9	5.5	0.47
 366		33	33	30	30	98	6.5	6.5	0.9	4.4	6.0	198	10.0	10.0	5.5	9.6	5.4	6.11	0.46
@@ -94,23 +94,23 @@ battle	name	boss	job	level	party_level	van_hp	van_pa	van_ma	van_party_hits_to_ko
 387	Chapter 1 - Orbonne Monastery (Opening Battle)	Holy Knight Delita	5	10	7	68	6.0	5.0	2.1	2.7	2.6	181	8.0	7.0	8.0	8.1	5.3	3.81	0.33
 390	Chapter 1 - Eagrose Castle	Squire Ramza	1	20	20	90	6.5	5.5	1.5	4.5	4.8	199	9.0	9.0	6.1	9.2	5.2	4.07	0.49
 391	Interrogation	Squire Ramza	1	20	20	90	6.5	5.5	1.5	4.5	4.8	199	9.0	9.0	6.1	9.2	5.2	4.07	0.49
-394	Gustav vs Wiegraf	Ark Knight	27	20	20	160	7.5	6.0	2.7	3.9	4.4	267	10.0	8.0	8.2	8.2	5.8	3.04	0.48
+394	Gustav vs Wiegraf	Ark Knight	27	20	20	160	7.5	6.0	2.7	3.9	4.4	340	10.0	8.0	10.5	8.2	5.8	3.89	0.48
 394	Gustav vs Wiegraf	White Knight	32	20	20	112	7.0	5.5	1.9	4.2	4.8	265	10.0	8.0	8.2	8.2	5.8	4.32	0.51
 394	Gustav vs Wiegraf	Knight	76	20	20	94	7.5	4.5	1.6	3.9	5.9	214	10.0	6.0	6.6	8.2	7.8	4.12	0.48
 395	Chapter 1 - Brigands' Den	Knight	76	7	5	53	5.5	3.5	1.9	2.6	2.8	159	7.0	5.0	7.0	8.9	7.0	3.68	0.29
 396	Releasing Miluda	Squire Ramza	1	20	20	90	6.5	5.5	1.5	4.5	4.8	199	9.0	9.0	6.1	9.2	5.2	4.07	0.49
 397	Attack on the Beoulves	Knight	76	20	20	94	7.5	4.5	1.6	3.9	5.9	214	10.0	6.0	6.6	8.2	7.8	4.12	0.48
-397	Attack on the Beoulves	Ark Knight (Zalbag)	8	20	20	132	7.5	5.5	2.2	7.8	4.8	267	10.0	8.0	8.2	10.3	5.8	3.73	0.76
+397	Attack on the Beoulves	Ark Knight (Zalbag)	8	20	20	132	7.5	5.5	2.2	7.8	4.8	340	10.0	8.0	10.5	10.3	5.8	4.77	0.76
 398	Expelling Algus and BS	Squire Ramza	1	20	20	90	6.5	5.5	1.5	4.5	4.8	199	9.0	9.0	6.1	9.2	5.2	4.07	0.49
 399	Chapter 1 - Lenalian Plateau	Knight	76	8	5	56	6.0	3.5	2.0	2.1	2.8	163	8.0	5.0	7.2	7.8	7.0	3.6	0.27
 400	Chapter 1 - Windmill Shed	White Knight	32	9	6	72	5.5	4.5	2.6	2.6	2.5	206	8.0	7.0	9.1	7.9	5.1	3.5	0.33
 400	Chapter 1 - Windmill Shed	Chocobo	94	7	6	62	5.0	8.0	2.3	3.3	1.4	133	6.0	6.0	5.8	10.6	6.0	2.52	0.31
 401	Chapter 1 - Ziekden Fortress	Knight	76	10	8	63	6.0	3.5	1.8	7.0	4.1	171	8.0	5.0	6.6	6.9	7.5	3.67	1.01
-401	Chapter 1 - Ziekden Fortress	Ark Knight (Zalbag)	8	8	8	79	6.0	4.5	2.2	3.5	3.2	203	8.0	7.0	7.8	8.3	5.4	3.55	0.42
+401	Chapter 1 - Ziekden Fortress	Ark Knight (Zalbag)	8	8	8	79	6.0	4.5	2.2	3.5	3.2	230	8.0	7.0	8.8	8.3	5.4	4.0	0.42
 401	Chapter 1 - Ziekden Fortress	Knight	76	9	8	60	6.0	3.5	1.7	3.0	4.1	167	8.0	5.0	6.4	8.3	7.5	3.76	0.36
 402	End	Keeper of Darkness	151	75	75	270	5.0	15.0	1.3	7.4	3.9	561	5.0	15.0	9.1	31.1	5.9	7.0	0.24
 402	End	Keeper of Darkness	151	75	75	270	5.0	15.0	1.3	7.4	3.9	561	5.0	15.0	9.1	31.1	5.9	7.0	0.24
-403	Chapter 2 - Merchant City of Dorter	Divine Knight	36	9	9	86	6.5	4.5	2.0	3.1	3.5	208	8.0	7.0	8.0	8.5	5.5	4.0	0.36
+403	Chapter 2 - Merchant City of Dorter	Divine Knight	36	9	9	86	6.5	4.5	2.0	3.1	3.5	223	8.0	7.0	8.6	8.5	5.5	4.3	0.36
 405	Chapter 2 - Zeirchele Falls	Fell Knight (Gafgarion)	23	9	9	72	4.5	4.5	1.7	4.4	3.5	206	7.0	6.0	7.9	9.7	6.4	4.65	0.45
 406	Ovelia Joins	Squire Ramza	2	20	20	90	6.5	5.5	1.5	4.5	4.8	210	9.0	9.0	6.5	9.2	5.2	4.33	0.49
 408	Ramza Mustadio Agrias Ovelia Meeting	Machinist (Mustadio)	34	20	20	74	5.5	5.5	1.2	5.3	4.8	165	8.0	8.0	5.1	10.3	5.8	4.25	0.51
@@ -118,7 +118,7 @@ battle	name	boss	job	level	party_level	van_hp	van_pa	van_ma	van_party_hits_to_ko
 412	Besrodio Saved	Squire Ramza	2	20	20	90	6.5	5.5	1.5	4.5	4.8	210	9.0	9.0	6.5	9.2	5.2	4.33	0.49
 414	Chapter 2 - Golgollada Gallows	Fell Knight (Gafgarion)	17	17	15	101	5.5	4.5	1.8	9.0	5.0	249	8.0	7.0	8.5	11.9	6.2	4.72	0.76
 415	Chapter 2 - Lionel Castle Gate	Fell Knight (Gafgarion)	17	18	15	104	5.5	4.5	1.9	9.0	5.0	254	8.0	7.0	8.7	11.9	6.2	4.58	0.76
-416	Chapter 2 - Lional Castle Oratory	The Impure	67	20	30	46	9.0	9.0	0.4	4.8	4.4	165	12.0	13.0	4.6	8.0	4.2	11.5	0.6
+416	Chapter 2 - Lional Castle Oratory	The Impure	67	20	30	46	9.0	9.0	0.4	4.8	4.4	103	12.0	13.0	2.9	8.0	4.2	7.25	0.6
 416	Chapter 2 - Lional Castle Oratory	24	24	30	30	98	6.5	6.5	0.9	4.4	6.0	198	10.0	10.0	5.5	9.6	5.4	6.11	0.46
 416	Chapter 2 - Lional Castle Oratory	24	24	30	30	98	6.5	6.5	0.9	4.4	6.0	198	10.0	10.0	5.5	9.6	5.4	6.11	0.46
 418	Goland Coal City Post Battle	Astrologer (Orrin)	21	20	20	85	5.5	7.0	1.4	5.3	3.8	182	8.0	10.0	5.6	10.3	4.7	4.0	0.51
@@ -126,64 +126,64 @@ battle	name	boss	job	level	party_level	van_hp	van_pa	van_ma	van_party_hits_to_ko
 421	Outside Lesalia Gate Talk with Alma	Squire Ramza	2	20	20	90	6.5	5.5	1.5	4.5	4.8	210	9.0	9.0	6.5	9.2	5.2	4.33	0.49
 422	Chapter 3 - Monastery Vaults: Second Level	Nightblade (Izlude)	38	25	24	142	7.5	2.5	2.0	4.0	12.1	294	11.0	4.0	9.0	8.0	12.5	4.5	0.5
 423	Chapter 3 - Monastery Vaults: Third Level	Nightblade (Izlude)	38	26	23	147	8.0	2.5	2.0	2.7	12.0	299	11.0	4.0	9.2	7.9	12.3	4.6	0.34
-424	Chapter 3 - Monastery Vaults: First Level	White Knight	40	27	23	194	8.0	6.5	2.7	3.3	4.6	304	12.0	9.0	9.4	7.2	5.4	3.48	0.46
-425	Meet Velius	White Knight	40	25	25	184	8.0	6.0	2.6	3.9	5.3	294	11.0	9.0	9.0	8.1	5.6	3.46	0.48
-425	Meet Velius	Gigas	60	25	25	89	11.0	10.0	1.2	2.8	3.2	191	11.0	11.0	5.9	8.1	4.6	4.92	0.35
+424	Chapter 3 - Monastery Vaults: First Level	White Knight	40	27	23	194	8.0	6.5	2.7	3.3	4.6	405	12.0	9.0	12.5	7.2	5.4	4.63	0.46
+425	Meet Velius	White Knight	40	25	25	184	8.0	6.0	2.6	3.9	5.3	386	11.0	9.0	11.9	8.1	5.6	4.58	0.48
+425	Meet Velius	Gigas	60	25	25	89	11.0	10.0	1.2	2.8	3.2	191	13.0	11.0	5.9	6.9	4.6	4.92	0.41
 427	Meet Again with Olan	Astrologer (Orrin)	21	20	20	85	5.5	7.0	1.4	5.3	3.8	182	8.0	10.0	5.6	10.3	4.7	4.0	0.51
 428	Chapter 3 - The Walled City of Yardrow	Netherseer (Malak)	26	23	26	86	6.5	6.0	1.1	11.3	5.5	175	10.0	10.0	4.9	11.3	5.1	4.45	1.0
 431	Chapter 3 - Riovanes Castle Gate	Netherseer (Malak)	26	24	28	89	6.5	6.0	0.9	12.7	6.2	178	10.0	10.0	5.0	11.7	5.3	5.56	1.09
-432	Chapter 3 - Riovanes Castle Keep	White Knight	40	28	14	200	8.0	6.5	3.8	2.3	3.2	310	12.0	9.0	10.6	6.2	4.7	2.79	0.37
-432	Chapter 3 - Riovanes Castle Keep	Gigas	60	31	14	104	12.0	11.0	2.0	1.3	1.9	212	12.0	12.0	7.2	6.2	3.5	3.6	0.21
+432	Chapter 3 - Riovanes Castle Keep	White Knight	40	28	14	200	8.0	6.5	3.8	2.3	3.2	414	12.0	9.0	14.2	6.2	4.7	3.74	0.37
+432	Chapter 3 - Riovanes Castle Keep	Gigas	60	31	14	104	12.0	11.0	2.0	1.3	1.9	212	15.0	12.0	7.2	5.0	3.5	3.6	0.26
 433	Chapter 3 - Riovanes Castle Roof	Skyseer (Rafa)	41	5	28	38	4.5	4.5	0.4	14.7	8.3	115	6.0	7.0	3.2	15.5	7.6	8.0	0.95
 433	Chapter 3 - Riovanes Castle Roof	Netherseer	18	5	28	0	0.0	0.0	0.0	330.0	330.0	0	0.0	0.0	0.0	303.0	303.0	0.0	1.09
-433	Chapter 3 - Riovanes Castle Roof	Ark Knight	27	33	28	231	9.0	7.0	2.4	9.2	5.3	336	12.0	10.0	9.4	9.7	5.3	3.92	0.95
-433	Chapter 3 - Riovanes Castle Roof	Assassin	45	29	28	176	8.0	9.0	1.8	3.4	4.2	312	12.0	12.0	8.7	7.8	4.4	4.83	0.44
-433	Chapter 3 - Riovanes Castle Roof	Assassin	46	28	28	166	8.0	8.0	1.7	3.4	4.7	297	11.0	12.0	8.3	8.5	4.4	4.88	0.4
+433	Chapter 3 - Riovanes Castle Roof	Ark Knight	27	33	28	231	9.0	7.0	2.4	9.2	5.3	460	12.0	10.0	12.9	9.7	5.3	5.38	0.95
+433	Chapter 3 - Riovanes Castle Roof	Assassin	45	29	28	176	8.0	9.0	1.8	3.4	4.2	356	12.0	12.0	10.0	7.8	4.4	5.56	0.44
+433	Chapter 3 - Riovanes Castle Roof	Assassin	46	28	28	166	8.0	8.0	1.7	3.4	4.7	338	11.0	12.0	9.5	8.5	4.4	5.59	0.4
 434	Reviving Malak	Skyseer (Rafa)	41	20	20	74	5.5	5.5	1.2	5.3	4.8	165	8.0	9.0	5.1	10.3	5.2	4.25	0.51
 435	Chapter 4 - Monastery Vaults: Fourth Level	Divine Knight	37	1	49	44	5.0	4.5	0.3	5.5	11.0	164	7.0	6.0	3.6	10.8	11.4	12.0	0.51
 436	Chapter 4 - Monastery Vaults: Fifth Level	Divine Knight	37	54	52	252	12.5	9.0	1.6	2.0	5.6	445	16.0	13.0	9.1	4.9	5.4	5.69	0.41
 437	Entrance to the other world	Divine Knight	37	20	20	118	8.0	5.5	2.0	3.7	4.8	265	10.0	8.0	8.2	8.2	5.8	4.1	0.45
 438	Chapter 4 - Necrohol of Mullonde	Sorcerer (Kletian)	39	54	52	210	6.5	11.0	1.3	11.4	4.6	348	11.0	17.0	7.1	18.9	4.2	5.46	0.6
-439	Chapter 4 - Lost Halidom	Machinist	43	55	49	284	9.0	11.0	1.8	2.2	4.5	418	13.0	16.0	9.2	9.3	4.3	5.11	0.24
-440	Chapter 4 - Airship Graveyard 1	Divine Knight	36	58	58	320	13.5	9.0	1.8	1.9	5.9	470	17.0	14.0	9.0	4.9	5.4	5.0	0.39
-440	Chapter 4 - Airship Graveyard 1	Bringer of Order	64	59	58	130	15.5	12.5	0.7	2.1	4.2	332	20.0	18.0	6.4	6.6	4.2	9.14	0.32
+439	Chapter 4 - Lost Halidom	Machinist	43	55	49	284	9.0	11.0	1.8	2.2	4.5	511	13.0	16.0	11.2	9.3	4.3	6.22	0.24
+440	Chapter 4 - Airship Graveyard 1	Divine Knight	36	58	58	320	13.5	9.0	1.8	1.9	5.9	576	17.0	14.0	11.1	4.9	5.4	6.17	0.39
+440	Chapter 4 - Airship Graveyard 1	Bringer of Order	64	59	58	130	15.5	12.5	0.7	2.1	4.2	229	20.0	18.0	4.4	6.6	4.2	6.29	0.32
 441	Chapter 4 - Airship Graveyard 2	49	49	71	36	198	10.0	10.0	1.6	2.6	4.1	334	16.0	16.0	8.6	6.5	3.7	5.37	0.4
-441	Chapter 4 - Airship Graveyard 2	High Seraph	65	56	36	128	13.0	13.0	1.0	2.0	3.2	525	13.0	14.0	13.5	8.0	4.2	13.5	0.25
-441	Chapter 4 - Airship Graveyard 2	Arch Seraph	73	66	36	302	16.0	15.0	2.4	1.6	2.8	464	15.0	16.0	11.9	6.9	3.7	4.96	0.23
+441	Chapter 4 - Airship Graveyard 2	High Seraph	65	56	36	128	13.0	13.0	1.0	2.0	3.2	226	17.0	14.0	5.8	6.1	4.2	5.8	0.33
+441	Chapter 4 - Airship Graveyard 2	Arch Seraph	73	66	36	302	16.0	15.0	2.4	1.6	2.8	464	20.0	16.0	11.9	5.2	3.7	4.96	0.31
 443	Chapter 4 - Free City of Bervenia	Divine Knight	47	35	32	148	9.5	6.0	1.4	2.3	6.7	284	13.0	9.0	7.3	4.7	6.2	5.21	0.49
 445	Chapter 4 - Outlying Church	Celebrant (Zalmo)	16	35	33	190	6.0	11.0	1.8	14.8	3.7	344	9.0	16.0	8.8	27.7	3.5	4.89	0.53
-447	Chapter 4 - Beddha Sandwaste	Machinist	43	35	32	194	7.0	9.0	1.8	2.5	4.4	320	10.0	13.0	8.2	9.8	4.3	4.56	0.26
-454	Chapter 4 - Limberry Castle Gate	Assassin	45	38	37	218	9.0	10.0	1.6	3.0	4.3	360	13.0	14.0	9.2	8.1	4.2	5.75	0.37
-454	Chapter 4 - Limberry Castle Gate	Assassin	46	37	37	206	9.0	9.5	1.5	3.0	4.5	344	13.0	14.0	8.8	8.1	4.2	5.87	0.37
-456	Chapter 4 - Limberry Castle Keep	Ark Knight	27	41	39	275	10.5	8.0	2.0	2.1	5.7	379	14.0	11.0	9.0	9.6	5.6	4.5	0.22
-456	Chapter 4 - Limberry Castle Keep	Assassin	45	39	39	222	9.0	10.0	1.6	3.2	4.6	366	13.0	14.0	8.7	8.3	4.4	5.44	0.39
-456	Chapter 4 - Limberry Castle Keep	Assassin	46	38	39	210	9.0	10.0	1.5	3.2	4.6	349	13.0	14.0	8.3	8.3	4.4	5.53	0.39
-456	Chapter 4 - Limberry Castle Keep	Ultima Demon	154	40	39	265	13.0	12.0	1.9	2.2	3.8	433	14.0	12.0	10.2	7.7	5.1	5.37	0.29
-456	Chapter 4 - Limberry Castle Keep	Ultima Demon	154	39	39	260	13.0	11.0	1.9	2.2	4.2	427	13.0	12.0	10.1	8.3	5.1	5.32	0.27
-457	Chapter 4 - Limberry Castle Undercroft	Ark Knight	27	43	43	286	10.5	8.0	1.9	2.8	5.9	390	14.0	12.0	9.2	8.1	5.3	4.84	0.35
-457	Chapter 4 - Limberry Castle Undercroft	Death Seraph	62	44	43	106	13.5	11.5	0.7	2.2	4.1	276	17.0	17.0	6.5	6.6	3.8	9.29	0.33
-459	Chapter 4 - Eagrose Castle Keep	Rune Knight (Dycedarg)	9	43	38	237	8.0	8.0	1.7	3.0	5.4	390	12.0	12.0	9.2	5.5	5.0	5.41	0.55
-459	Chapter 4 - Eagrose Castle Keep	The Wroth	69	46	38	140	14.0	10.0	1.0	1.9	4.3	264	14.0	11.0	6.2	7.6	5.5	6.2	0.25
-461	Chapter 4 - Mullonde Cathedral Nave	Divine Knight	36	46	65	263	11.5	8.0	1.4	3.0	6.9	406	15.0	12.0	7.3	9.5	6.7	5.21	0.32
+447	Chapter 4 - Beddha Sandwaste	Machinist	43	35	32	194	7.0	9.0	1.8	2.5	4.4	378	10.0	13.0	9.7	9.8	4.3	5.39	0.26
+454	Chapter 4 - Limberry Castle Gate	Assassin	45	38	37	218	9.0	10.0	1.6	3.0	4.3	417	13.0	14.0	10.7	8.1	4.2	6.69	0.37
+454	Chapter 4 - Limberry Castle Gate	Assassin	46	37	37	206	9.0	9.5	1.5	3.0	4.5	398	13.0	14.0	10.2	8.1	4.2	6.8	0.37
+456	Chapter 4 - Limberry Castle Keep	Ark Knight	27	41	39	275	10.5	8.0	2.0	2.1	5.7	534	14.0	11.0	12.6	9.6	5.6	6.3	0.22
+456	Chapter 4 - Limberry Castle Keep	Assassin	45	39	39	222	9.0	10.0	1.6	3.2	4.6	424	13.0	14.0	10.0	8.3	4.4	6.25	0.39
+456	Chapter 4 - Limberry Castle Keep	Assassin	46	38	39	210	9.0	10.0	1.5	3.2	4.6	404	13.0	14.0	9.6	8.3	4.4	6.4	0.39
+456	Chapter 4 - Limberry Castle Keep	Ultima Demon	154	40	39	265	13.0	12.0	1.9	2.2	3.8	433	17.0	12.0	10.2	6.3	5.1	5.37	0.35
+456	Chapter 4 - Limberry Castle Keep	Ultima Demon	154	39	39	260	13.0	11.0	1.9	2.2	4.2	427	17.0	12.0	10.1	6.3	5.1	5.32	0.35
+457	Chapter 4 - Limberry Castle Undercroft	Ark Knight	27	43	43	286	10.5	8.0	1.9	2.8	5.9	552	14.0	12.0	13.1	8.1	5.3	6.89	0.35
+457	Chapter 4 - Limberry Castle Undercroft	Death Seraph	62	44	43	106	13.5	11.5	0.7	2.2	4.1	197	18.0	17.0	4.7	6.3	3.8	6.71	0.35
+459	Chapter 4 - Eagrose Castle Keep	Rune Knight (Dycedarg)	9	43	38	237	8.0	8.0	1.7	3.0	5.4	444	12.0	12.0	10.5	5.5	5.0	6.18	0.55
+459	Chapter 4 - Eagrose Castle Keep	The Wroth	69	46	38	140	14.0	10.0	1.0	1.9	4.3	264	18.0	11.0	6.2	5.9	5.5	6.2	0.32
+461	Chapter 4 - Mullonde Cathedral Nave	Divine Knight	36	46	65	263	11.5	8.0	1.4	3.0	6.9	490	15.0	12.0	8.9	9.5	6.7	6.36	0.32
 461	Chapter 4 - Mullonde Cathedral Nave	Divine Knight	37	45	65	216	11.0	8.0	1.1	3.4	6.9	397	15.0	12.0	7.2	9.5	6.7	6.55	0.36
 461	Chapter 4 - Mullonde Cathedral Nave	Sorcerer (Kletian)	39	44	65	178	6.0	10.0	0.9	16.2	5.5	307	9.0	15.0	5.6	39.5	5.4	6.22	0.41
-462	Chapter 4 - Mullonde Cathedral Sanctuary	Divine Knight	36	47	47	268	11.5	8.0	1.7	2.7	6.1	411	15.0	12.0	9.0	7.9	5.6	5.29	0.34
-462	Chapter 4 - Mullonde Cathedral Sanctuary	Ark Knight (Elmdor)	51	47	47	300	11.5	9.0	2.0	2.7	5.4	411	17.0	14.0	9.0	7.0	4.8	4.5	0.39
+462	Chapter 4 - Mullonde Cathedral Sanctuary	Divine Knight	36	47	47	268	11.5	8.0	1.7	2.7	6.1	497	15.0	12.0	10.9	7.9	5.6	6.41	0.34
+462	Chapter 4 - Mullonde Cathedral Sanctuary	Ark Knight (Elmdor)	51	47	47	300	11.5	9.0	2.0	2.7	5.4	546	17.0	14.0	12.0	7.0	4.8	6.0	0.39
 466	Underground Passage in Gollund	Archaeodaemon	153	20	20	152	9.0	10.0	2.5	3.3	2.7	321	10.0	10.0	9.9	8.2	4.7	3.96	0.4
 468	Nelveska Temple	Automaton	145	66	66	563	21.0	0.0	3.0	1.7	490.0	741	22.0	0.0	13.4	6.5	466.0	4.47	0.26
-470		The Impure	67	20	45	55	10.0	10.0	0.4	5.3	4.8	305	10.0	10.0	6.7	11.6	6.6	16.75	0.46
-470		Death Seraph	62	44	45	128	15.0	13.0	0.9	2.0	3.7	509	14.0	14.0	11.2	8.3	4.7	12.44	0.24
-470		Bringer of Order	64	52	45	143	16.0	13.0	1.0	1.9	3.7	565	15.0	14.0	12.4	7.7	4.7	12.4	0.25
-470		Arch Seraph	73	59	45	274	15.0	14.0	1.9	2.0	3.4	430	14.0	15.0	9.5	8.3	4.4	5.0	0.24
+470		The Impure	67	20	45	55	10.0	10.0	0.4	5.3	4.8	191	10.0	10.0	4.2	11.6	6.6	10.5	0.46
+470		Death Seraph	62	44	45	128	15.0	13.0	0.9	2.0	3.7	363	15.0	14.0	8.0	7.7	4.7	8.89	0.26
+470		Bringer of Order	64	52	45	143	16.0	13.0	1.0	1.9	3.7	390	15.0	14.0	8.6	7.7	4.7	8.6	0.25
+470		Arch Seraph	73	59	45	274	15.0	14.0	1.9	2.0	3.4	430	18.0	15.0	9.5	6.4	4.4	5.0	0.31
 471		49	49	30	30	98	6.5	6.5	0.9	4.4	6.0	198	10.0	10.0	5.5	9.6	5.4	6.11	0.46
-471		High Seraph	65	58	30	131	13.0	13.0	1.2	1.9	3.0	538	13.0	14.0	15.0	7.4	3.9	12.5	0.26
-471		Arch Seraph	73	62	30	286	15.0	14.0	2.6	1.6	2.8	445	14.0	16.0	12.4	6.8	3.4	4.77	0.24
+471		High Seraph	65	58	30	131	13.0	13.0	1.2	1.9	3.0	231	17.0	14.0	6.5	5.6	3.9	5.42	0.34
+471		Arch Seraph	73	62	30	286	15.0	14.0	2.6	1.6	2.8	445	19.0	16.0	12.4	5.0	3.4	4.77	0.32
 473	End	Keeper of Darkness	151	75	75	270	5.0	15.0	1.3	7.4	3.9	561	5.0	15.0	9.1	31.1	5.9	7.0	0.24
 473	End	Keeper of Darkness	151	75	75	270	5.0	15.0	1.3	7.4	3.9	561	5.0	15.0	9.1	31.1	5.9	7.0	0.24
 495	Test	0	0	99	99	0	0.0	0.0	0.0	594.0	594.0	0	0.0	0.0	0.0	608.0	608.0	0.0	0.98
 496	Test	Holy Knight Delita	5	20	20	102	7.0	6.0	1.7	4.2	4.4	227	10.0	9.0	7.0	8.2	5.2	4.12	0.51
 496	Test	Squire Argath	7	20	20	94	6.5	5.5	1.6	4.5	4.8	199	9.0	8.0	6.1	9.2	5.8	3.81	0.49
-496	Test	Rune Knight (Dycedarg)	9	20	20	134	6.0	6.0	2.2	4.9	4.4	267	9.0	8.0	8.2	9.2	5.8	3.73	0.53
+496	Test	Rune Knight (Dycedarg)	9	20	20	134	6.0	6.0	2.2	4.9	4.4	291	9.0	8.0	9.0	9.2	5.8	4.09	0.53
 496	Test	11	11	20	20	74	5.5	5.5	1.2	5.3	4.8	104	8.0	8.0	3.2	10.3	5.8	2.67	0.51
 496	Test	Sword Saint (Cid)	13	20	20	126	7.5	6.0	2.1	3.9	4.4	267	10.0	10.0	8.2	8.2	4.7	3.9	0.48
 496	Test	Dragonkin (Reis)	15	20	20	169	7.5	7.0	2.8	3.9	3.8	146	10.0	10.0	4.5	8.2	4.7	1.61	0.48
@@ -191,7 +191,7 @@ battle	name	boss	job	level	party_level	van_hp	van_pa	van_ma	van_party_hits_to_ko
 497	Test	Gallant Knight Ramza	3	20	20	90	6.5	6.5	1.5	4.5	4.1	210	10.0	10.0	6.5	8.2	4.7	4.33	0.55
 497	Test	Holy Knight Delita	5	20	20	102	7.0	6.0	1.7	4.2	4.4	227	10.0	9.0	7.0	8.2	5.2	4.12	0.51
 497	Test	Squire Argath	7	20	20	94	6.5	5.5	1.6	4.5	4.8	199	9.0	8.0	6.1	9.2	5.8	3.81	0.49
-497	Test	Rune Knight (Dycedarg)	9	20	20	134	6.0	6.0	2.2	4.9	4.4	267	9.0	8.0	8.2	9.2	5.8	3.73	0.53
+497	Test	Rune Knight (Dycedarg)	9	20	20	134	6.0	6.0	2.2	4.9	4.4	291	9.0	8.0	9.0	9.2	5.8	4.09	0.53
 497	Test	11	11	20	20	74	5.5	5.5	1.2	5.3	4.8	104	8.0	8.0	3.2	10.3	5.8	2.67	0.51
 497	Test	Sword Saint (Cid)	13	20	20	126	7.5	6.0	2.1	3.9	4.4	267	10.0	10.0	8.2	8.2	4.7	3.9	0.48
 497	Test	Dragonkin (Reis)	15	20	20	169	7.5	7.0	2.8	3.9	3.8	146	10.0	10.0	4.5	8.2	4.7	1.61	0.48
@@ -200,7 +200,7 @@ battle	name	boss	job	level	party_level	van_hp	van_pa	van_ma	van_party_hits_to_ko
 498	Test	Astrologer (Orrin)	21	20	20	85	5.5	7.0	1.4	5.3	3.8	182	8.0	10.0	5.6	10.3	4.7	4.0	0.51
 498	Test	Fell Knight (Gafgarion)	23	20	20	112	5.5	5.0	1.9	5.3	5.3	265	8.0	7.0	8.2	10.3	6.7	4.32	0.51
 498	Test	Skyseer (Rafa)	25	20	20	67	4.5	5.5	1.1	6.5	4.8	148	8.0	9.0	4.6	10.3	5.2	4.18	0.63
-498	Test	Ark Knight	27	20	20	160	7.5	6.0	2.7	3.9	4.4	267	10.0	8.0	8.2	8.2	5.8	3.04	0.48
+498	Test	Ark Knight	27	20	20	160	7.5	6.0	2.7	3.9	4.4	340	10.0	8.0	10.5	8.2	5.8	3.89	0.48
 498	Test	29	29	20	20	74	5.5	5.5	1.2	5.3	4.8	165	8.0	8.0	5.1	10.3	5.8	4.25	0.51
 498	Test	Templar (Beowulf)	31	20	20	96	7.0	6.0	1.6	4.2	4.4	210	9.0	9.0	6.5	9.2	5.2	4.06	0.46
 499	Test	33	33	20	20	74	5.5	5.5	1.2	5.3	4.8	165	8.0	8.0	5.1	10.3	5.8	4.25	0.51
@@ -208,6 +208,6 @@ battle	name	boss	job	level	party_level	van_hp	van_pa	van_ma	van_party_hits_to_ko
 499	Test	Divine Knight	37	20	20	118	8.0	5.5	2.0	3.7	4.8	265	10.0	8.0	8.2	8.2	5.8	4.1	0.45
 499	Test	Sorcerer (Kletian)	39	20	20	98	4.5	7.0	1.6	6.5	3.8	207	7.0	10.0	6.4	11.8	4.7	4.0	0.55
 499	Test	Skyseer (Rafa)	41	20	20	74	5.5	5.5	1.2	5.3	4.8	165	8.0	9.0	5.1	10.3	5.2	4.25	0.51
-499	Test	Machinist	43	20	20	126	5.5	7.0	2.1	5.3	3.8	246	8.0	10.0	7.6	10.3	4.7	3.62	0.51
-499	Test	Assassin	45	20	20	134	7.0	7.5	2.2	4.2	3.5	265	10.0	10.0	8.2	8.2	4.7	3.73	0.51
+499	Test	Machinist	43	20	20	126	5.5	7.0	2.1	5.3	3.8	278	8.0	10.0	8.6	10.3	4.7	4.1	0.51
+499	Test	Assassin	45	20	20	134	7.0	7.5	2.2	4.2	3.5	294	10.0	10.0	9.0	8.2	4.7	4.09	0.51
 499	Test	Divine Knight	47	20	20	98	7.5	5.0	1.6	3.9	5.3	219	10.0	7.0	6.7	8.2	6.7	4.19	0.48

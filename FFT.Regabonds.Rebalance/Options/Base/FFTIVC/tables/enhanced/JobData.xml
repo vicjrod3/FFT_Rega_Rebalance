@@ -85,7 +85,7 @@
       <InnateAbilityId1>466</InnateAbilityId1>
       <HPMultiplier>255</HPMultiplier> <!-- core 3.0 step 1: was 144 -->
       <CharacterEvasion>40</CharacterEvasion>
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPGrowth>17</HPGrowth> <!-- BA boss premium 2026-12-31: was 30 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -93,7 +93,7 @@
       <Id>9</Id> <!-- Rune Knight (Dycedarg) -->
       <CharacterEvasion>30</CharacterEvasion>
       <HPMultiplier>255</HPMultiplier> <!-- core 3.0 step 1: was 144 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPGrowth>24</HPGrowth> <!-- BA boss premium 2026-12-31: was 30 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -259,7 +259,7 @@
       <InnateAbilityId1>466</InnateAbilityId1>
       <CharacterEvasion>40</CharacterEvasion>
       <HPMultiplier>255</HPMultiplier> <!-- core 3.0 step 1: was 162 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPGrowth>17</HPGrowth> <!-- BA boss premium 2026-12-31: was 30 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -338,7 +338,7 @@
       <InnateAbilityId1>466</InnateAbilityId1>
       <CharacterEvasion>45</CharacterEvasion>
       <HPMultiplier>255</HPMultiplier> <!-- core 3.0 step 1: was 140 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPGrowth>22</HPGrowth> <!-- BA boss premium 2026-12-31: was 30 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -372,7 +372,7 @@
       <InnateAbilityId1>466</InnateAbilityId1>
       <CharacterEvasion>35</CharacterEvasion>
       <HPMultiplier>255</HPMultiplier> <!-- core 3.0 step 1: was 170 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPGrowth>17</HPGrowth> <!-- BA boss premium 2026-12-31: was 30 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -403,7 +403,7 @@
       <Id>43</Id> <!-- Machinist -->
       <CharacterEvasion>35</CharacterEvasion>
       <HPMultiplier>235</HPMultiplier> <!-- core 3.0 step 1: was 119 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPGrowth>22</HPGrowth> <!-- BA boss premium 2026-12-31: was 30 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -419,7 +419,7 @@
       <Id>45</Id> <!-- Assassin -->
       <CharacterEvasion>50</CharacterEvasion>
       <HPMultiplier>253</HPMultiplier> <!-- core 3.0 step 1: was 128 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPGrowth>23</HPGrowth> <!-- BA boss premium 2026-12-31: was 30 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -427,7 +427,7 @@
       <Id>46</Id> <!-- Assassin -->
       <CharacterEvasion>45</CharacterEvasion>
       <HPMultiplier>245</HPMultiplier> <!-- core 3.0 step 1: was 124 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPGrowth>23</HPGrowth> <!-- BA boss premium 2026-12-31: was 30 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -478,7 +478,7 @@
     <Job>
       <Id>51</Id> <!-- Ark Knight (Elmdor) -->
       <InnateAbilityId1>466</InnateAbilityId1>
-      <HPGrowth>30</HPGrowth>
+      <HPGrowth>19</HPGrowth> <!-- BA boss premium 2026-12-31: was 30 -->
       <MPGrowth>12</MPGrowth>
       <SpeedGrowth>100</SpeedGrowth>
       <PAGrowth>40</PAGrowth>
@@ -548,6 +548,7 @@
       <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
+      <PAMultiplier>174</PAMultiplier> <!-- BA boss premium 2026-12-31: was 142 -->
     </Job>
     <Job>
       <Id>61</Id> <!-- Knight -->
@@ -560,11 +561,12 @@
     </Job>
     <Job>
       <Id>62</Id> <!-- Death Seraph -->
-      <HPMultiplier>178</HPMultiplier> <!-- core 3.0 step 1: was 90 -->
+      <HPMultiplier>127</HPMultiplier> <!-- BA boss premium 2026-12-31: was 178 -->
       <CharacterEvasion>45</CharacterEvasion>
       <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
+      <PAMultiplier>147</PAMultiplier> <!-- BA boss premium 2026-12-31: was 145 -->
     </Job>
     <Job>
       <Id>63</Id> <!-- Archer -->
@@ -577,7 +579,7 @@
     </Job>
     <Job>
       <Id>64</Id> <!-- Bringer of Order -->
-      <HPMultiplier>178</HPMultiplier> <!-- core 3.0 step 1: was 90 -->
+      <HPMultiplier>123</HPMultiplier> <!-- BA boss premium 2026-12-31: was 178 -->
       <CharacterEvasion>30</CharacterEvasion>
       <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
@@ -585,11 +587,12 @@
     </Job>
     <Job>
       <Id>65</Id> <!-- High Seraph -->
-      <HPMultiplier>158</HPMultiplier> <!-- core 3.0 step 1: was 80 -->
+      <HPMultiplier>68</HPMultiplier> <!-- BA boss premium 2026-12-31: was 158 -->
       <CharacterEvasion>30</CharacterEvasion>
       <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
+      <PAMultiplier>146</PAMultiplier> <!-- BA boss premium 2026-12-31: was 113 -->
     </Job>
     <Job>
       <Id>66</Id> <!-- Black Mage -->
@@ -602,7 +605,7 @@
     </Job>
     <Job>
       <Id>67</Id> <!-- The Impure -->
-      <HPMultiplier>158</HPMultiplier> <!-- core 3.0 step 1: was 80 -->
+      <HPMultiplier>99</HPMultiplier> <!-- BA boss premium 2026-12-31: was 158 -->
       <CharacterEvasion>30</CharacterEvasion>
       <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
@@ -623,6 +626,7 @@
       <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
+      <PAMultiplier>172</PAMultiplier> <!-- BA boss premium 2026-12-31: was 139 -->
     </Job>
     <Job>
       <Id>70</Id> <!-- Mystic -->
@@ -661,6 +665,7 @@
       <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
+      <PAMultiplier>155</PAMultiplier> <!-- BA boss premium 2026-12-31: was 120 -->
     </Job>
     <Job>
       <Id>74</Id> <!-- Squire -->
@@ -1604,7 +1609,7 @@
       <HPMultiplier>171</HPMultiplier>
       <HPGrowth>34</HPGrowth>
       <PAGrowth>37</PAGrowth>
-      <PAMultiplier>140</PAMultiplier>
+      <PAMultiplier>174</PAMultiplier> <!-- BA boss premium 2026-12-31: was 140 -->
       <MAMultiplier>133</MAMultiplier>
       <CharacterEvasion>20</CharacterEvasion>
     </Job>

@@ -66,11 +66,11 @@ Ids are BA1….
   | Row | Boss | HP growth 30 → | HP at that level, now → new |
   |---|---|---|---|
   | 8 | Zalbag (Ch1 row) | 17 | 203 → 230 (L8) |
-  | 36 | Divine Knight (Vormav) | 17 | 208 → 239 (L9) |
+  | 36 | Divine Knight (Vormav) | 22 | solved over L9–58; within 3% except L9 (−7%) |
   | 40 | Wiegraf (White Knight) | 17 | 304 → 405 (L27) |
   | 27 | Elmdor (Ark Knight) | 17 | 336 → 460 (L33) |
   | 51 | Elmdor (Ch4 row) | 19 | 411 → 546 (L47) |
-  | 45 / 46 | Celia / Lettie | 22 | 312 → 364 / 297 → 346 |
+  | 45 / 46 | Celia / Lettie | 23 | 312 → about 355 / 297 → about 340 |
   | 43 | Balk | 22 | 418 → 511 (L55) |
   | 9 | Dycedarg | 24 | 390 → 444 (L43) |
 
@@ -95,6 +95,19 @@ Ids are BA1….
   The spell column shows bosses' spells at 3.5–6 casts to KO our Knight, against 3–6 in vanilla, so they're already
   close.
 - Brave and Faith, and the difficulty multiplier on Hard, are unchanged.
+
+**Built 2026-12-31 (BA1–BA5; Regabond's boss rule):** tools/boss_premium.py solves each row against vanilla's
+premium over every story battle it fights in, and writes both JobData copies.
+- BA1 HP growth: 8 → 17, 9 → 24, 27 → 17, 36 → 22, 40 → 17, 43 → 22, 45/46 → 23, 51 → 19.
+- BA2 HP multiplier: Zalera 178 → 127, Hashmal 178 → 123, Ultima 158 → 68, Cúchulainn 158 → 99.
+- BA3 PA multiplier: Belias 142 → 174, Zalera 145 → 147, Ultima 113 → 146, Adrammelech 139 → 172, Ultima's second
+  form 120 → 155, Ultima Demon 140 → 174.
+- BA5 check: every appearance is within 5% of vanilla's premium except:
+  - Vormav's row at L9 (−7%);
+  - the Ultima Demon at L30 (+12%; one row spans L30–47).
+- Caveat: the Lucavi use the monster base. The vanilla monster PA/MA base is assumed equal to ours, because the vanilla
+  spawn row isn't in our sources. Their HP premium also relies on the 35 → 120 monster HP base.
+- Untested in game.
 
 ## 2. Job diversity (Regabond: "fight the new features")
 **Today:**

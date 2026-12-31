@@ -176,7 +176,7 @@ def hp_with_growth(j, L, g):
     J = job(j, True); return stat(65, g, J['HPMultiplier'], L)
 fix = {}
 for r in prem:
-    if r['hp_premium_kept'] >= 0.92 or r['job'] in fix or r['job'] >= 74: continue
+    if r['hp_premium_kept'] >= 0.92 or r['job'] in fix or r['job'] >= 60: continue   # 60+: Lucavi / monsters (BA2, BA3)
     j, L = r['job'], r['level']; k = unit(KNIGHT, L, True, False)['HP']; want = r['van_hp_premium'] * k
     cands = [(abs(hp_with_growth(j, L, g) - want), g) for g in range(10, 31)]
     g = min(cands)[1]
@@ -184,6 +184,7 @@ for r in prem:
                   growth_new=g, hp_now=round(unit(j, L, True, False)['HP']), hp_new=hp_with_growth(j, L, g), van_premium=r['van_hp_premium'],
                   new_premium=round(hp_with_growth(j, L, g) / k, 2))
 with open(os.path.join(REPO, 'research', 'data', 'battle_audit_hpfix.tsv'), 'w', newline='', encoding='utf-8') as fh:
-    w = csv.DictWriter(fh, fieldnames=list(next(iter(fix.values()))), delimiter='\t'); w.writeheader(); w.writerows(fix.values())
+    fields = ['job', 'boss', 'level', 'mult', 'growth_now', 'growth_new', 'hp_now', 'hp_new', 'van_premium', 'new_premium']
+    w = csv.DictWriter(fh, fieldnames=fields, delimiter='\t'); w.writeheader(); w.writerows(fix.values())
 print('HP growth fixes:')
 for f in fix.values(): print(f)
