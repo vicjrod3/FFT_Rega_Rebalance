@@ -105,8 +105,53 @@ x,y,cx,tipy=850,618,1456,670
 add('LineGeomancerBard','LineRightBottom','LineArcherNinja',4,x,y,cx+3-x,tipy-20-y)
 # 8 Orator -> Dancer: straight left from under Orator's base into Dancer's right side
 add('LineOratorDancer','LineLeft','LineTimeArithmetician',1,714,762,1240-714,10)
+
+def cores(a):
+    """the 6 px line strips of an arrow in layer units: thin pieces as they are; 16 px strips by the side on the shape's
+    edge (the line runs along the outside of an L / U shape, as the arrow heads and the stock Cross pieces show)"""
+    W,H=a['w'],a['h']; f=xform(a['x'],a['y'],W,H,a['rot'],a['sx'],a['sy'],0,0); out=[]
+    for x0,y0,x1,y1,pn in shape_rects(a['ref'],W,H):
+        w,h=x1-x0,y1-y0
+        if pn in('Image05','Image17'): continue
+        if min(w,h)==6: r=(x0,y0,x1,y1)
+        elif h==16 and w>16: r=(x0,y0,x1,y0+6) if y0 <= H-y1 else (x0,y1-6,x1,y1)
+        elif w==16 and h>16: r=(x0,y0,x0+6,y1) if x0 <= W-x1 else (x1-6,y0,x1,y1)
+        else: continue
+        p=[f(r[0],r[1]),f(r[2],r[3])]
+        X0,X1=sorted([p[0][0],p[1][0]]); Y0,Y1=sorted([p[0][1],p[1][1]])
+        out.append((round(X0),round(Y0),round(X1),round(Y1)))
+    return out
+def crossings(hide):
+    """Bridges as the stock layout makes them: the stock "Cross" piece (a 6 x 14 dark box) drawn over the line beneath,
+    across the line on top, so the lower line breaks either side of it. The arrow layer draws its list from the last
+    piece in the file to the first, and a copy is put in right after its model (later copies nearer the model), so the
+    line drawn first is the lower one. A lower line running across is bridged by the Cross turned a quarter.
+    Returns (lower arrow, upper arrow, x, y, turned): the Cross's place in layer units."""
+    order=list(reversed(arrows))
+    for n in NEW:
+        m=[i for i,a in enumerate(order) if a['name']==n['model']][0]
+        order.insert(m+1, dict(n,t=10))
+    order=[a for a in order if a['name'] not in hide and a['ref']!='Cross']
+    newnames={n['name'] for n in NEW}; res=[]
+    for i,E in enumerate(order):
+        for L in order[i+1:]:
+            if E['name'] not in newnames and L['name'] not in newnames: continue   # stock ones have their own
+            for e in cores(E):
+                for l in cores(L):
+                    ev=(e[3]-e[1])>(e[2]-e[0]); lv=(l[3]-l[1])>(l[2]-l[0])
+                    if ev==lv: continue
+                    if ev:
+                        cx=(e[0]+e[2])/2; cy=(l[1]+l[3])/2
+                        if e[1]+8<cy<e[3]-8 and l[0]+3<cx<l[2]-3: res.append((E['name'],L['name'],round(cx-3),round(cy-7),False))
+                    else:
+                        cx=(l[0]+l[2])/2; cy=(e[1]+e[3])/2
+                        if l[1]+8<cy<l[3]-8 and e[0]+3<cx<e[2]-3: res.append((E['name'],L['name'],round(cx-3),round(cy-7),True))
+    return res
 if __name__ == '__main__':
     draw([dict(a, t=10) for a in NEW], sys.argv[1], hide=('LineDragoonSamurai', 'LineSummonerBard', 'LineDragoonDancer'))
     for a in NEW:
         print(f'("{a["name"]}", "{a["model"]}", {a["x"]}, {a["y"]}, {a["w"]}, {a["h"]}, '
               f'{"Quarter" if a["rot"] else "0f"}, {float(a["sx"]):.0f}f, {float(a["sy"]):.0f}f)   // code {a["code"]}')
+    print()
+    for lo,up,x,y,t in crossings(('LineDragoonSamurai', 'LineSummonerBard', 'LineDragoonDancer')):
+        print(f'(Name("{lo}"), {x}, {y}, {"true" if t else "false"}),   // under {up}')

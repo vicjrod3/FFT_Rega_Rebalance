@@ -22,7 +22,7 @@ namespace FFT.Regabonds.Rebalance;
 /// code copied. Cursor neighbours and requirement lists come from generaljob.nxd rows 20 and 21 (tools/job_tree_rows.py).
 ///
 /// All work happens at load (patches) and when the tree is built (two box copies); nothing runs per frame.
-/// Tests\nojobtree.txt turns it all off; Tests\nostalearrows.txt and Tests\nonewarrows.txt the arrow parts. (skeewirt/fft-tic-reference, CC BY 4.0, for the tree's layout in memory.)
+/// Tests\nojobtree.txt turns it all off; Tests\nostalearrows.txt and Tests\nonewarrows.txt the arrow parts (nonewarrows also drops the new arrows' bridges). (skeewirt/fft-tic-reference, CC BY 4.0, for the tree's layout in memory.)
 /// </summary>
 internal static unsafe class JobTreePanels
 {
@@ -134,6 +134,37 @@ internal static unsafe class JobTreePanels
     };
     private static nint Name(string s) => Marshal.StringToHGlobalAnsi(s);
 
+    // Bridges where our arrows cross other lines (Regabond 2026-12-31), as the stock layout makes its two ("Cross" /
+    // "Cross2", where the Samurai lines pass under Geomancer -> Mime): a copy of its Cross piece (a 6 x 14 dark box) put
+    // in the arrow layer right after the lower line, so it's drawn over that line and under the one on top, and the lower
+    // line breaks either side of the upper one. Turned a quarter where the lower line runs across. tools/job_tree_arrows.py
+    // finds the crossings (the layer draws its list from the file's last piece to its first; the line drawn first is the
+    // lower one) and prints this table: lower arrow, the Cross's place, turned; job = the Bard / Dancer record that shows it (it goes with
+    // Geomancer -> Bard or Orator -> Dancer), 0 = always.
+    private static readonly nint CrossName = Name("Cross");
+    private static readonly (nint lower, int x, int y, bool turned, int job)[] NewCrosses =
+    {
+        (Name("LineChemistMime"), 1068, 760, false, 92),     // under Orator -> Dancer
+        (Name("LineChemistMime"), 1068, 614, false, 91),     // under Geomancer -> Bard
+        (Name("LineSquireMime"), 1046, 760, false, 92),      // under Orator -> Dancer
+        (Name("LineSquireMime"), 1046, 614, false, 91),      // under Geomancer -> Bard
+        (Name("LineKnightSamurai"), 976, 760, false, 92),    // under Orator -> Dancer
+        (Name("LineKnightSamurai"), 976, 614, false, 91),    // under Geomancer -> Bard
+        (Name("LineArcherSamurai"), 934, 560, false, 0),    // under Monk -> Samurai
+        (Name("LineArcherSamurai"), 934, 760, false, 92),    // under Orator -> Dancer
+        (Name("LineArcherSamurai"), 934, 680, false, 0),    // under Geomancer -> Mime
+        (Name("LineArcherSamurai"), 934, 614, false, 91),    // under Geomancer -> Bard
+        (Name("LineMonkSamurai"), 956, 760, false, 92),      // under Orator -> Dancer
+        (Name("LineMonkSamurai"), 956, 614, false, 91),      // under Geomancer -> Bard
+        (Name("LineMonkNinja"), 605, 648, true, 0),         // under Knight -> Dragoon
+        (Name("LineKnightDragoon"), 605, 680, false, 0),    // under Geomancer -> Ninja
+        (Name("LineOratorDancer"), 1024, 760, true, 92),     // under Geomancer -> Mime
+        (Name("LineOratorDancer"), 842, 760, true, 92),      // under Geomancer -> Dancer
+        (Name("LineMysticOrator"), 1248, 614, false, 91),    // under Geomancer -> Bard
+        (Name("LineWhiteOrator"), 1160, 614, false, 91),     // under Geomancer -> Bard
+    };
+    // a bridge over / under Geomancer -> Bard or Orator -> Dancer shows and hides with that arrow
+
     public static void Install(nint b, string modDir, Action<string, bool> log)
     {
         if (File.Exists(Path.Combine(modDir, "Tests", "nojobtree.txt"))) { log("Job Tree panels: off (Tests\\nojobtree.txt).", false); return; }
@@ -176,22 +207,21 @@ internal static unsafe class JobTreePanels
         //    Bard and Dancer: the tree shows one of the two panels by the unit's sex, and the layout's 'Bard' / 'Dancer'
         //    states hide the other panel's stock arrows by name. Our arrows into them (Geomancer -> Bard, Orator ->
         //    Dancer) aren't in those states, so the same record (job 91 = a man's tree, 92 = a woman's) hides the other
-        //    one here: off the board and not drawn, or back. rax, r10, r11 are free at the routine's entry.
+        //    one and its bridges here: off the board and not drawn, or back. rax, r10, r11 are free at the routine's entry.
         a.Raw(0x8B, 0x42, 0x48);                                   // mov eax, [rdx+0x48]
-        a.Raw(0x49, 0xBB); a.Imm64(SexArrows);                     // mov r11, SexArrows {Bard node, Dancer node, x, x}
-        a.Raw(0x83, 0xF8, 0x5B); a.JccL(0x84, "man");              // cmp eax, 91; je man
+        a.Raw(0x83, 0xF8, 0x5B); a.JccL(0x84, "sexGo");            // cmp eax, 91; je go
         a.Raw(0x83, 0xF8, 0x5C); a.JccL(0x85, "sexDone");          // cmp eax, 92; jne done
-        a.Raw(0x4D, 0x8B, 0x13); a.Raw(0xB8, 0, 0, 0, 0);        // r10 = Bard arrow; eax = 0 (hide)
-        a.JmpL("bardSet");
-        a.Label("man");
-        a.Raw(0x4D, 0x8B, 0x13); a.Raw(0x41, 0x8B, 0x43, 0x10);    // r10 = Bard arrow; eax = its x (show)
-        a.Label("bardSet"); SetArrow(a, "b");
-        a.Raw(0x8B, 0x42, 0x48);                                   // mov eax, [rdx+0x48]
-        a.Raw(0x4D, 0x8B, 0x53, 0x08);                             // r10 = Dancer arrow
-        a.Raw(0x83, 0xF8, 0x5B); a.JccL(0x84, "danHide");
-        a.Raw(0x41, 0x8B, 0x43, 0x18); a.JmpL("danSet");           // eax = its x (show)
-        a.Label("danHide"); a.Raw(0xB8, 0, 0, 0, 0);               // eax = 0 (hide)
-        a.Label("danSet"); SetArrow(a, "d");
+        a.Label("sexGo");
+        a.Raw(0x49, 0xBB); a.Imm64(SexArrows);                     // mov r11, SexArrows (rows {node, x, job})
+        a.Label("sexRow");
+        a.Raw(0x4D, 0x8B, 0x13);                                   // mov r10, [r11]
+        a.Raw(0x4D, 0x85, 0xD2); a.JccL(0x84, "sexDone");          // test r10, r10; jz done
+        a.Raw(0x41, 0x8B, 0x43, 0x0C);                             // mov eax, [r11+12] (the job that shows it)
+        a.Raw(0x3B, 0x42, 0x48); a.JccL(0x85, "sexOff");           // cmp eax, [rdx+0x48]; jne off
+        a.Raw(0x41, 0x8B, 0x43, 0x08); a.JmpL("sexSet");           // eax = its x (show)
+        a.Label("sexOff"); a.Raw(0x31, 0xC0);                      // xor eax, eax (hide)
+        a.Label("sexSet"); SetArrow(a, "s");
+        a.Raw(0x49, 0x83, 0xC3, 0x10); a.JmpL("sexRow");           // add r11, 16
         a.Label("sexDone");
         a.Raw(0x8B, 0x42, 0x48);                                   // mov eax, [rdx+0x48]
         a.Raw(0x44, 0x8D, 0x50, 0xB6);                             // lea r10d, [rax-0x4A]
@@ -247,8 +277,17 @@ internal static unsafe class JobTreePanels
         log("Job Tree panels: Dark Knight and Onion Knight get panels on the Job Tree.", false);
     }
 
-    // {Geomancer -> Bard node, Orator -> Dancer node, Bard arrow x, Dancer arrow x}, filled when the tree is built
-    private static readonly nint SexArrows = AllocZeroed(32);
+    // Pieces shown by the unit's sex, filled when the tree is built: 16-byte rows {node, x, the job (91 / 92) whose record
+    // shows it}, ended by a zero node. Geomancer -> Bard, Orator -> Dancer and their bridges.
+    private const int SexRows = 24;
+    private static readonly nint SexArrows = AllocZeroed(16 * (SexRows + 1));
+    private static int _sexCount;
+    private static void AddSexPiece(nint node, int x, int job)
+    {
+        if (_sexCount >= SexRows) return;
+        nint row = SexArrows + 16 * _sexCount++;
+        *(nint*)row = node; *(int*)(row + 8) = x; *(int*)(row + 12) = job;
+    }
     private static nint AllocZeroed(int n) { nint p = Marshal.AllocHGlobal(n); for (int i = 0; i < n; i++) *(byte*)(p + i) = 0; return p; }
 
     /// <summary>r10 = arrow node (0 = skip), eax = its x to show it, 0 to hide it (moved off the board, not drawn).</summary>
@@ -313,6 +352,11 @@ internal static unsafe class JobTreePanels
                 made++;
             }
             int arrows = 0;
+            if (_newArrows && WithString(NewArrows[0].name, s => named(boxes, s)) == 0)
+            {   // a new tree: the rows of the last one point at its pieces, gone now
+                for (int i = 0; i < 16 * (SexRows + 1); i++) *(byte*)(SexArrows + i) = 0;
+                _sexCount = 0;
+            }
             if (_newArrows)
                 foreach (var (name, modelName, x, y, w, h, rot, sx, sy) in NewArrows)
                 {
@@ -331,9 +375,26 @@ internal static unsafe class JobTreePanels
                     *(byte*)(arrow + BoxVisible) = 1;
                     *(byte*)(arrow + BoxDirty) = 1;
                     ((delegate* unmanaged<nint, nint, nint, void>)(_b + PieceAdd))(*(nint*)(from + BoxParent), arrow, from);
-                    if (name == NewArrows[7].name) { *(nint*)SexArrows = arrow; *(long*)(SexArrows + 16) = x; }
-                    if (name == NewArrows[8].name) { *(nint*)(SexArrows + 8) = arrow; *(long*)(SexArrows + 24) = x; }
+                    if (name == NewArrows[7].name) AddSexPiece(arrow, x, 91);
+                    if (name == NewArrows[8].name) AddSexPiece(arrow, x, 92);
                     arrows++;
+                }
+            int bridges = 0;
+            nint cross = _newArrows && arrows > 0 ? WithString(CrossName, s => named(boxes, s)) : 0;
+            if (cross != 0 && *(int*)(cross + BoxKind) == ReferenceKind && *(nint*)(cross + BoxParent) != 0)
+                foreach (var (lower, x, y, turned, job) in NewCrosses)
+                {
+                    nint under = WithString(lower, s => named(boxes, s));
+                    if (under == 0 || *(nint*)(under + BoxParent) != *(nint*)(cross + BoxParent)) continue;
+                    nint bridge = ((delegate* unmanaged<nint, nint, byte, nint>)(_b + PieceCopy))(layouts, cross, 0);
+                    if (bridge == 0) continue;
+                    ((delegate* unmanaged<nint, int, int, void>)(_b + PieceMove))(bridge, x, y);
+                    *(float*)(bridge + NodeRotation) = turned ? Quarter : 0f;
+                    *(byte*)(bridge + BoxVisible) = 1;
+                    *(byte*)(bridge + BoxDirty) = 1;
+                    ((delegate* unmanaged<nint, nint, nint, void>)(_b + PieceAdd))(*(nint*)(under + BoxParent), bridge, under);
+                    if (job != 0) AddSexPiece(bridge, x, job);
+                    bridges++;
                 }
             int hidden = 0;
             if (_hideArrows)
@@ -346,8 +407,8 @@ internal static unsafe class JobTreePanels
                     *(byte*)(arrow + BoxDirty) = 1;
                     hidden++;
                 }
-            if (_logOn && made + arrows + hidden > 0)
-                _log?.Invoke($"Job Tree panels: {made} panel(s) added, {arrows} arrow(s) added, {hidden} stale arrow(s) hidden.", false);
+            if (_logOn && made + arrows + bridges + hidden > 0)
+                _log?.Invoke($"Job Tree panels: {made} panel(s) added, {arrows} arrow(s) added, {bridges} bridge(s), {hidden} stale arrow(s) hidden.", false);
         }
         catch { }
     }

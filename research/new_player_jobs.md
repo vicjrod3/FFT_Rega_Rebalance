@@ -620,3 +620,19 @@ party record.
   - **B3:** the unlock rule (6 + 6, 6 + 6, 6 + 6, Black Mage 5 + Thief 4, Arithmetician 4 + Mystic 4);
   - **B4:** the sprite number and recolour (palette-file check first);
   - **B5:** text (job and skillset names).
+
+### Bridges at the crossings: built and seen in game 2026-12-31
+
+Where our arrows cross other lines the tree now has the game's own bridges. The stock layout has two, "Cross" and
+"Cross2", where the Samurai lines pass under Geomancer -> Mime: a 6 x 14 dark box drawn over the lower line, across the
+upper one, so the lower line breaks either side of it. JobTreePanels.cs copies that piece for each of our 18 crossings and
+puts each copy in the arrow layer right after the lower line (turned a quarter where the lower line runs across).
+`tools/job_tree_arrows.py` finds the crossings and prints the table: the layer draws its list from the file's last piece
+to its first, so the line drawn first is the lower one; the script reproduces the two stock Cross places exactly.
+
+- The 7 bridges on Geomancer -> Bard and the 7 on Orator -> Dancer show and hide with that arrow (the Bard / Dancer
+  record decides, as for the arrows).
+- Seen on Ramza's tree (WotL's one Performer panel): dark breaks where Geomancer -> Bard passes over the lit Samurai
+  lines, the Mime lines, White -> Orator and Mystic -> Orator; Archer -> Samurai breaks under Geomancer -> Mime; no stray
+  breaks on the hidden Orator -> Dancer row. Grey over grey the break is faint, as the stock ones are.
+- `Tests\nonewarrows.txt` drops the bridges with the new arrows.
