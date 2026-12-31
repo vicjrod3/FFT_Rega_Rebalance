@@ -196,13 +196,13 @@ which now ship.
   - Ch1: Squire, Chemist, Knight, Archer, Monk, White Mage, Black Mage, Thief.
   - Ch2 adds Time Mage, Mystic, Orator, Geomancer, Dragoon and Summoner.
   - Ch3 adds Samurai and Ninja.
-  - Ch4 adds Bard, Dancer and Mime.
+  - Ch4 adds Performer, Mime, and Dark Knight (job 160) when WotL Restoration is loaded.
 - **Weights:** vanilla's over-used Archer, Black Mage and Summoner weigh 1; Knight, Time Mage, Orator and Ninja 2;
   the rest 3.
 - **Look budget:** each distinct human look (job and gender) in a formation maps to one new job. A formation keeps
   exactly as many looks as vanilla gave it, so the random look budget holds without E14.
 - **Rules:**
-  - Bard is male-only and Dancer female-only.
+  - Our Performer (job 91) is drawn for either gender. The freed Dancer id (92) is never used.
   - Mime is picked only when the formation has at least three human looks.
   - Arithmetician isn't in the roster: the AI aims Math Skill badly. Vanilla's four Arithmetician formations are
     re-rolled.
@@ -212,5 +212,12 @@ which now ship.
   - The draw is seeded per entry, so the files are the same every build.
 - **Switch:** Tests\vanillasquads.txt keeps vanilla's squads.
 - **Mix in battle_entd1 (keys 1–127):** Archer 37 → 7, Squire 13 → 49, Thief 3 → 22, White Mage 5 → 19.
-- **Limit:** a place's roster follows the chapter the place opens in, not the chapter you're in. Mandalia stays a
-  Ch1 mix in Ch4. That's the trade for writing files at load rather than per battle; levels still scale (E7).
+- **Battle-load redraw (Regabond said yes 2026-12-31):** as a random battle loads, its squad is redrawn by the chapter
+  you're in now, with the same rules and a fresh draw each battle. Older battlefields get later-chapter jobs.
+  - **Hook:** the call sits in the E7 spot (Battle_PlaceEntryUnits, before any unit is built or its look queued).
+  - **Chapter:** the main story progress (situation counter 0) is compared with the Chapter table's progress marks,
+    as the save list does.
+  - **Fallbacks:** an unknown chapter falls back to the place's chapter. Tests\nosquadredraw.txt (or
+    vanillasquads.txt) leaves the data squads.
+  - Dark Knight is only drawn here, never in the shipped files.
+- **Fix:** E5's slot lookup now uses Battle_GetEntryBlock's index (key & 127, or key − 512).

@@ -722,10 +722,19 @@ My calls inside it:
 - The Genji set goes first, then gear stolen from the party this battle. The old battle-end path gives directly only what wasn't listed: the hook missing, the list full, or no victory page. The log says which.
 - The exe runs the victory page before AfterBattle_StoreUnits (where our battle-end hook sits), so nothing can be given twice.
 
-## 2026-12-31 Random squads: place chapter, not current chapter
+## 2026-12-31 Random squads: place chapter, not current chapter (superseded)
+- **Superseded:** Regabond said yes to updating older battlefields for later chapters (see below).
 - **Decision:** a random place's roster follows the chapter the place opens in, so Mandalia stays a Ch1 job mix
   in Ch4.
 - **Why:** the ENTD files are written once at load, and a per-battle redraw would mean another hook.
 - **Also:** Arithmetician is left out (the AI aims Math Skill badly), and Mime only appears in formations with 3+
   human looks.
 - **To change it:** a battle-load hook could redraw by current chapter if Regabond wants that.
+
+## 2026-12-31 Random squads redrawn by the current chapter (Regabond said yes, 05:19 UTC)
+- Random battles redraw their human jobs at battle load by the chapter you're in, so older battlefields update for
+  later chapters (PartyScale.BattleLoad, RandomSquads.Remap).
+- The shipped files keep the place-chapter squads as the fallback.
+- Performer (91) is used for both genders. Dark Knight (160) joins Ch4 only with WotL Restoration loaded.
+- Untested. The chapter marks are read from the Chapter table and logged once
+  ("random squads: chapter progress marks …"). Check them on the first run.

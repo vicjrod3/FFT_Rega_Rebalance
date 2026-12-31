@@ -37,6 +37,7 @@ public class Mod : IMod
 
         try
         {
+            try { RandomSquads.Wotl = loader.GetActiveMods().Any(m => m.Generic.ModId.Equals("WotLCharacters", StringComparison.OrdinalIgnoreCase)); } catch { }
             var changed = OptionFiles.Apply(modDir, config);
             if (changed.Count == 0)
                 logger.WriteLine(Tag + $"{modConfig.ModVersion} OK - {summary}.");

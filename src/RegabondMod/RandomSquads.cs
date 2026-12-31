@@ -10,16 +10,19 @@ namespace FFT.Regabonds.Rebalance;
 /// <item>Monsters stay. Each distinct human look of a formation (job + gender) maps to one new job, so the formation
 /// keeps exactly its look count (the 4-look random budget holds without the E14 test).</item>
 /// <item>The slot's job-level byte (ENTD +8, the job index for its unlocked levels) follows the new job.</item>
-/// <item>Bard is male-only and Dancer female-only. Arithmetician stays out (the AI aims Math Skill badly), and Mime
-/// is only picked when the formation has at least two other human looks.</item>
+/// <item>Our Performer (job 91) serves both genders; the freed Dancer id (92) is never used. Dark Knight (job 160)
+/// joins the Ch4 roster only when WotL Restoration is loaded, and only in the battle-load redraw. Arithmetician stays
+/// out (the AI aims Math Skill badly), and Mime is only picked when the formation has at least three human looks.</item>
+/// <item>Battle-load redraw (coordinator's call 2026-12-31, for Regabond's review): <see cref="SquadRedraw"/> redraws a
+/// random battle's squad by the CURRENT chapter as the battle loads; Tests\nosquadredraw.txt leaves the data squads.</item>
 /// <item>Seeded per entry, so the files come out the same every time.</item>
 /// </list></summary>
-internal static class RandomSquads
+internal static unsafe class RandomSquads
 {
     private const int EntrySize = 640, UnitSize = 40, Units = 16;
     private const int Squire = 74, Chemist = 75, Knight = 76, Archer = 77, Monk = 78, WhiteMage = 79, BlackMage = 80,
         TimeMage = 81, Summoner = 82, Thief = 83, Orator = 84, Mystic = 85, Geomancer = 86, Dragoon = 87, Samurai = 88,
-        Ninja = 89, Bard = 91, Dancer = 92, Mime = 93;
+        Ninja = 89, Performer = 91, Mime = 93, DarkKnight = 160;
 
     /// <summary>The chapter each random place opens in.</summary>
     private static int ChapterOf(int key) => key switch
@@ -53,9 +56,14 @@ internal static class RandomSquads
         (BlackMage, 1, 1), (Thief, 3, 1),
         (TimeMage, 2, 2), (Mystic, 3, 2), (Orator, 2, 2), (Geomancer, 3, 2), (Dragoon, 3, 2), (Summoner, 1, 2),
         (Samurai, 3, 3), (Ninja, 2, 3),
-        (Bard, 2, 4), (Dancer, 2, 4), (Mime, 1, 4),
+        (Performer, 3, 4), (Mime, 1, 4), (DarkKnight, 2, 4),
     };
 
+    /// <summary>WotL Restoration is loaded (its Dark Knight job, 160, exists). Set by Mod at load.</summary>
+    public static bool Wotl;
+
+    /// <summary>The data pass: every named random place, drawn by the chapter the place opens in, seeded per entry.
+    /// Never uses Dark Knight (the shipped files must work without WotL Restoration).</summary>
     public static int Apply(byte[] bytes, int first)
     {
         int changed = 0;
@@ -63,51 +71,69 @@ internal static class RandomSquads
         {
             int key = first + e, chapter = ChapterOf(key);
             if (chapter == 0) continue;
-            int at0 = e * EntrySize;
-            // distinct human looks of the formation: (job, female)
-            var looks = new List<(int job, bool female)>();
-            for (int u = 0; u < Units; u++)
-            {
-                int at = at0 + u * UnitSize;
-                if (bytes[at] == 0 || (bytes[at + 24] & 0x30) != 0x10) continue;
-                int job = bytes[at + 10];
-                if (job < Squire || job > Mime) continue;
-                var look = (job, (bytes[at + 1] & 0x40) != 0);
-                if (!looks.Contains(look)) looks.Add(look);
-            }
-            if (looks.Count == 0) continue;
-            var rng = new Random(key * 7919 + 17);
-            var map = new Dictionary<(int, bool), int>();
-            var used = new HashSet<(int, bool)>();
-            foreach (var look in looks)
-            {
-                var pool = new List<(int job, int w)>();
-                foreach (var r in Roster)
-                {
-                    if (r.From > chapter) continue;
-                    if (r.Job == Bard && look.female || r.Job == Dancer && !look.female) continue;
-                    if (r.Job == Mime && looks.Count < 3) continue;
-                    if (used.Contains((r.Job, look.female))) continue;
-                    pool.Add((r.Job, r.Weight));
-                }
-                if (pool.Count == 0) { map[look] = look.job; continue; }
-                int total = pool.Sum(p => p.w), pick = rng.Next(total), job = pool[^1].job;
-                foreach (var p in pool) { if (pick < p.w) { job = p.job; break; } pick -= p.w; }
-                map[look] = job; used.Add((job, look.female));
-            }
-            for (int u = 0; u < Units; u++)
-            {
-                int at = at0 + u * UnitSize;
-                if (bytes[at] == 0 || (bytes[at + 24] & 0x30) != 0x10) continue;
-                int job = bytes[at + 10];
-                if (job < Squire || job > Mime) continue;
-                int nj = map[(job, (bytes[at + 1] & 0x40) != 0)];
-                if (nj == job) continue;
-                bytes[at + 10] = (byte)nj;
-                if (bytes[at + 8] == job - Squire) bytes[at + 8] = (byte)(nj - Squire);
-                changed++;
-            }
+            fixed (byte* p = &bytes[e * EntrySize])
+                changed += Remap(p, chapter, false, new Random(key * 7919 + 17));
         }
         return changed;
     }
+
+    /// <summary>Is this battle key a named random place (the ones the squads change)?</summary>
+    public static bool IsRandomPlace(int key) => key >= 1 && key <= 252 && ChapterOf(key) != 0;
+
+    /// <summary>The place's opening chapter (0 when the squads leave it alone).</summary>
+    public static int PlaceChapter(int key) => ChapterOf(key);
+
+    /// <summary>Redraws the human jobs of one 640-byte entry block in place. Each distinct look (job, gender) of the
+    /// formation maps to one new job, so the look count stays. Returns the number of units changed.</summary>
+    public static int Remap(byte* block, int chapter, bool wotl, Random rng)
+    {
+        var looks = new List<(int job, bool female)>();
+        for (int u = 0; u < Units; u++)
+        {
+            byte* x = block + u * UnitSize;
+            if (x[0] == 0 || (x[24] & 0x30) != 0x10) continue;
+            int job = x[10];
+            if (!IsHuman(job)) continue;
+            var look = (job, (x[1] & 0x40) != 0);
+            if (!looks.Contains(look)) looks.Add(look);
+        }
+        if (looks.Count == 0) return 0;
+        var map = new Dictionary<(int, bool), int>();
+        var used = new HashSet<(int, bool)>();
+        foreach (var look in looks)
+        {
+            var pool = new List<(int job, int w)>();
+            foreach (var r in Roster)
+            {
+                if (r.From > chapter) continue;
+                if (r.Job == DarkKnight && !wotl) continue;
+                if (r.Job == Mime && looks.Count < 3) continue;
+                if (used.Contains((r.Job, look.female))) continue;
+                pool.Add((r.Job, r.Weight));
+            }
+            if (pool.Count == 0) { map[look] = look.job; continue; }
+            int total = pool.Sum(q => q.w), pick = rng.Next(total), job = pool[^1].job;
+            foreach (var q in pool) { if (pick < q.w) { job = q.job; break; } pick -= q.w; }
+            map[look] = job; used.Add((job, look.female));
+        }
+        int changed = 0;
+        for (int u = 0; u < Units; u++)
+        {
+            byte* x = block + u * UnitSize;
+            if (x[0] == 0 || (x[24] & 0x30) != 0x10) continue;
+            int job = x[10];
+            if (!IsHuman(job)) continue;
+            int nj = map[(job, (x[1] & 0x40) != 0)];
+            if (nj == job) continue;
+            x[10] = (byte)nj;
+            // the job-level byte (+8) names the job by its index from Squire; Dark Knight's index is 20 (JP slot 20)
+            int oldIdx = JobIndex(job), newIdx = JobIndex(nj);
+            if (oldIdx >= 0 && x[8] == oldIdx && newIdx >= 0) x[8] = (byte)newIdx;
+            changed++;
+        }
+        return changed;
+    }
+
+    private static bool IsHuman(int job) => job >= Squire && job <= Mime || job == DarkKnight;
+    private static int JobIndex(int job) => job >= Squire && job <= Mime ? job - Squire : job == DarkKnight ? 20 : -1;
 }

@@ -40,9 +40,16 @@ internal static unsafe class PartyScale
         (471, 15), (471, 25), (471, 35), (471, 45),
     };
 
+    private static bool _levelScale, _redraw;
+    private const int SituationRva = 0x3CD9DE0, NxdRegistry = 0x3CD9CD0, NxdFind = 0x3D325C, NxdRowById = 0x3D3AE8, NxdGetRow = 0x3D2FD8, ChapterTableId = 206;
+
     public static void Install(nint b, string modDir, Action<string, bool> log)
     {
-        if (File.Exists(Path.Combine(modDir, "Tests", "nolevelscale.txt"))) { log("level scale (E5/E7) off (Tests\\nolevelscale.txt).", false); return; }
+        _levelScale = !File.Exists(Path.Combine(modDir, "Tests", "nolevelscale.txt"));
+        _redraw = !File.Exists(Path.Combine(modDir, "Tests", "nosquadredraw.txt")) && !File.Exists(Path.Combine(modDir, "Tests", "vanillasquads.txt"));
+        if (!_levelScale) log("level scale (E5/E7) off (Tests\\nolevelscale.txt).", false);
+        if (!_redraw) log("random squad redraw at battle load off (Tests switch).", false);
+        if (!_levelScale && !_redraw) return;
         if (!Same(b + 0x271350, "88 05 55 F2 AC 00 E8 7D 1F FC FF") || !Same(b + 0x27640B, "44 3A D6 76 7D 8A 05 95 A1 AC 00"))
         { log("level scale (E5/E7): left off - the game's code isn't the stock code.", true); return; }
         _b = b;
@@ -56,7 +63,8 @@ internal static unsafe class PartyScale
         a.Raw(0x88, 0x05); a.Raw(BitConverter.GetBytes(checked((int)((long)(b + HRva) - (long)(a.Here + 4))))); // mov [H], al
         a.Raw(0x51, 0x52, 0x41, 0x50, 0x41, 0x51, 0x41, 0x52, 0x41, 0x53);   // push rcx, rdx, r8..r11
         a.Raw(0x48, 0x83, 0xEC, 0x20);                                         // sub rsp, 0x20
-        a.Raw(0x48, 0xB8); a.Imm64((nint)(delegate* unmanaged<byte>)&PartyLevel); a.Raw(0xFF, 0xD0);
+        a.Raw(0x48, 0x89, 0xF1);                                               // mov rcx, rsi (this battle's 16 entries)
+        a.Raw(0x48, 0xB8); a.Imm64((nint)(delegate* unmanaged<nint, byte>)&BattleLoad); a.Raw(0xFF, 0xD0);
         a.Raw(0x48, 0x83, 0xC4, 0x20);                                         // add rsp, 0x20
         a.Raw(0x41, 0x5B, 0x41, 0x5A, 0x41, 0x59, 0x41, 0x58, 0x5A, 0x59);   // pop r11..r8, rdx, rcx
         a.Raw(0x84, 0xC0);                                                     // test al, al
@@ -83,12 +91,69 @@ internal static unsafe class PartyScale
         a.Done();
 
         LookPoolWide.JumpTo(b + 0x271350, 6, e7);
-        LookPoolWide.JumpTo(b + 0x27640B, 5, e5);
-        log($"level scale: party level = average of the 5 highest (E7); story generics at least party level - {FloorBelow} (E5).", false);
+        if (_levelScale) LookPoolWide.JumpTo(b + 0x27640B, 5, e5);
+        if (_levelScale) log($"level scale: party level = average of the 5 highest (E7); story generics at least party level - {FloorBelow} (E5).", false);
+        if (_redraw) log($"random squads: redrawn at battle load by the current chapter{(RandomSquads.Wotl ? " (Dark Knight in Ch4: WotL Restoration loaded)" : "")}.", false);
     }
 
+    /// <summary>Battle_PlaceEntryUnits, once per battle load, before any unit is built from the entries: redraws a random
+    /// battle's squad (if on) and returns the party level for E7 (0 = keep the game's).</summary>
     [UnmanagedCallersOnly]
-    private static byte PartyLevel()
+    private static byte BattleLoad(nint entries)
+    {
+        try
+        {
+            if (_redraw && entries != 0)
+            {
+                int key = *(int*)(_b + KeyRva);
+                if (RandomSquads.IsRandomPlace(key))
+                {
+                    int now = CurrentChapter(), chapter = now > 0 ? now : RandomSquads.PlaceChapter(key);
+                    int n = RandomSquads.Remap((byte*)entries, chapter, RandomSquads.Wotl, Random.Shared);
+                    if (BattleLog.On) BattleLog.Write($"random squads: battle {key}, chapter {chapter}{(now > 0 ? "" : " (place)")}: {n} units redrawn");
+                }
+            }
+        }
+        catch { }
+        return _levelScale ? PartyLevelOf() : (byte)0;
+    }
+
+    private static uint[]? _chapterProgress;
+
+    /// <summary>The story chapter now (1..4), from the main story progress (situation counter 0, as the save summary
+    /// stores it) against the Chapter table's game_progress (as the save list picks the chapter line); 0 if unknown.
+    /// skeewirt/fft-tic-reference (CC BY 4.0): SaveWork_PackFromLive, SaveSlotChapterLine.</summary>
+    private static int CurrentChapter()
+    {
+        nint st = *(nint*)(_b + SituationRva);
+        if (st == 0) return 0;
+        uint progress = *(uint*)(st + ((*(byte*)(st + 16) & 1) != 0 ? 104 : 24));
+        if (_chapterProgress == null)
+        {
+            nint reg = *(nint*)(_b + NxdRegistry);
+            if (reg == 0) return 0;
+            nint t = ((delegate* unmanaged<nint, int, nint>)(_b + NxdFind))(reg, ChapterTableId);
+            if (t == 0) return 0;
+            var list = new uint[6];
+            for (int id = 1; id <= 6; id++)
+            {
+                nint e = ((delegate* unmanaged<nint, uint, nint>)(_b + NxdRowById))(t, (uint)id);
+                if (e == 0 || *(long*)e < 0) return 0;
+                nint row = ((delegate* unmanaged<nint, nint>)(_b + NxdGetRow))(e);
+                if (row == 0) return 0;
+                list[id - 1] = *(uint*)(row + 8);
+            }
+            for (int i = 1; i < 4; i++) if (list[i] < list[i - 1]) { _chapterProgress = Array.Empty<uint>(); return 0; } // not ordered: use the place's chapter
+            _chapterProgress = list;
+            if (BattleLog.On) BattleLog.Write($"random squads: chapter progress marks {string.Join(" ", list)}");
+        }
+        if (_chapterProgress.Length == 0) return 0;
+        int ch = 0;
+        for (int i = 0; i < _chapterProgress.Length; i++) if (_chapterProgress[i] <= progress) ch = i + 1;
+        return Math.Clamp(ch, 1, 4);
+    }
+
+    private static byte PartyLevelOf()
     {
         try
         {
@@ -123,7 +188,8 @@ internal static unsafe class PartyScale
             if (level <= 2) return (byte)level;                  // scene actors
             int slot = -1;
             nint baseEntries = *(nint*)(_b + KeyRva + 8);
-            long off = (long)entryPtr - (long)baseEntries - (long)key * 640;
+            int n = key >= 512 ? key - 512 : key & 127;           // Battle_GetEntryBlock's index
+            long off = (long)entryPtr - (long)baseEntries - (long)n * 640;
             if (baseEntries != 0 && off >= 0 && off < 640 && off % 40 == 0) slot = (int)(off / 40);
             if (slot >= 0 ? Exempt.Contains((key, slot)) : ExemptLevels.Contains((key, level))) return (byte)level;
             int h = *(byte*)(_b + HRva);
