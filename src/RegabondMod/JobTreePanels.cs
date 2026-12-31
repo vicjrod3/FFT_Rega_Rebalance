@@ -100,6 +100,16 @@ internal static unsafe class JobTreePanels
     private static readonly nint DarkKnightName = Marshal.StringToHGlobalAnsi("DarkKnight");
     private static readonly nint OnionKnightName = Marshal.StringToHGlobalAnsi("OnionKnight");
     private static readonly nint SquireName = Marshal.StringToHGlobalAnsi("Squire");
+    // Stock arrows for requirements our JobNeedLevelData removed (Samurai no longer needs Dragoon; Bard and Dancer are
+    // Orator 3 + Geomancer 3). Nothing wires them any more, so they'd stay drawn: hidden once when the tree is built.
+    private static readonly nint[] StaleArrows =
+    {
+        Marshal.StringToHGlobalAnsi("LineDragoonSamurai"), Marshal.StringToHGlobalAnsi("LineSummonerBard"),
+        Marshal.StringToHGlobalAnsi("LineDragoonDancer"),
+    };
+    private const int BoxVisible = 0x90, BoxDirty = 0x95;     // node byte +144 (driven by a state's bool track), +0x95 relayout
+    private const int OffBoard = -8000;
+    private static bool _hideArrows;
 
     public static void Install(nint b, string modDir, Action<string, bool> log)
     {
@@ -112,6 +122,7 @@ internal static unsafe class JobTreePanels
         nint cave = LookPoolWide.AllocNear(b, imageSize, 0x400);
         if (cave == 0) { log("Job Tree panels: left off - no memory near the game's code.", true); return; }
         _b = b; _log = log; _logOn = File.Exists(Path.Combine(modDir, "Logs", "enable.txt"));
+        _hideArrows = !File.Exists(Path.Combine(modDir, "Tests", "nostalearrows.txt"));
 
         var a = new LookPoolWide.Asm(cave);
         // 1. After the tree stores its JobTree piece: copy the two boxes (rsi = tree, rdi = piece; rsp is 16-aligned here).
@@ -232,7 +243,18 @@ internal static unsafe class JobTreePanels
                 ((delegate* unmanaged<nint, nint, nint, void>)(_b + PieceAdd))(layer, box, model);
                 made++;
             }
-            if (_logOn && made > 0) _log?.Invoke($"Job Tree panels: {made} panel(s) added to the tree.", false);
+            int hidden = 0;
+            if (_hideArrows)
+                foreach (var name in StaleArrows)
+                {
+                    nint arrow = WithString(name, s => named(boxes, s));
+                    if (arrow == 0 || (*(int*)(arrow + BoxKind) != ReferenceKind && *(int*)(arrow + BoxKind) != 9)) continue;
+                    *(byte*)(arrow + BoxVisible) = 0;
+                    ((delegate* unmanaged<nint, int, int, void>)(_b + PieceMove))(arrow, OffBoard, OffBoard);   // also moved away
+                    *(byte*)(arrow + BoxDirty) = 1;
+                    hidden++;
+                }
+            if (_logOn && made + hidden > 0) _log?.Invoke($"Job Tree panels: {made} panel(s) added, {hidden} stale arrow(s) hidden.", false);
         }
         catch { }
     }

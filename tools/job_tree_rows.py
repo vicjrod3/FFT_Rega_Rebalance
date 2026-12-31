@@ -4,7 +4,13 @@ Starts from the game's own table (Mod Studio's unpacked copy, read only) and wri
   requirement list shown on the tree (values as GenericJobs 0.0.12 ships them, MIT: Dark Knight Knight / Black Mage /
   Geomancer / Dragoon / Samurai / Ninja 8, Onion Knight Squire / Chemist 6), position code 7 for each (no arrow or level
   label node exists for them, so the tree skips those), and cursor neighbours;
-- neighbours into them from Squire (left), Chemist (right), Archer (up) and Black Mage (up).
+- neighbours into them from Squire (left), Chemist (right), Archer (up) and Black Mage (up);
+- rows 1..19 (Chemist..Mime): the requirement list the game enforces, i.e. the stock JobNeedLevel rows (copied from
+  the exe at 0x67F390, 12 bytes each, 24 nibbles = the level needed in each job index) with our JobNeedLevelData.xml
+  over them; a requirement is a level of 2 or more. A pair that has a stock arrow keeps that arrow's position code (its
+  arrow and "Lv." board then show the new level); a new pair gets code 7 (no arrow, no board; it still counts).
+Dark Knight shows Knight 8 + Black Mage 8: the stock rule is story stage 20 + every ability learned in Knight and Black
+Mage (ids at 0x71EA38); WotL Restoration's own rule can't be read from its data, so the stock rule is assumed.
 Cursor columns: Unknown28..Unknown64 are 16 candidates, the first per direction then the second, directions in the order
 right, down-right, down, down-left, left, up-left, up, up-right (20 = none); Unknown68..Unknown77 the matching flags
 (1 = the move goes round the board). Usage: python -I -X utf8 tools/job_tree_rows.py <FF16Tools.CLI.exe> <work dir>"""
@@ -20,6 +26,7 @@ def run(*a): subprocess.run([TOOL, *a, '-g', 'fft'], check=True, stdout=subproce
 shutil.rmtree(WORK, ignore_errors=True); os.makedirs(os.path.join(WORK, 'in'))
 shutil.copy(STOCK, os.path.join(WORK, 'in'))
 db = os.path.join(WORK, 'db.sqlite'); run('nxd-to-sqlite', '-i', os.path.join(WORK, 'in'), '-o', db)
+shutil.copy(db, os.path.join(WORK, 'stock.sqlite'))
 c = sqlite3.connect(db)
 def nav(key, first, flags=None):
     """first: {direction: panel}; flags: {direction: 1}. Second candidates stay none."""
@@ -35,7 +42,7 @@ if c.execute('select count(*) from GeneralJob where Key=21').fetchone()[0] == 0:
     row = list(c.execute('select * from GeneralJob where Key=20').fetchone()); row[0] = 21
     c.execute(f'insert into GeneralJob ({",".join(cols)}) values ({",".join("?" * len(cols))})', row)
 c.execute('update GeneralJob set RequiredJobIds=?, RequiredJobLevels=?, RequiredJobPositions=? where Key=20',
-          ('[2,6,12,13,14,15]', '[8,8,8,8,8,8]', '[7,7,7,7,7,7]'))
+          ('[2,6]', '[8,8]', '[7,7]'))
 c.execute('update GeneralJob set RequiredJobIds=?, RequiredJobLevels=?, RequiredJobPositions=? where Key=21',
           ('[0,1]', '[6,6]', '[7,7]'))
 # Dark Knight (1628,90): left Chemist, down Black Mage, down-left White Mage, right round to Onion Knight, up round to Summoner
@@ -46,6 +53,29 @@ set_one(0, L, 21)        # Squire: left to Onion Knight (was Chemist, round the 
 set_one(1, R, 20)        # Chemist: right to Dark Knight (was Squire, round the board)
 set_one(3, U, 21)        # Archer: up to Onion Knight (was Squire)
 set_one(6, U, 20)        # Black Mage: up to Dark Knight (was Chemist)
+import json, xml.etree.ElementTree as ET
+STOCK_NEED = ['000000000000000000000000', '200000000000000000000000', '200000000000000000000000', '203000000000000000000000',
+              '020000000000000000000000', '020000000000000000000000', '020000300000000000000000', '020000330000000000000000',
+              '200300000000000000000000', '020003000003000000000000', '020003000000000000000000', '203040000000000000000000',
+              '200300000400000000000000', '204350000400020000000000', '203440000500200000000000', '020005540004000000000000',
+              '020003335053000000000000', '203340000400550000000000', '883343335453550000000000']
+NAMES = ('Squire Chemist Knight Archer Monk WhiteMage BlackMage TimeMage Summoner Thief Orator Mystic Geomancer Dragoon '
+         'Samurai Ninja Arithmetician Bard Dancer Mime').split()
+need = {r + 1: [int(ch, 16) for ch in STOCK_NEED[r]][:20] for r in range(19)}
+for e in ET.parse(os.path.join(ROOT, 'FFT.Regabonds.Rebalance', 'FFTIVC', 'tables', 'enhanced', 'JobNeedLevelData.xml')).getroot().iter('JobNeedLevel'):
+    j = int(e.find('Id').text) + 1                      # Id n is job index n + 1 (Id 3 = Monk, index 4)
+    for ch in e:
+        if ch.tag in NAMES: need[j][NAMES.index(ch.tag)] = int(ch.text)
+stock = sqlite3.connect(os.path.join(WORK, 'stock.sqlite'))
+for j in range(1, 20):
+    ids0, lv0, pos0 = (json.loads(x) for x in stock.execute(
+        'select RequiredJobIds, RequiredJobLevels, RequiredJobPositions from GeneralJob where Key=?', (j,)).fetchone())
+    arrow = dict(zip(ids0, pos0))
+    req = [(n, v) for n, v in enumerate(need[j]) if v >= 2]
+    ids = [n for n, _ in req]; lv = [v for _, v in req]; pos = [arrow.get(n, 7) for n in ids]
+    c.execute('update GeneralJob set RequiredJobIds=?, RequiredJobLevels=?, RequiredJobPositions=? where Key=?',
+              (json.dumps(ids, separators=(',', ':')), json.dumps(lv, separators=(',', ':')), json.dumps(pos, separators=(',', ':')), j))
+    print(f'{NAMES[j]:14}', ', '.join(f'{NAMES[n]} {v}{"" if p != 7 else " (no arrow)"}' for n, v, p in zip(ids, lv, pos)))
 c.commit(); c.close()
 out = os.path.join(WORK, 'out'); run('sqlite-to-nxd', '-i', db, '-o', out)
 shutil.copy(os.path.join(out, 'generaljob.nxd'), OUT); print('wrote', OUT)

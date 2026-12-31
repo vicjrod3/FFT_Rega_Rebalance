@@ -355,3 +355,10 @@ Squire, Chemist, Knight, Archer, White Mage and Black Mage already match.
 4. **Dark Knight / Onion Knight arrows:** their requirements sit across the whole board (6 jobs for Dark Knight), so
    arrows would cross other panels. I recommend none, with lock state only, unless a short line to one parent is wanted.
 5. **Ninja:** decide whether Geomancer 2 stays (see above).
+
+**Built 2026-12-31 (fixes 1 and 2; untested):**
+- tools/job_tree_rows.py now writes rows 1–19 from the enforced unlocks. Arrows keep their stock code; the 8 new pairs
+  get code 7. Dark Knight row 20 is Knight 8 + Black Mage 8 (the stock rule is assumed; WotL's own isn't readable from
+  its data). Ninja is kept as enforced (with Geomancer 2).
+- JobTreePanels.cs hides the 3 stale arrows once at tree build (visible byte cleared and moved off the board).
+  Tests\nostalearrows.txt turns that part off. NEXT_TEST_RUN check 18.

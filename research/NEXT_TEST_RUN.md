@@ -369,3 +369,9 @@ With Logs\enable.txt:
     - The other 20 panels look and behave as before.
     - Page 2 of the job menu then the tree: no crash.
     - Tests\nojobtree.txt turns it off.
+18. **Job Tree requirements match our unlocks:** on the Job Tree:
+    - The "Lv." numbers on existing arrows show our levels (Monk ← Knight 2, Geomancer ← Monk 3, Mime ← Squire 5 …).
+    - Arrows light up when met.
+    - The 3 old arrows are gone (Dragoon→Samurai, Summoner→Bard, Dragoon→Dancer).
+    - No other arrow or panel moved.
+    - Tests\nostalearrows.txt brings the 3 arrows back.
