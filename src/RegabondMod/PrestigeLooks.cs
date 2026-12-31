@@ -45,6 +45,8 @@ internal static unsafe class PrestigeLooks
     private static readonly byte[] PalOrig = { 0x4C, 0x8B, 0xC7, 0x48, 0x8B, 0xD6, 0x4C, 0x2B, 0xC6 };
     private const int TeamSite = 0x26EE23, TeamYes = 0x26EECD;               // SceneUnit_BuildFromQueueEntry: generic look test
     private static readonly byte[] TeamOrig = { 0x8D, 0x45, 0xA0, 0x66, 0x83, 0xF8, 0x25, 0x0F, 0x86, 0x9D, 0x00, 0x00, 0x00 };
+    private const int BattlePalSite = 0x26FE80, BattleBuf = 0xCE3250, BattleCount = 0xCE3244;  // battle loader, after its read
+    private static readonly byte[] BattlePalOrig = { 0x01, 0x1D, 0xBE, 0x33, 0xA7, 0x00 };   // add [rip+..] (= 0xCE3244), ebx
     private static readonly int[] Look = new int[5];
 
     // site, bytes moved (whole instructions, the job-byte read first), register the read fills (0 eax, 1 ecx, 2 edx)
@@ -141,6 +143,7 @@ internal static unsafe class PrestigeLooks
         {
             LookPoolWide.JumpTo(b + PalSite, PalOrig.Length, _pending.pal);
             LookPoolWide.JumpTo(b + TeamSite, TeamOrig.Length, _pending.team);
+            LookPoolWide.JumpTo(b + BattlePalSite, BattlePalOrig.Length, _pending.battle);
         }
         log(own.Length == 0 ? "Prestige looks: prestige jobs use their parent job's figure."
                             : $"Prestige looks: own sprites for {own}; the others use their parent job's figure.", false);
@@ -154,7 +157,7 @@ internal static unsafe class PrestigeLooks
     {
         string[] names = { "Holy Knight", "Divine Knight", "Machinist", "Sacred Blade", "Seer" };
         if (File.Exists(Path.Combine(modDir, "Tests", "noownsprites.txt"))) { log("Own sprites: off (Tests\\noownsprites.txt).", false); return ""; }
-        if (!Same(b + PalSite, PalOrig) || !Same(b + TeamSite, TeamOrig)) { log("Own sprites: left off - unexpected bytes at the palette load or the team-colour test.", true); return ""; }
+        if (!Same(b + PalSite, PalOrig) || !Same(b + TeamSite, TeamOrig) || !Same(b + BattlePalSite, BattlePalOrig)) { log("Own sprites: left off - unexpected bytes at the palette load or the team-colour test.", true); return ""; }
         bool past = File.Exists(Path.Combine(modDir, "Tests", "ownsprites2450.txt"));
         string dir = Path.Combine(modDir, "Sprites");
         var used = new System.Collections.Generic.List<(int sprite, nint pal)>();
@@ -206,6 +209,25 @@ internal static unsafe class PrestigeLooks
         a.Raw(PalOrig);
         a.Jmp(b + PalSite + PalOrig.Length);
 
+        // Battle: the battle loader reads the classic file again into its own buffer (pointer at 0xCE3250); esi = sprite
+        // number. First seen 2026-12-31: without this, a unit in battle was drawn with row 95's own file colours (solid red).
+        nint bs = a.Here;
+        for (int i = 0; i < used.Count; i++)
+        {
+            string next = $"bpal{i}";
+            a.Raw(0x81, 0xFE); a.Raw(BitConverter.GetBytes(used[i].sprite)); a.JccL(0x85, next);        // cmp esi, sprite
+            a.Raw(0x56, 0x57, 0x51);                                                                  // push rsi, rdi, rcx
+            a.Raw(0x48, 0xB8); a.Imm64(b + BattleBuf); a.Raw(0x48, 0x8B, 0x38);                       // mov rax, &buf; mov rdi, [rax]
+            a.Raw(0x48, 0xBE); a.Imm64(used[i].pal);                                                  // mov rsi, palette
+            a.Raw(0xB9, 0x00, 0x02, 0x00, 0x00, 0xF3, 0xA4);                                          // mov ecx, 0x200; rep movsb
+            a.Raw(0x59, 0x5F, 0x5E);                                                                  // pop rcx, rdi, rsi
+            a.JmpL("bpaldone");
+            a.Label(next);
+        }
+        a.Label("bpaldone");
+        a.Raw(0x48, 0xB8); a.Imm64(b + BattleCount); a.Raw(0x01, 0x18);                               // mov rax, &count; add [rax], ebx
+        a.Jmp(b + BattlePalSite + BattlePalOrig.Length);
+
         // Team colours: the battle gives the unit's palette row (ally / enemy) to looks 96–133 and 159–162 only; our
         // sprites join that branch. bp = sprite number.
         nint ts = a.Here;
@@ -213,10 +235,10 @@ internal static unsafe class PrestigeLooks
         a.Jcc(0x86, b + TeamYes);                                                                     // jbe yes
         foreach (var (sp, _) in used) { a.Raw(0x66, 0x81, 0xFD); a.Raw(BitConverter.GetBytes((ushort)sp)); a.Jcc(0x84, b + TeamYes); }
         a.Jmp(b + TeamSite + TeamOrig.Length);
-        _pending = (ps, ts);
+        _pending = (ps, ts, bs);
         return list;
     }
-    private static (nint pal, nint team) _pending;
+    private static (nint pal, nint team, nint battle) _pending;
 
     private static bool Same(nint at, byte[] orig)
     {
