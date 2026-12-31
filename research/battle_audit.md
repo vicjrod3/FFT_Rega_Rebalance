@@ -151,7 +151,7 @@ plausibly have by then:
 - Ch2 from L13: tier 2 (Time Mage, Mystic, Orator, Geomancer, Lancer).
 - Ch3 from L24: Samurai, Ninja, Summoner. Arithmetician and Performer start in Ch4.
 - Ch4: Mime from L36, Dark Knight (WotL) from L45.
-"(tier)" marks a swap changed by this rule. Regabond's own picks override it where he says so. Chapter 1 is locked except BA8, which waits on the Archer position check.
+"(tier)" marks a swap changed by this rule. Regabond's own picks override it where he says so. Chapter 1 is locked (BA8 settled by the position check).
 Roster by chapter (the jobs available in principle):
 - Ch1: Squire, Chemist, Knight, Archer, Monk, White/Black/Time Mage, Thief, Orator, Geomancer, Lancer.
 - Ch2 adds Mystic and Summoner.
