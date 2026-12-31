@@ -86,6 +86,26 @@ changed it.
 - **Materia Blade MP +30:** added to max MP after the game rebuilds the unit's stats (Unit_ApplyEquipment, the same hook as the Speed rules). The status and equip screens read that field, so they should show it (untested).
 - **Genji pieces (B10, no set bonus):** see the conflicts table. The set is sold after Kill Elmdor (chapter 4) in this build, not steal-only, so it stays a normal late item; none of the pieces changes the stacking caps.
 
+## Genji blend: vampire lord + samurai (proposal, not built)
+
+Regabond (2026-12-31): Elmdor is a samurai type too, so samurai theming fits. Built now: Shield immune Vampire, Helm
+immune Blind and Sleep, Armor Regen at battle start and immune Doom, Gloves PA +1 MA +1. Every option below was
+checked against research/gear_rules.md: no Protect (Diamond), Shell (Platinum) or Dark resistance (Gold); the shield
+keeps its budget; chapter 4 timing; the caps PA +5, MA +7 and Speed +3 hold. G1 and G2 are the ones already sent.
+
+**Recommended set:** Shield vampire, Armor vampire, Helm samurai (G1), Gloves samurai (G2).
+
+| Ref | Piece | Proposal | Theme | Kind | Rule check |
+|---|---|---|---|---|---|
+| G1 | Genji Helm | immune Confuse and Berserk (instead of Blind and Sleep) | samurai focus | table | 2 minor immunities, like now |
+| G2 | Genji Gloves | PA +1 and immune Disable (instead of PA +1 MA +1) | samurai blade hand | table | MA drops; the PA best stack stays +5 |
+| G3 | Genji Helm (alt) | Brave +5 at battle start | samurai resolve | code (battle-start hook, like the starting statuses) | Brave feeds the katana core damage: watch it with knight swords |
+| G4 | Genji Gloves (alt) | Draw Out never breaks the katana while worn | samurai, Iaido | code (needs the break roll found first) | no stats |
+| G5 | Genji Gloves (alt) | katana Attack +10% while worn | samurai blade | code (DamageCore, like the Gae Bolg rule) | small; katanas only |
+| G6 | Genji Armor (alt) | immune Doom and Stop (instead of Regen at battle start) | samurai stand-fast | table | 2 immunities; Maximillian has Stop too |
+| G7 | Genji Armor (alt) | keep Regen at battle start and immune Doom | vampire (built now) | table | as built |
+| G8 | Genji Shield | keep immune Vampire | vampire (built now) | table | as built |
+
 ## Pending (not built)
 
 | Ref | Item | What | Why not yet |
