@@ -9,8 +9,9 @@ Starts from the game's own table (Mod Studio's unpacked copy, read only) and wri
   the exe at 0x67F390, 12 bytes each, 24 nibbles = the level needed in each job index) with our JobNeedLevelData.xml
   over them; a requirement is a level of 2 or more. A pair that has a stock arrow keeps that arrow's position code (its
   arrow and "Lv." board then show the new level); a new pair gets code 7 (no arrow, no board; it still counts).
-Dark Knight shows Knight 8 + Black Mage 8: the stock rule is story stage 20 + every ability learned in Knight and Black
-Mage (ids at 0x71EA38); WotL Restoration's own rule can't be read from its data, so the stock rule is assumed.
+Dark Knight shows Knight, Black Mage, Geomancer, Dragoon, Samurai and Ninja 8: the exe's unlock row 19 (index 20) holds
+Geomancer / Dragoon / Samurai / Ninja 8, and the stock code adds story stage 20 + every ability learned in Knight and
+Black Mage (ids at 0x71EA38); shown as level 8. Onion Knight's row 20 is Squire 6 + Chemist 6.
 Cursor columns: Unknown28..Unknown64 are 16 candidates, the first per direction then the second, directions in the order
 right, down-right, down, down-left, left, up-left, up, up-right (20 = none); Unknown68..Unknown77 the matching flags
 (1 = the move goes round the board). Usage: python -I -X utf8 tools/job_tree_rows.py <FF16Tools.CLI.exe> <work dir>"""
@@ -42,7 +43,7 @@ if c.execute('select count(*) from GeneralJob where Key=21').fetchone()[0] == 0:
     row = list(c.execute('select * from GeneralJob where Key=20').fetchone()); row[0] = 21
     c.execute(f'insert into GeneralJob ({",".join(cols)}) values ({",".join("?" * len(cols))})', row)
 c.execute('update GeneralJob set RequiredJobIds=?, RequiredJobLevels=?, RequiredJobPositions=? where Key=20',
-          ('[2,6]', '[8,8]', '[7,7]'))
+          ('[2,6,12,13,14,15]', '[8,8,8,8,8,8]', '[7,7,7,7,7,7]'))
 c.execute('update GeneralJob set RequiredJobIds=?, RequiredJobLevels=?, RequiredJobPositions=? where Key=21',
           ('[0,1]', '[6,6]', '[7,7]'))
 # Dark Knight (1628,90): left Chemist, down Black Mage, down-left White Mage, right round to Onion Knight, up round to Summoner

@@ -362,3 +362,21 @@ Squire, Chemist, Knight, Archer, White Mage and Black Mage already match.
   its data). Ninja is kept as enforced (with Geomancer 2).
 - JobTreePanels.cs hides the 3 stale arrows once at tree build (visible byte cleared and moved off the board).
   Tests\nostalearrows.txt turns that part off. NEXT_TEST_RUN check 18.
+
+**Correction 2026-12-31 (Dark Knight):**
+- The exe's unlock table already has rows for the two hidden jobs:
+  - row 19 (Dark Knight): Geomancer, Dragoon, Samurai and Ninja 8;
+  - row 20 (Onion Knight): Squire 6 + Chemist 6.
+- The stock code also adds story stage 20 and every Knight and Black Mage ability learned.
+- The stock loop reads only rows 0–18; WotL Restoration presumably reads these two.
+- v2.3's JobNeedLevelData.xml set the same values explicitly; the v2.4 rewrite (only edited fields) dropped Ids 19/20,
+  so the stock values stand.
+- Tree row 20 is back to Knight, Black Mage, Geomancer, Dragoon, Samurai and Ninja 8 (Knight/Black Mage meaning
+  "all learned").
+
+**Regabond's original docs on job requirements (searched 2026-12-31):**
+- The patch-notes .docx files, the XML Changes .xlsx, Change Log, Pending Changes and the Nexus zip say nothing about
+  requirements.
+- legacy/.../Stats2.xlsx has a "Job Requirements" sheet: a generaljob (tree) table draft, Feb 2026, no comments.
+- v2.3's shipped JobNeedLevelData.xml is the clearest statement of intent. It sets Ninja = Archer 2, Monk 2, Thief 2,
+  **Geomancer 2** explicitly, so Geomancer 2 is intended.
