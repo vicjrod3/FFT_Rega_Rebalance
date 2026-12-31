@@ -31,11 +31,11 @@ internal static unsafe class InvisibleAim
         if (cave == 0) { log("invisible enemies: left off - no memory near the game's code.", true); return; }
         var a = new LookPoolWide.Asm(cave);
         a.Raw(0x50);                                       // push rax (the status)
-        a.Raw(0x48, 0x83, 0xEC, 0x20);                     // sub rsp, 0x20 (rsp 16-aligned after the push)
-        a.Raw(0x48, 0x8D, 0x4C, 0x24, 0x48);               // lea rcx, [rsp+0x48] (the action copy, stock rsp+0x20)
+        a.Raw(0x48, 0x83, 0xEC, 0x28);                     // sub rsp, 0x28 (16-aligned: rsp is aligned at the site)
+        a.Raw(0x48, 0x8D, 0x4C, 0x24, 0x50);               // lea rcx, [rsp+0x50] (the action copy, stock rsp+0x20)
         a.Raw(0x89, 0xC2);                                 // mov edx, eax
         a.Raw(0x48, 0xB8); a.Imm64((nint)(delegate* unmanaged<nint, int, void>)&AfterRing); a.Raw(0xFF, 0xD0);
-        a.Raw(0x48, 0x83, 0xC4, 0x20);                     // add rsp, 0x20
+        a.Raw(0x48, 0x83, 0xC4, 0x28);                     // add rsp, 0x28
         a.Raw(0x58);                                       // pop rax
         a.Raw(stock);                                      // mov rbx, [rsp+0x58]; mov rsi, [rsp+0x60]
         a.Jmp(b + Back);
