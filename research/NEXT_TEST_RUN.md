@@ -415,7 +415,7 @@ With Logs\enable.txt:
     research/battle_audit.md (e.g. Dugeura Pass: a Samurai with Doublehand / Shirahadori, a Swiftspell Black Mage in a
     Black Robe). No missing sprites. Tests\nostoryloadouts.txt turns it off.
 27. **Missions (P1-P4)** - for this check, make `Tests\missionsalways.txt` (every random battle gets a mission) and
-    `Logs\enable.txt`; delete missionsalways.txt afterwards (normally 1 random battle in 4). The log line
+    `Logs\enable.txt`; delete missionsalways.txt afterwards (normally 1 random battle in 3). The log line
     "mission: battle K: <kind>" names the mission. Doc: research/encounter_missions.md (last section).
     - **Banner:** the opening line reads the mission ("Defeat the leader!", "Protect the VIP!", "Survive 6 turns!",
       "Defeat half of the enemies!") instead of "Defeat all enemies!"; the pause menu shows the same line.

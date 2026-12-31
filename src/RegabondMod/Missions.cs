@@ -8,7 +8,7 @@ namespace FFT.Regabonds.Rebalance;
 
 /// <summary>
 /// Missions for random battles (Regabond 2026-12-31: "R1 through R10 sound great to do"; research/encounter_missions.md).
-/// About 1 random battle in 4 gets one primary mission, picked when the battle loads; the game's own rules and screens do
+/// About 1 random battle in 3 (Regabond 2026-12-31) gets one primary mission, picked when the battle loads; the game's own rules and screens do
 /// the rest (skeewirt/fft-tic-reference, CC BY 4.0):
 /// <list type="bullet">
 /// <item>R1 Defeat the leader: one enemy gets the key-unit bits (entry byte 24 |= 3). Battle_CheckOutcome ends the battle
@@ -41,7 +41,7 @@ internal static unsafe class Missions
     private const int ClaimRva = 0x2731E8, SceneList = 0xD3A410;           // ScenePreview_ClaimForUnit, the scene object list head
     private static readonly byte[] ClaimOrig = { 0x48, 0x83, 0xEC, 0x28, 0xE8 };
     private const string TurnStartSig = "48 89 5C 24 08 57 48 83 EC 20 48 8D 9A BE 01 00 00 48 8B FA 48 8B CB E8";
-    public const int SurviveTurns = 6, OneIn = 4, ProtectRow = 6;   // row 6 ("Protect the chocobo!") shows targets
+    public const int SurviveTurns = 6, OneIn = 3, ProtectRow = 6;   // row 6 ("Protect the chocobo!") shows targets
 
     [Function(CallingConventions.Microsoft)] public delegate nint GetTextFn(uint id, int* style);
     [Function(CallingConventions.Microsoft)] public delegate int PlaceFn(nint entries, nint a2, nint dwords, nint rows);

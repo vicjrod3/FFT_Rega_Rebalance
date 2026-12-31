@@ -107,7 +107,7 @@ hdlooks.txt (N6 E14, 2026-12-31, research build, untested) - full HD look fix:
   Known gap: after a mid-battle resume, looks 11..15 may show a wrong portrait.
 
 Missions for random battles (2026-12-31, untested; research/encounter_missions.md):
- - on by default: about 1 random battle in 4 gets a mission (Defeat the leader / Protect the VIP / Survive 6 turns /
+ - on by default: about 1 random battle in 3 gets a mission (Defeat the leader / Protect the VIP / Survive 6 turns /
    Defeat half of the enemies), shown on the opening banner; Leader and Survive can bring 1-2 hidden reinforcements.
  - nomissions.txt - no missions. nomission_r1.txt / nomission_r2.txt / nomission_r3.txt / nomission_r6.txt - drop one.
  - missionsalways.txt - every random battle gets a mission (for testing). noreinforcements.txt - no reinforcements.

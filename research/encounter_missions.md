@@ -155,7 +155,7 @@ callers of GetText are the banner fill and the pause menu, so it isn't called pe
 per battle): bit 4 target_boss on the R1 leader (marker 'TargetBoss', opening camera tour, turn panel tag); bit 2
 target_rescue on the R2 VIP (needs the row's show_targets).
 
-**Which battles.** When a random battle loads (after the squad redraw, the story loadouts and Hard's edits), 1 in 4 gets
+**Which battles.** When a random battle loads (after the squad redraw, the story loadouts and Hard's edits), 1 in 3 (Regabond 2026-12-31: "1 in 3 random battles getting a mission are better odds"; was 1 in 4) gets
 one mission, picked at random among those that fit the formation. Story battles and Rendezvous never do.
 | Id | Built as |
 |---|---|
