@@ -72,6 +72,7 @@ try { OilCheck.Install(exeBase, modDir, log); } catch (Exception e) { log($"Oil 
 try { AiTuning.Install(exeBase, modDir, log); } catch (Exception e) { log($"enemy AI tuning failed: {e.Message}", true); }
 try { ArithAim.Install(exeBase, modDir, log); } catch (Exception e) { log($"Arithmetician aim failed: {e.Message}", true); }
 try { ValmafraJob.Install(exeBase, log); } catch (Exception e) { log($"Valmafra job failed: {e.Message}", true); }
+try { InvisibleAim.Install(exeBase, modDir, log); } catch (Exception e) { log($"invisible aim failed: {e.Message}", true); }
         try { PartyScale.Install(exeBase, modDir, log); } catch (Exception e) { log($"level scale failed: {e.Message}", true); } // N6 E5/E7
         try { LookPoolWide.Install(exeBase, modDir, log); } catch (Exception e) { log($"HD looks (test) failed: {e.Message}", true); } // N6 E14, Tests\\hdlooks.txt
         // core step 4 (2.36.0): Dual Wield x0.8 and the gear effects are defaults; Tests\nodwpenalty.txt / nogeareffects.txt turn them off

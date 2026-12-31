@@ -57,3 +57,14 @@ the answer, has no rendering risk and costs nothing per frame. It gives Thieves,
 
 Route (a) can follow, after the scene object's hide bit is found. Consider limiting it to named units so random
 Thieves and Ninjas stay visible.
+
+## Built 2026-12-31: route (b) (Regabond: "Both, (b) first"; InvisibleAim.cs, untested)
+- **Hook:** the single epilogue of BattleRange_MarkRing (0x27FF3C). Its markers set tile record byte 5 bit 0x40
+  (0x27F974, 0x27F5B4, 0x27F270).
+- **What it does:** for a player-controlled actor and a single-target action, it clears that bit on tiles holding an
+  invisible unit of another team:
+  - single-target means an ability whose action record byte +1 (effect area) is 0;
+  - items, throws and weapon strikes always count as single-target.
+- **Switch:** Tests\noinvisaim.txt. With Logs\enable.txt, the battle log shows "invisible enemies: N tile(s) left
+  out…".
+- **To confirm in game:** that record byte +1 is the effect area. If area spells also refuse her tile, it isn't.

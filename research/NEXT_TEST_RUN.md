@@ -351,3 +351,7 @@ With Logs\enable.txt:
     - The job shows the name "Sacred Blade".
     - In the 451 scene (beside Delita and Orlandeau), see whether she looks see-through or odd. If she does, tell me
       and I'll drop the starting Invisible for that scene.
+15. **Invisible enemies (b):** against an enemy Thief, Ninja or Valmafra that starts hidden:
+    - Attack, a single-target spell or Steal can't pick its tile.
+    - An area spell (Fira, Curaga on yourself next to it) can be centred on or next to it and hits it.
+    - Your own vanished units are unaffected, and enemies still can't target them.
