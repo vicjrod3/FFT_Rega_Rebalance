@@ -286,3 +286,72 @@ Regabond's option A: our own code, no GPL code copied.
   - The copies may show the Squire figure until filled.
   - The panels' place in the layer's draw order.
   - Row 21's JP thresholds now exist (standard table) where the game had none.
+
+## Job Tree requirements vs our unlock changes (static check, 2026-12-31; nothing built)
+**What reads what:**
+- **The real unlock is JobNeedLevel.** Unit_BuildJobUnlockMask uses g_JobNeedLevelRows, which JobNeedLevelData.xml
+  edits. The job list's locked/unlocked state comes from that mask, so the job change itself already follows our chains.
+- **The Job Tree reads generaljob.nxd only** (JobTree_RefreshAddon reads one row per panel). That covers its
+  requirement arrows, their lit/unlit state and the "Lv. n" boards. I found no other screen that prints requirements.
+- **So the tree still shows the vanilla chains.** That's true with our own generaljob.nxd (built from the stock table)
+  and with Antidote's (Antidote's own chains).
+
+**Arrows are fixed layout pieces.** The layout holds 41 Line* nodes: 30 named arrows (`Line<required><job>`, or
+`Line<job>Lv02` for Squire/Chemist's two-branch arrows) and 11 shape pieces. The tree wires an arrow by name and skips
+one that doesn't exist. An arrow that is no longer referenced stays drawn in its resting look.
+- Position code 7 (used for Dark Knight and Onion Knight) makes no name match. The requirement is kept for the lock
+  state, with no arrow and no board, so nothing else is overwritten.
+
+**Enforced unlocks vs what the tree shows (our JobNeedLevelData over the stock rows):**
+
+| Job | Game enforces | Tree shows |
+|---|---|---|
+| Monk | Knight 2 | Knight 3 |
+| Time Mage | Black 2 | Black 3 |
+| Summoner | Black 2, Time 2 | Time 3 |
+| Thief | Archer 2 | Archer 3 |
+| Orator | White 2, Mystic 2 | Mystic 3 |
+| Mystic | White 2 | White 3 |
+| Geomancer | Monk 3 | Monk 4 |
+| Dragoon | Knight 2, Thief 2 | Thief 4 |
+| Samurai | Knight 2, Archer 2, Monk 2 | Knight 4, Monk 5, Dragoon 2 |
+| Ninja | Archer 2, Monk 2, Thief 2, **Geomancer 2** | Archer 4, Thief 5, Geomancer 2 |
+| Arithmetician | White 4, Black 4, Time 4, Summoner 3, Mystic 3 | White 5, Black 5, Time 4, Mystic 4 |
+| Bard / Dancer | Orator 3, Geomancer 3 | Summoner 5 + Orator 5 / Geomancer 5 + Dragoon 5 |
+| Mime | Squire 5, Chemist 5, Summoner 4, Orator 4, Geomancer 4, Dragoon 4 | the same jobs at 8 / 8 / 5 / 5 / 5 / 5 |
+
+Squire, Chemist, Knight, Archer, White Mage and Black Mage already match.
+- Note on Ninja: our XML leaves the stock **Geomancer 2** in place (it sets only Archer, Monk and Thief). If Ninja was
+  meant to be Archer 2 / Monk 2 / Thief 2 only, the XML needs `<Geomancer>0</Geomancer>`.
+- **Arrows the new chains need but the layout lacks (8):** Black→Summoner, White→Orator, Knight→Dragoon,
+  Archer→Samurai, Monk→Ninja, Summoner→Arithmetician, Geomancer→Bard, Orator→Dancer.
+- **Arrows still drawn for requirements we removed (3):** Dragoon→Samurai, Summoner→Bard, Dragoon→Dancer.
+- **Dark Knight / Onion Knight rules:**
+  - The stock rule for Dark Knight (job 160, bit 0x8) is story stage 20 or later plus every ability learned in Knight
+    (76) and Black Mage (80). The ids are at 0x71EA38 and read (76, 80) here.
+  - WotL Restoration hooks unlocks ("UnitUnlocks", "OnionKnightMastered"), so its exact gate can't be read from strings.
+  - Onion Knight's level is mastered jobs + 1 (Job_LearnAbilityByMenu).
+  - **So the Dark Knight list I shipped (Knight / Black / Geomancer / Dragoon / Samurai / Ninja 8) is GenericJobs'
+    own rule, not the one our setup enforces.** Onion Knight's Squire 6 / Chemist 6 is WotL's original rule and
+    probably right.
+
+**Fix proposal (numbered; not built):**
+1. **Requirement lists (data only, small):** tools/job_tree_rows.py rewrites generaljob rows 1–19 from the enforced
+   JobNeedLevel rows.
+   - Pairs that have an arrow keep its stock position code, so the arrow and its board show the new level and light
+     correctly.
+   - New pairs get code 7: they count for lock state, with no arrow and no board.
+   - Dark Knight row 20 becomes Knight 8 + Black Mage 8 (closest to "everything learned"). Onion Knight stays
+     Squire 6 + Chemist 6.
+2. **Hide the 3 obsolete arrows:** once, when the tree is built, look each one up by name (the same lookup the game
+   uses) and clear its visible flag. Same cost as the panel copies: one-time, nothing per frame.
+3. **The 8 missing arrows:**
+   - Arrows are made of straight and elbow pieces that fit fixed spots, so copying a whole arrow rarely fits.
+   - Option a: build each one from the shape pieces (LineLeft, LineBottom, LineBottomLeft…) with the same box-copy,
+     move and size calls. That's per-arrow geometry work, about a day for all 8.
+   - Option b: copy only the level board ("Lv. 2") beside the panel, with no line.
+   - Option c: leave them out.
+   - Recommendation: a later, after 1 and 2 are tested.
+4. **Dark Knight / Onion Knight arrows:** their requirements sit across the whole board (6 jobs for Dark Knight), so
+   arrows would cross other panels. I recommend none, with lock state only, unless a short line to one parent is wanted.
+5. **Ninja:** decide whether Geomancer 2 stays (see above).
