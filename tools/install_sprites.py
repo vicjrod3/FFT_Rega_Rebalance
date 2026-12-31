@@ -19,6 +19,14 @@ MOD = os.path.join(ROOT, 'FFT.Regabonds.Rebalance')
 G2D = os.path.join(MOD, 'FFTIVC', 'data', 'enhanced', 'system', 'ffto', 'g2d')
 PAL = os.path.join(MOD, 'Sprites')
 FACE = os.path.join(MOD, 'FFTIVC', 'data', 'enhanced', 'ui', 'ffto', 'common', 'face', 'texture')
+PARTS = os.path.join(MOD, 'FFTIVC', 'data', 'enhanced', 'ui', 'ffto', 'common', 'face', 'textureparts')
+# The stock face part file (game data, read from Mod Studio's unpacked copy at install time, never committed): a 520x388
+# atlas of eight 128x192 cells, Eye00-02 at (1,1), (131,1), (261,1); Mouth00-03 at (1,195) .. (391,195); All at (391,1).
+STOCK_PARTS = os.path.join(os.path.dirname(ROOT), 'Tools', 'The-Ivalice-Chronicles-Mod-Studio-0.13.1', 'local_data',
+                           'UnpackedGame', 'ui', 'ffto', 'common', 'face', 'textureparts', 'wldface_115_08_uitx.utexpt')
+CELLS_EYE = [(1, 1), (131, 1), (261, 1)]
+CELLS_MOUTH = [(1, 195), (131, 195), (261, 195), (391, 195)]
+CELL_ALL = (391, 1)
 FF16 = os.path.join(os.path.dirname(ROOT), 'Tools', 'The-Ivalice-Chronicles-Mod-Studio-0.13.1', 'tools', 'FF16Tools',
                     'win-x64', 'FF16Tools.CLI.exe')
 
@@ -50,6 +58,19 @@ def scale2x(img):
     return out
 
 
+def atlas(face, clear):
+    """The 128x192 face in the stock part layout: whole in All, its top rows (0..123) in each eye cell and its bottom
+    rows (117..191) in each mouth cell, like the stock faces; the rest of the atlas is the clear colour."""
+    out = [[clear] * 520 for _ in range(388)]
+    def put(cx, cy, y0, y1):
+        for y in range(y0, y1):
+            out[cy + y][cx:cx + 128] = face[y]
+    put(*CELL_ALL, 0, 192)
+    for c in CELLS_EYE: put(*c, 0, 124)
+    for c in CELLS_MOUTH: put(*c, 117, 192)
+    return out
+
+
 def write_tga(path, img, pal, clear=0):
     h, w = len(img), len(img[0])
     with open(path, 'wb') as f:
@@ -73,7 +94,11 @@ def faces(sprite, bmp, spr):
             v, = struct.unpack_from('<H', data, row * 32 + c * 2)
             pal.append(((v & 31) * 255 // 31, ((v >> 5) & 31) * 255 // 31, ((v >> 10) & 31) * 255 // 31))
         tga = os.path.join(tmp, f'wldface_{sprite:03d}_{row:02d}_uitx.tga')
-        write_tga(tga, big, pal, upright[0][0])   # the background is the corner colour (not always 0)
+        clear = upright[0][0]                     # the background is the corner colour (not always 0)
+        write_tga(tga, atlas(big, clear), pal, clear)
+        if os.path.exists(STOCK_PARTS):
+            parts = open(STOCK_PARTS, 'rb').read().replace(b'wldface_115_08', f'wldface_{sprite:03d}_{row:02d}'.encode())
+            with open(os.path.join(PARTS, f'wldface_{sprite:03d}_{row:02d}_uitx.utexpt'), 'wb') as f: f.write(parts)
         subprocess.run([FF16, 'img-conv', '-i', tga], check=True, stdout=subprocess.DEVNULL)   # one file at a time
     n = 0
     for name in os.listdir(tmp):
@@ -92,7 +117,7 @@ SETS = [
 ]
 
 def main():
-    os.makedirs(G2D, exist_ok=True); os.makedirs(PAL, exist_ok=True); os.makedirs(FACE, exist_ok=True)
+    os.makedirs(G2D, exist_ok=True); os.makedirs(PAL, exist_ok=True); os.makedirs(FACE, exist_ok=True); os.makedirs(PARTS, exist_ok=True)
     done = 0
     for sprite, spr, hd, entry in SETS:
         sp = os.path.join(ART, spr)
