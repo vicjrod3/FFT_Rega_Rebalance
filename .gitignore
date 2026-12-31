@@ -25,3 +25,4 @@ art/**/*.bin
 # Prestige sprites copied from art/ by tools/install_sprites.py (local install only)
 FFT.Regabonds.Rebalance/Sprites/
 FFT.Regabonds.Rebalance/FFTIVC/data/enhanced/system/ffto/g2d/
+FFT.Regabonds.Rebalance/FFTIVC/data/enhanced/ui/ffto/common/face/texture/

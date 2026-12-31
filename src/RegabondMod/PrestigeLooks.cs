@@ -53,6 +53,13 @@ internal static unsafe class PrestigeLooks
     // until B6 adds faces.
     private static readonly int[] FaceStores = { 0x26E88B, 0x26E9BB };
     private static readonly byte[] FaceStoreOrig = { 0x89, 0x8C, 0x82, 0xE0, 0x59, 0x7A, 0x03 };   // mov [rdx+rax*4+0x37A59E0], ecx
+    // B6 faces: a menu face goes sprite -> portrait code (0x683A70 menus, 0x6807C0 party list) -> face number through
+    // g_SpriteIdToShape (0x7146D0) -> wldface_<number>_<08..12>. These codes map to -1 in the stock table; each new look
+    // gets one, mapped to its own sprite number, whose face files tools/install_sprites.py writes. Battle and the other
+    // portrait tables keep the parent's code (codes from 0x53 up are story characters to the battle readers).
+    private const int SpriteIdToShape = 0x7146D0;
+    private static readonly int[] FreeCodes = { 0x61, 0x62, 0x63, 0x64, 0x65, 0x66, 0x67, 0x70, 0x84, 0x8C };
+    private static readonly int[] MenuPortraitTables = { 0x683A70, 0x6807C0 };
     private static readonly int[] Look = new int[5];
 
     // site, bytes moved (whole instructions, the job-byte read first), register the read fills (0 eax, 1 ecx, 2 edx)
@@ -170,6 +177,8 @@ internal static unsafe class PrestigeLooks
         string dir = Path.Combine(modDir, "Sprites");
         var used = new System.Collections.Generic.List<(int sprite, nint pal)>();
         var faceOf = new System.Collections.Generic.List<(int sprite, int face)>();
+        bool faces = !File.Exists(Path.Combine(modDir, "Tests", "noprestigefaces.txt"));
+        int nextCode = 0, faceCount = 0;
         string list = "";
         for (int m = 0; m < Own.Length; m++)
         {
@@ -194,12 +203,23 @@ internal static unsafe class PrestigeLooks
                 nint pal = Marshal.AllocHGlobal(0x200);
                 Marshal.Copy(g == 0 ? palM : palW, 0, pal, 0x200);
                 used.Add((sp, pal));
-                faceOf.Add((sp, parentSprite + g));
+                string faceFile = Path.Combine(modDir, "FFTIVC", "data", "enhanced", "ui", "ffto", "common", "face", "texture",
+                                               $"wldface_{sp:D3}_08_uitx.tex");
+                int code = faces && File.Exists(faceFile) && nextCode < FreeCodes.Length
+                         && *(int*)(b + SpriteIdToShape + 4 * FreeCodes[nextCode]) == -1 ? FreeCodes[nextCode++] : -1;
+                if (code >= 0)
+                {
+                    LookPoolWide.Write(b + SpriteIdToShape + 4 * code, BitConverter.GetBytes(sp));
+                    foreach (int t in MenuPortraitTables) LookPoolWide.Write(b + t + 2 * sp, BitConverter.GetBytes((ushort)code));
+                    faceCount++;
+                }
+                else faceOf.Add((sp, parentSprite + g));                             // battle: the parent's face
             }
             Look[m] = o.look;
             list += (list.Length > 0 ? ", " : "") + names[m];
         }
         if (used.Count == 0) return "";
+        if (faceCount > 0) list += $" (own faces for {faceCount} of {used.Count} looks)";
 
         // Palette: after CharaPalette_LoadClassic reads the classic file, our sprites' first 0x200 bytes (the 16 palettes)
         // are replaced with the set's own. r15 = sprite number, rdi = the file buffer. Once per sprite load.

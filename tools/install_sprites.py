@@ -4,16 +4,83 @@ The art is third-party (FFHacktics, see art/CREDITS.md) and stays out of the rep
 file written here is git-ignored:
   FFT.Regabonds.Rebalance/Sprites/pal_<sprite>.bin            the set's 16 palettes (first 0x200 bytes of its .spr)
   FFT.Regabonds.Rebalance/FFTIVC/data/enhanced/system/ffto/g2d/tex_<N>.bin   the Scale2x HD sheet pair (art/hd)
+  FFT.Regabonds.Rebalance/FFTIVC/data/enhanced/ui/ffto/common/face/texture/wldface_<sprite>_<08..12>_uitx.tex
+      B6 faces: the set's small classic portrait (32x48, lying sideways at (80,456) in the .bmp), turned upright,
+      Scale2x twice to 128x192, one file per portrait palette row 8..12 (the game picks the row by team colour).
+      Made with FF16Tools.CLI img-conv (Nenkai, part of Mod Studio), from a 32-bit TGA.
 Sprite numbers and HD entries follow research/sprite_spec.md and PrestigeLooks.Own.
 Run: python tools/install_sprites.py
 """
-import os, shutil, sys
+import os, shutil, struct, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ART = os.path.join(ROOT, 'art')
 MOD = os.path.join(ROOT, 'FFT.Regabonds.Rebalance')
 G2D = os.path.join(MOD, 'FFTIVC', 'data', 'enhanced', 'system', 'ffto', 'g2d')
 PAL = os.path.join(MOD, 'Sprites')
+FACE = os.path.join(MOD, 'FFTIVC', 'data', 'enhanced', 'ui', 'ffto', 'common', 'face', 'texture')
+FF16 = os.path.join(os.path.dirname(ROOT), 'Tools', 'The-Ivalice-Chronicles-Mod-Studio-0.13.1', 'tools', 'FF16Tools',
+                    'win-x64', 'FF16Tools.CLI.exe')
+
+
+def read_bmp8(path):
+    """8-bit uncompressed BMP -> (width, height, rows top-down of colour indices)."""
+    d = open(path, 'rb').read()
+    off, = struct.unpack_from('<I', d, 10)
+    w, h, _, bpp, comp = struct.unpack_from('<iiHHI', d, 18)
+    assert bpp == 8 and comp == 0, path
+    stride = (w + 3) & ~3
+    rows = [d[off + y * stride: off + y * stride + w] for y in range(abs(h))]
+    return w, abs(h), rows[::-1] if h > 0 else rows
+
+
+def scale2x(img):
+    h, w = len(img), len(img[0])
+    out = [[0] * (2 * w) for _ in range(2 * h)]
+    for y in range(h):
+        for x in range(w):
+            p = img[y][x]
+            a = img[y - 1][x] if y else p; b = img[y][x + 1] if x < w - 1 else p
+            c = img[y][x - 1] if x else p; d = img[y + 1][x] if y < h - 1 else p
+            e0 = c if c == a and c != d and a != b else p
+            e1 = a if a == b and a != c and b != d else p
+            e2 = c if d == c and d != b and c != a else p
+            e3 = b if b == d and b != a and d != c else p
+            out[2 * y][2 * x], out[2 * y][2 * x + 1], out[2 * y + 1][2 * x], out[2 * y + 1][2 * x + 1] = e0, e1, e2, e3
+    return out
+
+
+def write_tga(path, img, pal, clear=0):
+    h, w = len(img), len(img[0])
+    with open(path, 'wb') as f:
+        f.write(struct.pack('<BBBHHBHHHHBB', 0, 0, 2, 0, 0, 0, 0, 0, w, h, 32, 0x28))   # top-left origin, 8 alpha bits
+        for row in img:
+            for i in row:
+                r, g, b = pal[i]
+                f.write(bytes((b, g, r, 0 if i == clear else 255)))
+
+
+def faces(sprite, bmp, spr):
+    w, h, rows = read_bmp8(bmp)
+    crop = [[rows[456 + y][80 + x] & 15 for x in range(48)] for y in range(32)]
+    upright = [[crop[y][47 - x] for y in range(32)] for x in range(48)]     # rotate 90 degrees counter-clockwise
+    big = scale2x(scale2x(upright))                                          # 128 x 192
+    data = open(spr, 'rb').read(0x200)
+    tmp = tempfile.mkdtemp(prefix='regaface_')
+    for row in range(8, 13):
+        pal = []
+        for c in range(16):
+            v, = struct.unpack_from('<H', data, row * 32 + c * 2)
+            pal.append(((v & 31) * 255 // 31, ((v >> 5) & 31) * 255 // 31, ((v >> 10) & 31) * 255 // 31))
+        tga = os.path.join(tmp, f'wldface_{sprite:03d}_{row:02d}_uitx.tga')
+        write_tga(tga, big, pal, upright[0][0])   # the background is the corner colour (not always 0)
+        subprocess.run([FF16, 'img-conv', '-i', tga], check=True, stdout=subprocess.DEVNULL)   # one file at a time
+    n = 0
+    for name in os.listdir(tmp):
+        if name.endswith('.tex'):
+            shutil.copyfile(os.path.join(tmp, name), os.path.join(FACE, name)); n += 1
+    shutil.rmtree(tmp, ignore_errors=True)
+    return n
 
 # sprite, .spr name in art/, HD sheet prefix in art/hd/, first HD entry
 SETS = [
@@ -25,7 +92,7 @@ SETS = [
 ]
 
 def main():
-    os.makedirs(G2D, exist_ok=True); os.makedirs(PAL, exist_ok=True)
+    os.makedirs(G2D, exist_ok=True); os.makedirs(PAL, exist_ok=True); os.makedirs(FACE, exist_ok=True)
     done = 0
     for sprite, spr, hd, entry in SETS:
         sp = os.path.join(ART, spr)
@@ -38,6 +105,11 @@ def main():
         with open(os.path.join(PAL, f'pal_{sprite:03d}.bin'), 'wb') as f: f.write(pal)
         shutil.copyfile(s1, os.path.join(G2D, f'tex_{entry}.bin'))
         shutil.copyfile(s2, os.path.join(G2D, f'tex_{entry + 1}.bin'))
+        bmp = sp[:-4] + '.bmp'
+        if os.path.exists(bmp) and os.path.exists(FF16):
+            if faces(sprite, bmp, sp) != 5: print(f'sprite {sprite}: faces incomplete')
+        else:
+            print(f'sprite {sprite}: no faces (missing .bmp or FF16Tools)')
         done += 1
     print(f'{done} of {len(SETS)} sprites written')
     return 0 if done else 1
