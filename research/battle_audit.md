@@ -123,7 +123,7 @@ premium over every story battle it fights in, and writes both JobData copies.
 **What each new job shows the player:**
 | Job (as enemy) | What it shows | AI note (research/enemy_ai.md) |
 |---|---|---|
-| Chemist with Oil Flask | oil, then fire for extra damage | throws Oil whenever in range; pair with a fire user |
+| Chemist with Oil Flask | oil, then fire for extra damage | throws Oil whenever in range. **Rule (Regabond, 2026-12-31):** only in battles where enemies can follow up with Fire (Black Mages, Summoners with Ifrit, Fire weapons or guns), and only from the point Fire threats are common; never in fight 1. Kept: BA8 Dorter, BA13 Ziekden, BA26 Vaults 1st, BA36 Beddha, BA38 Besselat (all with Black Mages). |
 | Geomancer | terrain on-hit innate | passive, so the AI gets it free |
 | Monk | the new Monk arts | uses them well |
 | Squire / Knight | new abilities (Stand Fast, Defend, Rampart-adjacent) | Defend use to be checked |
@@ -138,7 +138,7 @@ Format: generic jobs now → BA swap. Named units stay. Gear stays auto unless s
 ### Chapter 1
 | Battle | Enemies now | Recommendation |
 |---|---|---|
-| 388 Gariland (L1) | Squire ×4, Chemist | **BA6** one Squire → Chemist with Oil Flask (the first Chemist already shows Potion), so the player meets oil in fight 1. |
+| 388 Gariland (L1) | Squire ×4, Chemist | **BA6** keep vanilla (Regabond, 2026-12-31: no oil in fight 1; nothing can follow up with Fire yet). |
 | 389 Mandalia (L1) | Squire ×4, Thief, Red Panther | **BA7** one Squire → Monk (new arts), one → Archer. Keep 2 Squires to show the new Squire abilities. |
 | 385 Dorter Slums (L3) | Archer ×3, Black Mage ×2, Knight; Wiegraf-type White Knight | **BA8** one Archer → Chemist (Oil Flask) next to the Black Mages (oil + Fire). |
 | 386 Sand Rat's Sietch (L3) | Knight ×3, Monk ×2, Archer | **BA9** one Knight → Squire with Stand Fast/Defend. Milleuda's fight stays. |
@@ -151,27 +151,27 @@ Format: generic jobs now → BA swap. Named units stay. Gear stays auto unless s
 | Battle | Enemies now | Recommendation |
 |---|---|---|
 | 403 Dorter (L9) | Thief ×2, Archer ×2, Black Mage ×2; Divine Knight | **BA14** one Thief → Performer (songs on a city map). BA1 for the Divine Knight. |
-| 405 Zeirchele Falls (L9) | Knight ×5; Gafgarion | **BA15** two Knights → Archer + Chemist (Oil). Five identical Knights is the clearest monotony case. Keep 3 Knights as Gafgarion's guard. |
+| 405 Zeirchele Falls (L9) | Knight ×5; Gafgarion | **BA15** two Knights → Archer + Squire (no Oil: nothing here casts or carries Fire). Five identical Knights is the clearest monotony case. Keep 3 Knights as Gafgarion's guard. |
 | 407 Zaland (L11) | Knight ×2, Black Mage ×2, Archer ×2 | **BA16** one Archer → Geomancer, one Knight → Monk. |
 | 409 Balias Tor (L12) | Knight ×2, Archer ×2, Summoner ×2 | **BA17** one Summoner → Time Mage. |
-| 411 Goug Lowtown (L13) | Thief ×4, Archer ×2, Summoner ×2 | **BA18** two Thieves → Performer + Chemist (Oil). |
+| 411 Goug Lowtown (L13) | Thief ×4, Archer ×2, Summoner ×2 | **BA18** two Thieves → Performer + Chemist (Oil only if the Summoners have Ifrit at this level, else Potion). |
 | 413 Balias Swale (L14) | Knight ×2, Archer ×2, Black Mage ×2 | **BA19** one Knight → Squire (Stand Fast), one Archer → Geomancer. |
 | 414 Golgollada (L15) | Knight ×3, Archer ×2, Time Mage ×2; Gafgarion | **BA20** one Knight → Monk. Protect Ring trophy is fine. |
-| 415 Lionel Gate (L15) | Knight ×3, Archer ×2, Summoner; Gafgarion | **BA21** one Knight → Chemist (Oil) and the Summoner → Geomancer. Mythril Helm trophy is fine (Mythril family). |
+| 415 Lionel Gate (L15) | Knight ×3, Archer ×2, Summoner; Gafgarion | **BA21** one Knight → Monk and the Summoner → Geomancer (no Oil: no Fire follow-up once the Summoner is gone). Mythril Helm trophy is fine (Mythril family). |
 | 416 Oratory (L30) | Cúchulainn and 2 summons | BA2 (Cúchulainn HP 158 → 100). |
 
 ### Chapter 3
 | Battle | Enemies now | Recommendation |
 |---|---|---|
-| 417 Gollund (L20) | Thief ×3, Chemist ×2, Orator | **BA22** one Thief → Performer, one Chemist keeps Oil Flask. |
+| 417 Gollund (L20) | Thief ×3, Chemist ×2, Orator | **BA22** one Thief → Performer; the Chemists keep vanilla items (no Fire user here). |
 | 420 Lesalia Postern (L21) | Knight ×3, Monk ×2; Zalmo | **BA23** one Knight → Squire (Defend), one → Time Mage (Haste on Zalmo makes the boss fight feel like vanilla's Zalmo). |
-| 422 Vaults 2nd (L24) | Dragoon ×3, Time Mage ×2, Chemist; Izlude | keep (Dragoons are varied). **BA24**: the Chemist gets Oil Flask. |
+| 422 Vaults 2nd (L24) | Dragoon ×3, Time Mage ×2, Chemist; Izlude | keep (Dragoons are varied). **BA24** dropped (no Fire user here). |
 | 423 Vaults 3rd (L23) | Knight ×2, Archer ×2, Summoner; Izlude | **BA25** one Knight → Geomancer. |
 | 424 Vaults 1st (L23) | Knight ×4, Archer ×2, Black Mage; Wiegraf | **BA26** two Knights → Monk + Chemist (Oil, next to the Black Mage). BA1 for Wiegraf. |
 | 426 Grogh Heights (L26) | Squire ×2, Chemist ×2, Archer, Thief, Knight, Chocobo | **BA27** one Squire → Performer. |
 | 428 Yardrow (L26) | Ninja ×3, Summoner ×2; Malak | keep (Ninjas show Dual Wield). **BA28**: one Summoner → Time Mage. |
 | 430 Yuguewood (L27) | Black Mage ×2, Time Mage ×2, undead ×3 | **BA29** one Black Mage → Mime (copies Time Magick; it has allies acting first). |
-| 431 Riovanes Gate (L28) | Knight ×4, Archer ×3; Malak | **BA30** two Knights → Dark Knight (if WotL Restoration is loaded, else Monk) + Chemist (Oil); one Archer → Geomancer. |
+| 431 Riovanes Gate (L28) | Knight ×4, Archer ×3; Malak | **BA30** two Knights → Dark Knight (if WotL Restoration is loaded, else Monk) + Squire; one Archer → Geomancer (no Oil: no Fire user here). |
 | 432 Riovanes Keep (L14 data) | Belias summons, Wiegraf | BA1 (Wiegraf HP), BA3 (Belias PA). Keep the summons (story). |
 | 433 Riovanes Roof | Elmdor, Celia, Lettie (Rafa/Malak story) | BA1 for all three. |
 
@@ -181,7 +181,7 @@ Format: generic jobs now → BA swap. Named units stay. Gear stays auto unless s
 | 435 Vaults 4th (L49) | Knight ×3, Monk ×2, Archer | **BA31** one Knight → Dark Knight / Monk, one Archer → Performer. |
 | 436 Vaults 5th (L52) | Black Mage ×2, Summoner ×2, Time Mage; Divine Knight | **BA32** one Summoner → Geomancer. BA1. |
 | 438 Necrohol (L52) | Time Mage ×2, Ninja ×2, Samurai ×2; Kletian | keep (varied). |
-| 439 Lost Halidom (L49) | Chemist, Hydras, Tiamat, Dark Behemoth; Balk | keep; BA1 for Balk; the Chemist gets Oil (Balk's guns + oil = fire weak, a thematic pairing). |
+| 439 Lost Halidom (L49) | Chemist, Hydras, Tiamat, Dark Behemoth; Balk | keep; BA1 for Balk; the Chemist gets Oil only if Balk carries a Fire gun (to check in his ENTD row), else vanilla. |
 | 440 Airship 1 (L58) | Cleric ×3; Divine Knight, Hashmal | BA1, BA2 (Hashmal). Ragnarok trophy stays (story). |
 | 441 Airship 2 | Ultima Demons, Ultima ×2 forms | BA2 + BA3 (Ultima). |
 | 442 Dugeura Pass (L31) | Black Mage ×2, Dragoon ×2, Knight, Archer | **BA33** the Knight → Dark Knight / Squire; Diamond Armor trophy: check against gear_rules (Diamond family is a mid-tier "Legendary a bit above flat"; keep as a trophy, not a shop item). |
