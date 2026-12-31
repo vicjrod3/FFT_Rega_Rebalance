@@ -77,9 +77,11 @@ NODUAL = {30: 'Throwable, TwoHands, Striking', 56: 'TwoHands, Striking', 63: 'Tw
 NODUAL_W = {269: 'TwoHands, Striking', 270: 'TwoHands, Striking', 271: 'TwoHands, Striking', 272: 'TwoHands, Striking'}
 # Regabond 2026-12-31 (H1-H3, research/handedness.md): Materia Blades (row 32, shared with Materia Blade+) and knight
 # swords lose dual wield (keep Doublehand); flails become two-handed only.
-for k in (32, 33, 34, 35, 36, 37): NODUAL[k] = 'Throwable, TwoHands, Striking'
+NODUAL[32] = 'Throwable, TwoHands, Striking'
+# H2 (Regabond 2026-12-31, 'H1, H2, and H3'; Dec 28: 'knight swords become 2-handed weapons'): two-handed only
+for k in (33, 34, 35, 36, 37): NODUAL[k] = 'ForcedTwoHands, Throwable, Striking'
 for k in (67, 68, 69, 70): NODUAL[k] = 'ForcedTwoHands, Throwable, Striking'
-NODUAL_W[275] = 'Throwable, TwoHands, Striking'                  # Durandal (knight sword)
+NODUAL_W[275] = 'ForcedTwoHands, Throwable, Striking'  # Durandal (knight sword)
 NODUAL_W[273] = 'ForcedTwoHands, Throwable, Striking'  # Vesper (flail)
 # Doublehand skips two-handed-only weapons (Regabond, relayed 2026-12-31): the game's Doublehand needs the weapon's
 # "may be held in both hands" flag (TwoHands, 0x04), so two-handed-only weapons drop it. The grip itself comes from

@@ -663,6 +663,5 @@ My calls inside it:
   Equipping and grip come from ForcedTwoHands and are unchanged.
 - **Hits:** a single weapon is unchanged (Iron Flail about 5.3 to KO a same-level Squire). Doublehand on a flail goes
   from about 3.5 to 5.3.
-- **Knight swords two-handed only (H2 no-shield step):** blocked twice by my safety check, waiting for Regabond's direct
-  OK. Note his Dec 28 intent, "same as 1-handed + Doublehand, slightly higher": a sword's WP 5 x1.5 = 7.5, but a
+- **Knight swords two-handed only (H2 no-shield step):** done after Regabond allowed it directly. Note his Dec 28 intent, "same as 1-handed + Doublehand, slightly higher": a sword's WP 5 x1.5 = 7.5, but a
   knight sword is WP 7. WP 8 would match "slightly higher".

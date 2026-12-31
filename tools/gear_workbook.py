@@ -136,7 +136,7 @@ for line in rd(os.path.join(ROOT, 'research', 'bland_items.md')).splitlines():
             if nm: PROPS.setdefault(nm.strip().lower(), []).append(cells[0])
 HREF = {}
 for i in (32, 256): HREF[i] = 'H1 (built)'
-for i in (33, 34, 35, 36, 37, 275): HREF[i] = 'H2 (dual wield off built; two-handed only pending)'
+for i in (33, 34, 35, 36, 37, 275): HREF[i] = 'H2 (built: two-handed only)'
 for i in (67, 68, 69, 70, 273): HREF[i] = 'H3 (built)'
 
 ids = [i for i in range(1, 261) if i in ITEM[1] or i in ITEM[0]] + [i for i in range(261, 316) if i in ITEM[1]]
@@ -211,8 +211,8 @@ ws.row_dimensions[2].height = 30
 ws = wb.create_sheet('Proposals pending')
 sheet(ws, ['Ref', 'Item(s)', 'Tier', 'Now', 'Proposal', 'More'], [(p + ['', '', '', '', '', ''])[:6] for p in PROPROWS],
       widths={'Ref': 7, 'Item(s)': 30, 'Tier': 8, 'Now': 40, 'Proposal': 70, 'More': 40}, wrap_cols=(2, 4, 5, 6))
-extra = [('H2b', 'Knight swords (Defender ... Durandal)', 'N/L', 'dual wield off; shield allowed',
-          'two-handed only (no shield); Doublehand gives no bonus. Waiting for Regabond\'s direct OK. WP 7 vs his "1H + Doublehand, slightly higher" (sword 5 x1.5 = 7.5): WP 8 would match', '')]
+extra = [('H2c', 'Knight swords (Defender ... Durandal)', 'N/L', 'two-handed only, WP 7 (about 4.5 hits)',
+          'WP 8 to match Regabond\'s "1H + Doublehand, slightly higher" (sword 5 x1.5 = 7.5)', '')]
 for r in extra: ws.append(list(r))
 for row in ws.iter_rows(min_row=ws.max_row):
     for c in row: c.font = BODY; c.alignment = Alignment(wrap_text=True, vertical='top')
@@ -260,7 +260,7 @@ for line in rd(os.path.join(ROOT, 'research', 'handedness.md')).splitlines():
     m = re.match(r'- \*\*(.+?):\*\* (.+)', line)
     if m and line.count(',') and 'typ' in dir(): grip.append((typ, m.group(1), m.group(2)))
 sheet(ws, ['Type', 'Grip', 'Weapons'], grip, widths={'Type': 14, 'Grip': 22, 'Weapons': 110}, wrap_cols=(3,))
-ws.append([]); ws.append(['Notes', '', 'Doublehand needs the "may be held in both hands" flag; two-handed-only weapons dropped it (2026-12-31), so they get no Doublehand bonus. Knight swords two-handed only: pending Regabond. Details: research/handedness_notes.md'])
+ws.append([]); ws.append(['Notes', '', 'Doublehand needs the "may be held in both hands" flag; two-handed-only weapons dropped it (2026-12-31), so they get no Doublehand bonus. Knight swords are two-handed only too. Details: research/handedness_notes.md'])
 
 # 6) Legend
 ws = wb.create_sheet('Legend')

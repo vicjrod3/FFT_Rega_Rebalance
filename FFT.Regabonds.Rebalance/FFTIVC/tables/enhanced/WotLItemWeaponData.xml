@@ -50,7 +50,7 @@
     </ItemWeapon>
     <ItemWeapon>
       <Id>275</Id>
-      <AttackFlags>Throwable, TwoHands, Striking</AttackFlags>
+      <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
       <Power>7</Power>
     </ItemWeapon>
     <ItemWeapon>

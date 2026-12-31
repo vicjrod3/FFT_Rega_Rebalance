@@ -20,7 +20,7 @@ Notes, anomalies and decisions: research/handedness_notes.md (hand-written; this
 - **1H only, no dual wield:** Onion Sword
 
 ## KnightSword
-- **1H or 2H, no dual wield:** Defender, Save the Queen, Excalibur, Ragnarok, Chaos Blade, Durandal
+- **2H only:** Defender, Save the Queen, Excalibur, Ragnarok, Chaos Blade, Durandal
 
 ## Katana
 - **1H or 2H, dual wield:** Ashura, Kotetsu, Bizen Osafune, Murasame, Ame-no-Murakumo, Kiyomori, Muramasa, Kiku-ichimonji, Masamune, Chirijiraden

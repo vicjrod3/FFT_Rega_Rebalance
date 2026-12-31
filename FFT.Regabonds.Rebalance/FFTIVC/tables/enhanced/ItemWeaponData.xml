@@ -199,29 +199,29 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>33</Id> <!-- Defender -->
-      <AttackFlags>Throwable, TwoHands, Striking</AttackFlags>
+      <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
       <Power>7</Power>
       <Evasion>45</Evasion>
     </ItemWeapon>
     <ItemWeapon>
       <Id>34</Id> <!-- Save the Queen -->
-      <AttackFlags>Throwable, TwoHands, Striking</AttackFlags>
+      <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
       <Power>7</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>35</Id> <!-- Excalibur -->
-      <AttackFlags>Throwable, TwoHands, Striking</AttackFlags>
+      <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
       <Power>7</Power>
       <Elements>Holy</Elements>
     </ItemWeapon>
     <ItemWeapon>
       <Id>36</Id> <!-- Ragnarok -->
-      <AttackFlags>Throwable, TwoHands, Striking</AttackFlags>
+      <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
       <Power>7</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>37</Id> <!-- Chaos Blade -->
-      <AttackFlags>Throwable, TwoHands, Striking</AttackFlags>
+      <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
       <Power>7</Power>
     </ItemWeapon>
     <ItemWeapon>

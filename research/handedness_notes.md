@@ -70,3 +70,12 @@
   - Doublehand gives no bonus with an axe, bow or flail.
   - The two-handed sprite and grip still show.
 - Knight swords join this once H2's no-shield step is approved.
+
+## Knight swords two-handed only (Regabond approved directly, 2026-12-31)
+- **Which:** Defender, Save the Queen, Excalibur, Ragnarok, Chaos Blade and Durandal are two-handed only. That means
+  no shield, no dual wield and no Doublehand bonus, the same as flails.
+- **Hits:** WP 7 is about 4.5 hits to KO a same-level Squire.
+- **Regabond's Dec 28 aim** was "same as 1-handed + Doublehand, slightly higher". A sword with Doublehand is WP 5 x1.5 =
+  7.5, so WP 8 would match. WP 8 isn't built; it's his call.
+- **Enemies placed with a knight sword and a shield** (8 placements, Orlandeau's among them) should keep both in battle,
+  since the equip rule runs only in the menus. Untested.
