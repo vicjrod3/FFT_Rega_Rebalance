@@ -705,3 +705,8 @@ My calls inside it:
 - **Sagittarius pierce:** the tile behind the target, in line from the archer, takes half; allies too, any height level. If the shot is off-axis, the tile behind is one step along the larger axis.
 - **Materia Blade:** +30 max MP in the equipment hook; a unit at full MP stays full.
 - bland_build's text helper had flipped trait order on every run; it's stable now.
+
+## 2026-12-31: Genji Gloves grant Dual Wield (Regabond)
+- The Gloves set the Dual Wield bit after each equipment rebuild. Their PA +2 / MA +2 is split over the Helm and the Armor, +1 each on both.
+- Kept the Helm's built traits (immune Blind, Sleep). G1 (Confuse, Berserk) is still Regabond's call. The Shield gets no stats because of the caps.
+- Caps still hold: PA +5, MA +7, Speed +3.

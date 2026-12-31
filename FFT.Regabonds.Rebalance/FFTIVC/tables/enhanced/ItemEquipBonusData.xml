@@ -517,5 +517,21 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <WeakElements>None</WeakElements>
       <StrongElements>None</StrongElements>
     </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>0</Id>
+      <PABonus>0</PABonus>
+      <MABonus>0</MABonus>
+      <SpeedBonus>0</SpeedBonus>
+      <MoveBonus>0</MoveBonus>
+      <JumpBonus>0</JumpBonus>
+      <InnateStatus>None</InnateStatus>
+      <ImmuneStatus>None</ImmuneStatus>
+      <StartingStatus>None</StartingStatus>
+      <AbsorbElements>None</AbsorbElements>
+      <NullifyElements>None</NullifyElements>
+      <HalveElements>None</HalveElements>
+      <WeakElements>None</WeakElements>
+      <StrongElements>None</StrongElements>
+    </ItemEquipBonus>
   </Entries>
 </ItemEquipBonusTable>

@@ -9,7 +9,7 @@
     </Item>
     <Item>
       <Id>292</Id> <!-- Vanguard Helm -->
-      <EquipBonusId>110</EquipBonusId>
+      <EquipBonusId>111</EquipBonusId>
     </Item>
   </Entries>
 </ItemTable>

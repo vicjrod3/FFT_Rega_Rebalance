@@ -65,10 +65,12 @@ ROWS = {  # item id: (name, wanted row content)
     148: ('Mythril Helm', full(MABonus=1)),                       # B5d (Mythril plan: MA +1)
     152: ('Platinum Helm', full(HalveElements='Holy')),           # B5e
     # Genji pieces (Regabond 2026-12-31: a themed bonus per piece, no set bonus). Theme: Elmdor, the undying vampire lord
-    # (the set is sold after Kill Elmdor, chapter 4). The Gloves keep PA +1, MA +1 (his blade and his spells).
+    # (the set is sold after Kill Elmdor, chapter 4). Regabond 2026-12-31: the Gloves grant Dual Wield (code, GearEffects)
+    # and their PA +2 / MA +2 is split over the Helm and the Armor (the Shield can't take any: the caps).
     140: ('Genji Shield', full(ImmuneStatus='Vampire')),          # the master can't be bitten (1 point, evasion 38/6 kept)
-    155: ('Genji Helm', full(ImmuneStatus='Blind, Sleep')),       # a night lord: sees in the dark, never sleeps
-    183: ('Genji Armor', full(StartingStatus='Regen', ImmuneStatus='Doom')),  # undying: Regen at battle start, immune Doom
+    155: ('Genji Helm', full(PABonus=1, MABonus=1, ImmuneStatus='Blind, Sleep')),  # a night lord: sees in the dark, never sleeps
+    183: ('Genji Armor', full(PABonus=1, MABonus=1, StartingStatus='Regen', ImmuneStatus='Doom')),  # undying: Regen at battle start, immune Doom
+    216: ('Genji Gloves', full()),                                # no table bonus: Dual Wield comes from code
     292: ('Vanguard Helm', full(InnateStatus='Protect', ImmuneStatus='Stop')),  # B5g
     163: ('Headband', full(PABonus=1, ImmuneStatus='Confuse')),   # B8a
     167: ('Lambent Hat', full(SpeedBonus=1, ImmuneStatus='Blind')),  # B8b
@@ -117,6 +119,7 @@ mine = set(int(i) for i in re.findall(r'<Id>(\d+)</Id> <!-- bland_build', sw))
 assign = {}
 for item, (name, want) in ROWS.items():
     k = key(want)
+    if k == key(full()): assign[item] = 0; continue
     hit = next((r for r in sorted(allrows) if r and key(allrows[r]) == k), None)
     if hit is None:
         hit = next(r for r in range(106, 255) if r not in allrows or (r in mine and r not in assign.values()))
@@ -240,8 +243,9 @@ TEXT = {
     148: lambda L: eq(L, ['MA +1']),
     152: lambda L: put(L, 'Halves', 'Holy'),
     140: lambda L: put(drop(L, 'Halves'), 'Immune', 'Vampire'),
-    155: lambda L: put(L, 'Immune', 'Blind, Sleep'),
-    183: lambda L: put(put(L, 'Grants', 'Regen (battle start)'), 'Immune', 'Doom'),
+    155: lambda L: put(eq(L, ['PA +1', 'MA +1']), 'Immune', 'Blind, Sleep'),
+    216: lambda L: eq(L, ['Dual Wield'], remove=('PA +1', 'MA +1')),
+    183: lambda L: put(put(eq(L, ['PA +1', 'MA +1']), 'Grants', 'Regen (battle start)'), 'Immune', 'Doom'),
     32: lambda L: eq(L, ['MA +1', 'MP +30']),
     274: lambda L: put(L, 'On hit', 'the arrow pierces: a unit on the tile behind the target takes half (allies too)'),
     292: lambda L: put(put(L, 'Grants', 'Protect'), 'Immune', 'Stop'),

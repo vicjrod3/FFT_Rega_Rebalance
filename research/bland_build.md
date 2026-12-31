@@ -86,6 +86,16 @@ changed it.
 - **Materia Blade MP +30:** added to max MP after the game rebuilds the unit's stats (Unit_ApplyEquipment, the same hook as the Speed rules). The status and equip screens read that field, so they should show it (untested).
 - **Genji pieces (B10, no set bonus):** see the conflicts table. The set is sold after Kill Elmdor (chapter 4) in this build, not steal-only, so it stays a normal late item; none of the pieces changes the stacking caps.
 
+## Genji Gloves: Dual Wield (Regabond 2026-12-31, built, untested)
+- **Gloves:** grant Dual Wield while worn, set in the equipment rebuild (GearEffects), like an innate ability; no table bonus. With the Dual Wield support or a Ninja's innate one they add nothing.
+- **The +2 PA / +2 MA moved:** Helm PA +1 MA +1 (with immune Blind, Sleep) and Armor PA +1 MA +1 (with Regen at battle start, immune Doom).
+- **Shield:** no stats. PA or MA on a shield would raise the best stack past the caps; it keeps immune Vampire.
+- **Caps after the change:** PA +5, MA +7, Speed +3. Dual wielding still needs weapons that allow it; the MA weapons, Materia Blades and Iron Sword don't.
+- **Watch in testing:**
+  - the equip menu should offer a second weapon once the Gloves are on;
+  - what happens to the second weapon when the Gloves come off;
+  - enemies that the game equips at random don't choose a second weapon (the picker runs before the Gloves count), but set equipment works.
+
 ## Genji blend: vampire lord + samurai (proposal, not built)
 
 Regabond (2026-12-31): Elmdor is a samurai type too, so samurai theming fits. Built now: Shield immune Vampire, Helm
@@ -98,7 +108,7 @@ keeps its budget; chapter 4 timing; the caps PA +5, MA +7 and Speed +3 hold. G1 
 | Ref | Piece | Proposal | Theme | Kind | Rule check |
 |---|---|---|---|---|---|
 | G1 | Genji Helm | immune Confuse and Berserk (instead of Blind and Sleep) | samurai focus | table | 2 minor immunities, like now |
-| G2 | Genji Gloves | PA +1 and immune Disable (instead of PA +1 MA +1) | samurai blade hand | table | MA drops; the PA best stack stays +5 |
+| G2 | Genji Gloves | (superseded: the Gloves grant Dual Wield now) | | | |
 | G3 | Genji Helm (alt) | Brave +5 at battle start | samurai resolve | code (battle-start hook, like the starting statuses) | Brave feeds the katana core damage: watch it with knight swords |
 | G4 | Genji Gloves (alt) | Draw Out never breaks the katana while worn | samurai, Iaido | code (needs the break roll found first) | no stats |
 | G5 | Genji Gloves (alt) | katana Attack +10% while worn | samurai blade | code (DamageCore, like the Gae Bolg rule) | small; katanas only |

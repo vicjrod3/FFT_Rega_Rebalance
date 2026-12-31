@@ -141,7 +141,7 @@ CODE = {11: 'Speed +1 counted once with knives (code)', 21: 'Speed -1 (code); no
         265: 'side tiles take full damage (code); no cleave when thrown', 273: 'knockback 80% (code)',
         69: 'flail knockback plus Immobilize (code)', 263: 'gun proc 19% Slow (code)', 276: 'Jump damage x1.5 (code)',
         105: 'x2 damage to dragons and hydras (code)', 84: 'x2 damage to undead (code)', 173: 'no Move -1 (code)',
-        106: 'renamed Pike (text)', 32: 'MP +30 (code)', 274: 'arrow pierces: the tile behind takes half (code)'}
+        106: 'renamed Pike (text)', 32: 'MP +30 (code)', 274: 'arrow pierces: the tile behind takes half (code)', 216: 'grants Dual Wield (code)'}
 HREF = {}
 for i in (32, 256): HREF[i] = 'H1 (built)'
 for i in (33, 34, 35, 36, 37, 275): HREF[i] = 'H2 (built: two-handed only, WP 8)'
