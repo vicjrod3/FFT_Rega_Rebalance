@@ -114,15 +114,15 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>46</Id> <!-- Masamune / まさむね / masamune / masamune -->
-      <RequiredLevel>50</RequiredLevel>
-      <TypeFlags>Weapon</TypeFlags>
+      <RequiredLevel>95</RequiredLevel>
+      <TypeFlags>Rare, Weapon</TypeFlags>
       <Price>20000</Price>
       <EquipBonusId>43</EquipBonusId>
     </Item>
     <Item>
       <Id>47</Id> <!-- Chirijiraden / ちりしらてんかさりつるき / chirijiraden kazari / chirijiraden -->
-      <RequiredLevel>50</RequiredLevel>
-      <TypeFlags>Weapon</TypeFlags>
+      <RequiredLevel>96</RequiredLevel>
+      <TypeFlags>Rare, Weapon</TypeFlags>
       <Price>20000</Price>
     </Item>
     <Item>

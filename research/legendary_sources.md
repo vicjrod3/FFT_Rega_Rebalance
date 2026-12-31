@@ -65,3 +65,9 @@ tools/item_tiers.py (UNIQUE set; WotL items 261+ Unique) on all four item.en cop
 The "WotL legendary items in shops" option only changes WotLItemData (shop availability) and has no text copies of
 its own, so with it on the WotL items still read "Unique" although they can be bought. Logged; fix if the option is
 kept past testing (it would need its own item.en copies).
+
+## Masamune and Chirijiraden back to Rare (2026-12-31, Regabond)
+Since v2.4 both katanas had item level 50 and no Rare flag, so enemy auto-gear (which skips only Rare items) could put
+them on a Lv 50+ Samurai, and the Ninja-throw route could open early. Now Rare again, at vanilla levels 95 / 96
+(ItemData.xml and Options/Base). The Masamune comes from the Elmdor award at Limberry Castle Keep (Safeguard keeps it
+from being stolen); Chirijiraden stays a Deep Dungeon Move-Find.
