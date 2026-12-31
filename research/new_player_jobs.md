@@ -570,3 +570,5 @@ party record.
   - Chicken (200 JP; it changes Brave, which our Brave system governs);
   - Zombie;
   - Vengeance (Dark Knight has it).
+
+**Sacred Blade (Regabond, 2026-12-31):** stays on Thief, 5 actions (positions 7, 9–12), no R/S/M of its own.

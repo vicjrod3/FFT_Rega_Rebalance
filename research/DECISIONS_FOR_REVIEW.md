@@ -782,3 +782,4 @@ My calls inside it:
   - Holy Knight, Divine Knight and Machinist unlocks become 6 + 6 in their job pairs.
   - Templar is dropped; some Spellblade spells move onto an existing job. Which job and which spells are still open
     (proposal: Samurai).
+- **Sacred Blade:** stays on Thief, with its 5 actions in positions 7 and 9–12 (Regabond, 2026-12-31).
