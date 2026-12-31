@@ -38,7 +38,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemArmor>
     <ItemArmor>
       <Id>3</Id> <!-- Barbut / はるひゅーた / barbute / barbuta -->
-      <HPBonus>16</HPBonus>
+      <HPBonus>18</HPBonus>
     </ItemArmor>
     <ItemArmor>
       <Id>4</Id> <!-- Mythril Helm / みすりるへるむ / armet de mithril / mithril-helm -->

@@ -15,8 +15,8 @@ Notes, anomalies and decisions: research/handedness_notes.md (hand-written; this
 - **1H or 2H, dual wield:** Ninja Blade, Kunai, Kodachi, Ninja Longblade, Spellbinder, Sasuke's Blade, Iga Blade, Koga Blade, Orochi, Moonsilk Blade
 
 ## Sword
-- **1H or 2H, dual wield:** Broadsword, Longsword, Iron Sword, Mythril Sword, Blood Sword, Coral Sword, Ancient Sword, Sleep Blade, Platinum Sword, Diamond Sword, Icebrand, Nagnarok, Akademy Blade, Moonblade
-- **1H or 2H, no dual wield:** Runeblade, Materia Blade, Materia Blade+
+- **1H or 2H, dual wield:** Broadsword, Longsword, Mythril Sword, Blood Sword, Coral Sword, Ancient Sword, Sleep Blade, Platinum Sword, Diamond Sword, Icebrand, Nagnarok, Akademy Blade, Moonblade
+- **1H or 2H, no dual wield:** Iron Sword, Runeblade, Materia Blade, Materia Blade+
 - **1H only, no dual wield:** Onion Sword
 
 ## KnightSword

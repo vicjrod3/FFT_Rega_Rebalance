@@ -1,0 +1,22 @@
+# Standing gear rules
+
+*(Regabond's decisions; every new gear proposal is checked against these before it is shown)*
+
+| Rule | What it says | Since | Where |
+|---|---|---|---|
+| Flat gear | No progression in power by chapter. Items differ in identity, not tier, apart from Early / Normal / Legendary. | 2026-12-29 | research/bland_items.md |
+| Chapters introduce mechanics | Chapters only introduce mechanics and the jobs you can expect. A defensive trait arrives in the chapter where enemies start using that threat, so there's no KO protection early. | 2026-12-30 | research/shields_cloaks.md |
+| Value budget: shields, cloaks, clothes, robes | Each item has an evasion budget; traits cost points; stronger traits mean less evasion; the total is not the same for every item. Shield 50 (6 per point, floor 14), cloak 40 (5, floor 10), clothes and robes 16 (3, floor 0); Legendary +10 (+5 body). | 2026-12-30 | tools/shields_cloaks.py |
+| Mythril family | Magick-related, each piece its own way. Not all MA +1: MA +1 on the Mythril Sword, Bow, Vest and Helm; Silence on the Knife and Shield; magic evasion on the Armor. | 2026-12-30 | research/bland_items.md |
+| Gold family | Faith up, Dark resist, Holy boost. Golden Shield halves Dark, Helm gives Faith at battle start, Hairpin boosts Holy, Armor boosts Holy and halves Dark, Staff halves and boosts Holy and casts Holy, Axe has Holy attacks. | 2026-12-30 | tools/gear_families.py |
+| Other families | Platinum = anti-magic (Shell, Silence), Crystal = Stone ward (Crystal Mail: immune Stone and Doom), Diamond = Protect. | 2026-12-30 | research/shields_cloaks.md |
+| Stacking caps | The best gear combination gives at most PA +5, MA +7 and Speed +3. tools/stacking_audit.py must stay under them. | 2026-12-31 | research/stat_stacking.md |
+| Speed from weapons | Knives and the Ninja Blade give Speed +1 once, in code. Flails, the Giant's Axe and the Iron Sword give Speed -1. | 2026-12-31 | GearEffects.cs |
+| Knives | WP 3: partly utility. | 2026-12-30 | research/DECISIONS_FOR_REVIEW.md |
+| Knight swords | Two-handed only (no shield, no dual wield), WP 8: about 4.0 hits to KO a same-level Squire. That's a little above a sword with Doublehand (5 x 1.5 = 7.5). | 2026-12-31 | research/handedness_notes.md |
+| Two-handed only | Axes, bows, fell swords, flails and knight swords. Doublehand gives them no bonus: they don't have the "may be held in both hands" flag. | 2026-12-31 | research/handedness_notes.md |
+| No dual wield | The MA +2/+3 weapons, the Materia Blades and the Iron Sword can't be dual-wielded, so MA and PA stacking stays under the caps. | 2026-12-31 | research/handedness.md |
+| Doublehand | x1.5 on weapons that may be held in both hands. | 2.10 | WeaponHooks.cs |
+| Onion set | Onion Knight only (game lock). Legendary tier, a bit above flat: sword WP 7, shield 40/40, helm HP 20, armour HP 44. | 2026-12-30 | research/bland_items.md |
+| Unique characters | Each keeps their signature weapon class in any job (Mustadio guns, Agrias/Meliadoul/Orlandeau swords and knight swords, Cloud every sword type, and so on). | 2026-12-30 | SignatureGear.cs |
+| Bonus rows | Rows 0-84 are the game's; WotL Restoration's 85-105 are its items; 106-254 are free for new bonuses (WotL Restoration's header). A row shared by items is never edited for one of them. | 2026-12-31 | tools/bland_build.py |

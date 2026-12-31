@@ -113,7 +113,7 @@ def values(i, which):
         x = (WACC if wotl else ACC)[which].get(i if wotl else ad, {})
         v.update({'W-Ev / P-Ev': x.get('PhysicalEvasion', ''), 'M-Ev': x.get('MagicalEvasion', '')})
     eb = int(it.get('EquipBonusId', 0) or 0)
-    r = (WBON if wotl else BON)[which].get(eb, {}) if eb else {}
+    r = (WBON if eb >= 85 else BON)[which].get(eb, {}) if eb else {}   # rows 85-254 are WotL Restoration's, for any item
     nz = lambda k: '' if r.get(k, '') in ('', '0', 'None') else r[k]
     v.update({'PA': nz('PABonus'), 'MA': nz('MABonus'), 'Speed': nz('SpeedBonus'), 'Move': nz('MoveBonus'),
               'Jump': nz('JumpBonus'), 'Halves': nz('HalveElements'), 'Weak': nz('WeakElements'),
@@ -134,6 +134,14 @@ for line in rd(os.path.join(ROOT, 'research', 'bland_items.md')).splitlines():
         PROPROWS.append(cells)
         for nm in re.split(r'\s*[/,]\s*', re.sub(r'\(.*?\)', '', cells[1])):
             if nm: PROPS.setdefault(nm.strip().lower(), []).append(cells[0])
+# B refs Regabond approved on 2026-12-31 are built (research/bland_build.md); these stay open
+OPEN = {'B1k', 'B4e', 'B10'}
+def is_open(ref): return ref in OPEN or not ref.startswith('B')
+CODE = {11: 'Speed +1 counted once with knives (code)', 21: 'Speed -1 (code); no dual wield', 49: 'Speed -1 (code)',
+        265: 'side tiles take full damage (code); no cleave when thrown', 273: 'knockback 80% (code)',
+        69: 'flail knockback plus Immobilize (code)', 263: 'gun proc 19% Slow (code)', 276: 'Jump damage x1.5 (code)',
+        105: 'x2 damage to dragons and hydras (code)', 84: 'x2 damage to undead (code)', 173: 'no Move -1 (code)',
+        106: 'renamed Pike (text)', 32: 'MA +1 built; MP +30 pending (needs code)'}
 HREF = {}
 for i in (32, 256): HREF[i] = 'H1 (built)'
 for i in (33, 34, 35, 36, 37, 275): HREF[i] = 'H2 (built: two-handed only, WP 8)'
@@ -155,9 +163,12 @@ for i in ids:
         pass  # item evasion is new in our code; counted in diff already
     ref = ', '.join(PROPS.get(name.lower(), []))
     if i in HREF: ref = (ref + ', ' if ref else '') + HREF[i]
-    pending = bool(PROPS.get(name.lower())) or 'pending' in HREF.get(i, '')
-    status = 'proposed / pending Regabond' if pending else ('changed (built)' if diff else 'unchanged')
+    refs = PROPS.get(name.lower(), [])
+    if refs: ref = ', '.join(r + ('' if is_open(r) else ' (built)') for r in refs) + (', ' + HREF[i] if i in HREF else '')
+    pending = any(is_open(r) for r in refs) or 'pending' in HREF.get(i, '')
+    status = 'proposed / pending Regabond' if pending else ('changed (built)' if diff or i in CODE else 'unchanged')
     note = '; '.join(f'{k} {bv[k] if bv[k] != "" else "-"} -> {cv[k] if cv[k] != "" else "-"}' for k in diff)
+    if i in CODE: note = (note + '; ' if note else '') + CODE[i]
     rows.append((i, name, s, wtype(i, cat) if s == 'Weapon' else (cat or s), tier, bv, cv, status, ref, note, tags, diff))
 
 F = 'Arial'
@@ -207,10 +218,11 @@ for j, h in enumerate(head, 1):
     ws.column_dimensions[get_column_letter(j)].width = min(50, max(6, L + 2)) if j > 5 else [6, 22, 10, 13, 10][j - 1]
 ws.row_dimensions[2].height = 30
 
-# 2) Proposals pending
-ws = wb.create_sheet('Proposals pending')
-sheet(ws, ['Ref', 'Item(s)', 'Tier', 'Now', 'Proposal', 'More'], [(p + ['', '', '', '', '', ''])[:6] for p in PROPROWS],
-      widths={'Ref': 7, 'Item(s)': 30, 'Tier': 8, 'Now': 40, 'Proposal': 70, 'More': 40}, wrap_cols=(2, 4, 5, 6))
+# 2) Proposals (built or open)
+ws = wb.create_sheet('Proposals')
+sheet(ws, ['Ref', 'State', 'Item(s)', 'Tier', 'Before', 'Proposal', 'More'],
+      [[p[0], 'open' if is_open(p[0]) else 'built (untested)'] + (p[1:] + ['', '', '', '', ''])[:5] for p in PROPROWS],
+      widths={'Ref': 7, 'State': 14, 'Item(s)': 30, 'Tier': 8, 'Before': 40, 'Proposal': 70, 'More': 40}, wrap_cols=(3, 5, 6, 7))
 extra = []
 for r in extra: ws.append(list(r))
 for row in ws.iter_rows(min_row=ws.max_row):
@@ -252,6 +264,10 @@ tables_sheet('Stacking', md_tables(os.path.join(ROOT, 'research', 'stat_stacking
                     'Base = the v2.3 full tables + WotL Restoration, standing in for vanilla. Full lists: research/stat_stacking.md.'])
 tables_sheet('Evasion budget', md_tables(os.path.join(ROOT, 'research', 'shields_cloaks.md')),
              notes=['Shields, cloaks, clothes and robes: no progression, a value budget per item (research/shields_cloaks.md).'])
+tables_sheet('Rules', md_tables(os.path.join(ROOT, 'research', 'gear_rules.md')),
+             notes=['Standing gear rules: every new proposal is checked against these first (research/gear_rules.md).'])
+tables_sheet('Conflicts resolved', md_tables(os.path.join(ROOT, 'research', 'bland_build.md')),
+             notes=['Bland list (2026-12-31): where a later rule changed an approved B item, and what was built (research/bland_build.md).'])
 ws = wb.create_sheet('Handedness')
 grip = []
 for line in rd(os.path.join(ROOT, 'research', 'handedness.md')).splitlines():
@@ -266,7 +282,7 @@ ws = wb.create_sheet('Legend')
 leg = [('Gear sheet', ''), ('Base columns', 'original-v2.3 full tables (our first release\'s dump) plus WotL Restoration\'s WotL tables. Bonus rows, prices, shops, grips and armour HP are the game\'s; weapon power and evasion were already rescaled in v2.3, so "Base: WP" is not vanilla WP.'),
        ('Blank base cell', 'the v2.3 dump left that field or item out (it held 177 of the items), so the game value isn\'t shown; or the item has no such field.'),
        ('Now columns', 'the current build: our tables over the base, plus ItemEvasion.txt (clothes and robes evasion, our battle code).'),
-       ('Orange cell', 'differs from the base (built change).'), ('Blue cell', 'item has a proposal waiting for Regabond (Proposals pending sheet).'),
+       ('Orange cell', 'differs from the base (built change).'), ('Blue cell', 'item has a proposal waiting for Regabond (Proposals sheet, state "open").'),
        ('Status', 'unchanged / changed (built) / proposed / pending Regabond. Everything built since the last test is untested.'),
        ('Proposal ref', 'B# = bland-items list (research/bland_items.md), M# = Mythril family, H# = weapon grips (research/handedness_notes.md).'),
        ('Tier', 'Legendary = a starred item or Tier: Legendary in its text; Early = sold from Chapter 1; Normal = the rest.'),

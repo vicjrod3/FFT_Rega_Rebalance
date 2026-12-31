@@ -34,8 +34,8 @@
 172 0 0  # Leather Armor
 173 0 0  # Linen Cuirass
 174 0 0  # Bronze Armor
-175 0 0  # Chainmail
-176 0 0  # Mythril Armor
+175 5 0  # Chainmail
+176 0 8  # Mythril Armor
 177 0 0  # Plate Mail
 178 0 0  # Golden Armor
 179 0 0  # Diamond Armor
@@ -46,21 +46,21 @@
 184 0 0  # Mirror Mail
 185 0 0  # Maximillian
 186 10 6  # Clothing
-187 16 0  # Leather Clothing
+187 13 0  # Leather Clothing
 188 13 0  # Leather Plate
 189 9 4  # Ringmail
 190 4 6  # Mythril Vest
 191 11 2  # Adamant Vest
-192 2 8  # Wizard Clothing
+192 3 10  # Wizard Clothing
 193 7 6  # Brigandine
 194 10 0  # Jujitsu Gi
-195 6 4  # Power Garb
+195 4 0  # Power Garb
 196 4 0  # Gaia Gear
 197 7 0  # Ninja Gear
 198 8 2  # Black Garb
 199 7 0  # Rubber Suit
 200 0 16  # Hempen Robe
-201 3 7  # Silken Robe
+201 4 9  # Silken Robe
 202 1 9  # Wizard's Robe
 203 2 5  # Chameleon Robe
 204 0 1  # White Robe
@@ -68,3 +68,6 @@
 206 0 10  # Luminous Robe
 207 0 5  # Lordly Robe
 27 0 10  # Platinum Sword (magic evasion: the Knight who fears mages)
+20 5 0  # Longsword
+100 5 0  # Spear
+268 15 0  # Moonsilk Blade

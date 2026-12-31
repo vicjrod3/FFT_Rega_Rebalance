@@ -24,7 +24,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
   <Version>1</Version>
   <Entries>
     <ItemEquipBonus>
-      <Id>1</Id> <!-- Mythril Sword, Mythril Gun, Mythril Bow, Catskin Bag, Wizard's Hat, Mythril Vest, Wizard Clothing, Silken Robe, Luminous Robe, Mage's Cloak, Rod, Oak Staff, Wizard's Robe, Magepower Gloves -->
+      <Id>1</Id> <!-- Mythril Sword, Materia Blade, Mythril Gun, Mythril Bow, Catskin Bag, Mythril Helm, Wizard's Hat, Mythril Vest, Wizard's Robe, Magepower Gloves, Mage's Cloak, item 51, item 59 -->
       <MABonus>1</MABonus>
     </ItemEquipBonus>
     <ItemEquipBonus>
@@ -71,7 +71,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <StrongElements>None</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>9</Id> <!-- Circlet, Headgear, Headband, Jujitsu Gi, Power Garb, Power Gauntlets -->
+      <Id>9</Id> <!-- Giant's Axe, Circlet, Headgear, Jujitsu Gi, Power Gauntlets, Bracers, Iron Sword -->
       <PABonus>1</PABonus>
       <MABonus>0</MABonus>
     </ItemEquipBonus>
@@ -102,7 +102,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <SpeedBonus>0</SpeedBonus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>15</Id> <!-- Bracers -->
+      <Id>15</Id> <!-- Power Garb -->
       <PABonus>2</PABonus>
       <AbsorbElements>None</AbsorbElements>
       <HalveElements>None</HalveElements>
@@ -210,7 +210,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <StrongElements>None</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>33</Id> <!-- Air Knife -->
+      <Id>33</Id> <!-- Air Knife, Kiku-ichimonji -->
       <SpeedBonus>0</SpeedBonus>
       <StartingStatus>None</StartingStatus>
       <StrongElements>Wind</StrongElements>
@@ -247,7 +247,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <BoostJP>true</BoostJP>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>40</Id> <!-- Save the Queen -->
+      <Id>40</Id> <!-- Save the Queen, Gungnir -->
       <InnateStatus>Protect</InnateStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
@@ -303,7 +303,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <ImmuneStatus>Charm</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>50</Id> <!-- Lamia's Harp -->
+      <Id>50</Id> <!-- Lamia's Harp, Genji Helm -->
       <PABonus>0</PABonus>
       <MABonus>0</MABonus>
       <ImmuneStatus>Confuse</ImmuneStatus>
@@ -349,7 +349,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <ImmuneStatus>Poison</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>59</Id> <!-- Mythril Spear, Mythril Shield, Gold Hairpin -->
+      <Id>59</Id> <!-- Mythril Spear, Mythril Shield, Wizard Clothing, Platinum Sword -->
       <ImmuneStatus>Silence</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
@@ -359,7 +359,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <StrongElements>None</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>61</Id> <!-- Sleep Blade, Elven Cloak -->
+      <Id>61</Id> <!-- Sleep Blade, Iron Helm, Silken Robe, Elven Cloak -->
       <ImmuneStatus>Sleep</ImmuneStatus>
       <HalveElements>None</HalveElements>
     </ItemEquipBonus>
@@ -476,7 +476,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <StartingStatus>Protect</StartingStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>83</Id> <!-- Genji Shield -->
+      <Id>83</Id> <!-- Genji Shield, Plate Mail, Diamond Sword -->
       <InnateStatus>None</InnateStatus>
       <HalveElements>Earth</HalveElements>
     </ItemEquipBonus>
@@ -486,15 +486,15 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <StartingStatus>Shell</StartingStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>54</Id> <!-- Golden Helm -->
+      <Id>54</Id> <!-- White Staff (game values) -->
       <PABonus>0</PABonus>
       <MABonus>0</MABonus>
       <SpeedBonus>0</SpeedBonus>
       <MoveBonus>0</MoveBonus>
       <JumpBonus>0</JumpBonus>
       <InnateStatus>None</InnateStatus>
-      <ImmuneStatus>None</ImmuneStatus>
-      <StartingStatus>Faith</StartingStatus>
+      <ImmuneStatus>Doom, Sleep</ImmuneStatus>
+      <StartingStatus>None</StartingStatus>
       <AbsorbElements>None</AbsorbElements>
       <NullifyElements>None</NullifyElements>
       <HalveElements>None</HalveElements>
@@ -502,20 +502,20 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <StrongElements>None</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>70</Id> <!-- Golden Armor -->
+      <Id>70</Id> <!-- Barrette (game values) -->
       <PABonus>0</PABonus>
       <MABonus>0</MABonus>
       <SpeedBonus>0</SpeedBonus>
       <MoveBonus>0</MoveBonus>
       <JumpBonus>0</JumpBonus>
       <InnateStatus>None</InnateStatus>
-      <ImmuneStatus>None</ImmuneStatus>
+      <ImmuneStatus>KO, Stone, Traitor, Confuse, Vampire, Berserk, Stop, Charm, Sleep</ImmuneStatus>
       <StartingStatus>None</StartingStatus>
       <AbsorbElements>None</AbsorbElements>
       <NullifyElements>None</NullifyElements>
-      <HalveElements>Dark</HalveElements>
+      <HalveElements>None</HalveElements>
       <WeakElements>None</WeakElements>
-      <StrongElements>Holy</StrongElements>
+      <StrongElements>None</StrongElements>
     </ItemEquipBonus>
   </Entries>
 </ItemEquipBonusTable>

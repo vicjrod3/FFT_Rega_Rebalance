@@ -51,11 +51,12 @@ def dataset(commit, ours=True):
     rows = merge(rd(os.path.join(BASE, 'ItemEquipBonusData.xml')), at(commit, 'ItemEquipBonusData.xml') if ours else '', tag='ItemEquipBonus')
     wrows = merge(rd(os.path.join(WOTL, 'WotLItemEquipBonusData.xml')), at(commit, 'WotLItemEquipBonusData.xml') if ours else '', tag='ItemEquipBonus')
     items = merge(rd(os.path.join(BASE, 'ItemData.xml')), at(commit, 'ItemData.xml') if ours else '', tag='Item')
-    witems = merge(rd(os.path.join(WOTL, 'WotLItemData.xml')), tag='Item')
+    witems = merge(rd(os.path.join(WOTL, 'WotLItemData.xml')), at(commit, 'WotLItemData.xml') if ours else '', tag='Item')
     gear = []
-    for src, rws in ((items, rows), (witems, wrows)):
+    for src in (items, witems):
         for i, it in src.items():
             eb = int(it.get('EquipBonusId', 0) or 0)
+            rws = wrows if eb >= 85 else rows   # rows 85-254 are WotL Restoration's, for any item
             if not eb or eb not in rws: continue
             r = rws[eb]
             v = tuple(int(r.get(k, 0) or 0) for k in ('PABonus', 'MABonus', 'SpeedBonus'))
@@ -83,7 +84,7 @@ SETS = [('Base (≈ vanilla)', dataset(None, ours=False)), ('Ours before trims',
 M = []
 for n, g in SETS:
     NODUAL_NAMES.clear()
-    if n == 'Ours now': NODUAL_NAMES.update({'Runeblade', "Wizard's Rod", "Mage's Staff", 'Staff of the Magi', 'Nirvana', 'Dreamwaker', 'Stardust Rod', 'Crown Scepter', 'Materia Blade', 'Materia Blade Plus'})
+    if n == 'Ours now': NODUAL_NAMES.update({'Runeblade', "Wizard's Rod", "Mage's Staff", 'Staff of the Magi', 'Nirvana', 'Dreamwaker', 'Stardust Rod', 'Crown Scepter', 'Materia Blade', 'Materia Blade Plus', 'Iron Sword', "Giant's Axe"})
     M.append((n, maxima(g)))
 # Lv50 stat for scale: our growth (raw 6, C 40, x100%) gives 13; vanilla research (formula_map.md) uses raw 10.3
 OURS50, VAN50 = 13, 10.3

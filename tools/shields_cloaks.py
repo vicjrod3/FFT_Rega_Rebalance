@@ -58,26 +58,26 @@ ITEMS = {
     234: ('Featherweave Cloak', 'cloak', 2, 0, 20, 10, 74, ('Grants', 'Float')),
     235: ('Invisibility Cloak', 'cloak', 3, 1, 20, 15, None, None),
     186: ('Clothing', 'body', 0, 0, 10, 6, None, None),
-    187: ('Leather Clothing', 'body', 0, 0, 16, 0, None, None),
+    187: ('Leather Clothing', 'body', 1, 0, 13, 0, None, None),       # B29 Jump +1 (bland_build)
     188: ('Leather Plate', 'body', 1, 0, 13, 0, 58, ('Immune', 'Poison')),
     189: ('Ringmail', 'body', 1, 0, 9, 4, None, None),
     190: ('Mythril Vest', 'body', 2, 0, 4, 6, None, None),
     191: ('Adamant Vest', 'body', 1, 0, 11, 2, 78, ('Immune', 'Immobilize')),
-    192: ('Wizard Clothing', 'body', 2, 0, 2, 8, None, None),
+    192: ('Wizard Clothing', 'body', 1, 0, 3, 10, None, None),        # B8d immune Silence, drops MA +1 (bland_build)
     193: ('Brigandine', 'body', 1, 0, 7, 6, None, None),
     194: ('Jujitsu Gi', 'body', 2, 0, 10, 0, None, None),
-    195: ('Power Garb', 'body', 2, 0, 6, 4, None, None),
+    195: ('Power Garb', 'body', 4, 0, 4, 0, None, None),              # B8c PA +2 (bland_build)
     196: ('Gaia Gear', 'body', 4, 0, 4, 0, None, None),
     197: ('Ninja Gear', 'body', 3, 0, 7, 0, None, None),        # Speed +1 trimmed (Speed cap +3, 2026-12-31)
     198: ('Black Garb', 'body', 2, 0, 8, 2, None, None),
     199: ('Rubber Suit', 'body', 3, 0, 7, 0, None, None),
     200: ('Hempen Robe', 'body', 0, 0, 0, 16, 0, None),             # plain now (drops MA +1)
-    201: ('Silken Robe', 'body', 2, 0, 3, 7, None, None),
+    201: ('Silken Robe', 'body', 1, 0, 4, 9, None, None),             # B8e immune Sleep, drops MA +1 (bland_build)
     202: ("Wizard's Robe", 'body', 2, 0, 1, 9, None, None),      # MA +2 -> +1 (MA cap +7, 2026-12-31)
     203: ('Chameleon Robe', 'body', 3, 0, 2, 5, None, None),
     204: ('White Robe', 'body', 5, 0, 0, 1, None, None),
     205: ('Black Robe', 'body', 5, 0, 1, 0, None, None),
-    206: ('Luminous Robe', 'body', 2, 0, 0, 10, None, None),
+    206: ('Luminous Robe', 'body', 2, 0, 0, 10, None, None),          # B30 halves Holy, Dark, drops MA +1 (bland_build)
     207: ('Lordly Robe', 'body', 8, 1, 0, 5, None, None),        # PA +2 trimmed (stacking, 2026-12-30)
 }
 for k, (n, kind, pts, leg, p, m, *_ ) in ITEMS.items():

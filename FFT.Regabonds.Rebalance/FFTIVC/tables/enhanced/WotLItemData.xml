@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Regabond: WotL Restoration item overrides (only the edited elements). -->
+<ItemTable>
+  <Version>1</Version>
+  <Entries>
+    <Item>
+      <Id>277</Id> <!-- Gungnir -->
+      <EquipBonusId>40</EquipBonusId>
+    </Item>
+    <Item>
+      <Id>292</Id> <!-- Vanguard Helm -->
+      <EquipBonusId>109</EquipBonusId>
+    </Item>
+  </Entries>
+</ItemTable>

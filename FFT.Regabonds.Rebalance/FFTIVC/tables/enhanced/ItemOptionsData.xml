@@ -23,5 +23,10 @@
       <OptionType>AllOrNothing</OptionType>
       <Effects>Oil</Effects>
     </ItemOptions>
+    <ItemOptions>
+      <Id>13</Id> <!-- Slasher's Disable (bland_build 2026-12-31; row 13 was filled but unused, research/free_slots.md) -->
+      <OptionType>AllOrNothing</OptionType>
+      <Effects>Disable</Effects>
+    </ItemOptions>
   </Entries>
 </ItemOptionsTable>

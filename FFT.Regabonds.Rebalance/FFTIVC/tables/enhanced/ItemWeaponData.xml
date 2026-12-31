@@ -36,7 +36,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <Id>2</Id> <!-- Mythril Knife -->
       <Power>3</Power> <!-- knives WP 3: partly utility (Regabond 2026-12-30) -->
       <Evasion>15</Evasion>
-      <OptionsAbilityId>22</OptionsAbilityId>
+      <OptionsAbilityId>10</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>3</Id> <!-- Blind Knife -->
@@ -135,6 +135,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>21</Id> <!-- Iron Sword -->
+      <AttackFlags>Throwable, TwoHands, Striking</AttackFlags>
       <Power>5</Power>
       <Evasion>15</Evasion>
     </ItemWeapon>
@@ -226,6 +227,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>38</Id> <!-- Ashura -->
+      <Elements>Fire</Elements>
       <Power>4</Power>
       <Evasion>5</Evasion>
     </ItemWeapon>
@@ -268,6 +270,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>45</Id> <!-- Kiku-ichimonji -->
+      <Elements>Wind</Elements>
       <Power>4</Power>
       <Evasion>5</Evasion>
     </ItemWeapon>
@@ -303,7 +306,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
       <Formula>1</Formula>
       <Power>7</Power>
-      <OptionsAbilityId>0</OptionsAbilityId>
+      <OptionsAbilityId>13</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>51</Id> <!-- Rod -->
@@ -421,9 +424,9 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <ItemWeapon>
       <Id>69</Id> <!-- Morning Star -->
       <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
-      <Formula>2</Formula>
+      <Formula>1</Formula>
       <Power>7</Power>
-      <OptionsAbilityId>147</OptionsAbilityId>
+      <OptionsAbilityId>14</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>70</Id> <!-- Scorpion Tail -->
@@ -500,7 +503,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <ItemWeapon>
       <Id>82</Id> <!-- Gastrophetes -->
       <Power>6</Power>
-      <Range>3</Range>
+      <Range>5</Range>
     </ItemWeapon>
     <ItemWeapon>
       <Id>83</Id> <!-- Longbow -->
@@ -538,6 +541,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>89</Id> <!-- Artemis Bow -->
+      <Elements>Holy</Elements>
       <AttackFlags>ForcedTwoHands, Arc</AttackFlags>
       <Power>4</Power>
     </ItemWeapon>
@@ -550,6 +554,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>91</Id> <!-- Perseus Bow -->
+      <OptionsAbilityId>17</OptionsAbilityId>
       <AttackFlags>ForcedTwoHands, Arc</AttackFlags>
       <Range>6</Range>
       <Power>4</Power>
@@ -613,7 +618,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <ItemWeapon>
       <Id>103</Id> <!-- Obelisk -->
       <Power>5</Power>
-      <OptionsAbilityId>14</OptionsAbilityId>
+      <OptionsAbilityId>17</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>104</Id> <!-- Holy Lance -->
@@ -668,6 +673,9 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>114</Id> <!-- Whale Whisker -->
+      <OptionsAbilityId>127</OptionsAbilityId>
+      <Formula>2</Formula>
+      <Elements>Water</Elements>
       <Power>4</Power>
     </ItemWeapon>
     <ItemWeapon>
@@ -702,6 +710,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>121</Id> <!-- Wyrmweave Silk -->
+      <OptionsAbilityId>18</OptionsAbilityId>
       <Power>4</Power>
     </ItemWeapon>
     <ItemWeapon>

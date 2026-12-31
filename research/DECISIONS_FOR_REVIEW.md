@@ -671,3 +671,19 @@ My calls inside it:
   above a sword with Doublehand (7.5).
 - **Knock-on:** Holy Sword skills are up 1/7.
 - **Files:** tools/gear_families.py (KS_WP8), core_step4_weapons.py and formula_curves.py updated.
+
+## 2026-12-31: bland-list build (Regabond approved the B list; untested)
+- Built every approved B item with tools/bland_build.py plus code (GearEffects, WeaponHooks, DamageCore). The full list, every conflict with a later rule and how it was settled is in research/bland_build.md; the workbook has it on the "Conflicts resolved" sheet.
+- **Bug fixed:** bonus rows 54 and 70 weren't free. The White Staff (immune Doom, Sleep) and Barrette pointed at them. Both are restored; the Golden Helm and Armor moved to WotL Restoration's free rows 106 and 107. New bonuses go to 108+.
+- **Stacking caps hold** after the build: PA +5, MA +7, Speed +3. To get there:
+  - The Bracers go from PA +2 to +1, because the Power Garb is now PA +2.
+  - The Iron Sword (PA +1) can't be dual-wielded.
+  - The Ninja Blade's Speed counts once with knives.
+- **Not built, waiting on you:**
+  - Materia Blade MP +30 (weapons have no MP field; needs code).
+  - Sagittarius pierce (B1k; new area hook).
+  - Genji Armor "grants Protect" (B4e; Protect belongs to the Diamond family).
+  - The Genji set bonus (B10).
+- Morning Star's Immobilize uses the flail roll (50%, like the Scorpion Tail's Poison) rather than the 19% weapon roll.
+- Orochi's formula was moved from WotL's 6 to 1 so its 19% Poison proc can fire.
+- The stacking audit and the workbook read WotL rows 85+ for any item now. Before, they missed bonuses that classic items took from WotL rows.

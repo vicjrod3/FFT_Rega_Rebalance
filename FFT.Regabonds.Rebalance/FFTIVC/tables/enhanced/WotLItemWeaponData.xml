@@ -13,10 +13,14 @@
     </ItemWeapon>
     <ItemWeapon>
       <Id>263</Id>
+      <OptionsAbilityId>18</OptionsAbilityId>
       <Power>5</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>264</Id>
+      <OptionsAbilityId>18</OptionsAbilityId>
+      <Formula>2</Formula>
+      <Elements>Fire</Elements>
       <Power>5</Power>
     </ItemWeapon>
     <ItemWeapon>
@@ -32,6 +36,9 @@
     </ItemWeapon>
     <ItemWeapon>
       <Id>267</Id>
+      <OptionsAbilityId>22</OptionsAbilityId>
+      <Elements>Water</Elements>
+      <Formula>1</Formula>
       <Power>3</Power>
     </ItemWeapon>
     <ItemWeapon>
@@ -59,6 +66,7 @@
     </ItemWeapon>
     <ItemWeapon>
       <Id>277</Id>
+      <Elements>Holy</Elements>
       <Power>5</Power>
     </ItemWeapon>
     <ItemWeapon>

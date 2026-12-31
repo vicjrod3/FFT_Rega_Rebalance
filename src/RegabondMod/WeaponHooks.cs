@@ -57,7 +57,7 @@ internal sealed unsafe class WeaponHooks
     private const string ProcClearSig = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 40 8A 70 02 0F B7 78 2C 8A 18 E8";
     /// <summary>Guns with an on-hit status (Regabond, 2026-12-21: Stoneshooter, Stone at 19%). Guns have no proc step in the
     /// game; for these the gun hook runs formula 1's tail: element, result, proc check, clear on a failed proc.</summary>
-    private static readonly HashSet<ushort> ProcGuns = new() { 73 };
+    private static readonly HashSet<ushort> ProcGuns = new() { 73, 263 }; // Stoneshooter (Stone), Ras Algethi (Slow, bland list 2026-12-31)
     /// <summary>Spell + status on one weapon (2.18.0 test, Tests\procstack.txt): a formula-2 weapon (it casts a spell)
     /// also rolls a status from a second status record: weapon id -> (status record id, chance). The game's status step
     /// (0x306944, which formula 1 runs after a landed proc) is run with that record in the hit's status slot (0x7B07B0),
@@ -420,9 +420,10 @@ internal sealed unsafe class WeaponHooks
             // Flails knock the target back 40% of the time instead of casting Rush (Regabond, 2026-12-28). The game's own
             // knockback step (the one a critical runs) does the push and its checks. 2.37.0: every flail knocks back
             // (Flail of Flame too, which has no status now); the Scorpion Tail then still rolls its Poison.
-            bool push = _roll!(100, FlailKnockback) == 0;
+            int kb = *(ushort*)_weaponId == Vesper ? VesperKnockback : FlailKnockback; // B12 (2026-12-31): Vesper 80%
+            bool push = _roll!(100, kb) == 0;
             if (push) _knockback();
-            if (BattleLog.On) LogAction($"flail knockback {FlailKnockback}% {(push ? "rolled" : "missed")}");
+            if (BattleLog.On) LogAction($"flail knockback {kb}% {(push ? "rolled" : "missed")}");
             if (bypass == 0 && !StatusFlails.Contains(*(ushort*)_weaponId)) return 1;
         }
         if (bypass == 0)
@@ -454,12 +455,13 @@ internal sealed unsafe class WeaponHooks
     private const ushort GoldenStaff = 64, WizardsRod = 56;
     private static readonly byte[] WizardsRodSpells = { 18, 22, 26 }; // Firaga, Thundaga, Blizzaga
     private static readonly byte[] WizardsRodTier1 = { 16, 20, 24 }; // Fire, Thunder, Blizzard
-    public const int FlailKnockback = 40;
+    public const int FlailKnockback = 40, VesperKnockback = 80;
+    private const ushort Vesper = 273, Francisca = 265;
     private VoidFn? _knockback;
     private const string KnockbackSig = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 BD 01 00 00 00 40 38 2D ?? ?? ?? ?? " +
                                         "0F 85 ?? ?? ?? ?? 48 8B 35 ?? ?? ?? ??";
 
-    private static readonly HashSet<ushort> StatusFlails = new() { 70 }; // Scorpion Tail: knockback and its Poison (Regabond, 2026-12-29)
+    private static readonly HashSet<ushort> StatusFlails = new() { 69, 70 }; // Morning Star (Immobilize, 2026-12-31), Scorpion Tail (Poison, 2026-12-29): knockback and their status
     private bool IsFlailAttack()
     {
         byte f = *(byte*)_formula;
@@ -596,7 +598,7 @@ internal sealed unsafe class WeaponHooks
             default: return false;
         }
         *(short*)_xa = Math.Max((short)1, v);
-        if (type == TypeAxe && _defender != 0) // step 3 (2.35.0): the cleave's side tiles take half, allies too (was a gear-effects test)
+        if (type == TypeAxe && id != Francisca && _defender != 0) // step 3 (2.35.0): the cleave's side tiles take half, allies too; B1c (2026-12-31): Francisca hits them in full
         {
             byte* d = *(byte**)_defender;
             if (d != null && AxeCleave.MainX >= 0 && (d[0x4F] != AxeCleave.MainX || d[0x50] != AxeCleave.MainY))
@@ -652,7 +654,7 @@ internal sealed unsafe class WeaponHooks
         if (pa < 2) return;
         int roll = *(short*)_xa;
         *(short*)_xa = (short)Narrow(roll, pa, type == TypeAxe);
-        if (type == TypeAxe && GearEffects.On && _defender != 0)
+        if (type == TypeAxe && id != Francisca && GearEffects.On && _defender != 0)
         {
             // 2.31.0 test (Regabond's card, 2026-12-28: "Full target, 50% sides"): a unit not on the chosen tile takes half.
             byte* d = *(byte**)_defender;

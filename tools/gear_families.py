@@ -50,8 +50,11 @@ p = os.path.join(TAB, 'ItemEquipBonusData.xml'); s = rd(p)
 s = set_fields(s, 'ItemEquipBonus', 17, [('PABonus', 0)])
 s = set_fields(s, 'ItemEquipBonus', 16, [('PABonus', 1)])
 s = set_fields(s, 'ItemEquipBonus', 18, [('PABonus', 1), ('MABonus', 1)])
-s = set_fields(s, 'ItemEquipBonus', 54, full(StartingStatus='Faith'), 'Golden Helm')
-s = set_fields(s, 'ItemEquipBonus', 70, full(HalveElements='Dark', StrongElements='Holy'), 'Golden Armor')
+# 2026-12-31 fix: rows 54 and 70 were NOT free - the White Staff and the Barrette point at them (their values came from
+# the game's table, which our partial file didn't list). They get their game values back; the Gold pieces move to
+# WotL Restoration's free rows 106/107 (its header: rows 106-254 are free for new bonuses).
+s = set_fields(s, 'ItemEquipBonus', 54, full(ImmuneStatus='Doom, Sleep'), 'White Staff (game values)')
+s = set_fields(s, 'ItemEquipBonus', 70, full(ImmuneStatus='KO, Stone, Traitor, Confuse, Vampire, Berserk, Stop, Charm, Sleep'), 'Barrette (game values)')
 s = set_fields(s, 'ItemEquipBonus', 79, full(ImmuneStatus='Stone, Doom'), 'Crystal Mail')
 s = set_fields(s, 'ItemEquipBonus', 2, [], 'Holy Lance, Gold Hairpin')
 s = set_fields(s, 'ItemEquipBonus', 53, [], 'Black Cowl')
@@ -67,6 +70,8 @@ for row, f, v, c in ((87, 'MABonus', 3, 'Dreamwaker'), (89, 'MABonus', 3, 'Crown
                      (92, 'SpeedBonus', 1, 'Acacia Hat'), (93, 'MABonus', 2, 'Brass Coronet'),
                      (97, 'SpeedBonus', 0, 'Mirage Vest')):
     s = set_fields(s, 'ItemEquipBonus', row, [(f, v)], f'{c} (stacking trim 2026-12-30)')
+s = set_fields(s, 'ItemEquipBonus', 106, full(StartingStatus='Faith'), 'Golden Helm (Gold family)')
+s = set_fields(s, 'ItemEquipBonus', 107, full(HalveElements='Dark', StrongElements='Holy'), 'Golden Armor (Gold family)')
 wr(p, s)
 p = os.path.join(TAB, 'WotLItemWeaponData.xml'); s = rd(p)
 s = set_fields(s, 'ItemWeapon', 266, [('Elements', 'Holy')])
@@ -103,7 +108,7 @@ p = os.path.join(TAB, 'ItemEquipBonusData.xml'); s = rd(p)
 s = set_fields(s, 'ItemEquipBonus', 14, [], "Runeblade, Wizard's Rod, Mage's Staff, Celebrant's Miter")
 s = s.replace("Luminous Robe, Mage's Cloak, Rod, Oak Staff -->", "Luminous Robe, Mage's Cloak, Rod, Oak Staff, Wizard's Robe, Magepower Gloves -->")
 wr(p, s)
-EB = {118: 0, 149: 54, 166: 2, 178: 70, 182: 79, 151: 82, 202: 1, 217: 1}
+EB = {118: 0, 149: 106, 166: 2, 178: 107, 182: 79, 151: 82, 202: 1, 217: 1}
 for p in glob.glob(os.path.join(MOD, '**', 'ItemData.xml'), recursive=True):
     s = rd(p)
     s = re.sub(r'<EquipBonusId>79</EquipBonusId>', '<EquipBonusId>1</EquipBonusId>', s)  # Rod, Oak Staff -> row 1

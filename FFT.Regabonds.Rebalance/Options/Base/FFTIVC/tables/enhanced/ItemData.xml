@@ -83,6 +83,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>32</Id> <!-- Materia Blade / まてりあふれいと / lame materia / materia-klinge -->
+      <EquipBonusId>1</EquipBonusId>
       <RequiredLevel>50</RequiredLevel>
     </Item>
     <Item>
@@ -131,7 +132,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>49</Id> <!-- Giant's Axe / きょしんのおの / hache de geant / riesenaxt -->
-      <EquipBonusId>0</EquipBonusId>
+      <EquipBonusId>9</EquipBonusId>
       <Price>1400</Price>
     </Item>
     <Item>
@@ -393,6 +394,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>146</Id> <!-- Iron Helm / あいあんへるむ / armet de fer / eisenhelm -->
+      <EquipBonusId>61</EquipBonusId>
       <Price>170</Price>
     </Item>
     <Item>
@@ -401,12 +403,12 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>148</Id> <!-- Mythril Helm / みすりるへるむ / armet de mithril / mithril-helm -->
-      <EquipBonusId>0</EquipBonusId>
+      <EquipBonusId>1</EquipBonusId>
       <Price>330</Price>
     </Item>
     <Item>
       <Id>149</Id> <!-- Golden Helm / こーるとへるむ / casque dor / goldhelm -->
-      <EquipBonusId>54</EquipBonusId>
+      <EquipBonusId>106</EquipBonusId>
       <Price>420</Price>
     </Item>
     <Item>
@@ -422,6 +424,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>152</Id> <!-- Platinum Helm / ふらちなへるむ / casque de platine / platinhelm -->
+      <EquipBonusId>108</EquipBonusId>
       <Price>1650</Price>
     </Item>
     <Item>
@@ -436,6 +439,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>155</Id> <!-- Genji Helm / けんしのかふと / casque genji / genji-helm -->
+      <EquipBonusId>50</EquipBonusId>
       <RequiredLevel>50</RequiredLevel>
       <TypeFlags>Headgear</TypeFlags>
       <Price>11000</Price>
@@ -476,7 +480,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>163</Id> <!-- Headband / ねしりはちまき / bandeau torsade / stirnband -->
-      <EquipBonusId>9</EquipBonusId>
+      <EquipBonusId>110</EquipBonusId>
       <Price>800</Price>
     </Item>
     <Item>
@@ -486,7 +490,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>165</Id> <!-- Black Cowl / くろすきん / capuchon noir / schwarze kappe -->
-      <EquipBonusId>53</EquipBonusId>
+      <EquipBonusId>114</EquipBonusId>
       <Price>1350</Price>
     </Item>
     <Item>
@@ -496,7 +500,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>167</Id> <!-- Lambent Hat / せんこうまほう / chapeau vif eclair / lichthut -->
-      <EquipBonusId>11</EquipBonusId>
+      <EquipBonusId>111</EquipBonusId>
       <Price>3900</Price>
     </Item>
     <Item>
@@ -506,12 +510,13 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>169</Id> <!-- Hairband / かちゅーしゃ / serre tete / haarreif -->
-      <EquipBonusId>68</EquipBonusId>
+      <EquipBonusId>112</EquipBonusId>
       <Price>8200</Price>
       <ShopAvailability>Chapter4_KillElmdor</ShopAvailability>
     </Item>
     <Item>
       <Id>170</Id> <!-- Barrette / はれった / barrette / haarspange -->
+      <EquipBonusId>113</EquipBonusId>
       <RequiredLevel>50</RequiredLevel>
       <Price>8200</Price>
       <ShopAvailability>Chapter4_KillElmdor</ShopAvailability>
@@ -546,11 +551,12 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>177</Id> <!-- Plate Mail / ふれいとめいる / cotte de plates / plattenpanzer -->
+      <EquipBonusId>83</EquipBonusId>
       <Price>1150</Price>
     </Item>
     <Item>
       <Id>178</Id> <!-- Golden Armor / こーるとあーまー / armure dor / goldrustung -->
-      <EquipBonusId>70</EquipBonusId>
+      <EquipBonusId>107</EquipBonusId>
       <Price>1700</Price>
     </Item>
     <Item>
@@ -590,6 +596,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>187</Id> <!-- Leather Clothing / かわのふく / habit de cuir / lederhemd -->
+      <EquipBonusId>116</EquipBonusId>
       <Price>150</Price>
     </Item>
     <Item>
@@ -614,7 +621,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>192</Id> <!-- Wizard Clothing / ましゅつしのふく / tunique de sorcier / zaubergewand -->
-      <EquipBonusId>1</EquipBonusId>
+      <EquipBonusId>59</EquipBonusId>
       <Price>980</Price>
     </Item>
     <Item>
@@ -629,7 +636,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>195</Id> <!-- Power Garb / ちからたすき / sangle de force / energiescharpe -->
-      <EquipBonusId>9</EquipBonusId>
+      <EquipBonusId>15</EquipBonusId>
       <Price>4150</Price>
     </Item>
     <Item>
@@ -659,7 +666,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>201</Id> <!-- Silken Robe / しるくのろーふ / robe de soie / seidenrobe -->
-      <EquipBonusId>1</EquipBonusId>
+      <EquipBonusId>61</EquipBonusId>
       <Price>650</Price>
     </Item>
     <Item>
@@ -684,7 +691,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>206</Id> <!-- Luminous Robe / ひかりのろーふ / robe de lumiere / lichtrobe -->
-      <EquipBonusId>1</EquipBonusId>
+      <EquipBonusId>117</EquipBonusId>
       <Price>14500</Price>
     </Item>
     <Item>
@@ -749,7 +756,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <Item>
       <Id>218</Id> <!-- Bracers / ふれいさー / brassards / lederhandschuhe -->
       <RequiredLevel>50</RequiredLevel>
-      <EquipBonusId>15</EquipBonusId>
+      <EquipBonusId>9</EquipBonusId>
       <Price>8350</Price>
     </Item>
     <Item>
@@ -963,7 +970,8 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <Price>150</Price>
     </Item>
     <Item>
-      <Id>21</Id>
+      <Id>21</Id> <!-- Iron Sword -->
+      <EquipBonusId>9</EquipBonusId>
       <Price>250</Price>
     </Item>
     <Item>
@@ -975,11 +983,13 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <Price>1600</Price>
     </Item>
     <Item>
-      <Id>27</Id>
+      <Id>27</Id> <!-- Platinum Sword -->
+      <EquipBonusId>59</EquipBonusId>
       <Price>4600</Price>
     </Item>
     <Item>
-      <Id>28</Id>
+      <Id>28</Id> <!-- Diamond Sword -->
+      <EquipBonusId>83</EquipBonusId>
       <Price>3050</Price>
     </Item>
     <Item>
@@ -1007,7 +1017,8 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <Price>6000</Price>
     </Item>
     <Item>
-      <Id>45</Id>
+      <Id>45</Id> <!-- Kiku-ichimonji -->
+      <EquipBonusId>33</EquipBonusId>
       <Price>11000</Price>
     </Item>
     <Item>
@@ -1243,6 +1254,10 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <Item>
       <Id>253</Id>
       <Price>150</Price>
+    </Item>
+    <Item>
+      <Id>185</Id> <!-- Maximillian -->
+      <EquipBonusId>115</EquipBonusId>
     </Item>
   </Entries>
 </ItemTable>

@@ -148,6 +148,7 @@ internal sealed unsafe class DamageCore
         if (dmg <= 0 && heal <= 0) return;
         if (f == 78 && dmg > 0) dmg = MonsterSkill(dmg);
         ushort weapon = WeaponHooks.WeaponIdNow();
+        if (dmg > 0) dmg = GearDamage(f, weapon, dmg);
         bool cantripRod = CantripRods.Contains(weapon);
         if (cantripRod && WeaponFormula[f] && dmg > 0)
         {
@@ -174,6 +175,23 @@ internal sealed unsafe class DamageCore
             BattleLog.Write($"core: formula {f}{(wide ? " (wide spread)" : "")}{(cantrip ? $" (rod {weapon} cantrip, power {CantripY})" : "")}: {(dmg > 0 ? $"damage {dmg} -> {nd}" : "")}" +
                             $"{(heal > 0 ? $" healing {heal} -> {nh}" : "")} (x0.{ScalePercent} x {(lo * 32768L + (hi - lo) * (long)roll) / 32768.0:0.#}%)");
     }
+
+    /// <summary>Bland list (Regabond 2026-12-31): Gae Bolg raises its holder's Jump (formula 100) by half; the Dragon Whisker
+    /// doubles its weapon hits on dragons and hydras (jobs 136-141); the Silver Bow doubles its hits on undead targets
+    /// (status byte +0x61 bit 0x10). Applied to the game's result, before the core's scale.</summary>
+    private int GearDamage(byte f, ushort weapon, int dmg)
+    {
+        byte* a = MonkArts.Attacker, t = *_target;
+        int pct = 100;
+        if (f == 100 && a != null && (*(ushort*)(a + 0x20) == GaeBolg || *(ushort*)(a + 0x24) == GaeBolg)) pct = 150;
+        else if (WeaponFormula[f] && t != null && weapon == DragonWhisker && t[3] >= 136 && t[3] <= 141) pct = 200;
+        else if (WeaponFormula[f] && t != null && weapon == SilverBow && (t[0x61] & 0x10) != 0) pct = 200;
+        if (pct == 100) return dmg;
+        int nd = Math.Max(1, dmg * pct / 100);
+        if (BattleLog.On && *_simulating == 0) BattleLog.Write($"gear: weapon {weapon} formula {f} x{pct}%: {dmg} -> {nd}");
+        return nd;
+    }
+    private const ushort GaeBolg = 276, DragonWhisker = 105, SilverBow = 84;
 
     /// <summary>N3 M4 (Regabond 2026-12-30): a monster's own MA skill (formula 78, MA x Y) uses its natural power: the game's
     /// result (element, zodiac, Shell already in it) is rescaled from Y to 5.5 x the skill's multiple, before the core's
