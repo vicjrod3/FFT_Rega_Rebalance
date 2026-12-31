@@ -64,22 +64,30 @@ public class Mod : IMod
             BattleLog.Write(m); // fallen units, crystals and warnings also go to the test log
         };
         try { BattleLog.Init(modDir, exeBase, log); } catch (Exception e) { log($"battle log off ({e.Message}).", true); }
+        // Tests\skip.txt (one class name per line, # comments): those pieces don't install. For finding which piece
+        // causes a crash without a rebuild per guess.
+        var skipPath = Path.Combine(modDir, "Tests", "skip.txt");
+        var skip = File.Exists(skipPath)
+            ? new HashSet<string>(File.ReadAllLines(skipPath).Select(l => l.Split('#')[0].Trim()).Where(l => l.Length > 0), StringComparer.OrdinalIgnoreCase)
+            : new HashSet<string>();
+        if (skip.Count > 0) log($"Tests\\skip.txt: not installing {string.Join(", ", skip)}.", true);
+        bool Skipped(string name) => skip.Contains(name);
         ExeImage exe;
         try { exe = new ExeImage(exeBase); }
         catch (Exception e) { log($"could not read the game's exe ({e.Message}) - battle code changes are off.", true); return; }
-        try { HardMode.Install(exeBase, modDir, log); } catch (Exception e) { log($"Hard mode failed: {e.Message}", true); } // Tactician: units, not stats
-try { OilCheck.Install(exeBase, modDir, log); } catch (Exception e) { log($"Oil check failed: {e.Message}", true); }
-try { AiTuning.Install(exeBase, modDir, log); } catch (Exception e) { log($"enemy AI tuning failed: {e.Message}", true); }
-try { ArithAim.Install(exeBase, modDir, log); } catch (Exception e) { log($"Arithmetician aim failed: {e.Message}", true); }
-try { ValmafraJob.Install(exeBase, log); } catch (Exception e) { log($"Valmafra job failed: {e.Message}", true); }
-try { InvisibleAim.Install(exeBase, modDir, log); } catch (Exception e) { log($"invisible aim failed: {e.Message}", true); }
-try { InvisibleHide.Install(exeBase, modDir, log); } catch (Exception e) { log($"hidden invisible enemies failed: {e.Message}", true); }
-try { JobTreePanels.Install(exeBase, modDir, log); } catch (Exception e) { log($"Job Tree panels failed: {e.Message}", true); }
-try { HiddenJobUnlock.Install(exeBase, modDir, log); } catch (Exception e) { log($"Hidden job unlock failed: {e.Message}", true); }
-try { PrestigeJobs.Install(exeBase, modDir, log); } catch (Exception e) { log($"Prestige jobs failed: {e.Message}", true); }
-try { DarkKnightKit.Install(exeBase, modDir, log); } catch (Exception e) { log($"Dark Knight spells failed: {e.Message}", true); }
-        try { PartyScale.Install(exeBase, modDir, log); } catch (Exception e) { log($"level scale failed: {e.Message}", true); } // N6 E5/E7
-        try { LookPoolWide.Install(exeBase, modDir, log); } catch (Exception e) { log($"HD looks (test) failed: {e.Message}", true); } // N6 E14, Tests\\hdlooks.txt
+        if (!Skipped("HardMode")) try { HardMode.Install(exeBase, modDir, log); } catch (Exception e) { log($"Hard mode failed: {e.Message}", true); } // Tactician: units, not stats
+if (!Skipped("OilCheck")) try { OilCheck.Install(exeBase, modDir, log); } catch (Exception e) { log($"Oil check failed: {e.Message}", true); }
+if (!Skipped("AiTuning")) try { AiTuning.Install(exeBase, modDir, log); } catch (Exception e) { log($"enemy AI tuning failed: {e.Message}", true); }
+if (!Skipped("ArithAim")) try { ArithAim.Install(exeBase, modDir, log); } catch (Exception e) { log($"Arithmetician aim failed: {e.Message}", true); }
+if (!Skipped("ValmafraJob")) try { ValmafraJob.Install(exeBase, log); } catch (Exception e) { log($"Valmafra job failed: {e.Message}", true); }
+if (!Skipped("InvisibleAim")) try { InvisibleAim.Install(exeBase, modDir, log); } catch (Exception e) { log($"invisible aim failed: {e.Message}", true); }
+if (!Skipped("InvisibleHide")) try { InvisibleHide.Install(exeBase, modDir, log); } catch (Exception e) { log($"hidden invisible enemies failed: {e.Message}", true); }
+if (!Skipped("JobTreePanels")) try { JobTreePanels.Install(exeBase, modDir, log); } catch (Exception e) { log($"Job Tree panels failed: {e.Message}", true); }
+if (!Skipped("HiddenJobUnlock")) try { HiddenJobUnlock.Install(exeBase, modDir, log); } catch (Exception e) { log($"Hidden job unlock failed: {e.Message}", true); }
+if (!Skipped("PrestigeJobs")) try { PrestigeJobs.Install(exeBase, modDir, log); } catch (Exception e) { log($"Prestige jobs failed: {e.Message}", true); }
+if (!Skipped("DarkKnightKit")) try { DarkKnightKit.Install(exeBase, modDir, log); } catch (Exception e) { log($"Dark Knight spells failed: {e.Message}", true); }
+        if (!Skipped("PartyScale")) try { PartyScale.Install(exeBase, modDir, log); } catch (Exception e) { log($"level scale failed: {e.Message}", true); } // N6 E5/E7
+        if (!Skipped("LookPoolWide")) try { LookPoolWide.Install(exeBase, modDir, log); } catch (Exception e) { log($"HD looks (test) failed: {e.Message}", true); } // N6 E14, Tests\\hdlooks.txt
         // core step 4 (2.36.0): Dual Wield x0.8 and the gear effects are defaults; Tests\nodwpenalty.txt / nogeareffects.txt turn them off
         WeaponHooks.DwPenaltyOn = !File.Exists(Path.Combine(modDir, "Tests", "nodwpenalty.txt"));
         BraveStacks.On = File.Exists(Path.Combine(modDir, "Tests", "bravestacks.txt")); // 2.32.0 test: temporary Brave/Faith, nothing kept
@@ -87,45 +95,45 @@ try { DarkKnightKit.Install(exeBase, modDir, log); } catch (Exception e) { log($
         GearEffects.On = !File.Exists(Path.Combine(modDir, "Tests", "nogeareffects.txt")); // knives +1 Speed, flails -1 Speed and knockback, armor -1 Move
         WeaponHooks.ProcStackOn = File.Exists(Path.Combine(modDir, "Tests", "procstack.txt")); // 2.18.0 test: spell + status on one weapon
         DamageCore.On = !File.Exists(Path.Combine(modDir, "Tests", "oldcore.txt")); // core 3.0 step 2: on unless this test file exists
-        try { DamageCore.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { DamageCore.On = false; log($"damage core failed: {e.Message}", true); }
+        if (!Skipped("DamageCore")) try { DamageCore.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { DamageCore.On = false; log($"damage core failed: {e.Message}", true); }
         try { _weaponHooks = new WeaponHooks(exe, hooks, exeBase, log); } catch (Exception e) { log($"weapon hooks failed: {e.Message}", true); }
         EvasionHooks.KnightParry = config.GenericInnates == OnOff.On;
-        try { EvasionHooks.Install(exe, hooks, exeBase, Path.Combine(modDir, "ItemEvasion.txt"), log, _keep); } catch (Exception e) { log($"item evasion failed: {e.Message}", true); }
-        try { PotionHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"hybrid potions failed: {e.Message}", true); }
+        if (!Skipped("EvasionHooks")) try { EvasionHooks.Install(exe, hooks, exeBase, Path.Combine(modDir, "ItemEvasion.txt"), log, _keep); } catch (Exception e) { log($"item evasion failed: {e.Message}", true); }
+        if (!Skipped("PotionHooks")) try { PotionHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"hybrid potions failed: {e.Message}", true); }
         AreaPreview.On = File.Exists(Path.Combine(modDir, "Tests", "areapreview.txt")); // 2.20.0 probe; 2.24.0 area damage in the forecast box (logs need Logs\enable.txt)
-        try { AreaPreview.Install(exe, hooks, log); } catch (Exception e) { log($"area preview failed: {e.Message}", true); }
-        try { GearEffects.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"gear effects test failed: {e.Message}", true); }
-        try { ThrowAim.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Throw/Aimed Shot stats failed: {e.Message}", true); }
-        try { PrayerHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Prayer failed: {e.Message}", true); }
-        try { MonkArts.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Cyclone/Pummel failed: {e.Message}", true); }
-        try { GeomancyCore.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Geomancy core failed: {e.Message}", true); }
-        try { LimitBlades.Install(exe, exeBase, log); } catch (Exception e) { log($"Limit blades failed: {e.Message}", true); }
-        try { TrapHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Traps failed: {e.Message}", true); }
-        try { HeavenNether.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Heaven/Nether failed: {e.Message}", true); }
-        try { StandFast.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Stand Fast failed: {e.Message}", true); }
-        try { SquireGuard.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Defend / Guardian failed: {e.Message}", true); }
-        try { DreadMarch.Install(exe, exeBase, log); } catch (Exception e) { log($"Dread March failed: {e.Message}", true); }
-        try { SignatureGear.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"signature weapons failed: {e.Message}", true); }
-        try { AxeCleave.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"axe cleave failed: {e.Message}", true); }
-        try { MoveHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"after-move hooks failed: {e.Message}", true); }
-        try { ShopRepair.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"Repair failed: {e.Message}", true); }
-        try { DenReturns.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"Den returns failed: {e.Message}", true); }
-        try { ExtraSpoils.Install(exe, hooks, exeBase, log, _keep); ExtraSpoils.Providers.Add(DenReturns.GenjiSpoils); ExtraSpoils.Providers.Add(DenReturns.StolenSpoils); DynamicLoot.Base = exeBase; ExtraSpoils.Providers.Add(DynamicLoot.Provide); } catch (Exception e) { log($"extra spoils failed: {e.Message}", true); }
-        try { GilLog.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"gil log failed: {e.Message}", true); }
-        try { ReactionHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"reaction hooks failed: {e.Message}", true); }
+        if (!Skipped("AreaPreview")) try { AreaPreview.Install(exe, hooks, log); } catch (Exception e) { log($"area preview failed: {e.Message}", true); }
+        if (!Skipped("GearEffects")) try { GearEffects.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"gear effects test failed: {e.Message}", true); }
+        if (!Skipped("ThrowAim")) try { ThrowAim.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Throw/Aimed Shot stats failed: {e.Message}", true); }
+        if (!Skipped("PrayerHooks")) try { PrayerHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Prayer failed: {e.Message}", true); }
+        if (!Skipped("MonkArts")) try { MonkArts.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Cyclone/Pummel failed: {e.Message}", true); }
+        if (!Skipped("GeomancyCore")) try { GeomancyCore.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Geomancy core failed: {e.Message}", true); }
+        if (!Skipped("LimitBlades")) try { LimitBlades.Install(exe, exeBase, log); } catch (Exception e) { log($"Limit blades failed: {e.Message}", true); }
+        if (!Skipped("TrapHooks")) try { TrapHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Traps failed: {e.Message}", true); }
+        if (!Skipped("HeavenNether")) try { HeavenNether.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Heaven/Nether failed: {e.Message}", true); }
+        if (!Skipped("StandFast")) try { StandFast.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Stand Fast failed: {e.Message}", true); }
+        if (!Skipped("SquireGuard")) try { SquireGuard.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Defend / Guardian failed: {e.Message}", true); }
+        if (!Skipped("DreadMarch")) try { DreadMarch.Install(exe, exeBase, log); } catch (Exception e) { log($"Dread March failed: {e.Message}", true); }
+        if (!Skipped("SignatureGear")) try { SignatureGear.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"signature weapons failed: {e.Message}", true); }
+        if (!Skipped("AxeCleave")) try { AxeCleave.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"axe cleave failed: {e.Message}", true); }
+        if (!Skipped("MoveHooks")) try { MoveHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"after-move hooks failed: {e.Message}", true); }
+        if (!Skipped("ShopRepair")) try { ShopRepair.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"Repair failed: {e.Message}", true); }
+        if (!Skipped("DenReturns")) try { DenReturns.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"Den returns failed: {e.Message}", true); }
+        if (!Skipped("ExtraSpoils")) try { ExtraSpoils.Install(exe, hooks, exeBase, log, _keep); ExtraSpoils.Providers.Add(DenReturns.GenjiSpoils); ExtraSpoils.Providers.Add(DenReturns.StolenSpoils); DynamicLoot.Base = exeBase; ExtraSpoils.Providers.Add(DynamicLoot.Provide); } catch (Exception e) { log($"extra spoils failed: {e.Message}", true); }
+        if (!Skipped("GilLog")) try { GilLog.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"gil log failed: {e.Message}", true); }
+        if (!Skipped("ReactionHooks")) try { ReactionHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"reaction hooks failed: {e.Message}", true); }
         PerformerHooks.HurtAllies = File.Exists(Path.Combine(modDir, "Tests", "hurtallies.txt"));
         PerformerHooks.EncoreApply = File.Exists(Path.Combine(modDir, "Tests", "encoreapply.txt"));
-        try { DialogProbe.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"dialog probe failed: {e.Message}", true); }
-        try { ZodiacMarks.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"zodiac marks failed: {e.Message}", true); }
-        try { PerformerHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Performer hooks failed: {e.Message}", true); }
-        try { BraveStacks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Brave/Faith stacks failed: {e.Message}", true); }
-        try { BattleItems.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"N1 items failed: {e.Message}", true); }
+        if (!Skipped("DialogProbe")) try { DialogProbe.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"dialog probe failed: {e.Message}", true); }
+        if (!Skipped("ZodiacMarks")) try { ZodiacMarks.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"zodiac marks failed: {e.Message}", true); }
+        if (!Skipped("PerformerHooks")) try { PerformerHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Performer hooks failed: {e.Message}", true); }
+        if (!Skipped("BraveStacks")) try { BraveStacks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Brave/Faith stacks failed: {e.Message}", true); }
+        if (!Skipped("BattleItems")) try { BattleItems.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"N1 items failed: {e.Message}", true); }
         GeomancerInnate.On = config.GenericInnates == OnOff.On;
-        try { GeomancerInnate.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Geomancer innate failed: {e.Message}", true); }
-        try { Weather.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"weather failed: {e.Message}", true); } // 2.31.0 WIP: off unless Weather.txt is in the mod folder
-        try { HpCapTest.Install(exe, hooks, exeBase, modDir, log); } catch (Exception e) { log($"HP cap test failed: {e.Message}", true); }
-        try { CrystalTimer.Install(exe, exeBase, log); } catch (Exception e) { log($"crystal timer failed: {e.Message}", true); }
-        try { GenderLocks.Install(exe, exeBase, log); } catch (Exception e) { log($"gender locks failed: {e.Message}", true); }
+        if (!Skipped("GeomancerInnate")) try { GeomancerInnate.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Geomancer innate failed: {e.Message}", true); }
+        if (!Skipped("Weather")) try { Weather.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"weather failed: {e.Message}", true); } // 2.31.0 WIP: off unless Weather.txt is in the mod folder
+        if (!Skipped("HpCapTest")) try { HpCapTest.Install(exe, hooks, exeBase, modDir, log); } catch (Exception e) { log($"HP cap test failed: {e.Message}", true); }
+        if (!Skipped("CrystalTimer")) try { CrystalTimer.Install(exe, exeBase, log); } catch (Exception e) { log($"crystal timer failed: {e.Message}", true); }
+        if (!Skipped("GenderLocks")) try { GenderLocks.Install(exe, exeBase, log); } catch (Exception e) { log($"gender locks failed: {e.Message}", true); }
         try { GenderLocks.InstallPerformer(exe, hooks, exeBase, log); } catch (Exception e) { log($"Performer job failed: {e.Message}", true); }
         FallenHooks.Dir = modDir;
         try { _fallenHooks = new FallenHooks(exe, hooks, exeBase, log); } catch (Exception e) { log($"fallen units failed: {e.Message}", true); }
@@ -134,7 +142,7 @@ try { DarkKnightKit.Install(exeBase, modDir, log); } catch (Exception e) { log($
         bool sharedJp = false;
         try { sharedJp = loader.GetActiveMods().Any(m => m.Generic.ModId.Equals("fftivc.mechanics.sharedjp", StringComparison.OrdinalIgnoreCase)); } catch { }
         // 2.8.8: the safer probe (2.8.6's crashed opening the menu): reads 2.5 s after a request, on a frame tick.
-        try { UiTextProbe.Install(exe, hooks, log); } catch (Exception e) { log($"UI text probe failed: {e.Message}", true); }
+        if (!Skipped("UiTextProbe")) try { UiTextProbe.Install(exe, hooks, log); } catch (Exception e) { log($"UI text probe failed: {e.Message}", true); }
         ReactionHooks.TestCounter = File.Exists(Path.Combine(modDir, "Tests", "secondreaction.txt")); // 2.11.0 fall-through test
         ReactionHooks.TestNature = File.Exists(Path.Combine(modDir, "Tests", "naturewrath.txt")); // 2.12.0: Nature's Wrath also answers weapon hits (probe)
         UiTextProbe.GateOff = File.Exists(Path.Combine(modDir, "Tests", "uigate-off.txt")); // 2.10.7 A/B timing switch

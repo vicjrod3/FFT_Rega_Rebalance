@@ -48,7 +48,10 @@ internal static unsafe class SignatureGear
         _log = log;
         nint a = exe.Find(Sig);
         if (a == 0) { log("Signature weapons: game code not found - off.", true); return; }
-        _hook = hooks.CreateHook<ApplyFn>(_fn = OnApply, (long)a).Activate();
+        // The routine is a leaf that only changes al and dl, and two callers (0x275C4B, 0x2760B6) pass rcx on to the next
+        // call without reloading it. A managed hook clobbers rcx, so the work pointer became stack garbage and opening the
+        // party menu crashed (2026-12-31 test run). The stub keeps rcx and r8-r11 as the game expects.
+        _hook = RegSave.CreateHook<ApplyFn>(hooks, _fn = OnApply, (long)a, 1, 8, 9, 10, 11).Activate();
         keep.Add(_hook);
         log($"Signature weapons: unique characters keep their weapon types in any job (hook at 0x{a - baseAddress:X}).", false);
     }
