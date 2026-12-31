@@ -345,3 +345,9 @@ With Logs\enable.txt:
     - With Logs\enable.txt, each of its turns logs "AI3: unit N: <stat> x <divisor> (K of yours hit…)".
     - Its Math Skill should hit mostly your units.
     - If it still hits its own side, tell me (the command row may be cached).
+14. **Valmafra (Sacred Blade):**
+    - In battle 499 she starts hidden, has Sacred Rites (Death, Steal Heart, Disbelief, Hesitation, Poison), Magick
+      Counter and Swiftspell.
+    - The job shows the name "Sacred Blade".
+    - In the 451 scene (beside Delita and Orlandeau), see whether she looks see-through or odd. If she does, tell me
+      and I'll drop the starting Invisible for that scene.

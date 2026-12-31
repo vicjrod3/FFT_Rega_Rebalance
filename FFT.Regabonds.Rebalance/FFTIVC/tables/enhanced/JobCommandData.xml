@@ -335,5 +335,17 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
       <ReactionSupportMovementId2>456</ReactionSupportMovementId2>
     </JobCommand>
+      <JobCommand>
+      <Id>142</Id> <!-- Sacred Rites (Valmafra's Sacred Blade, job 33; Regabond 2026-12-31 V1): Death, Steal Heart, Disbelief, Hesitation, Poison; Magick Counter, Swiftspell, Movement +1 -->
+      <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
+      <AbilityId1>30</AbilityId1>
+      <AbilityId2>109</AbilityId2>
+      <AbilityId3>50</AbilityId3>
+      <AbilityId4>57</AbilityId4>
+      <AbilityId5>28</AbilityId5>
+      <ReactionSupportMovementId1>435</ReactionSupportMovementId1>
+      <ReactionSupportMovementId2>482</ReactionSupportMovementId2>
+      <ReactionSupportMovementId3>486</ReactionSupportMovementId3>
+    </JobCommand>
   </Entries>
 </JobCommandTable>

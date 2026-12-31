@@ -102,6 +102,7 @@ internal static unsafe class PartyScale
     private static byte BattleLoad(nint entries)
     {
         OilCheck.Entries = entries;
+        try { ValmafraJob.Ensure(); } catch { }
         try
         {
             if (_redraw && entries != 0)

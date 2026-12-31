@@ -33,7 +33,11 @@ public static class EnemyLevels
     /// <summary>Fixed unit edits applied whatever the options (encounter, slot, byte offset, word). Regabond 2026-12-31:
     /// Elmdor in the Limberry Castle Keep fight (456) gets Safeguard (475) instead of Brawler (472) as his support, so
     /// his Genji set can't be stolen or broken; it is awarded when he is beaten (DenReturns.GenjiAward).</summary>
-    private static readonly (int Entry, int Slot, int Offset, ushort Value)[] Fixed = { (456, 0, 14, 475) };
+    private static readonly (int Entry, int Slot, int Offset, ushort Value)[] Fixed =
+    {
+        (456, 0, 14, 475),
+        (499, 0, 12, 435), (499, 0, 14, 482), (499, 0, 16, 486), // Valmafra (Sacred Blade): Magick Counter, Swiftspell, Movement +1
+    };
 
     /// <summary>N6 E3 (Regabond said yes 2026-12-31; research/battle_audit.md "E3 trophies"): story lieutenants drop one of
     /// the pieces they wear as their war trophy (ENTD byte 30), never a rare one (shop progress 16+). (encounter, slot,

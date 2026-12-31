@@ -307,7 +307,13 @@
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
-      <Id>33</Id>
+      <Id>33</Id> <!-- Sacred Blade (Valmafra; Regabond 2026-12-31 V1): skillset 142 set at runtime (ValmafraJob.cs), starts hidden -->
+      <EquippableItems>Knife, Rod, Robe, Clothing, Hat, HairAdornment, Perfume, Ring, Armlet, Cloak, Shoes, Unarmed</EquippableItems>
+      <StartingStatus>Invisible</StartingStatus>
+      <MPMultiplier>120</MPMultiplier>
+      <PAMultiplier>75</PAMultiplier>
+      <MAMultiplier>120</MAMultiplier>
+      <SpeedMultiplier>100</SpeedMultiplier>
       <CharacterEvasion>30</CharacterEvasion>
       <HPMultiplier>158</HPMultiplier> <!-- core 3.0 step 1: was 80 -->
       <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->

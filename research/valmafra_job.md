@@ -69,3 +69,19 @@ Nothing is built yet. Regabond picks an option, and then I build it.
 **V1.** It keeps her lore (a mage on the surface, an assassin underneath) and reuses existing abilities, so there's
 no new formula. The AI handles it already (Death, Charm, AI2's Faith value). It needs only a new skillset slot, a
 JobData row edit and text.
+
+## Built 2026-12-31: V1 Sacred Blade (Regabond's pick; untested)
+- **Skillset 142 "Sacred Rites"** (JobCommandData.xml; the row was empty in the exe and unused by any mod, command
+  kind 0): Death 30, Steal Heart 109, Disbelief 50 (Doubt Faith), Hesitation 57, Poison 28. Reaction, support,
+  movement: Magick Counter 435, Swiftspell 482, Movement +1 486.
+- **"Starts hidden":** StartingStatus Invisible, the same as our Thief and Ninja. No action id is spent on Vanish.
+- **Job 33** (JobData.xml and Options/Base): knives, rods, robes, clothes, hats, hair adornments, perfumes, rings,
+  armlets, cloaks, shoes. MP ×120, PA ×75, MA ×120, Speed ×100, evasion 30; HP ×158 unchanged.
+  - The skillset byte has no XML column, so ValmafraJob.cs writes 142 into job 33's row (image + 0x785E30 + 49 × 33)
+    at load and at each battle load.
+- **Text** (tools/valmafra_job.py): job 33 "Sacred Blade" and its description in every job.en.nxd copy;
+  "Sacred Rites" in every jobcommand.en.nxd copy, with Black Magicks' icon.
+- **Battle 499:** slot 0 gets Magick Counter, Swiftspell and Movement +1 (EnemyLevels.Fixed; they were random).
+  Level and gear stay as the battle sets them (random), so her numbers stay vanilla.
+- **Battle 451:** a level-1 scene actor. The skillset only matters if the scene gives her a turn. She may show
+  see-through there (starts Invisible); check it in the test run.
