@@ -29,8 +29,8 @@ two palettes into 16 colours.
 
 **(b) Hand-made combo sheets** for chosen pairs, plus a hook that picks the sprite by unit and job. That's the same
 system as the prestige sprites (B4).
-- FFHacktics has community sets of this kind for the classic game, such as sets of Ramza in generic jobs. I haven't
-  checked them; ffhacktics.com blocks automated reading.
+- I don't know of a complete set of this kind; a web search (2026-12-31) found none, but I haven't
+  searched the FFHacktics repository itself, which blocks automated reading. Regabond may find one there.
 - Classic sheets convert to HD with Scale2x, like the Paladin.
 
 ## Costs either way
