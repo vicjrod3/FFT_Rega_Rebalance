@@ -355,3 +355,9 @@ With Logs\enable.txt:
     - Attack, a single-target spell or Steal can't pick its tile.
     - An area spell (Fira, Curaga on yourself next to it) can be centred on or next to it and hits it.
     - Your own vanished units are unaffected, and enemies still can't target them.
+16. **Hidden invisible enemies (a), opt-in:** only with an empty file Tests\invishide.txt in the mod folder (plus
+    Logs\enable.txt for the probe):
+    - Is an enemy Thief, Ninja or Valmafra that starts hidden, or vanishes, not drawn at all?
+    - Does it reappear when it acts or the effect ends?
+    - Do its shadow, icons or tag still show?
+    - Send me the battle log lines starting "hidden invisible enemies".

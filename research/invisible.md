@@ -68,3 +68,27 @@ Thieves and Ninjas stay visible.
 - **Switch:** Tests\noinvisaim.txt. With Logs\enable.txt, the battle log shows "invisible enemies: N tile(s) left
   out…".
 - **To confirm in game:** that record byte +1 is the effect area. If area spells also refuse her tile, it isn't.
+
+## Route (a): the hide bit (static read, 2026-12-31)
+- **There's no "hidden" look in the game.** Invisible is status 19; BattleUnit_SetStatusVisual gets argument 20 and
+  sets mask 0x10 (table 0x6735D0[20]) on the scene object's +0x160.
+- **What that does:** SceneUnit_ApplyStatusVisuals (0x1FAFA5) turns it into draw flags +0x18 |= 1, &= ~0x60, the
+  semi-transparent draw. No other code tests that bit.
+- **SceneUnit_Draw (0x26D200)** draws nothing when:
+  - the depth +0x138 is outside 1..383 (unsafe: result labels then never finish and the battle stalls, per TIC), or
+  - **the body word +0x1F8 is 0.**
+- **The deployment screen itself** saves and restores that word to take units off the picture (Deployment_Start and
+  its restore), so zeroing it is the game's own hide.
+
+## Built 2026-12-31: route (a) as a test (InvisibleHide.cs; OFF unless Tests\invishide.txt exists; untested)
+- **Hook:** the entry of BattleUnit_SetStatusVisual (0x1FB064). It runs only when a status look changes.
+- **Hiding:** when Invisible turns on for a unit that is neither player-controlled nor on team 0, the body word is
+  saved and zeroed. When it turns off (its own action, end of the effect, KO), the saved value is put back. The saved
+  list is cleared at each battle load.
+- **Probe:** with Logs\enable.txt, each change logs "hidden invisible enemies: unit N: hidden / shown again /
+  Invisible again, body word X".
+- **Unknowns for the test:**
+  - Does the motion code write the word back, so the unit reappears by itself?
+  - Is a starting Invisible's look applied after the scene object exists? If not, a unit that starts hidden is drawn
+    see-through, not hidden.
+  - Do the shadow, the status icons and the HP tag still show?
