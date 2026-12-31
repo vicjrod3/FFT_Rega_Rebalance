@@ -112,7 +112,9 @@ internal static unsafe class JobScreenPages
     private static int _menuState;
     private static readonly byte[] _pageOneData = new byte[JobDataLen];
     private static readonly byte[] _popupKeep = new byte[JobDataLen];
-    private static bool _logOn, _quiet, _prestigeOn;
+    private static bool _logOn, _quiet, _prestigeOn, _levelFix;
+    private static nint _fillMenu;              // the menu FillSlot last drew into
+    private static int _lastUnit = -1;          // the menu unit the screen's list was last built for
     private static Action<string, bool>? _log;
 
     public static void Install(nint b, IReloadedHooks? hooks, string modDir, Action<string, bool> log)
@@ -129,6 +131,7 @@ internal static unsafe class JobScreenPages
         _slotRoots = *(int*)(b + SlotRootsLea + 6);
         _jobList = b + ScreenList;
         _prestigeOn = File.Exists(Path.Combine(modDir, "Tests", "prestigelist.txt"));
+        _levelFix = !File.Exists(Path.Combine(modDir, "Tests", "nohiddenlevel.txt"));
 
         _select = hooks.CreateWrapper<SelectFn>((long)(b + SelectSlot), out _);
         _cursor = hooks.CreateWrapper<CursorFn>((long)(b + RefreshCursor), out _);
@@ -216,7 +219,40 @@ internal static unsafe class JobScreenPages
         if (!_dontReset && _page > 0) SlotVisibility(_menu, true);
         byte r = _build!.OriginalFunction();
         if (!_dontReset) { _page = 0; _menu = 0; }
+        if (_page == 0 && _menuState != 1402 && _menuState != 1404 && _menuState != 1409) OpenOnCurrentJob();
         return r;
+    }
+
+    // The screen opens with the cursor on the unit's job; for a job on page two the game finds no cell for it, so
+    // page two is drawn and the cursor put on that job (Regabond 2026-12-31: it used to land on page one).
+    private static void OpenOnCurrentJob()
+    {
+        nint menu = _fillMenu;
+        if (menu == 0 || _lastUnit < 0) return;
+        nint u = *(nint*)(_b + MenuUnits + _lastUnit * 8);
+        if (u == 0) return;
+        int job = *(ushort*)(u + 0x24);
+        ReadList();
+        int k = -1;
+        for (int i = 0; i < _hidden; i++) if ((_orig[Hidden0 + i] & 0x3FF) == job) { k = i; break; }
+        if (k < 0) return;
+        Marshal.Copy(menu + JobData, _pageOneData, 0, JobDataLen);
+        int index = TopRow + k;
+        Quiet(true);
+        _page = 1;
+        _menu = menu;
+        DrawList();
+        *(int*)(menu + Cursor) = index;
+        bool keep = _dontReset;
+        _dontReset = true;
+        _build!.OriginalFunction();
+        _dontReset = keep;
+        _select!(menu, index, 0);
+        *(int*)(menu + Cursor) = index;
+        _cursor!(menu);
+        SlotVisibility(menu, false);
+        Quiet(false);
+        Log($"opened on page 2 at the unit's job {job} (cursor {index})");
     }
 
     private static bool IsExtra(int job)
@@ -247,6 +283,8 @@ internal static unsafe class JobScreenPages
         int n = _list!.OriginalFunction(unit, list, mode);
         if (list != _jobList) return n;
         if (_quiet) { DrawList(); return n; }
+        _lastUnit = unit;
+        if (_levelFix) HiddenLevelOne(unit);
         if (!_prestigeOn) return n;
         ushort* l = (ushort*)list;
         if ((l[0] & 0x3FF) != 0x4A || n < Hidden0 || n > 22) return n;     // generics only
@@ -263,6 +301,20 @@ internal static unsafe class JobScreenPages
         l[n] = 0xFFFF;
         if (added.Length > 0) Log($"unit {unit}: prestige jobs listed: {added}");
         return n;
+    }
+
+    // An unlocked Dark Knight / Onion Knight that was never played has level 0 (the game packs levels from total JP
+    // for job indices 0..19 only), so the Status header showed "Lv. --". It gets level 1, as every other unlocked job
+    // has (Regabond 2026-12-31). Unlock bits at +0x78 (index i = bit 0x800000 >> i: 20 = 0x08, 21 = 0x04 of +0x7A).
+    // Tests\nohiddenlevel.txt turns it off.
+    private static void HiddenLevelOne(byte unit)
+    {
+        nint u = *(nint*)(_b + MenuUnits + unit * 8);
+        if (u == 0) return;
+        byte unlock = *(byte*)(u + 0x7A);
+        byte* lv = (byte*)(u + UnitLevels);
+        if ((unlock & 0x08) != 0 && Level(lv, 20) == 0) { lv[10] = (byte)((lv[10] & 0x0F) | 0x10); Log($"unit {unit}: Dark Knight level 0 -> 1"); }
+        if ((unlock & 0x04) != 0 && Level(lv, 21) == 0) { lv[10] = (byte)((lv[10] & 0xF0) | 0x01); Log($"unit {unit}: Onion Knight level 0 -> 1"); }
     }
 
     private static void SetPage(nint a1, nint a2, int page, int index)
@@ -336,6 +388,7 @@ internal static unsafe class JobScreenPages
 
     private static void OnFillSlot(nint a1, nint jobData, int index)
     {
+        _fillMenu = a1;
         // an unlocked hidden job not yet played is level 0; the game shows its level as 1 (as GenericJobs does)
         if (_page > 0 && index >= TopRow && index < TopRow + _hidden && *(int*)(jobData + 0x44) < 1) *(int*)(jobData + 0x44) = 1;
         _fill!.OriginalFunction(a1, jobData, index);
