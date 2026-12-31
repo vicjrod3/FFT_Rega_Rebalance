@@ -34,6 +34,8 @@ Build eded452 (Defend, Guardian, teststock), switches encoreapply.txt + teststoc
    victory list and in the inventory once ("Genji set: ... all four pieces were on the victory list").
 3. Weapons whose edits were lost at start before 475f202: knight swords two-handed (no shield), MA weapons not dual-wieldable,
    Gastrophetes range 5, Orochi Water + Poison.
+5. WotL items on the victory list: read the "extra spoils probe" line after any win (research/wotl_inventory.md).
+   If it says "allowed", a stolen WotL item should be listed and in the inventory once afterwards.
 4. Sagittarius pierce ("sagittarius pierce" lines), Materia Blade max MP +30 on the status screen, Genji Gloves -> second
    weapon offered in the equip menu, Genji Armor Regen at battle start.
 

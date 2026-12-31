@@ -26,6 +26,37 @@ internal sealed unsafe class ExtraSpoils
     [Function(CallingConventions.Microsoft)] public delegate int CollectFn(byte* spoils);
     private IHook<CollectFn>? _hook; private CollectFn? _fn;
     private static byte* _units;
+    private static byte* _base;
+    /// <summary>Highest item id the victory list may hold: 0x104 in the base game; 0x13B when WotL Restoration has moved
+    /// the item bag (checked each won battle, see <see cref="BagCheck"/>).</summary>
+    public static int MaxId = 0x104;
+
+    // WotL items (2026-12-31, research/wotl_inventory.md). The game keeps one count byte per item id 0..260 at image
+    // +0x11A7C00. WotL Restoration (Dana Crysalis) moves that bag to a larger page and rewrites the code operands that
+    // address it ("Item expansion armed", "relocated bag" in its log), and lists its own items as rewards. The victory
+    // page's handout adds 1 at [id + bag] (0x2CA084, operand at +0x0C) and first asks the owned count (0x278FEC, operand
+    // at 0x279003). WotL ids are listed only when both operands no longer point at the vanilla 261-byte bag; otherwise
+    // they would be written past it, and they keep the old return path.
+    private const int AwardSite = 0x2CA07C, CountSite = 0x278FF1, VanillaBag = 0x11A7C00;
+    private static readonly byte[] AwardBytes = { 0x4A, 0x63, 0x84, 0x3F, 0x60, 0xCF, 0x76, 0x03, 0x42, 0xFE, 0x84, 0x38 };
+    private static readonly byte[] CountBytes = { 0x44, 0x0F, 0xB7, 0xD9, 0x48, 0x8D, 0x1D };
+    private static readonly byte[] CountTail = { 0x45, 0x33, 0xC0, 0x41, 0x0F, 0xB6, 0x94, 0x1B };
+    private static string _lastCheck = "";
+
+    private static bool Matches(byte* at, byte[] want) { for (int i = 0; i < want.Length; i++) if (at[i] != want[i]) return false; return true; }
+
+    /// <summary>Reads the two bag operands (no writes). Returns true when both were moved off the vanilla bag.</summary>
+    private static bool BagCheck(out string what)
+    {
+        byte* a = _base + AwardSite, c = _base + CountSite;
+        string aw = !Matches(a, AwardBytes) ? "award site changed" : $"award bag +0x{*(int*)(a + 12):X}";
+        string ct = !Matches(c, CountBytes) || !Matches(c + 11, CountTail) ? "count site changed" : $"count bag +0x{*(int*)(c + 19):X}";
+        bool moved = Matches(a, AwardBytes) && *(int*)(a + 12) != VanillaBag
+                  && Matches(c, CountBytes) && Matches(c + 11, CountTail) && *(int*)(c + 19) != VanillaBag
+                  && *(int*)(a + 12) == *(int*)(c + 19);
+        what = $"{aw}, {ct} -> WotL ids {(moved ? "allowed (bag moved)" : "kept off the list")}";
+        return moved;
+    }
     private static Action<string, bool>? _log;
 
     /// <summary>True when the hook is in: providers' items reach the victory page.</summary>
@@ -39,6 +70,7 @@ internal sealed unsafe class ExtraSpoils
         nint c = exe.Find(CollectSig);
         if (c == 0) { log("extra spoils: the spoils routine wasn't found - extra items go straight to the inventory.", true); return; }
         _units = (byte*)(c + 0x18 + exe.Int32At(c + 0x14));   // lea r10, [rip+units]
+        _base = (byte*)baseAddress;
         var h = new ExtraSpoils();
         h._hook = hooks.CreateHook<CollectFn>(h._fn = h.OnCollect, (long)c).Activate();
         keep.Add(h);
@@ -51,12 +83,14 @@ internal sealed unsafe class ExtraSpoils
         int r = _hook!.OriginalFunction(spoils);
         try
         {
+            MaxId = BagCheck(out string bag) ? 0x13B : 0x104;
+            if (BattleLog.On && bag != _lastCheck) { BattleLog.Write($"extra spoils probe: {bag}"); _lastCheck = bag; }
             int count = spoils[CountAt];
             int cap = Math.Min(Words, Entries - (*(int*)(spoils + GilAt) != 0 ? 1 : 0));
             var added = new List<int>();
             bool TryAdd(int id)
             {
-                if (count >= cap || id <= 0 || id > 0x104) return false;
+                if (count >= cap || id <= 0 || id > MaxId) return false;
                 *(ushort*)(spoils + 2 * count) = (ushort)id; count++; added.Add(id);
                 return true;
             }
