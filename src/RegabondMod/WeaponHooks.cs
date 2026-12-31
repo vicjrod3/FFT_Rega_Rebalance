@@ -598,6 +598,7 @@ internal sealed unsafe class WeaponHooks
             default: return false;
         }
         *(short*)_xa = Math.Max((short)1, v);
+        HalfIfPierced(id);
         if (type == TypeAxe && id != Francisca && _defender != 0) // step 3 (2.35.0): the cleave's side tiles take half, allies too; B1c (2026-12-31): Francisca hits them in full
         {
             byte* d = *(byte**)_defender;
@@ -609,6 +610,17 @@ internal sealed unsafe class WeaponHooks
         }
         return true;
     }
+
+    /// <summary>B1k (2026-12-31): a unit hit by a Sagittarius Attack off the chosen tile (the tile behind) takes half.</summary>
+    private void HalfIfPierced(ushort id)
+    {
+        if (id != Sagittarius || _defender == 0 || AxeCleave.PierceX < 0) return;
+        byte* d = *(byte**)_defender;
+        if (d == null || (d[0x4F] == AxeCleave.PierceX && d[0x50] == AxeCleave.PierceY)) return;
+        *(short*)_xa = (short)Math.Max(1, (*(short*)_xa + 1) / 2);
+        if (BattleLog.On) BattleLog.Write($"sagittarius pierce: {BattleLog.Unit(d)} behind the target takes half (XA {*(short*)_xa})");
+    }
+    private const ushort Sagittarius = 274;
 
     private void OnWeaponXaInner()
     {
@@ -640,6 +652,7 @@ internal sealed unsafe class WeaponHooks
             if (a != null) *(short*)_xa = (short)((a[0x3E] + a[0x3F]) / 2);
             return;
         }
+        HalfIfPierced(id);
         byte type = *(byte*)(_itemData!(id) + 5);
         if (type == TypeGun) // guns on a weapon formula (magic guns): the same multiplier as the gun routine; YA is WP
         {

@@ -23,6 +23,10 @@ namespace FFT.Regabonds.Rebalance;
 /// reason. So 0x281C24 is hooked too, with the same Tri-Attack area, and every foe on the 3 tiles is hit.</item>
 /// </list>
 /// 2.19.0: the cleave replaces the axes' old Ashura cast (their ItemWeaponData rows are back to formula 1, no option).
+/// Sagittarius pierce (Regabond 2026-12-31, B1k): an Attack with the Sagittarius Bow also marks the tile right behind the
+/// target, one step further along the line from the archer (the larger axis of the offset; both on an exact diagonal),
+/// on whatever level the unit standing there is. Allies there are hit too, like the cleave. WeaponHooks halves the
+/// damage of every unit not on the chosen tile (<see cref="PierceX"/>). Same two hooks, so no per-frame work.
 /// </summary>
 internal sealed unsafe class AxeCleave
 {
@@ -50,6 +54,9 @@ internal sealed unsafe class AxeCleave
     private byte* _units, _kindClass, _width, _tiles;
     /// <summary>The chosen target tile of the last axe cleave (x, y), for the side-tile half damage test.</summary>
     public static int MainX = -1, MainY = -1;
+    /// <summary>The chosen target tile of the last Sagittarius Attack (x, y), for the tile-behind half damage.</summary>
+    public static int PierceX = -1, PierceY = -1;
+    private const ushort Sagittarius = 274;
 
     public static void Install(ExeImage exe, IReloadedHooks hooks, nint baseAddress, Action<string, bool> log, List<object> keep)
     {
@@ -124,6 +131,36 @@ internal sealed unsafe class AxeCleave
         return r;
     }
 
+    /// <summary>The unit of a Sagittarius Bow weapon Attack, or null.</summary>
+    private byte* PierceAttacker(byte* rec)
+    {
+        int unit = rec[0];
+        if (unit >= Units || _kindClass[rec[1]] != ClassWeaponAttack) return null;
+        byte* u = _units + unit * UnitSize;
+        return u[1] == 0xFF || (*(ushort*)(u + URight) != Sagittarius && *(ushort*)(u + ULeft) != Sagittarius) ? null : u;
+    }
+
+    /// <summary>After the game marked the target tile: marks the tile of a unit standing right behind it.</summary>
+    private void Pierce(byte* rec, byte* u, string where)
+    {
+        int tx = *(short*)(rec + 0xC), ty = *(short*)(rec + 0x10);
+        PierceX = tx; PierceY = ty;
+        int dx = tx - u[0x4F], dy = ty - u[0x50];
+        int sx = Math.Sign(dx), sy = Math.Sign(dy);
+        if (Math.Abs(dx) > Math.Abs(dy)) sy = 0; else if (Math.Abs(dy) > Math.Abs(dx)) sx = 0;
+        if (sx == 0 && sy == 0) return;
+        int bx = tx + sx, by = ty + sy, hit = 0;
+        if (bx < 0 || by < 0 || bx >= *_width) return;
+        for (int k = 0; k < Units; k++)
+        {
+            byte* o = _units + k * UnitSize;
+            if (o[1] == 0xFF || o[0x4F] != bx || o[0x50] != by || k == rec[0]) continue;
+            int tile = bx + by * *_width + ((o[0x51] >> 7) << 8);
+            _tiles[tile * 8 + 5] |= 0x80; hit++;
+        }
+        if (BattleLog.On) BattleLog.Write($"sagittarius pierce ({where}): {BattleLog.Unit(u)} shoots ({tx},{ty}); tile behind ({bx},{by}) holds {hit} unit(s)");
+    }
+
     private int OnArea(byte* rec)
     {
         int res = Area(rec);
@@ -134,7 +171,13 @@ internal sealed unsafe class AxeCleave
     private int Area(byte* rec)
     {
         byte* u = AxeAttacker(rec);
-        if (u == null) return _hook!.OriginalFunction(rec);
+        if (u == null)
+        {
+            int o = _hook!.OriginalFunction(rec);
+            byte* p = PierceAttacker(rec);
+            if (p != null && o != -1) Pierce(rec, p, "target");
+            return o;
+        }
         int r = Cleave(rec, u, "target");
         if (r == -1) return _hook!.OriginalFunction(rec); // not a place Tri-Attack can reach: plain one-tile attack
         return r == 0 ? 1 : 0; // as the game's area routine maps its sub-routines' results
@@ -145,7 +188,13 @@ internal sealed unsafe class AxeCleave
     private int OnExecArea(byte* rec, byte* flags)
     {
         byte* u = AxeAttacker(rec);
-        if (u == null) return _execHook!.OriginalFunction(rec, flags);
+        if (u == null)
+        {
+            int o = _execHook!.OriginalFunction(rec, flags);
+            byte* p = PierceAttacker(rec);
+            if (p != null && o != -1) Pierce(rec, p, "hit");
+            return o;
+        }
         *flags = 0;
         int r = Cleave(rec, u, "hit");
         return r == -1 ? _execHook!.OriginalFunction(rec, flags) : 0;

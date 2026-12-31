@@ -44,7 +44,7 @@ ITEMS = {
     137: ('Diamond Shield', 'shield', 2, 0, 32, 6, 82, ('Grants', 'Protect (battle start)')),   # Diamond = Protect family
     138: ('Platinum Shield', 'shield', 2, 0, 24, 14, 84, ('Grants', 'Shell (battle start)')),   # Platinum = anti-magic family
     139: ('Crystal Shield', 'shield', 2, 0, 18, 20, 63, ('Immune', 'Stone')),
-    140: ('Genji Shield', 'shield', 1, 0, 38, 6, 83, ('Halves', 'Earth')),
+    140: ('Genji Shield', 'shield', 1, 0, 38, 6, None, ('Immune', 'Vampire')),   # Genji pieces (2026-12-31): row set by bland_build
     141: ('Kaiser Shield', 'shield', 3, 1, 22, 20, None, None),
     142: ('Venetian Shield', 'shield', 3, 1, 12, 30, None, None),
     143: ('Escutcheon II', 'shield', 0, 0, 50, 0, None, None),
@@ -116,7 +116,7 @@ DROP = {52: ('Buckler',), 76: ('Round Shield',), 78: ('Leather Plate',), 58: ('A
 # row 54 (Halves Holy in the first build) now belongs to tools/gear_families.py (Golden Helm)
 for row, add in ((52, 'Round Shield'), (76, 'Buckler'), (63, 'Crystal Shield'), (82, 'Genji Shield'),
                  (61, 'Elven Cloak'), (74, 'Featherweave Cloak'), (78, 'Adamant Vest'), (58, 'Leather Plate'),
-                 (84, 'Platinum Shield'), (83, 'Genji Shield'), (82, 'Diamond Shield')):
+                 (84, 'Platinum Shield'), (82, 'Diamond Shield')):
     def f(m):
         names = [x.strip() for x in m.group(2).split(',') if x.strip() not in DROP.get(row, ())]
         if add not in names: names.append(add)

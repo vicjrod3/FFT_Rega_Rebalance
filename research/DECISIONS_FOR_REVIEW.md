@@ -694,3 +694,14 @@ My calls inside it:
 - The Base copy now matches the live one again; bland_build.py keeps it synced.
 - New check before each install: tools/check_option_bases.py (exit 1 if any rebuilt table differs from its Base).
 - Installed ItemShopsData.xml: robocopy /XO can skip the live copy, but that's harmless. The repo's shop edits go through Options/Base, which the mod never writes at runtime, and the live file is rebuilt from it at start.
+
+## 2026-12-31: Genji pieces, Sagittarius pierce, Materia Blade MP (Regabond's answers; untested)
+- **Genji:** a themed bonus per piece, no set bonus. Theme: Elmdor, the undying vampire lord.
+  - Shield: immune Vampire (replaces halves Earth; same budget, 38/6).
+  - Helm: immune Blind and Sleep.
+  - Armor: Regen at battle start and immune Doom.
+  - Gloves: unchanged (PA +1, MA +1).
+  - In this build the set is sold after Kill Elmdor, not steal-only, so I kept it at normal tier.
+- **Sagittarius pierce:** the tile behind the target, in line from the archer, takes half; allies too, any height level. If the shot is off-axis, the tile behind is one step along the larger axis.
+- **Materia Blade:** +30 max MP in the equipment hook; a unit at full MP stays full.
+- bland_build's text helper had flipped trait order on every run; it's stable now.

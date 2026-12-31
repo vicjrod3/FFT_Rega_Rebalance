@@ -92,7 +92,23 @@
       <StrongElements>None</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>109</Id> <!-- bland_build: Vanguard Helm -->
+      <Id>109</Id> <!-- bland_build: Genji Armor -->
+      <PABonus>0</PABonus>
+      <MABonus>0</MABonus>
+      <SpeedBonus>0</SpeedBonus>
+      <MoveBonus>0</MoveBonus>
+      <JumpBonus>0</JumpBonus>
+      <InnateStatus>None</InnateStatus>
+      <ImmuneStatus>Doom</ImmuneStatus>
+      <StartingStatus>Regen</StartingStatus>
+      <AbsorbElements>None</AbsorbElements>
+      <NullifyElements>None</NullifyElements>
+      <HalveElements>None</HalveElements>
+      <WeakElements>None</WeakElements>
+      <StrongElements>None</StrongElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>110</Id> <!-- bland_build: Vanguard Helm -->
       <PABonus>0</PABonus>
       <MABonus>0</MABonus>
       <SpeedBonus>0</SpeedBonus>
@@ -108,7 +124,7 @@
       <StrongElements>None</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>110</Id> <!-- bland_build: Headband -->
+      <Id>111</Id> <!-- bland_build: Headband -->
       <PABonus>1</PABonus>
       <MABonus>0</MABonus>
       <SpeedBonus>0</SpeedBonus>
@@ -124,7 +140,7 @@
       <StrongElements>None</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>111</Id> <!-- bland_build: Lambent Hat -->
+      <Id>112</Id> <!-- bland_build: Lambent Hat -->
       <PABonus>0</PABonus>
       <MABonus>0</MABonus>
       <SpeedBonus>1</SpeedBonus>
@@ -140,7 +156,7 @@
       <StrongElements>None</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>112</Id> <!-- bland_build: Hairband -->
+      <Id>113</Id> <!-- bland_build: Hairband -->
       <PABonus>0</PABonus>
       <MABonus>0</MABonus>
       <SpeedBonus>0</SpeedBonus>
@@ -156,7 +172,7 @@
       <StrongElements>None</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>113</Id> <!-- bland_build: Barrette -->
+      <Id>114</Id> <!-- bland_build: Barrette -->
       <PABonus>0</PABonus>
       <MABonus>0</MABonus>
       <SpeedBonus>0</SpeedBonus>
@@ -172,7 +188,7 @@
       <StrongElements>None</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>114</Id> <!-- bland_build: Black Cowl -->
+      <Id>115</Id> <!-- bland_build: Black Cowl -->
       <PABonus>0</PABonus>
       <MABonus>0</MABonus>
       <SpeedBonus>0</SpeedBonus>
@@ -188,7 +204,7 @@
       <StrongElements>None</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>115</Id> <!-- bland_build: Maximillian -->
+      <Id>116</Id> <!-- bland_build: Maximillian -->
       <PABonus>0</PABonus>
       <MABonus>0</MABonus>
       <SpeedBonus>0</SpeedBonus>
@@ -204,7 +220,7 @@
       <StrongElements>None</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>116</Id> <!-- bland_build: Leather Clothing -->
+      <Id>117</Id> <!-- bland_build: Leather Clothing -->
       <PABonus>0</PABonus>
       <MABonus>0</MABonus>
       <SpeedBonus>0</SpeedBonus>
@@ -220,7 +236,7 @@
       <StrongElements>None</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>117</Id> <!-- bland_build: Luminous Robe -->
+      <Id>118</Id> <!-- bland_build: Luminous Robe -->
       <PABonus>0</PABonus>
       <MABonus>0</MABonus>
       <SpeedBonus>0</SpeedBonus>

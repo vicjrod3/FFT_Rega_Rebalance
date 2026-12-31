@@ -13,6 +13,8 @@ namespace FFT.Regabonds.Rebalance;
 /// <item>Body armor (item category 23, the "Armor" kind; not clothing or robes): -1 Move, except the Linen Cuirass (2026-12-31).</item>
 /// <item>Axes: the units on the two side tiles of the cleave take half damage (WeaponHooks, from AxeCleave's target tile).</item>
 /// <item>Wizard's Rod: Fire, Thunder or Blizzard (the rods' cantrip is always the lowest tier).</item>
+/// <item>Materia Blade: +30 max MP (B1a, 2026-12-31; weapons have no MP field). Added to max MP (+0x36, cap 999) after the
+/// game's rebuild, which starts from the job's MP each call; a unit at full MP stays full.</item>
 /// </list>
 /// How: item bonuses are unsigned (ItemAttributes adds PA/MA/Speed capped at 255), so a minus can't come from the tables.
 /// Unit_ApplyEquipment (0x2779EC) builds the totals (Speed +0x40 = min(base +0x3A + bonus, 50), Move +0x42 after the
@@ -24,7 +26,8 @@ internal sealed unsafe class GearEffects
     public static bool On;
     private const byte TypeKnife = 1, TypeFlail = 9, TypeArmor = 23;
     private const int USpeed = 0x40, UMove = 0x42, URight = 0x20, ULeft = 0x24, UBody = 0x1C;
-    private const ushort NinjaBlade = 11, IronSword = 21, GiantsAxe = 49, LinenCuirass = 173;
+    private const ushort NinjaBlade = 11, IronSword = 21, GiantsAxe = 49, LinenCuirass = 173, MateriaBlade = 32;
+    private const int UMp = 0x34, UMaxMp = 0x36, MateriaBladeMp = 30;
 
     private const string ApplySig = "48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 48 89 78 20 41 54 41 55 41 56 48 83 EC 20 " +
                                     "66 83 61 3C 00 4C 8D 71 3B FF C2 41 C6 06 00 48 8B D9 E8";
@@ -63,6 +66,13 @@ internal sealed unsafe class GearEffects
         if (speed != 0) u[USpeed] = (byte)Math.Clamp(u[USpeed] + speed, 1, 50);
         ushort body = *(ushort*)(u + UBody);
         if (Type(body) == TypeArmor && body != LinenCuirass && u[UMove] > 1) u[UMove]--; // B4a: the Linen Cuirass is light
+        if (ra == MateriaBlade || lb == MateriaBlade)
+        {
+            ushort max = *(ushort*)(u + UMaxMp), mp = *(ushort*)(u + UMp);
+            ushort nmax = (ushort)Math.Min(999, max + MateriaBladeMp);
+            *(ushort*)(u + UMaxMp) = nmax;
+            if (mp >= max) *(ushort*)(u + UMp) = nmax; // full stays full (the game clamped current MP to the old max)
+        }
         return r;
     }
 }

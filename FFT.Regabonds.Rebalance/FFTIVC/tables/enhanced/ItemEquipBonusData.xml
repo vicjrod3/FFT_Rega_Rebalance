@@ -292,7 +292,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <ImmuneStatus>Traitor</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>48</Id> <!-- Grand Helm -->
+      <Id>48</Id> <!-- Genji Helm, Grand Helm -->
       <MABonus>0</MABonus>
       <MoveBonus>0</MoveBonus>
       <ImmuneStatus>Blind, Sleep</ImmuneStatus>
@@ -303,7 +303,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <ImmuneStatus>Charm</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>50</Id> <!-- Lamia's Harp, Genji Helm -->
+      <Id>50</Id> <!-- Lamia's Harp -->
       <PABonus>0</PABonus>
       <MABonus>0</MABonus>
       <ImmuneStatus>Confuse</ImmuneStatus>
@@ -391,7 +391,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <StrongElements>Dark, Holy, Water, Earth, Wind, Ice, Lightning, Fire</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>67</Id> <!-- Red Hood, Vampire Cape -->
+      <Id>67</Id> <!-- Genji Shield, Red Hood, Vampire Cape -->
       <MABonus>0</MABonus>
       <InnateStatus>None</InnateStatus>
       <ImmuneStatus>Vampire</ImmuneStatus>
@@ -476,7 +476,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <StartingStatus>Protect</StartingStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>83</Id> <!-- Genji Shield, Plate Mail, Diamond Sword -->
+      <Id>83</Id> <!-- Plate Mail, Diamond Sword -->
       <InnateStatus>None</InnateStatus>
       <HalveElements>Earth</HalveElements>
     </ItemEquipBonus>

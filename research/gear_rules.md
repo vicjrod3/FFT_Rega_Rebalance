@@ -17,6 +17,7 @@
 | Two-handed only | Axes, bows, fell swords, flails and knight swords. Doublehand gives them no bonus: they don't have the "may be held in both hands" flag. | 2026-12-31 | research/handedness_notes.md |
 | No dual wield | The MA +2/+3 weapons, the Materia Blades and the Iron Sword can't be dual-wielded, so MA and PA stacking stays under the caps. | 2026-12-31 | research/handedness.md |
 | Doublehand | x1.5 on weapons that may be held in both hands. | 2.10 | WeaponHooks.cs |
+| Genji pieces | Each piece has its own bonus on Elmdor's theme (the undying vampire lord), no set bonus. | 2026-12-31 | tools/bland_build.py |
 | Onion set | Onion Knight only (game lock). Legendary tier, a bit above flat: sword WP 7, shield 40/40, helm HP 20, armour HP 44. | 2026-12-30 | research/bland_items.md |
 | Unique characters | Each keeps their signature weapon class in any job (Mustadio guns, Agrias/Meliadoul/Orlandeau swords and knight swords, Cloud every sword type, and so on). | 2026-12-30 | SignatureGear.cs |
 | Bonus rows | Rows 0-84 are the game's; WotL Restoration's 85-105 are its items; 106-254 are free for new bonuses (WotL Restoration's header). A row shared by items is never edited for one of them. | 2026-12-31 | tools/bland_build.py |

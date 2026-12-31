@@ -135,13 +135,13 @@ for line in rd(os.path.join(ROOT, 'research', 'bland_items.md')).splitlines():
         for nm in re.split(r'\s*[/,]\s*', re.sub(r'\(.*?\)', '', cells[1])):
             if nm: PROPS.setdefault(nm.strip().lower(), []).append(cells[0])
 # B refs Regabond approved on 2026-12-31 are built (research/bland_build.md); these stay open
-OPEN = {'B1k', 'B4e', 'B10'}
+OPEN = set()   # B1k, B4e/B10 and the Materia Blade's MP were built on 2026-12-31 too
 def is_open(ref): return ref in OPEN or not ref.startswith('B')
 CODE = {11: 'Speed +1 counted once with knives (code)', 21: 'Speed -1 (code); no dual wield', 49: 'Speed -1 (code)',
         265: 'side tiles take full damage (code); no cleave when thrown', 273: 'knockback 80% (code)',
         69: 'flail knockback plus Immobilize (code)', 263: 'gun proc 19% Slow (code)', 276: 'Jump damage x1.5 (code)',
         105: 'x2 damage to dragons and hydras (code)', 84: 'x2 damage to undead (code)', 173: 'no Move -1 (code)',
-        106: 'renamed Pike (text)', 32: 'MA +1 built; MP +30 pending (needs code)'}
+        106: 'renamed Pike (text)', 32: 'MP +30 (code)', 274: 'arrow pierces: the tile behind takes half (code)'}
 HREF = {}
 for i in (32, 256): HREF[i] = 'H1 (built)'
 for i in (33, 34, 35, 36, 37, 275): HREF[i] = 'H2 (built: two-handed only, WP 8)'

@@ -64,7 +64,11 @@ ROWS = {  # item id: (name, wanted row content)
     146: ('Iron Helm', full(ImmuneStatus='Sleep')),               # B5b
     148: ('Mythril Helm', full(MABonus=1)),                       # B5d (Mythril plan: MA +1)
     152: ('Platinum Helm', full(HalveElements='Holy')),           # B5e
-    155: ('Genji Helm', full(ImmuneStatus='Confuse')),            # B5f / B10 (no-hook version)
+    # Genji pieces (Regabond 2026-12-31: a themed bonus per piece, no set bonus). Theme: Elmdor, the undying vampire lord
+    # (the set is sold after Kill Elmdor, chapter 4). The Gloves keep PA +1, MA +1 (his blade and his spells).
+    140: ('Genji Shield', full(ImmuneStatus='Vampire')),          # the master can't be bitten (1 point, evasion 38/6 kept)
+    155: ('Genji Helm', full(ImmuneStatus='Blind, Sleep')),       # a night lord: sees in the dark, never sleeps
+    183: ('Genji Armor', full(StartingStatus='Regen', ImmuneStatus='Doom')),  # undying: Regen at battle start, immune Doom
     292: ('Vanguard Helm', full(InnateStatus='Protect', ImmuneStatus='Stop')),  # B5g
     163: ('Headband', full(PABonus=1, ImmuneStatus='Confuse')),   # B8a
     167: ('Lambent Hat', full(SpeedBonus=1, ImmuneStatus='Blind')),  # B8b
@@ -196,8 +200,7 @@ def eq(L, add=(), remove=()):
     i = next((j for j, l in enumerate(L) if l.startswith('<color=151>Equipped:</color>')), None)
     parts = [x.strip() for x in L[i].split('</color>', 1)[1].split(',')] if i is not None else []
     parts = [x for x in parts if x not in remove and not any(x.split(' ')[0] == a.split(' ')[0] and x.split(' ')[0] in ('PA', 'MA', 'Speed', 'Jump') for a in add)]
-    for a in add:
-        if a not in parts: parts.insert(0, a)
+    parts = [a for a in add] + [x for x in parts if x not in add]   # added traits first, in the given order
     if i is None:
         if parts: L.insert(1, tag('Equipped', ', '.join(parts)))
     elif parts: L[i] = tag('Equipped', ', '.join(parts))
@@ -205,7 +208,6 @@ def eq(L, add=(), remove=()):
     return L
 EV = lambda ph, mg: [x for x in ((f'Evasion +{ph}%' if ph else ''), (f'Magic evasion +{mg}%' if mg else '')) if x]
 TEXT = {
-    32: lambda L: eq(L, ['MA +1']),
     265: lambda L: put(L, 'On hit', 'strikes the front tile and both side tiles at full damage (allies too); no cleave when thrown'),
     267: lambda L: put(put(L, 'Element', 'Water'), 'On hit', '19% Poison'),
     268: lambda L: eq(L, EV(15, 0)),
@@ -237,7 +239,11 @@ TEXT = {
     146: lambda L: put(L, 'Immune', 'Sleep'),
     148: lambda L: eq(L, ['MA +1']),
     152: lambda L: put(L, 'Halves', 'Holy'),
-    155: lambda L: put(L, 'Immune', 'Confuse'),
+    140: lambda L: put(drop(L, 'Halves'), 'Immune', 'Vampire'),
+    155: lambda L: put(L, 'Immune', 'Blind, Sleep'),
+    183: lambda L: put(put(L, 'Grants', 'Regen (battle start)'), 'Immune', 'Doom'),
+    32: lambda L: eq(L, ['MA +1', 'MP +30']),
+    274: lambda L: put(L, 'On hit', 'the arrow pierces: a unit on the tile behind the target takes half (allies too)'),
     292: lambda L: put(put(L, 'Grants', 'Protect'), 'Immune', 'Stop'),
     163: lambda L: put(eq(L, ['PA +1']), 'Immune', 'Confuse'),
     167: lambda L: put(eq(L, ['Speed +1']), 'Immune', 'Blind'),

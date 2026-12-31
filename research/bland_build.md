@@ -11,7 +11,7 @@ changed it.
 
 | Ref | Original proposal | Regabond's response | Built | Rule that changed it |
 |---|---|---|---|---|
-| B1a | Materia Blade: MA +2 and immune Stop, or MA +3 | "MA +1 +30 MP" | MA +1 built; MP +30 not built yet (weapons have no MP field; needs code, see Pending) | none: technical |
+| B1a | Materia Blade: MA +2 and immune Stop, or MA +3 | "MA +1 +30 MP" | MA +1 (table) and max MP +30 (code, GearEffects; a unit at full MP stays full) | none |
 | B1c | Francisca: cleave hits both side tiles at full damage | "How is thrown handled? No cleave if thrown." | Full damage on the side tiles of its melee Attack. Throw is an ability, not the weapon Attack, so it never cleaves (the cleave hooks only take class 8, the weapon Attack). | none |
 | B1d | Golden Axe: Reraise at battle start | "You had mentioned using Holy damage for this instead?" | Already Holy attacks (Gold family); Reraise dropped | Gold family |
 | B1e | Orochi: Water, 19% Poison | approved | Water element, 19% Poison; formula set to 1 (it was WotL's formula 6 with Dark) | none |
@@ -20,7 +20,7 @@ changed it.
 | B6b | Mythril Shield add MA +1 | approved | Unchanged (immune Silence) | Mythril family + the shield value budget |
 | B16 | Mythril Knife MA +1 instead of Poison | approved | 19% Silence instead of Poison | Mythril family: magick, not MA +1 |
 | B28 | Black Cowl / Golden Helm both immune Doom; Black Cowl Doom + Undead | approved | Black Cowl immune Doom and Undead; Golden Helm keeps Faith at battle start | Gold family |
-| B6a / B10 / B5f / B4e | Genji set: set bonus needs a hook; no-hook version: Genji Shield halves Dark, Helm immune Confuse, Armor grants Protect | approved | Genji Helm immune Confuse. Genji Shield keeps halves Earth. Genji Armor not built. | Gold family owns Dark resist; Diamond owns Protect (Pending) |
+| B6a / B10 / B5f / B4e | Genji set: set bonus needs a hook; no-hook version: Genji Shield halves Dark, Helm immune Confuse, Armor grants Protect | "a themed bonus for each piece, but not a set bonus" | Theme Elmdor, the undying vampire lord: Shield immune Vampire, Helm immune Blind and Sleep, Armor Regen at battle start and immune Doom, Gloves keep PA +1 MA +1 | Gold owns Dark resist, Diamond owns Protect |
 | B29 | Clothing plain, Leather Clothing Jump +1, Leather Plate immune Poison | approved | Leather Clothing Jump +1, evasion 16 -> 13 (budget). Leather Plate was already built. | Value budget |
 | B8c | Power Garb PA +2, no evasion | approved | PA +2, evasion 4/0 (the budget leaves 4). The Bracers go from PA +2 to +1 so the best PA stack stays at +5. | Value budget, PA cap |
 | B8d | Wizard Clothing MP +20 and immune Silence | approved | Immune Silence; it already had MP +20; MA +1 dropped; evasion 3/10 (budget) | Value budget |
@@ -81,14 +81,15 @@ changed it.
   - New rule: every row's users are read from the full item table (game + WotL + ours) before a row is reused. Row
     comments now list every user.
 
+## Built later the same day (Regabond's answers)
+- **Sagittarius Bow (B1k):** its Attack also hits a unit on the tile right behind the target, in line from the archer, for half damage; allies too, any height. Same area hooks as the axe cleave (AxeCleave), so no per-frame work. Aim/Charge abilities aren't the weapon Attack, so they don't pierce.
+- **Materia Blade MP +30:** added to max MP after the game rebuilds the unit's stats (Unit_ApplyEquipment, the same hook as the Speed rules). The status and equip screens read that field, so they should show it (untested).
+- **Genji pieces (B10, no set bonus):** see the conflicts table. The set is sold after Kill Elmdor (chapter 4) in this build, not steal-only, so it stays a normal late item; none of the pieces changes the stacking caps.
+
 ## Pending (not built)
 
 | Ref | Item | What | Why not yet |
 |---|---|---|---|
-| B1a-MP | Materia Blade | MP +30 | Weapons have no MP field. Needs a hook where max MP is built from equipment; the offsets aren't confirmed. |
-| B1k | Sagittarius Bow | arrows pierce: the tile behind takes half | Needs a new area hook (like the axe cleave, in a line). Sizeable. |
-| B4e | Genji Armor | "grants Protect" | Protect is the Diamond family's. Needs another Genji trait, or the set bonus hook (B10). |
-| B10 | Genji set | full set grants Haste | Needs a battle-start set check (code). |
 | M-Spear | Mythril Spear | halves Lightning (Mythril plan) | Not in the approved list. |
 | M-Gun | Mythril Gun | halves Ice (Mythril plan) | Not in the approved list. |
 | B22-opt | Romandan Pistol | range 8 | Optional in the proposal. |
