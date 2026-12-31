@@ -178,3 +178,25 @@ in art/hd/nearest/.
   3. Upscale the 32×48 classic portraits 4×.
   4. Write the code tables.
 - **Effort:** about 1–1.5 days after B4.
+
+## B6 built and seen in game (2026-12-31, commits 984dab4, ead2a99)
+- **Faces:** tools/install_sprites.py takes each set's 32×48 classic portrait from its .bmp, turns it upright and runs
+  Scale2x twice to 128×192. It writes one face per portrait palette row 8..12 as `wldface_<sprite>_<row>_uitx.tex`.
+  - The background is the corner colour, made transparent.
+  - The face goes into the stock part layout: a 520×388 atlas with Eye00–02, Mouth00–03 and All cells. The eye cells
+    hold the top rows, the mouth cells the bottom rows.
+  - Each face also gets a part file: a copy of the stock wldface_115_08 file with its name changed, read from Mod
+    Studio's unpacked data at install time.
+  - Conversion uses FF16Tools.CLI img-conv. Everything is git-ignored.
+- **A plain 128×192 texture with no part file showed blank** in the menus. With the stock layout and a part file, it
+  shows.
+- **Code:** each look gets a portrait code that the stock g_SpriteIdToShape (0x7146D0) maps to −1 (0x61–0x67, 0x70,
+  0x84, 0x8C).
+  - The code is written to the menu and party-list tables (0x683A70, 0x6807C0), and the table maps it to the look's
+    own sprite number, which is its face number.
+  - The battle portrait tables keep the parent's code. Codes from 0x53 up read as story characters there.
+  - The battle face is the look's sprite number, so it finds the same files.
+  - Tests\noprestigefaces.txt keeps the parent's faces.
+- **Seen:** Jeanne as a Sacred Blade shows the Rogue face on the party card, the formation card, the battle panel and
+  the turn order.
+- **Not seen:** the other four jobs' faces (nobody on the test save is in those jobs).
