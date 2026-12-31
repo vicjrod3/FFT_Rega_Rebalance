@@ -68,6 +68,7 @@ internal static unsafe class PrestigeJobs
         }
         Ensure();
         InstallIdToIndex(b, log);
+        InstallFace(b, log);
         log("Prestige jobs: data for Holy Knight, Divine Knight, Machinist, Sacred Blade and Seer written (stage A).", false);
     }
 
@@ -108,6 +109,35 @@ internal static unsafe class PrestigeJobs
         a.Raw(0x31, 0xC0, 0xC3);                                   // xor eax, eax; ret
         a.Done();
         LookPoolWide.JumpTo(b + IdToIndex, 6, cave);
+    }
+
+    // PartyUnit_FaceIndexForJob (0x2897B4; skeewirt/fft-tic-reference, CC BY 4.0) gives a job below 0xA0 the face record
+    // 2 x job - 124: for 142..148 that is 160..172, past the face records, and changing a unit to Sacred Blade crashed
+    // the game (2026-12-31, the face texture freed in a worker thread). The job (cx) is swapped for the parent's before
+    // that sum. The stub runs the two instructions it replaces, the compare last, so the flags are the original's.
+    private const int FaceIndex = 0x2897CD;
+    private static readonly byte[] FaceOrig = { 0x44, 0x0F, 0xB7, 0xD2, 0x66, 0x83, 0xF9, 0x34 }; // movzx r10d, dx; cmp cx, 0x34
+
+    private static void InstallFace(nint b, Action<string, bool> log)
+    {
+        for (int i = 0; i < FaceOrig.Length; i++)
+            if (*(byte*)(b + FaceIndex + i) != FaceOrig[i]) { log("Prestige jobs: face mapping left off - unexpected bytes at 0x2897CD.", true); return; }
+        int imageSize = *(int*)(b + *(int*)(b + 0x3C) + 0x50);
+        nint cave = LookPoolWide.AllocNear(b, imageSize, 0x100);
+        if (cave == 0) { log("Prestige jobs: face mapping left off - no memory near the game's code.", true); return; }
+        var a = new LookPoolWide.Asm(cave);
+        a.Raw(FaceOrig[..4]);                                           // movzx r10d, dx
+        foreach (var p in Jobs)
+        {
+            string l = "f" + p.Job;
+            a.Raw(0x66, 0x81, 0xF9); a.Raw(BitConverter.GetBytes((short)p.Job)); a.JccL(0x85, l);   // cmp cx, job; jne
+            a.Raw(0x66, 0xB9); a.Raw(BitConverter.GetBytes((short)p.Parent));                         // mov cx, parent
+            a.Label(l);
+        }
+        a.Raw(FaceOrig[4..]);                                           // cmp cx, 0x34
+        a.Jmp(b + FaceIndex + FaceOrig.Length);
+        a.Done();
+        LookPoolWide.JumpTo(b + FaceIndex, FaceOrig.Length, cave);
     }
 
     /// <summary>Copies each parent's row (with our table changes) into the prestige row, then sets skillset and gear.</summary>
