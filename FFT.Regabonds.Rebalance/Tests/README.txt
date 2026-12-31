@@ -98,3 +98,10 @@ nozodiacmarks.txt - turns OFF the zodiac compatibility squares (on by default si
 
 nooilarea.txt - the Oil Flask (item 248, was Echo Herbs) hits its target only, without the radius-1 area. For a
   crash or a wrong area in the Oil Flask test.
+
+hdlooks.txt (N6 E14, 2026-12-31, research build, untested) - full HD look fix:
+  look pool records 10..14 (the 11th to 15th distinct look in a battle) draw from their own HD sheets and show their
+  own portraits instead of a scrambled copy of the 10th look's sheet; random battles allow 9 enemy looks instead of 4
+  (unit count unchanged, 11); story battles keep 9. Every patched spot is checked against the stock code first: if
+  anything differs (another mod, a game update) it stays off and says so in Reloaded's console.
+  Known gap: after a mid-battle resume, looks 11..15 may show a wrong portrait.

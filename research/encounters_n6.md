@@ -155,3 +155,16 @@ AnEleventhLookDrawsInHdWithItsOwnSheetGroup), all measured live.
 3. E8 squads: OK to rewrite random formations (monsters stay the majority in monster regions)?
 4. E10: which rare jobs should appear as enemies, and from which chapter?
 5. E12: keep vanilla counts, or move to 4–6 likely units?
+
+## E14 built (2026-12-31, research build, off unless Tests\hdlooks.txt; untested)
+src/RegabondMod/LookPoolWide.cs follows the reference's tested recipe (skeewirt/fft-tic-reference, CC BY 4.0) for
+look pool records 10..14:
+- the HD sheet groups move to our memory (20 → 25);
+- slot cap 378 → 458, and the mark loop skips the new slots;
+- word 17's four range tests also accept 112..191;
+- the draw case and the scene-unit build give records 10..14 their own group, draw ids and sheet entry;
+- the face table goes to 15 entries, with its ten tests;
+- random battles get a 9-look enemy budget (unit budget unchanged).
+- **Safety:** every site is checked against the stock bytes first; on any mismatch nothing is patched.
+- **Not done:** pool records past 15 (the pool, its GPU buffers and the snapshot would all have to move). The 15
+  records already cover a full party plus 9 enemy looks.

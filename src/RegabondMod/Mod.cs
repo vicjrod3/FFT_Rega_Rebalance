@@ -66,6 +66,7 @@ public class Mod : IMod
         ExeImage exe;
         try { exe = new ExeImage(exeBase); }
         catch (Exception e) { log($"could not read the game's exe ({e.Message}) - battle code changes are off.", true); return; }
+        try { LookPoolWide.Install(exeBase, modDir, log); } catch (Exception e) { log($"HD looks (test) failed: {e.Message}", true); } // N6 E14, Tests\\hdlooks.txt
         // core step 4 (2.36.0): Dual Wield x0.8 and the gear effects are defaults; Tests\nodwpenalty.txt / nogeareffects.txt turn them off
         WeaponHooks.DwPenaltyOn = !File.Exists(Path.Combine(modDir, "Tests", "nodwpenalty.txt"));
         BraveStacks.On = File.Exists(Path.Combine(modDir, "Tests", "bravestacks.txt")); // 2.32.0 test: temporary Brave/Faith, nothing kept

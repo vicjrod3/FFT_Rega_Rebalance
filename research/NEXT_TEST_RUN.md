@@ -295,3 +295,20 @@ Results:
 - Why no green number: the after-move step applies and shows only the mover's own record. The allies' records we fill are never applied, so the turn-start fallback heals them silently.
 - New path: create an empty file Mods\FFT.Regabonds.Rebalance\Tests\encoreapply.txt. Encore Step then applies each ally's record right away with the game's own apply routine (the one the caster-result routine calls), with the target and record globals pointed at the ally and put back afterward.
 - Look for: "Encore Step: unit N record applied by the game's routine (HP a -> b)", no "fallback" line, and whether a green number shows on the ally. If HP rises but no number shows, the label pass is separate and needs another look. Delete the file to turn it off.
+
+## Tonight: E14 HD look fix (Tests\hdlooks.txt, build after 3c34121)
+Turn on Tests\hdlooks.txt and Logs\enable.txt.
+1. **Load:** the console shows "HD looks (test): ON". If it shows "left off - 0x…", note the address (a stock-code
+   mismatch: WotL Restoration or another mod patched that spot).
+2. **11+ looks:** start a random battle at Mandalia Plain with Tests\testbattle.txt (or any random battle with many
+   jobs). Deploy 5 units of 5 different jobs. Look for:
+   - every unit drawn with its own sprite, at deployment and while walking;
+   - none built from another unit's sheet pieces (the stock bug);
+   - its own portrait in the unit panel, deployment list and Combat Timeline.
+3. **No crash at deployment or Commence.** Play through the first enemy phase.
+4. **WotL Restoration's 6th unit:** with WotL loaded, deploy 6 units. Check that the 6th draws and acts normally.
+   Check whether the console still says ON.
+5. **Random-battle budget:** count the enemies' distinct looks (up to 9 now, was 4). The unit count must not exceed
+   11 enemies.
+6. **A story battle** (any) looks exactly as before.
+7. Without hdlooks.txt everything is stock (a control run).
