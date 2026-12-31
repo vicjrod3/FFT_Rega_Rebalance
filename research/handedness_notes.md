@@ -79,3 +79,9 @@
   7.5, so WP 8 would match. WP 8 isn't built; it's his call.
 - **Enemies placed with a knight sword and a shield** (8 placements, Orlandeau's among them) should keep both in battle,
   since the equip rule runs only in the menus. Untested.
+
+## Knight swords WP 8 (Regabond, relayed 2026-12-31)
+- **Change:** WP 7 -> 8 for all six (Durandal included).
+- **Why 8:** a Knight hits about 4.0 times to KO a same-level Squire (was 4.5). That's a touch above the same Knight
+  with a sword and Doublehand (WP 5 x1.5 = 7.5), which was Regabond's Dec 28 aim.
+- **Holy Sword skills** scale with WP, so they rise by 1/7.

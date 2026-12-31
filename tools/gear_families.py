@@ -82,6 +82,8 @@ NODUAL[32] = 'Throwable, TwoHands, Striking'
 for k in (33, 34, 35, 36, 37): NODUAL[k] = 'ForcedTwoHands, Throwable, Striking'
 for k in (67, 68, 69, 70): NODUAL[k] = 'ForcedTwoHands, Throwable, Striking'
 NODUAL_W[275] = 'ForcedTwoHands, Throwable, Striking'  # Durandal (knight sword)
+# knight swords WP 7 -> 8 (Regabond 2026-12-31): two-handed only, 'same as 1-handed + Doublehand, slightly higher' (sword 5 x1.5 = 7.5)
+KS_WP8 = {33, 34, 35, 36, 37, 275}
 NODUAL_W[273] = 'ForcedTwoHands, Throwable, Striking'  # Vesper (flail)
 # Doublehand skips two-handed-only weapons (Regabond, relayed 2026-12-31): the game's Doublehand needs the weapon's
 # "may be held in both hands" flag (TwoHands, 0x04), so two-handed-only weapons drop it. The grip itself comes from
@@ -92,10 +94,10 @@ for k in (265, 266): NODUAL_W[k] = 'ForcedTwoHands, Throwable, Striking'        
 NODUAL_W[274] = 'ForcedTwoHands, Arc'                                             # Sagittarius Bow
 for k in range(278, 283): NODUAL_W[k] = 'ForcedTwoHands, Striking'                # fell swords
 p = os.path.join(TAB, 'ItemWeaponData.xml'); s = rd(p)
-for k, fl in NODUAL.items(): s = set_fields(s, 'ItemWeapon', k, [('AttackFlags', fl)])
+for k, fl in NODUAL.items(): s = set_fields(s, 'ItemWeapon', k, [('AttackFlags', fl)] + ([('Power', 8)] if k in KS_WP8 else []))
 wr(p, s)
 p = os.path.join(TAB, 'WotLItemWeaponData.xml'); s = rd(p)
-for k, fl in NODUAL_W.items(): s = set_fields(s, 'ItemWeapon', k, [('AttackFlags', fl)])
+for k, fl in NODUAL_W.items(): s = set_fields(s, 'ItemWeapon', k, [('AttackFlags', fl)] + ([('Power', 8)] if k in KS_WP8 else []))
 wr(p, s)
 p = os.path.join(TAB, 'ItemEquipBonusData.xml'); s = rd(p)
 s = set_fields(s, 'ItemEquipBonus', 14, [], "Runeblade, Wizard's Rod, Mage's Staff, Celebrant's Miter")

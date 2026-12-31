@@ -33,8 +33,8 @@ U = {
     'Heaven/Nether user': (110, 110), 'Construct': (130, 80), 'Monster': (100, 100), 'Monster (rough)': (100, 100), 'Hydra line': (100, 130),
     'Archer': (110, 80), 'Ninja': (110, 75), 'Chemist': (70, 75), 'Thief': (100, 60),
 }
-# flat weapon power by family (the mod's tables): sword 5, knight sword 7 (Regabond 2026-12-30), spear 5, fell sword 5
-WPU = {'Squire': 5, 'Knight': 7, 'Agrias': 7, 'Meliadoul': 7, 'Dark Knight': 5, 'Dragoon': 5}
+# flat weapon power by family (the mod's tables): sword 5, knight sword 8 (Regabond 2026-12-31, two-handed only), spear 5, fell sword 5
+WPU = {'Squire': 5, 'Knight': 8, 'Agrias': 8, 'Meliadoul': 8, 'Dark Knight': 5, 'Dragoon': 5}
 
 
 def pa(u, l): return stat(6, 40, U[u][0], l)

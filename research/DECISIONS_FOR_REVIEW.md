@@ -665,3 +665,9 @@ My calls inside it:
   from about 3.5 to 5.3.
 - **Knight swords two-handed only (H2 no-shield step):** done after Regabond allowed it directly. Note his Dec 28 intent, "same as 1-handed + Doublehand, slightly higher": a sword's WP 5 x1.5 = 7.5, but a
   knight sword is WP 7. WP 8 would match "slightly higher".
+
+## 2026-12-31: knight swords WP 8 (Regabond, relayed by the coordinator)
+- **Change:** knight swords are two-handed only and WP 8 (was 7). That's about 4.0 hits to KO a same-level Squire, just
+  above a sword with Doublehand (7.5).
+- **Knock-on:** Holy Sword skills are up 1/7.
+- **Files:** tools/gear_families.py (KS_WP8), core_step4_weapons.py and formula_curves.py updated.

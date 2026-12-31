@@ -200,29 +200,29 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <ItemWeapon>
       <Id>33</Id> <!-- Defender -->
       <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
-      <Power>7</Power>
+      <Power>8</Power>
       <Evasion>45</Evasion>
     </ItemWeapon>
     <ItemWeapon>
       <Id>34</Id> <!-- Save the Queen -->
       <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
-      <Power>7</Power>
+      <Power>8</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>35</Id> <!-- Excalibur -->
       <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
-      <Power>7</Power>
+      <Power>8</Power>
       <Elements>Holy</Elements>
     </ItemWeapon>
     <ItemWeapon>
       <Id>36</Id> <!-- Ragnarok -->
       <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
-      <Power>7</Power>
+      <Power>8</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>37</Id> <!-- Chaos Blade -->
       <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
-      <Power>7</Power>
+      <Power>8</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>38</Id> <!-- Ashura -->
