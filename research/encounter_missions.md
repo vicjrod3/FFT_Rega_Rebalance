@@ -43,7 +43,11 @@ The game's own check does the rest. That still has to be confirmed in play (prob
 - **No text box yet.** We can't put a mission line on screen. Options, from cheapest:
   1. the battle log (logging on only);
   2. the unit's name: a leader generic gets a fixed name byte from the existing name list, such as "Captain";
-  3. a real message (BattleDialog_SetTextWithArgs exists in the reference, but its caller contract isn't known).
+  3. a real message (BattleDialog_SetTextWithArgs exists in the reference, but its caller contract isn't known);
+  4. **the game's own objective line:** the BattleObjective table (69 rows: "Defeat all enemies!", "Defeat
+     Wiegraf!", "Protect Agrias!", with an IsProtectionMission column) holds the line the game shows for a battle.
+     New rows ("Defeat the captain!", "Protect the merchant!") plus finding where a battle picks its row could give
+     random battles a real mission line. That's the first thing to research for R7–R12.
   A mission the player can't see is fine for "leader" (it just ends early), but secondary objectives need a way to
   show them.
 - **Random battles can't use trigger rows** without giving them a scenario record. That's a deep change, so it's not

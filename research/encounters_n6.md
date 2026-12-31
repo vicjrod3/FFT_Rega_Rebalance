@@ -108,6 +108,21 @@ Each one says whether it's data (ENTD/table files, no hook) or code. "Built" mea
   plus paired coin-flip slots. Hard comes from the game's own multiplier, not from more units, to keep Normal and Hard
   both playable.
 
+### The look limit (Regabond asked what stops random battles at 4 sprites)
+Source: skeewirt's reference (EntryUnitsShareADistinctLookBudget, OnlyTenDistinctLooksDrawCorrectly,
+AnEleventhLookDrawsInHdWithItsOwnSheetGroup), all measured live.
+- **The limit is the HD renderer.** There are 15 look records, but only records 0–9 have HD sheets. Looks 11–15 draw
+  scrambled, and a 16th crashes deployment.
+- **Enemy looks = 9 − scene variable 57**, and variable 57 is the deployment count of the battle's first area:
+  - random-battle areas (EntryArea rows 513–569) all hold 5, so enemies get 4 looks (11 units);
+  - story battles set it to 0 through their scenario record, so they get 9 looks (16 units).
+- **E13 Party-aware budget (code, small).** At battle load, count the distinct looks among the deployable party and
+  allow 10 minus that for enemies, instead of the fixed 9 − 5. That gains 1–2 looks when the party repeats a job.
+  It's one value at load.
+- **E14 Full HD fix (code, large; research build).** Own HD sheet groups for looks 11–15, plus the look tables
+  widened (about 40 instructions and the classic buffers). Every piece was proven in memory by the reference.
+  Risk: WotL Restoration's six-unit deployment patches the same area.
+
 ## AI limits to respect (from play and the reference)
 - **Calculator (Arithmetician):** the AI aims Math Skill poorly and often hits its own side, so it's a weak or
   annoying enemy. Keep it out of E8/E10 unless its skillset is limited to safe picks.
