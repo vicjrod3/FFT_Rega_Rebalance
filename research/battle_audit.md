@@ -220,7 +220,7 @@ secondary (byte 11), reaction, support and movement fields.
 | 415 Lionel Gate (L15) | Knight ×3, Archer ×2, Summoner; Gafgarion | **BA21** one Knight → Geomancer, **BA21b** one Archer → Mystic (as drafted). Geomancer: Geomancy + Attack Boost at the gate. Mystic: Mystic Arts (Doubt Faith on your casters) + Absorb MP. The Summoner: Summon + Items (BA21d). Knight A: Martial Arts + Counter (BA21c). Knight B: Fundaments (Steel) + Guardian, beside Gafgarion. The other Archer: Fundaments (Steel) + Parry (BA21e). **Why it's interesting:** the gate is a choke point. The Mystic weakens your magic as you approach, the Geomancer hits you with terrain in the gap, and two Steel users push Gafgarion's Brave toward his Fell Sword cap. | Mystic: Mythril Helm. Geomancer: Power Gauntlets (PA). Guardian Knight: Mythril Shield |
 | 416 Oratory (L30) | Cúchulainn and 2 summons | BA2 (built). | — |
 
-### Chapter 3 (team loadouts, for Regabond's review)
+### Chapter 3 (team loadouts; Regabond's calls complete 2026-12-31: "that'll cover chapter 3")
 Same scheme as Chapter 2: 1–2 job swaps and 2–3 loadouts per battle. The tier rule applies: tier-2 jobs from the
 start; Samurai, Ninja and Summoner from L24.
 
