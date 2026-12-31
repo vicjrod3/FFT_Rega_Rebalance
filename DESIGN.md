@@ -213,6 +213,8 @@ Delete `enable.txt` to turn it off.
   the rest works.
 - **Later / reference only:** Harder Story Battles (numbers for our own scaling table), XP Multiplier (level cap),
   Enhanced Encounters Ch4 (boss/elite builds), Multiplayer source (revive-after-battle blueprint).
+- **Future option (Regabond 2026-12-31):** fully separate new jobs through Mod Studio Framework (loaded as a mod;
+  GJP moves off slot 22). See research/new_player_jobs.md.
 - **Far future:** Visible gear on unit sprites (investigate much later; look at the Sprite Porter mod).
 - **Don't combine with:** the separate DK&OK mod (same job slots as WotL), Ivalice ReMixed (clashes with WotL),
   Multiple Abilities (breaks balance), Combined Arms (for now: raises damage), full rebalance mods (Antidote, Medicine's, Difficulty Enhanced).
