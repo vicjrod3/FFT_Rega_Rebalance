@@ -1021,7 +1021,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <Ability>
       <Id>376</Id> <!-- Echo Herbs / やまびこ草 / Herbe d'écho / Echokraut -->
       <JPCost>100</JPCost>
-      <ChanceToLearn>50</ChanceToLearn>
+      <ChanceToLearn>0</ChanceToLearn> <!-- Oil Flask: 0 so enemies only get it as Chemists (own job); Items secondaries never roll it -->
     </Ability>
     <Ability>
       <Id>377</Id> <!-- Maiden's Kiss / 乙女のキッス / Baiser de jouvencelle / Jungfernkuss -->

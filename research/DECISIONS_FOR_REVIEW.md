@@ -745,3 +745,8 @@ My calls inside it:
 - Set in every overrideabilityactiondata.nxd copy (tools/death_undead.py), including the Vanilla spell option, so
   the coven behaves the same whichever spell option is picked.
 - AI check (AI4): does the AI cast Death on a hurt undead ally? The worth test handles the undead swap, so it should.
+
+## 2026-12-31 Oil Flask learn chance 0 (Items secondaries never get it)
+- Enemies with Items as a secondary roll each Items slot by its learn chance. Oil Flask's was 50%. It's now 0, so
+  only Chemists (their own job, always fully learned) have it. Players buy it with JP as before.
+- Still open, for Regabond: limiting Oil to the two Oil Chemists (research/battle_audit.md, "Oil Flask audit").

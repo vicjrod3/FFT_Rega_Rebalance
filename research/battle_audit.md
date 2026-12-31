@@ -350,6 +350,43 @@ such as Shirahadori, Reflexes and First Strike. Items go up to shop tier 14 (no 
 | 459 Eagrose Keep (L38) | Knight ×5; Dycedarg, Adrammelech | **BA41** one Knight → Lancer, **BA41b** one → Samurai. Lancer: Jump + Dragonheart. Samurai: Iaido + Doublehand. Knight A beside Dycedarg: Fundaments (Steel) + Guardian. Knight B: Martial Arts + Counter. Knight C: Arts of War + Parry. **Why it's interesting:** the Beoulve house guard is the full Knight toolkit. Steel and Guardian feed Dycedarg, and the Lancer and Samurai break your formation. | Samurai: Power Garb. Guardian Knight: Diamond Shield. Lancer: Germinas Boots. |
 | 460 Mullonde Cathedral (L39) | Geomancer ×2, Orator ×2, White Mage, Summoner | **BA42** one Orator → Performer (Encore Step), **BA42b** one Geomancer → Mime. Performer: Dance + Songs. The other Orator: Speechcraft + Mana Shield. Geomancer: Geomancy + Attack Boost. White Mage: White Magicks + Time Magicks + Swiftspell. Summoner: Summon + Halve MP. **Why it's interesting:** a congregation of support. Orator talk-downs and Performer songs turn the fight into attrition while the White Mage keeps everyone up. | White Mage: White Robe. Performer: Lamia's Harp. Summoner: Magick Ring. |
 | 440, 441, 454, 456, 461, 462 | story and boss battles | BA1–BA3 (built), Genji award at 456 (built). No swaps. | — |
+### Oil Flask audit (2026-12-31, Regabond: "anyone with Items could end up with Oil")
+**How enemies get Items abilities** (skeewirt/fft-tic-reference: Unit_InitAbilitiesFromJob,
+Unit_QueueJobAbilitiesToLearn, Unit_TryLearnAbility).
+- Enemies need no stock to use an item.
+- **Enemy Chemists** (their own job, default skillset) learn every Items slot, guaranteed, Oil Flask included.
+- **Units with Items as a secondary** roll each slot by its learn chance (ChanceToLearn) and pay for it with their
+  Chemist JP. Oil Flask's learn chance was 50%, so about half of them could throw Oil.
+- The AI can throw it. It values Oil at only +7 (research/enemy_ai.md), so it rarely does.
+
+**Fix (data, built 2026-12-31):** Oil Flask's (ability 376) learn chance is now 0, in both AbilityData.xml copies.
+- Items secondaries never get Oil Flask. That covers every Items loadout in Ch1–4 and the random squads (BA14 Archer,
+  BA15 Knight C, the Ch3 Items units, the Hard "Items + Throw Items" upgrade).
+- Enemy Chemists still learn it, as their own job. That's the "Chemists only" rule.
+- Players buy abilities with JP, which doesn't use the learn chance.
+
+**Still open:** these Chemists can throw Oil besides the two intended ones (BA36, BA38):
+- 387 slot 9;
+- 388 Gariland slot 4;
+- 417 Gollund slots 2, 3;
+- 422 Vaults 2nd slot 4;
+- 426 Grogh slots 1, 3;
+- 439 slot 1;
+- 463 slots 1–5;
+- 464 slot 1;
+- 465 slots 1, 2;
+- every Chemist in random battles.
+
+Two ways to limit it:
+- **(a) Data:** the game's per-unit "withheld abilities" list (OverrideEntryData, keyed by battle and slot; vanilla
+  already withholds Aim from some Archers). This means shipping the whole table. It's the file the test battle
+  swaps in, and the Ch4 preset mod ships it too.
+- **(b) Code:** one pass after the units are placed clears the Oil Flask bit on every enemy Chemist except the two Oil
+  Chemists.
+
+Until Regabond picks, the other enemy Chemists keep Oil. Low risk, since the AI rarely throws it. Each intended Oil
+Chemist (BA36, BA38) stands beside a Black Mage, so oil then fire is intentional there.
+
 ### Hard (Tactician) picks, for Regabond's review (not built)
 On Tactician, numbers match normal, and each story battle adds 1–2 extra or upgraded units (research/hard_mode.md).
 - **Extra units** copy one of the battle's own generics, so they cost no look. They're placed on a free tile next to
