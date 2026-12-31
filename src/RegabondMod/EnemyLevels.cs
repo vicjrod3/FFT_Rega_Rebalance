@@ -59,11 +59,13 @@ public static class EnemyLevels
     {
         int story = Bonus(config.StoryEnemyLevel), random = Bonus(config.RandomEnemyLevel), boss = Bonus(config.BossBonus);
         var result = new List<(string, byte[]?)>();
+        bool squads = !File.Exists(Path.Combine(modDir, "Tests", "vanillasquads.txt")); // N6 E8 (RandomSquads)
         foreach (var (file, first) in Files)
         {
             string rel = Path.Combine(Fftpack, file);
             bool fixedHere = Fixed.Any(f => f.Entry >= first && f.Entry < first + 128) || Trophies.Any(t => t.Entry >= first && t.Entry < first + 128);
-            if (story == 0 && random == 0 && boss == 0 && !fixedHere)
+            bool squadsHere = squads && first < 256;
+            if (story == 0 && random == 0 && boss == 0 && !fixedHere && !squadsHere)
             {
                 result.Add((rel, null));
                 continue;
@@ -81,6 +83,7 @@ public static class EnemyLevels
                     int at = (f.Entry - first) * EntrySize + f.Slot * UnitSize + f.Offset;
                     bytes[at] = (byte)f.Value; bytes[at + 1] = (byte)(f.Value >> 8);
                 }
+            if (squadsHere) RandomSquads.Apply(bytes, first);
             foreach (var t in Trophies)
                 if (t.Entry >= first && (t.Entry - first) * EntrySize < bytes.Length)
                 {

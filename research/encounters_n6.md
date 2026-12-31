@@ -187,3 +187,30 @@ look pool records 10..14:
   - the deliberately weak units in research/battle_audit.md, "E5 exemptions".
 - **Switches and checks:** Tests\nolevelscale.txt turns E5 and E7 off. Every patched spot is checked against the
   stock code first.
+
+## Random squads built (2026-12-31, Regabond's pick; untested)
+RandomSquads.cs runs inside the ENTD build, the same pass as EnemyLevels. It writes battle_entd1 and battle_entd2,
+which now ship.
+- **Where it applies:** only the named random places. Tutorials, the Deep Dungeon and unnamed entries stay vanilla.
+- **Which jobs:** the chapter each place opens in sets the roster.
+  - Ch1: Squire, Chemist, Knight, Archer, Monk, White Mage, Black Mage, Thief.
+  - Ch2 adds Time Mage, Mystic, Orator, Geomancer, Dragoon and Summoner.
+  - Ch3 adds Samurai and Ninja.
+  - Ch4 adds Bard, Dancer and Mime.
+- **Weights:** vanilla's over-used Archer, Black Mage and Summoner weigh 1; Knight, Time Mage, Orator and Ninja 2;
+  the rest 3.
+- **Look budget:** each distinct human look (job and gender) in a formation maps to one new job. A formation keeps
+  exactly as many looks as vanilla gave it, so the random look budget holds without E14.
+- **Rules:**
+  - Bard is male-only and Dancer female-only.
+  - Mime is picked only when the formation has at least three human looks.
+  - Arithmetician isn't in the roster: the AI aims Math Skill badly. Vanilla's four Arithmetician formations are
+    re-rolled.
+- **Other details:**
+  - Monsters stay.
+  - The job-level byte follows the new job.
+  - The draw is seeded per entry, so the files are the same every build.
+- **Switch:** Tests\vanillasquads.txt keeps vanilla's squads.
+- **Mix in battle_entd1 (keys 1–127):** Archer 37 → 7, Squire 13 → 49, Thief 3 → 22, White Mage 5 → 19.
+- **Limit:** a place's roster follows the chapter the place opens in, not the chapter you're in. Mandalia stays a
+  Ch1 mix in Ch4. That's the trade for writing files at load rather than per battle; levels still scale (E7).

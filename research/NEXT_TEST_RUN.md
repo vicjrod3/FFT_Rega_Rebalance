@@ -324,3 +324,5 @@ With Logs\enable.txt:
    about 10% of them. Check that the Poachers' Den lists the item. No crash at the victory screen.
 5. **E3:** beat Brigands' Den (or any listed battle) and the lieutenant's piece is on the victory list.
 6. **E4:** a Deep Dungeon floor logs "enemy loot (battle K, 25%)".
+7. **Random squads:** random battles show the new jobs (Squires, Thieves and White Mages in Ch1 places). No
+   missing or garbled sprites. Tests\vanillasquads.txt brings vanilla back.
