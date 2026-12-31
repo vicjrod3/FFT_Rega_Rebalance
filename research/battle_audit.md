@@ -288,7 +288,7 @@ in the rows above where they differ. Reactions, supports, movement and the "why"
 - Thief: Items.
 
 **428 Yardrow**
-- Time Mage: Black Magicks.
+- Time Mage: **Arithmeticks** (rev; AI3 aims its Math Skill: Slow or Stop on your side, Haste on its Ninjas).
 - Ninja A: Steal.
 - Ninja B: Fundaments.
 - Ninja C: Items.
@@ -312,7 +312,7 @@ in the rows above where they differ. Reactions, supports, movement and the "why"
 | Arts of War | 423, 431 | the Knights |
 | Martial Arts | 417, 423, 424, 431 | 420 Monks |
 | White Magicks | 417, 428 | 424 White Mage |
-| Black Magicks | 422, 426, 428 | 430 undead mages |
+| Black Magicks | 422, 426 | 430 undead mages |
 | Time Magicks | 420, 422, 423, 424, 431 | 422, 428, 430 Time Mages |
 | Summon | 422 | 423, 428 Summoners |
 | Steal | 422, 428 | 417, 426 Thieves |
@@ -324,7 +324,7 @@ in the rows above where they differ. Reactions, supports, movement and the "why"
 | Throw | 417 | 422, 428 Ninjas |
 | Performance (Bardsong) | 426 | 426 Performer |
 | Aim | — (needs a bow) | 423, 424, 426, 431 Archers |
-| Arithmeticks | none in Ch3 story (BA37 in Ch4); random squads from Ch3 with AI3 | — |
+| Arithmeticks | 428 (rev) | — (BA37 in Ch4) |
 
 ### Ch1–3 re-review (rev), 2026-12-31
 Applied since the drafts:
@@ -383,7 +383,8 @@ Regabond's explicit picks are unchanged. Only changes are listed; everything els
 - BA26 Vaults 1st (rev): the Black Mage brings fire, so the Lancer's Items can oil. Hard: elite.
 - BA27 Grogh (rev): Chemist B's Black Magicks gives fire, so Chemist A's Throw Items can oil for it. The band now
   has oil, then fire, on top of the Brave stack. Hard: champion.
-- BA28 Yardrow: no change. Hard: elite.
+- BA28 Yardrow (rev): the Time Mage's secondary goes from Black Magicks to **Arithmeticks**. AI3 makes its Math
+  Skill hit your side (Slow, Stop) and spare its Ninjas. Hard: elite.
 - BA29 Yuguewood (rev): Death stays the coven's sustain (vanilla, no cap). The Ghoul, Ghast and Revenant also absorb
   Dark, but nothing in the coven's kit is Dark, so it changes nothing. Hard: champion (an undead Black Mage at
   party + 5).
