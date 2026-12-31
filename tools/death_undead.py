@@ -6,7 +6,7 @@ Usage: python -I -X utf8 tools/death_undead.py <FF16Tools.CLI.exe> <work dir>"""
 import glob, os, shutil, sqlite3, subprocess, sys
 TOOL, WORK = sys.argv[1:3]
 MOD = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'FFT.Regabonds.Rebalance')
-ID, Y = 30, 30
+ID, Y = 30, -1  # reverted 2026-12-31 (Regabond: Death needs no cap): -1 = the game's own Y
 def run(*a): subprocess.run([TOOL, *a, '-g', 'fft'], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 for p in sorted(glob.glob(os.path.join(MOD, '**', 'overrideabilityactiondata.nxd'), recursive=True)):
     d = os.path.join(WORK, 'in'); shutil.rmtree(d, ignore_errors=True); os.makedirs(d); shutil.copy(p, d)

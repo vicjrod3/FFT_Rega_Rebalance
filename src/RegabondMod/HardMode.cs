@@ -20,7 +20,7 @@ internal static unsafe class HardMode
     public const int Tactician = 2;
     private const int ConfigRva = 0xC69690, PlayModeOffset = 196, GrowthSite = 0x1EA93B;
     private const int EntrySize = 640, UnitSize = 40, Units = 16;
-    private const ushort ThrowItems = 474;
+    private const ushort ThrowItems = 474, Swiftspell = 482;
     private static nint _b;
     public static bool On { get; private set; }
 
@@ -72,7 +72,7 @@ internal static unsafe class HardMode
         if (RandomSquads.IsRandomPlace(key))
         {
             int extra = ExtraUnit(e);
-            if (extra >= 0) done.Add($"entry {extra} always present");
+            if (extra >= 0) done.Add($"entry {extra} always present, champion: {Champion(e, extra)}");
             int up = Upgrade(e, key);
             if (up >= 0) done.Add($"entry {up} upgraded loadout");
         }
@@ -107,6 +107,54 @@ internal static unsafe class HardMode
         }
         return -1;
     }
+
+    /// <summary>Hard level shift (Regabond 2026-12-31): the party level the game bases relative and random enemy levels on is
+    /// raised by this on Tactician, so every relative/random enemy is 2 levels higher and the E5 floor of story generics
+    /// becomes party level - 0. Fixed-level units (bosses, named characters) are unchanged.</summary>
+    public const int LevelShift = 2, ChampionAbove = 5;
+
+    public static bool HardNow => On && PlayMode() == Tactician;
+
+    /// <summary>The random battle's extra unit becomes a champion: the look and job of the battle's highest enemy job
+    /// (a look the battle already loads, so no extra look budget), party level + 5 (with the shift), random gear by that
+    /// level (shop tier), a synergy secondary and, for casters, Swiftspell.</summary>
+    private static string Champion(byte* e, int extra)
+    {
+        byte* c = e + extra * UnitSize;
+        int donor = -1;
+        for (int u = 0; u < Units; u++)
+        {
+            byte* x = e + u * UnitSize;
+            int j = x[10];
+            if (x[0] == 0 || (x[24] & 0x30) != 0x10 || !(j >= 74 && j <= 93 || j == 160)) continue;
+            if (donor < 0 || Rank(j) > Rank(e[donor * UnitSize + 10])) donor = u;
+        }
+        if (donor >= 0 && c[10] is >= 74 and <= 93 or 160)
+        {
+            byte* d = e + donor * UnitSize;
+            c[0] = d[0]; c[1] = (byte)((c[1] & ~0x40) | (d[1] & 0x40)); c[10] = d[10];
+        }
+        c[3] = (byte)(100 + ChampionAbove - LevelShift);                    // party + 5 (the shift adds 2)
+        for (int g = 18; g <= 22; g++) if (c[g] != 0 && c[g] != 255) c[g] = 254; // random gear by level
+        int job = c[10];
+        if (job is >= 74 and <= 93 or 160)
+        {
+            c[11] = job switch
+            {
+                74 => 7, 75 => 10, 76 => 9, 77 => 20, 78 => 7, 79 => 11, 80 => 12, 81 => 11, 82 => 12, 83 => 9,
+                84 => 11, 85 => 11, 86 => 9, 87 => 7, 88 => 18, 89 => 14, 90 => 11, 91 => 12, _ => 9,
+            };
+            if (job is 79 or 80 or 81 or 82 or 84 or 85 or 90) *(ushort*)(c + 14) = Swiftspell;
+        }
+        return $"job {job}, level party+{ChampionAbove}, secondary {c[11]}";
+    }
+
+    /// <summary>Rough chapter rarity of a generic job (higher = rarer).</summary>
+    private static int Rank(int job) => job switch
+    {
+        74 or 75 => 0, 76 or 77 => 1, 78 or 79 or 80 or 83 => 2, 81 or 82 or 84 or 85 => 3,
+        86 or 87 or 91 => 4, 88 or 89 => 5, 90 or 160 => 6, _ => 0,
+    };
 
     /// <summary>One human generic enemy with no set secondary gets a stronger loadout: casters a second magic
     /// skillset, the Chemist White Magicks, everyone else Items with Throw Items. Returns its index or -1.</summary>

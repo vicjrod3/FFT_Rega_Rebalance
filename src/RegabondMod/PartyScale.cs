@@ -117,7 +117,10 @@ internal static unsafe class PartyScale
         }
         catch { }
         try { if (entries != 0) HardMode.Apply((byte*)entries, *(int*)(_b + KeyRva)); } catch { } // after the redraw
-        return _levelScale ? PartyLevelOf() : (byte)0;
+        if (!_levelScale) return 0;
+        byte h = PartyLevelOf();
+        if (h != 0 && HardMode.HardNow) h = (byte)Math.Min(99, h + HardMode.LevelShift); // Hard: every relative enemy +2
+        return h;
     }
 
     private static uint[]? _chapterProgress;

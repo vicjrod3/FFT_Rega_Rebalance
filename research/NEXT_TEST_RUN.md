@@ -334,8 +334,10 @@ With Logs\enable.txt:
      on normal.
    - Ch3–4 story enemies' Speed matches normal (compare one boss's Speed on both modes if possible).
 9. **Death heals undead:** at Yuguewood (or any undead), the undead mages cast Death on a hurt undead ally, and it
-   heals about 30% of max HP. Death on a living unit still KOs.
+   heals (vanilla amount). Death on a living unit still KOs.
 11. **Enemy AI (AI1/AI2):** the console shows "enemy AI (AI1)…" and "(AI2)…".
     - Enemy Squires and Knights sometimes use Defend or Steel when nothing better is in reach.
     - Enemy Chemists throw Oil Flask on a team with fire.
     - Watch for an AI that only buffs and never attacks. If you see it, turn AI2 off with Tests\noaistats.txt.
+12. **Hard champion and +2:** on Tactician, random-battle enemies are about 2 levels higher than on normal.
+    - One champion appears: the battle's top enemy job, party + 5, better gear. The log shows "champion: job J".

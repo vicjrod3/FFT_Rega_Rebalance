@@ -750,3 +750,12 @@ My calls inside it:
 - Enemies with Items as a secondary roll each Items slot by its learn chance. Oil Flask's was 50%. It's now 0, so
   only Chemists (their own job, always fully learned) have it. Players buy it with JP as before.
 - Still open, for Regabond: limiting Oil to the two Oil Chemists (research/battle_audit.md, "Oil Flask audit").
+
+## 2026-12-31 Death reverted to vanilla on undead (Regabond: no cap)
+- The 30% change is undone in every copy. The undead monsters absorb Dark (vanilla), but the coven has no Dark spell,
+  so Death stays its sustain.
+
+## 2026-12-31 Hard: +2 level shift, random-battle champion (Regabond's refinement), untested
+- The party level used for relative and random enemy levels is +2 on Tactician. Bosses (fixed levels) are unchanged;
+  bosses +2 is proposed.
+- Champion rule: research/battle_audit.md, "Hard picks".
