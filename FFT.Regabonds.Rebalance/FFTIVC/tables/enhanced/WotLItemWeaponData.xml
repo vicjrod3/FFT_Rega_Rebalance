@@ -21,10 +21,12 @@
     </ItemWeapon>
     <ItemWeapon>
       <Id>265</Id>
+      <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
       <Power>7</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>266</Id>
+      <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
       <Elements>Holy</Elements>
       <Power>7</Power>
     </ItemWeapon>
@@ -38,11 +40,12 @@
     </ItemWeapon>
     <ItemWeapon>
       <Id>273</Id>
-      <AttackFlags>ForcedTwoHands, Throwable, TwoHands, Striking</AttackFlags>
+      <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
       <Power>7</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>274</Id>
+      <AttackFlags>ForcedTwoHands, Arc</AttackFlags>
       <Power>4</Power>
     </ItemWeapon>
     <ItemWeapon>
@@ -60,22 +63,27 @@
     </ItemWeapon>
     <ItemWeapon>
       <Id>278</Id>
+      <AttackFlags>ForcedTwoHands, Striking</AttackFlags>
       <Power>5</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>279</Id>
+      <AttackFlags>ForcedTwoHands, Striking</AttackFlags>
       <Power>5</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>280</Id>
+      <AttackFlags>ForcedTwoHands, Striking</AttackFlags>
       <Power>5</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>281</Id>
+      <AttackFlags>ForcedTwoHands, Striking</AttackFlags>
       <Power>5</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>282</Id>
+      <AttackFlags>ForcedTwoHands, Striking</AttackFlags>
       <Power>5</Power>
       <OptionsAbilityId>44</OptionsAbilityId>
     </ItemWeapon>

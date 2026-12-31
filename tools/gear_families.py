@@ -78,9 +78,17 @@ NODUAL_W = {269: 'TwoHands, Striking', 270: 'TwoHands, Striking', 271: 'TwoHands
 # Regabond 2026-12-31 (H1-H3, research/handedness.md): Materia Blades (row 32, shared with Materia Blade+) and knight
 # swords lose dual wield (keep Doublehand); flails become two-handed only.
 for k in (32, 33, 34, 35, 36, 37): NODUAL[k] = 'Throwable, TwoHands, Striking'
-for k in (67, 68, 69, 70): NODUAL[k] = 'ForcedTwoHands, Throwable, TwoHands, Striking'
+for k in (67, 68, 69, 70): NODUAL[k] = 'ForcedTwoHands, Throwable, Striking'
 NODUAL_W[275] = 'Throwable, TwoHands, Striking'                  # Durandal (knight sword)
-NODUAL_W[273] = 'ForcedTwoHands, Throwable, TwoHands, Striking'  # Vesper (flail)
+NODUAL_W[273] = 'ForcedTwoHands, Throwable, Striking'  # Vesper (flail)
+# Doublehand skips two-handed-only weapons (Regabond, relayed 2026-12-31): the game's Doublehand needs the weapon's
+# "may be held in both hands" flag (TwoHands, 0x04), so two-handed-only weapons drop it. The grip itself comes from
+# ForcedTwoHands (0x01) alone (Hands_IsTwoHandGrip), and the shield rule reads only 0x01: equipping is unchanged.
+for k in (48, 49, 50): NODUAL[k] = 'ForcedTwoHands, Throwable, Striking'          # axes
+for k in range(83, 92): NODUAL[k] = 'ForcedTwoHands, Arc'                         # bows
+for k in (265, 266): NODUAL_W[k] = 'ForcedTwoHands, Throwable, Striking'          # Francisca, Golden Axe
+NODUAL_W[274] = 'ForcedTwoHands, Arc'                                             # Sagittarius Bow
+for k in range(278, 283): NODUAL_W[k] = 'ForcedTwoHands, Striking'                # fell swords
 p = os.path.join(TAB, 'ItemWeaponData.xml'); s = rd(p)
 for k, fl in NODUAL.items(): s = set_fields(s, 'ItemWeapon', k, [('AttackFlags', fl)])
 wr(p, s)

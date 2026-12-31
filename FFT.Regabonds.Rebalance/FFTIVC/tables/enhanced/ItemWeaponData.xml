@@ -286,18 +286,21 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>48</Id> <!-- Battle Axe -->
+      <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
       <Formula>1</Formula>
       <Power>7</Power>
       <OptionsAbilityId>0</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>49</Id> <!-- Giant's Axe -->
+      <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
       <Formula>1</Formula>
       <Power>7</Power>
       <OptionsAbilityId>0</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>50</Id> <!-- Slasher -->
+      <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
       <Formula>1</Formula>
       <Power>7</Power>
       <OptionsAbilityId>0</OptionsAbilityId>
@@ -403,28 +406,28 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>67</Id> <!-- Iron Flail -->
-      <AttackFlags>ForcedTwoHands, Throwable, TwoHands, Striking</AttackFlags>
+      <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
       <Formula>2</Formula>
       <Power>7</Power>
       <OptionsAbilityId>147</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>68</Id> <!-- Flail of Flame -->
-      <AttackFlags>ForcedTwoHands, Throwable, TwoHands, Striking</AttackFlags>
+      <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
       <Power>7</Power>
       <OptionsAbilityId>0</OptionsAbilityId>
       <Formula>1</Formula>
     </ItemWeapon>
     <ItemWeapon>
       <Id>69</Id> <!-- Morning Star -->
-      <AttackFlags>ForcedTwoHands, Throwable, TwoHands, Striking</AttackFlags>
+      <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
       <Formula>2</Formula>
       <Power>7</Power>
       <OptionsAbilityId>147</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>70</Id> <!-- Scorpion Tail -->
-      <AttackFlags>ForcedTwoHands, Throwable, TwoHands, Striking</AttackFlags>
+      <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
       <Formula>1</Formula>
       <Power>7</Power>
       <OptionsAbilityId>22</OptionsAbilityId>
@@ -501,44 +504,53 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>83</Id> <!-- Longbow -->
+      <AttackFlags>ForcedTwoHands, Arc</AttackFlags>
       <Power>4</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>84</Id> <!-- Silver Bow -->
+      <AttackFlags>ForcedTwoHands, Arc</AttackFlags>
       <Power>4</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>85</Id> <!-- Ice Bow -->
+      <AttackFlags>ForcedTwoHands, Arc</AttackFlags>
       <Formula>1</Formula>
       <Power>4</Power>
       <OptionsAbilityId>0</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>86</Id> <!-- Lightning Bow -->
+      <AttackFlags>ForcedTwoHands, Arc</AttackFlags>
       <OptionsAbilityId>0</OptionsAbilityId>
       <Power>4</Power>
       <Formula>1</Formula>
     </ItemWeapon>
     <ItemWeapon>
       <Id>87</Id> <!-- Windslash Bow -->
+      <AttackFlags>ForcedTwoHands, Arc</AttackFlags>
       <Power>4</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>88</Id> <!-- Mythril Bow -->
+      <AttackFlags>ForcedTwoHands, Arc</AttackFlags>
       <Power>4</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>89</Id> <!-- Artemis Bow -->
+      <AttackFlags>ForcedTwoHands, Arc</AttackFlags>
       <Power>4</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>90</Id> <!-- Yoichi Bow -->
+      <AttackFlags>ForcedTwoHands, Arc</AttackFlags>
       <Range>6</Range>
       <Power>4</Power>
       <OptionsAbilityId>14</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>91</Id> <!-- Perseus Bow -->
+      <AttackFlags>ForcedTwoHands, Arc</AttackFlags>
       <Range>6</Range>
       <Power>4</Power>
     </ItemWeapon>

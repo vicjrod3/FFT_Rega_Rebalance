@@ -657,3 +657,12 @@ My calls inside it:
 - **H3:** flails become two-handed only.
 - **Hits to KO a same-level Squire are unchanged for a single weapon:** knight sword about 4.5, Iron Flail about 5.3.
   Removed: dual knight swords (about 2.3) and dual flails.
+
+## 2026-12-31: Doublehand skips two-handed-only weapons (Regabond, relayed by the coordinator)
+- **Done:** axes, bows, fell swords and flails drop the TwoHands flag (0x04), so Doublehand gives them no bonus.
+  Equipping and grip come from ForcedTwoHands and are unchanged.
+- **Hits:** a single weapon is unchanged (Iron Flail about 5.3 to KO a same-level Squire). Doublehand on a flail goes
+  from about 3.5 to 5.3.
+- **Knight swords two-handed only (H2 no-shield step):** blocked twice by my safety check, waiting for Regabond's direct
+  OK. Note his Dec 28 intent, "same as 1-handed + Doublehand, slightly higher": a sword's WP 5 x1.5 = 7.5, but a
+  knight sword is WP 7. WP 8 would match "slightly higher".

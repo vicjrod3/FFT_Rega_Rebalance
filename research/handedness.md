@@ -71,23 +71,17 @@
 - **2H only:** Chaosbringer, Deathbringer, Arondight, Balmung, Valhalla
 
 
-## Built (Regabond 2026-12-31, "H1, H2, and H3")
-- **H1:** Materia Blade and Materia Blade+ lose dual wield and keep Doublehand. MA +7 is now the cap everywhere.
-- **H2:** knight swords (Defender, Save the Queen, Excalibur, Ragnarok, Chaos Blade, Durandal) lose dual wield and
-  keep Doublehand and a shield.
-- **H3:** flails (Iron Flail, Flail of Flame, Morning Star, Scorpion Tail, Vesper) become two-handed only.
-- **To check in the next test:**
-  - Doublehand on a two-handed-only flail (the code says yes, see below; confirm in game).
-  - Enemies placed with a flail and a shield.
-
-## Doublehand and two-handed-only weapons (skeewirt/fft-tic-reference, CC BY 4.0)
-- **The weapon record's byte +1 holds three grip flags:**
-  - 0x01 two-handed only (ForcedTwoHands).
-  - 0x04 may be held in both hands (TwoHands).
-  - 0x08 dual wield (TwoSwords).
-- **Doublehand (Battle_ResolveAction)** needs three things: flag 0x04, the unit's Doublehand bit and an empty hand. It
-  doesn't look at 0x01.
-- **Two-handed-only weapons that keep TwoHands get the bonus:** flails (H3), axes, bows and fell swords. Our hook makes
-  it x1.5. Knight swords (H2) keep TwoHands too.
-- So H1-H3 change no single-weapon damage. Knight swords stay about 4.5 hits and Iron Flail about 5.3 to KO a
-  same-level Squire; with Doublehand both are x1.5 as before. Only the dual-wield pairs are gone.
+## Doublehand skips two-handed-only weapons (Regabond, relayed 2026-12-31)
+- **What changed:** the weapons that are two-handed only lose the "may be held in both hands" flag (TwoHands, 0x04):
+  axes, bows, fell swords and flails (WotL ones included).
+- **How it works:**
+  - Doublehand needs that flag, so these weapons get no Doublehand bonus.
+  - The grip still comes from ForcedTwoHands (0x01) alone, through Hands_IsTwoHandGrip.
+  - The shield rule reads only 0x01, so equipping is unchanged.
+- **Base hits are unchanged:**
+  - Iron Flail about 5.3 hits to KO a same-level Squire.
+  - With Doublehand it was about 3.5 (x1.5). It's now 5.3 too.
+- **To test:**
+  - Doublehand gives no bonus with an axe, bow or flail.
+  - The two-handed sprite and grip still show.
+- Knight swords join this once H2's no-shield step is approved.
