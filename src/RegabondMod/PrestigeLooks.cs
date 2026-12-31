@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Runtime.InteropServices;
 
 namespace FFT.Regabonds.Rebalance;
 
@@ -24,6 +25,27 @@ internal static unsafe class PrestigeLooks
     {
         (142, 0x4C), (143, 0x4E), (146, 0x4D), (147, 0x53), (148, 0x5A),
     };
+
+    // B4 stage 2 (2026-12-31): own sprites from the FFHacktics sets (research/sprite_spec.md). Each prestige job gets a
+    // spare sprite pair; its "look" value is the job byte that makes the game's own sum (job × 2 − 0x34, +1 for women)
+    // land on that pair. Rows 87–92 are placeholders (HD entries 980–991 are copies of the Squire sheet), 93 is the
+    // "dummy" row, 94 / 95 and 156 / 157 have no sheet. Pairs 94 / 95 and 156 / 157 need HD entries past the game's 2450,
+    // so they're used only with Tests\ownsprites2450.txt until a run shows those load.
+    private static readonly (int look, int sprite, int hdM, int hdW, bool robedM, bool robedW, bool past2450)[] Own =
+    {
+        (70, 88, -1, -1, false, false, false),        // Holy Knight: Paladin (Lijj, Twinees)
+        (71, 90, -1, -1, false, false, false),        // Divine Knight: Guardian (Kagebunji, Mav, Twinees)
+        (72, 92, -1, 980, false, true, false),        // Machinist: Gambler (MiKeMiTchi, Mando, R999, Mav)
+        (73, 94, 2450, 2452, true, true, true),       // Sacred Blade: Rogue (R999, Lijj)
+        (104, 156, 2454, 2456, true, true, true),     // Seer: Enchanter (R999, Celdia, RavenOfRazgriz)
+    };
+    private const int HdTable = 0x7151F0, ClassicA = 0x784690, ClassicB = 0x784BE0, Attr = 0x673300;
+    private static readonly int[] PortraitTables = { 0x680070, 0x6807C0, 0x681A90, 0x6829F0, 0x683A70 };
+    private const int PalSite = 0x26E7C6;                                    // CharaPalette_LoadClassic, after the file read
+    private static readonly byte[] PalOrig = { 0x4C, 0x8B, 0xC7, 0x48, 0x8B, 0xD6, 0x4C, 0x2B, 0xC6 };
+    private const int TeamSite = 0x26EE23, TeamYes = 0x26EECD;               // SceneUnit_BuildFromQueueEntry: generic look test
+    private static readonly byte[] TeamOrig = { 0x8D, 0x45, 0xA0, 0x66, 0x83, 0xF8, 0x25, 0x0F, 0x86, 0x9D, 0x00, 0x00, 0x00 };
+    private static readonly int[] Look = new int[5];
 
     // site, bytes moved (whole instructions, the job-byte read first), register the read fills (0 eax, 1 ecx, 2 edx)
     private static readonly (int at, byte[] orig, int reg)[] Sites =
@@ -52,10 +74,12 @@ internal static unsafe class PrestigeLooks
             if (!Same(b + at, orig)) { log($"Prestige looks: left off - unexpected bytes at 0x{at:X}.", true); return; }
         if (!Same(b + Preview, PreviewOrig)) { log($"Prestige looks: left off - unexpected bytes at 0x{Preview:X}.", true); return; }
         int imageSize = *(int*)(b + *(int*)(b + 0x3C) + 0x50);
-        nint cave = LookPoolWide.AllocNear(b, imageSize, 0x800);
+        nint cave = LookPoolWide.AllocNear(b, imageSize, 0x1000);
         if (cave == 0) { log("Prestige looks: left off - no memory near the game's code.", true); return; }
 
         var a = new LookPoolWide.Asm(cave);
+        for (int m = 0; m < Map.Length; m++) Look[m] = Map[m].parent;
+        string own = OwnSprites(b, modDir, a, log);
         var stubs = new nint[Sites.Length];
         for (int s = 0; s < Sites.Length; s++)
         {
@@ -69,7 +93,7 @@ internal static unsafe class PrestigeLooks
                 if (reg == 0) a.Raw(0x3D); else a.Raw(0x81, (byte)(0xF8 + reg));   // cmp r32, imm32
                 a.Raw(BitConverter.GetBytes(Map[m].job));
                 a.JccL(0x85, next);                                       // jne
-                a.Raw((byte)(0xB8 + reg)); a.Raw(BitConverter.GetBytes(Map[m].parent));   // mov r32, parent
+                a.Raw((byte)(0xB8 + reg)); a.Raw(BitConverter.GetBytes(Look[m]));   // mov r32, look (parent or own pair)
                 a.Label(next);
             }
             if (orig.Length > readLen) a.Raw(orig[readLen..]);           // the rest of the moved instructions
@@ -81,7 +105,7 @@ internal static unsafe class PrestigeLooks
             string next = $"pvm{m}";
             a.Raw(0x41, 0x80, 0xF8, (byte)Map[m].job);                   // cmp r8b, job
             a.JccL(0x85, next);
-            a.Raw(0x41, 0xB0, (byte)Map[m].parent);                      // mov r8b, parent
+            a.Raw(0x41, 0xB0, (byte)Look[m]);                            // mov r8b, look
             a.Label(next);
         }
         a.Raw(PreviewOrig);
@@ -99,8 +123,8 @@ internal static unsafe class PrestigeLooks
             {
                 string next = $"cm{m}";
                 a.Raw(0x80, 0xF9, (byte)Map[m].job); a.JccL(0x85, next);                        // cmp cl, job; jne
-                a.Raw(0xB9); a.Raw(BitConverter.GetBytes(Map[m].parent));                        // mov ecx, parent
-                a.Raw(0xBA); a.Raw(BitConverter.GetBytes(Map[m].parent));                        // mov edx, parent
+                a.Raw(0xB9); a.Raw(BitConverter.GetBytes(Look[m]));                              // mov ecx, look
+                a.Raw(0xBA); a.Raw(BitConverter.GetBytes(Look[m]));                              // mov edx, look
                 a.Jmp(b + CellGeneric);
                 a.Label(next);
             }
@@ -113,8 +137,86 @@ internal static unsafe class PrestigeLooks
 
         for (int s = 0; s < Sites.Length; s++) LookPoolWide.JumpTo(b + Sites[s].at, Sites[s].orig.Length, stubs[s]);
         LookPoolWide.JumpTo(b + Preview, PreviewOrig.Length, pv);
-        log("Prestige looks: prestige jobs use their parent job's figure.", false);
+        if (_pending.pal != 0)
+        {
+            LookPoolWide.JumpTo(b + PalSite, PalOrig.Length, _pending.pal);
+            LookPoolWide.JumpTo(b + TeamSite, TeamOrig.Length, _pending.team);
+        }
+        log(own.Length == 0 ? "Prestige looks: prestige jobs use their parent job's figure."
+                            : $"Prestige looks: own sprites for {own}; the others use their parent job's figure.", false);
     }
+
+    /// <summary>
+    /// Decides per job whether its own sprite pair is used (files present, switches), writes that pair's table rows and
+    /// puts the palette and team-colour stubs into the cave. Returns the names of the jobs that got their own sprites.
+    /// </summary>
+    private static string OwnSprites(nint b, string modDir, LookPoolWide.Asm a, Action<string, bool> log)
+    {
+        string[] names = { "Holy Knight", "Divine Knight", "Machinist", "Sacred Blade", "Seer" };
+        if (File.Exists(Path.Combine(modDir, "Tests", "noownsprites.txt"))) { log("Own sprites: off (Tests\\noownsprites.txt).", false); return ""; }
+        if (!Same(b + PalSite, PalOrig) || !Same(b + TeamSite, TeamOrig)) { log("Own sprites: left off - unexpected bytes at the palette load or the team-colour test.", true); return ""; }
+        bool past = File.Exists(Path.Combine(modDir, "Tests", "ownsprites2450.txt"));
+        string dir = Path.Combine(modDir, "Sprites");
+        var used = new System.Collections.Generic.List<(int sprite, nint pal)>();
+        string list = "";
+        for (int m = 0; m < Own.Length; m++)
+        {
+            var o = Own[m];
+            if (o.past2450 && !past) continue;
+            string pm = Path.Combine(dir, $"pal_{o.sprite:D3}.bin"), pw = Path.Combine(dir, $"pal_{o.sprite + 1:D3}.bin");
+            if (!File.Exists(pm) || !File.Exists(pw)) continue;
+            byte[] palM = File.ReadAllBytes(pm), palW = File.ReadAllBytes(pw);
+            if (palM.Length < 0x200 || palW.Length < 0x200) { log($"Own sprites: {names[m]} left out - short palette file.", true); continue; }
+            int parentSprite = Map[m].parent * 2 - 0x34;
+            for (int g = 0; g < 2; g++)
+            {
+                int sp = o.sprite + g, hd = g == 0 ? o.hdM : o.hdW;
+                if (hd >= 0) LookPoolWide.Write(b + HdTable + 4 * sp, BitConverter.GetBytes(hd));
+                if (*(int*)(b + ClassicA + 8 * sp + 4) == 0)                          // empty rows (156 / 157): the Squire's
+                    foreach (int t in new[] { ClassicA, ClassicB })                  // file, only so the read happens
+                        LookPoolWide.Write(b + t + 8 * sp, new byte[] { 0x8C, 0, 0, 0, 0x00, 0xB0, 0, 0 });
+                bool robed = g == 0 ? o.robedM : o.robedW;
+                LookPoolWide.Write(b + Attr + 4 * sp, robed ? new byte[] { 1, 1, 0, 0x24 } : new byte[] { 0, 0, 0, 0x24 });
+                foreach (int t in PortraitTables)                                    // the parent's portrait code
+                    LookPoolWide.Write(b + t + 2 * sp, BitConverter.GetBytes(*(ushort*)(b + t + 2 * (parentSprite + g))));
+                nint pal = Marshal.AllocHGlobal(0x200);
+                Marshal.Copy(g == 0 ? palM : palW, 0, pal, 0x200);
+                used.Add((sp, pal));
+            }
+            Look[m] = o.look;
+            list += (list.Length > 0 ? ", " : "") + names[m];
+        }
+        if (used.Count == 0) return "";
+
+        // Palette: after CharaPalette_LoadClassic reads the classic file, our sprites' first 0x200 bytes (the 16 palettes)
+        // are replaced with the set's own. r15 = sprite number, rdi = the file buffer. Once per sprite load.
+        nint ps = a.Here;
+        for (int i = 0; i < used.Count; i++)
+        {
+            string next = $"pal{i}";
+            a.Raw(0x41, 0x81, 0xFF); a.Raw(BitConverter.GetBytes(used[i].sprite)); a.JccL(0x85, next);   // cmp r15d, sprite
+            a.Raw(0x56, 0x57, 0x51);                                                                  // push rsi, rdi, rcx
+            a.Raw(0x48, 0xBE); a.Imm64(used[i].pal);                                                  // mov rsi, palette
+            a.Raw(0xB9, 0x00, 0x02, 0x00, 0x00, 0xF3, 0xA4);                                          // mov ecx, 0x200; rep movsb
+            a.Raw(0x59, 0x5F, 0x5E);                                                                  // pop rcx, rdi, rsi
+            a.JmpL("paldone");
+            a.Label(next);
+        }
+        a.Label("paldone");
+        a.Raw(PalOrig);
+        a.Jmp(b + PalSite + PalOrig.Length);
+
+        // Team colours: the battle gives the unit's palette row (ally / enemy) to looks 96–133 and 159–162 only; our
+        // sprites join that branch. bp = sprite number.
+        nint ts = a.Here;
+        a.Raw(TeamOrig[..7]);                                                                         // lea eax, [rbp-0x60]; cmp ax, 0x25
+        a.Jcc(0x86, b + TeamYes);                                                                     // jbe yes
+        foreach (var (sp, _) in used) { a.Raw(0x66, 0x81, 0xFD); a.Raw(BitConverter.GetBytes((ushort)sp)); a.Jcc(0x84, b + TeamYes); }
+        a.Jmp(b + TeamSite + TeamOrig.Length);
+        _pending = (ps, ts);
+        return list;
+    }
+    private static (nint pal, nint team) _pending;
 
     private static bool Same(nint at, byte[] orig)
     {
