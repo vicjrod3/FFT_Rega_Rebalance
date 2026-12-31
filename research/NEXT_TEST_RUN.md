@@ -383,3 +383,13 @@ With Logs\enable.txt:
       costs (20 / 40 / 70 / 120 / 120 / 60).
     - They can be learned and used, and they hit at weapon range.
     - Tests\nodkspells.txt removes them.
+21. **B2, job screen page two (Dark Knight, Onion Knight):** on the job screen of a unit that has Dark Knight unlocked
+    (Jeanne, save record 4):
+    - Scrolling down past the bottom row shows page two: page one's bottom row on top, then Dark Knight (and Onion
+      Knight once unlocked). Scrolling up from the top row goes back.
+    - Dark Knight shows "Lv. 1", not "Lv. Lv. --"; the same on its Job Tree panel.
+    - Choosing Dark Knight changes the job; the unit's ability list then shows its kit (check 20 follows from here).
+    - Its reaction / support / movement abilities, once learned, can be set from another job.
+    - A unit without Dark Knight unlocked (Ramza) gets no page two; a monster's job screen is as before.
+    - The Job Tree opened from page two, then closed: no crash, back on page one.
+    - Tests\nojobpages.txt turns it off; Tests\nodkrsm.txt turns off only the reaction / support / movement part.

@@ -160,8 +160,14 @@ internal static unsafe class JobTreePanels
         a.Raw(0xC3);                                               // ret: no panel for it
         a.Label("gen"); a.Raw(0x45, 0x89, 0xD0); a.JmpL("go");                  // mov r8d, r10d
         a.Label("late"); a.Raw(0x44, 0x8D, 0x40, 0xB5); a.JmpL("go");           // lea r8d, [rax-0x4B]
-        a.Label("dk"); a.Raw(0x41, 0xB8, DarkKnightSlot, 0, 0, 0); a.JmpL("go");
+        a.Label("dk"); a.Raw(0x41, 0xB8, DarkKnightSlot, 0, 0, 0); a.JmpL("lv");
         a.Label("ok"); a.Raw(0x41, 0xB8, OnionKnightSlot, 0, 0, 0);
+        // An unlocked hidden job not yet played is level 0, which the panel prints as "Lv. Lv. --" (text 0x9D in the
+        // number's place); the game's own jobs are at least 1 once unlocked, so it's shown as 1 (state +0x84 0 = unlocked).
+        a.Label("lv");
+        a.Raw(0x83, 0xBA, 0x84, 0x00, 0x00, 0x00, 0x00); a.JccL(0x85, "go");   // cmp dword [rdx+0x84], 0; jne go
+        a.Raw(0x83, 0x7A, 0x44, 0x01); a.JccL(0x8D, "go");                     // cmp dword [rdx+0x44], 1; jge go
+        a.Raw(0xC7, 0x42, 0x44, 0x01, 0x00, 0x00, 0x00);                       // mov dword [rdx+0x44], 1
         a.Label("go");
         a.Raw(0x48, 0x89, 0x5C, 0x24, 0x08, 0x48, 0x89, 0x74, 0x24, 0x10, 0x48, 0x89, 0x7C, 0x24, 0x18);   // stock
         a.Jmp(b + PopulateBack);

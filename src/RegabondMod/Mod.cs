@@ -84,6 +84,7 @@ if (!Skipped("InvisibleAim")) try { InvisibleAim.Install(exeBase, modDir, log); 
 if (!Skipped("InvisibleHide")) try { InvisibleHide.Install(exeBase, modDir, log); } catch (Exception e) { log($"hidden invisible enemies failed: {e.Message}", true); }
 if (!Skipped("JobTreePanels")) try { JobTreePanels.Install(exeBase, modDir, log); } catch (Exception e) { log($"Job Tree panels failed: {e.Message}", true); }
 if (!Skipped("HiddenJobUnlock")) try { HiddenJobUnlock.Install(exeBase, modDir, log); } catch (Exception e) { log($"Hidden job unlock failed: {e.Message}", true); }
+if (!Skipped("JobScreenPages")) try { JobScreenPages.Install(exeBase, hooks, modDir, log); } catch (Exception e) { log($"Job screen page two failed: {e.Message}", true); }
 if (!Skipped("PrestigeJobs")) try { PrestigeJobs.Install(exeBase, modDir, log); } catch (Exception e) { log($"Prestige jobs failed: {e.Message}", true); }
 if (!Skipped("DarkKnightKit")) try { DarkKnightKit.Install(exeBase, modDir, log); } catch (Exception e) { log($"Dark Knight spells failed: {e.Message}", true); }
         if (!Skipped("PartyScale")) try { PartyScale.Install(exeBase, modDir, log); } catch (Exception e) { log($"level scale failed: {e.Message}", true); } // N6 E5/E7
