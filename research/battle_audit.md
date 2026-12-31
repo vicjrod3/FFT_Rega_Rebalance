@@ -365,27 +365,38 @@ Unit_QueueJobAbilitiesToLearn, Unit_TryLearnAbility).
 - Enemy Chemists still learn it, as their own job. That's the "Chemists only" rule.
 - Players buy abilities with JP, which doesn't use the learn chance.
 
-**Still open:** these Chemists can throw Oil besides the two intended ones (BA36, BA38):
-- 387 slot 9;
-- 388 Gariland slot 4;
-- 417 Gollund slots 2, 3;
-- 422 Vaults 2nd slot 4;
-- 426 Grogh slots 1, 3;
-- 439 slot 1;
-- 463 slots 1–5;
-- 464 slot 1;
-- 465 slots 1, 2;
-- every Chemist in random battles.
+**Regabond's rule (2026-12-31):** Oil is fine in any battle, even early, as long as the enemy team can deal fire damage
+at all: Fire spells, Flame Rod or fire weapons, fire Geomancy, Ifrit, or monster fire breath. Without a fire
+source, no Oil. Oil is never forced.
 
-Two ways to limit it:
-- **(a) Data:** the game's per-unit "withheld abilities" list (OverrideEntryData, keyed by battle and slot; vanilla
-  already withholds Aim from some Archers). This means shipping the whole table. It's the file the test battle
-  swaps in, and the Ch4 preset mod ships it too.
-- **(b) Code:** one pass after the units are placed clears the Oil Flask bit on every enemy Chemist except the two Oil
-  Chemists.
+**Story battles that have enemy Chemists** (shipped ENTD; "random 2nd" = secondary 254, rolled by the game):
 
-Until Regabond picks, the other enemy Chemists keep Oil. Low risk, since the AI rarely throws it. Each intended Oil
-Chemist (BA36, BA38) stands beside a Black Mage, so oil then fire is intentional there.
+| Battle | Fire source on the enemy team | Oil |
+|---|---|---|
+| 387 (Knight, 3 Archers, Chemist, Delita, Chocobo) | none fixed; random 2nds could roll Black Magicks | remove, unless a fire 2nd is rolled |
+| 388 Gariland (4 Squires, Chemist) | none | remove |
+| 417 Gollund (3 Thieves, 2 Chemists, Orator) | none fixed | remove, unless a fire 2nd is rolled |
+| 422 Vaults 2nd (Nightblade, 3 Dragoons, Chemist, 2 Time Mages) | Time Mages may roll Black Magicks | per roll |
+| 426 Grogh (Squires, Chemists, Archer, Thief, Astrologer, Knight) | none fixed; our planned Ch3 loadout gives Chemist B Black Magicks | keep (Chemist B) |
+| 439 (Machinist, Chemist, Hydra, Greater Hydra, Tiamat, Dark Behemoth) | Hydras and Tiamat breathe fire | **keep** |
+| 447 Beddha (BA36 Oil Chemist) | Black Mage | **keep** |
+| 450 Sluice (BA38 Oil Chemist) | 2 Black Mages | **keep** |
+| 463 (5 Chemists) | none fixed | remove, unless a fire 2nd is rolled |
+| 464 (Chemist, 2 Thieves, Behemoths) | none fixed | remove, unless a fire 2nd is rolled |
+| 465 (2 Chemists, Pig, 2 Blue Dragons) | none (Blue Dragons are ice) | remove, unless a fire 2nd is rolled |
+
+Most enemy secondaries are rolled by the game (254), and random squads redraw jobs at battle load. So the dependable
+way to follow the rule is one check when the battle is built, not per-battle data.
+
+**Proposed (code, not built; needs Regabond's OK):** once, after the enemy units are placed:
+- if the enemy team has any fire source, every enemy with Items as its primary or secondary gets Oil Flask;
+- if not, Oil Flask is removed from them.
+
+Fire sources are the learned Fire spells, Ifrit, fire Geomancy, a fire-element weapon, and the fire-breath monsters.
+This covers story and random battles, and replaces the learn-chance-0 stopgap for enemies.
+
+**Built now (stopgap):** Oil Flask's learn chance is 0. Items secondaries never have Oil, and Chemists always do (as
+their own job). Under the rule, the removals above still need the proposed check.
 
 ### Hard (Tactician) picks, for Regabond's review (not built)
 On Tactician, numbers match normal, and each story battle adds 1–2 extra or upgraded units (research/hard_mode.md).
