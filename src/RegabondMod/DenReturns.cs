@@ -1,4 +1,4 @@
-using Reloaded.Hooks.Definitions;
+﻿using Reloaded.Hooks.Definitions;
 using Reloaded.Hooks.Definitions.X64;
 using IReloadedHooks = Reloaded.Hooks.ReloadedII.Interfaces.IReloadedHooks;
 
@@ -120,6 +120,9 @@ internal sealed unsafe class DenReturns
         }
         catch (Exception e) { _log($"Den returns: steal note off ({e.Message})", true); }
     }
+
+    /// <summary>True for items no shop sells (Legendary, story gear): item record +0x0A is 0. Unknown -> rare.</summary>
+    internal static bool IsRare(int id) => _itemData == null || id >= 0x100 || *(byte*)(_itemData(id) + 0x0A) == 0;
 
     private static bool Empty(int item) => item == 0 || item == 0xFE || item == 0xFF || item == 0x3FF;
 
