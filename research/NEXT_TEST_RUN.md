@@ -375,6 +375,9 @@ With Logs\enable.txt:
     - The 3 old arrows are gone (Dragoon→Samurai, Summoner→Bard, Dragoon→Dancer).
     - No other arrow or panel moved.
     - Tests\nostalearrows.txt brings the 3 arrows back.
+19. **Dark Knight / Onion Knight unlock:** a unit with Knight 6 + Black Mage 6 has the Dark Knight panel lit on the Job
+    Tree; Squire 6 + Chemist 6 lights Onion Knight. (Tree verified 2026-12-31; picking the job waits for B2, the job
+    screen's second page.) Tests\nodkgate.txt turns it off.
 20. **Dark Knight's new spells:**
     - A Dark Knight's ability list shows Blind, Silence, Sleep, Break, Dispel and Zombie after its own five, with JP
       costs (20 / 40 / 70 / 120 / 120 / 60).
