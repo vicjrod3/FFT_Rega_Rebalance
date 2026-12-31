@@ -77,5 +77,17 @@
   keep Doublehand and a shield.
 - **H3:** flails (Iron Flail, Flail of Flame, Morning Star, Scorpion Tail, Vesper) become two-handed only.
 - **To check in the next test:**
-  - Whether Doublehand still boosts a two-handed-only flail (vanilla axes and bows are the model).
+  - Doublehand on a two-handed-only flail (the code says yes, see below; confirm in game).
   - Enemies placed with a flail and a shield.
+
+## Doublehand and two-handed-only weapons (skeewirt/fft-tic-reference, CC BY 4.0)
+- **The weapon record's byte +1 holds three grip flags:**
+  - 0x01 two-handed only (ForcedTwoHands).
+  - 0x04 may be held in both hands (TwoHands).
+  - 0x08 dual wield (TwoSwords).
+- **Doublehand (Battle_ResolveAction)** needs three things: flag 0x04, the unit's Doublehand bit and an empty hand. It
+  doesn't look at 0x01.
+- **Two-handed-only weapons that keep TwoHands get the bonus:** flails (H3), axes, bows and fell swords. Our hook makes
+  it x1.5. Knight swords (H2) keep TwoHands too.
+- So H1-H3 change no single-weapon damage. Knight swords stay about 4.5 hits and Iron Flail about 5.3 to KO a
+  same-level Squire; with Doublehand both are x1.5 as before. Only the dual-wield pairs are gone.
