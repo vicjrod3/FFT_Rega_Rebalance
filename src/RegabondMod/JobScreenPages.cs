@@ -312,9 +312,27 @@ internal static unsafe class JobScreenPages
         nint u = *(nint*)(_b + MenuUnits + unit * 8);
         if (u == 0) return;
         byte unlock = *(byte*)(u + 0x7A);
-        byte* lv = (byte*)(u + UnitLevels);
-        if ((unlock & 0x08) != 0 && Level(lv, 20) == 0) { lv[10] = (byte)((lv[10] & 0x0F) | 0x10); Log($"unit {unit}: Dark Knight level 0 -> 1"); }
-        if ((unlock & 0x04) != 0 && Level(lv, 21) == 0) { lv[10] = (byte)((lv[10] & 0xF0) | 0x01); Log($"unit {unit}: Onion Knight level 0 -> 1"); }
+        // the party record is refilled from the save record (g_UnitSaveData 0x11A7D10 + 0x258 x party word +0x2C,
+        // levels at +0x74; PartyUnit_FillFromWork), so both get the level
+        short slot = *(short*)(u + 0x2C);
+        byte* save = slot >= 0 && slot < 54 ? (byte*)(_b + 0x11A7D10 + 0x258 * slot + 0x74) : null;
+        SetLevelOne((byte*)(u + UnitLevels), save, unlock, 0x08, 20, unit, "Dark Knight");
+        SetLevelOne((byte*)(u + UnitLevels), save, unlock, 0x04, 21, unit, "Onion Knight");
+    }
+
+    private static void SetLevelOne(byte* party, byte* save, byte unlock, int bit, int index, byte unit, string name)
+    {
+        if ((unlock & bit) == 0) return;
+        bool changed = false;
+        foreach (var lv in new[] { (nint)party, (nint)save })
+        {
+            if (lv == 0) continue;
+            byte* l = (byte*)lv;
+            if (Level(l, index) != 0) continue;
+            l[index / 2] = (index & 1) == 0 ? (byte)((l[index / 2] & 0x0F) | 0x10) : (byte)((l[index / 2] & 0xF0) | 0x01);
+            changed = true;
+        }
+        if (changed) Log($"unit {unit}: {name} level 0 -> 1");
     }
 
     private static void SetPage(nint a1, nint a2, int page, int index)
