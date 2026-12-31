@@ -65,7 +65,47 @@ internal static unsafe class PrestigeJobs
             *(byte*)(set + 0) = (byte)(flags >> 16); *(byte*)(set + 1) = (byte)(flags >> 8); *(byte*)(set + 2) = (byte)flags;
         }
         Ensure();
+        InstallIdToIndex(b, log);
         log("Prestige jobs: data for Holy Knight, Divine Knight, Machinist, Sacred Blade and Seer written (stage A).", false);
+    }
+
+    // Job_IdToIndex (0x2B8F18): 74..93 -> 0..19, 160/161 -> 20/21, else 0. Replaced by the same mapping plus each
+    // prestige job -> its parent's slot, so every caller (JP, levels, learned bits, unlock mask) uses the parent's progress.
+    private const int IdToIndex = 0x2B8F18;
+    private static readonly byte[] IdToIndexOrig =
+    {
+        0x0F, 0xB7, 0xD1, 0x8D, 0x42, 0xB6, 0x66, 0x83, 0xF8, 0x13, 0x77, 0x06, 0x66, 0x83, 0xC2, 0xB6, 0xEB, 0x1D,
+        0xB9, 0xA0, 0x00, 0x00, 0x00, 0x0F, 0xB7, 0xC2, 0x66, 0x2B, 0xC1, 0x66, 0x83, 0xF8, 0x01, 0x77, 0x0A,
+        0xB8, 0x74, 0xFF, 0xFF, 0xFF, 0x66, 0x03, 0xD0, 0xEB, 0x02, 0x33, 0xD2, 0x0F, 0xBF, 0xC2, 0xC3,
+    };
+
+    private static void InstallIdToIndex(nint b, Action<string, bool> log)
+    {
+        for (int i = 0; i < IdToIndexOrig.Length; i++)
+            if (*(byte*)(b + IdToIndex + i) != IdToIndexOrig[i]) { log("Prestige jobs: job slot mapping left off - unexpected bytes at 0x2B8F18.", true); return; }
+        int imageSize = *(int*)(b + *(int*)(b + 0x3C) + 0x50);
+        nint cave = LookPoolWide.AllocNear(b, imageSize, 0x100);
+        if (cave == 0) { log("Prestige jobs: job slot mapping left off - no memory near the game's code.", true); return; }
+        var a = new LookPoolWide.Asm(cave);
+        a.Raw(0x0F, 0xB7, 0xC1);                                   // movzx eax, cx
+        a.Raw(0x8D, 0x50, 0xB6);                                   // lea edx, [rax-0x4A]
+        a.Raw(0x83, 0xFA, 0x13); a.JccL(0x87, "notGen");          // cmp edx, 19; ja notGen
+        a.Raw(0x89, 0xD0, 0xC3);                                   // mov eax, edx; ret
+        a.Label("notGen");
+        a.Raw(0x3D, 0xA0, 0, 0, 0); a.JccL(0x85, "notDk"); a.Raw(0xB8, 20, 0, 0, 0, 0xC3);
+        a.Label("notDk");
+        a.Raw(0x3D, 0xA1, 0, 0, 0); a.JccL(0x85, "notOk"); a.Raw(0xB8, 21, 0, 0, 0, 0xC3);
+        a.Label("notOk");
+        foreach (var p in Jobs)
+        {
+            string l = "n" + p.Job;
+            a.Raw(0x3D); a.Raw(BitConverter.GetBytes(p.Job)); a.JccL(0x85, l);
+            a.Raw(0xB8); a.Raw(BitConverter.GetBytes(p.Parent - 74)); a.Raw(0xC3);
+            a.Label(l);
+        }
+        a.Raw(0x31, 0xC0, 0xC3);                                   // xor eax, eax; ret
+        a.Done();
+        LookPoolWide.JumpTo(b + IdToIndex, 6, cave);
     }
 
     /// <summary>Copies each parent's row (with our table changes) into the prestige row, then sets skillset and gear.</summary>

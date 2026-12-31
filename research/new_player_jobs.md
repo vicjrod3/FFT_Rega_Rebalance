@@ -584,3 +584,15 @@ party record.
   its status spells land a bit less often on Dark Knight than on Samurai. Dark Knight is still a fair fit.
 - **How it would be built:** skillset 224 is past the loader's Id limit (175), so it's written at load, after
   checking that those positions are empty. WotL only uses positions 0–4 and 16–19.
+
+**Built 2026-12-31: prestige stage A + B1 (untested, inert in play).**
+- PrestigeJobs.cs writes skillsets 77–81 and job rows 142, 143 and 146–148 (copies of the parent's row, with its own
+  skillset and the story job's gear).
+- It replaces Job_IdToIndex (0x2B8F18, after a byte check) with the same mapping plus prestige job → parent slot. That
+  part fails safe: if WotL or another mod has hooked that function, it's left off and logged.
+- Nothing has these jobs yet. Still to build:
+  - **B2:** the job list with a second page on the job screen (adapting FFTGenericJobs' paging, MIT) and the 24-entry
+    list buffers;
+  - **B3:** the unlock rule (6 + 6, 6 + 6, 6 + 6, Black Mage 5 + Thief 4, Arithmetician 4 + Mystic 4);
+  - **B4:** the sprite number and recolour (palette-file check first);
+  - **B5:** text (job and skillset names).
