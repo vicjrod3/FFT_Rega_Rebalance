@@ -68,6 +68,8 @@ public class Mod : IMod
         try { exe = new ExeImage(exeBase); }
         catch (Exception e) { log($"could not read the game's exe ({e.Message}) - battle code changes are off.", true); return; }
         try { HardMode.Install(exeBase, modDir, log); } catch (Exception e) { log($"Hard mode failed: {e.Message}", true); } // Tactician: units, not stats
+try { OilCheck.Install(exeBase, modDir, log); } catch (Exception e) { log($"Oil check failed: {e.Message}", true); }
+try { AiTuning.Install(exeBase, modDir, log); } catch (Exception e) { log($"enemy AI tuning failed: {e.Message}", true); }
         try { PartyScale.Install(exeBase, modDir, log); } catch (Exception e) { log($"level scale failed: {e.Message}", true); } // N6 E5/E7
         try { LookPoolWide.Install(exeBase, modDir, log); } catch (Exception e) { log($"HD looks (test) failed: {e.Message}", true); } // N6 E14, Tests\\hdlooks.txt
         // core step 4 (2.36.0): Dual Wield x0.8 and the gear effects are defaults; Tests\nodwpenalty.txt / nogeareffects.txt turn them off

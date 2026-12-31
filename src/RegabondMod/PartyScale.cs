@@ -101,6 +101,7 @@ internal static unsafe class PartyScale
     [UnmanagedCallersOnly]
     private static byte BattleLoad(nint entries)
     {
+        OilCheck.Entries = entries;
         try
         {
             if (_redraw && entries != 0)

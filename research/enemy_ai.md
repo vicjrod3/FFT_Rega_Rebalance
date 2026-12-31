@@ -68,3 +68,13 @@ feature, AI-xx fixes ranked data first, then code) comes after the audit.
     hitting allies);
   - the Performer's dance-while-singing (K1) with an AI unit.
 - **Order:** AI1 and the Math Skill flag first (data), then AI2 (code). Each is behind a Tests switch until tested.
+
+## Built 2026-12-31 (Regabond approved AI1 and AI2; AiTuning.cs, untested)
+- **AI1:** at load, tbl_AiStatusValue Defending 0 → +15 and Oil −7 → −20. Turned off by Tests\noaistatus.txt.
+- **AI2:** a hook at 0x38A984 adds this term to each unit's worth, before the side sign:
+  (Brave − 50) + (Faith − 50) / 2 (only when MA > PA) + 4 × (PA + MA + Speed).
+  - r10 there is the preview unit + 0x1A. MP, max MP and the statuses line up with the unit's +0x34, +0x36 and +0x61,
+    so Brave, Faith, PA, MA and Speed are at r10 + 0x11, 0x13, 0x24, 0x25 and 0x26.
+  - Steel's +10 Brave is worth about 10, a PA stack 4, Prayer's +10 Faith 5 on a caster. A normal hit is about 26,
+    so attacks still win when they're available.
+  - Turned off by Tests\noaistats.txt.
