@@ -226,3 +226,37 @@ migration part.
 
 **Recommendation:** J3 (prestige jobs on a parent's slot) first. It gives most of the variety with no save changes.
 Build J5 only if you later want several jobs with fully separate progress.
+
+## Update 2026-12-31 (after the download Regabond approved)
+**GenericJobs 0.0.12** (downloaded to E:\Dev\FFT\_ref\GenericJobs-0.0.12, nothing run):
+- It's dated 2026-09-27, before the Job Tree PR (merged 2026-11-07), and no later release exists.
+- It has **no ffto_job_tree.uib**.
+- Its generaljob.nxd has rows 20–21 (Dark Knight: Squire, Time Mage, Ninja, Arithmetician, Bard, Dancer 8; Onion
+  Knight: Squire and Chemist 6), but no tree positions and no cursor neighbours.
+- So the edited layout the PR needs isn't published there. It's probably in Dana's own build. A GitHub code search
+  finds no copy.
+
+**The Ivalice Chronicles Mod Studio Framework (Zodi-ark, GPL-3.0; helper/ModStudioEventSetup)** has already solved
+both problems, with no layout file:
+- **JobTree.cs (1.49):** the mods' jobs get boxes on Job Progress at runtime. The layouts' own "copy a box" call
+  copies the first job's box for each new job, in columns to the right. The cursor neighbours are its own, and the
+  view slides. The slide is per frame while the cursor moves on the tree.
+- **JobRoom.cs and JobProgress.cs (1.36–1.38):** new jobs with real progress.
+  - The new job's JP, total JP and level go in **slot 22**.
+  - Its learned abilities go in **Mime's learned row 19**, which Mime never uses since it learns nothing.
+  - For more than one new job, one job is "loaded" in that room for every unit at a time. The others' 8 bytes per
+    unit are kept by the framework, swapped on every reach of a job (the 0x2B8F18 slot map, and the battle's two
+    skillset readers), on both the party side and the battle side, and marked in the save's variables, so saves,
+    battle restarts and in-battle saves stay right.
+  - That's J5, built and tested over several of their versions.
+  - Free job ids per them: 142, 143, 146–149, 155–159. We just took 142 for Sacred Rites as a skillset, not a job, so
+    no clash.
+- **Clash with us:** slot 22 is our GJP pool. Using their framework, or copying its method, needs GJP moved (for
+  example into our own side storage) or dropped.
+
+**What this means:**
+- **Tree panels:** port the framework's runtime box copy instead of the missing uib. It's GPL-3 code, though, and our
+  repo has no licence. Copying it means our mod's code becomes GPL-3 if published. Otherwise I write our own version
+  from the idea alone (the layouts' copy call), which is more work and more testing.
+- **More jobs:** Mod Studio Framework, used as a mod, is the existing answer for many new jobs, if you're fine
+  loading it and moving GJP off slot 22.
