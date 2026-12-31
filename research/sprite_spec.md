@@ -75,3 +75,17 @@ g2d.dat (entries 1000/1004/1008/1028/1056, +2 for women).
    1179, 1252, 1263, 1271, 1275, 1278–1284. `tex_N` above 2449 is reported to load (TIC: inferred, not seen), so our
    own sheets would go at 2450+, away from WotL. To be confirmed in a test.
 4. **Battle look limit.** About 10 distinct looks draw correctly in one battle. Each prestige look uses one of them.
+
+## Planned after B4: prestige face portraits (Regabond 2026-12-31, "yes add that to the list")
+- **Goal:** each prestige job shows its own face instead of its parent's on the job screen, status and unit card.
+- **Source:** the small classic portrait in each FFHacktics sheet. It's at (80,456)–(128,488) at 1×, lying sideways,
+  palette row 8+. Turned upright it's 32×48.
+- **Target:** `ui/ffto/common/face/texture/wldface_<F>_<c>_uitx.tex` (520×388) plus its `.utexpt` part file, which
+  holds eight 128×192 parts (Eye00–02, Mouth00–03, All). WotL Restoration ships its own (wldface_159_*), so new faces
+  can be added. Steps:
+  1. Learn the .tex format.
+  2. Upscale 4× (Scale2x twice) into the 128×192 parts.
+  3. Use one fixed eye/mouth set.
+  4. Pick a free face number and point each prestige sprite's portrait code at it. Face numbers are capped at 0xCD,
+     and 170–204 are taken (UnitFaceFromSpriteNumber).
+- **Fallback:** the parent's face (current plan).
