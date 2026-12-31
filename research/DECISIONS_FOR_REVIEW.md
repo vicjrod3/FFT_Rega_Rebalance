@@ -788,3 +788,4 @@ My calls inside it:
   positions 5–10 of skillset 224 (DarkKnightKit.cs). Samurai is unchanged.
 - **Seer JP:** Heaven's Wrath and Hell's Wrath are priced at 80 JP (AbilityData; my proposal, approved through the
   coordinator).
+- **Prestige faces (Regabond 08:49, "yes add that to the list"):** step B6, after the sprite step B4. Each prestige job gets its own HD face, made from its FFHacktics sheet portrait (Scale2x, or more if the face format allows more colours), with credits as in art/CREDITS.md. Plan: research/sprite_spec.md.
