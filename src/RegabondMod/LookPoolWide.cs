@@ -270,7 +270,7 @@ internal static unsafe class LookPoolWide
         Write(b + at + len - 4, BitConverter.GetBytes((int)d));
     }
 
-    private static void JumpTo(nint site, int len, nint target)
+    internal static void JumpTo(nint site, int len, nint target)
     {
         var p = new byte[len];
         p[0] = 0xE9;
@@ -279,14 +279,14 @@ internal static unsafe class LookPoolWide
         Write(site, p);
     }
 
-    private static void Write(nint at, byte[] bytes)
+    internal static void Write(nint at, byte[] bytes)
     {
         if (!VirtualProtect(at, bytes.Length, 0x40, out uint old)) throw new InvalidOperationException($"protected at 0x{at:X}");
         Marshal.Copy(bytes, 0, at, bytes.Length);
         VirtualProtect(at, bytes.Length, old, out _);
     }
 
-    private static nint AllocNear(nint b, int imageSize, int size)
+    internal static nint AllocNear(nint b, int imageSize, int size)
     {
         long start = ((long)b + imageSize + 0xFFFF) & ~0xFFFFL;
         for (long p = start; p < (long)b + 0x7FF00000L - size; p += 0x10000)
@@ -299,7 +299,7 @@ internal static unsafe class LookPoolWide
 
     /// <summary>A small x64 emitter for the stubs: raw bytes, rel32 jumps to absolute targets or labels, and rip-relative
     /// operands. Each stub ends with Done(), which resolves its labels.</summary>
-    private sealed class Asm
+    internal sealed class Asm
     {
         private readonly nint _base;
         private int _pos;

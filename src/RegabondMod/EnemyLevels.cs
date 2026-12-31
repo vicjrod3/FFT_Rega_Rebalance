@@ -35,6 +35,25 @@ public static class EnemyLevels
     /// his Genji set can't be stolen or broken; it is awarded when he is beaten (DenReturns.GenjiAward).</summary>
     private static readonly (int Entry, int Slot, int Offset, ushort Value)[] Fixed = { (456, 0, 14, 475) };
 
+    /// <summary>N6 E3 (Regabond said yes 2026-12-31; research/battle_audit.md "E3 trophies"): story lieutenants drop one of
+    /// the pieces they wear as their war trophy (ENTD byte 30), never a rare one (shop progress 16+). (encounter, slot,
+    /// item). Only an empty trophy slot is filled.</summary>
+    private static readonly (int Entry, int Slot, byte Item)[] Trophies =
+    {
+        (395, 2, 21),  // Brigands' Den, the Knight: Iron Sword
+        (399, 1, 22),  // Lenalian Plateau, the Knight: Mythril Sword
+        (400, 1, 22),  // Windmill Shed, the White Knight: Mythril Sword
+        (401, 0, 78),  // Ziekden Fortress, the Knight: Knightslayer
+        (423, 0, 180), // Vaults 3rd, Izlude: Platinum Armor
+        (424, 0, 28),  // Vaults 1st, Wiegraf: Diamond Sword
+        (432, 0, 179), // Riovanes Keep, Wiegraf: Diamond Armor
+        (438, 0, 198), // Necrohol, Kletian: Black Garb
+        (439, 0, 206), // Lost Halidom, Balk: Luminous Robe
+        (443, 0, 181), // Bervenia, Meliadoul: Carabineer Mail
+        (447, 0, 206), // Beddha, Balk: Luminous Robe
+        (461, 2, 196), // Mullonde Nave, Kletian: Gaia Gear
+    };
+
     /// <summary>Returns the files to write (relative path, bytes), or null when every option is at its default.</summary>
     public static List<(string Path, byte[]? Bytes)> Build(string modDir, Config config)
     {
@@ -43,7 +62,7 @@ public static class EnemyLevels
         foreach (var (file, first) in Files)
         {
             string rel = Path.Combine(Fftpack, file);
-            bool fixedHere = Fixed.Any(f => f.Entry >= first && f.Entry < first + 128);
+            bool fixedHere = Fixed.Any(f => f.Entry >= first && f.Entry < first + 128) || Trophies.Any(t => t.Entry >= first && t.Entry < first + 128);
             if (story == 0 && random == 0 && boss == 0 && !fixedHere)
             {
                 result.Add((rel, null));
@@ -61,6 +80,12 @@ public static class EnemyLevels
                 {
                     int at = (f.Entry - first) * EntrySize + f.Slot * UnitSize + f.Offset;
                     bytes[at] = (byte)f.Value; bytes[at + 1] = (byte)(f.Value >> 8);
+                }
+            foreach (var t in Trophies)
+                if (t.Entry >= first && (t.Entry - first) * EntrySize < bytes.Length)
+                {
+                    int at = (t.Entry - first) * EntrySize + t.Slot * UnitSize;
+                    if (bytes[at] != 0 && bytes[at + 30] == 0) bytes[at + 30] = t.Item;
                 }
             result.Add((rel, bytes));
         }

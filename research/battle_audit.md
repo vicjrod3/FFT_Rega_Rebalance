@@ -248,6 +248,30 @@ Swiftspell, and reactions such as Shirahadori and Reflexes.
 | 460 Mullonde Cathedral (L39) | Geomancer ×2, Orator ×2, White Mage, Summoner | **BA42** one Orator → Performer (Encore Step); **BA42b** one Geomancer → Mime. **BA42c** the White Mage: Time Magicks + Swiftspell. |
 | 461 Nave / 462 Sanctuary | Divine Knights, Kletian, Elmdor's Ch4 row | BA1 (built). |
 
+### E3 trophies (built 2026-12-31)
+Each lieutenant drops a piece it wears as its war trophy. Rare pieces are skipped. Only an empty trophy slot is filled.
+- 395 Brigands' Den Knight: Iron Sword.
+- 399 Lenalian Knight: Mythril Sword.
+- 400 Windmill White Knight: Mythril Sword.
+- 401 Ziekden Knight: Knightslayer.
+- 423 Izlude: Platinum Armor.
+- 424 Wiegraf: Diamond Sword.
+- 432 Wiegraf: Diamond Armor.
+- 438 Kletian: Black Garb.
+- 439 Balk: Luminous Robe (his Blaster is rare).
+- 443 Meliadoul: Carabineer Mail.
+- 447 Balk: Luminous Robe (his Glacial Gun is rare).
+- 461 Kletian: Gaia Gear.
+
+### E5 exemptions (built 2026-12-31)
+Story generics are raised to party level − 2, except these, which keep their own levels:
+- every level 1–2 unit (scene actors, e.g. Riovanes Keep's three White Knights and Goug's level-1 Thief);
+- 387 Orbonne's chocobo;
+- 419 Sal Ghidos' level-33 Thief;
+- 441 Airship Graveyard 2's four Ultima Demons (staggered 30–39);
+- 470's two Summoners and 471's four Ultima Demons (staggered waves).
+Bosses and named units are never raised (E6).
+
 ## 4. Random battles (summary; details in research/encounters_n6.md E8)
 - They're 76% monsters, and the humans are mostly Archers and Black Mages. Mission formations and regional squads are
   N6 E8 and missions R1/R2.

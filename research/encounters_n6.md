@@ -168,3 +168,22 @@ look pool records 10..14:
 - **Safety:** every site is checked against the stock bytes first; on any mismatch nothing is patched.
 - **Not done:** pool records past 15 (the pool, its GPU buffers and the snapshot would all have to move). The 15
   records already cover a full party plus 9 enemy looks.
+
+## E2, E3, E4, E5, E7 built (2026-12-31, Regabond's picks; untested)
+- **E2** (DynamicLoot.cs): a defeated monster rolls 10% for its job's common poach item.
+  - The item is read from the Job row (+0x24), as Poach_GiveResult does, and added to the Poachers' Den through the
+    game's PoachStock_Add.
+  - It shares E1's cap of 2 per battle. Poach items aren't inventory items, so they don't show on the victory list.
+    The battle log names them ("poach item N to the Poachers' Den").
+- **E3** (EnemyLevels.cs, battle_entd4): 12 story lieutenants drop one of the pieces they wear as their war trophy,
+  never a rare one. Rare items (Balk's guns) are skipped. The list is in research/battle_audit.md, "E3 trophies".
+- **E4** (DynamicLoot.cs): in the Deep Dungeon's floors (ENTD 177–180, 201–204, 213–216, 225–252) E1 rolls 25%
+  instead of 15%.
+- **E7** (PartyScale.cs): the game's party level (the highest saved unit, written in Battle_PlaceEntryUnits) becomes
+  the average of the five highest levels. It drives "party" and "party + N" enemies.
+- **E5** (PartyScale.cs): in story battles (ENTD 383–499 and WotL's 512+), generic enemies with a fixed level get at
+  least party level − 2. Named units keep theirs (E6). Exempt:
+  - level 1–2 scene actors;
+  - the deliberately weak units in research/battle_audit.md, "E5 exemptions".
+- **Switches and checks:** Tests\nolevelscale.txt turns E5 and E7 off. Every patched spot is checked against the
+  stock code first.

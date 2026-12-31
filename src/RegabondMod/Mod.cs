@@ -66,6 +66,7 @@ public class Mod : IMod
         ExeImage exe;
         try { exe = new ExeImage(exeBase); }
         catch (Exception e) { log($"could not read the game's exe ({e.Message}) - battle code changes are off.", true); return; }
+        try { PartyScale.Install(exeBase, modDir, log); } catch (Exception e) { log($"level scale failed: {e.Message}", true); } // N6 E5/E7
         try { LookPoolWide.Install(exeBase, modDir, log); } catch (Exception e) { log($"HD looks (test) failed: {e.Message}", true); } // N6 E14, Tests\\hdlooks.txt
         // core step 4 (2.36.0): Dual Wield x0.8 and the gear effects are defaults; Tests\nodwpenalty.txt / nogeareffects.txt turn them off
         WeaponHooks.DwPenaltyOn = !File.Exists(Path.Combine(modDir, "Tests", "nodwpenalty.txt"));
@@ -97,7 +98,7 @@ public class Mod : IMod
         try { MoveHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"after-move hooks failed: {e.Message}", true); }
         try { ShopRepair.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"Repair failed: {e.Message}", true); }
         try { DenReturns.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"Den returns failed: {e.Message}", true); }
-        try { ExtraSpoils.Install(exe, hooks, exeBase, log, _keep); ExtraSpoils.Providers.Add(DenReturns.GenjiSpoils); ExtraSpoils.Providers.Add(DenReturns.StolenSpoils); ExtraSpoils.Providers.Add(DynamicLoot.Provide); } catch (Exception e) { log($"extra spoils failed: {e.Message}", true); }
+        try { ExtraSpoils.Install(exe, hooks, exeBase, log, _keep); ExtraSpoils.Providers.Add(DenReturns.GenjiSpoils); ExtraSpoils.Providers.Add(DenReturns.StolenSpoils); DynamicLoot.Base = exeBase; ExtraSpoils.Providers.Add(DynamicLoot.Provide); } catch (Exception e) { log($"extra spoils failed: {e.Message}", true); }
         try { GilLog.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"gil log failed: {e.Message}", true); }
         try { ReactionHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"reaction hooks failed: {e.Message}", true); }
         PerformerHooks.HurtAllies = File.Exists(Path.Combine(modDir, "Tests", "hurtallies.txt"));

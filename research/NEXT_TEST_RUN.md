@@ -312,3 +312,15 @@ Turn on Tests\hdlooks.txt and Logs\enable.txt.
    11 enemies.
 6. **A story battle** (any) looks exactly as before.
 7. Without hdlooks.txt everything is stock (a control run).
+
+## Tonight: N6 E2–E5, E7 (no switch needed; Tests\nolevelscale.txt turns E5/E7 off)
+With Logs\enable.txt:
+1. **Load:** the console shows "level scale: party level = average of the 5 highest…".
+2. **E7:** at any battle load, the log shows "level scale: party level N (5 highest: …; game's rule: M)".
+   "Party level" random enemies should be about N.
+3. **E5:** in a story battle with a low fixed-level generic, the log shows "level scale: battle B slot S level L ->
+   F". Named bosses are never listed.
+4. **E2:** win a random battle with monsters a few times. The log shows "poach item N to the Poachers' Den" for
+   about 10% of them. Check that the Poachers' Den lists the item. No crash at the victory screen.
+5. **E3:** beat Brigands' Den (or any listed battle) and the lieutenant's piece is on the victory list.
+6. **E4:** a Deep Dungeon floor logs "enemy loot (battle K, 25%)".
