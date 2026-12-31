@@ -24,8 +24,8 @@ namespace FFT.Regabonds.Rebalance;
 /// The page logic works on the job screen's own list (0x3C51890, room for 48 entries) rather than the last list built.
 ///
 /// B3, opt-in (Tests\prestigelist.txt, off by default): a generic's prestige jobs are listed after the hidden jobs once
-/// their two job levels are met (see <see cref="Prestige"/>), so they show on page two. Keep it off until B4 (their
-/// sprite number) is built: a unit changed into job 142+ has no sprite yet.
+/// their two job levels are met (see <see cref="Prestige"/>), so they show on page two. Their figures (PrestigeLooks,
+/// B4) and names (tools/prestige_job_text.py, B5) are in; it stays opt-in until a test run has shown it works.
 ///
 /// Hooks run only while the job screen is used (opening it, moving the cursor, choosing); nothing per frame.
 /// Every site is checked against the original bytes first (a hook site may already carry another Reloaded hook).

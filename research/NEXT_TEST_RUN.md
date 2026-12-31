@@ -398,6 +398,7 @@ With Logs\enable.txt:
     Mystic 4):
     - Page two lists the prestige job after Dark Knight / Onion Knight. A unit without the levels doesn't get it.
     - Choosing it: the unit looks like the parent job (Knight figure for Holy Knight); no crash on the job screen, the
-      formation screen or in battle. Its name may show blank until B5 (names).
+      formation screen or in battle. Its name and its command's name show (B5: Holy Sword, Unyielding Blade,
+      Aimed Shot, Sacred Rites, Mantras).
     - Its level and JP are the parent's; its ability list is its own skillset.
     - Without prestigelist.txt nothing is listed. Tests\noprestigelooks.txt turns the look swap off.
