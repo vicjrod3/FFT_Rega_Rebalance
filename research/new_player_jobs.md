@@ -544,3 +544,29 @@ party record.
   - Proposal: Samurai, a sword job, takes 4–6 of them: Syphon, Drain, Silence, Sleep, Break, Vengeance. Or Dragoon
     takes them if Samurai should stay as it is.
 - **Mime's row is free again** (it was Templar's). It's kept for a later full job.
+
+**Spellblade onto existing jobs: options (proposal, 2026-12-31):**
+- **Facts:**
+  - The 15 abilities are ids 234–247 and 256. Our AbilityData already prices them: Blind 20, Syphon 40, Drain 80,
+    Faith 80, Doubt 80, Zombie 60, Silence 40, Berserk 80, Chicken 200, Confuse 80, Dispel 120, Disable 20, Sleep 70,
+    Break 120, Vengeance 240.
+  - They hit at weapon range using MA. Only Drain and Syphon restore anything, to the user, so the healing target isn't
+    affected.
+  - The formula pass keeps their formula ids. No new formulas are needed.
+  - Vengeance is already in WotL's Dark Knight set (224).
+- **Options:**
+  1. **Samurai, positions 10–15 (recommended):** Syphon, Drain, Silence, Sleep, Break, plus Dispel. A sword job that
+     already scales on MA (Iaido), so the spells hit properly. Fills Samurai's free actions.
+  2. **Split by theme:**
+     - Samurai: Syphon, Drain, Break (10–12);
+     - Ninja: Blind, Silence, Sleep (4–6; fast status opener);
+     - Knight 15: Dispel.
+     Spreads them out. Ninja's MA is low, so its status spells land less often.
+  3. **Orator 10–15:** Silence, Sleep, Confuse, Berserk, Faith, Doubt, the "talking down" status kit; plus Samurai
+     Syphon and Drain. It overlaps Mystic most.
+  4. **Smallest:** Samurai takes only the two Mystic doesn't cover, Syphon and Drain, plus Break (10–12). Everything
+     else stays Mystic's.
+- **Left out of every option:**
+  - Chicken (200 JP; it changes Brave, which our Brave system governs);
+  - Zombie;
+  - Vengeance (Dark Knight has it).
