@@ -158,6 +158,7 @@ internal static unsafe class PrestigeLooks
             LookPoolWide.JumpTo(b + TeamSite, TeamOrig.Length, _pending.team);
             LookPoolWide.JumpTo(b + BattlePalSite, BattlePalOrig.Length, _pending.battle);
             for (int k = 0; k < _faceStubs.Length; k++) LookPoolWide.JumpTo(b + FaceStores[k], FaceStoreOrig.Length, _faceStubs[k]);
+            _faceCopies = _faceCopiesPending;
         }
         log(own.Length == 0 ? "Prestige looks: prestige jobs use their parent job's figure."
                             : $"Prestige looks: own sprites for {own}; the others use their parent job's figure.", false);
@@ -266,6 +267,7 @@ internal static unsafe class PrestigeLooks
         foreach (var (sp, _) in used) { a.Raw(0x66, 0x81, 0xFD); a.Raw(BitConverter.GetBytes((ushort)sp)); a.Jcc(0x84, b + TeamYes); }
         a.Jmp(b + TeamSite + TeamOrig.Length);
         var fs = new nint[FaceStores.Length];
+        var cp = new nint[FaceStores.Length];
         for (int k = 0; k < FaceStores.Length; k++)
         {
             fs[k] = a.Here;
@@ -277,16 +279,27 @@ internal static unsafe class PrestigeLooks
                 a.Raw(0xB9); a.Raw(BitConverter.GetBytes(faceOf[i].face));                            // mov ecx, parent's sprite
                 a.Label(next);
             }
+            cp[k] = a.Here;                                                                           // E14 re-aims this copy
             a.Raw(FaceStoreOrig);                                                                     // the store (rdx = image base)
             a.Raw(0x59);                                                                              // pop rcx
             a.Jmp(b + FaceStores[k] + FaceStoreOrig.Length);
         }
-        _faceStubs = fs;
+        _faceStubs = fs; _faceCopiesPending = cp;
         _pending = (ps, ts, bs);
         return list;
     }
     private static (nint pal, nint team, nint battle) _pending;
     private static nint[] _faceStubs = Array.Empty<nint>();
+    private static nint[] _faceCopiesPending = Array.Empty<nint>();
+    private static nint[] _faceCopies = Array.Empty<nint>();
+
+    /// <summary>E14 (LookPoolWide) moves the battle face table: where our copy of the face store at <paramref name="rva"/>
+    /// is, when our jump replaced it (0 otherwise).</summary>
+    internal static nint FaceStoreCopy(int rva)
+    {
+        for (int k = 0; k < FaceStores.Length && k < _faceCopies.Length; k++) if (FaceStores[k] == rva) return _faceCopies[k];
+        return 0;
+    }
 
     private static bool Same(nint at, byte[] orig)
     {

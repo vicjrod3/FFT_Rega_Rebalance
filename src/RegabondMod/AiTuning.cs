@@ -13,7 +13,8 @@ namespace FFT.Regabonds.Rebalance;
 /// unit + 0x1A (MP +0x1A, max MP +0x1C, statuses +0x47 line up with the unit's +0x34, +0x36, +0x61), so Brave +0x2B,
 /// Faith +0x2D, PA +0x3E, MA +0x3F, Speed +0x40 are r10 + 0x11, 0x13, 0x24, 0x25, 0x26 (skeewirt/fft-tic-reference,
 /// CC BY 4.0). Steel's +10 Brave is worth about 10, below a normal hit (about 26), so buffs don't crowd out attacks.
-/// Tests\noaistatus.txt turns AI1 off, Tests\noaistats.txt AI2.
+/// Tests\noaistatus.txt turns AI1 off, Tests\noaistats.txt AI2. R2 (Missions, Regabond 2026-12-31): a mission VIP's worth is
+/// halved in the same cave, so enemies prefer fighters (Tests\novipai.txt).
 /// </summary>
 internal static unsafe class AiTuning
 {
@@ -60,11 +61,19 @@ internal static unsafe class AiTuning
         a.Raw(0xC1, 0xE1, 0x02);                   // shl ecx, 2
         a.Raw(0x01, 0xC8);                         // add eax, ecx
         a.Raw(0x41, 0x01, 0xC3);                   // add r11d, eax
+        if (!File.Exists(Path.Combine(tests, "novipai.txt")))
+        {   // R2 (Missions): a mission VIP (an AI-run ally with the key bits: unit +5 & 0x3B == 3) is worth half to the AI
+            a.Raw(0x41, 0x0F, 0xB6, 0x42, 0xEB);   // movzx eax, byte [r10-0x15]   unit +5 (presence, team, control, key)
+            a.Raw(0x83, 0xE0, 0x3B);               // and eax, 0x3B
+            a.Raw(0x83, 0xF8, 0x03);               // cmp eax, 3
+            a.Raw(0x75, 0x03);                     // jne +3
+            a.Raw(0x41, 0xD1, 0xFB);               // sar r11d, 1
+        }
         a.Raw(0x0F, 0xB6, 0x0D);                   // movzx ecx, byte [rip+X] (the stock read, re-aimed)
         a.Raw(BitConverter.GetBytes(checked((int)((long)(b + Tail + 7 + 0x14E7B2C) - (long)(a.Here + 4)))));
         a.Jmp(b + Tail + stock.Length);
         a.Done();
         LookPoolWide.JumpTo(b + Tail, stock.Length, cave);
-        log("enemy AI (AI2): Brave, Faith (casters) and PA/MA/Speed count in the AI's outcome score.", false);
+        log("enemy AI (AI2): Brave, Faith (casters) and PA/MA/Speed count in the AI's outcome score" + (File.Exists(Path.Combine(tests, "novipai.txt")) ? "." : "; a mission VIP counts half."), false);
     }
 }

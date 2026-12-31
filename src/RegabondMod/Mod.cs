@@ -130,6 +130,7 @@ if (!Skipped("DarkKnightKit")) try { DarkKnightKit.Install(exeBase, modDir, log)
         if (!Skipped("ZodiacMarks")) try { ZodiacMarks.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"zodiac marks failed: {e.Message}", true); }
         if (!Skipped("PerformerHooks")) try { PerformerHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Performer hooks failed: {e.Message}", true); }
         if (!Skipped("BraveStacks")) try { BraveStacks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Brave/Faith stacks failed: {e.Message}", true); }
+        if (!Skipped("Missions")) try { Missions.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"Missions failed: {e.Message}", true); } // R1-R3, R6, random battles
         if (!Skipped("BattleItems")) try { BattleItems.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"N1 items failed: {e.Message}", true); }
         GeomancerInnate.On = config.GenericInnates == OnOff.On;
         if (!Skipped("GeomancerInnate")) try { GeomancerInnate.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Geomancer innate failed: {e.Message}", true); }

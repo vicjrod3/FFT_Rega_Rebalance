@@ -118,7 +118,12 @@ internal static unsafe class LookPoolWide
             SetDisp(b, s.at, s.len, s.rip, newTarget);
         }
         foreach (int at in CountImms) Write(b + at, new[] { (byte)NewCount });
-        foreach (var s in FaceSites) SetDisp(b, s.at, s.len, s.rip, face);
+        foreach (var s in FaceSites)
+        {
+            nint copy = s.rip ? 0 : PrestigeLooks.FaceStoreCopy(s.at);
+            if (copy != 0 && *(byte*)(b + s.at) == 0xE9) Write(copy + s.len - 4, BitConverter.GetBytes(checked((int)((long)face - (long)b))));
+            else SetDisp(b, s.at, s.len, s.rip, face);
+        }
         foreach (var t in FaceTests) Write(b + t.at + t.len - 1, new[] { (byte)FaceCount });
 
         // texture pass: slot cap 378 -> 458; the mark loop marks only slots 0..378
@@ -251,7 +256,12 @@ internal static unsafe class LookPoolWide
             for (int i = 0; i < want.Length; i++) if (*(byte*)(b + s.at + i) != want[i]) return $"0x{s.at:X}";
         }
         foreach (var s in GroupSites) if (Target(b, s.at, s.len, s.rip) != s.target) return $"0x{s.at:X}";
-        foreach (var s in FaceSites) if (Target(b, s.at, s.len, s.rip) != OldFace) return $"0x{s.at:X}";
+        foreach (var s in FaceSites)
+        {   // Prestige looks may have moved a face store into its stub (a jump here); its copy is checked instead
+            nint copy = s.rip ? 0 : PrestigeLooks.FaceStoreCopy(s.at);
+            if (copy != 0 && *(byte*)(b + s.at) == 0xE9) { if (*(int*)(copy + s.len - 4) != OldFace) return $"0x{s.at:X}"; }
+            else if (Target(b, s.at, s.len, s.rip) != OldFace) return $"0x{s.at:X}";
+        }
         foreach (int at in CountImms) if (*(byte*)(b + at) != StockCount) return $"0x{at:X}";
         foreach (var t in FaceTests) if (*(byte*)(b + t.at + t.len - 1) != 10) return $"0x{t.at:X}";
         return null;

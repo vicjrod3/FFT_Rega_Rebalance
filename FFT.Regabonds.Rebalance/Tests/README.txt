@@ -105,3 +105,11 @@ hdlooks.txt (N6 E14, 2026-12-31, research build, untested) - full HD look fix:
   (unit count unchanged, 11); story battles keep 9. Every patched spot is checked against the stock code first: if
   anything differs (another mod, a game update) it stays off and says so in Reloaded's console.
   Known gap: after a mid-battle resume, looks 11..15 may show a wrong portrait.
+
+Missions for random battles (2026-12-31, untested; research/encounter_missions.md):
+ - on by default: about 1 random battle in 4 gets a mission (Defeat the leader / Protect the VIP / Survive 6 turns /
+   Defeat half of the enemies), shown on the opening banner; Leader and Survive can bring 1-2 hidden reinforcements.
+ - nomissions.txt - no missions. nomission_r1.txt / nomission_r2.txt / nomission_r3.txt / nomission_r6.txt - drop one.
+ - missionsalways.txt - every random battle gets a mission (for testing). noreinforcements.txt - no reinforcements.
+ - novipai.txt - the enemy AI values the VIP like any other unit (normally half).
+nostoryloadouts.txt - the Ch1-4 story battles keep the vanilla enemy loadouts (research/battle_audit.md).

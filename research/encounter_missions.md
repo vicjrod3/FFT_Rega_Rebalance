@@ -139,3 +139,32 @@ problem above). Until that's solved, R7 and R8 work silently and show up in the 
 2. Which of R3–R6 to build first? I'd suggest R6 (rout), then R3 (survive).
 3. Secondary objectives: R7 and R8 first, silent until a text box exists?
 4. Should I research the text box (a mission line at battle start) next? It unlocks the rest.
+
+## Built 2026-12-31 (untested): the mission line, R1, R2, R3, R6, R13 (src/RegabondMod/Missions.cs)
+**Q4, the on-screen mission line (answered).** A battle's objective banner is event opcode 0x78 with mode 8 + row:
+EventMode_Dispatch starts BattleStart_ObjectiveTask, which reads the row from the task block (`mov edi,[rax+rdx*8];
+sub edi,8` at 0x2CA3E9), stores it in g_BattleObjective (0xD3AD54) and shows BattleObjective_GetText(row) (0xFB5B0;
+table 47: Name +0x4, boss_banner +0x8, show_targets +0xC). Random battles show row 0, "Defeat all enemies!". The other
+callers of GetText are the banner fill and the pause menu, so it isn't called per frame.
+- A 6-byte stub at 0x2CA3E9 swaps row 0 for the mission's row (only while a mission is on), and a hook on GetText
+  returns the mission's own line for that row. No table file is shipped: WotL Restoration ships its own
+  battleobjective.en.nxd (rows 36-57, 67-70), and stock rows 58-66 are empty in both.
+- R2 uses row 6 (a stock "Protect ..." row with show_targets on), so the game's rescue marker shows on the VIP.
+
+**Markers.** Battle unit dword +504 (UnitEventFlagBit) is set after Battle_PlaceEntryUnits (0x27128C, hooked once
+per battle): bit 4 target_boss on the R1 leader (marker 'TargetBoss', opening camera tour, turn panel tag); bit 2
+target_rescue on the R2 VIP (needs the row's show_targets).
+
+**Which battles.** When a random battle loads (after the squad redraw, the story loadouts and Hard's edits), 1 in 4 gets
+one mission, picked at random among those that fit the formation. Story battles and Rendezvous never do.
+| Id | Built as |
+|---|---|
+| R1 Defeat the leader! | the highest-level present enemy (3+ enemies): entry byte 24 = present + key bits, level +2 (relative levels), boss marker |
+| R2 Protect the VIP! | a support-job enemy (Chemist, White Mage, Orator, Squire; else any human; 4+ enemies) becomes an AI-run ally with the key bits (byte 24 = 0x83), no spoils; the AI2 cave halves its worth to the AI (Tests\novipai.txt) |
+| R3 Survive 6 turns! | enemies +2 levels (relative levels); won when the party's first unit to act has had 6 turns (the next party unit counts on if it falls) |
+| R6 Defeat half of the enemies! | won when at most half of the enemies placed at the start still have HP (4+ enemies) |
+| R13 reinforcements | with R1 and R3, up to 2 of the formation's last enemies (3+ others stay) are built hidden (0xC0) and revealed through ScenePreview_ClaimForUnit (0x2731E8, opcode 0x44's body; the scene object is found by its battle record at node +0x148): R1 when the leader drops to half HP, R3 at the party's 3rd turn. A taken tile waits for a later turn. Tests\noreinforcements.txt |
+Switches: Tests\nomissions.txt (all), Tests\nomission_r1.txt / r2 / r3 / r6, Tests\missionsalways.txt (every random
+battle gets a mission; for the probes). Logged lines start with "mission:" (Logs\enable.txt).
+Limits: a battle resumed from a mid-battle save keeps its key units and hidden entries, but the banner line and the
+R3/R6/R13 counters start over (stock line, no win rule until the next battle). R4, R5 and R7-R10 are next.

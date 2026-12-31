@@ -414,3 +414,18 @@ With Logs\enable.txt:
     from Ch2 on (e.g. Dugeura Pass, Bervenia), the log shows "story loadouts: battle K: N edits" and the units match
     research/battle_audit.md (e.g. Dugeura Pass: a Samurai with Doublehand / Shirahadori, a Swiftspell Black Mage in a
     Black Robe). No missing sprites. Tests\nostoryloadouts.txt turns it off.
+27. **Missions (P1-P4)** - for this check, make `Tests\missionsalways.txt` (every random battle gets a mission) and
+    `Logs\enable.txt`; delete missionsalways.txt afterwards (normally 1 random battle in 4). The log line
+    "mission: battle K: <kind>" names the mission. Doc: research/encounter_missions.md (last section).
+    - **Banner:** the opening line reads the mission ("Defeat the leader!", "Protect the VIP!", "Survive 6 turns!",
+      "Defeat half of the enemies!") instead of "Defeat all enemies!"; the pause menu shows the same line.
+    - **P1 leader:** the leader has the boss marker; beating it wins the battle with others still standing.
+    - **P2 VIP:** the VIP is on your side (AI-run) with the rescue marker; its KO loses the battle. Do the enemies go
+      for it all the time, never, or only when it's exposed or low? (AI2: Tests\novipai.txt turns the half worth off.)
+    - **P3 survive / rout:** "mission: survived 6 turns - won" or "mission: rout - N of M enemies standing - won" and the
+      victory follows after that action.
+    - **P4 reinforcements:** with Leader or Survive, 1-2 enemies are missing at the start; at the leader's half HP (or
+      the party's 3rd turn) they appear at their tiles, drawn correctly, and take turns ("mission: reinforcement entry N
+      ... on the field").
+28. **E14 + Prestige looks:** with Tests\hdlooks.txt, the console no longer says "HD looks (test): left off - 0x26E88B";
+    prestige-job portraits in battle still show their parent job's face.
