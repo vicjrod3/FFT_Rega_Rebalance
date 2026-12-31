@@ -358,10 +358,34 @@ Squire, Chemist, Knight, Archer, White Mage and Black Mage already match.
 
 **Built 2026-12-31 (fixes 1 and 2; untested):**
 - tools/job_tree_rows.py now writes rows 1–19 from the enforced unlocks. Arrows keep their stock code; the 8 new pairs
-  get code 7. Dark Knight row 20 is Knight 8 + Black Mage 8 (the stock rule is assumed; WotL's own isn't readable from
+  got code 7 (now their arrows' codes, see below). Dark Knight row 20 is Knight 8 + Black Mage 8 (the stock rule is assumed; WotL's own isn't readable from
   its data). Ninja is kept as enforced (with Geomancer 2).
 - JobTreePanels.cs hides the 3 stale arrows once at tree build (visible byte cleared and moved off the board).
   Tests\nostalearrows.txt turns that part off. NEXT_TEST_RUN check 18.
+
+**The 8 missing arrows: built and seen in game 2026-12-31 (option 3a):**
+- JobTreePanels.cs copies a stock arrow of the wanted shape for each (the shapes are separate pieces the arrows refer
+  to, so a copy keeps the shape), renames it to the name the tree looks up, then places, sizes and, where needed, turns
+  it (scale and rotation about the centre, as the stock Geomancer arrows do). Same box copy as the two panels; once at
+  tree build, nothing per frame. Tests\nonewarrows.txt turns it off (the "Lv." boards then show without lines).
+- Routes (tools/job_tree_arrows.py lays them out from the stock layout and draws a preview):
+  1. Black → Summoner: round the right of Time, into Summoner's right (board right of Black).
+  2. White → Orator: round the left of Mystic, into Orator's left (board left of White).
+  3. Knight → Dragoon: down past Monk and Dancer, into Dragoon's right (shares Knight's bottom "Lv. 2").
+  4. Monk → Ninja: down, into Ninja's right above Geomancer's arrow (board left of Monk).
+  5. Archer → Samurai: two pieces. "LineArcherLv02" runs from Archer to under Knight's base; "LineArcherSamurai"
+     carries on round into Samurai's right. Row 14 lists Archer twice, the second with code 5, so the tree lights the
+     "Line<job>Lv<level>" piece too (the stock Squire/Chemist two-branch naming). Boards shared at Lv. 2.
+  6. Summoner → Arithmetician: up beside Summoner, into Arithmetician's right under Time's arrow (board left).
+  7. Geomancer → Bard: over the middle row, into Bard's top (board above Geomancer).
+  8. Orator → Dancer: straight left into Dancer's right (board left of Orator).
+- tools/job_tree_rows.py gives these pairs their side codes (NEW_ARROWS) instead of 7.
+- Bard / Dancer: the layout's 'Bard' / 'Dancer' states hide the other sex's stock arrows by name; ours aren't in them,
+  so the panel fill (the same record, job 91 or 92) moves the other one off the board. With WotL Restoration both sexes
+  get one "Performer" panel on Bard's spot, so 7 shows and 8 stays hidden.
+- Seen in game: a man (Black Mage, Samurai hover) and a woman (Samurai, Performer hover): every arrow drawn where
+  planned, lit with its requirement, boards right. Lines cross in the middle (Geomancer → Bard and Orator → Dancer
+  over the Mime and Samurai lines; Monk → Ninja over Knight → Dragoon); no bridge pieces yet.
 
 **Correction 2026-12-31 (Dark Knight):**
 - The exe's unlock table already has rows for the two hidden jobs:

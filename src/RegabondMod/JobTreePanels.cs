@@ -22,7 +22,7 @@ namespace FFT.Regabonds.Rebalance;
 /// code copied. Cursor neighbours and requirement lists come from generaljob.nxd rows 20 and 21 (tools/job_tree_rows.py).
 ///
 /// All work happens at load (patches) and when the tree is built (two box copies); nothing runs per frame.
-/// Tests\nojobtree.txt turns it all off. (skeewirt/fft-tic-reference, CC BY 4.0, for the tree's layout in memory.)
+/// Tests\nojobtree.txt turns it all off; Tests\nostalearrows.txt and Tests\nonewarrows.txt the arrow parts. (skeewirt/fft-tic-reference, CC BY 4.0, for the tree's layout in memory.)
 /// </summary>
 internal static unsafe class JobTreePanels
 {
@@ -109,7 +109,30 @@ internal static unsafe class JobTreePanels
     };
     private const int BoxVisible = 0x90, BoxDirty = 0x95;     // node byte +144 (driven by a state's bool track), +0x95 relayout
     private const int OffBoard = -8000;
-    private static bool _hideArrows;
+    private static bool _hideArrows, _newArrows;
+
+    // Arrows our unlock chains need that the layout lacks (Regabond 2026-12-31): each is a copy of a stock arrow that uses
+    // the wanted shape (the arrow shapes are separate pieces the arrows refer to, so a copy keeps the shape), renamed to the
+    // name the tree looks up, then placed, sized and, where the shape has to face another way, turned (scale and rotation
+    // about the centre, as the stock Geomancer arrows are). Places are in the arrow layer's units, measured from the stock
+    // layout (tools/job_tree_arrows.py draws them). Archer -> Samurai is two pieces: "LineArcherLv02" (Archer to under
+    // Knight's base; generaljob row 14 lists Archer twice, the second with code 5, which makes the tree light that name too)
+    // and "LineArcherSamurai" (from under Knight's base round into Samurai's right side).
+    private const float Quarter = 1.5707964f;
+    private const int NodeSize = 0x3EF6B4, NodeScale = 0x3EF738, NodeRotation = 0x58;
+    private static readonly (nint name, nint model, int x, int y, int w, int h, float rot, float sx, float sy)[] NewArrows =
+    {
+        (Name("LineBlackSummoner"), Name("LineDragoonMime"), 1529, 563, 416, 18, Quarter, 1f, -1f),          // right of Time, into Summoner's right
+        (Name("LineWhiteOrator"), Name("LineDragoonMime"), 961, 563, 416, 18, Quarter, 1f, 1f),              // left of Mystic, into Orator's left
+        (Name("LineKnightDragoon"), Name("LineOratorMime"), 507, 366, 104, 542, 0f, 1f, 1f),                 // down past Monk and Dancer
+        (Name("LineMonkNinja"), Name("LineOratorMime"), 507, 568, 125, 90, 0f, 1f, 1f),                      // into Ninja's right, above Geomancer's
+        (Name("LineArcherLv02"), Name("LineThiefNinja"), 267, 348, 333, 10, 0f, 1f, 1f),                     // Archer to under Knight's base
+        (Name("LineArcherSamurai"), Name("LineKnightSamurai"), 912, 348, 28, 553, 0f, 1f, 1f),               // on into Samurai's right
+        (Name("LineSummonerArithmetician"), Name("LineOratorMime"), 1520, 590, 100, 189, 0f, 1f, -1f),       // up, into Arithmetician's right
+        (Name("LineGeomancerBard"), Name("LineArcherNinja"), 850, 618, 609, 32, 0f, 1f, 1f),                 // over the middle, into Bard's top
+        (Name("LineOratorDancer"), Name("LineTimeArithmetician"), 714, 762, 526, 10, 0f, 1f, 1f),            // straight left into Dancer's right
+    };
+    private static nint Name(string s) => Marshal.StringToHGlobalAnsi(s);
 
     public static void Install(nint b, string modDir, Action<string, bool> log)
     {
@@ -123,6 +146,7 @@ internal static unsafe class JobTreePanels
         if (cave == 0) { log("Job Tree panels: left off - no memory near the game's code.", true); return; }
         _b = b; _log = log; _logOn = File.Exists(Path.Combine(modDir, "Logs", "enable.txt"));
         _hideArrows = !File.Exists(Path.Combine(modDir, "Tests", "nostalearrows.txt"));
+        _newArrows = !File.Exists(Path.Combine(modDir, "Tests", "nonewarrows.txt"));
 
         var a = new LookPoolWide.Asm(cave);
         // 1. After the tree stores its JobTree piece: copy the two boxes (rsi = tree, rdi = piece; rsp is 16-aligned here).
@@ -149,6 +173,26 @@ internal static unsafe class JobTreePanels
         // 3. Fill a panel by its job (rdx = job record, job at +0x48; r8d = list position). The game adds 1 itself for
         //    92 / 93, so they're handed job - 0x4B. A job with no panel past the 19 list places is skipped.
         nint c3 = a.Here;
+        //    Bard and Dancer: the tree shows one of the two panels by the unit's sex, and the layout's 'Bard' / 'Dancer'
+        //    states hide the other panel's stock arrows by name. Our arrows into them (Geomancer -> Bard, Orator ->
+        //    Dancer) aren't in those states, so the same record (job 91 = a man's tree, 92 = a woman's) hides the other
+        //    one here: off the board and not drawn, or back. rax, r10, r11 are free at the routine's entry.
+        a.Raw(0x8B, 0x42, 0x48);                                   // mov eax, [rdx+0x48]
+        a.Raw(0x49, 0xBB); a.Imm64(SexArrows);                     // mov r11, SexArrows {Bard node, Dancer node, x, x}
+        a.Raw(0x83, 0xF8, 0x5B); a.JccL(0x84, "man");              // cmp eax, 91; je man
+        a.Raw(0x83, 0xF8, 0x5C); a.JccL(0x85, "sexDone");          // cmp eax, 92; jne done
+        a.Raw(0x4D, 0x8B, 0x13); a.Raw(0xB8, 0, 0, 0, 0);        // r10 = Bard arrow; eax = 0 (hide)
+        a.JmpL("bardSet");
+        a.Label("man");
+        a.Raw(0x4D, 0x8B, 0x13); a.Raw(0x41, 0x8B, 0x43, 0x10);    // r10 = Bard arrow; eax = its x (show)
+        a.Label("bardSet"); SetArrow(a, "b");
+        a.Raw(0x8B, 0x42, 0x48);                                   // mov eax, [rdx+0x48]
+        a.Raw(0x4D, 0x8B, 0x53, 0x08);                             // r10 = Dancer arrow
+        a.Raw(0x83, 0xF8, 0x5B); a.JccL(0x84, "danHide");
+        a.Raw(0x41, 0x8B, 0x43, 0x18); a.JmpL("danSet");           // eax = its x (show)
+        a.Label("danHide"); a.Raw(0xB8, 0, 0, 0, 0);               // eax = 0 (hide)
+        a.Label("danSet"); SetArrow(a, "d");
+        a.Label("sexDone");
         a.Raw(0x8B, 0x42, 0x48);                                   // mov eax, [rdx+0x48]
         a.Raw(0x44, 0x8D, 0x50, 0xB6);                             // lea r10d, [rax-0x4A]
         a.Raw(0x41, 0x83, 0xFA, 0x11); a.JccL(0x86, "gen");        // cmp r10d, 17; jbe gen (74..91)
@@ -203,6 +247,25 @@ internal static unsafe class JobTreePanels
         log("Job Tree panels: Dark Knight and Onion Knight get panels on the Job Tree.", false);
     }
 
+    // {Geomancer -> Bard node, Orator -> Dancer node, Bard arrow x, Dancer arrow x}, filled when the tree is built
+    private static readonly nint SexArrows = AllocZeroed(32);
+    private static nint AllocZeroed(int n) { nint p = Marshal.AllocHGlobal(n); for (int i = 0; i < n; i++) *(byte*)(p + i) = 0; return p; }
+
+    /// <summary>r10 = arrow node (0 = skip), eax = its x to show it, 0 to hide it (moved off the board, not drawn).</summary>
+    private static void SetArrow(LookPoolWide.Asm a, string tag)
+    {
+        a.Raw(0x4D, 0x85, 0xD2); a.JccL(0x84, tag + "Skip");                       // test r10, r10; jz skip
+        a.Raw(0x85, 0xC0); a.JccL(0x84, tag + "Off");                              // test eax, eax; jz off
+        a.Raw(0x41, 0x89, 0x42, 0x38);                                             // mov [r10+0x38], eax
+        a.Raw(0x41, 0xC6, 0x82, 0x90, 0, 0, 0, 1); a.JmpL(tag + "Dirty");          // visible = 1
+        a.Label(tag + "Off");
+        a.Raw(0x41, 0xC7, 0x42, 0x38); a.Raw(BitConverter.GetBytes(OffBoard));    // mov dword [r10+0x38], OffBoard
+        a.Raw(0x41, 0xC6, 0x82, 0x90, 0, 0, 0, 0);                                 // visible = 0
+        a.Label(tag + "Dirty");
+        a.Raw(0x41, 0xC6, 0x82, 0x95, 0, 0, 0, 1);                                 // dirty = 1
+        a.Label(tag + "Skip");
+    }
+
     private static bool Same(nint at, byte[] orig)
     {
         for (int i = 0; i < orig.Length; i++) if (*(byte*)(at + i) != orig[i]) return false;
@@ -249,6 +312,29 @@ internal static unsafe class JobTreePanels
                 ((delegate* unmanaged<nint, nint, nint, void>)(_b + PieceAdd))(layer, box, model);
                 made++;
             }
+            int arrows = 0;
+            if (_newArrows)
+                foreach (var (name, modelName, x, y, w, h, rot, sx, sy) in NewArrows)
+                {
+                    if (WithString(name, s => named(boxes, s)) != 0) continue;   // already there (tree built again)
+                    nint from = WithString(modelName, s => named(boxes, s));
+                    if (from == 0 || *(nint*)(from + BoxParent) == 0) continue;
+                    int kind = *(int*)(from + BoxKind);
+                    if (kind != ReferenceKind && kind != 9) continue;
+                    nint arrow = ((delegate* unmanaged<nint, nint, byte, nint>)(_b + PieceCopy))(layouts, from, 0);
+                    if (arrow == 0) continue;
+                    WithString(name, s => { ((delegate* unmanaged<nint, nint, nint>)(_b + StringAssign))(arrow + BoxName, s); return 0; });
+                    ((delegate* unmanaged<nint, int, int, void>)(_b + NodeSize))(arrow, w, h);
+                    ((delegate* unmanaged<nint, int, int, void>)(_b + PieceMove))(arrow, x, y);
+                    ((delegate* unmanaged<nint, float, float, void>)(_b + NodeScale))(arrow, sx, sy);
+                    *(float*)(arrow + NodeRotation) = rot;
+                    *(byte*)(arrow + BoxVisible) = 1;
+                    *(byte*)(arrow + BoxDirty) = 1;
+                    ((delegate* unmanaged<nint, nint, nint, void>)(_b + PieceAdd))(*(nint*)(from + BoxParent), arrow, from);
+                    if (name == NewArrows[7].name) { *(nint*)SexArrows = arrow; *(long*)(SexArrows + 16) = x; }
+                    if (name == NewArrows[8].name) { *(nint*)(SexArrows + 8) = arrow; *(long*)(SexArrows + 24) = x; }
+                    arrows++;
+                }
             int hidden = 0;
             if (_hideArrows)
                 foreach (var name in StaleArrows)
@@ -260,7 +346,8 @@ internal static unsafe class JobTreePanels
                     *(byte*)(arrow + BoxDirty) = 1;
                     hidden++;
                 }
-            if (_logOn && made + hidden > 0) _log?.Invoke($"Job Tree panels: {made} panel(s) added, {hidden} stale arrow(s) hidden.", false);
+            if (_logOn && made + arrows + hidden > 0)
+                _log?.Invoke($"Job Tree panels: {made} panel(s) added, {arrows} arrow(s) added, {hidden} stale arrow(s) hidden.", false);
         }
         catch { }
     }

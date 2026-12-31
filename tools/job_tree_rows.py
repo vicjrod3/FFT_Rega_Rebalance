@@ -8,7 +8,8 @@ Starts from the game's own table (Mod Studio's unpacked copy, read only) and wri
 - rows 1..19 (Chemist..Mime): the requirement list the game enforces, i.e. the stock JobNeedLevel rows (copied from
   the exe at 0x67F390, 12 bytes each, 24 nibbles = the level needed in each job index) with our JobNeedLevelData.xml
   over them; a requirement is a level of 2 or more. A pair that has a stock arrow keeps that arrow's position code (its
-  arrow and "Lv." board then show the new level); a new pair gets code 7 (no arrow, no board; it still counts).
+  arrow and "Lv." board then show the new level); a new pair gets the code of the arrow JobTreePanels.cs adds for it
+  (NEW_ARROWS), else 7 (no arrow, no board; it still counts).
 Dark Knight shows Knight, Black Mage, Geomancer, Dragoon, Samurai and Ninja 8: the exe's unlock row 19 (index 20) holds
 Geomancer / Dragoon / Samurai / Ninja 8, and the stock code adds story stage 20 + every ability learned in Knight and
 Black Mage (ids at 0x71EA38); shown as level 8. Onion Knight's row 20 is Squire 6 + Chemist 6.
@@ -70,6 +71,17 @@ for e in ET.parse(os.path.join(ROOT, 'FFT.Regabonds.Rebalance', 'FFTIVC', 'table
     for ch in e:
         if ch.tag in NAMES: need[j][NAMES.index(ch.tag)] = int(ch.text)
 stock = sqlite3.connect(os.path.join(WORK, 'stock.sqlite'))
+# Pairs with no stock arrow that JobTreePanels.cs draws (NewArrows): (job, required job) -> position code, the side of the
+# required panel whose "Lv." board shows the level (1 left, 2 right, 3 bottom, 4 top); a side another arrow already uses
+# is only shared at the same level. Samurai also lists Archer a second time with code 5 (see below).
+NEW_ARROWS = {(8, 6): 2,      # Black -> Summoner, right
+              (10, 5): 1,     # White -> Orator, left
+              (13, 2): 3,     # Knight -> Dragoon, bottom (shared with Monk, level 2)
+              (14, 3): 2,     # Archer -> Samurai, right (shared with Ninja, level 2)
+              (15, 4): 1,     # Monk -> Ninja, left
+              (16, 8): 1,     # Summoner -> Arithmetician, left
+              (17, 12): 4,    # Geomancer -> Bard, top
+              (18, 10): 1}    # Orator -> Dancer, left
 for j in range(1, 22):
     if j >= 20:
         req = [(n, v) for n, v in enumerate(need[j]) if v >= 2]
@@ -82,7 +94,9 @@ for j in range(1, 22):
         'select RequiredJobIds, RequiredJobLevels, RequiredJobPositions from GeneralJob where Key=?', (j,)).fetchone())
     arrow = dict(zip(ids0, pos0))
     req = [(n, v) for n, v in enumerate(need[j]) if v >= 2]
-    ids = [n for n, _ in req]; lv = [v for _, v in req]; pos = [arrow.get(n, 7) for n in ids]
+    ids = [n for n, _ in req]; lv = [v for _, v in req]; pos = [arrow.get(n, NEW_ARROWS.get((j, n), 7)) for n in ids]
+    if j == 14 and 3 in ids:                            # Samurai: Archer again, code 5 = the "LineArcherLv02" piece
+        ids.append(3); lv.append(lv[ids.index(3)]); pos.append(5)
     c.execute('update GeneralJob set RequiredJobIds=?, RequiredJobLevels=?, RequiredJobPositions=? where Key=?',
               (json.dumps(ids, separators=(',', ':')), json.dumps(lv, separators=(',', ':')), json.dumps(pos, separators=(',', ':')), j))
     print(f'{NAMES[j]:14}', ', '.join(f'{NAMES[n]} {v}{"" if p != 7 else " (no arrow)"}' for n, v, p in zip(ids, lv, pos)))
