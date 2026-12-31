@@ -33,3 +33,37 @@ mid-battle suspend was used once, and I left every battle with "Return to World 
 - Test switches left as they were: testbattle.txt (I moved it aside for one run and put it back), weather.txt
   (always Firestorm), hurtallies.txt and the others. `Tests\hdlooks.txt` stays on, as the test-switch rule asks.
 - `Tests\skip.txt` isn't present, so everything installs.
+
+## Afternoon run (builds 01b0b68 .. 5e4ac4e, played by Claude with Regabond at the PC)
+
+Tests\prestigelist.txt was on for this run only. Nothing was saved by hand. The game made its own battle autosave
+when the Mandalia battle started, and I closed the game from that battle's System Menu.
+
+### Crash found and fixed
+
+- **Changing a unit to a prestige job crashed every time** (Jeanne → Sacred Blade; twice, plus once with
+  Tests\noprestigelooks.txt, so not the look swap).
+  - Where: in a worker thread, at the release of a refcounted resource (0x3AD5C takes the lock at 0x1D8BCD8).
+  - Cause: PartyUnit_FaceIndexForJob (0x2897B4) gives a job below 0xA0 the face record 2 × job − 124. For jobs
+    142–148 that's 160–172, past the face records, so a garbage face texture was loaded and then freed. Dark Knight
+    (160) takes the 2 × job − 236 branch, which gives 84, a valid record.
+  - Fix (5e4ac4e): a stub at 0x2897CD swaps a prestige job for its parent before that sum.
+  - Verified: the change goes through. The Status header reads "Sacred Blade Lv. 5, Next 399, JP 491" (Thief's).
+
+### Checks
+
+| # | Check | Result |
+|---|---|---|
+| 21 | Page two | **Pass.** Down from the bottom row shows page two: Dragoon / Samurai / Ninja on top, then Dark Knight (Lv. 1, 0 JP), Onion Knight as a silhouette, Sacred Blade. Up goes back. |
+| 21 | "Lv. Lv. --" | **Fixed.** The Job Tree panel shows "Lv 1 Dark Knight". |
+| 21 | Onion Knight popup | **Pass.** Requirements: Squire 6 / Chemist 6, Chemist shown in red at Lv. 4. |
+| 21 | Change to Dark Knight | **Pass.** The job changes and the figure becomes the Dark Knight's. |
+| 21 | Header level of an unplayed Dark Knight | **Bug (cosmetic).** The Status header shows "Lv. -- Next -- JP --" because the job's stored level is 0 (only the job screen cell is forced to 1). Fix idea: set the level to 1 when Dark Knight / Onion Knight unlocks, as the game does for other jobs. That changes save data, so it waits for Regabond's OK. |
+| 21 | Job Tree from page two | **Pass.** No crash. Closing it returns to page one. |
+| 21 | Cursor after a page-two job change | **Minor.** Reopening the list puts the cursor on page one (Black Mage), not on the current job. |
+| 20 | Dark Knight spells | **Pass (list).** Blind 20, Silence 40, Sleep 70, Break 120, Dispel 120, Zombie 60 after its five. Learning and using them is untested (Jeanne has 0 Dark Knight JP). |
+| 22 | Prestige listing | **Pass.** Jeanne (Black Mage 8, Thief 5) gets Sacred Blade. No other pair is met, so no other prestige job is listed. The name and description show. Learn Abilities lists its own skillset: Death, Steal Heart, Disbelief, Hesitation, Poison. |
+| 22 | Prestige change and look | **Pass after the fix.** Thief figure in the cell, the header, the party grid, the formation screen and on the map. Her own face. The command shows as "Sacred Rites" with the Thief's job card. |
+| 22 | Prestige in battle | **Pass (start).** The battle loads. Her panel says Sacred Blade Lv. 5 and her menu lists Sacred Rites. Choosing it says no usable abilities (none learned yet, as expected). |
+| 22 | Minor | After the unit's job changed, a page-two cell figure can show the unit's current look (Sacred Blade's cell showed the Dark Knight figure). |
+| E14 | HD looks | Not exercised (needs a human random battle in chapters 3–4). |
