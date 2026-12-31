@@ -170,17 +170,26 @@ Roster by chapter (the jobs available in principle):
 | 400 Windmill Shed (L6) | Monk ×2, Knight; White Knight, Chocobo | **BA12** the two Monks get different ability sets (one with Inner Calm). |
 | 401 Ziekden (L8) | Knight ×4, Black Mage ×2; Knights, Zalbag | **BA13** one Knight → Lancer (Regabond's pick; overrides the tier rule), one Knight → Squire (Defend). BA1 for Zalbag. |
 
-### Chapter 2
+### Chapter 2 (mixed loadouts, Regabond 2026-12-31)
+From Chapter 2 on, each battle mixes a few job swaps with several **loadouts**: a secondary skillset plus a
+support, reaction or movement on a unit that keeps its job. A loadout costs no look. Loadouts use the ENTD unit's
+secondary (byte 11), reaction, support and movement fields.
+- **AI notes** (research/enemy_ai.md): the AI uses secondary skillsets and Throw Items (vanilla Chemists do).
+  Passive supports and reactions (Guardian, Counter, Parry) need no AI.
+- **Self-buffs** (Stand Fast, Defend, Inner Calm) are flagged "AI check" until the AI piece confirms they're used.
+- **Lesson units:** each slot is picked with tools/battle_positions.py when the battle is built, never a lesson unit.
+- **Monks:** the Ch2 Monk pile is cut to one Monk swap (BA16). Martial Arts appears as a Knight's secondary instead.
+
 | Battle | Enemies now | Recommendation |
 |---|---|---|
-| 403 Dorter (L9) | Thief ×2, Archer ×2, Black Mage ×2; Divine Knight | **BA14** one Thief → Monk (tier); **BA14b** one Archer → Chemist (Potion/Phoenix Down support). BA1. |
-| 405 Zeirchele Falls (L9) | Knight ×5; Gafgarion | **BA15** one Knight → Archer; **BA15b** one → White Mage; **BA15c** one → Monk (tier). Three Knights stay as Gafgarion's guard. |
-| 407 Zaland (L11) | Knight ×2, Black Mage ×2, Archer ×2 | **BA16** one Archer → Monk; **BA16b** one Black Mage → White Mage (tier: L11 is before tier-2 jobs). |
-| 409 Balias Tor (L12) | Knight ×2, Archer ×2, Summoner ×2 | **BA17** one Summoner → Time Mage; **BA17b** one Knight → Monk. |
-| 411 Goug Lowtown (L13) | Thief ×4, Archer ×2, Summoner ×2 | **BA18** one Thief → Orator; **BA18b** one Thief → Chemist; **BA18c** one Archer → Mystic. |
-| 413 Balias Swale (L14) | Knight ×2, Archer ×2, Black Mage ×2 | **BA19** one Knight → Squire (Stand Fast); **BA19b** one Archer → Lancer. |
-| 414 Golgollada (L15) | Knight ×3, Archer ×2, Time Mage ×2; Gafgarion | **BA20** one Knight → Monk; **BA20b** one Time Mage → White Mage. |
-| 415 Lionel Gate (L15) | Knight ×3, Archer ×2, Summoner; Gafgarion | **BA21** one Knight → Geomancer; **BA21b** one Archer → Mystic. |
+| 403 Dorter (L9) | Thief ×2, Archer ×2, Black Mage ×2; Divine Knight | **BA14** one Archer keeps its job and gets Items + Throw Items (support) (Regabond). **BA14b** one Thief: Fundaments (Stand Fast, AI check). **BA14c** one Black Mage: Items (Phoenix Down on its allies). No job swaps. BA1. |
+| 405 Zeirchele Falls (L9) | Knight ×5; Gafgarion | **BA15** one Knight → Archer; **BA15b** one → White Mage. **BA15c** one Knight: Fundaments + Guardian (support), so its neighbours can't be broken. **BA15d** one Knight: Martial Arts. The rest of Gafgarion's guard stays. |
+| 407 Zaland (L11) | Knight ×2, Black Mage ×2, Archer ×2 | **BA16** one Archer → Monk (the one Ch2 Monk); **BA16b** one Black Mage → White Mage. **BA16c** one Knight: Items + Throw Items. **BA16d** one Archer: Fundaments. |
+| 409 Balias Tor (L12) | Knight ×2, Archer ×2, Summoner ×2 | **BA17** one Summoner → Time Mage. **BA17b** one Knight: Martial Arts (Inner Calm, AI check). **BA17c** one Archer: Items + Throw Items. |
+| 411 Goug Lowtown (L13) | Thief ×4, Archer ×2, Summoner ×2 | **BA18** one Thief → Orator; **BA18b** one Thief → Chemist. **BA18c** one Thief: Items + Throw Items. **BA18d** one Archer: Fundaments + Counter (reaction). |
+| 413 Balias Swale (L14) | Knight ×2, Archer ×2, Black Mage ×2 | **BA19** one Knight → Squire (Stand Fast, Guardian); **BA19b** one Archer → Lancer. **BA19c** one Black Mage: Time Magicks (Haste/Slow). **BA19d** the other Knight: Martial Arts. |
+| 414 Golgollada (L15) | Knight ×3, Archer ×2, Time Mage ×2; Gafgarion | **BA20** one Time Mage → White Mage. **BA20b** one Knight next to Gafgarion: Fundaments + Guardian. **BA20c** one Archer: Items + Throw Items. **BA20d** the other Time Mage: Black Magicks. |
+| 415 Lionel Gate (L15) | Knight ×3, Archer ×2, Summoner; Gafgarion | **BA21** one Knight → Geomancer; **BA21b** one Archer → Mystic. **BA21c** one Knight: Martial Arts. **BA21d** the Summoner: Items. **BA21e** the other Archer: Fundaments + Parry (reaction). |
 | 416 Oratory (L30) | Cúchulainn and 2 summons | BA2 (built). |
 
 ### Chapter 3
