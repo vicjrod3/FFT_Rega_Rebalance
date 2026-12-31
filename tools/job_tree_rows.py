@@ -63,12 +63,21 @@ STOCK_NEED = ['000000000000000000000000', '200000000000000000000000', '200000000
 NAMES = ('Squire Chemist Knight Archer Monk WhiteMage BlackMage TimeMage Summoner Thief Orator Mystic Geomancer Dragoon '
          'Samurai Ninja Arithmetician Bard Dancer Mime').split()
 need = {r + 1: [int(ch, 16) for ch in STOCK_NEED[r]][:20] for r in range(19)}
+need[20] = [0] * 12 + [8, 8, 8, 8] + [0] * 4                       # stock Dark Knight row 19: Geo/Drg/Sam/Nin 8
+need[21] = [6, 6] + [0] * 18                                       # stock Onion Knight row 20
 for e in ET.parse(os.path.join(ROOT, 'FFT.Regabonds.Rebalance', 'FFTIVC', 'tables', 'enhanced', 'JobNeedLevelData.xml')).getroot().iter('JobNeedLevel'):
     j = int(e.find('Id').text) + 1                      # Id n is job index n + 1 (Id 3 = Monk, index 4)
     for ch in e:
         if ch.tag in NAMES: need[j][NAMES.index(ch.tag)] = int(ch.text)
 stock = sqlite3.connect(os.path.join(WORK, 'stock.sqlite'))
-for j in range(1, 20):
+for j in range(1, 22):
+    if j >= 20:
+        req = [(n, v) for n, v in enumerate(need[j]) if v >= 2]
+        c.execute('update GeneralJob set RequiredJobIds=?, RequiredJobLevels=?, RequiredJobPositions=? where Key=?',
+                  (json.dumps([n for n, _ in req], separators=(',', ':')), json.dumps([v for _, v in req], separators=(',', ':')),
+                   json.dumps([7] * len(req), separators=(',', ':')), j))
+        print(('DarkKnight' if j == 20 else 'OnionKnight').ljust(14), ', '.join(f'{NAMES[n]} {v}' for n, v in req))
+        continue
     ids0, lv0, pos0 = (json.loads(x) for x in stock.execute(
         'select RequiredJobIds, RequiredJobLevels, RequiredJobPositions from GeneralJob where Key=?', (j,)).fetchone())
     arrow = dict(zip(ids0, pos0))

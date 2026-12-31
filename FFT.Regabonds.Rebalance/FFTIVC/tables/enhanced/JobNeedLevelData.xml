@@ -141,5 +141,51 @@ IMPORTANT 3: Id cannot be more than 21 (hardcoded table size is 22).
       <Geomancer>4</Geomancer>
       <Dragoon>4</Dragoon>
     </JobNeedLevel>
+    <JobNeedLevel>
+      <Id>19</Id> <!-- Dark Knight (job 160): Knight 6 + Black Mage 6 (Regabond 2026-12-31; HiddenJobUnlock.cs removes the story gate and the all-abilities check) -->
+      <Squire>0</Squire>
+      <Chemist>0</Chemist>
+      <Knight>6</Knight>
+      <Archer>0</Archer>
+      <Monk>0</Monk>
+      <WhiteMage>0</WhiteMage>
+      <BlackMage>6</BlackMage>
+      <TimeMage>0</TimeMage>
+      <Summoner>0</Summoner>
+      <Thief>0</Thief>
+      <Orator>0</Orator>
+      <Mystic>0</Mystic>
+      <Geomancer>0</Geomancer>
+      <Dragoon>0</Dragoon>
+      <Samurai>0</Samurai>
+      <Ninja>0</Ninja>
+      <Arithmetician>0</Arithmetician>
+      <Bard>0</Bard>
+      <Dancer>0</Dancer>
+      <Mime>0</Mime>
+    </JobNeedLevel>
+    <JobNeedLevel>
+      <Id>20</Id> <!-- Onion Knight (job 161): Squire 6 + Chemist 6 (Regabond 2026-12-31) -->
+      <Squire>6</Squire>
+      <Chemist>6</Chemist>
+      <Knight>0</Knight>
+      <Archer>0</Archer>
+      <Monk>0</Monk>
+      <WhiteMage>0</WhiteMage>
+      <BlackMage>0</BlackMage>
+      <TimeMage>0</TimeMage>
+      <Summoner>0</Summoner>
+      <Thief>0</Thief>
+      <Orator>0</Orator>
+      <Mystic>0</Mystic>
+      <Geomancer>0</Geomancer>
+      <Dragoon>0</Dragoon>
+      <Samurai>0</Samurai>
+      <Ninja>0</Ninja>
+      <Arithmetician>0</Arithmetician>
+      <Bard>0</Bard>
+      <Dancer>0</Dancer>
+      <Mime>0</Mime>
+    </JobNeedLevel>
   </Entries>
 </JobNeedLevelTable>
