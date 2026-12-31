@@ -192,7 +192,7 @@ secondary (byte 11), reaction, support and movement fields.
 | Battle | Enemies now | Recommendation |
 |---|---|---|
 | 403 Dorter (L9) | Thief ×2, Archer ×2, Black Mage ×2; Divine Knight | **BA14** one Archer keeps its job and gets Items + Throw Items (support) (Regabond). **BA14b** one Thief: Arts of War (Stand Fast, AI check). **BA14c** one Black Mage: Items (Phoenix Down on its allies). No job swaps. BA1. |
-| 405 Zeirchele Falls (L9) | Knight ×5; Gafgarion | **BA15** one Knight → Archer; **BA15b** one → White Mage. **BA15c** one Knight: Fundaments (Steel) + Guardian (support), so its neighbours can't be broken. **BA15d** one Knight: Martial Arts. The rest of Gafgarion's guard stays. |
+| 405 Zeirchele Falls (L9) | Knight ×5; Gafgarion | All five stay Knights; only their secondaries vary (Regabond). **BA15** Knight A: Fundaments (Steel) + Guardian (support). **BA15b** Knight B: Martial Arts (Inner Calm). **BA15c** Knight C: Items + Throw Items. **BA15d** Knight D: White Magicks (Prayer, Cure). Knight E keeps its vanilla secondary. No job swaps. |
 | 407 Zaland (L11) | Knight ×2, Black Mage ×2, Archer ×2 | **BA16** one Archer → Monk (the one Ch2 Monk); **BA16b** one Black Mage → White Mage. **BA16c** one Knight: Items + Throw Items. **BA16d** one Archer: Fundaments (Steel). |
 | 409 Balias Tor (L12) | Knight ×2, Archer ×2, Summoner ×2 | **BA17** one Summoner → Time Mage. **BA17b** one Knight: Martial Arts (Inner Calm, AI check). **BA17c** one Archer: Items + Throw Items. |
 | 411 Goug Lowtown (L13) | Thief ×4, Archer ×2, Summoner ×2 | **BA18** one Thief → Orator; **BA18b** one Thief → Chemist. **BA18c** one Thief: Items + Throw Items. **BA18d** one Archer: Fundaments (Steel) + Counter (reaction). |
