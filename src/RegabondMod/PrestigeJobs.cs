@@ -56,13 +56,15 @@ internal static unsafe class PrestigeJobs
         foreach (var p in Jobs)
         {
             nint set = b + SkillsetTable + SkillsetRow * p.Skillset;
+            var row = new byte[SkillsetRow];
             int flags = 0;
             foreach (var (pos, ability) in p.Slots)
             {
-                *(byte*)(set + 3 + pos) = (byte)(ability & 0xFF);
+                row[3 + pos] = (byte)(ability & 0xFF);
                 if (ability > 0xFF) flags |= 1 << (23 - pos);
             }
-            *(byte*)(set + 0) = (byte)(flags >> 16); *(byte*)(set + 1) = (byte)(flags >> 8); *(byte*)(set + 2) = (byte)flags;
+            row[0] = (byte)(flags >> 16); row[1] = (byte)(flags >> 8); row[2] = (byte)flags;
+            LookPoolWide.Write(set, row); // the tables are in read-only memory: a plain store crashed the game at start (2026-12-31)
         }
         Ensure();
         InstallIdToIndex(b, log);
@@ -115,9 +117,13 @@ internal static unsafe class PrestigeJobs
         foreach (var p in Jobs)
         {
             nint row = _b + JobTable + JobRow * p.Job, parent = _b + JobTable + JobRow * p.Parent, gear = _b + JobTable + JobRow * p.GearFrom;
-            Buffer.MemoryCopy((void*)parent, (void*)row, JobRow, JobRow);
-            *(byte*)row = (byte)p.Skillset;
-            Buffer.MemoryCopy((void*)(gear + 9), (void*)(row + 9), 5, 5);
+            var data = new byte[JobRow];
+            for (int i = 0; i < JobRow; i++) data[i] = *(byte*)(parent + i);
+            data[0] = (byte)p.Skillset;
+            for (int i = 0; i < 5; i++) data[9 + i] = *(byte*)(gear + 9 + i);
+            bool same = true;
+            for (int i = 0; i < JobRow && same; i++) same = *(byte*)(row + i) == data[i];
+            if (!same) LookPoolWide.Write(row, data);
         }
     }
 }
