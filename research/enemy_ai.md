@@ -13,3 +13,6 @@ feature, AI-xx fixes ranked data first, then code) comes after the audit.
   - Performer's dance-while-singing (K1) is untested with an AI unit.
 - ENTD AI byte 35: focus unit 0x40, stay near XY 0x20, aggressive 0x10, defensive 0x08. These are data knobs per
   unit (the Mod Studio's field names, from FFTPatcher).
+- From missions (research/encounter_missions.md):
+  - R1 leaders may flee and drag a fight out.
+  - R2 VIP guests may be ignored or rushed. Tune with the byte-35 flags (focus unit, defensive).

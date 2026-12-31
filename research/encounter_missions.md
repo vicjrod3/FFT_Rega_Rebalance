@@ -1,0 +1,103 @@
+# Missions for random battles: secondary objectives and other win conditions (2026-12-31, research only)
+
+Regabond: "figure out if we can set up secondary or different primary missions for random encounters."
+Sources:
+- skeewirt's fft-tic-reference (CC BY 4.0): Battle_CheckOutcome, BattleMsg_Dispatch kind 8, the trigger-condition
+  opcodes, ScenarioSetup_ApplyRecord, Unit_ApplySpawnRecord.
+- The vanilla ENTD data (research/data/encounters.tsv).
+- Our own hooks.
+
+Ids are R1…, so they can't be confused with the earlier M1–M4. Nothing is built.
+
+## How a battle is won or lost today
+- **After every action**, the game's battle check (BattleMsg_Dispatch kind 8) runs once. It's event-driven, not
+  per frame.
+  - **Defeat (event 400):** Battle_CheckOutcome() < 0, or Ramza/the story party members crystallised or gone.
+  - **Story battles** have *trigger rows* (the EnhancedBattleEvent table, applied through the scene's scenario
+    record). Their own condition words decide the end:
+    - "unit HP ≤ N%", "unit on tile", "acting unit is", "character on field", "a situation flag", or the stock
+      side test (opcode 22).
+    - When a row fires, its event runs (victory, cutscene, defeat). That's how "Defeat Wiegraf" or "Protect Agrias"
+      work.
+  - **Random battles** have no scenario record, so no rows. They use the stock rule only: Battle_CheckOutcome() == 0
+    starts event 402, the victory.
+- **Battle_CheckOutcome** walks the 21 units twice:
+  1. **Key units first.** A key unit is one whose unit byte +0x1EE has both low bits set (&3 == 3). If a key
+     player-side unit is down, the battle is lost. If a key enemy is down, it's won.
+  2. **Then sides.** No player unit left in the fight means a loss. No enemy left means a win.
+- **Unit byte +0x1EE (and +0x05) is copied whole from ENTD byte 24** (Unit_ApplySpawnRecord):
+  - bits 0xC0 are presence and 0x30 the team;
+  - 0x08 is "control" (player-controlled) and 0x04 "immortal";
+  - **0x03 = key unit.** No stock ENTD unit sets 0x03, so story bosses use trigger rows instead. Ramza gets 0x0B
+    from his save record.
+
+**So two "different primary" missions are pure data in random battles:**
+- An enemy with byte 24 |= 0x03 is a **leader**: beat it and the battle is won, even with others standing.
+- A guest-team unit (team 2) with |= 0x03 is a **VIP**: if it falls, the battle is lost.
+
+The game's own check does the rest. That still has to be confirmed in play (probe P1).
+
+## Limits that shape the missions
+- **Look budget:** a random battle holds 4 distinct sprites and 11 units. A VIP or a special leader spends one look,
+  so a mission formation has room for 2–3 other enemy looks.
+- **No text box yet.** We can't put a mission line on screen. Options, from cheapest:
+  1. the battle log (logging on only);
+  2. the unit's name: a leader generic gets a fixed name byte from the existing name list, such as "Captain";
+  3. a real message (BattleDialog_SetTextWithArgs exists in the reference, but its caller contract isn't known).
+  A mission the player can't see is fine for "leader" (it just ends early), but secondary objectives need a way to
+  show them.
+- **Random battles can't use trigger rows** without giving them a scenario record. That's a deep change, so it's not
+  proposed.
+
+## Primary missions (R1–R6)
+| Id | Mission | How | Data / code |
+|---|---|---|---|
+| R1 | **Defeat the leader**: a named or strongest enemy; beating it wins | ENTD byte 24 \|= 0x03 on one always-present enemy (level party+2, better gear, a trophy). The others may flee or keep fighting, but the battle ends when the leader falls. | **Data** (probe P1) |
+| R2 | **Protect the VIP**: a guest (merchant, chocobo, injured knight) must survive | A guest-team unit (team 2, AI "defensive" 0x08) with \|= 0x03. Losing it loses the battle. It needs one look, and the enemies must target it, so give it low HP or "focus unit". | **Data**, with AI risk (P2) |
+| R3 | **Survive N turns**: a strong formation that you hold off for N rounds | Hook Battle_CheckOutcome: after N of Ramza's turns, return 0 (win). Turns come from TurnCheck, which we already hook. | **Code** (small) |
+| R4 | **Reach the tile / escape**: get any unit to a marked tile | Hook Battle_CheckOutcome: win when a party unit stands on (x, y). Marking the tile needs the area preview (AreaPreview.cs) or a trap tile. | **Code** + UI |
+| R5 | **Treasure hunt**: open N chests or Move-Find tiles before the enemies do | Count Move-Find pickups (TrapHooks) and win at N. | **Code** |
+| R6 | **Rout**: enemies flee at 50% losses | Hook Battle_CheckOutcome: win when ≥ half the enemies are down and the leader (R1) is down. Shortens grinding fights (fights are 2–3× longer now). | **Code** (small) |
+
+## Secondary objectives (R7–R12): a bonus on top of a normal win
+Each is checked at battle end through the hooks we have, and rewarded through the victory list (ExtraSpoils) or gil.
+| Id | Objective | Check | Reward |
+|---|---|---|---|
+| R7 | No ally KO'd | at battle end, no party unit has had KO this battle (already tracked for Fallen units) | +25% battle gil |
+| R8 | Win within N turns (N from the enemy count) | turn count (TurnCheck) | +JP to deployed units (the GJP pool) |
+| R9 | Leader first | the R1 leader falls before any other enemy (battle log order) | one roll from E1's loot at 100% (the leader's gear) |
+| R10 | Spare them | humans left asleep, stopped or charmed at the end instead of KO'd | a recruit offer of one of them (needs the Guild recruit path) |
+| R11 | Thief's work | steal or poach ≥ 2 items this battle | an extra E1 roll |
+| R12 | Untouched | the leader (R1) is never hit by a spell | a trophy upgrade |
+Picked per battle at random (one at most), and only in random battles at first. They need a visible line (the text
+problem above). Until that's solved, R7 and R8 work silently and show up in the victory list.
+
+## How a random battle would get a mission
+- **Data path (R1, R2):** the formation generator (N6 E8) writes one or two of each place's 8 formations as mission
+  formations: a leader slot with 0x03, or a VIP guest. The world map then rolls them like any other formation, at
+  roughly 1 in 4 battles.
+- **Code path (R3–R6, R7–R12):** a small Missions class picks one when a random battle loads (scene variable 39 is 0;
+  battle load is already hooked) and keeps it for that battle only. It acts in one Battle_CheckOutcome hook plus the
+  battle-end hook. Nothing runs per frame.
+- **WotL Rendezvous battles** have their own rows and rewards, so missions skip them (they come from the add-on ENTD
+  file, 512+).
+
+## Probes for the next test run (read-only, logging on)
+- **P1:** turn on one test formation where an enemy's byte 24 has 0x03, beat that unit, and see whether the battle
+  ends.
+- **P2:** a guest with 0x03 in a test formation: does its KO end in defeat, and do the enemies go for it?
+- **P3:** log Battle_CheckOutcome's result after each action (one line per action, logging on only) to confirm
+  the key-unit walk.
+
+## Risks
+- Key units are a stock rule that no stock random battle uses, so P1 must confirm it.
+- An R1 leader that flees (AI) could drag a fight out. R6 is the fallback.
+- R2 VIPs: the AI may ignore the VIP, which makes the mission free, or rush it, which makes it unfair. Tune with the
+  AI flags (byte 35).
+- Another mod's ENTD files override formation missions (same exposure as N6).
+
+## For Regabond's picks
+1. R1 and R2 as data, in about 1 of 4 random battles? (Needs P1 and P2 first.)
+2. Which of R3–R6 to build first? I'd suggest R6 (rout), then R3 (survive).
+3. Secondary objectives: R7 and R8 first, silent until a text box exists?
+4. Should I research the text box (a mission line at battle start) next? It unlocks the rest.
