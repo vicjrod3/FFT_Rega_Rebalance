@@ -529,3 +529,18 @@ party record.
   - dropped: Ashura, Nether Ashura, Divinity, Impiety.
 - Proposed unlock: Arithmetician 4 + Mystic 4.
 - Geomancer stays as it is.
+
+**Regabond, 2026-12-31 07:33:**
+- **Unlocks raised to 6 + 6:** Holy Knight = Knight 6 + White Mage 6; Divine Knight = Monk 6 + Knight 6; Machinist =
+  Archer 6 + Chemist 6.
+- **Templar dropped.** Some Spellblade spells move onto existing jobs instead.
+  - The 15 are Blind, Syphon, Drain, Faith, Doubt, Zombie, Silence, Berserk, Chicken, Confuse, Dispel, Disable, Sleep,
+    Break and Vengeance.
+  - Most are sword-range copies of Mystic's spells (Umbra = Blind, Invigoration = Drain, Belief = Faith, Disbelief,
+    Corruption, Quiescence, Fervor, Trepidation, Delirium, Harmony, Hesitation, Repose, Induration). The ones Mystic
+    doesn't cover are Syphon (MP drain at sword range) and Vengeance.
+  - Free action positions left after the prestige placements: Samurai 10–15 (6), Dragoon 6–15 (10), Ninja 4–15 (12),
+    Squire 5–15 (11), Orator 10–15 (6), Knight 15 (1), Monk 13–15 (3), Thief 13–15 (3), Archer 10–15 (6).
+  - Proposal: Samurai, a sword job, takes 4–6 of them: Syphon, Drain, Silence, Sleep, Break, Vengeance. Or Dragoon
+    takes them if Samurai should stay as it is.
+- **Mime's row is free again** (it was Templar's). It's kept for a later full job.

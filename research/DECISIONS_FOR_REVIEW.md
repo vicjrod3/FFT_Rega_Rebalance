@@ -778,3 +778,7 @@ My calls inside it:
   - recoloured sprites.
 - **Seer (Regabond 07:30):** one combined Seer prestige job on Arithmetician, with 4 Sky Mantra and 4 Nether Mantra
   abilities in positions 8–15. Picks and unlock are proposals in new_player_jobs.md.
+- **Regabond 07:33:**
+  - Holy Knight, Divine Knight and Machinist unlocks become 6 + 6 in their job pairs.
+  - Templar is dropped; some Spellblade spells move onto an existing job. Which job and which spells are still open
+    (proposal: Samurai).
