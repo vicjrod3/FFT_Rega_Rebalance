@@ -776,3 +776,5 @@ My calls inside it:
   - the seers (one combined job, or two jobs);
   - Sacred Blade's parent (Thief or Dragoon);
   - recoloured sprites.
+- **Seer (Regabond 07:30):** one combined Seer prestige job on Arithmetician, with 4 Sky Mantra and 4 Nether Mantra
+  abilities in positions 8–15. Picks and unlock are proposals in new_player_jobs.md.

@@ -519,3 +519,13 @@ party record.
   because the stock rows already hold Geomancer / Dragoon / Samurai / Ninja 8 and Squire / Chemist 6.
 - **Tree sync:** tools/job_tree_rows.py would read Ids 19 and 20 from the XML for tree rows 20 and 21, so the lists
   follow the data like rows 1–19 do.
+
+**Seer decision (Regabond, 2026-12-31 07:30):**
+- One combined Seer job on **Arithmetician**, with 4 abilities from each Mantra. Arithmetician's free action positions
+  8–15 hold exactly 8 abilities; position 21 is also free.
+- Proposed picks, each job's damage spells plus its void spell:
+  - Sky Mantra: Heaven's Wrath, Adamantine Blade, Maelstrom, Celestial Void;
+  - Nether Mantra: Hell's Wrath, Nether Blade, Nether Maelstrom, Corporeal Void;
+  - dropped: Ashura, Nether Ashura, Divinity, Impiety.
+- Proposed unlock: Arithmetician 4 + Mystic 4.
+- Geomancer stays as it is.
