@@ -1,0 +1,212 @@
+# Battle audit: every story battle, bosses against vanilla (2026-12-31; recommendations only, nothing built)
+
+Regabond asked for three things:
+- go through all battles and recommend changes to gear, jobs, units, weapons and items;
+- keep boss fights about as hard as vanilla's, by the numbers;
+- add job diversity, so players fight the new features instead of mostly Knights and Thieves.
+
+**Data:**
+- tools/encounter_dump.py writes research/data/encounters.tsv: every ENTD unit.
+- tools/battle_audit.py writes research/data/battle_audit_*.tsv: battles, bosses, premium and HP fixes.
+- Vanilla numbers come from the game exe (job, weapon, armor and item records; layouts from skeewirt's
+  fft-tic-reference). Ours come from Options/Base.
+
+Ids are BA1….
+
+## 1. How the bosses compare with vanilla
+**The model:**
+- A boss at its ENTD level against an on-level party reference: a Knight with the best shop sword, helmet and armor.
+- It counts hits to KO the boss and the boss's hits to KO the Knight.
+- Damage is PA × WP for vanilla, and 0.65 × PA × WP × spread for our core.
+- Brave, evasion, reactions and abilities are left out, because Regabond asked for the raw numbers.
+
+**What it shows:**
+- **Every fight is about 4× longer to finish and about 2× safer to survive.** For example, Elmdor at Limberry Keep
+  takes 2.0 → 9.0 hits, and he needs 2.1 → 9.6 hits to KO the Knight.
+  - That's the 3.0 core working as designed: a Knight takes about 8 hits, so fights run 2–3× vanilla's length.
+  - So "as hard as vanilla" can't mean the same hit counts.
+- **It means the boss stands the same distance above its own troops as in vanilla.** I call that the boss's
+  **premium**: its HP, PA and MA divided by a generic enemy Knight's at the same level.
+  - Vanilla's premium is how the game makes a boss feel like a boss. If we keep it, the boss feels the same inside
+    our longer fights.
+
+**Premium kept, per boss** (research/data/battle_audit_premium.tsv; 1.00 means exactly vanilla's):
+| Boss (battle) | HP premium, vanilla → ours | kept | PA kept | Cause |
+|---|---|---|---|---|
+| Zalbag (401 Ziekden) | 1.41 → 1.25 | 0.89 | 1.00 | HP multiplier capped at 255 |
+| Vormav-type Divine Knight (403 Dorter, 440, 461, 462) | 1.43–1.49 → 1.24 | 0.83–0.87 | ~1.0 | cap |
+| Wiegraf (424 Vaults, 432 Riovanes Keep) | 1.66 → 1.24 | **0.74** | 1.09 | cap |
+| Elmdor (433 Roof, 456 Keep, 457 Undercroft) | 1.70 → 1.24 | **0.73** | 1.0–1.08 | cap |
+| Elmdor, Ch4 Sanctuary row (462) | 1.67 → 1.25 | **0.75** | 1.15 | cap |
+| Celia / Lettie (433, 454, 456) | 1.38–1.44 → 1.19–1.24 | 0.86 | 1.0–1.2 | cap |
+| Balk (439 Lost Halidom, 447 Beddha) | 1.37–1.39 → 1.15 | 0.83 | 1.06–1.16 | cap |
+| Dycedarg (459) | 1.42 → 1.25 | 0.88 | 1.21 | cap |
+| Gafgarion (405, 414, 415), Izlude, Zalmo, Kletian, Malak, Delita | — | 0.92–1.04 | 1.0–1.35 | fine |
+| Cúchulainn (416) | 0.49 → 0.77 | **1.57** | 1.00 | its 65 multiplier doubled |
+| Belias (432 Gigas row) | 0.80 → 0.81 | 1.01 | **0.82** | PA |
+| Zalera (457 Death Seraph) | 0.62 → 0.87 | **1.40** | 0.94 | multiplier doubled |
+| Adrammelech (459 The Wroth) | 0.79 → 0.81 | 1.03 | **0.79** | PA |
+| Hashmal (440 Bringer of Order) | 0.60 → 0.87 | **1.45** | 1.01 | multiplier doubled |
+| Ultima (441 High Seraph) | 0.62 → 1.42 | **2.29** | **0.78** | multiplier doubled; PA |
+| Ultima 2nd form (441 Arch Seraph) | 1.26 → 1.13 | 0.90 | **0.74** | monster base |
+| Ultima Demons (456) | 1.68 → 1.44 | 0.86 | 0.77–0.83 | monster base, PA |
+
+**Why this happens:**
+- Core 3.0 step 1 raised every job's HP multiplier by the Squire's step (80 → 158, ×1.98).
+- Vanilla's tough story rows (Wiegraf 200, Elmdor 190, Vormav 165) would need 326–395. The value is one byte, so
+  they stop at 255. Generic Knights went 120 → 205, so the gap between boss and troops shrank.
+- The Lucavi with small vanilla multipliers (Cúchulainn 65, Hashmal 83, Zalera 85, Ultima 70) doubled with
+  everyone else and became tankier than vanilla.
+
+**Recommendations:**
+- **BA1. Restore boss HP through HP growth, not the multiplier (data, JobData).** A faster HP growth constant gives
+  the HP back without passing the 255 cap. Computed so each boss's premium matches vanilla at its main battle's level
+  (research/data/battle_audit_hpfix.tsv):
+
+  | Row | Boss | HP growth 30 → | HP at that level, now → new |
+  |---|---|---|---|
+  | 8 | Zalbag (Ch1 row) | 17 | 203 → 230 (L8) |
+  | 36 | Divine Knight (Vormav) | 17 | 208 → 239 (L9) |
+  | 40 | Wiegraf (White Knight) | 17 | 304 → 405 (L27) |
+  | 27 | Elmdor (Ark Knight) | 17 | 336 → 460 (L33) |
+  | 51 | Elmdor (Ch4 row) | 19 | 411 → 546 (L47) |
+  | 45 / 46 | Celia / Lettie | 22 | 312 → 364 / 297 → 346 |
+  | 43 | Balk | 22 | 418 → 511 (L55) |
+  | 9 | Dycedarg | 24 | 390 → 444 (L43) |
+
+  - These rows are enemy-only, so no playable character changes.
+  - One row is used at several levels: Wiegraf's at 20/27/28, Elmdor's at 33/41/43. Growth 17 overshoots a little
+    at the higher levels (about +5%), which is acceptable for later appearances.
+- **BA2. Trim the Lucavi that got too tanky (data, JobData HPMultiplier).** Ultima ("High Seraph")
+  158 → 70, Cúchulainn 158 → 100, Hashmal 178 → 125, Zalera 178 → 125. That brings each to vanilla's premium.
+- **BA3. Give back the Lucavi's PA (data, JobData PAMultiplier):**
+  - Belias, Adrammelech: 139–142 → 170.
+  - Ultima ("High Seraph"): 113 → 145.
+  - Ultima's second form ("Arch Seraph"): 120 → 160.
+  - Ultima Demons: 140 → 170.
+  The monster-pass PA tuning (tune_monster_pa) left these under vanilla's premium; this restores ×1.0.
+- **BA4. Keep "Boss level bonus" at +0 and never add levels to bosses** (N6 E6). Levels push the boss and its
+  growth together, so BA1–BA3 are the precise fix.
+- **BA5. Re-check after BA1–BA3** with tools/battle_audit.py. Every boss should show HP and PA premium kept within
+  0.95–1.05. The tool prints both.
+
+**What the numbers don't cover:**
+- Boss abilities (Shirahadori, Stasis Sword, Ultima, Lucavi spells) use the core 0.65 scale like player abilities.
+  The spell column shows bosses' spells at 3.5–6 casts to KO our Knight, against 3–6 in vanilla, so they're already
+  close.
+- Brave and Faith, and the difficulty multiplier on Hard, are unchanged.
+
+## 2. Job diversity (Regabond: "fight the new features")
+**Today:**
+- Story generics are Squire 143, Knight 88, White Mage 70, Archer 43, Thief 30.
+- Geomancer appears in one battle (460). Performer / Dancer, Mime, Dark Knight and Onion Knight appear in none.
+
+**The rules for every swap below:**
+- Never touch a named unit, guest or scripted unit.
+- Keep the battle within its 9-look budget.
+- Keep the generic's level and its "auto" gear (our flat-WP gear rules apply).
+- Change only the job byte, the skillsets and the R/S/M.
+
+**What each new job shows the player:**
+| Job (as enemy) | What it shows | AI note (research/enemy_ai.md) |
+|---|---|---|
+| Chemist with Oil Flask | oil, then fire for extra damage | throws Oil whenever in range; pair with a fire user |
+| Geomancer | terrain on-hit innate | passive, so the AI gets it free |
+| Monk | the new Monk arts | uses them well |
+| Squire / Knight | new abilities (Stand Fast, Defend, Rampart-adjacent) | Defend use to be checked |
+| Performer | songs while dancing (K1), Encore Step, Dread March | untested on AI |
+| Time Mage | Haste/Slow pressure | fine |
+| Dark Knight (WotL Restoration job) | HP/Brave trades | needs WotL Restoration loaded; ENTD with its job id breaks without it |
+| Mime | copies the last action | only next to an acting ally |
+
+## 3. Per battle (story battles; party level = median fixed generic level)
+Format: generic jobs now → BA swap. Named units stay. Gear stays auto unless stated.
+
+### Chapter 1
+| Battle | Enemies now | Recommendation |
+|---|---|---|
+| 388 Gariland (L1) | Squire ×4, Chemist | **BA6** one Squire → Chemist with Oil Flask (the first Chemist already shows Potion), so the player meets oil in fight 1. |
+| 389 Mandalia (L1) | Squire ×4, Thief, Red Panther | **BA7** one Squire → Monk (new arts), one → Archer. Keep 2 Squires to show the new Squire abilities. |
+| 385 Dorter Slums (L3) | Archer ×3, Black Mage ×2, Knight; Wiegraf-type White Knight | **BA8** one Archer → Chemist (Oil Flask) next to the Black Mages (oil + Fire). |
+| 386 Sand Rat's Sietch (L3) | Knight ×3, Monk ×2, Archer | **BA9** one Knight → Squire with Stand Fast/Defend. Milleuda's fight stays. |
+| 395 Brigands' Den (L5) | Thief ×3, White Mage ×2; Knight | **BA10** one Thief → Time Mage (Slow/Haste). The Iron Sword trophy is fine (shop tier). |
+| 399 Lenalian Plateau (L5) | Knight ×2, Black Mage ×2, Time Mage; Knight | **BA11** one Knight → Geomancer (the plateau's terrain shows the on-hit). |
+| 400 Windmill Shed (L6) | Monk ×2, Knight; White Knight, Chocobo | keep (Monk arts shown). **BA12**: give the 2 Monks different arts sets so both are seen. |
+| 401 Ziekden (L8) | Knight ×4, Black Mage ×2; Knights, Zalbag | **BA13** one Knight → Chemist (Oil) and one → Squire (Defend). BA1 restores Zalbag's HP premium. |
+
+### Chapter 2
+| Battle | Enemies now | Recommendation |
+|---|---|---|
+| 403 Dorter (L9) | Thief ×2, Archer ×2, Black Mage ×2; Divine Knight | **BA14** one Thief → Performer (songs on a city map). BA1 for the Divine Knight. |
+| 405 Zeirchele Falls (L9) | Knight ×5; Gafgarion | **BA15** two Knights → Archer + Chemist (Oil). Five identical Knights is the clearest monotony case. Keep 3 Knights as Gafgarion's guard. |
+| 407 Zaland (L11) | Knight ×2, Black Mage ×2, Archer ×2 | **BA16** one Archer → Geomancer, one Knight → Monk. |
+| 409 Balias Tor (L12) | Knight ×2, Archer ×2, Summoner ×2 | **BA17** one Summoner → Time Mage. |
+| 411 Goug Lowtown (L13) | Thief ×4, Archer ×2, Summoner ×2 | **BA18** two Thieves → Performer + Chemist (Oil). |
+| 413 Balias Swale (L14) | Knight ×2, Archer ×2, Black Mage ×2 | **BA19** one Knight → Squire (Stand Fast), one Archer → Geomancer. |
+| 414 Golgollada (L15) | Knight ×3, Archer ×2, Time Mage ×2; Gafgarion | **BA20** one Knight → Monk. Protect Ring trophy is fine. |
+| 415 Lionel Gate (L15) | Knight ×3, Archer ×2, Summoner; Gafgarion | **BA21** one Knight → Chemist (Oil) and the Summoner → Geomancer. Mythril Helm trophy is fine (Mythril family). |
+| 416 Oratory (L30) | Cúchulainn and 2 summons | BA2 (Cúchulainn HP 158 → 100). |
+
+### Chapter 3
+| Battle | Enemies now | Recommendation |
+|---|---|---|
+| 417 Gollund (L20) | Thief ×3, Chemist ×2, Orator | **BA22** one Thief → Performer, one Chemist keeps Oil Flask. |
+| 420 Lesalia Postern (L21) | Knight ×3, Monk ×2; Zalmo | **BA23** one Knight → Squire (Defend), one → Time Mage (Haste on Zalmo makes the boss fight feel like vanilla's Zalmo). |
+| 422 Vaults 2nd (L24) | Dragoon ×3, Time Mage ×2, Chemist; Izlude | keep (Dragoons are varied). **BA24**: the Chemist gets Oil Flask. |
+| 423 Vaults 3rd (L23) | Knight ×2, Archer ×2, Summoner; Izlude | **BA25** one Knight → Geomancer. |
+| 424 Vaults 1st (L23) | Knight ×4, Archer ×2, Black Mage; Wiegraf | **BA26** two Knights → Monk + Chemist (Oil, next to the Black Mage). BA1 for Wiegraf. |
+| 426 Grogh Heights (L26) | Squire ×2, Chemist ×2, Archer, Thief, Knight, Chocobo | **BA27** one Squire → Performer. |
+| 428 Yardrow (L26) | Ninja ×3, Summoner ×2; Malak | keep (Ninjas show Dual Wield). **BA28**: one Summoner → Time Mage. |
+| 430 Yuguewood (L27) | Black Mage ×2, Time Mage ×2, undead ×3 | **BA29** one Black Mage → Mime (copies Time Magick; it has allies acting first). |
+| 431 Riovanes Gate (L28) | Knight ×4, Archer ×3; Malak | **BA30** two Knights → Dark Knight (if WotL Restoration is loaded, else Monk) + Chemist (Oil); one Archer → Geomancer. |
+| 432 Riovanes Keep (L14 data) | Belias summons, Wiegraf | BA1 (Wiegraf HP), BA3 (Belias PA). Keep the summons (story). |
+| 433 Riovanes Roof | Elmdor, Celia, Lettie (Rafa/Malak story) | BA1 for all three. |
+
+### Chapter 4
+| Battle | Enemies now | Recommendation |
+|---|---|---|
+| 435 Vaults 4th (L49) | Knight ×3, Monk ×2, Archer | **BA31** one Knight → Dark Knight / Monk, one Archer → Performer. |
+| 436 Vaults 5th (L52) | Black Mage ×2, Summoner ×2, Time Mage; Divine Knight | **BA32** one Summoner → Geomancer. BA1. |
+| 438 Necrohol (L52) | Time Mage ×2, Ninja ×2, Samurai ×2; Kletian | keep (varied). |
+| 439 Lost Halidom (L49) | Chemist, Hydras, Tiamat, Dark Behemoth; Balk | keep; BA1 for Balk; the Chemist gets Oil (Balk's guns + oil = fire weak, a thematic pairing). |
+| 440 Airship 1 (L58) | Cleric ×3; Divine Knight, Hashmal | BA1, BA2 (Hashmal). Ragnarok trophy stays (story). |
+| 441 Airship 2 | Ultima Demons, Ultima ×2 forms | BA2 + BA3 (Ultima). |
+| 442 Dugeura Pass (L31) | Black Mage ×2, Dragoon ×2, Knight, Archer | **BA33** the Knight → Dark Knight / Squire; Diamond Armor trophy: check against gear_rules (Diamond family is a mid-tier "Legendary a bit above flat"; keep as a trophy, not a shop item). |
+| 443 Bervenia (L32) | Summoner ×2, Archer ×2, Ninja; Meliadoul (Divine Knight) | **BA34** one Summoner → Performer. |
+| 445 Outlying Church (L33) | Knight ×3, Mystic ×2; Zalmo | **BA35** one Knight → Geomancer, one → Time Mage. Angel Ring trophy is fine. |
+| 447 Beddha (L32) | Knight ×2, Archer ×2, Machinist ×2, Black Mage; Balk | **BA36** one Knight → Chemist (Oil, next to the Black Mage). BA1. |
+| 448 Besselat South (L34) | Knight ×3, Archer ×2, Ninja, Thief | **BA37** one Knight → Dark Knight / Monk, one → Squire (Defend). |
+| 449 Besselat North (L35) | Archer ×2, Dragoon ×2, Summoner, Monk | keep. |
+| 450 Besselat Sluice (L36) | Knight ×4, Archer ×2, Black Mage ×2 | **BA38** two Knights → Geomancer + Chemist (Oil). |
+| 452 Mount Germinas (L36) | Archer ×3, Thief ×2, Ninja | **BA39** one Archer → Performer, one Thief → Mime. |
+| 453 Lake Poescas (L37) | Archer ×2, Revenant ×2, Mystic, Summoner | keep. |
+| 454 Limberry Gate (L37) | Reaver ×4; Celia, Lettie | keep (story); BA1. |
+| 456 Limberry Keep (L39) | Elmdor, Celia, Lettie, Ultima Demons | BA1 (Elmdor's HP back, 379 → about 520 at L41), BA3 (demons' PA). The Genji set is Legendary and won at the end (built). Safeguard is in (built). |
+| 457 Undercroft (L43) | undead, Knight ×2; Elmdor, Zalera | BA1, BA2 (Zalera). **BA40** the 2 Knights → Dark Knight / Squire. |
+| 459 Eagrose Keep (L38) | Knight ×5; Dycedarg, Adrammelech | **BA41** two Knights → Squire (Defend) + Monk. BA1, BA3. |
+| 460 Mullonde Cathedral (L39) | Geomancer ×2, Orator ×2, White Mage, Summoner | keep (already varied); a good place for **BA42** one Orator → Performer. |
+| 461 Nave / 462 Sanctuary | Divine Knights, Kletian, Elmdor's Ch4 row | BA1. |
+
+## 4. Random battles (summary; details in research/encounters_n6.md E8)
+- They're 76% monsters, and the humans are mostly Archers and Black Mages. Mission formations and regional squads are
+  N6 E8 and missions R1/R2.
+- **BA43.** The human slots of random formations follow the squads list in E8, inside the 4-look limit, until
+  E14 (the HD look fix) is built and tested.
+
+## 5. Items and trophies
+- Story trophies today are mostly fine and on-tier: Iron Sword, High Potion, Mythril Helm, Protect Ring, Angel Ring,
+  Circlet, Germinas Boots.
+- **BA44.** Diamond Armor (442) and Carabineer Mail (449) are good mid-Ch4 trophies. Keep them, since they're the
+  "a bit above flat" Legendary-adjacent pieces gear_rules.md allows as drops.
+- **BA45.** With N6 E1 (enemy loot) live, the auto-gear generics already drop shop-tier gear. Story trophies should
+  stay the hand-placed specials.
+- **BA46.** Check every fixed story gear piece against gear_rules.md: Genji (done), Masamune (Elmdor), Ragnarok
+  (Airship). A rare an enemy carries should be protected or rewarded on purpose. Elmdor's Safeguard covers all his
+  slots, so his Masamune can't be stolen either. The Masamune isn't part of the award: decide whether it should be,
+  or whether it stays unobtainable from him.
+
+## 6. Order I'd suggest
+1. BA1–BA3: data only, a small tool run, re-checked by BA5. These bring the boss feel back.
+2. BA6–BA42 swaps through tools/gen_entd.py (writes Options/Encounters copies like the level options; vanilla files
+   kept for rollback).
+3. Random squads (N6 E8) and missions, after the next test confirms the look rules.

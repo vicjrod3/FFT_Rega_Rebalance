@@ -63,6 +63,40 @@ The game's own check does the rest. That still has to be confirmed in play (prob
 | R5 | **Treasure hunt**: open N chests or Move-Find tiles before the enemies do | Count Move-Find pickups (TrapHooks) and win at N. | **Code** |
 | R6 | **Rout**: enemies flee at 50% losses | Hook Battle_CheckOutcome: win when ≥ half the enemies are down and the leader (R1) is down. Shortens grinding fights (fights are 2–3× longer now). | **Code** (small) |
 
+## R13: reinforcements mid-battle (Regabond, 2026-12-31)
+**How the game does it** (skeewirt's reference: BattleUnitsAreFixedAtLoadAndRevealedLater,
+BattleUnit_RevealOnField; seen live):
+- Every unit of a battle is built at load. Nothing adds a battle record later.
+- Reinforcements are units that are built but kept off the field, then revealed by an event. That happens even in a
+  vanilla random battle: Siedge Weald entry 25 has a parked unit (event unit 200) that an event brings in during the
+  enemies' opening turns. It took a turn and the AI moved it.
+- **Presence bits (ENTD byte 24 & 0xC0):**
+  - 0x80 placed; 0x40 coin flip;
+  - **0x00 parked:** built, no look loaded, counted by neither budget;
+  - **0xC0 hidden:** built and its look loaded, but not placed and not counted as a unit.
+- **To reveal one:** event opcode 0x45 (ScenePreview_ShowEntry), then 0x44 (ScenePreview_ClaimForUnit), which draws
+  it. Both end in BattleUnit_RevealOnField, which sets the unit on the field with CT 0.
+
+**For our random battles:**
+- **Data alone isn't enough.** The ENTD part is data (a parked or hidden entry on an edge tile), but the trigger is
+  an event script, and our random formations don't have one to edit.
+- **Small hook (code):** on a condition, call the game's own reveal for a reserved entry. Conditions could be Ramza's
+  Nth turn (TurnCheck, which we hook already), the Xth enemy KO, or the leader at 50% HP. The steps are the ones the
+  event uses: ShowEntry, then ClaimForUnit. It's one call per reinforcement, nothing per frame.
+- **Looks:** use **0xC0 hidden** entries. Their look loads at battle start and counts against the 4-look budget, so
+  they draw correctly in HD when revealed. A 0x00 parked entry with a new look would take a slot past the 10th and
+  draw scrambled, unless E14 is in.
+- **Unit cap:** a formation holds 16 entries, and placed units are limited to 11 in random battles (16 − 5). Hidden
+  units aren't counted, so 2–3 reinforcements fit on top of 6–8 starters.
+- **Missions it enables:** "hold out until help arrives" (R3 with an enemy wave at turn N); "the leader calls
+  guards" at 50% HP (R1 plus a wave); ambush formations.
+- **Risks:**
+  - The reveal tile must be free (Unit_CheckSpawnTile refuses an occupied tile), so reserve 2 edge tiles per
+    reinforcement.
+  - Dropped or crystallised units keep their records, so a reveal must check the entry's on-field byte is 0.
+- **Feasibility:** good. The engine path is vanilla and was seen working in a random battle. It needs the hook, a
+  probe (P4: reveal one 0xC0 entry on turn 3 in a test formation) and a field in the formation generator.
+
 ## Secondary objectives (R7–R12): a bonus on top of a normal win
 Each is checked at battle end through the hooks we have, and rewarded through the victory list (ExtraSpoils) or gil.
 | Id | Objective | Check | Reward |

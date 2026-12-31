@@ -16,3 +16,8 @@ feature, AI-xx fixes ranked data first, then code) comes after the audit.
 - From missions (research/encounter_missions.md):
   - R1 leaders may flee and drag a fight out.
   - R2 VIP guests may be ignored or rushed. Tune with the byte-35 flags (focus unit, defensive).
+- From the battle audit (research/battle_audit.md):
+  - Several swaps add Oil Flask Chemists next to Black Mages. Whether the AI throws Oil before the fire spell lands
+    is the key AI check.
+  - Squires and Knights with Defend: does the AI ever use it?
+  - The Mime swaps (430, 452) depend on an acting ally nearby.
