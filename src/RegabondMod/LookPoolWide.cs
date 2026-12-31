@@ -312,6 +312,7 @@ internal static unsafe class LookPoolWide
         public void Jmp(nint target) { Raw(0xE9); Rel32To(target); }
         public void Jcc(byte cc, nint target) { Raw(0x0F, cc); Rel32To(target); }
         public void JccL(byte cc, string l) { Raw(0x0F, cc); _fix.Add((_pos, l)); Raw(0, 0, 0, 0); }
+        public void JmpL(string l) { Raw(0xE9); _fix.Add((_pos, l)); Raw(0, 0, 0, 0); }
         public void Label(string l) => _labels[l] = _pos;
         public void Imm64(nint v) => Raw(BitConverter.GetBytes((long)v));
         public void RipLea(byte rex, byte op, byte modrm, nint target) { Raw(rex, op, modrm); Rel32To(target); }

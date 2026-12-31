@@ -361,3 +361,11 @@ With Logs\enable.txt:
     - Does it reappear when it acts or the effect ends?
     - Do its shadow, icons or tag still show?
     - Send me the battle log lines starting "hidden invisible enemies".
+17. **Job Tree panels (Dark Knight, Onion Knight):** on a unit's Job Tree:
+    - Two new panels at the top corners (Dark Knight right, Onion Knight left), with the right figure, name and level
+      (or locked).
+    - The cursor reaches them from Squire / Archer (Onion Knight) and Chemist / Black Mage (Dark Knight).
+    - Confirm on one goes back to the job screen without a crash.
+    - The other 20 panels look and behave as before.
+    - Page 2 of the job menu then the tree: no crash.
+    - Tests\nojobtree.txt turns it off.

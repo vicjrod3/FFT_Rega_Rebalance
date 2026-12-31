@@ -260,3 +260,29 @@ both problems, with no layout file:
   from the idea alone (the layouts' copy call), which is more work and more testing.
 - **More jobs:** Mod Studio Framework, used as a mod, is the existing answer for many new jobs, if you're fine
   loading it and moving GJP off slot 22.
+
+## Built 2026-12-31: Job Tree panels for Dark Knight and Onion Knight (JobTreePanels.cs; untested)
+Regabond's option A: our own code, no GPL code copied.
+- **Tree patches:** adapted from cipherxof/FFTGenericJobs (MIT, credit TriggerHappy and Dana Crysalis):
+  - the tree object grows 0x2FD8 → 0x3C90 and its records move to the end;
+  - 38 bound and offset patches, all checked against the original bytes first (all matched this exe);
+  - the node-name switch gives slots 20/21 "DarkKnight"/"OnionKnight" (rax only);
+  - a panel is filled by its job;
+  - confirm on Dark Knight or Onion Knight returns the unit's current job (the job screen's first page has no place
+    for them);
+  - their Job Help art isn't hidden.
+- **The two panels:** instead of the unpublished layout, the layouts' own copy of a box (0x3FAD88; idea from Mod
+  Studio Framework's job boxes) copies the Squire box twice when the tree finds its JobTree piece (0x13368D), renames
+  the copies and moves them into the free top corners: Dark Knight (1628,90), Onion Knight (200,90). The game's own loop
+  then finds them like its 20. No sliding view.
+- **generaljob.nxd** (tools/job_tree_rows.py, from the game's table):
+  - row 20 and a new row 21 hold the requirement lists (GenericJobs' values) with position code 7, so no arrows or
+    level labels: no nodes exist for them;
+  - cursor neighbours run both ways (Squire ← → Onion Knight, Chemist ← → Dark Knight, Archer and Black Mage up).
+- **Cost and switch:** all at load or tree build, nothing per frame. Tests\nojobtree.txt turns it off.
+- **Coexistence:** WotL Restoration hooks the job list, JP and unlock code, not these tree functions. The byte checks
+  leave everything off if anything differs.
+- **Unknowns for the test:**
+  - The copies may show the Squire figure until filled.
+  - The panels' place in the layer's draw order.
+  - Row 21's JP thresholds now exist (standard table) where the game had none.
