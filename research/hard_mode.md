@@ -14,13 +14,17 @@ Sources: skeewirt/fft-tic-reference (CC BY 4.0); the stock tables read through M
   per battle with the 16 entries in hand. It can read that byte for free. No new hook is needed.
 
 ## 2. What Tactician does today
-**Damage scaling** (DifficultyLevel rows, applied to every resolved action's HP and MP damage, capped at 999):
+**Damage scaling** (DifficultyLevel rows, applied to every resolved action's HP and MP damage, capped at 999).
+- **What our mod ships:** the Configure Mod option "Difficulty levels" (default Regabond, set to Regabond in Regabond's
+  Config.json) replaces difficultylevel.nxd. The installed file was decoded and matches:
 
 | Mode | Damage to enemies | Damage to party | Command 21 to enemies | Command 21 to party |
 |---|---|---|---|---|
 | 0 Knight | 100% | 100% | 100% | 100% |
-| 1 Squire | 110% | 50% | 110% | 50% |
-| 2 Tactician | **70%** | **120%** | **35%** | **120%** |
+| 1 Squire (ours) | 110% | 70% | 110% | 70% |
+| 2 Tactician (ours) | **90%** | **110%** | **80%** | **100%** |
+| 1 Squire (vanilla) | 110% | 50% | 110% | 50% |
+| 2 Tactician (vanilla) | 70% | 120% | 35% | 120% |
 
 **Story unit growth by mode** (OverrideEntryData, arrays indexed by play mode):
 - **Speed multiplier:** 74 story units have a different value per mode.
@@ -30,14 +34,16 @@ Sources: skeewirt/fft-tic-reference (CC BY 4.0); the stock tables read through M
 - **HP multiplier:** 9 units differ, all easier in Squire (−20 / −30), at 420 and 432.
 - **HP growth constant:** 44 units have one, the same in every mode.
 
-**Summary:** Tactician today is a stat game. You deal 30% less damage, take 20% more, and many Ch3–4 story enemies get
-up to +40% Speed. There are no extra units and no different jobs or gear.
+**Summary:** with our table, Tactician today means you deal 10% less damage and take 10% more (vanilla: 30% and 20%).
+Many Ch3–4 story enemies also get up to +40% Speed (the Speed bonuses aren't changed by our mod). There are no extra
+units and no different jobs or gear.
 
 ## 3. Recommendation: Hard = same numbers, better fights
 **A. Take the stat scaling out (or nearly out) on Tactician.**
-- **A1 (recommended): damage 100% / 100% on Tactician**, like Knight. The table row is patched in memory once its NXD
-  table loads (the same row lookup Battle_ScaleByDifficulty uses). Command 21 becomes 100 / 100 too.
-- **A2 (milder): 90% / 110%.** Keep a small edge if Regabond wants Tactician to still feel harsher on every hit.
+- **A1 (recommended): damage 100% / 100% on Tactician**, like Knight. It's a data change: a new Regabond
+  difficultylevel.nxd row 2 (Options/Difficulty). Command 21 becomes 100 / 100 too.
+- **A2: keep what we ship now, 90% / 110% (80 / 100 for command 21).** It keeps a small edge if Regabond wants Tactician
+  to still feel harsher on every hit.
 - **Speed bonuses: drop them.** Zero the Tactician-only Speed multiplier bonuses (the 56 units), so story enemies
   have the same Speed in every mode.
   - **How:** the growth-bonus routine (sub_1401EA910) adds element [mode] of each array. We'd read index 0's value
@@ -72,7 +78,7 @@ upgraded units per story battle, in the same team style as the loadouts. Example
 
 ## 4. Build plan (after Regabond picks)
 1. Read play-mode byte +196 in BattleLoad (log it).
-2. A1 or A2: patch the DifficultyLevel row 2 in memory. Zero the Tactician-only Speed bonuses (code at
+2. A1: edit row 2 of Options/Difficulty/Regabond difficultylevel.nxd and the shipped copy (A2: no change). Zero the Tactician-only Speed bonuses (code at
    sub_1401EA910, using index 0 when the mode is 2).
 3. B: a HardEdits table (battle, slot, field, value), applied to the entries in memory when the mode is 2, plus the
    random-battle +1 unit.
