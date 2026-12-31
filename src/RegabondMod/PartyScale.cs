@@ -110,7 +110,7 @@ internal static unsafe class PartyScale
                 if (RandomSquads.IsRandomPlace(key))
                 {
                     int now = CurrentChapter(), chapter = now > 0 ? now : RandomSquads.PlaceChapter(key);
-                    int n = RandomSquads.Remap((byte*)entries, chapter, RandomSquads.Wotl, Random.Shared);
+                    int n = RandomSquads.Remap((byte*)entries, chapter, RandomSquads.Wotl, Random.Shared, runtime: true);
                     if (BattleLog.On) BattleLog.Write($"random squads: battle {key}, chapter {chapter}{(now > 0 ? "" : " (place)")}: {n} units redrawn");
                 }
             }

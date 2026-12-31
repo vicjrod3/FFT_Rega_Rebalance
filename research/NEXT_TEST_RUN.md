@@ -341,3 +341,7 @@ With Logs\enable.txt:
     - Watch for an AI that only buffs and never attacks. If you see it, turn AI2 off with Tests\noaistats.txt.
 12. **Hard champion and +2:** on Tactician, random-battle enemies are about 2 levels higher than on normal.
     - One champion appears: the battle's top enemy job, party + 5, better gear. The log shows "champion: job J".
+13. **AI3 Arithmetician:** BA37, or a Ch3+ random battle with an Arithmetician.
+    - With Logs\enable.txt, each of its turns logs "AI3: unit N: <stat> x <divisor> (K of yours hit…)".
+    - Its Math Skill should hit mostly your units.
+    - If it still hits its own side, tell me (the command row may be cached).

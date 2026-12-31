@@ -78,3 +78,17 @@ feature, AI-xx fixes ranked data first, then code) comes after the audit.
   - Steel's +10 Brave is worth about 10, a PA stack 4, Prayer's +10 Faith 5 on a caster. A normal hit is about 26,
     so attacks still win when they're available.
   - Turned off by Tests\noaistats.txt.
+
+## AI3 built 2026-12-31: Arithmetician aim (ArithAim.cs, untested)
+- **When:** at the start of each AI turn (Battle_AITurnPrepare 0x31F534), for an AI-controlled unit that uses
+  Arithmeticks.
+- **What:** it keeps only the one target pair (CT/Level/EXP/Height × Prime/5/4/3) with the best "your side hit minus
+  its side hit", and only when that's positive. With no positive pair, there's no Math Skill that turn. The other
+  pairs' learned bits are cleared.
+- **How the test works:** it copies the game's own marker, sub_140280850 (the value per stat, the exclusions, the
+  prime table and the tile height).
+- **Who it skips:** player-controlled units (+5 bit 3), so a charmed or confused player Arithmetician keeps its list.
+- **Random squads:** Arithmeticians join from Ch3, at battle load only and only while AI3 is on.
+- **Switch:** Tests\noarithaim.txt.
+- **Risk to check:** the AI command row is built at load and on status changes. If the Math Skill pairs are read from
+  that cached row rather than the live learned bits, the turn's pick has no effect.

@@ -11,8 +11,8 @@ namespace FFT.Regabonds.Rebalance;
 /// keeps exactly its look count (the 4-look random budget holds without the E14 test).</item>
 /// <item>The slot's job-level byte (ENTD +8, the job index for its unlocked levels) follows the new job.</item>
 /// <item>Our Performer (job 91) serves both genders; the freed Dancer id (92) is never used. Dark Knight (job 160)
-/// joins the Ch4 roster only when WotL Restoration is loaded, and only in the battle-load redraw. Arithmetician stays
-/// out (the AI aims Math Skill badly), and Mime is only picked when the formation has at least three human looks.</item>
+/// joins the Ch4 roster only when WotL Restoration is loaded, and only in the battle-load redraw. Arithmetician (Ch3+)
+/// joins only in the battle-load redraw while AI3 (ArithAim) picks its Math Skill targets, and Mime is only picked when the formation has at least three human looks.</item>
 /// <item>Battle-load redraw (coordinator's call 2026-12-31, for Regabond's review): <see cref="SquadRedraw"/> redraws a
 /// random battle's squad by the CURRENT chapter as the battle loads; Tests\nosquadredraw.txt leaves the data squads.</item>
 /// <item>Seeded per entry, so the files come out the same every time.</item>
@@ -22,7 +22,7 @@ internal static unsafe class RandomSquads
     private const int EntrySize = 640, UnitSize = 40, Units = 16;
     private const int Squire = 74, Chemist = 75, Knight = 76, Archer = 77, Monk = 78, WhiteMage = 79, BlackMage = 80,
         TimeMage = 81, Summoner = 82, Thief = 83, Orator = 84, Mystic = 85, Geomancer = 86, Dragoon = 87, Samurai = 88,
-        Ninja = 89, Performer = 91, Mime = 93, DarkKnight = 160;
+        Ninja = 89, Arithmetician = 90, Performer = 91, Mime = 93, DarkKnight = 160;
 
     /// <summary>The chapter each random place opens in.</summary>
     private static int ChapterOf(int key) => key switch
@@ -56,7 +56,7 @@ internal static unsafe class RandomSquads
         (BlackMage, 1, 1), (Thief, 3, 1),
         (TimeMage, 2, 2), (Mystic, 3, 2), (Orator, 2, 2), (Geomancer, 3, 2), (Dragoon, 3, 2), (Summoner, 1, 2),
         (Samurai, 3, 3), (Ninja, 2, 3),
-        (Performer, 3, 4), (Mime, 1, 4), (DarkKnight, 2, 4),
+        (Arithmetician, 1, 3), (Performer, 3, 4), (Mime, 1, 4), (DarkKnight, 2, 4),
     };
 
     /// <summary>WotL Restoration is loaded (its Dark Knight job, 160, exists). Set by Mod at load.</summary>
@@ -85,7 +85,7 @@ internal static unsafe class RandomSquads
 
     /// <summary>Redraws the human jobs of one 640-byte entry block in place. Each distinct look (job, gender) of the
     /// formation maps to one new job, so the look count stays. Returns the number of units changed.</summary>
-    public static int Remap(byte* block, int chapter, bool wotl, Random rng)
+    public static int Remap(byte* block, int chapter, bool wotl, Random rng, bool runtime = false)
     {
         var looks = new List<(int job, bool female)>();
         for (int u = 0; u < Units; u++)
@@ -107,6 +107,7 @@ internal static unsafe class RandomSquads
             {
                 if (r.From > chapter) continue;
                 if (r.Job == DarkKnight && !wotl) continue;
+                if (r.Job == Arithmetician && !(runtime && ArithAim.On)) continue; // only with AI3's aiming, at battle load
                 if (r.Job == Mime && looks.Count < 3) continue;
                 if (used.Contains((r.Job, look.female))) continue;
                 pool.Add((r.Job, r.Weight));
