@@ -783,3 +783,4 @@ My calls inside it:
   - Templar is dropped; some Spellblade spells move onto an existing job. Which job and which spells are still open
     (proposal: Samurai).
 - **Sacred Blade:** stays on Thief, with its 5 actions in positions 7 and 9–12 (Regabond, 2026-12-31).
+- **Prestige sprites (Regabond 07:34):** yes to the recommendation. Each prestige job gets a recolour of its parent HD sheet on its own sprite pair, with a new palette file and team colours kept.
