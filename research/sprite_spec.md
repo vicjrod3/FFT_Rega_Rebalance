@@ -48,7 +48,10 @@ g2d.dat (entries 1000/1004/1008/1028/1056, +2 for women).
   256×488/2 pixels, padded). The game's own classic file (about 43–45 KB) is the same palettes and rows 0–255 raw, rows
   456–487 raw, then rows 256–455 in a small run-length stream. The stream format is documented in the TIC reference,
   and stock files have been re-packed from it byte-identically, so converting is safe.
-- **HD mode:** convert to tex_N/N+1 by 2× nearest-neighbour; take palettes from the .spr.
+- **HD mode:** convert to tex_N/N+1 with **Scale2x** (EPX), the default from now on (Regabond 2026-12-31). Scale2x works
+  on the colour numbers, so it never adds a colour and the 16-colour palettes (and team colours) work unchanged.
+  Edges are clamped and colour 0 is treated like any colour. Plain 2× doubling is kept as a fallback
+  (art/hd/nearest/). Palettes come from the .spr. Script: scratchpad prest/hd2.py (to move into tools/ with B4).
 - **Classic mode:** write the converted classic file over the chosen existing file name (open item 2).
 - **Holy Knight → Paladin:** feasible on both counts, once the open items are settled. Regabond provides the files in
   `art/`.
