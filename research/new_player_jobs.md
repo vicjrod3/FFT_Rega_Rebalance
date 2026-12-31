@@ -1,79 +1,127 @@
 # More jobs for the player's generics (research, 2026-12-31; nothing built)
 
 Regabond: open up more jobs the player's generics can expand into, maybe by reusing story jobs (Sacred Blade, Holy
-Knight, Arc Knight, Sky Pirate and so on).
+Knight, Ark Knight, Sky Pirate and so on).
 
-Sources: research/jp_pool.md, research/performer_rework.md, research/gender_locks.md and skeewirt/fft-tic-reference
-(CC BY 4.0): PerJobSlotStateLayouts, Unit_QueueJobAbilitiesToLearn, the JP-slot map 0x2B8F18.
+Sources: skeewirt/fft-tic-reference (CC BY 4.0):
+- Job_IdToIndex, JobList_Build, Unit_BuildJobUnlockMask;
+- JobTree_FillJobRecords, JobTree_SetPanelRecord;
+- JobArraysInThePartyRecordHoldStockIndicesOnly, AJobTypeAbove124HasCardsButNoPartyFlag,
+  CharacterNumberIsAlsoItsJobAndShape.
+
+Also our research/jp_pool.md, research/performer_rework.md, our job.en.nxd and the installed mod list.
 
 ## The real limits
-- **Progress slots:** every unit has 23 job slots (learned bits, level nibble, JP and total JP) in the save record,
-  the party-menu copy and the battle unit. They all move together, 0x2E bytes of JP words.
-  - **0–19:** the 20 generic jobs, 74 Squire … 93 Mime.
-  - **20–21:** Dark Knight and Onion Knight (160/161). WotL Restoration uses them, and they can hold data even in a
-    stock save.
-  - **22:** never mapped by the game, but **ours**: the GJP pool (research/jp_pool.md).
-  - **Freed by our Performer merge:** slot 18 (job 92, Dancer). Performer is job 91 for both genders, and 92 is now
-    refused to everyone. **That's the only free slot.**
-  - Every non-generic job maps to slot 0 (0x2B8F18). That's why story characters' special jobs have no progress of
-    their own.
-- **Mod Studio Framework's one extra job:** not confirmed from anything I may read; their loader source has a no-AI
-  notice. I'd treat it as unknown and check it only through their public docs.
-- **Job level thresholds:** the generaljob NXD rows 0–19 only. A slot past 19 reads garbage for its level (that's
-  why 20+ needs care).
-- **Job Tree (UI):** fixed panel positions for the 20 generics. Bard and Dancer share one panel that JobList_Build
-  swaps by gender, so a unit's list must hold exactly one of 91/92.
-  - A new job on 92 has **no panel of its own** unless the Job Tree layout code is changed. That's the biggest single
-    cost of every option.
-- **Unlock rules:** JobNeedLevelData.xml (data) has one row per generic, with the levels needed in other jobs.
-- **Sprites:** generic sprites are computed from the job (male = 2 × job − 0x34, female + 1). Only jobs 74–93 have
-  generic sheets.
-  - Job 92's male slot (132) is empty and its female slot (133) is the Dancer.
-  - A story job (Holy Knight, Sky Pirate and so on) has only its character's sprite. A generic in it would look like
-    Agrias or Balthier, or fall back to a broken look, so story jobs can't simply be handed to generics.
-- **Skillsets:** fully reusable by any job. The JobCommand rows just list ability ids. Holy Sword (needs a sword),
-  Aimed Shot (a gun), Sky Mantra and the rest would work on a generic, within those weapon needs.
-- **Gender:** the exe refuses 91 to women and 92 to men by fixed id in eight places (BardDancerRefusedBySex). Our
-  Performer patch already changed those places. A new 92 job must be allowed for both genders there.
+1. **Job index (the hard ceiling).** Every per-job record is indexed by Job_IdToIndex. It maps 74..93 to 0..19 and
+   160/161 to 20/21, and **every other job id to 0 (Squire)**. The records it indexes:
+   - the unlock mask (3 bytes, bit per index; index 0's bit is discarded);
+   - learned bits (3 bytes per index);
+   - levels (a nibble per index);
+   - JP and total JP (23 words).
+
+   Learned bits from index 22 on overlap the levels array of the same record, so **22 indices (0–21) are all there
+   are.** Who holds them:
+
+   | Index | Job | Status |
+   |---|---|---|
+   | 0–19 | the generics | |
+   | 18 | Dancer (92) | **free**: our Performer merge puts both genders on 91 |
+   | 20 | Dark Knight (160) | WotL Restoration (enabled in your list) |
+   | 21 | Onion Knight (161) | WotL Restoration |
+   | 22 | | JP words only (our GJP); no learned bits, no unlock bit |
+
+   **So without code there is exactly one free real job slot: 18.**
+2. **Story jobs on a generic.** Their job ids are below 74, so they map to index 0. A generic in Holy Knight would:
+   - earn Squire's JP and level;
+   - learn into Squire's learned bits, so Holy Sword slot 1 equals Squire slot 1, and learning one marks the other.
+
+   That's broken, so a story job can't simply be opened up as-is.
+3. **The story rows are shared.** Agrias is job 30 and also 5 and 52, Mustadio 22/34/43, and so on. Editing a story
+   row changes the story character, so new player jobs must be copies, never the story rows themselves.
+4. **Sprites.**
+   - A generic's look is computed only for jobs 74..93 (2 × job − 52, + 1 for women), plus 160/161/164.
+   - Any other job falls to the character-byte path, so a generic in a story job would draw a wrong or story look.
+   - Story sheets are characters (Agrias, Balthier), not generic-looking.
+   - Job 92 has an **empty male sheet slot (132)**; its female slot (133) is the Dancer.
+5. **Unlock rules.** g_JobNeedLevelRows has 19 rows (Chemist..Mime), 24 nibbles each (level required per job index).
+   JobNeedLevelData.xml edits them as data. Dark Knight and Onion Knight have their own story check.
+6. **Job Tree (UI).**
+   - At most 20 panels (cap 0x13); the fill loop stops at 19.
+   - Panels follow the list position, not the job id. JobTree_SetPanelRecord adds 1 for 92/93 because the list
+     holds only one of Bard/Dancer.
+   - Dark Knight and Onion Knight are in the job list (job change) but never on the tree.
+   - The job list loop covers ids 75..93, 160, 161 only.
+7. **Job cards.** A job type above 124 can bring its own card pictures through data. TIC saw it live: JobType row +
+   Icon rows, no code.
+8. **Skillsets** are fully reusable: a command row is just ability ids. Weapon needs come along (Holy Sword needs a
+   sword, Aimed Shot a gun).
+9. **"Mod Studio Framework's one extra job":** I can't confirm it from anything I may read (the loader carries a
+   no-AI notice), and it isn't in your mod list. Treat it as unknown.
 
 ## Options (cheapest first)
-- **J1: "Prestige" jobs that share a parent's slot.** A new job id maps to the slot of the job it grows out of
-  (0x2B8F18 hook): for example, Holy Knight shares the Knight's level and JP.
-  - It uses the parent's sprite (the Knight look) and has its own skillset, equipment and stats.
-  - No save change.
-  - Needs: the slot-map hook, a way to pick it (Job Tree: a second panel, or the parent's panel switching when a
-    condition is met), and the job's name and description text.
-  - The catch: it's "Knight, mastered" more than a separate job. Its JP is the Knight's.
-- **J2: The freed Dancer slot (92 / slot 18) as a full new job.** It has its own progress and its own unlock row
-  (JobNeedLevelData).
-  - Art: copy an existing generic sheet into sprite slots 132/133 (a file replacement), or reuse the Dancer for
-    women and a copy for men.
-  - Code: allow 92 for both genders in the eight checks, and give it a Job Tree panel (the hard part).
-  - One job, real progress, no save risk (slot 18 already exists in every save).
-- **J3: J2 plus J1.** The one free slot becomes a real job, and each "prestige" line shares its parent.
-- **J4: A code-hooked extra job with its own storage.** It needs more than 23 slots: a save-format extension or our
-  own side file per save.
-  - High risk: every copy (save, menu, battle) moves 23 slots, and recruits, dismissal and death need handling.
-  - Not recommended.
+- **J1: Swap a weak generic's slot.** Turn one generic (say Squire's late value, or a job you find dull) into a new
+  job: skillset, equipment, stats, name, card.
+  - All data except the sprite, which keeps that job's sheet.
+  - Breaks: that job is gone, and saves keep its levels and JP under the new job.
+  - Cost: hours. Risk: low.
+- **J2: The freed slot 18 (job 92) as one full new job.**
+  - Code: allow 92 for both genders (our Performer patch already touches the eight checks); drop the 91/92 sex filter
+    for 92 in JobList_Build; change JobTree_SetPanelRecord's +1 so 92 gets its own panel and Mime moves to the 20th.
+  - Data: JobNeedLevelData row 18 for its unlock, a sheet copy into slots 132/133 (a file replacement), a JobType
+    card.
+  - Breaks: women's old Dancer levels/JP (unused since the merge) would show under the new job; reset them once on load.
+  - Cost: a day or two. Risk: medium (Job Tree layout).
+- **J3: "Prestige" jobs that share a parent's index.** New job rows (copied, not the story rows) map to the parent's
+  index (a Job_IdToIndex hook): Holy Knight → Knight, Machinist → Archer.
+  - Learned bits are shared, so the prestige skillset puts its abilities in **slots the parent leaves empty**. A job
+    has 16 action slots.
+    - Two prestige jobs on one parent must split those empty slots: their slot numbers may not overlap, or learning
+      one marks the other.
+    - Example: the Knight uses 1–8 plus Rampart in 9, so 10–16 (7 slots) are free. That's room for Holy Sword (6), not
+      Holy Sword plus Fell Sword (10).
+    - Full parents (Mystic, White Mage, Black Mage) can't take a prestige job.
+  - JP and level are the parent's. The job shows the parent's look.
+  - Code: the index map, the job list loop (to list them), and an unlock rule (a parent level plus a second job, read
+    from our own table).
+  - Not on the tree (like Dark Knight), only in the job list.
+  - Cost: two or three days. Risk: medium.
+- **J4: A job with its own storage past index 21.** It needs a save-format extension or our own side file:
+  - every copy (save, menu, battle) moves 22–23 slots;
+  - recruits, dismissal and death need handling.
 
-## Candidates (skillset reused from the story job, generic look)
-| Job | Skillset reused | Look | Proposed unlock (JobNeedLevelData) | Option |
+  Risk: high. Not recommended.
+
+## Candidates (copied rows; parent's look; skillset reused; one parent's free slots each)
+| Job | Skillset reused (story row) | Parent (look, JP) | Proposed unlock | Fits |
 |---|---|---|---|---|
-| Sacred Blade | Sacred Rites (142, ours) | Black Mage or Thief copy | Black Mage 5, Thief 4 | J2 (its own slot) |
-| Holy Knight | Holy Sword (swords) | Knight | Knight 6, White Mage 4 | J1 (Knight) |
-| Divine Knight | Unyielding Blade (break gear) | Knight | Knight 5, Mystic 4 | J1 (Knight) |
-| Machinist | Aimed Shot (guns) | Archer | Archer 5, Chemist 4 | J1 (Archer) |
-| Sky Pirate | Steal plus | Thief | Thief 6, Ninja 3 | J1 (Thief) |
-| Skyseer | Sky Mantra | Mystic | Mystic 5, Geomancer 4 | J1 (Mystic) |
-| Templar | Spellblade | Knight | Knight 5, Mystic 5 | J1 (Knight) |
+| Holy Knight | Holy Sword (29/33/40), 6 | Knight (slots 10–15) | Knight 5, White Mage 4 | J3 |
+| Divine Knight | Unyielding Blade (60/64…), 4 | Monk (about 7 free) | Monk 5, Knight 4 | J3 |
+| Machinist | Aimed Shot (37/38), 3 | Archer (9–11) | Archer 5, Chemist 3 | J3 |
+| Game Hunter (WotL 163) | 226 | Archer (12–16, if it fits) | Archer 5, Thief 4 | J3 |
+| Sky Pirate (WotL 162) | 225 | Thief (about 7 free) | Thief 5, Ninja 3 | J3 |
+| Ark Knight | Fell Sword (75), 4 | Dragoon (Jump leaves most slots free) | Dragoon 4, Black Mage 4 | J3 |
+| Skyseer / Netherseer | Sky / Nether Mantra (45/50, 46), 6 | Mystic is full; Geomancer or Squire if room | Mystic 4, Geomancer 4 | J3, or J2 |
+| Templar | Spellblade (69) | Time Mage if room | Knight 5, Time Mage 4 | J3 |
+| Sacred Blade (ours) | Sacred Rites 142 | its own slot 18 | Black Mage 5, Thief 4 | J2 |
 
-Each needs a name and description, the command name if new (text), equipment, stats and an innate, all data. The
-code parts are the slot map (J1) and the gender and panel work (J2).
+The free-slot counts are from vanilla layouts plus our edits; they need an exact count per parent before building.
+
+Left out:
+- Sword Saint and Soldier: too strong or tied to one character.
+- Princess, Astrologer, Cleric: no real kit.
+- Dragonkin: the dragon summons need Reis's setup.
 
 ## Recommendation
-**J1 first, for two or three prestige jobs** (Holy Knight, Machinist, Sky Pirate). It adds jobs without touching the
-save or needing new art, and the story skillsets come along whole.
+**J3 for three to five prestige jobs** (Holy Knight, Machinist, Ark Knight, Skyseer, Sky Pirate). It's the only route
+that adds several jobs:
+- no save risk, since JP stays on the parent;
+- no new art;
+- the story skillsets come along whole.
 
-**J2 next,** for one full new job (Sacred Blade fits, since it already exists) once the Job Tree panel question is
-solved. Before either, read the Job Tree's panel layout (JobList_Build and the screen's panel table): how a
-second panel could be added or a panel swapped is the real gate for both.
+**Later, J2 for one full job with its own progress** (Sacred Blade fits). J1 only if you want a quick trial of a single
+job.
+
+Before building J3:
+1. Read Job_IdToIndex's callers and the learn screen's slot listing, to confirm that slots 9–14 of a job show and save
+   correctly.
+2. Check gear_rules.md for the weapon needs.
