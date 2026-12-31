@@ -380,3 +380,114 @@ Squire, Chemist, Knight, Archer, White Mage and Black Mage already match.
 - legacy/.../Stats2.xlsx has a "Job Requirements" sheet: a generaljob (tree) table draft, Feb 2026, no comments.
 - v2.3's shipped JobNeedLevelData.xml is the clearest statement of intent. It sets Ninja = Archer 2, Monk 2, Thief 2,
   **Geomancer 2** explicitly, so Geomancer 2 is intended.
+
+## Prestige plan (J3) for Regabond's 6 jobs (2026-12-31; plan only, nothing built)
+**How J3 works:**
+- A prestige job is a new job row (free job ids 142, 143, 146–149, 155–159) that maps to its parent's progress slot
+  through a Job_IdToIndex hook. It shares the parent's level, JP and learned bits.
+- Learned bits follow the slot **position**, so the prestige skillset puts its abilities only in positions the parent
+  leaves empty. Any position 0–15 works for actions: stock Black Mage and Summoner fill all 16, and our Chemist uses
+  0–14. Positions 16–21 are for reaction, support and movement abilities.
+- Free positions counted from the exe's skillset table (0x67E210, 25 bytes a set) with our JobCommandData.xml on top:
+
+| Parent | Free action positions | Free R/S/M positions |
+|---|---|---|
+| Squire | 5–15 (11) | none |
+| Chemist | 15 | 21 |
+| Knight | 9–15 (7) | 20, 21 |
+| Archer | 5–15 (11) | 21 |
+| Monk | 9–15 (7) | 21 |
+| White / Black / Summoner | none | 18–21 |
+| Time Mage | 12–15 (4) | 21 |
+| Thief | 7, 9–15 (8) | none |
+| Orator | 10–15 (6) | 20, 21 |
+| Mystic | 15 | 20, 21 |
+| **Geomancer** | **12–15 (4)** | **21** |
+| Dragoon | 6–15 (10) | 19–21 |
+| Samurai | 10–15 (6) | 21 |
+| Ninja | 4–15 (12) | 20, 21 |
+| Arithmetician | 8–15 (8) | 21 |
+| Bard / Dancer (Performer) | 11–15 (5) | none |
+| **Mime** | **all 22 (Mime learns nothing)** | all |
+
+**Proposed placement (no two jobs share a parent, so no conflicts):**
+
+| Prestige job | Skillset (actions) | Parent: positions | Unlock (proposal) |
+|---|---|---|---|
+| Holy Knight | Holy Sword: Judgment Blade, Cleansing Strike, Northswain's Strike, Hallowed Bolt, Divine Ruination, Chant (6) | Knight 9–14 | Knight 5 + White Mage 4 |
+| Divine Knight | Unyielding Blade: Crush Armor / Helm / Weapon / Accessory (4) | Monk 9–12 | Monk 5 + Knight 4 |
+| Machinist | Aimed Shot (ours): Leg Shot, Arm Shot, Seal Evil, Salve, Tailwind (5) | Archer 5–9 | Archer 5 + Chemist 3 |
+| Skyseer / Netherseer | Sky Mantra (6) + Nether Mantra (6) | Geomancer (your pick): only 12–15 + 21 free | Geomancer 5 + Mystic 4 |
+| Templar | Spellblade: 15 status blades | Mime's row 0–14 (+ R/S/M free) | Knight 5 + Time Mage 4 |
+| Sacred Blade | Sacred Rites 142: Death, Steal Heart, Disbelief, Hesitation, Poison (5) | Thief 7, 9–12 | Black Mage 5 + Thief 4 |
+
+**Notes and choices:**
+- **Geomancer and the seers:** the 12 mantra actions don't fit in 4 action positions. Options:
+  - **(a)** one combined "Seer" job with 4 picks (e.g. Heaven's Wrath, Hell's Wrath, Celestial Void, Corporeal Void)
+    plus 1 R/S/M;
+  - **(b)** Skyseer on Geomancer (4 picks) and Netherseer on a roomier parent (Ninja 12, Dragoon 10, Arithmetician 8);
+  - **(c)** move Geomancy's own abilities. Not recommended: it breaks learned bits in existing saves.
+- **Templar on Mime's row:** Mime learns nothing, so its learned row and its 22 positions are free. That makes Templar
+  almost a full job of its own.
+  - The catch: Templar's JP and level are Mime's, so playing Templar levels Mime. No unlock requires Mime, so nothing
+    else changes.
+  - Fallback: 12 trimmed Spellblade spells on Ninja.
+- **Sacred Blade:**
+  - The old idea (J2, the freed Dancer slot) doesn't work: since the 2.9.11 Performer merge, women use job 92 as
+    Performer, so slot 18 isn't free.
+  - On Thief it gets its 5 actions. Its 3 R/S/M (Magick Counter, Swiftspell, Movement +1) already exist on Black Mage,
+    Time Mage and Squire, so they're dropped.
+  - Dragoon is the alternative if all 8 are wanted (10 + 3 free).
+- **Gear:** each job copies its story job's equipment within gear_rules.md (knight swords are two-handed only):
+  - Holy Knight, Divine Knight and Templar: swords, knight swords, shields, heavy armor;
+  - Machinist: guns, hats, clothes;
+  - Seers: Geomancer's gear plus robes;
+  - Sacred Blade keeps job 33's V1 row.
+- **Story abilities need JP costs:** AbilityData JP cost and learn rate must be set, because the story-only ones
+  aren't priced for buying.
+- **Build pieces:**
+  - new job rows, text and skillsets;
+  - hooks: Job_IdToIndex (prestige → parent slot), the job list (show when unlocked), the unlock rule and the sprite
+    (see below);
+  - no Job Tree panels at first (later, the same box-copy as Dark Knight and Onion Knight could add them).
+  - About 2–3 days for all six, untested until a game run.
+
+## Can a prestige job have its own sprite or colours? (static research, 2026-12-31)
+**How the game picks a look:**
+- **Sprite number:** a generic unit's sprite number isn't stored. About ten places compute it as job × 2 − 0x34 (+1
+  for women) (GenericUnitSpriteNumberFromJob).
+  - The sprite tables stop at sprite 169, so a new job id (142 and up gives 230+) must be mapped. One hook at those
+    sites gives a prestige job any existing sprite number: the parent's by default.
+- **Colours:**
+  - In the HD build, the HD sheet gives the shape. The colours come from the first 0x200 bytes (the palettes) of that
+    sprite number's classic file (EnhancedDrawsHdSheetsWithTheClassicFilePalette, HdSheetFromSlotColoursFromRecord).
+  - Generic looks (sprites 96–133, and the Dark Knight / Onion Knight pairs 159–162) pick their palette row from the
+    unit (team colours, 5 rows). Other looks use a fixed character palette (BattlePaletteSourceByLookRange).
+- **Dark Knight / Onion Knight (WotL, GenericJobs):** their sprites 159–162 are already in the game: HD sheets 1110+
+  and classic files 880–883 from the handheld edition. The mods only expose them; they didn't make art.
+- **Battle limit:** only 10 distinct looks draw correctly in a battle (OnlyTenDistinctLooksDrawCorrectly). A prestige
+  job with its own look takes one more of those 10.
+
+**The three routes:**
+1. **Recolour the parent's sheet: feasible, recommended.**
+   - Give each prestige job a spare sprite pair (e.g. 88/89–94/95, 156/157, 164–169: free numbers whose table rows are
+     unused or point at handheld files). Point its HD sheet entry at the parent's sheet and its classic file at a new
+     palette file: a copy of the parent's .spr with recoloured palettes, for example a gold-trimmed Holy Knight.
+   - Include the pair in the team-colour branch (a one-time patch), so allies and enemies still differ.
+   - Both genders work: one number each.
+   - It looks exactly as good as the parent in HD, just different colours.
+   - Cost: about 1 day of code, plus palette editing (16 colours × 5 team rows per gender per job).
+   - Risk: whether the mod loader can add a classic file at a spare number needs a check before building.
+2. **Use the story character's sheet (Agrias's Holy Knight and so on): possible, not recommended.**
+   - Cheap, one mapping.
+   - But each sheet is one person (face and hair), so every Holy Knight looks like Agrias, and only one gender exists
+     (Agrias, Meliadoul, Rapha female; Mustadio, Beowulf, Orlandeau, Marach male). The other gender keeps the parent's
+     sprite.
+   - It also uses the character palette (no team colours), and the portrait comes from the sprite number (Agrias's
+     face) unless that is remapped too.
+3. **A new sheet: not practical without an artist.**
+   - HD sheets are hand-painted frames for every pose, times two genders, plus classic art for the palette file.
+   - Weeks of art per job. Porting tools (the Sprite Porter mod) still need source art.
+
+The Mod Studio Framework's handling of colours for its own jobs isn't in the files I have from it, so nothing from it
+is used here.
