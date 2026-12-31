@@ -121,8 +121,10 @@ internal sealed unsafe class DenReturns
         catch (Exception e) { _log($"Den returns: steal note off ({e.Message})", true); }
     }
 
-    /// <summary>True for items no shop sells (Legendary, story gear): item record +0x0A is 0. Unknown -> rare.</summary>
-    internal static bool IsRare(int id) => _itemData == null || id >= 0x100 || *(byte*)(_itemData(id) + 0x0A) == 0;
+    /// <summary>True for items no shop sells (Legendary, story gear). Item record +0x0A is the story progress a shop
+    /// lists the item from (skeewirt's ItemRecord.shop_progress): stock values 0..15, and 20 ("Unknown20") = never.
+    /// Fixed 2026-12-31: this used to test == 0, which matched no rare item. Unknown -> rare.</summary>
+    internal static bool IsRare(int id) => _itemData == null || id >= 0x100 || *(byte*)(_itemData(id) + 0x0A) >= 16;
 
     private static bool Empty(int item) => item == 0 || item == 0xFE || item == 0xFF || item == 0x3FF;
 
@@ -235,7 +237,7 @@ internal sealed unsafe class DenReturns
                 }
                 else
                 {
-                    bool rare = _itemData != null && id < 0x100 && *(byte*)(_itemData(id) + 0x0A) == 0;
+                    bool rare = _itemData != null && id < 0x100 && IsRare(id);
                     if (rare && ShopRepair.Add(id, ShopRepair.RareStolenPercent)) what = $"stolen 0x{id:X} (rare) -> Repair at {ShopRepair.RareStolenPercent}% (battle lost)";
                     else what = $"stolen 0x{id:X} -> gone (battle lost; a shop item, buy it again)";
                 }
