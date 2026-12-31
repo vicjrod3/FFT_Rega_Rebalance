@@ -393,3 +393,11 @@ With Logs\enable.txt:
     - A unit without Dark Knight unlocked (Ramza) gets no page two; a monster's job screen is as before.
     - The Job Tree opened from page two, then closed: no crash, back on page one.
     - Tests\nojobpages.txt turns it off; Tests\nodkrsm.txt turns off only the reaction / support / movement part.
+22. **B3 + B4, prestige jobs (opt-in: create Tests\prestigelist.txt):** on the job screen of a generic with Knight 6 +
+    White Mage 6 (or another pair: Monk 6 + Knight 6, Archer 6 + Chemist 6, Black Mage 5 + Thief 4, Arithmetician 4 +
+    Mystic 4):
+    - Page two lists the prestige job after Dark Knight / Onion Knight. A unit without the levels doesn't get it.
+    - Choosing it: the unit looks like the parent job (Knight figure for Holy Knight); no crash on the job screen, the
+      formation screen or in battle. Its name may show blank until B5 (names).
+    - Its level and JP are the parent's; its ability list is its own skillset.
+    - Without prestigelist.txt nothing is listed. Tests\noprestigelooks.txt turns the look swap off.

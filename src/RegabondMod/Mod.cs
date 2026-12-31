@@ -86,6 +86,7 @@ if (!Skipped("JobTreePanels")) try { JobTreePanels.Install(exeBase, modDir, log)
 if (!Skipped("HiddenJobUnlock")) try { HiddenJobUnlock.Install(exeBase, modDir, log); } catch (Exception e) { log($"Hidden job unlock failed: {e.Message}", true); }
 if (!Skipped("JobScreenPages")) try { JobScreenPages.Install(exeBase, hooks, modDir, log); } catch (Exception e) { log($"Job screen page two failed: {e.Message}", true); }
 if (!Skipped("PrestigeJobs")) try { PrestigeJobs.Install(exeBase, modDir, log); } catch (Exception e) { log($"Prestige jobs failed: {e.Message}", true); }
+if (!Skipped("PrestigeLooks")) try { PrestigeLooks.Install(exeBase, modDir, log); } catch (Exception e) { log($"Prestige looks failed: {e.Message}", true); }
 if (!Skipped("DarkKnightKit")) try { DarkKnightKit.Install(exeBase, modDir, log); } catch (Exception e) { log($"Dark Knight spells failed: {e.Message}", true); }
         if (!Skipped("PartyScale")) try { PartyScale.Install(exeBase, modDir, log); } catch (Exception e) { log($"level scale failed: {e.Message}", true); } // N6 E5/E7
         if (!Skipped("LookPoolWide")) try { LookPoolWide.Install(exeBase, modDir, log); } catch (Exception e) { log($"HD looks (test) failed: {e.Message}", true); } // N6 E14, Tests\\hdlooks.txt

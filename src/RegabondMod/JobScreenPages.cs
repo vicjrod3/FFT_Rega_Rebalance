@@ -11,8 +11,8 @@ namespace FFT.Regabonds.Rebalance;
 /// B2: a second page on the job screen, so Dark Knight (160) and Onion Knight (161) can be picked (Regabond 2026-12-31).
 /// Untested.
 ///
-/// Adapted from cipherxof/FFTGenericJobs (MIT; Mod.cs, the vertical job paging). The unit's job list (Unit_BuildJobList
-/// 0x2864AC) already holds the two hidden jobs after the 19 the screen shows. Scrolling down past the bottom row (or up
+/// Adapted from cipherxof/FFTGenericJobs (MIT; Mod.cs, the vertical job paging). The unit's job list (Unit_JobListForMenu
+/// 0x28662C) already holds the two hidden jobs after the 19 the screen shows. Scrolling down past the bottom row (or up
 /// past the top row) switches pages: page two shows page one's bottom row on top, then the hidden jobs the list holds.
 /// While a page is redrawn the game's own refresh (JobScreen_Build 0x368424) runs with five stores turned off, so it
 /// draws our list instead of rebuilding it. Changes from GenericJobs: the hidden jobs are read from the unit's own list
@@ -20,6 +20,12 @@ namespace FFT.Regabonds.Rebalance;
 /// unit never gets the first unit's jobs), and the effect / teleport fixes are left to WotL Characters, which has them.
 /// Also from GenericJobs: Dark Knight's reaction / support / movement abilities can be set (the ability list builder's
 /// job loop runs 21 times; its 21st job, 0x5E, is Dark Knight), and the job icon isn't cleared for jobs past 24.
+///
+/// The page logic works on the job screen's own list (0x3C51890, room for 48 entries) rather than the last list built.
+///
+/// B3, opt-in (Tests\prestigelist.txt, off by default): a generic's prestige jobs are listed after the hidden jobs once
+/// their two job levels are met (see <see cref="Prestige"/>), so they show on page two. Keep it off until B4 (their
+/// sprite number) is built: a unit changed into job 142+ has no sprite yet.
 ///
 /// Hooks run only while the job screen is used (opening it, moving the cursor, choosing); nothing per frame.
 /// Every site is checked against the original bytes first (a hook site may already carry another Reloaded hook).
@@ -29,11 +35,12 @@ internal static unsafe class JobScreenPages
 {
     // game routines
     private const int SelectSlot = 0x131BF8, RefreshCursor = 0x132D6C, SlotVisible = 0x131B30, SlotRootsLea = 0x131C77;
-    private const int Build = 0x368424, Navigate = 0x130DF0, BuildList = 0x2864AC, FillSlot = 0x12EC5C;
+    private const int Build = 0x368424, Navigate = 0x130DF0, ListWrap = 0x28662C, FillSlot = 0x12EC5C;
+    private const int ScreenList = 0x3C51890, MenuUnits = 0x1800F50, UnitLevels = 0xBD;   // the job screen's list (48 words)
     private const int ReqPopup = 0x1321FC, ReqName = 0x29C9A8, Click = 0x12FC6C, MenuState = 0x115EA8;
     private const int RsmJob = 0x28A6E8, RsmLoopBound = 0x28A9BD, JobIcon = 0xFBFC9;
 
-    private const int PerPage = 19, ListMax = 22, TopRow = 6, Hidden0 = 19;
+    private const int PerPage = 19, ListMax = 28, TopRow = 6, Hidden0 = 19, MaxExtra = PerPage - TopRow;
     private const int SlotCount = 19, SlotStride = 0x100, SlotUnit = 0x10, UiVisible = 0x1A0;
     private const int Cursor = 0x4A48, JobData = 0x2270, JobDataLen = 0xB00;
 
@@ -41,7 +48,7 @@ internal static unsafe class JobScreenPages
     {
         (Build, new byte[] { 0x48, 0x8B, 0xC4, 0x48, 0x89, 0x58, 0x08 }),
         (Navigate, new byte[] { 0x48, 0x8B, 0xC4, 0x48, 0x89, 0x58, 0x08 }),
-        (BuildList, new byte[] { 0x48, 0x8B, 0xC4, 0x48, 0x89, 0x58, 0x10 }),
+        (ListWrap, new byte[] { 0x48, 0x83, 0xEC, 0x28, 0x0F, 0xB6, 0xC1 }),
         (FillSlot, new byte[] { 0x48, 0x89, 0x5C, 0x24, 0x08, 0x48, 0x89, 0x6C }),
         (ReqPopup, new byte[] { 0x48, 0x8B, 0xC4, 0x48, 0x89, 0x58, 0x10 }),
         (ReqName, new byte[] { 0x40, 0x53, 0x48, 0x83, 0xEC, 0x20 }),
@@ -67,7 +74,7 @@ internal static unsafe class JobScreenPages
 
     [Function(CallingConventions.Microsoft)] public delegate byte BuildFn();
     [Function(CallingConventions.Microsoft)] public delegate void NavFn(nint a1, nint a2, int a3, int a4);
-    [Function(CallingConventions.Microsoft)] public delegate nint ListFn(nint list, int mode, nint unit);
+    [Function(CallingConventions.Microsoft)] public delegate int ListFn(byte unit, nint list, int mode);
     [Function(CallingConventions.Microsoft)] public delegate void FillFn(nint a1, nint jobData, int index);
     [Function(CallingConventions.Microsoft)] public delegate byte PopupFn(nint a1);
     [Function(CallingConventions.Microsoft)] public delegate void NameFn(nint a1, nint a2);
@@ -105,7 +112,7 @@ internal static unsafe class JobScreenPages
     private static int _menuState;
     private static readonly byte[] _pageOneData = new byte[JobDataLen];
     private static readonly byte[] _popupKeep = new byte[JobDataLen];
-    private static bool _logOn;
+    private static bool _logOn, _quiet, _prestigeOn;
     private static Action<string, bool>? _log;
 
     public static void Install(nint b, IReloadedHooks? hooks, string modDir, Action<string, bool> log)
@@ -120,13 +127,15 @@ internal static unsafe class JobScreenPages
             if (!Same(b + at, orig)) { log($"Job screen page two: left off - unexpected bytes at 0x{at:X}.", true); return; }
         _b = b; _log = log; _logOn = File.Exists(Path.Combine(modDir, "Logs", "enable.txt"));
         _slotRoots = *(int*)(b + SlotRootsLea + 6);
+        _jobList = b + ScreenList;
+        _prestigeOn = File.Exists(Path.Combine(modDir, "Tests", "prestigelist.txt"));
 
         _select = hooks.CreateWrapper<SelectFn>((long)(b + SelectSlot), out _);
         _cursor = hooks.CreateWrapper<CursorFn>((long)(b + RefreshCursor), out _);
         _visible = hooks.CreateWrapper<VisibleFn>((long)(b + SlotVisible), out _);
         _build = hooks.CreateHook<BuildFn>(_buildFn = OnBuild, (long)(b + Build)).Activate();
         _nav = hooks.CreateHook<NavFn>(_navFn = OnNavigate, (long)(b + Navigate)).Activate();
-        _list = hooks.CreateHook<ListFn>(_listFn = OnBuildList, (long)(b + BuildList)).Activate();
+        _list = hooks.CreateHook<ListFn>(_listFn = OnList, (long)(b + ListWrap)).Activate();
         _fill = hooks.CreateHook<FillFn>(_fillFn = OnFillSlot, (long)(b + FillSlot)).Activate();
         _popup = hooks.CreateHook<PopupFn>(_popupFn = OnReqPopup, (long)(b + ReqPopup)).Activate();
         _name = hooks.CreateHook<NameFn>(_nameFn = OnReqName, (long)(b + ReqName)).Activate();
@@ -161,6 +170,7 @@ internal static unsafe class JobScreenPages
 
     private static void Quiet(bool on)
     {
+        _quiet = on;
         foreach (var (at, orig) in QuietStores)
         {
             if (on) { var nops = new byte[orig.Length]; Array.Fill(nops, (byte)0x90); LookPoolWide.Write(_b + at, nops); }
@@ -174,10 +184,9 @@ internal static unsafe class JobScreenPages
         ushort* list = (ushort*)_jobList;
         for (int i = 0; i < ListMax; i++) _orig[i] = list[i];
         _hidden = 0;
-        for (int i = Hidden0; i < ListMax && _hidden < 2; i++)
+        for (int i = Hidden0; i < ListMax && _hidden < MaxExtra; i++)
         {
-            int job = _orig[i] & 0x1FFF;
-            if (_orig[i] == 0xFFFF || (job != 0xA0 && job != 0xA1)) break;
+            if (_orig[i] == 0xFFFF || !IsExtra(_orig[i] & 0x3FF)) break;
             _hidden++;
         }
         for (int i = 0; i < Hidden0; i++) if (_orig[i] == 0xFFFF) { _hidden = 0; break; }   // short list: no page two
@@ -210,10 +219,50 @@ internal static unsafe class JobScreenPages
         return r;
     }
 
-    private static nint OnBuildList(nint list, int mode, nint unit)
+    private static bool IsExtra(int job)
     {
-        _jobList = list;
-        return _list!.OriginalFunction(list, mode, unit);
+        if (job == 0xA0 || job == 0xA1) return true;
+        foreach (var r in Prestige) if (r.job == job) return true;
+        return false;
+    }
+
+    // B3 (Regabond 2026-12-31): a prestige job is unlocked by two job levels (job index, level), read from the menu
+    // unit's level nibbles (+0xBD, even index = high nibble, as the game's own job screen reads them).
+    internal static readonly (int job, string name, int jobA, int levelA, int jobB, int levelB)[] Prestige =
+    {
+        (142, "Holy Knight", 2, 6, 5, 6),       // Knight 6 + White Mage 6
+        (143, "Divine Knight", 4, 6, 2, 6),     // Monk 6 + Knight 6
+        (146, "Machinist", 3, 6, 1, 6),         // Archer 6 + Chemist 6
+        (147, "Sacred Blade", 6, 5, 9, 4),      // Black Mage 5 + Thief 4
+        (148, "Seer", 16, 4, 11, 4),            // Arithmetician 4 + Mystic 4
+    };
+
+    internal static int Level(byte* levels, int index) { byte v = levels[index / 2]; return (index & 1) == 0 ? v >> 4 : v & 0xF; }
+
+    // The job screen's list is built by Unit_JobListForMenu (0x28662C: menu unit index, list, mode). While our page is
+    // drawn the game's terminator store still runs, so our list is put back after it. Otherwise, with
+    // Tests\prestigelist.txt, a generic's unlocked prestige jobs are added after the hidden jobs.
+    private static int OnList(byte unit, nint list, int mode)
+    {
+        int n = _list!.OriginalFunction(unit, list, mode);
+        if (list != _jobList) return n;
+        if (_quiet) { DrawList(); return n; }
+        if (!_prestigeOn) return n;
+        ushort* l = (ushort*)list;
+        if ((l[0] & 0x3FF) != 0x4A || n < Hidden0 || n > 22) return n;     // generics only
+        nint u = *(nint*)(_b + MenuUnits + unit * 8);
+        if (u == 0) return n;
+        byte* lv = (byte*)(u + UnitLevels);
+        var added = new System.Text.StringBuilder();
+        foreach (var r in Prestige)
+        {
+            if (Level(lv, r.jobA) < r.levelA || Level(lv, r.jobB) < r.levelB) continue;
+            l[n++] = (ushort)r.job;
+            added.Append(r.name).Append(' ');
+        }
+        l[n] = 0xFFFF;
+        if (added.Length > 0) Log($"unit {unit}: prestige jobs listed: {added}");
+        return n;
     }
 
     private static void SetPage(nint a1, nint a2, int page, int index)
