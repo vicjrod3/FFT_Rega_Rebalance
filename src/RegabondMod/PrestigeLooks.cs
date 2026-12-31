@@ -47,6 +47,11 @@ internal static unsafe class PrestigeLooks
     private static readonly byte[] TeamOrig = { 0x8D, 0x45, 0xA0, 0x66, 0x83, 0xF8, 0x25, 0x0F, 0x86, 0x9D, 0x00, 0x00, 0x00 };
     private const int BattlePalSite = 0x26FE80, BattleBuf = 0xCE3250, BattleCount = 0xCE3244;  // battle loader, after its read
     private static readonly byte[] BattlePalOrig = { 0x01, 0x1D, 0xBE, 0x33, 0xA7, 0x00 };   // add [rip+..] (= 0xCE3244), ebx
+    // sub_14026E838 stores the battle look's sprite byte as its face number (TIC BattleFaceIsThePoolSpriteByte); our
+    // sprite numbers have no face texture (blank battle portrait, 2026-12-31), so the parent's sprite number is stored
+    // until B6 adds faces.
+    private static readonly int[] FaceStores = { 0x26E88B, 0x26E9BB };
+    private static readonly byte[] FaceStoreOrig = { 0x89, 0x8C, 0x82, 0xE0, 0x59, 0x7A, 0x03 };   // mov [rdx+rax*4+0x37A59E0], ecx
     private static readonly int[] Look = new int[5];
 
     // site, bytes moved (whole instructions, the job-byte read first), register the read fills (0 eax, 1 ecx, 2 edx)
@@ -144,6 +149,7 @@ internal static unsafe class PrestigeLooks
             LookPoolWide.JumpTo(b + PalSite, PalOrig.Length, _pending.pal);
             LookPoolWide.JumpTo(b + TeamSite, TeamOrig.Length, _pending.team);
             LookPoolWide.JumpTo(b + BattlePalSite, BattlePalOrig.Length, _pending.battle);
+            for (int k = 0; k < _faceStubs.Length; k++) LookPoolWide.JumpTo(b + FaceStores[k], FaceStoreOrig.Length, _faceStubs[k]);
         }
         log(own.Length == 0 ? "Prestige looks: prestige jobs use their parent job's figure."
                             : $"Prestige looks: own sprites for {own}; the others use their parent job's figure.", false);
@@ -157,10 +163,12 @@ internal static unsafe class PrestigeLooks
     {
         string[] names = { "Holy Knight", "Divine Knight", "Machinist", "Sacred Blade", "Seer" };
         if (File.Exists(Path.Combine(modDir, "Tests", "noownsprites.txt"))) { log("Own sprites: off (Tests\\noownsprites.txt).", false); return ""; }
-        if (!Same(b + PalSite, PalOrig) || !Same(b + TeamSite, TeamOrig) || !Same(b + BattlePalSite, BattlePalOrig)) { log("Own sprites: left off - unexpected bytes at the palette load or the team-colour test.", true); return ""; }
+        if (!Same(b + PalSite, PalOrig) || !Same(b + TeamSite, TeamOrig) || !Same(b + BattlePalSite, BattlePalOrig)
+            || !Same(b + FaceStores[0], FaceStoreOrig) || !Same(b + FaceStores[1], FaceStoreOrig)) { log("Own sprites: left off - unexpected bytes at the palette load or the team-colour test.", true); return ""; }
         bool past = File.Exists(Path.Combine(modDir, "Tests", "ownsprites2450.txt"));
         string dir = Path.Combine(modDir, "Sprites");
         var used = new System.Collections.Generic.List<(int sprite, nint pal)>();
+        var faceOf = new System.Collections.Generic.List<(int sprite, int face)>();
         string list = "";
         for (int m = 0; m < Own.Length; m++)
         {
@@ -185,6 +193,7 @@ internal static unsafe class PrestigeLooks
                 nint pal = Marshal.AllocHGlobal(0x200);
                 Marshal.Copy(g == 0 ? palM : palW, 0, pal, 0x200);
                 used.Add((sp, pal));
+                faceOf.Add((sp, parentSprite + g));
             }
             Look[m] = o.look;
             list += (list.Length > 0 ? ", " : "") + names[m];
@@ -235,10 +244,28 @@ internal static unsafe class PrestigeLooks
         a.Jcc(0x86, b + TeamYes);                                                                     // jbe yes
         foreach (var (sp, _) in used) { a.Raw(0x66, 0x81, 0xFD); a.Raw(BitConverter.GetBytes((ushort)sp)); a.Jcc(0x84, b + TeamYes); }
         a.Jmp(b + TeamSite + TeamOrig.Length);
+        var fs = new nint[FaceStores.Length];
+        for (int k = 0; k < FaceStores.Length; k++)
+        {
+            fs[k] = a.Here;
+            a.Raw(0x51);                                                                              // push rcx
+            for (int i = 0; i < faceOf.Count; i++)
+            {
+                string next = $"face{k}_{i}";
+                a.Raw(0x81, 0xF9); a.Raw(BitConverter.GetBytes(faceOf[i].sprite)); a.JccL(0x85, next);  // cmp ecx, sprite
+                a.Raw(0xB9); a.Raw(BitConverter.GetBytes(faceOf[i].face));                            // mov ecx, parent's sprite
+                a.Label(next);
+            }
+            a.Raw(FaceStoreOrig);                                                                     // the store (rdx = image base)
+            a.Raw(0x59);                                                                              // pop rcx
+            a.Jmp(b + FaceStores[k] + FaceStoreOrig.Length);
+        }
+        _faceStubs = fs;
         _pending = (ps, ts, bs);
         return list;
     }
     private static (nint pal, nint team, nint battle) _pending;
+    private static nint[] _faceStubs = Array.Empty<nint>();
 
     private static bool Same(nint at, byte[] orig)
     {
