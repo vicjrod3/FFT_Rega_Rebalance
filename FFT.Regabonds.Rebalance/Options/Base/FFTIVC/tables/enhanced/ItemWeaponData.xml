@@ -36,7 +36,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <Id>2</Id> <!-- Mythril Knife -->
       <Power>3</Power> <!-- knives WP 3: partly utility (Regabond 2026-12-30) -->
       <Evasion>15</Evasion>
-      <OptionsAbilityId>22</OptionsAbilityId>
+      <OptionsAbilityId>10</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>3</Id> <!-- Blind Knife -->
@@ -135,6 +135,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>21</Id> <!-- Iron Sword -->
+      <AttackFlags>Throwable, TwoHands, Striking</AttackFlags>
       <Power>5</Power>
       <Evasion>15</Evasion>
     </ItemWeapon>
@@ -184,6 +185,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>30</Id> <!-- Runeblade -->
+      <AttackFlags>Throwable, TwoHands, Striking</AttackFlags>
       <Power>5</Power>
     </ItemWeapon>
     <ItemWeapon>
@@ -192,33 +194,40 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>32</Id> <!-- Materia Blade -->
+      <AttackFlags>Throwable, TwoHands, Striking</AttackFlags>
       <Power>5</Power>
       <Evasion>30</Evasion>
     </ItemWeapon>
     <ItemWeapon>
       <Id>33</Id> <!-- Defender -->
-      <Power>7</Power>
+      <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
+      <Power>8</Power>
       <Evasion>45</Evasion>
     </ItemWeapon>
     <ItemWeapon>
       <Id>34</Id> <!-- Save the Queen -->
-      <Power>7</Power>
+      <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
+      <Power>8</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>35</Id> <!-- Excalibur -->
-      <Power>7</Power>
+      <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
+      <Power>8</Power>
       <Elements>Holy</Elements>
     </ItemWeapon>
     <ItemWeapon>
       <Id>36</Id> <!-- Ragnarok -->
-      <Power>7</Power>
+      <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
+      <Power>8</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>37</Id> <!-- Chaos Blade -->
-      <Power>7</Power>
+      <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
+      <Power>8</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>38</Id> <!-- Ashura -->
+      <Elements>Fire</Elements>
       <Power>4</Power>
       <Evasion>5</Evasion>
     </ItemWeapon>
@@ -261,6 +270,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>45</Id> <!-- Kiku-ichimonji -->
+      <Elements>Wind</Elements>
       <Power>4</Power>
       <Evasion>5</Evasion>
     </ItemWeapon>
@@ -279,21 +289,24 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>48</Id> <!-- Battle Axe -->
+      <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
       <Formula>1</Formula>
       <Power>7</Power>
       <OptionsAbilityId>0</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>49</Id> <!-- Giant's Axe -->
+      <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
       <Formula>1</Formula>
       <Power>7</Power>
       <OptionsAbilityId>0</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>50</Id> <!-- Slasher -->
+      <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
       <Formula>1</Formula>
       <Power>7</Power>
-      <OptionsAbilityId>0</OptionsAbilityId>
+      <OptionsAbilityId>13</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>51</Id> <!-- Rod -->
@@ -327,6 +340,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>56</Id> <!-- Wizard's Rod -->
+      <AttackFlags>TwoHands, Striking</AttackFlags>
       <Power>2</Power>
       <Evasion>5</Evasion>
       <Formula>2</Formula>
@@ -367,6 +381,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>63</Id> <!-- Mage's Staff -->
+      <AttackFlags>TwoHands, Striking</AttackFlags>
       <Power>3</Power>
       <Evasion>20</Evasion>
       <Formula>2</Formula>
@@ -389,28 +404,33 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>66</Id> <!-- Staff of the Magi -->
+      <AttackFlags>TwoHands, Striking</AttackFlags>
       <Power>3</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>67</Id> <!-- Iron Flail -->
+      <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
       <Formula>2</Formula>
       <Power>7</Power>
       <OptionsAbilityId>147</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>68</Id> <!-- Flail of Flame -->
+      <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
       <Power>7</Power>
       <OptionsAbilityId>0</OptionsAbilityId>
       <Formula>1</Formula>
     </ItemWeapon>
     <ItemWeapon>
       <Id>69</Id> <!-- Morning Star -->
-      <Formula>2</Formula>
+      <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
+      <Formula>1</Formula>
       <Power>7</Power>
-      <OptionsAbilityId>147</OptionsAbilityId>
+      <OptionsAbilityId>14</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>70</Id> <!-- Scorpion Tail -->
+      <AttackFlags>ForcedTwoHands, Throwable, Striking</AttackFlags>
       <Formula>1</Formula>
       <Power>7</Power>
       <OptionsAbilityId>22</OptionsAbilityId>
@@ -483,48 +503,59 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <ItemWeapon>
       <Id>82</Id> <!-- Gastrophetes -->
       <Power>6</Power>
-      <Range>3</Range>
+      <Range>5</Range>
     </ItemWeapon>
     <ItemWeapon>
       <Id>83</Id> <!-- Longbow -->
+      <AttackFlags>ForcedTwoHands, Arc</AttackFlags>
       <Power>4</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>84</Id> <!-- Silver Bow -->
+      <AttackFlags>ForcedTwoHands, Arc</AttackFlags>
       <Power>4</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>85</Id> <!-- Ice Bow -->
+      <AttackFlags>ForcedTwoHands, Arc</AttackFlags>
       <Formula>1</Formula>
       <Power>4</Power>
       <OptionsAbilityId>0</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>86</Id> <!-- Lightning Bow -->
+      <AttackFlags>ForcedTwoHands, Arc</AttackFlags>
       <OptionsAbilityId>0</OptionsAbilityId>
       <Power>4</Power>
       <Formula>1</Formula>
     </ItemWeapon>
     <ItemWeapon>
       <Id>87</Id> <!-- Windslash Bow -->
+      <AttackFlags>ForcedTwoHands, Arc</AttackFlags>
       <Power>4</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>88</Id> <!-- Mythril Bow -->
+      <AttackFlags>ForcedTwoHands, Arc</AttackFlags>
       <Power>4</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>89</Id> <!-- Artemis Bow -->
+      <Elements>Holy</Elements>
+      <AttackFlags>ForcedTwoHands, Arc</AttackFlags>
       <Power>4</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>90</Id> <!-- Yoichi Bow -->
+      <AttackFlags>ForcedTwoHands, Arc</AttackFlags>
       <Range>6</Range>
       <Power>4</Power>
       <OptionsAbilityId>14</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>91</Id> <!-- Perseus Bow -->
+      <OptionsAbilityId>17</OptionsAbilityId>
+      <AttackFlags>ForcedTwoHands, Arc</AttackFlags>
       <Range>6</Range>
       <Power>4</Power>
     </ItemWeapon>
@@ -587,7 +618,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <ItemWeapon>
       <Id>103</Id> <!-- Obelisk -->
       <Power>5</Power>
-      <OptionsAbilityId>14</OptionsAbilityId>
+      <OptionsAbilityId>17</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>104</Id> <!-- Holy Lance -->
@@ -642,6 +673,9 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>114</Id> <!-- Whale Whisker -->
+      <OptionsAbilityId>127</OptionsAbilityId>
+      <Formula>2</Formula>
+      <Elements>Water</Elements>
       <Power>4</Power>
     </ItemWeapon>
     <ItemWeapon>
@@ -676,6 +710,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>121</Id> <!-- Wyrmweave Silk -->
+      <OptionsAbilityId>18</OptionsAbilityId>
       <Power>4</Power>
     </ItemWeapon>
     <ItemWeapon>

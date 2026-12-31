@@ -687,3 +687,10 @@ My calls inside it:
 - Morning Star's Immobilize uses the flail roll (50%, like the Scorpion Tail's Poison) rather than the 19% weapon roll.
 - Orochi's formula was moved from WotL's 6 to 1 so its 19% Poison proc can fire.
 - The stacking audit and the workbook read WotL rows 85+ for any item now. Before, they missed bonuses that classic items took from WotL rows.
+
+## 2026-12-31: weapon edits since a843bd8 were not reaching the game (fixed, untested)
+- The mod rebuilds its option tables (Ability, Item, ItemShops, ItemWeapon, Job, Spawn) from Options/Base at every start (OptionFiles.PatchTable). Since a843bd8, the weapon edits had gone only to the live ItemWeaponData.xml, so each start overwrote them with the Base copy.
+- Lost that way: no dual wield on the MA weapons, the H1-H3 grips, Doublehand skipping two-handed weapons, knight swords two-handed and WP 8, and the bland-list weapon fields.
+- The Base copy now matches the live one again; bland_build.py keeps it synced.
+- New check before each install: tools/check_option_bases.py (exit 1 if any rebuilt table differs from its Base).
+- Installed ItemShopsData.xml: robocopy /XO can skip the live copy, but that's harmless. The repo's shop edits go through Options/Base, which the mod never writes at runtime, and the live file is rebuilt from it at start.

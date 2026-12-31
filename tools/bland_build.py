@@ -164,6 +164,9 @@ for fn, pick in (('ItemWeaponData.xml', lambda k: k < 256), ('WotLItemWeaponData
     for k, f in WEAP.items():
         if pick(k): s = set_fields(s, 'ItemWeapon', k, f)
     wr(p, s)
+# The mod rebuilds its option tables from Options/Base at every start (OptionFiles.PatchTable), so the Base copy
+# must carry the same weapon edits; gear_families and the grips edits wrote only the live copy (fixed 2026-12-31).
+shutil.copyfile(os.path.join(TAB, 'ItemWeaponData.xml'), os.path.join(MOD, 'Options', 'Base', 'FFTIVC', 'tables', 'enhanced', 'ItemWeaponData.xml'))
 p = os.path.join(TAB, 'ItemArmorData.xml'); s = rd(p)
 for k, f in ARMOR.items(): s = set_fields(s, 'ItemArmor', k, f)
 wr(p, s)
