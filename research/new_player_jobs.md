@@ -149,3 +149,80 @@ The Job Tree still has no panel for them; they're in the job change list only.
 ceiling stays at 22 progress slots, so its path doesn't open more. J2 (the freed Dancer slot) and J3 (prestige jobs on
 a parent's slot) remain the routes. J3 can follow its approach: hook Job_IdToIndex and the job list loop, list the job
 like Dark Knight (job change list, no tree panel).
+
+## Job Tree panels for Dark Knight and Onion Knight (2026-12-31; blocked on one file)
+Prior art: **cipherxof/FFTGenericJobs** (MIT, TriggerHappy; Nexus "Dark Knight and Onion Knight (Generic)"). Its PR #2
+"Job tree support" (thanked to Dana) is JobTree.cs. The code side is clear:
+- It enlarges the tree object (0x2FD8 → 0x3C90) and moves the per-job panel records to the new end.
+- Every 20/19 bound becomes 22/21 (about 40 one-byte or four-byte patches, each checked against the original bytes).
+- The node-name switch is extended in assembly: slot 20 → "DarkKnight", 21 → "OnionKnight". rcx is kept, because
+  callers reuse it.
+- A panel is filled by job rather than by menu position.
+- Requirement level labels for generaljob position type 7 ("LvLn…" nodes).
+- Confirm on a Dark Knight or Onion Knight node returns to the unit's current job.
+- The Job Help art "hidden" flag is cleared for 0xA0/0xA1.
+
+**The blocker is data, not code.** The tree finds each panel by name in ui/ffto/unit/ffto_job_tree.uib.
+- The stock layout has no "DarkKnight" or "OnionKnight" nodes, and no "LvLn" labels.
+- generaljob.nxd needs rows 20–21 (cursor neighbours and requirement lines).
+- Those come with the mod's release (GenericJobs0.0.12.7z, 869 KB on its GitHub releases), not with its source.
+- Mod Studio's uib module can only change numbers already in a layout, not add boxes, and the format isn't fully
+  understood. So authoring the nodes ourselves is risky.
+
+**Options:**
+- **T1 (recommended):** with your OK, download that release, take its layout and generaljob rows, and port JobTree.cs
+  into our DLL with credit (MIT).
+  - Plus a Tests switch, logging only behind Logs\enable.txt, and nothing per frame (all patches at load).
+  - WotL Restoration's DLL already expects GenericJobs to be present at times ("set already by GenericJobs?"), so
+    the two are built to coexist. I'd check our patches don't double up with WotL's job list hook.
+- **T2:** you install GenericJobs yourself (a mod-list change, your call).
+- **T3:** build the layout nodes ourselves. Slow and risky.
+
+## J5: more than 22 jobs' progress through a side file (research, 2026-12-31)
+Prior art: none found online for IVC. GenericJobs' own config says no more than two extra jobs are supported, which
+is the 20/21 slots. Dana's Red Mage/Blue Mage jobs exist, but how they store progress isn't public.
+
+**What the save already has:** each unit record (0x258 bytes) has:
+- learned bits for 22 indices (66 bytes);
+- 24 level nibbles (indices 22–23 spare);
+- 23 JP and total-JP words (22 is our GJP);
+- a 24-bit unlock mask (22–23 spare).
+
+The learned bits are the wall: there's no room for a 23rd job's abilities in the record.
+
+**Design (if built): swap-in, not redirect.**
+- Extra jobs live in a side file. While a unit is in an extra job, that job's progress (JP, total JP, level, learned
+  bits) is copied into a host index, and copied back out when it leaves.
+- The host: index 18 (freed Dancer), or 22/23 extended.
+- Every reader (menus, JP gain, learn screen, job levels, AI) then sees a normal job, so only the job-to-index map
+  and the swap points need hooks: job change, save, load, battle start and end.
+- Limit: one extra job live per unit at a time.
+  - A second extra job as a secondary needs a second host, or its abilities read as unlearned.
+  - Unlock rules for the new jobs need our own check (the game's rows stop at 19).
+
+**How many:** unlimited in principle (the side file grows); one or two live per unit.
+
+**What reads progress:**
+- the job change list and tree;
+- the learn screen (JP shown at 0x2B9384);
+- AddJp (0x283664, battle JP and spillover);
+- JobLevelJp thresholds (generaljob rows 0–19);
+- Unit_BuildJobUnlockMask;
+- the secondary skillset's learned bits;
+- enemy units (ENTD jobs). An enemy in an extra job has no side file, so it maps to its host index, with its
+  own-job abilities guaranteed as today.
+
+**Risks:**
+- Save corruption if a swap is missed, for example a crash between a swap and a save, or a menu path we don't hook.
+- The side file must be keyed to the save slot and to the unit. The save slot isn't known yet (the same gap as for
+  GJP option B), and units move on dismissal.
+- **Shared JP** (fftivc.mechanics.sharedjp, in your list, closed source) writes JP across jobs. It could write into
+  the host while a swapped job sits there; run with it off.
+- Steam Cloud syncs only the game's own save files. A side file kept in the mod folder won't sync between PCs, and
+  one kept beside the saves might.
+
+**Effort:** one to two weeks plus a lot of testing. High risk. Old saves don't matter to you, which removes the
+migration part.
+
+**Recommendation:** J3 (prestige jobs on a parent's slot) first. It gives most of the variety with no save changes.
+Build J5 only if you later want several jobs with fully separate progress.
