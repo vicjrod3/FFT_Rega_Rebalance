@@ -30,6 +30,11 @@ public static class EnemyLevels
 
     public static int Bonus(BossBonus boss) => boss switch { BossBonus.Plus3 => 3, BossBonus.Plus6 => 6, _ => 0 };
 
+    /// <summary>Fixed unit edits applied whatever the options (encounter, slot, byte offset, word). Regabond 2026-12-31:
+    /// Elmdor in the Limberry Castle Keep fight (456) gets Safeguard (475) instead of Brawler (472) as his support, so
+    /// his Genji set can't be stolen or broken; it is awarded when he is beaten (DenReturns.GenjiAward).</summary>
+    private static readonly (int Entry, int Slot, int Offset, ushort Value)[] Fixed = { (456, 0, 14, 475) };
+
     /// <summary>Returns the files to write (relative path, bytes), or null when every option is at its default.</summary>
     public static List<(string Path, byte[]? Bytes)> Build(string modDir, Config config)
     {
@@ -38,7 +43,8 @@ public static class EnemyLevels
         foreach (var (file, first) in Files)
         {
             string rel = Path.Combine(Fftpack, file);
-            if (story == 0 && random == 0 && boss == 0)
+            bool fixedHere = Fixed.Any(f => f.Entry >= first && f.Entry < first + 128);
+            if (story == 0 && random == 0 && boss == 0 && !fixedHere)
             {
                 result.Add((rel, null));
                 continue;
@@ -50,6 +56,12 @@ public static class EnemyLevels
                 for (int u = 0; u < Units; u++)
                     Raise(bytes, e * EntrySize + u * UnitSize, bonus, boss);
             }
+            foreach (var f in Fixed)
+                if (f.Entry >= first && (f.Entry - first) * EntrySize < bytes.Length)
+                {
+                    int at = (f.Entry - first) * EntrySize + f.Slot * UnitSize + f.Offset;
+                    bytes[at] = (byte)f.Value; bytes[at + 1] = (byte)(f.Value >> 8);
+                }
             result.Add((rel, bytes));
         }
         return result;

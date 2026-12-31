@@ -710,3 +710,9 @@ My calls inside it:
 - The Gloves set the Dual Wield bit after each equipment rebuild. Their PA +2 / MA +2 is split over the Helm and the Armor, +1 each on both.
 - Kept the Helm's built traits (immune Blind, Sleep). G1 (Confuse, Berserk) is still Regabond's call. The Shield gets no stats because of the caps.
 - Caps still hold: PA +5, MA +7, Speed +3.
+
+## 2026-12-31: Genji set Legendary, awarded for beating Elmdor (Regabond)
+- The set is no longer sold. All four pieces are awarded at the end of Limberry Castle Keep (ENTD 456) when Elmdor, wearing the set, is beaten (KO, crystal, chest or critical HP). It's once per save by nature: a story battle is won once, and a reload resets the inventory.
+- Elmdor's support there is Safeguard instead of Brawler, so the set can't be stolen or broken.
+- Legendary budget: Shield 46/8, Helm HP 20, Armor HP 44. The caps hold.
+- Risk: another mod that ships its own battle_entd4 (an encounter mod) would override the Safeguard edit, depending on load order. The award doesn't depend on that file.

@@ -104,7 +104,10 @@ WEAP = {  # ItemWeaponData (id < 256) or WotLItemWeaponData (id >= 261): fields
     267: [('Formula', 1), ('Elements', 'Water'), ('OptionsAbilityId', 22)],  # B1e Orochi: Water, 19% Poison
     277: [('Elements', 'Holy')],                                  # B1j Gungnir
 }
-ARMOR = {3: [('HPBonus', 18)]}                                    # B5c Barbut: HP +10% (16 -> 18)
+ARMOR = {3: [('HPBonus', 18)],                                    # B5c Barbut: HP +10% (16 -> 18)
+         11: [('HPBonus', 20)], 39: [('HPBonus', 44)]}             # Genji Helm / Armor: Legendary, like the Onion set
+# Genji set: Legendary (Regabond 2026-12-31), not sold; won from Elmdor at Limberry Castle Keep (DenReturns.GenjiAward)
+LEGENDARY = {140: 'Rare, Shield', 155: 'Rare, Headgear', 183: 'Rare, Armor', 216: 'Rare, Accessory'}
 EVASION = {20: (5, 0, 'Longsword'), 100: (5, 0, 'Spear'), 268: (15, 0, 'Moonsilk Blade'),
            175: (5, 0, 'Chainmail'), 176: (0, 8, 'Mythril Armor')}  # B14, B21, B1f, B4b, B4c via the Mythril plan
 RENAME = {106: 'Pike'}                                            # B27: the second Javelin
@@ -137,6 +140,8 @@ for p in glob.glob(os.path.join(MOD, '**', 'ItemData.xml'), recursive=True):
     s = rd(p)
     for item, row in assign.items():
         if item < 256: s = set_fields(s, 'Item', item, [('EquipBonusId', row)], None if re.search(rf'<Item>\s*<Id>{item}</Id> <!--', s) else ROWS[item][0])
+    for item, flags in LEGENDARY.items():
+        s = set_fields(s, 'Item', item, [('TypeFlags', flags), ('ShopAvailability', 'Unknown20')])
     wr(p, s)
 pi = os.path.join(TAB, 'WotLItemData.xml')
 s = rd(pi) or ('<?xml version="1.0" encoding="utf-8"?>\n<!-- Regabond: WotL Restoration item overrides (only the edited elements). -->\n'
@@ -284,6 +289,13 @@ for path in sorted(glob.glob(os.path.join(MOD, '**', 'item.en.nxd'), recursive=T
     for k, nm in RENAME.items():
         r = c.execute(f'select Name from {t} where Key=?', (k,)).fetchone()
         if r and r[0] != nm: c.execute(f'update {t} set Name=? where Key=?', (nm, k)); ch += 1
+    for k in LEGENDARY:   # Legendary: the star in the name and the tier line, like the other Legendary items
+        r = c.execute(f'select Name, Description from {t} where Key=?', (k,)).fetchone()
+        if not r: continue
+        nm = r[0] if r[0].startswith('★ ') else '★ ' + r[0]
+        L = r[1].split('\n'); L = drop(L, 'Tier') + [tag('Tier', 'Legendary')]
+        nd = '\n'.join(L)
+        if (nm, nd) != (r[0], r[1]): c.execute(f'update {t} set Name=?, Description=? where Key=?', (nm, nd, k)); ch += 1
     c.commit(); c.close()
     if ch:
         out = os.path.join(WORK, 'out'); shutil.rmtree(out, ignore_errors=True); os.makedirs(out)

@@ -71,7 +71,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemArmor>
     <ItemArmor>
       <Id>11</Id> <!-- Genji Helm / けんしのかふと / casque genji / genji-helm -->
-      <HPBonus>16</HPBonus>
+      <HPBonus>20</HPBonus>
     </ItemArmor>
     <ItemArmor>
       <Id>12</Id> <!-- Grand Helm / くらんとへるむ / casque de maitre / stechhelm -->
@@ -183,7 +183,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemArmor>
     <ItemArmor>
       <Id>39</Id> <!-- Genji Armor / けんしのよろい / armure genji / genji-rustung -->
-      <HPBonus>36</HPBonus>
+      <HPBonus>44</HPBonus>
       <MPBonus>20</MPBonus>
     </ItemArmor>
     <ItemArmor>

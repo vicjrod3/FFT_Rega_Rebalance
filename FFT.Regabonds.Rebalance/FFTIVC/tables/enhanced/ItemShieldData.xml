@@ -81,8 +81,8 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemShield>
     <ItemShield>
       <Id>12</Id> <!-- Genji Shield / けんしのたて / bouclier genji / genji-schild -->
-      <PhysicalEvasion>38</PhysicalEvasion>
-      <MagicalEvasion>6</MagicalEvasion>
+      <PhysicalEvasion>46</PhysicalEvasion>
+      <MagicalEvasion>8</MagicalEvasion>
     </ItemShield>
     <ItemShield>
       <Id>13</Id> <!-- Kaiser Shield / かえさるふれーと / bouclier de cesar / kaiserschild -->

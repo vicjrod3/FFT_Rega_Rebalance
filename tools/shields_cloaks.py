@@ -44,7 +44,7 @@ ITEMS = {
     137: ('Diamond Shield', 'shield', 2, 0, 32, 6, 82, ('Grants', 'Protect (battle start)')),   # Diamond = Protect family
     138: ('Platinum Shield', 'shield', 2, 0, 24, 14, 84, ('Grants', 'Shell (battle start)')),   # Platinum = anti-magic family
     139: ('Crystal Shield', 'shield', 2, 0, 18, 20, 63, ('Immune', 'Stone')),
-    140: ('Genji Shield', 'shield', 1, 0, 38, 6, None, ('Immune', 'Vampire')),   # Genji pieces (2026-12-31): row set by bland_build
+    140: ('Genji Shield', 'shield', 1, 1, 46, 8, None, ('Immune', 'Vampire')),   # Legendary (2026-12-31): budget 60   # Genji pieces (2026-12-31): row set by bland_build
     141: ('Kaiser Shield', 'shield', 3, 1, 22, 20, None, None),
     142: ('Venetian Shield', 'shield', 3, 1, 12, 30, None, None),
     143: ('Escutcheon II', 'shield', 0, 0, 50, 0, None, None),

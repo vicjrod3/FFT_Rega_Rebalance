@@ -123,8 +123,34 @@ internal sealed unsafe class DenReturns
 
     private static bool Empty(int item) => item == 0 || item == 0xFE || item == 0xFF || item == 0x3FF;
 
+    /// <summary>Genji set (Regabond 2026-12-31: Legendary, not sold, easier than stealing each piece): when a battle ends
+    /// with Elmdor (job 27) on the enemy side wearing the Genji Helm or Armor and beaten (KO, crystal, chest or critical HP),
+    /// the four pieces go to the inventory. Only the Limberry Castle Keep fight (ENTD 456) has him in that gear, and a
+    /// story battle is won once per playthrough (reloading a save also reloads the inventory), so it is once per save.
+    /// Leaving the battle through the menu leaves him standing: no award. Safeguard (ENTD) keeps the set from being stolen.</summary>
+    private static void GenjiAward(byte* units)
+    {
+        for (int k = 0; k < Units; k++)
+        {
+            byte* u = units + k * UnitSize;
+            if (u[1] == 0xFF || u[3] != ElmdorJob || (u[UTeam] & 0x30) == 0) continue;
+            bool genji = false;
+            for (int s = 0; s < Slots; s++) { int id = *(ushort*)(u + UEquip + s * 2) & 0x3FF; if (id == 155 || id == 183) genji = true; }
+            if (!genji) continue;
+            int hp = *(ushort*)(u + 0x30), max = *(ushort*)(u + 0x32);
+            bool beaten = (u[0x61] & 0x60) != 0 || (u[0x62] & 0x01) != 0 || hp * 5 <= max;
+            if (!beaten || _addItem == null) return;
+            foreach (int id in GenjiSet) _addItem(id, 1);
+            if (BattleLog.On) BattleLog.Write("Genji set: Elmdor beaten - Genji Shield, Helm, Armor and Gloves added to the inventory.");
+            return;
+        }
+    }
+    private const byte ElmdorJob = 27;
+    private static readonly int[] GenjiSet = { 140, 155, 183, 216 };
+
     private nint OnBattleEnd(nint a, nint b, nint c, nint d)
     {
+        try { GenjiAward(_units); } catch (Exception e) { _log($"Genji award: {e.Message}", true); }
         try
         {
             var lost = new List<(int unit, int id)>();

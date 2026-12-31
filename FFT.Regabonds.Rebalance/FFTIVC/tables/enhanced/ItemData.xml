@@ -372,9 +372,9 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <Id>140</Id> <!-- Genji Shield / けんしのたて / bouclier genji / genji-schild -->
       <EquipBonusId>67</EquipBonusId>
       <RequiredLevel>50</RequiredLevel>
-      <TypeFlags>Shield</TypeFlags>
+      <TypeFlags>Rare, Shield</TypeFlags>
       <Price>30000</Price>
-      <ShopAvailability>Chapter4_KillElmdor</ShopAvailability>
+      <ShopAvailability>Unknown20</ShopAvailability>
     </Item>
     <Item>
       <Id>141</Id> <!-- Kaiser Shield / かえさるふれーと / bouclier de cesar / kaiserschild -->
@@ -441,9 +441,9 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <Id>155</Id> <!-- Genji Helm / けんしのかふと / casque genji / genji-helm -->
       <EquipBonusId>109</EquipBonusId>
       <RequiredLevel>50</RequiredLevel>
-      <TypeFlags>Headgear</TypeFlags>
+      <TypeFlags>Rare, Headgear</TypeFlags>
       <Price>11000</Price>
-      <ShopAvailability>Chapter4_KillElmdor</ShopAvailability>
+      <ShopAvailability>Unknown20</ShopAvailability>
     </Item>
     <Item>
       <Id>156</Id> <!-- Grand Helm / くらんとへるむ / casque de maitre / stechhelm -->
@@ -581,10 +581,11 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>183</Id> <!-- Genji Armor / けんしのよろい / armure genji / genji-rustung -->
+      <TypeFlags>Rare, Armor</TypeFlags>
       <EquipBonusId>110</EquipBonusId>
       <RequiredLevel>50</RequiredLevel>
       <Price>22000</Price>
-      <ShopAvailability>Chapter4_KillElmdor</ShopAvailability>
+      <ShopAvailability>Unknown20</ShopAvailability>
     </Item>
     <Item>
       <Id>184</Id> <!-- Mirror Mail / りふれくとめいる / cotte reflectrice / reflek-rustung -->
@@ -744,10 +745,10 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>216</Id> <!-- Genji Gloves / けんしのこて / gants genji / genji-handschuhe -->
-      <TypeFlags>Accessory</TypeFlags>
+      <TypeFlags>Rare, Accessory</TypeFlags>
       <EquipBonusId>0</EquipBonusId>
       <Price>30000</Price>
-      <ShopAvailability>Chapter4_KillElmdor</ShopAvailability>
+      <ShopAvailability>Unknown20</ShopAvailability>
     </Item>
     <Item>
       <Id>217</Id> <!-- Magepower Gloves / まりょくのこて / gants mystiques / magus-handschuh -->
