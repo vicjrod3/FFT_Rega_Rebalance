@@ -24,11 +24,11 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
   <Version>1</Version>
   <Entries>
     <ItemEquipBonus>
-      <Id>1</Id> <!-- Mythril Sword, Mythril Gun, Mythril Bow, Catskin Bag, Wizard's Hat, Mythril Vest, Wizard Clothing, Silken Robe, Luminous Robe, Mage's Cloak -->
+      <Id>1</Id> <!-- Mythril Sword, Mythril Gun, Mythril Bow, Catskin Bag, Wizard's Hat, Mythril Vest, Wizard Clothing, Silken Robe, Luminous Robe, Mage's Cloak, Rod, Oak Staff -->
       <MABonus>1</MABonus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>2</Id> <!-- Holy Lance, Golden Armor -->
+      <Id>2</Id> <!-- Holy Lance, Gold Hairpin -->
       <MABonus>0</MABonus>
       <SpeedBonus>0</SpeedBonus>
       <InnateStatus>None</InnateStatus>
@@ -80,7 +80,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <PABonus>1</PABonus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>11</Id> <!-- Hardscale Bag, Green Beret, Lambent Hat, Akademy Blade -->
+      <Id>11</Id> <!-- Green Beret, Lambent Hat, Akademy Blade -->
       <PABonus>0</PABonus>
       <MABonus>0</MABonus>
       <SpeedBonus>1</SpeedBonus>
@@ -110,7 +110,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemEquipBonus>
     <ItemEquipBonus>
       <Id>16</Id> <!-- Zeus Mace -->
-      <PABonus>2</PABonus>
+      <PABonus>1</PABonus>
       <AbsorbElements>None</AbsorbElements>
       <HalveElements>Lightning</HalveElements>
       <WeakElements>None</WeakElements>
@@ -118,13 +118,13 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemEquipBonus>
     <ItemEquipBonus>
       <Id>17</Id> <!-- Lordly Robe -->
-      <PABonus>2</PABonus>
+      <PABonus>0</PABonus>
       <InnateStatus>Protect, Shell</InnateStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
       <Id>18</Id> <!-- Genji Gloves -->
-      <PABonus>2</PABonus>
-      <MABonus>2</MABonus>
+      <PABonus>1</PABonus>
+      <MABonus>1</MABonus>
       <StrongElements>None</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
@@ -303,7 +303,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <ImmuneStatus>Charm</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>50</Id> <!-- Lamia's Harp, Diamond Helm -->
+      <Id>50</Id> <!-- Lamia's Harp -->
       <PABonus>0</PABonus>
       <MABonus>0</MABonus>
       <ImmuneStatus>Confuse</ImmuneStatus>
@@ -320,7 +320,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <ImmuneStatus>Disable</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>53</Id> <!-- Golden Helm, Black Cowl -->
+      <Id>53</Id> <!-- Black Cowl -->
       <InnateStatus>None</InnateStatus>
       <ImmuneStatus>Doom</ImmuneStatus>
     </ItemEquipBonus>
@@ -444,9 +444,20 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <ImmuneStatus>Immobilize</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>79</Id> <!-- Rod, Oak Staff (2.17.x) -->
+      <Id>79</Id> <!-- Crystal Mail -->
+      <StrongElements>None</StrongElements>
+      <WeakElements>None</WeakElements>
+      <HalveElements>None</HalveElements>
+      <NullifyElements>None</NullifyElements>
+      <AbsorbElements>None</AbsorbElements>
+      <StartingStatus>None</StartingStatus>
+      <ImmuneStatus>Stone, Doom</ImmuneStatus>
+      <InnateStatus>None</InnateStatus>
+      <JumpBonus>0</JumpBonus>
+      <MoveBonus>0</MoveBonus>
+      <PABonus>0</PABonus>
       <SpeedBonus>0</SpeedBonus>
-      <MABonus>1</MABonus>
+      <MABonus>0</MABonus>
     </ItemEquipBonus>
     <ItemEquipBonus>
       <Id>80</Id> <!-- Thief's Cap -->
@@ -460,7 +471,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <StartingStatus>Invisible</StartingStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>82</Id> <!-- Kiyomori, Diamond Armor, Diamond Shield -->
+      <Id>82</Id> <!-- Kiyomori, Diamond Armor, Diamond Shield, Diamond Helm -->
       <ImmuneStatus>None</ImmuneStatus>
       <StartingStatus>Protect</StartingStatus>
     </ItemEquipBonus>
@@ -470,9 +481,41 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <HalveElements>Earth</HalveElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>84</Id> <!-- Crystal Mail, Platinum Shield -->
+      <Id>84</Id> <!-- Platinum Shield -->
       <MABonus>0</MABonus>
       <StartingStatus>Shell</StartingStatus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>54</Id> <!-- Golden Helm -->
+      <PABonus>0</PABonus>
+      <MABonus>0</MABonus>
+      <SpeedBonus>0</SpeedBonus>
+      <MoveBonus>0</MoveBonus>
+      <JumpBonus>0</JumpBonus>
+      <InnateStatus>None</InnateStatus>
+      <ImmuneStatus>None</ImmuneStatus>
+      <StartingStatus>Faith</StartingStatus>
+      <AbsorbElements>None</AbsorbElements>
+      <NullifyElements>None</NullifyElements>
+      <HalveElements>None</HalveElements>
+      <WeakElements>None</WeakElements>
+      <StrongElements>None</StrongElements>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>70</Id> <!-- Golden Armor -->
+      <PABonus>0</PABonus>
+      <MABonus>0</MABonus>
+      <SpeedBonus>0</SpeedBonus>
+      <MoveBonus>0</MoveBonus>
+      <JumpBonus>0</JumpBonus>
+      <InnateStatus>None</InnateStatus>
+      <ImmuneStatus>None</ImmuneStatus>
+      <StartingStatus>None</StartingStatus>
+      <AbsorbElements>None</AbsorbElements>
+      <NullifyElements>None</NullifyElements>
+      <HalveElements>Dark</HalveElements>
+      <WeakElements>None</WeakElements>
+      <StrongElements>Holy</StrongElements>
     </ItemEquipBonus>
   </Entries>
 </ItemEquipBonusTable>

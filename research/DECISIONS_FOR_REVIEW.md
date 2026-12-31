@@ -616,3 +616,26 @@ My calls inside it:
   - Genji Shield: Halves Earth, 38/6.
   - Row 54 is free again.
 - **Proposals** for the other Mythril and Gold items are in bland_items.md (not built).
+
+## 2026-12-31: stacking trims, the Gold family, Crystal Mail, Diamond Helm (tools/gear_families.py)
+- **Trims** (Regabond's card, "Trims only"):
+  - Lordly Robe PA 0.
+  - Zeus Mace PA +1.
+  - Genji Gloves +1/+1.
+  - Brass Coronet MA +2.
+  - Dreamwaker and Crown Scepter MA +3.
+  - Acacia Hat Speed +1.
+  - Hardscale Bag no Speed.
+- **Gold:**
+  - Golden Shield: halves Dark.
+  - Golden Helm: Faith at battle start.
+  - Gold Hairpin: boosts Holy.
+  - Golden Armor: boosts Holy and halves Dark.
+  - Golden Staff: halves and boosts Holy, casts Holy.
+  - Golden Axe: Holy element.
+- **Crystal Mail:** immune Stone and Doom (was Shell at start). My pick: crystal preserves.
+- **Diamond Helm:** Protect at battle start (was immune Confuse).
+- **Rows:**
+  - 54 is now Golden Helm, 70 Golden Armor and 79 Crystal Mail.
+  - Rod and Oak Staff moved from 79 to the identical row 1.
+  - No free rows are left.

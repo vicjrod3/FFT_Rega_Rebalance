@@ -25,6 +25,7 @@
     </ItemWeapon>
     <ItemWeapon>
       <Id>266</Id>
+      <Elements>Holy</Elements>
       <Power>7</Power>
     </ItemWeapon>
     <ItemWeapon>

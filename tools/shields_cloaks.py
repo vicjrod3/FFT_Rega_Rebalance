@@ -78,7 +78,7 @@ ITEMS = {
     204: ('White Robe', 'body', 5, 0, 0, 1, None, None),
     205: ('Black Robe', 'body', 5, 0, 1, 0, None, None),
     206: ('Luminous Robe', 'body', 2, 0, 0, 10, None, None),
-    207: ('Lordly Robe', 'body', 10, 1, 0, 5, None, None),
+    207: ('Lordly Robe', 'body', 8, 1, 0, 5, None, None),        # PA +2 trimmed (stacking, 2026-12-30)
 }
 for k, (n, kind, pts, leg, p, m, *_ ) in ITEMS.items():
     assert k == 288 or p + m == budget(kind, pts, leg), (n, p + m, budget(kind, pts, leg))
@@ -113,8 +113,7 @@ for fn, rng, off in (('ItemShieldData.xml', range(128, 144), 128), ('WotLItemShi
 # 2. bonus rows
 p = os.path.join(TAB, 'ItemEquipBonusData.xml'); s = rd(p)
 DROP = {52: ('Buckler',), 76: ('Round Shield',), 78: ('Leather Plate',), 58: ('Adamant Vest',), 82: ('Genji Shield',), 83: ('Diamond Shield',)}   # first-threat swap
-# row 54 (Halves Holy, first build) is no longer used: drop it again
-s = re.sub(r'\s*<ItemEquipBonus>\s*<Id>54</Id>.*?</ItemEquipBonus>', '', s, flags=re.S)
+# row 54 (Halves Holy in the first build) now belongs to tools/gear_families.py (Golden Helm)
 for row, add in ((52, 'Round Shield'), (76, 'Buckler'), (63, 'Crystal Shield'), (82, 'Genji Shield'),
                  (61, 'Elven Cloak'), (74, 'Featherweave Cloak'), (78, 'Adamant Vest'), (58, 'Leather Plate'),
                  (84, 'Platinum Shield'), (83, 'Genji Shield'), (82, 'Diamond Shield')):

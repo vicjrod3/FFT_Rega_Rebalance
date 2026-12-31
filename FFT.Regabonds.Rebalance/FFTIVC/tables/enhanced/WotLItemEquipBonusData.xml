@@ -23,5 +23,21 @@
       <HalveElements>Dark, Holy, Water, Earth, Wind, Ice, Lightning, Fire</HalveElements>
       <StrongElements>Dark, Holy, Water, Earth, Wind, Ice, Lightning, Fire</StrongElements>
     </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>87</Id> <!-- Dreamwaker (stacking trim 2026-12-30) -->
+      <MABonus>3</MABonus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>89</Id> <!-- Crown Scepter (stacking trim 2026-12-30) -->
+      <MABonus>3</MABonus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>92</Id> <!-- Acacia Hat (stacking trim 2026-12-30) -->
+      <SpeedBonus>1</SpeedBonus>
+    </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>93</Id> <!-- Brass Coronet (stacking trim 2026-12-30) -->
+      <MABonus>2</MABonus>
+    </ItemEquipBonus>
   </Entries>
 </ItemEquipBonusTable>

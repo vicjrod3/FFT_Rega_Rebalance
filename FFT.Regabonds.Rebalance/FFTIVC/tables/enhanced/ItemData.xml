@@ -329,7 +329,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <Item>
       <Id>118</Id> <!-- Hardscale Bag / へりおねのはっく / sac de marque h. / helione-tasche -->
       <RequiredLevel>50</RequiredLevel>
-      <EquipBonusId>11</EquipBonusId>
+      <EquipBonusId>0</EquipBonusId>
       <Price>19500</Price>
     </Item>
     <Item>
@@ -406,7 +406,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>149</Id> <!-- Golden Helm / こーるとへるむ / casque dor / goldhelm -->
-      <EquipBonusId>53</EquipBonusId>
+      <EquipBonusId>54</EquipBonusId>
       <Price>420</Price>
     </Item>
     <Item>
@@ -417,7 +417,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <Item>
       <Id>151</Id> <!-- Diamond Helm / たいあへるむ / armet de diamant / diamanthelm -->
       <RequiredLevel>25</RequiredLevel>
-      <EquipBonusId>50</EquipBonusId>
+      <EquipBonusId>82</EquipBonusId>
       <Price>1700</Price>
     </Item>
     <Item>
@@ -491,7 +491,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>166</Id> <!-- Gold Hairpin / きんのかみかさり / barrette dor / goldspange -->
-      <EquipBonusId>59</EquipBonusId>
+      <EquipBonusId>2</EquipBonusId>
       <Price>2500</Price>
     </Item>
     <Item>
@@ -550,7 +550,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>178</Id> <!-- Golden Armor / こーるとあーまー / armure dor / goldrustung -->
-      <EquipBonusId>2</EquipBonusId>
+      <EquipBonusId>70</EquipBonusId>
       <Price>1700</Price>
     </Item>
     <Item>
@@ -571,7 +571,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <Item>
       <Id>182</Id> <!-- Crystal Mail / くりすたるめいる / cotte de cristal / kristallrustung -->
       <Price>12500</Price>
-      <EquipBonusId>84</EquipBonusId>
+      <EquipBonusId>79</EquipBonusId>
     </Item>
     <Item>
       <Id>183</Id> <!-- Genji Armor / けんしのよろい / armure genji / genji-rustung -->
@@ -898,12 +898,12 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>51</Id>
-      <EquipBonusId>79</EquipBonusId>
+      <EquipBonusId>1</EquipBonusId>
       <Price>100</Price>
     </Item>
     <Item>
       <Id>59</Id>
-      <EquipBonusId>79</EquipBonusId>
+      <EquipBonusId>1</EquipBonusId>
       <Price>60</Price>
     </Item>
     <Item>
