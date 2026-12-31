@@ -192,44 +192,51 @@ secondary (byte 11), reaction, support and movement fields.
 | 415 Lionel Gate (L15) | Knight ×3, Archer ×2, Summoner; Gafgarion | **BA21** one Knight → Geomancer; **BA21b** one Archer → Mystic. **BA21c** one Knight: Martial Arts. **BA21d** the Summoner: Items. **BA21e** the other Archer: Fundaments + Parry (reaction). |
 | 416 Oratory (L30) | Cúchulainn and 2 summons | BA2 (built). |
 
-### Chapter 3
+### Chapter 3 (mixed loadouts)
+Same scheme as Chapter 2: 1–2 job swaps and 2–3 loadouts per battle. The tier rule applies: tier-2 jobs from the
+start; Samurai, Ninja and Summoner from L24.
+
 | Battle | Enemies now | Recommendation |
 |---|---|---|
-| 417 Gollund (L20) | Thief ×3, Chemist ×2, Orator | **BA22** one Thief → Geomancer; **BA22b** one Chemist → Time Mage (tier). |
-| 420 Lesalia Postern (L21) | Knight ×3, Monk ×2; Zalmo | **BA23** one Knight → Squire (Defend); **BA23b** one → Time Mage (Haste on Zalmo); **BA23c** one Monk → Geomancer (tier: Samurai from L24). |
-| 422 Vaults 2nd (L24) | Dragoon ×3, Time Mage ×2, Chemist; Izlude | **BA24** one Dragoon → Ninja. |
-| 423 Vaults 3rd (L23) | Knight ×2, Archer ×2, Summoner; Izlude | **BA25** one Knight → Geomancer; **BA25b** one Archer → Mystic. |
-| 424 Vaults 1st (L23) | Knight ×4, Archer ×2, Black Mage; Wiegraf | **BA26** one Knight → Monk; **BA26b** one → Lancer (tier); **BA26c** one Archer → White Mage. BA1. |
-| 426 Grogh Heights (L26) | Squire ×2, Chemist ×2, Archer, Thief, Knight, Chocobo | **BA27** one Squire → Summoner (tier: Performer from Ch4); **BA27b** one Chemist → Orator. |
-| 428 Yardrow (L26) | Ninja ×3, Summoner ×2; Malak | **BA28** one Summoner → Time Mage; **BA28b** one Ninja → Thief. |
-| 430 Yuguewood (L27) | Black Mage ×2, Time Mage ×2, undead ×3 | **BA29** one Black Mage → Summoner (tier: Arithmetician from Ch4); **BA29b** one Time Mage → Mystic. |
-| 431 Riovanes Gate (L28) | Knight ×4, Archer ×3; Malak | **BA30** one Knight → Samurai; **BA30b** one → Lancer; **BA30c** one Archer → Geomancer. |
+| 417 Gollund (L20) | Thief ×3, Chemist ×2, Orator | **BA22** one Thief → Geomancer. **BA22b** one Chemist: White Magicks. **BA22c** one Thief: Items + Throw Items. **BA22d** the Orator: Fundaments + Auto-Potion. |
+| 420 Lesalia Postern (L21) | Knight ×3, Monk ×2; Zalmo | **BA23** one Knight → Time Mage (Haste on Zalmo). **BA23b** one Knight: Fundaments + Guardian beside Zalmo. **BA23c** one Monk: Items + Throw Items. **BA23d** the other Monk: Martial Arts + Counter (its own, shown). |
+| 422 Vaults 2nd (L24) | Dragoon ×3, Time Mage ×2, Chemist; Izlude | **BA24** one Dragoon → Ninja. **BA24b** one Dragoon: Fundaments + Doublehand. **BA24c** one Time Mage: Black Magicks + Swiftspell. **BA24d** the Chemist: Time Magicks. |
+| 423 Vaults 3rd (L23) | Knight ×2, Archer ×2, Summoner; Izlude | **BA25** one Knight → Geomancer. **BA25b** one Archer: Items + Throw Items. **BA25c** the Summoner: Time Magicks + Halve MP. **BA25d** the other Knight: Martial Arts. |
+| 424 Vaults 1st (L23) | Knight ×4, Archer ×2, Black Mage; Wiegraf | **BA26** one Knight → Lancer; **BA26b** one Archer → White Mage. **BA26c** one Knight: Fundaments + Guardian beside Wiegraf. **BA26d** the Black Mage: Time Magicks. **BA26e** one Knight: Martial Arts + Parry. BA1. |
+| 426 Grogh Heights (L26) | Squire ×2, Chemist ×2, Archer, Thief, Knight, Chocobo | **BA27** one Squire → Summoner. **BA27b** one Chemist: Black Magicks. **BA27c** the Knight: Fundaments + Guardian. **BA27d** the Thief: Items + Throw Items. |
+| 428 Yardrow (L26) | Ninja ×3, Summoner ×2; Malak | **BA28** one Summoner → Time Mage. **BA28b** one Ninja: Steal. **BA28c** one Ninja: Fundaments + First Strike. **BA28d** the other Summoner: White Magicks. |
+| 430 Yuguewood (L27) | Black Mage ×2, Time Mage ×2, undead ×3 | **BA29** one Black Mage → Summoner. **BA29b** one Time Mage: White Magicks. **BA29c** the other Black Mage: Time Magicks + Swiftspell. |
+| 431 Riovanes Gate (L28) | Knight ×4, Archer ×3; Malak | **BA30** one Knight → Samurai; **BA30b** one Archer → Geomancer. **BA30c** one Knight: Martial Arts + Counter. **BA30d** one Knight: Fundaments + Guardian. **BA30e** one Archer: Items + Throw Items. |
 | 432 Riovanes Keep | Belias summons, Wiegraf | BA1, BA3 (built). |
 | 433 Riovanes Roof | Elmdor, Celia, Lettie | BA1 (built). |
 
-### Chapter 4
+### Chapter 4 (mixed loadouts)
+Every job is available: Arithmetician and Performer from the start, Mime from L36, Dark Knight (WotL) from L45.
+Loadouts lean on the late abilities: Encore Step on Performers, Dread March on Dark Knights, Dual Wield and Doublehand,
+Swiftspell, and reactions such as Shirahadori and Reflexes.
+
 | Battle | Enemies now | Recommendation |
 |---|---|---|
-| 435 Vaults 4th (L49) | Knight ×3, Monk ×2, Archer | **BA31** one Knight → Dark Knight (Samurai); **BA31b** one Archer → Performer; **BA31c** one Monk → Ninja. |
-| 436 Vaults 5th (L52) | Black Mage ×2, Summoner ×2, Time Mage; Divine Knight | **BA32** one Summoner → Geomancer; **BA32b** one Black Mage → Arithmetician. BA1. |
-| 438 Necrohol (L52) | Time Mage ×2, Ninja ×2, Samurai ×2; Kletian | keep (varied); **BA32c** one Time Mage → Mime. |
-| 439 Lost Halidom (L49) | Chemist, Hydras, Tiamat, Dark Behemoth; Balk | keep (the Chemist stays vanilla). BA1. |
+| 435 Vaults 4th (L49) | Knight ×3, Monk ×2, Archer | **BA31** one Knight → Dark Knight (Samurai without WotL), with Dread March; **BA31b** the Archer → Performer (Encore Step). **BA31c** one Monk: Fundaments + Shirahadori. **BA31d** one Knight: Martial Arts + Doublehand. |
+| 436 Vaults 5th (L52) | Black Mage ×2, Summoner ×2, Time Mage; Divine Knight | **BA32** one Summoner → Geomancer. **BA32b** one Black Mage: Time Magicks + Swiftspell. **BA32c** the Time Mage: White Magicks + Mana Shield. BA1. |
+| 438 Necrohol (L52) | Time Mage ×2, Ninja ×2, Samurai ×2; Kletian | **BA32d** one Time Mage → Mime. **BA32e** one Samurai: Fundaments + Guardian. **BA32f** one Ninja: Steal + Reflexes. |
+| 439 Lost Halidom (L49) | Chemist, Hydras, Tiamat, Dark Behemoth; Balk | **BA32g** the Chemist: White Magicks + Auto-Potion. BA1. |
 | 440 Airship 1 (L58) | Cleric ×3; Divine Knight, Hashmal | BA1, BA2 (built). |
 | 441 Airship 2 | Ultima Demons, Ultima | BA2, BA3 (built). |
-| 442 Dugeura Pass (L31) | Black Mage ×2, Dragoon ×2, Knight, Archer | **BA33** the Knight → Samurai (tier: Dark Knight from L45); **BA33b** one Black Mage → Orator. |
-| 443 Bervenia (L32) | Summoner ×2, Archer ×2, Ninja; Meliadoul | **BA34** one Summoner → Performer; **BA34b** one Archer → Samurai. |
-| 445 Outlying Church (L33) | Knight ×3, Mystic ×2; Zalmo | **BA35** one Knight → Geomancer; **BA35b** one → Time Mage; **BA35c** one Mystic → White Mage. |
-| 447 Beddha (L32) | Knight ×2, Archer ×2, Machinist ×2, Black Mage; Balk | **BA36** one Knight → Chemist with Oil Flask (next to the Black Mage: one of the game's two Oil Chemists). BA1. |
-| 448 Besselat South (L34) | Knight ×3, Archer ×2, Ninja, Thief | **BA37** one Knight → Monk (tier); **BA37b** one → Squire (Defend); **BA37c** one Archer → Mystic. |
-| 449 Besselat North (L35) | Archer ×2, Dragoon ×2, Summoner, Monk | **BA37d** one Archer → Arithmetician. |
-| 450 Besselat Sluice (L36) | Knight ×4, Archer ×2, Black Mage ×2 | **BA38** one Knight → Chemist with Oil Flask (the second and last Oil Chemist); **BA38b** one → Geomancer; **BA38c** one → Samurai. |
-| 452 Mount Germinas (L36) | Archer ×3, Thief ×2, Ninja | **BA39** one Archer → Performer; **BA39b** one Thief → Mime; **BA39c** one Archer → Orator. |
-| 453 Lake Poescas (L37) | Archer ×2, Revenant ×2, Mystic, Summoner | **BA39d** one Archer → Time Mage. |
+| 442 Dugeura Pass (L31) | Black Mage ×2, Dragoon ×2, Knight, Archer | **BA33** the Knight → Samurai. **BA33b** one Black Mage: Time Magicks. **BA33c** one Dragoon: Items + Throw Items. **BA33d** the Archer: Fundaments + Archer's Bane. |
+| 443 Bervenia (L32) | Summoner ×2, Archer ×2, Ninja; Meliadoul | **BA34** one Summoner → Performer (Encore Step). **BA34b** one Archer: Items + Throw Items. **BA34c** the Ninja: Fundaments + First Strike. |
+| 445 Outlying Church (L33) | Knight ×3, Mystic ×2; Zalmo | **BA35** one Knight → Geomancer; **BA35b** one Mystic → White Mage. **BA35c** one Knight: Fundaments + Guardian beside Zalmo. **BA35d** one Knight: Martial Arts. |
+| 447 Beddha (L32) | Knight ×2, Archer ×2, Machinist ×2, Black Mage; Balk | **BA36** one Knight → Chemist with Oil Flask, next to the Black Mage (one of the game's two Oil Chemists). **BA36b** one Archer: Items + Throw Items. **BA36c** one Machinist: Fundaments + Counter. BA1. |
+| 448 Besselat South (L34) | Knight ×3, Archer ×2, Ninja, Thief | **BA37** one Knight → Arithmetician (safe picks only; see AI limits). **BA37b** one Knight: Fundaments + Guardian. **BA37c** one Archer: Items + Throw Items. **BA37d** the Thief: Martial Arts. |
+| 449 Besselat North (L35) | Archer ×2, Dragoon ×2, Summoner, Monk | **BA37e** one Dragoon: Fundaments + Doublehand. **BA37f** the Summoner: Time Magicks + Swiftspell. |
+| 450 Besselat Sluice (L36) | Knight ×4, Archer ×2, Black Mage ×2 | **BA38** one Knight → Chemist with Oil Flask (the second and last Oil Chemist); **BA38b** one Knight → Samurai. **BA38c** one Black Mage: Time Magicks. **BA38d** one Knight: Martial Arts + Shirahadori. |
+| 452 Mount Germinas (L36) | Archer ×3, Thief ×2, Ninja | **BA39** one Archer → Performer (Encore Step); **BA39b** one Thief → Mime. **BA39c** one Archer: Items + Throw Items. **BA39d** the Ninja: Steal + Reflexes. |
+| 453 Lake Poescas (L37) | Archer ×2, Revenant ×2, Mystic, Summoner | **BA39e** one Archer: Fundaments + Archer's Bane. **BA39f** the Mystic: Time Magicks. |
 | 454 Limberry Gate (L37) | Reaver ×4; Celia, Lettie | keep (story). BA1. |
-| 456 Limberry Keep (L39) | Elmdor, Celia, Lettie, Ultima Demons | BA1, BA3 (built). Genji set award and Safeguard are built. |
-| 457 Undercroft (L43) | undead, Knight ×2; Elmdor, Zalera | **BA40** one Knight → Ninja (tier); **BA40b** the other → Samurai. BA1, BA2. |
-| 459 Eagrose Keep (L38) | Knight ×5; Dycedarg, Adrammelech | **BA41** one Knight → Squire (Defend); **BA41b** one → Monk; **BA41c** one → Lancer. BA1, BA3. |
-| 460 Mullonde Cathedral (L39) | Geomancer ×2, Orator ×2, White Mage, Summoner | **BA42** one Orator → Performer; **BA42b** one Geomancer → Mime. |
+| 456 Limberry Keep (L39) | Elmdor, Celia, Lettie, Ultima Demons | BA1, BA3 (built). The Genji award and Safeguard are built. |
+| 457 Undercroft (L43) | undead, Knight ×2; Elmdor, Zalera | **BA40** one Knight → Ninja (Dual Wield). **BA40b** the other Knight: Fundaments + Guardian. BA1, BA2. |
+| 459 Eagrose Keep (L38) | Knight ×5; Dycedarg, Adrammelech | **BA41** one Knight → Lancer; **BA41b** one → Samurai. **BA41c** one Knight: Fundaments + Guardian beside Dycedarg. **BA41d** one Knight: Martial Arts + Counter. BA1, BA3. |
+| 460 Mullonde Cathedral (L39) | Geomancer ×2, Orator ×2, White Mage, Summoner | **BA42** one Orator → Performer (Encore Step); **BA42b** one Geomancer → Mime. **BA42c** the White Mage: Time Magicks + Swiftspell. |
 | 461 Nave / 462 Sanctuary | Divine Knights, Kletian, Elmdor's Ch4 row | BA1 (built). |
 
 ## 4. Random battles (summary; details in research/encounters_n6.md E8)
