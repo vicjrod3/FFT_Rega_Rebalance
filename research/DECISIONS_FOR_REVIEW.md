@@ -766,3 +766,13 @@ My calls inside it:
 - The tree is built from GenericJobs' tree patches (MIT) plus our own runtime copy of a job box in place of the
   missing layout file. That's Regabond's option A, done without copying the framework's GPL-3 code.
 - **To-do, future option (B):** load Mod Studio Framework for fully separate new jobs; GJP would move off slot 22.
+
+## Job Tree arrows and prestige jobs (Regabond, 2026-12-31)
+- **Missing arrows:** the 8 missing Job Tree arrows get built (option 3a). They're made from the layout's line pieces
+  with the panel-copy trick, **after fixes 1 and 2 pass testing** (NEXT_TEST_RUN checks 17 and 18).
+- **Prestige jobs:** six. Skyseer/Netherseer, Templar, Machinist, Holy Knight, Divine Knight and Sacred Blade. Nothing
+  is built until Regabond answers on:
+  - the placements;
+  - the seers (one combined job, or two jobs);
+  - Sacred Blade's parent (Thief or Dragoon);
+  - recoloured sprites.
