@@ -188,15 +188,17 @@ internal static unsafe class PartyScale
             byte* e = (byte*)entryPtr;
             int key = *(int*)(_b + KeyRva);
             if (!(key >= 383 && key <= 499) && key < 512) return (byte)level;
-            if (e[2] < 0xFE) return (byte)level;                 // named unit (boss, story character)
             if ((e[24] & 0x30) != 0x10) return (byte)level;      // enemies only
             if (level <= 2) return (byte)level;                  // scene actors
+            int vanillaLevel = level;
+            if (HardMode.HardNow) level = Math.Min(99, level + HardMode.LevelShift); // Hard: fixed levels +2 too (bosses keep their gap)
+            if (e[2] < 0xFE) return (byte)level;                 // named unit (boss, story character): no floor
             int slot = -1;
             nint baseEntries = *(nint*)(_b + KeyRva + 8);
             int n = key >= 512 ? key - 512 : key & 127;           // Battle_GetEntryBlock's index
             long off = (long)entryPtr - (long)baseEntries - (long)n * 640;
             if (baseEntries != 0 && off >= 0 && off < 640 && off % 40 == 0) slot = (int)(off / 40);
-            if (slot >= 0 ? Exempt.Contains((key, slot)) : ExemptLevels.Contains((key, level))) return (byte)level;
+            if (slot >= 0 ? Exempt.Contains((key, slot)) : ExemptLevels.Contains((key, vanillaLevel))) return (byte)level;
             int h = *(byte*)(_b + HRva);
             int floor = Math.Min(99, h - FloorBelow);
             if (floor <= level) return (byte)level;

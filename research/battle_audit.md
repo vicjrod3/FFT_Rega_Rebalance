@@ -520,7 +520,7 @@ Boss-only battles (BA1–BA3 bosses) get no extras.
 
 **Hard level shift (built):** on Tactician the party level the game uses for relative and random enemy levels is +2,
 so those enemies are 2 levels higher and the E5 floor of story generics becomes party level − 0. Fixed-level units
-(bosses, named characters) are unchanged. Proposal for review: bosses +2 too, to keep their gap to vanilla.
+(bosses, named characters) are +2 as well (Regabond: shift all fights), so bosses keep their gap over their troops.
 
 **Champion (built for random battles):** the extra unit takes the look and job of the battle's highest-ranked enemy job
 (a look already loaded, so no budget cost). It gets party level + 5, random gear by that level, a synergy secondary
