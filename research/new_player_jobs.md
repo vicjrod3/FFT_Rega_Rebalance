@@ -572,3 +572,15 @@ party record.
   - Vengeance (Dark Knight has it).
 
 **Sacred Blade (Regabond, 2026-12-31):** stays on Thief, 5 actions (positions 7, 9–12), no R/S/M of its own.
+
+**Spellblade on Dark Knight? (check, 2026-12-31):**
+- **Dark Knight's kit:** it's skillset 224, in the exe's special block (0x67F340), with names from WotL's text.
+  - Actions: Sanguine Sword (absorb HP), Infernal Strike (absorb MP), Crushing Blow, Abyssal Blade, Unholy Sacrifice.
+  - Support/reaction/movement: HP Boost, Vehemence, Movement +3, Jump +3.
+- **Free positions:** 5–15 (11 actions) and 20–21. Dark Knight has its own progress slot (20), so it shares nothing.
+- **Overlap:** Sanguine Sword already is Drain and Infernal Strike already is Syphon, so those two shouldn't go on
+  Dark Knight.
+- **Stats:** Dark Knight's row has PA 140, MA 80 (Samurai PA 128, MA 90; Mystic MA 120). Spellblade scales on MA, so
+  its status spells land a bit less often on Dark Knight than on Samurai. Dark Knight is still a fair fit.
+- **How it would be built:** skillset 224 is past the loader's Id limit (175), so it's written at load, after
+  checking that those positions are empty. WotL only uses positions 0–4 and 16–19.
