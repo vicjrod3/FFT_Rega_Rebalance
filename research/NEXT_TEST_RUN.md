@@ -26,6 +26,17 @@ Build eded452 (Defend, Guardian, teststock), switches encoreapply.txt + teststoc
 - FAIL teststock: Defender wasn't in Gariland's list. The modloader counted no change for its shop list or ShopAvailability (same as vanilla), so something else hides it (likely an item flag). Not chased further.
 - Not reached: knight-sword hit, Stand Fast (Ramza hasn't learned it), Inner Calm, Draw Out.
 
+## 2026-12-31 gear build checks (untested builds e04f18f .. this one)
+1. Victory screen (ExtraSpoils): win any battle after an enemy steals a party item. The item should be listed under
+   Spoils of War and be in the inventory once, not twice. Log lines: "extra spoils: added ..." and "stolen 0x.. ->
+   recovered on the victory list". If the log says "given directly", note the reason it gives.
+2. Genji set: beat Elmdor at Limberry Castle Keep. Steal should fail on him (Safeguard), and all four pieces should be on the
+   victory list and in the inventory once ("Genji set: ... all four pieces were on the victory list").
+3. Weapons whose edits were lost at start before 475f202: knight swords two-handed (no shield), MA weapons not dual-wieldable,
+   Gastrophetes range 5, Orochi Water + Poison.
+4. Sagittarius pierce ("sagittarius pierce" lines), Materia Blade max MP +30 on the status screen, Genji Gloves -> second
+   weapon offered in the equip menu, Genji Armor Regen at battle start.
+
 ## NEXT: short manual run for Regabond (written 2026-12-30; reaches what runs 1-3 couldn't)
 Setup before the game starts (all removable):
 1. Make `Logs\enable.txt` exist (battle log) and add `Tests\encoreapply.txt` (Encore Step number). Keep `Tests\hurtallies.txt` (allies start hurt, so heals show).

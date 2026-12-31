@@ -127,8 +127,30 @@ internal sealed unsafe class DenReturns
     /// with Elmdor (job 27) on the enemy side wearing the Genji Helm or Armor and beaten (KO, crystal, chest or critical HP),
     /// the four pieces go to the inventory. Only the Limberry Castle Keep fight (ENTD 456) has him in that gear, and a
     /// story battle is won once per playthrough (reloading a save also reloads the inventory), so it is once per save.
-    /// Leaving the battle through the menu leaves him standing: no award. Safeguard (ENTD) keeps the set from being stolen.</summary>
-    private static void GenjiAward(byte* units)
+    /// Leaving the battle through the menu leaves him standing: no award. Safeguard (ENTD) keeps the set from being stolen.
+    /// The set is listed on the victory screen through <see cref="ExtraSpoils"/>; only when that hook is missing does the
+    /// battle-end fallback below put it straight into the inventory.</summary>
+    public static void GenjiSpoils(nint units, Func<int, bool> tryAdd)
+    {
+        if (!ElmdorBeaten((byte*)units)) return;
+        foreach (int id in GenjiSet) if (tryAdd(id)) _genjiListed.Add(id);
+    }
+    private static readonly List<int> _genjiListed = new();
+
+    /// <summary>Victory list: gear stolen from party units this battle (Regabond 2026-12-31). Listed items are noted so the
+    /// battle-end hook doesn't give them again; the rest keep the old path there.</summary>
+    public static void StolenSpoils(nint units, Func<int, bool> tryAdd)
+    {
+        foreach (var (unit, id) in _stolen)
+        {
+            byte* u = (byte*)units + unit * UnitSize;
+            if (u[1] == 0xFF || (u[UTeam] & 0x30) != 0) continue;   // only the party's losses
+            if (tryAdd(id)) _stolenListed.Add((unit, id));
+        }
+    }
+    private static readonly List<(int unit, int id)> _stolenListed = new();
+
+    private static bool ElmdorBeaten(byte* units)
     {
         for (int k = 0; k < Units; k++)
         {
@@ -138,13 +160,22 @@ internal sealed unsafe class DenReturns
             for (int s = 0; s < Slots; s++) { int id = *(ushort*)(u + UEquip + s * 2) & 0x3FF; if (id == 155 || id == 183) genji = true; }
             if (!genji) continue;
             int hp = *(ushort*)(u + 0x30), max = *(ushort*)(u + 0x32);
-            bool beaten = (u[0x61] & 0x60) != 0 || (u[0x62] & 0x01) != 0 || hp * 5 <= max;
-            if (!beaten || _addItem == null) return;
-            foreach (int id in GenjiSet) _addItem(id, 1);
-            if (BattleLog.On) BattleLog.Write("Genji set: Elmdor beaten - Genji Shield, Helm, Armor and Gloves added to the inventory.");
-            return;
+            return (u[0x61] & 0x60) != 0 || (u[0x62] & 0x01) != 0 || hp * 5 <= max;
         }
+        return false;
     }
+
+    private static void GenjiAward(byte* units)
+    {
+        var listed = new List<int>(_genjiListed); _genjiListed.Clear();
+        if (!ElmdorBeaten(units) || _addItem == null) return;
+        var given = GenjiSet.Where(id => !listed.Remove(id)).ToList();
+        foreach (int id in given) _addItem(id, 1);
+        if (BattleLog.On)
+            BattleLog.Write(given.Count == 0 ? "Genji set: Elmdor beaten - all four pieces were on the victory list."
+                : $"Genji set: Elmdor beaten - {given.Count} piece(s) given directly ({(ExtraSpoils.On ? "victory list full or not shown" : "victory-list hook missing")}).");
+    }
+
     private const byte ElmdorJob = 27;
     private static readonly int[] GenjiSet = { 140, 155, 183, 216 };
 
@@ -192,9 +223,11 @@ internal sealed unsafe class DenReturns
                     if (ShopRepair.Add(id, ShopRepair.DestroyedPercent)) what = $"destroyed 0x{id:X} -> Repair at {ShopRepair.DestroyedPercent}%";
                     else { p.Add((id, BattlesAway)); changed = true; what = $"destroyed 0x{id:X} -> back in {BattlesAway} battles"; }
                 }
+                else if (standing && _stolenListed.Remove((k, id)))
+                    what = $"stolen 0x{id:X} -> recovered on the victory list";
                 else if (standing)
                 {
-                    if (id <= 0x104 && _addItem != null) { _addItem(id, 1); what = $"stolen 0x{id:X} -> recovered (battle won)"; }
+                    if (id <= 0x104 && _addItem != null) { _addItem(id, 1); what = $"stolen 0x{id:X} -> recovered (battle won; given directly: {(ExtraSpoils.On ? "victory list full or not shown" : "victory-list hook missing")})"; }
                     else { p.Add((id, BattlesAway)); changed = true; what = $"stolen 0x{id:X} -> back in {BattlesAway} battles"; }
                 }
                 else
@@ -206,6 +239,7 @@ internal sealed unsafe class DenReturns
                 parts.Add($"unit {k}: {what}");
             }
             _stolen.Clear();
+            _stolenListed.Clear();
             if (changed) Save(p);
             if (lost.Count > 0 || back.Count > 0)
             {

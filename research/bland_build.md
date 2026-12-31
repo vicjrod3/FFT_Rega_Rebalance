@@ -99,7 +99,7 @@ changed it.
 ## Genji set: Legendary, won from Elmdor (Regabond 2026-12-31, built, untested)
 - **Not sold any more:** ShopAvailability is Unknown20 (the game's "not sold") and the Rare flag is on. The names get the ★ and the text a Legendary tier line.
 - **Where it comes from:** Elmdor wears the full set (and the Masamune) in one battle only, Limberry Castle Keep (ENTD 456, level 41). His other appearances (341, 433, 457 and the event slots) don't wear it.
-- **Award:** when that battle ends with Elmdor on the enemy side wearing the Genji Helm or Armor and beaten (KO, crystal, chest or HP at 20% or less), all four pieces go to the inventory (DenReturns.GenjiAward, the battle-end hook already used for lost gear; the game's AddItem, a stack at 99 stays 99).
+- **Award (on the victory screen since the ExtraSpoils hook):** when that battle ends with Elmdor on the enemy side wearing the Genji Helm or Armor and beaten (KO, crystal, chest or HP at 20% or less), all four pieces are added to the game's spoils list, so they show under Spoils of War and the game adds them (ExtraSpoils, a hook after BattleSpoils_Collect). If that hook is missing or the list is full, the battle-end hook gives the rest directly (DenReturns.GenjiAward).
 - **Once per save:** a story battle is won once per playthrough. Reloading an earlier save reloads the inventory too, and leaving the battle through the menu leaves him standing, so there's no award then. One line goes to the battle log when it's awarded (Logs switch only).
 - **Can't be stolen:** his support is Safeguard (475) instead of Brawler (472), set in the ENTD file (EnemyLevels.Fixed). The patched battle_entd4 ships in the mod and is rebuilt the same way when the enemy level options are on.
 - **Legendary budget:**

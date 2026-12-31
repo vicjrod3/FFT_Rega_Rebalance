@@ -716,3 +716,8 @@ My calls inside it:
 - Elmdor's support there is Safeguard instead of Brawler, so the set can't be stolen or broken.
 - Legendary budget: Shield 46/8, Helm HP 20, Armor HP 44. The caps hold.
 - Risk: another mod that ships its own battle_entd4 (an encounter mod) would override the Safeguard edit, depending on load order. The award doesn't depend on that file.
+
+## 2026-12-31: victory-screen spoils (ExtraSpoils)
+- New hook right after the game builds the spoils list (BattleSpoils_Collect 0x2726CC, from skeewirt's reference): providers append items, up to the list cap (16 entries including the gil line). The victory page shows them and the game gives them.
+- The Genji set goes first, then gear stolen from the party this battle. The old battle-end path gives directly only what wasn't listed: the hook missing, the list full, or no victory page. The log says which.
+- The exe runs the victory page before AfterBattle_StoreUnits (where our battle-end hook sits), so nothing can be given twice.
