@@ -5,8 +5,8 @@ using System.Runtime.InteropServices;
 namespace FFT.Regabonds.Rebalance;
 
 /// <summary>
-/// B4, stage 1: a unit in a prestige job looks like its parent job (Regabond 2026-12-31: own sprites come later, from the
-/// FFHacktics sheets in art/). Untested.
+/// B4: a unit in a prestige job gets its own sprite pair (stage 2, FFHacktics sets from art/, HD only) when its files are
+/// installed, else its parent job's figure (stage 1). Both seen working in game 2026-12-31.
 ///
 /// A generic's sprite number isn't stored: the game works it out from the job byte as job × 2 − 0x34 (+1 for women;
 /// skeewirt/fft-tic-reference, GenericUnitSpriteNumberFromJob, CC BY 4.0). Prestige jobs 142, 143 and 146–148 would give
@@ -29,8 +29,9 @@ internal static unsafe class PrestigeLooks
     // B4 stage 2 (2026-12-31): own sprites from the FFHacktics sets (research/sprite_spec.md). Each prestige job gets a
     // spare sprite pair; its "look" value is the job byte that makes the game's own sum (job × 2 − 0x34, +1 for women)
     // land on that pair. Rows 87–92 are placeholders (HD entries 980–991 are copies of the Squire sheet), 93 is the
-    // "dummy" row, 94 / 95 and 156 / 157 have no sheet. Pairs 94 / 95 and 156 / 157 need HD entries past the game's 2450,
-    // so they're used only with Tests\ownsprites2450.txt until a run shows those load.
+    // "dummy" row, 94 / 95 and 156 / 157 have no sheet. Pairs 94 / 95 and 156 / 157 use HD entries past the game's 2450,
+    // seen loading in game 2026-12-31 (Sacred Blade's Rogue sheet, tex_2452). Tests\noownsprites2450.txt leaves those
+    // two jobs on their parent's figure.
     private static readonly (int look, int sprite, int hdM, int hdW, bool robedM, bool robedW, bool past2450)[] Own =
     {
         (70, 88, -1, -1, false, false, false),        // Holy Knight: Paladin (Lijj, Twinees)
@@ -165,7 +166,7 @@ internal static unsafe class PrestigeLooks
         if (File.Exists(Path.Combine(modDir, "Tests", "noownsprites.txt"))) { log("Own sprites: off (Tests\\noownsprites.txt).", false); return ""; }
         if (!Same(b + PalSite, PalOrig) || !Same(b + TeamSite, TeamOrig) || !Same(b + BattlePalSite, BattlePalOrig)
             || !Same(b + FaceStores[0], FaceStoreOrig) || !Same(b + FaceStores[1], FaceStoreOrig)) { log("Own sprites: left off - unexpected bytes at the palette load or the team-colour test.", true); return ""; }
-        bool past = File.Exists(Path.Combine(modDir, "Tests", "ownsprites2450.txt"));
+        bool past = !File.Exists(Path.Combine(modDir, "Tests", "noownsprites2450.txt"));
         string dir = Path.Combine(modDir, "Sprites");
         var used = new System.Collections.Generic.List<(int sprite, nint pal)>();
         var faceOf = new System.Collections.Generic.List<(int sprite, int face)>();

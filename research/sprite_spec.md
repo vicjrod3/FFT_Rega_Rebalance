@@ -1,4 +1,6 @@
-# Sprite spec: own sprites for the prestige jobs (2026-12-31, research; nothing built yet)
+# Sprite spec: own sprites for the prestige jobs (2026-12-31; B4 stage 2 built and seen in game)
+
+**HD only.** Classic graphics mode isn't supported (Regabond 2026-12-31: "We aren't building for classic"). Classic-mode notes below are kept for reference only.
 
 Sources: the TIC reference (skeewirt/fft-tic-reference, CC BY 4.0), the behaviours SpriteSheetPortraitAndPartFiles,
 HdSheetAndClassicPaletteLoading, EnhancedDrawsHdSheetsWithTheClassicFilePalette, SpriteTablesEndAtSprite169,
@@ -109,16 +111,16 @@ were matched to fftpack numbers byte for byte.
 5. **Team colours (new):** SceneUnit_BuildFromQueueEntry gives the unit's palette row (allies / enemies) only to
    sprites 96–133 and 159–162 (TIC BattlePaletteSourceByLookRange). Our pairs need adding to that test (a one-time
    patch), or an enemy Holy Knight is coloured like an ally.
-6. **Body type:** attribute row byte 1 picks the layout. Rogue (both), Enchanter (both) and the female Gambler are
-   robed (type 2); Paladin, Guardian and the male Gambler are standard (type 1). Each row is set per sprite.
+6. **Body type:** the attribute row's first two bytes are 0 for FFHacktics type 1 sheets and 1 for type 2 (the stock
+   rows agree: Knight 00 00, Chemist 01 01). Rogue (both), Enchanter (both) and the female Gambler are type 2;
+   Paladin, Guardian and the male Gambler type 1. Each row is set per sprite.
 
 ## Art status (2026-12-31)
 All five FFHacktics sets are converted for HD with Scale2x: Paladin, Guardian, Gambler, Rogue and Enchanter, both
 genders. The sheets (`*_sheet1.bin`, `*_sheet2.bin`) and palette previews are in art/hd/; nearest-neighbour copies are
 in art/hd/nearest/.
 - **Left for HD:** nothing. The 16-row palettes come straight from each .spr (5 body rows; Gambler 8 / 6).
-- **Left for classic mode:** re-packing each .spr into the game's classic layout. The run-length format is documented
-  in the TIC reference.
+- **Classic mode:** not supported (HD only).
 - **Licence:** the art stays git-ignored until each author's terms are read (credits in art/CREDITS.md). The build
   copies it into the local install only.
 
@@ -135,8 +137,21 @@ in art/hd/nearest/.
 6. Test, in one launch: a party unit in each prestige job (list cell, header figure, formation, battle), enemy vs ally
    colours, and a stock battle that might use sprites 94 / 95.
 
-**Effort:** about 1–1.5 days of code for steps 1–5, plus one test run. Classic-mode re-packing is half a day more, and
-can wait.
+**Effort:** about 1–1.5 days of code for steps 1–5, plus one test run.
+
+## Built and seen in game (2026-12-31, commits c6cab13, 43f4e3e, 58f31ab)
+- Steps 1–5 are built in PrestigeLooks.cs; tools/install_sprites.py writes the local files.
+- Jeanne as a Sacred Blade (female Rogue, sprite 95, HD entries 2452/2453): the Rogue figure shows in the party grid,
+  the status header, the job roster cell, formation and the battle map. **tex_2450+ loads.**
+- Two fixes from the run:
+  - Battle colours: the battle loader reads the classic file again (0x26FE7B) into its own buffer; without a second
+    palette hook the unit drew solid red (row 95's own file). Fixed.
+  - Battle portrait: the battle face number is the look's sprite number, and 94/95 have no face; it showed blank. The
+    parent's sprite number is stored instead, until B6 ships faces. Fixed (seen after a fresh battle start; a battle
+    resumed from its autosave keeps the face it saved).
+- Not seen yet: Holy Knight, Divine Knight, Machinist and Seer (no unit in those jobs on the test save), and an enemy
+  in a prestige job (team colours).
+- Tests switches: noownsprites.txt (all off), noownsprites2450.txt (Sacred Blade and Seer back to the parent figure).
 
 ## B6: prestige face portraits (planned after B4) (Regabond 2026-12-31, "yes add that to the list")
 - **Goal:** each prestige job shows its own face instead of its parent's on the job screen, status and unit card.
