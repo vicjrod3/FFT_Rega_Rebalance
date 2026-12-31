@@ -755,6 +755,10 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <JPCost>80</JPCost>
     </Ability>
     <Ability>
+      <Id>169</Id> <!-- Heaven's Wrath: Seer prestige job (Regabond 2026-12-31), priced like the cheapest Holy Sword / Unyielding Blade -->
+      <JPCost>80</JPCost>
+    </Ability>
+    <Ability>
       <Id>171</Id> <!-- Adamantine Blade / 金剛七剣 / Vortex adamantin / Adamant-Klinge -->
       <JPCost>120</JPCost>
     </Ability>
@@ -772,6 +776,10 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Ability>
     <Ability>
       <Id>176</Id> <!-- Nether Ashura / 裏阿修羅 / Exo-Brasier empyréen / Aruhsa -->
+      <JPCost>80</JPCost>
+    </Ability>
+    <Ability>
+      <Id>175</Id> <!-- Hell's Wrath: Seer prestige job (Regabond 2026-12-31), priced like the cheapest Holy Sword / Unyielding Blade -->
       <JPCost>80</JPCost>
     </Ability>
     <Ability>

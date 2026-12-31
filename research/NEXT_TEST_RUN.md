@@ -375,3 +375,8 @@ With Logs\enable.txt:
     - The 3 old arrows are gone (Dragoon→Samurai, Summoner→Bard, Dragoon→Dancer).
     - No other arrow or panel moved.
     - Tests\nostalearrows.txt brings the 3 arrows back.
+20. **Dark Knight's new spells:**
+    - A Dark Knight's ability list shows Blind, Silence, Sleep, Break, Dispel and Zombie after its own five, with JP
+      costs (20 / 40 / 70 / 120 / 120 / 60).
+    - They can be learned and used, and they hit at weapon range.
+    - Tests\nodkspells.txt removes them.

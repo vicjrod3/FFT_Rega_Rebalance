@@ -784,3 +784,7 @@ My calls inside it:
     (proposal: Samurai).
 - **Sacred Blade:** stays on Thief, with its 5 actions in positions 7 and 9–12 (Regabond, 2026-12-31).
 - **Prestige sprites (Regabond 07:34):** yes to the recommendation. Each prestige job gets a recolour of its parent HD sheet on its own sprite pair, with a new palette file and team colours kept.
+- **Spellblade (Regabond 07:49, "DK gets 6"):** Dark Knight gets Blind, Silence, Sleep, Break, Dispel and Zombie in
+  positions 5–10 of skillset 224 (DarkKnightKit.cs). Samurai is unchanged.
+- **Seer JP:** Heaven's Wrath and Hell's Wrath are priced at 80 JP (AbilityData; my proposal, approved through the
+  coordinator).
