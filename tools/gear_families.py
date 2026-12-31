@@ -59,17 +59,33 @@ s = set_fields(s, 'ItemEquipBonus', 50, [], "Lamia's Harp")
 s = set_fields(s, 'ItemEquipBonus', 84, [], 'Platinum Shield')
 s = set_fields(s, 'ItemEquipBonus', 82, [], 'Kiyomori, Diamond Armor, Diamond Shield, Diamond Helm')
 s = set_fields(s, 'ItemEquipBonus', 11, [], 'Green Beret, Lambent Hat, Akademy Blade')
+s = set_fields(s, 'ItemEquipBonus', 81, [('SpeedBonus', 0)], 'Ninja Gear (Speed trimmed: Speed cap +3, 2026-12-31)')
 s = s.replace('Wizard Clothing, Silken Robe, Luminous Robe, Mage\'s Cloak -->', 'Wizard Clothing, Silken Robe, Luminous Robe, Mage\'s Cloak, Rod, Oak Staff -->')
 wr(p, s)
 p = os.path.join(TAB, 'WotLItemEquipBonusData.xml'); s = rd(p)
 for row, f, v, c in ((87, 'MABonus', 3, 'Dreamwaker'), (89, 'MABonus', 3, 'Crown Scepter'),
-                     (92, 'SpeedBonus', 1, 'Acacia Hat'), (93, 'MABonus', 2, 'Brass Coronet')):
+                     (92, 'SpeedBonus', 1, 'Acacia Hat'), (93, 'MABonus', 2, 'Brass Coronet'),
+                     (97, 'SpeedBonus', 0, 'Mirage Vest')):
     s = set_fields(s, 'ItemEquipBonus', row, [(f, v)], f'{c} (stacking trim 2026-12-30)')
 wr(p, s)
 p = os.path.join(TAB, 'WotLItemWeaponData.xml'); s = rd(p)
 s = set_fields(s, 'ItemWeapon', 266, [('Elements', 'Holy')])
 wr(p, s)
-EB = {118: 0, 149: 54, 166: 2, 178: 70, 182: 79, 151: 82}
+# MA cap +7 (Regabond 2026-12-31): Wizard's Robe and Magepower Gloves go from row 14 (MA +2) to row 1 (MA +1);
+# the MA +2/+3 weapons can't be dual-wielded any more (TwoSwords dropped), so two of them can't stack.
+NODUAL = {30: 'Throwable, TwoHands, Striking', 56: 'TwoHands, Striking', 63: 'TwoHands, Striking', 66: 'TwoHands, Striking'}
+NODUAL_W = {269: 'TwoHands, Striking', 270: 'TwoHands, Striking', 271: 'TwoHands, Striking', 272: 'TwoHands, Striking'}
+p = os.path.join(TAB, 'ItemWeaponData.xml'); s = rd(p)
+for k, fl in NODUAL.items(): s = set_fields(s, 'ItemWeapon', k, [('AttackFlags', fl)])
+wr(p, s)
+p = os.path.join(TAB, 'WotLItemWeaponData.xml'); s = rd(p)
+for k, fl in NODUAL_W.items(): s = set_fields(s, 'ItemWeapon', k, [('AttackFlags', fl)])
+wr(p, s)
+p = os.path.join(TAB, 'ItemEquipBonusData.xml'); s = rd(p)
+s = set_fields(s, 'ItemEquipBonus', 14, [], "Runeblade, Wizard's Rod, Mage's Staff, Celebrant's Miter")
+s = s.replace("Luminous Robe, Mage's Cloak, Rod, Oak Staff -->", "Luminous Robe, Mage's Cloak, Rod, Oak Staff, Wizard's Robe, Magepower Gloves -->")
+wr(p, s)
+EB = {118: 0, 149: 54, 166: 2, 178: 70, 182: 79, 151: 82, 202: 1, 217: 1}
 for p in glob.glob(os.path.join(MOD, '**', 'ItemData.xml'), recursive=True):
     s = rd(p)
     s = re.sub(r'<EquipBonusId>79</EquipBonusId>', '<EquipBonusId>1</EquipBonusId>', s)  # Rod, Oak Staff -> row 1
@@ -94,6 +110,10 @@ def replace_or_add(lines, old_prefix, new):
     tier = [i for i, l in enumerate(lines) if l.startswith('<color=151>Tier:') or l.startswith('<color=151>Scaling:')]
     lines.insert(tier[0] if tier else len(lines), new); return lines
 EDITS = {
+    202: lambda L: eq_edit(L, lambda x: 'MA +1' if x == 'MA +2' else x),
+    217: lambda L: eq_edit(L, lambda x: 'MA +1' if x == 'MA +2' else x),
+    197: lambda L: eq_edit(L, lambda x: None if x == 'Speed +1' else x),
+    303: lambda L: [l.replace('raises speed and grants immunity', 'grants immunity') for l in L],
     65: lambda L: eq_edit(L, lambda x: 'PA +1' if x == 'PA +2' else x),
     118: lambda L: eq_edit(L, lambda x: None if x == 'Speed +1' else x),
     207: lambda L: eq_edit(L, lambda x: None if x == 'PA +2' else x),

@@ -24,7 +24,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
   <Version>1</Version>
   <Entries>
     <ItemEquipBonus>
-      <Id>1</Id> <!-- Mythril Sword, Mythril Gun, Mythril Bow, Catskin Bag, Wizard's Hat, Mythril Vest, Wizard Clothing, Silken Robe, Luminous Robe, Mage's Cloak, Rod, Oak Staff -->
+      <Id>1</Id> <!-- Mythril Sword, Mythril Gun, Mythril Bow, Catskin Bag, Wizard's Hat, Mythril Vest, Wizard Clothing, Silken Robe, Luminous Robe, Mage's Cloak, Rod, Oak Staff, Wizard's Robe, Magepower Gloves -->
       <MABonus>1</MABonus>
     </ItemEquipBonus>
     <ItemEquipBonus>
@@ -97,7 +97,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <InnateStatus>None</InnateStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>14</Id> <!-- Runeblade, Wizard's Rod, Mage's Staff, Celebrant's Miter, Wizard's Robe, Magepower Gloves -->
+      <Id>14</Id> <!-- Runeblade, Wizard's Rod, Mage's Staff, Celebrant's Miter -->
       <MABonus>2</MABonus>
       <SpeedBonus>0</SpeedBonus>
     </ItemEquipBonus>
@@ -466,8 +466,8 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <ImmuneStatus>Disable, Immobilize</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>81</Id> <!-- Ninja Gear -->
-      <SpeedBonus>1</SpeedBonus>
+      <Id>81</Id> <!-- Ninja Gear (Speed trimmed: Speed cap +3, 2026-12-31) -->
+      <SpeedBonus>0</SpeedBonus>
       <StartingStatus>Invisible</StartingStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>

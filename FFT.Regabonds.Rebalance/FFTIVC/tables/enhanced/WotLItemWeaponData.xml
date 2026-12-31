@@ -87,18 +87,22 @@
     </ItemWeapon>
     <ItemWeapon>
       <Id>269</Id>
+      <AttackFlags>TwoHands, Striking</AttackFlags>
       <Power>3</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>270</Id>
+      <AttackFlags>TwoHands, Striking</AttackFlags>
       <Power>3</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>271</Id>
+      <AttackFlags>TwoHands, Striking</AttackFlags>
       <Power>2</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>272</Id>
+      <AttackFlags>TwoHands, Striking</AttackFlags>
       <Power>2</Power>
     </ItemWeapon>
   </Entries>

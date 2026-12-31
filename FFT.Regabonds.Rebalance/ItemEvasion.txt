@@ -56,12 +56,12 @@
 194 10 0  # Jujitsu Gi
 195 6 4  # Power Garb
 196 4 0  # Gaia Gear
-197 0 0  # Ninja Gear
+197 7 0  # Ninja Gear
 198 8 2  # Black Garb
 199 7 0  # Rubber Suit
 200 0 16  # Hempen Robe
 201 3 7  # Silken Robe
-202 0 4  # Wizard's Robe
+202 1 9  # Wizard's Robe
 203 2 5  # Chameleon Robe
 204 0 1  # White Robe
 205 1 0  # Black Robe

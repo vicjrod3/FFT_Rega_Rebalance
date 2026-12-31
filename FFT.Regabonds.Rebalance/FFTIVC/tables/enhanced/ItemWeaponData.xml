@@ -184,6 +184,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>30</Id> <!-- Runeblade -->
+      <AttackFlags>Throwable, TwoHands, Striking</AttackFlags>
       <Power>5</Power>
     </ItemWeapon>
     <ItemWeapon>
@@ -327,6 +328,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>56</Id> <!-- Wizard's Rod -->
+      <AttackFlags>TwoHands, Striking</AttackFlags>
       <Power>2</Power>
       <Evasion>5</Evasion>
       <Formula>2</Formula>
@@ -367,6 +369,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>63</Id> <!-- Mage's Staff -->
+      <AttackFlags>TwoHands, Striking</AttackFlags>
       <Power>3</Power>
       <Evasion>20</Evasion>
       <Formula>2</Formula>
@@ -389,6 +392,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>66</Id> <!-- Staff of the Magi -->
+      <AttackFlags>TwoHands, Striking</AttackFlags>
       <Power>3</Power>
     </ItemWeapon>
     <ItemWeapon>

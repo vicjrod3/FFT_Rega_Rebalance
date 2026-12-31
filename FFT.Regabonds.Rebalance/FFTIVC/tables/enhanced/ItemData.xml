@@ -664,7 +664,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>202</Id> <!-- Wizard's Robe / ましゅつしのろーふ / robe denchanteur / zauberumhang -->
-      <EquipBonusId>14</EquipBonusId>
+      <EquipBonusId>1</EquipBonusId>
       <Price>1700</Price>
     </Item>
     <Item>
@@ -743,7 +743,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>217</Id> <!-- Magepower Gloves / まりょくのこて / gants mystiques / magus-handschuh -->
-      <EquipBonusId>14</EquipBonusId>
+      <EquipBonusId>1</EquipBonusId>
       <Price>3200</Price>
     </Item>
     <Item>

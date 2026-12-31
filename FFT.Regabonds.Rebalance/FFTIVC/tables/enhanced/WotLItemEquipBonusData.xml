@@ -39,5 +39,9 @@
       <Id>93</Id> <!-- Brass Coronet (stacking trim 2026-12-30) -->
       <MABonus>2</MABonus>
     </ItemEquipBonus>
+    <ItemEquipBonus>
+      <Id>97</Id> <!-- Mirage Vest (stacking trim 2026-12-30) -->
+      <SpeedBonus>0</SpeedBonus>
+    </ItemEquipBonus>
   </Entries>
 </ItemEquipBonusTable>

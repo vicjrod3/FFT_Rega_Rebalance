@@ -639,3 +639,13 @@ My calls inside it:
   - 54 is now Golden Helm, 70 Golden Armor and 79 Crystal Mail.
   - Rod and Oak Staff moved from 79 to the identical row 1.
   - No free rows are left.
+
+## 2026-12-31: gear stacking caps (Regabond): PA +5, MA +7, Speed +3
+- **PA:** already +5, no change.
+- **Speed (+4 -> +3):** Ninja Gear and Mirage Vest lose Speed +1. Ninja Gear keeps Invisible and goes back to 7/0
+  evasion; Mirage Vest keeps its immunities.
+- **MA (+9 -> +7, dual +12 -> +8):**
+  - Wizard's Robe and Magepower Gloves go from +2 to +1. Wizard's Robe evasion goes from 0/4 to 1/9.
+  - The MA +2/+3 weapons can't be dual-wielded any more (TwoSwords off): Runeblade, Wizard's Rod, Mage's Staff,
+    Staff of the Magi, Nirvana, Dreamwaker, Stardust Rod, Crown Scepter.
+  - Dual +8 only via the Materia Blade+ (a single bonus copy; flags not read, left alone).

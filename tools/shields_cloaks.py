@@ -68,12 +68,12 @@ ITEMS = {
     194: ('Jujitsu Gi', 'body', 2, 0, 10, 0, None, None),
     195: ('Power Garb', 'body', 2, 0, 6, 4, None, None),
     196: ('Gaia Gear', 'body', 4, 0, 4, 0, None, None),
-    197: ('Ninja Gear', 'body', 6, 0, 0, 0, None, None),
+    197: ('Ninja Gear', 'body', 3, 0, 7, 0, None, None),        # Speed +1 trimmed (Speed cap +3, 2026-12-31)
     198: ('Black Garb', 'body', 2, 0, 8, 2, None, None),
     199: ('Rubber Suit', 'body', 3, 0, 7, 0, None, None),
     200: ('Hempen Robe', 'body', 0, 0, 0, 16, 0, None),             # plain now (drops MA +1)
     201: ('Silken Robe', 'body', 2, 0, 3, 7, None, None),
-    202: ("Wizard's Robe", 'body', 4, 0, 0, 4, None, None),
+    202: ("Wizard's Robe", 'body', 2, 0, 1, 9, None, None),      # MA +2 -> +1 (MA cap +7, 2026-12-31)
     203: ('Chameleon Robe', 'body', 3, 0, 2, 5, None, None),
     204: ('White Robe', 'body', 5, 0, 0, 1, None, None),
     205: ('Black Robe', 'body', 5, 0, 1, 0, None, None),

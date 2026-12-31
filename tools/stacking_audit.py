@@ -63,6 +63,7 @@ def dataset(commit, ours=True):
     if ours: gear.append(('any knife (+1 once)', 'weapon', 0, 0, 1))  # our code: knives give Speed +1 once
     return gear
 
+NODUAL_NAMES = set()
 def maxima(gear):
     res = {}
     for k, idx in (('PA', 2), ('MA', 3), ('Speed', 4)):
@@ -72,12 +73,18 @@ def maxima(gear):
         for s in best: best[s] = sorted(set(best[s]), reverse=True)
         w = best.get('weapon', [])
         one = sum(best[s][0][0] for s in best)
-        dual = one - (best['shield'][0][0] if 'shield' in best else 0) + (w[1][0] if len(w) > 1 and k != 'Speed' else 0)
+        dw = sorted([(g[idx], g[0]) for g in gear if g[1] == 'weapon' and g[idx] > 0 and g[0] not in NODUAL_NAMES], reverse=True)
+        pair = (dw[0][0] + dw[1][0]) if len(dw) > 1 and k != 'Speed' else (dw[0][0] if dw else 0)
+        dual = one - (best['shield'][0][0] if 'shield' in best else 0) - (w[0][0] if w else 0) + pair
         res[k] = (one, max(one, dual), best)
     return res
 
 SETS = [('Base (≈ vanilla)', dataset(None, ours=False)), ('Ours before trims', dataset(BEFORE)), ('Ours now', dataset(None))]
-M = [(n, maxima(g)) for n, g in SETS]
+M = []
+for n, g in SETS:
+    NODUAL_NAMES.clear()
+    if n == 'Ours now': NODUAL_NAMES.update({'Runeblade', "Wizard's Rod", "Mage's Staff", 'Staff of the Magi', 'Nirvana', 'Dreamwaker', 'Stardust Rod', 'Crown Scepter'})
+    M.append((n, maxima(g)))
 # Lv50 stat for scale: our growth (raw 6, C 40, x100%) gives 13; vanilla research (formula_map.md) uses raw 10.3
 OURS50, VAN50 = 13, 10.3
 def hits(base_hits, stat, plus): return base_hits * stat / (stat + plus)
@@ -88,6 +95,14 @@ out = ['# Gear stacking: PA, MA and Speed', '', '*(tools/stacking_audit.py; reru
        'The figures are the most one unit can stack from gear: weapon, shield, head, body and accessory. Dual wield',
        'swaps the shield for a second weapon. Support abilities and statuses (Haste) aren\'t counted.', '',
        '"Base" is the game\'s own table from the v2.3 dump plus WotL Restoration\'s WotL items. It stands in for vanilla.', '',
+       '## Standing rule (Regabond 2026-12-31)', '',
+       '- **Soft caps for the best gear combination:** PA +5, MA +7, Speed +3.',
+       '- Every gear change reruns this script, and its maxima must stay at or under the caps.',
+       '- **Dual wield:** the MA +2 and +3 weapons (Runeblade, Wizard\'s Rod, Mage\'s Staff, Staff of the Magi, Nirvana,',
+       '  Dreamwaker, Stardust Rod, Crown Scepter) can\'t be dual-wielded. Their TwoSwords flag is off, so two of them',
+       '  can\'t stack.',
+       '- **Dual wield +8:** the only route is the Materia Blade+ (MA +3, a single bonus copy) paired with a MA +1 weapon.',
+       '- **Knives** give Speed +1 once (code), even with two.', '',
        '## Max from gear', '', '| Stat | ' + ' | '.join(n for n, _ in M) + ' |', '|---|' + '---|' * len(M)]
 for k in ('PA', 'MA', 'Speed'):
     out.append(f'| {k} | ' + ' | '.join(f'+{m[k][0]}' + (f' (dual +{m[k][1]})' if m[k][1] != m[k][0] else '') for _, m in M) + ' |')
