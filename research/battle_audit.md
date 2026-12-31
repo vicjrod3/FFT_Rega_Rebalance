@@ -151,7 +151,7 @@ plausibly have by then:
 - Ch2 from L13: tier 2 (Time Mage, Mystic, Orator, Geomancer, Lancer).
 - Ch3 from L24: Samurai, Ninja, Summoner. Arithmetician and Performer start in Ch4.
 - Ch4: Mime from L36, Dark Knight (WotL) from L45.
-"(tier)" marks a swap changed by this rule.
+"(tier)" marks a swap changed by this rule. Regabond's own picks override it where he says so. Chapter 1 is locked except BA8, which waits on the Archer position check.
 Roster by chapter (the jobs available in principle):
 - Ch1: Squire, Chemist, Knight, Archer, Monk, White/Black/Time Mage, Thief, Orator, Geomancer, Lancer.
 - Ch2 adds Mystic and Summoner.
@@ -166,9 +166,9 @@ Roster by chapter (the jobs available in principle):
 | 385 Dorter Slums (L3) | Archer ×3, Black Mage ×2, Knight; White Knight | **BA8** one Black Mage (slot 7, L2) → White Mage. All three Archers stay. The high-ground corner Archer teaches bows and range (**lesson unit, never swap**). The ENTD rows don't say which Archer slot it is: the battle's real positions come from its scenario setup (the ENTD only lists x 0, y 3–5), so no Archer is touched. |
 | 386 Sand Rat's Sietch (L3) | Knight ×3, Monk ×2, Archer | **BA9** one Knight → Squire (Stand Fast / Defend). |
 | 395 Brigands' Den (L5) | Thief ×3, White Mage ×2; Knight | **BA10** one Thief → Archer (tier: no Time Mage in the vanilla fight). |
-| 399 Lenalian Plateau (L5) | Knight ×2, Black Mage ×2, Time Mage; Knight | **BA11** one Knight → Monk (tier). |
+| 399 Lenalian Plateau (L5) | Knight ×2, Black Mage ×2, Time Mage; Knight | **BA11** one Knight → Mystic (Regabond's pick; overrides the tier rule). |
 | 400 Windmill Shed (L6) | Monk ×2, Knight; White Knight, Chocobo | **BA12** the two Monks get different ability sets (one with Inner Calm). |
-| 401 Ziekden (L8) | Knight ×4, Black Mage ×2; Knights, Zalbag | **BA13** one Knight → Archer (tier), one Knight → Squire (Defend). BA1 for Zalbag. |
+| 401 Ziekden (L8) | Knight ×4, Black Mage ×2; Knights, Zalbag | **BA13** one Knight → Lancer (Regabond's pick; overrides the tier rule), one Knight → Squire (Defend). BA1 for Zalbag. |
 
 ### Chapter 2
 | Battle | Enemies now | Recommendation |
