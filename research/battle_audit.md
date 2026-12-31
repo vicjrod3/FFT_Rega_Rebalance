@@ -238,6 +238,94 @@ start; Samurai, Ninja and Summoner from L24.
 | 432 Riovanes Keep | Belias summons, Wiegraf | BA1, BA3 (built). | — |
 | 433 Riovanes Roof | Elmdor, Celia, Lettie | BA1 (built). | — |
 
+#### Ch3 secondaries revised: every skillset shown (Regabond, 2026-12-31)
+In Ch3 the tier rule doesn't apply to secondaries. Primary jobs stay as locked. The secondaries below replace the ones
+in the rows above where they differ. Reactions, supports, movement and the "why" lines stay unless noted.
+
+**417 Gollund**
+- Thief A: **Speechcraft** (Threaten, Praise).
+- Thief B: Fundaments (Steel).
+- Chemist A: White Magicks.
+- Chemist B: **Throw** (knives from the slope) + Throw Items.
+- Geomancer: **Martial Arts**.
+
+**420 Postern**
+- Knight A: Time Magicks.
+- Knight B: Fundaments (Steel) + Guardian.
+- Knight C: **Iaido** + Parry (a Knight drawing blades).
+- Monk A: **Mystic Arts** (Doubt Faith on your casters, shielding Zalmo) + Counter.
+- Monk B: Items + Throw Items.
+
+**422 Vaults 2nd**
+- Dragoon A: Fundaments.
+- Dragoon B: Items.
+- Ninja: **Steal**.
+- Time Mage A: **Black Magicks** + Swiftspell.
+- Time Mage B: **Summon** + Critical Quick.
+- Chemist: Time Magicks.
+
+**423 Vaults 3rd**
+- Geomancer (slot 1): **Arts of War**.
+- Knight (slot 2): Martial Arts + Parry.
+- Archer A: Items + Throw Items.
+- Archer B: **Jump** (it leaps off the shelves).
+- Summoner: Time Magicks.
+
+**424 Vaults 1st**
+- Lancer: Items.
+- White Mage: Time Magicks.
+- Knight A: Fundaments + Guardian.
+- Knight B: Martial Arts + Counter.
+- Knight C: **Jump** + Parry.
+- Black Mage: Time Magicks + Swiftspell.
+
+**426 Grogh**
+- Performer: Performance.
+- Squire: **Bardsong** as its secondary, a second Battle Chant singer.
+- Knight: Fundaments (Steel) + Guardian.
+- Chemist A: Throw Items.
+- Chemist B: Black Magicks.
+- Thief: Items.
+
+**428 Yardrow**
+- Time Mage: Black Magicks.
+- Ninja A: Steal.
+- Ninja B: Fundaments.
+- Ninja C: Items.
+- Summoner: **White Magicks**.
+
+**430 Yuguewood:** unchanged (the undead coven with Death).
+
+**431 Riovanes Gate**
+- Samurai: **Arts of War** + Doublehand.
+- Geomancer: Items.
+- Knight A: Fundaments + Guardian.
+- Knight B: Martial Arts + Counter.
+- Knight C: Time Magicks (Haste on the Samurai).
+- Archer A: Items + Throw Items.
+- Archer B: **Geomancy**.
+
+| Skillset | As a secondary in Ch3 | Also as a primary |
+|---|---|---|
+| Fundaments | 417, 420, 422, 424, 428, 431 | 426 Squire |
+| Items | 420, 422, 423, 424, 426, 428, 431 | 417 Chemists |
+| Arts of War | 423, 431 | the Knights |
+| Martial Arts | 417, 423, 424, 431 | 420 Monks |
+| White Magicks | 417, 428 | 424 White Mage |
+| Black Magicks | 422, 426, 428 | 430 undead mages |
+| Time Magicks | 420, 422, 423, 424, 431 | 422, 428, 430 Time Mages |
+| Summon | 422 | 423, 428 Summoners |
+| Steal | 422, 428 | 417, 426 Thieves |
+| Speechcraft | 417 | 417 Orator |
+| Mystic Arts | 420 | — |
+| Geomancy | 431 | 417, 423, 431 Geomancers |
+| Jump | 423, 424 | 422 Dragoons, 424 Lancer |
+| Iaido | 420 | 431 Samurai |
+| Throw | 417 | 422, 428 Ninjas |
+| Performance (Bardsong) | 426 | 426 Performer |
+| Aim | — (needs a bow) | 423, 424, 426, 431 Archers |
+| Arithmeticks | left out (the AI aims Math Skill badly; AI4) | — |
+
 ### Chapter 4 (team loadouts, for Regabond's review)
 Every job is available: Arithmetician and Performer from the start, Mime from L36, Dark Knight (WotL) from L45.
 Loadouts lean on the late abilities: Encore Step, Dread March, Dual Wield and Doublehand, Swiftspell, and reactions
