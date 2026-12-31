@@ -125,3 +125,27 @@ Before building J3:
 1. Read Job_IdToIndex's callers and the learn screen's slot listing, to confirm that slots 9–14 of a job show and save
    correctly.
 2. Check gear_rules.md for the weapon needs.
+
+## How WotL Restoration's Dark Knight and Onion Knight got in (2026-12-31)
+Read from TIC (exe) and WotL Restoration's ModConfig, table data and DLL strings only, no source.
+
+**Already in the stock IVC exe** (left over from WotL):
+- Job_IdToIndex maps 160/161 to progress slots 20/21, and every save record already has those slots. TIC notes they
+  can hold data even in a stock save.
+- JobList_Build's loop already emits 160 and 161 (ids 75..93, then 160, 161).
+- Unit_BuildJobUnlockMask has a story check for the two hidden jobs.
+- The look formula special-cases 160/161/164.
+- The Dark Knight skillset (224) is built in.
+- Job rows and text exist for 160–168: Dark Knight, Onion Knight, Sky Pirate, Game Hunter and others.
+
+**Added by the mod:** the DLL names a DarkKnightSlot, a JobListFn with JOB_LIST_SIGNATURE, JOB_JP_SIGNATURE,
+UnitUnlocks, OnionKnightMastered and "Cast job levels". So the mod:
+- hooks the job list, JP and unlock code to switch on what the game already had;
+- adds the items and characters as table data.
+
+The Job Tree still has no panel for them; they're in the job change list only.
+
+**Room for more?** No. The mod used the two spare slots the game had reserved (20/21). It didn't widen anything. The
+ceiling stays at 22 progress slots, so its path doesn't open more. J2 (the freed Dancer slot) and J3 (prestige jobs on
+a parent's slot) remain the routes. J3 can follow its approach: hook Job_IdToIndex and the job list loop, list the job
+like Dark Knight (job change list, no tree panel).
