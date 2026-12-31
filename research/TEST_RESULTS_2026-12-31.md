@@ -90,5 +90,13 @@ saved by hand; every battle was left with "Return to World Map" or ended in a wi
 | 27 | P3 survive | **Pass after a fix.** First build: "survived 6 turns - won" came at the start of the 6th turn. Now the win comes at the next turn start after the 6th turn. A second run counted turns 4-6 five seconds apart after the wave appeared; a turn now counts only when the turn unit changes (log shows the unit). Victory screen and "gil: battle end" followed both times. |
 | 27 | P4 reinforcements | **Pass.** Survive with 2 waiting enemies: "reinforcement entry 3 at (5,11) - on the field" and entry 4 at (6,12), right after the party's 3rd turn. |
 | 28 | E14 | **Pass.** Console: "HD looks (test): ON" (no more "left off"). |
-| 28 | Prestige portraits | **Bug.** Jeanne as a Sacred Blade (own sprite) has a blank portrait box in the battle HUD and the status screen. Not yet checked with hdlooks.txt off. |
+| 28 | Prestige portraits | **Bug, fixed and seen.** The blank box came only in a battle resumed from its autosave with HD looks on (a fresh battle showed the Rogue face, and so did HD looks off). E14 moved the face table, but the battle save/resume copy (BattleCapture_CopyFaceValues, 0x304BEC) still used the old one, so a resume put the faces where nothing reads them. Its six operands now point at the new table (its two movaps became movups: our table isn't 16-byte aligned). Seen after the fix: a mid-battle autosave made on the new build reloads with Jeanne's face and every face in the turn order. An autosave made on an older build with HD looks on still resumes blank once (the faces it holds were never written). |
 | R7 | Victory gil | Log: "gil: battle end, total 97265" and "total 111165" (the 13,900 win shown on the victory page). |
+
+Checks 1-16 of the level-scale list (NEXT_TEST_RUN.md, "1. Load" to "16. Hidden invisible enemies"), from tonight's logs:
+- Seen: 1 (load line), 2 (E7 "party level 47 (5 highest: 49 48 47 45 45; game's rule: 49)"), 8 (Hard console line), 11
+  (AI1/AI2 console lines; behaviour not watched).
+- Partly: 7 (random squads redraw lines; the new jobs weren't inspected), 12 (Tactician enemies at Lv 49 against a party
+  of 47; not compared with Normal).
+- Unseen: 3 (E5 story level floor), 4 (E2 poach drops), 5 (E3 lieutenant pieces), 6 (E4 Deep Dungeon loot), 9 (Death
+  heals undead), 13 (AI3 Arithmetician), 14 (Valmafra), 15 and 16 (invisible enemies). There is no check 10.

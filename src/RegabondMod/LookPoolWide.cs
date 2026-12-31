@@ -24,8 +24,8 @@ namespace FFT.Regabonds.Rebalance;
 /// </list>
 /// Every site is checked against the stock bytes first: any mismatch (another mod's patch, a game update) leaves
 /// everything stock, with a log line. Nothing runs per frame on our side: all of it is code and data the game runs.
-/// Open (from the reference): a mid-battle resume copies 10 face values, so records 10..14 may show a wrong portrait
-/// after a resume.</summary>
+/// The battle capture (save and resume) copies the first 10 face values to and from our table; records 10..14 aren't in
+/// the capture, so they may show a wrong portrait after a resume.</summary>
 internal static unsafe class LookPoolWide
 {
     public static bool On { get; private set; }
@@ -57,6 +57,15 @@ internal static unsafe class LookPoolWide
     {
         (0x1f3902, 7, false), (0x210c83, 7, true), (0x214168, 8, false), (0x215093, 7, false), (0x21567c, 7, false), (0x21fd29, 7, false),
         (0x22197d, 8, false), (0x22992c, 8, false), (0x26e88b, 7, false), (0x26e9bb, 7, false), (0x2e0536, 8, false), (0x339789, 7, false), (0x398dfa, 7, false),
+    };
+    // BattleCapture_CopyFaceValues (0x304BEC): the ten face values to / from the battle capture (save and resume);
+    // (site, length, offset into the table, opcode byte to put at +1 or 0). movaps needs 16-byte alignment, which our
+    // table doesn't have, so the two movaps become movups (same length). Without this a battle resumed from its
+    // autosave restored the faces into the old table and showed blank portraits (2026-12-31).
+    private static readonly (int at, int len, int off, byte op)[] CaptureSites =
+    {
+        (0x304c1e, 7, 0x00, 0x11), (0x304c29, 7, 0x10, 0x11), (0x304c35, 8, 0x20, 0),   // restore: capture -> table
+        (0x304cbb, 7, 0x00, 0x10), (0x304cc5, 7, 0x10, 0x10), (0x304cd0, 8, 0x20, 0),   // save: table -> capture
     };
     // "cmp pool, 10" in the ten face readers: (site, length); the immediate is the last byte
     private static readonly (int at, int len)[] FaceTests =
@@ -125,6 +134,11 @@ internal static unsafe class LookPoolWide
             else SetDisp(b, s.at, s.len, s.rip, face);
         }
         foreach (var t in FaceTests) Write(b + t.at + t.len - 1, new[] { (byte)FaceCount });
+        foreach (var c in CaptureSites)
+        {
+            if (c.op != 0) Write(b + c.at + 1, new[] { c.op });
+            SetDisp(b, c.at, c.len, true, face + c.off);
+        }
 
         // texture pass: slot cap 378 -> 458; the mark loop marks only slots 0..378
         Write(b + 0x4161E5 + 3, BitConverter.GetBytes(378 + 16 * (NewCount - StockCount)));
@@ -264,6 +278,9 @@ internal static unsafe class LookPoolWide
         }
         foreach (int at in CountImms) if (*(byte*)(b + at) != StockCount) return $"0x{at:X}";
         foreach (var t in FaceTests) if (*(byte*)(b + t.at + t.len - 1) != 10) return $"0x{t.at:X}";
+        foreach (var c in CaptureSites)
+            if (Target(b, c.at, c.len, true) != OldFace + c.off || *(byte*)(b + c.at + 1) != (c.len == 7 ? (c.op == 0x11 ? 0x29 : 0x28) : 0x0F))
+                return $"0x{c.at:X}";
         return null;
     }
 
