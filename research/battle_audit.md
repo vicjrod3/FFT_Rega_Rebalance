@@ -138,6 +138,12 @@ Format: generic jobs now → BA swap. Named units stay. Gear stays auto unless s
 Swaps rework (Regabond, 2026-12-31): spread the swaps over the full chapter-appropriate roster. Oil Flask Chemists
 are rare, two in the whole game (BA36, BA38), both next to Black Mages. Each swap adds at most one look; every battle
 stays inside its 9-look story budget. Letters (BA15b) mark the extra swaps of one battle.
+**Lesson rule (Regabond, 2026-12-31):** never swap a unit that teaches a terrain or positional lesson (high-ground
+snipers, a unit guarding a choke point, a bridge or a ledge). Such units are flagged "lesson unit" in the tables.
+Story battles place their units through the scenario setup, not the ENTD x/y, so a lesson unit is identified from the
+battle as played. When the ENTD can't tell which slot it is, the swap goes to another unit type. Before the swaps are
+built, each battle's placements will be read from its scenario record and checked against this rule.
+
 **Tier rule (Regabond, 2026-12-31):** a battle's swaps use only jobs at or below the job-tree tier a party could
 plausibly have by then:
 - Ch1 (L1–8): base jobs only (Squire, Chemist, Knight, Archer, Monk, White/Black Mage, Thief). A Time Mage is allowed
@@ -157,7 +163,7 @@ Roster by chapter (the jobs available in principle):
 |---|---|---|
 | 388 Gariland (L1) | Squire ×4, Chemist | **BA6** keep vanilla. |
 | 389 Mandalia (L1) | Squire ×4, Thief, Red Panther | **BA7** one Squire → Archer. |
-| 385 Dorter Slums (L3) | Archer ×3, Black Mage ×2, Knight; White Knight | **BA8** one Archer → White Mage (Regabond). |
+| 385 Dorter Slums (L3) | Archer ×3, Black Mage ×2, Knight; White Knight | **BA8** one Black Mage (slot 7, L2) → White Mage. All three Archers stay. The high-ground corner Archer teaches bows and range (**lesson unit, never swap**). The ENTD rows don't say which Archer slot it is: the battle's real positions come from its scenario setup (the ENTD only lists x 0, y 3–5), so no Archer is touched. |
 | 386 Sand Rat's Sietch (L3) | Knight ×3, Monk ×2, Archer | **BA9** one Knight → Squire (Stand Fast / Defend). |
 | 395 Brigands' Den (L5) | Thief ×3, White Mage ×2; Knight | **BA10** one Thief → Archer (tier: no Time Mage in the vanilla fight). |
 | 399 Lenalian Plateau (L5) | Knight ×2, Black Mage ×2, Time Mage; Knight | **BA11** one Knight → Monk (tier). |
