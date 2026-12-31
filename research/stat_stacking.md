@@ -1,76 +1,113 @@
-# Gear stacking: PA, MA and Speed (tools/stacking_audit.py, 2026-12-30)
+# Gear stacking: PA, MA and Speed
 
-Regabond: "We don't want much stacking in PA, MA, or Speed."
+*(tools/stacking_audit.py; rerun after every gear change)*
 
-The best piece per slot, and the most one unit can stack (dual wield = two weapons; a two-hander or a shield
-replaces the second weapon). Gear only: support abilities and statuses (Haste) are not counted.
+Regabond: "We don't want much stacking in PA, MA, or Speed." Stacking should make finding fun combinations
+rewarding, but never be the best answer.
 
-## PA
+The figures are the most one unit can stack from gear: weapon, shield, head, body and accessory. Dual wield
+swaps the shield for a second weapon. Support abilities and statuses (Haste) aren't counted.
 
-| Slot | Best | Others with it |
-|---|---|---|
-| weapon | Zeus Mace +2 |  |
-| head | Headgear +1 | Headband +1, Circlet +1 |
-| body | Lordly Robe +2 | Power Garb +1, Jujitsu Gi +1 |
-| accessory | Genji Gloves +2 | Bracers +2, Tynar Rouge +1, Power Gauntlets +1, Diamond Bracelet +1, Cursed Ring +1 |
+"Base" is the game's own table from the v2.3 dump plus WotL Restoration's WotL items. It stands in for vanilla.
 
-**Most stacked:** weapon + shield + head + body + accessory = **+7**; dual wield instead of a shield: +7
+## Max from gear
 
-## MA
+| Stat | Base (≈ vanilla) | Ours before trims | Ours now |
+|---|---|---|---|
+| PA | +9 (dual +11) | +7 | +5 |
+| MA | +13 (dual +16) | +11 (dual +15) | +9 (dual +12) |
+| Speed | +6 | +5 | +4 |
 
-| Slot | Best | Others with it |
-|---|---|---|
-| weapon | Dreamwaker +4 | Crown Scepter +4, Stardust Rod +3, Staff of the Magi +3, Nirvana +3, Materia Blade Plus +3, Wizard's Rod +2, Runeblade +2, Mage's Staff +2, Rod +1, Oak Staff +1, Mythril Sword -- +1, Mythril Gun +1, Mythril Bow +1, Catskin Bag +1 |
-| head | Brass Coronet +3 | Celebrant's Miter +2, Wizard's Hat +1 |
-| body | Wizard's Robe +2 | Wizard Clothing +1, White Robe +1, Silken Robe +1, Mythril Vest +1, Luminous Robe +1, Black Robe +1 |
-| accessory | Magepower Gloves +2 | Genji Gloves +2, Tynar Rouge +1, Septième Sens +1, Red Shoes +1, Mage's Cloak +1, Cursed Ring +1 |
-| ? | Mythril Sword +1 |  |
+## Relative size (Lv50)
 
-**Most stacked:** weapon + shield + head + body + accessory = **+12**; dual wield instead of a shield: +16
+- A typical Lv50 PA or MA is about 13 in ours (raw 6, growth C 40) and about 10.3 in vanilla (formula_map.md).
+- So +1 is about 8% for us and 10% in vanilla: the two scales are close.
+- Physical damage grows with PA, and magic with MA. Hits to KO therefore shrink by stat / (stat + bonus).
+- A same-level KO takes 6 hits in our pacing.
 
-## Speed
+| Stat | Set | Max | % of a Lv50 stat | Hits to KO (balanced 6) |
+|---|---|---|---|---|
+| PA | Base (≈ vanilla) | +11 | 107% | 2.9 |
+| PA | Ours before trims | +7 | 54% | 3.9 |
+| PA | Ours now | +5 | 38% | 4.3 |
+| MA | Base (≈ vanilla) | +16 | 155% | 2.3 |
+| MA | Ours before trims | +15 | 115% | 2.8 |
+| MA | Ours now | +12 | 92% | 3.1 |
 
-| Slot | Best | Others with it |
-|---|---|---|
-| weapon | any knife (code: +1 once, even with two) +1 | Hardscale Bag +1 |
-| head | Acacia Hat +2 | Thief's Cap +1, Lambent Hat +1, Green Beret +1 |
-| body | Ninja Gear +1 | Mirage Vest +1 |
-| accessory | Hermes Shoes +1 | Cursed Ring +1, Akademy Blade +1 |
+## Best piece per slot (ours now)
 
-**Most stacked:** weapon + shield + head + body + accessory = **+5**; dual wield instead of a shield: +6
+**PA:**
 
+- weapon: Zeus Mace +1
+- head: Headgear +1, Headband +1, Circlet +1
+- body: Power Garb +1, Jujitsu Gi +1
+- accessory: Bracers +2, Tynar Rouge +1, Power Gauntlets +1, Genji Gloves +1, Diamond Bracelet +1, Cursed Ring +1
 
-## Who can reach these totals
-- **Onion Knights** equip every item type, so for them the totals above are the real maximum.
-- **Anyone else** can reach most of them with the Equip support abilities (Swords, Shields, Armor and so on) and Dual
-  Wield (Ninja innate).
-- **Signature weapons** only add the unique's own weapon type: Mustadio's guns, Cloud's swords and so on. Those types
-  carry at most MA +1 (Mythril Gun) or +3 (Materia Blade Plus).
-- So I treat the table as the maximum for any build, rather than splitting it by job.
+**MA:**
 
-## Proposal: a cap rule
-1. **Hard cap in code (recommended).**
-   - The game sums the stat bonuses of all equipped items in one place (Unit_ApplyEquipment, work +0x3B..0x3D:
-     PA, MA, Speed from gear).
-   - A hook right after it would clamp the sums to **PA +3, MA +3, Speed +2** and recompute the totals.
-   - It works for any build, Onion Knights included, and runs only when a unit is built (no per-frame work).
-   - No item loses its number. Stacking just stops paying past the cap.
-   - The Status screen would show the capped total.
-2. **Trims to go with it** (or instead of it), for the pieces that break a clean "one slot per stat" rule:
-   - **PA:**
-     - Lordly Robe +2 -> 0 (it already has Protect and Shell).
-     - Zeus Mace +2 -> +1.
-     - Genji Gloves PA/MA +2 -> +1.
-   - **MA:**
-     - Brass Coronet +3 -> +2.
-     - Dual-wield rods: Dreamwaker and Crown Scepter +4 -> +3, so two rods give at most +6.
-   - **Speed:**
-     - Acacia Hat +2 -> +1.
-     - Hardscale Bag: drop it, or let it not stack with a knife.
-3. **Every future gear change** reruns `tools/stacking_audit.py` and quotes the max table.
+- weapon: Stardust Rod +3, Staff of the Magi +3, Nirvana +3, Materia Blade Plus +3, Dreamwaker +3, Crown Scepter +3
+- head: Celebrant's Miter +2, Brass Coronet +2, Wizard's Hat +1
+- body: Wizard's Robe +2, Wizard Clothing +1, White Robe +1, Silken Robe +1, Mythril Vest +1, Luminous Robe +1
+- accessory: Magepower Gloves +2, Tynar Rouge +1, Septième Sens +1, Red Shoes +1, Mage's Cloak +1, Genji Gloves +1
 
-**Bland-list proposals that would add to these:**
-- Materia Blade MA +2 (weapon; under the Plus's +3, so no new max).
-- Mythril Helm MA +1 (head; under the Coronet).
-- Ninja Blade Speed +1 (weapon; same as a knife).
-- None of them raises a maximum.
+**Speed:**
+
+- weapon: any knife (+1 once) +1, Akademy Blade +1
+- head: Thief's Cap +1, Lambent Hat +1, Green Beret +1, Acacia Hat +1
+- body: Ninja Gear +1, Mirage Vest +1
+- accessory: Hermes Shoes +1, Cursed Ring +1
+
+## Base (vanilla) best per slot
+
+- **PA:** weapon Zeus Mace +2; head Headband +2; body Power Garb +2; accessory Tynar Rouge +3
+- **MA:** weapon Dreamwaker +4; shield Mythril Shield +1; head Brass Coronet +3; body Wizard's Robe +2; accessory Tynar Rouge +3
+- **Speed:** weapon Hardscale Bag +1; head Thief's Cap +2; body Ninja Gear +2; accessory Hermes Shoes +1
+
+## What a full stack gives up (ours now)
+- **PA +5** (Zeus Mace, Headgear, Power Garb, Bracers):
+  - a staff for a weapon instead of a real one;
+  - no helmet or armour HP (hat and clothes);
+  - no Ribbon, Hairband or immunities in the head slot;
+  - no evasion or shield;
+  - no accessory status ward.
+- **MA +9** (a +3 rod, Miter or Coronet, Wizard's Robe, Magepower Gloves):
+  - robes and hats only;
+  - no Ribbon;
+  - no cloak evasion;
+  - no Shell or Reflect gear.
+- **Speed +4** (knife, hat, Ninja Gear, Hermes Shoes):
+  - weak weapon (knives WP 3), clothes, no shield;
+  - no stat or immunity accessory.
+
+## Target band (proposal)
+- **Goal:** a full stack should save about 1 hit per KO against a balanced build (6 -> about 5), not 2 or 3.
+  - That needs about +20% damage: PA +3 or MA +3 to +4.
+- **Speed weighs more than PA or MA:**
+  - Speed is about 8 to 10, so +1 is about 10 to 12% more turns.
+  - +4 Speed is about +45% turns, worth more than any PA stack.
+  - Target: Speed at most +2 from gear.
+
+| Stat | Now | Target | Hits to KO at the target |
+|---|---|---|---|
+| PA | +5 (4.3 hits) | +3 | about 4.9 |
+| MA | +9, dual +12 (about 3.9 for a mage, MA 16) | +5, dual +7 | about 4.6 |
+| Speed | +4 | +2 | (turns: about +20%) |
+
+## Next trims to hit the band (proposal, not built)
+- **PA:**
+  - Zeus Mace PA +1 -> 0. It's a caster staff that casts Thundara; PA doesn't fit it.
+  - Bracers +2 -> +1.
+  - Result: head + body + accessory = +3.
+- **MA:**
+  - +3 weapons -> +2: Stardust Rod, Staff of the Magi, Nirvana, Materia Blade Plus, Dreamwaker, Crown Scepter.
+  - Celebrant's Miter and Brass Coronet -> +1.
+  - Wizard's Robe -> +1.
+  - Magepower Gloves -> +1.
+  - Result: 2 + 1 + 1 + 1 = +5 (dual-wield rods +7).
+- **Speed:** keep it on two slots only, a knife (code) and the accessory (Hermes Shoes, Cursed Ring). Head and body
+  lose it:
+  - Thief's Cap, Lambent Hat, Green Beret and Acacia Hat each get another trait.
+  - Ninja Gear and Mirage Vest lose Speed. Ninja Gear goes back up the evasion budget, to 9.
+  - Result: +2.
+- Every trimmed piece keeps or gains a trait, so the "fun combinations" stay: the choice becomes which ward or
+  element to give up, not how many +1s fit.
