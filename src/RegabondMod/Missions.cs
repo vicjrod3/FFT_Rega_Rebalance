@@ -70,7 +70,8 @@ internal static unsafe class Missions
     private static int _row, _slot = -1, _turns, _turnUnit = -1, _startEnemies;
     private static nint _text;
     private static readonly List<int> _wave = new();
-    private static bool _waveDue;
+    private static bool _waveDue, _survived;
+    private static int _lastTurn = -1;
 
     public static void Install(ExeImage exe, IReloadedHooks hooks, nint b, string modDir, Action<string, bool> log, List<object> keep)
     {
@@ -116,7 +117,7 @@ internal static unsafe class Missions
     {
         if (!On) return;
         _kind = Kind.None; _row = 0; _slot = -1; _turns = 0; _turnUnit = -1; _startEnemies = 0; _text = 0;
-        _wave.Clear(); _waveDue = false;
+        _wave.Clear(); _waveDue = false; _survived = false; _lastTurn = -1;
         *_override = 0;
         if (e == null || Enabled.Count == 0 || !RandomSquads.IsRandomPlace(key)) return;
         if (!_always && Rng.Next(OneIn) != 0) return;
@@ -134,49 +135,73 @@ internal static unsafe class Missions
                                           (_wave.Count > 0 ? $", reinforcements: entries {string.Join(",", _wave)}" : ""));
     }
 
-    /// <summary>R13: the last enemies of the formation (not the leader) are built hidden (presence 0xC0: built, look loaded,
-    /// not placed, not counted) when at least 3 others stay on the field.</summary>
-    private static void Hide(byte* e)
+    /// <summary>Random formations put pairs of coin-flip enemies (presence 0x40) on one tile, and the game drops the later
+    /// record of two units on one tile (Unit_CheckSpawnTile). A spot is one tile's enemies; the count of spots is the
+    /// count of enemies that stand on the field.</summary>
+    private static List<List<int>> Spots(byte* e)
     {
-        var foes = new List<int>();
+        var spots = new List<List<int>>();
         for (int u = 0; u < 16; u++)
         {
             byte* x = e + u * UnitSize;
-            if (x[0] != 0 && (x[24] & 0x30) == 0x10 && (x[24] & 0xC0) == 0x80 && u != _slot) foes.Add(u);
+            if (x[0] == 0 || (x[24] & 0x30) != 0x10 || (x[24] & 0xC0) is not (0x80 or 0x40)) continue;
+            var s = spots.Find(l => e[l[0] * UnitSize + 25] == x[25] && e[l[0] * UnitSize + 26] == x[26]);
+            if (s == null) spots.Add(new List<int> { u }); else s.Add(u);
         }
-        for (int i = foes.Count - 1; i >= 0 && _wave.Count < WaveSize && foes.Count - _wave.Count > 3; i--)
+        return spots;
+    }
+
+    /// <summary>Gives entry u its new byte 24 and parks the coin-flip enemies sharing its tile (presence 0x00: built, off
+    /// the field), so u is the one that stands there.</summary>
+    private static void Claim(byte* e, int u, byte b24)
+    {
+        byte* x = e + u * UnitSize;
+        x[24] = b24;
+        for (int v = 0; v < 16; v++)
         {
-            byte* x = e + foes[i] * UnitSize;
-            x[24] = (byte)((x[24] & 0x3F) | 0xC0);
-            _wave.Add(foes[i]);
+            if (v == u) continue;
+            byte* y = e + v * UnitSize;
+            if (y[0] != 0 && (y[24] & 0x30) == 0x10 && (y[24] & 0xC0) == 0x40 && y[25] == x[25] && y[26] == x[26])
+                y[24] = (byte)(y[24] & 0x3F);
+        }
+    }
+
+    /// <summary>R13: one enemy of each of the formation's last spots (not the leader's) is built hidden (presence 0xC0:
+    /// built, look loaded, not placed, not counted) while at least 3 other spots stay on the field.</summary>
+    private static void Hide(byte* e)
+    {
+        var spots = Spots(e);
+        if (_slot >= 0) spots.RemoveAll(l => l.Contains(_slot) || e[l[0] * UnitSize + 25] == e[_slot * UnitSize + 25] && e[l[0] * UnitSize + 26] == e[_slot * UnitSize + 26]);
+        for (int i = spots.Count - 1; i >= 0 && _wave.Count < WaveSize && spots.Count - _wave.Count > 3; i--)
+        {
+            int u = spots[i][0];
+            Claim(e, u, (byte)((e[u * UnitSize + 24] & 0x3F) | 0xC0));
+            _wave.Add(u);
         }
     }
 
     private static bool Set(byte* e, Kind k)
     {
+        var spots = Spots(e);
         var foes = new List<int>();
-        for (int u = 0; u < 16; u++)
-        {
-            byte* x = e + u * UnitSize;
-            if (x[0] != 0 && (x[24] & 0x30) == 0x10 && (x[24] & 0xC0) is 0x80 or 0x40) foes.Add(u);
-        }
+        foreach (var l in spots) foes.AddRange(l);
         switch (k)
         {
             case Kind.Leader:
             {
-                if (foes.Count < 3) return false;
+                if (spots.Count < 3) return false;
                 int best = -1;
                 foreach (int u in foes)
                     if (best < 0 || Level(e[u * UnitSize + 3]) > Level(e[best * UnitSize + 3])) best = u;
                 byte* x = e + best * UnitSize;
-                x[24] = (byte)((x[24] & 0x3C) | 0x80 | 0x03);         // always present, key unit
+                Claim(e, best, (byte)((x[24] & 0x3C) | 0x80 | 0x03));   // always present, key unit
                 if (x[3] >= 100 && x[3] <= 251) x[3] += 2;
                 _slot = best; _row = 0; _text = Text("Defeat the leader!");
                 return true;
             }
             case Kind.Vip:
             {
-                if (foes.Count < 4) return false;
+                if (spots.Count < 4) return false;
                 int pick = -1;
                 foreach (int u in foes)
                 {
@@ -187,14 +212,14 @@ internal static unsafe class Missions
                 }
                 if (pick < 0) return false;
                 byte* x = e + pick * UnitSize;
-                x[24] = 0x80 | 0x03;                                  // present, team 0, AI-run (no control bit), key unit
+                Claim(e, pick, 0x80 | 0x03);                          // present, team 0, AI-run (no control bit), key unit
                 x[0x1E] = 0; x[0x1F] = 0;                             // no spoils from an ally
                 _slot = pick; _row = ProtectRow; _text = Text("Protect the VIP!");
                 return true;
             }
             case Kind.Survive:
             {
-                if (foes.Count < 2) return false;
+                if (spots.Count < 2) return false;
                 foreach (int u in foes)
                 {
                     byte* x = e + u * UnitSize;
@@ -204,7 +229,7 @@ internal static unsafe class Missions
                 return true;
             }
             case Kind.Rout:
-                if (foes.Count < 4) return false;
+                if (spots.Count < 4) return false;
                 _row = 0; _text = Text("Defeat half of the enemies!");
                 return true;
         }
@@ -272,7 +297,7 @@ internal static unsafe class Missions
         if (r != 1 || _kind is not (Kind.Survive or Kind.Rout)) return r;
         try
         {
-            if (_kind == Kind.Survive && _turns >= SurviveTurns)
+            if (_kind == Kind.Survive && _survived)
             {
                 if (BattleLog.On) BattleLog.Write($"mission: survived {_turns} turns - won");
                 return 0;
@@ -308,11 +333,14 @@ internal static unsafe class Missions
         {
             int* auto = ReactionHooks.AutoPtr;
             if (auto != null && *auto != 0) return r;                 // an AI trial, not a real turn
-            if (_waveDue && _wave.Count > 0) Reveal();
-            if (_kind != Kind.Survive) return r;
             long d = (long)unit - (long)(_b + Units);
             if (d < 0 || d >= 21 * URec || d % URec != 0) return r;
             int s = (int)(d / URec);
+            if (s == _lastTurn) return r;                             // the same turn met again (2026-12-31 run: turns 4-6 came 5 s apart)
+            _lastTurn = s;
+            if (_waveDue && _wave.Count > 0) Reveal();
+            if (_kind != Kind.Survive) return r;
+            if (_turns >= SurviveTurns) { _survived = true; return r; }   // the Nth turn is over
             byte* u = (byte*)unit;
             if ((u[USide] & 0x38) != 0x08) return r;                  // party side, player-controlled
             if (_turnUnit < 0) _turnUnit = s;
@@ -323,7 +351,7 @@ internal static unsafe class Missions
                 _turnUnit = s;
             }
             _turns++;
-            if (BattleLog.On) BattleLog.Write($"mission: survive turn {_turns}/{SurviveTurns}");
+            if (BattleLog.On) BattleLog.Write($"mission: survive turn {_turns}/{SurviveTurns} (unit {s})");
             if (_turns == WaveTurn && _wave.Count > 0) _waveDue = true;   // revealed at the next turn start
         }
         catch { }

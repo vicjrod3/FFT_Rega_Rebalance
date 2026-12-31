@@ -75,3 +75,20 @@ when the Mandalia battle started, and I closed the game from that battle's Syste
 | Unplayed Dark Knight header "Lv. -- Next -- JP --" | The game packs job levels from total JP for job indices 0..19 only, so 20 / 21 stay 0. When the job list opens, an unlocked Dark Knight / Onion Knight at level 0 gets level 1, in both the party record and the save record (the party record is refilled from it). Tests\nohiddenlevel.txt turns it off. | **Pass.** Header: "Dark Knight Lv. 1, Next 6, JP 0". |
 | Cursor on page one after a page-two job change | When the unit's job is on page two, the list opens there with the cursor on that job. | **Pass.** Moving from there still works. One intermediate build hid the figures from the tenth cell on (page reset flag); fixed in 438dcbb. |
 | Prestige cell showing the unit's current look | For a job outside the generic range, the cell (0x3689B3) asked the shape function for the unit's own job byte, not the cell's. A prestige cell now takes the game's generic-cell path with its parent job. | **Pass.** With Jeanne as a Dark Knight, the Sacred Blade cell shows the Thief figure. |
+
+## Evening run: checks 26-28 (builds bdd6513, then two fixes, played by Claude)
+
+Ch3 save at Mandalia Plain, Tactician. `Tests\missionsalways.txt` was on for the run and removed afterwards. Nothing was
+saved by hand; every battle was left with "Return to World Map" or ended in a win (autosaves only).
+
+| # | Check | Result |
+|---|---|---|
+| 26 | Story loadouts | **Loads.** Console: "Story loadouts: 469 edits in 40 story battles (Ch1-4)". No story battle was reachable from this save, so the units themselves are unseen. |
+| 27 | Banner | **Pass.** The opening banner read "Survive 6 turns!", "Protect the VIP!" and "Defeat the leader!", and the pause menu showed "Defeat half of the enemies!" for Rout. |
+| 27 | P1 leader | **Marker pass.** The leader (the highest-level enemy, a Red Panther) carries the "Objective" marker in the field and the turn list. Beating it, and the wave at half HP, weren't played (driving attacks by cursor was too slow). |
+| 27 | P2 VIP | **Bug, fixed, not re-seen.** The VIP (entry 6) never showed up: random formations put two coin-flip enemies on one tile, and the game drops the later one of two units on one tile. The mission code now treats a tile's enemies as one spot: the chosen unit (VIP, leader or reinforcement) gets the spot, and its tile partner is parked off the field. Counts (3+ for Leader, 4+ for VIP and Rout) are now spots, so they match the enemies that really stand. The save's world-map RNG kept giving battle 157 (monsters) afterwards, so no VIP battle came up on the fixed build. |
+| 27 | P3 survive | **Pass after a fix.** First build: "survived 6 turns - won" came at the start of the 6th turn. Now the win comes at the next turn start after the 6th turn. A second run counted turns 4-6 five seconds apart after the wave appeared; a turn now counts only when the turn unit changes (log shows the unit). Victory screen and "gil: battle end" followed both times. |
+| 27 | P4 reinforcements | **Pass.** Survive with 2 waiting enemies: "reinforcement entry 3 at (5,11) - on the field" and entry 4 at (6,12), right after the party's 3rd turn. |
+| 28 | E14 | **Pass.** Console: "HD looks (test): ON" (no more "left off"). |
+| 28 | Prestige portraits | **Bug.** Jeanne as a Sacred Blade (own sprite) has a blank portrait box in the battle HUD and the status screen. Not yet checked with hdlooks.txt off. |
+| R7 | Victory gil | Log: "gil: battle end, total 97265" and "total 111165" (the 13,900 win shown on the victory page). |
