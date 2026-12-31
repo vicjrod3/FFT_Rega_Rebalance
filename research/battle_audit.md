@@ -233,7 +233,7 @@ start; Samurai, Ninja and Summoner from L24.
 | 424 Vaults 1st (L23) | Knight ×4, Archer ×2, Black Mage; Wiegraf | **BA26** one Knight → Lancer, **BA26b** one Archer → White Mage. Lancer: Jump + Items + Dragonheart. White Mage: White Magicks + Time Magicks (Haste) + Arcane Defense. Knight A beside Wiegraf: Fundaments (Steel) + Guardian. Knight B: Martial Arts + Counter. Knight C: Arts of War (Rend Power) + Parry. Black Mage: Black Magicks + Swiftspell. **Why it's interesting:** Wiegraf's honour guard. Steel and Haste make his Holy Sword hit harder and sooner, Guardian protects his gear, and the Lancer dives your back line while the White Mage undoes your damage. Kill the healer or the guard never thins. BA1 for Wiegraf. | White Mage: Wizard's Robe. Guardian Knight beside Wiegraf: Ice Shield. Lancer: Spiked Boots. Black Mage: Magepower Gloves (MA) |
 | 426 Grogh Heights (L26) | Squire ×2, Chemist ×2, Archer, Thief, Knight, Chocobo | **BA27** one Squire → **Performer** (Regabond; overrides the tier rule). Performer: Songs (Battle Chant, Seraph Song) / Dance (Slow Dance) + Encore Step (movement), singing from the middle of the band. The other Squire: Fundaments (Steel, Rush) + Counter Tackle. Knight: Fundaments (Steel) + Guardian, beside the Performer. Chemist A: Items + Throw Items. Chemist B: Items + Black Magicks. Archer: Aim + Concentration. Thief: Steal + Move +2. **Why it's interesting:** a deserter band with a bard. Two Steel users and Battle Chant stack Brave across the group while Encore Step heals whoever moves next to the Performer, so the band's hits grow every round. Silence or reach the Performer, which is guarded by Guardian and Counter Tackle, before the Brave snowballs. | Performer: Lamia's Harp (songs). Steel Squire: Headband (PA +1). Thief: Germinas Boots. |
 | 428 Yardrow (L26) | Ninja ×3, Summoner ×2; Malak | **BA28** one Summoner → Time Mage. Time Mage: Time Magicks (Haste on the Ninjas) + Swiftspell. Ninja A: Throw + Steal + Vigilance. Ninja B: Throw + Fundaments (Steel) + Counter. Ninja C: Throw + Items + Move +2. The other Summoner: Summon + White Magicks + Halve MP. **Why it's interesting:** speed kills. Hasted Ninjas throw before you set up, Malak hits from range, and the Summoner heals or nukes depending on what you leave open. You need Slow or a choke to survive the opening. | Swiftspell Time Mage: Magepower Gloves. Ninja with Steel: Headband. Summoner (heals or nukes): Wizard's Robe |
-| 430 Yuguewood (L27) | Black Mage ×2, Time Mage ×2, undead ×3 | No job changes (Regabond). **BA29** Black Mage A: Black Magicks + Time Magicks (Stop, Slow) + Swiftspell. Black Mage B: Black Magicks + White Magicks (healing the living casters) + Magick Counter. Time Mage A: Time Magicks (Haste on the undead) + Black Magicks + Mana Shield. Time Mage B: Time Magicks (Slow, Stop) + Items (Phoenix Down revives the casters; not on the undead) + Arcane Defense. **Why it's interesting:** a necromancer coven. The undead soak and get back up while the casters sit behind them, Hasting the dead and Stopping or Slowing you, so damage on the bodies is wasted. Kill the casters and the dead fall with them. | Swiftspell Black Mage A: Wizard's Robe (MA +2). Time Mage B (Slow/Stop): Mage's Cloak (magic evasion 20). Time Mage A: Mythril Vest (MA +1). |
+| 430 Yuguewood (L27) | **All undead** (battle data): slots 1, 3 undead Black Mages (job 66), slots 2, 4 undead Time Mages (job 68), slot 5 Ghoul, 6 Ghast, 7 Revenant. No living enemies, no named units. | No job changes (Regabond). **BA29** the coven's sustain is **Death**, which heals an Undead target (formula 14) instead of killing it: 30% of max HP with our change (tools/death_undead.py), about one Curaga. Black Mage A (slot 1): Black Magicks + Time Magicks (Stop, Slow) + Swiftspell, so Death lands fast. Black Mage B (slot 3): Black Magicks + Magick Counter. Time Mage A (slot 2): Time Magicks (Haste on the undead) + Black Magicks (Death on a hurt ally) + Mana Shield. Time Mage B (slot 4): Time Magicks (Slow, Stop) + Arcane Defense. **No** White Magicks, Items or Phoenix Downs: healing and revives hurt or kill undead. The monsters rise on their own when KO'd. **Why it's interesting:** a necromancer coven. Haste on the dead, Stop and Slow on you, and the mages Death their own allies back to strength. Your Cure and Phoenix Down are weapons here, so a White Mage or Chemist becomes your damage dealer. | Swiftspell Black Mage A: Wizard's Robe (MA +2, also helps Death land). Time Mage B (Slow/Stop): Mage's Cloak (magic evasion 20). Time Mage A: Mythril Vest (MA +1). |
 | 431 Riovanes Gate (L28) | Knight ×4, Archer ×3; Malak | **BA30** one Knight → Samurai, **BA30b** one Archer → Geomancer. Samurai: Iaido + Doublehand. Geomancer: Geomancy + Attack Boost. Knight A: Fundaments (Steel) + Guardian, steeling the Samurai. Knight B: Martial Arts + Counter. Knight C (slot 8, 4,10): Arts of War + Parry. Archer A: Items + Throw Items. Archer B: Aim + Concentration. **Why it's interesting:** a castle gate that hits back. The Samurai's Iaido sweeps the courtyard, the Steeled front line trades well, and the archers on the walls revive and snipe. Breaking in means taking the Samurai's sweep. | Samurai: Power Gauntlets (PA), its Iaido scales. Guardian Knight: Ice Shield. Throw Items Archer: Germinas Boots |
 | 432 Riovanes Keep | Belias summons, Wiegraf | BA1, BA3 (built). | — |
 | 433 Riovanes Roof | Elmdor, Celia, Lettie | BA1 (built). | — |
@@ -262,6 +262,69 @@ such as Shirahadori, Reflexes and First Strike. Items go up to shop tier 14 (no 
 | 459 Eagrose Keep (L38) | Knight ×5; Dycedarg, Adrammelech | **BA41** one Knight → Lancer, **BA41b** one → Samurai. Lancer: Jump + Dragonheart. Samurai: Iaido + Doublehand. Knight A beside Dycedarg: Fundaments (Steel) + Guardian. Knight B: Martial Arts + Counter. Knight C: Arts of War + Parry. **Why it's interesting:** the Beoulve house guard is the full Knight toolkit. Steel and Guardian feed Dycedarg, and the Lancer and Samurai break your formation. | Samurai: Power Garb. Guardian Knight: Diamond Shield. Lancer: Germinas Boots. |
 | 460 Mullonde Cathedral (L39) | Geomancer ×2, Orator ×2, White Mage, Summoner | **BA42** one Orator → Performer (Encore Step), **BA42b** one Geomancer → Mime. Performer: Dance + Songs. The other Orator: Speechcraft + Mana Shield. Geomancer: Geomancy + Attack Boost. White Mage: White Magicks + Time Magicks + Swiftspell. Summoner: Summon + Halve MP. **Why it's interesting:** a congregation of support. Orator talk-downs and Performer songs turn the fight into attrition while the White Mage keeps everyone up. | White Mage: White Robe. Performer: Lamia's Harp. Summoner: Magick Ring. |
 | 440, 441, 454, 456, 461, 462 | story and boss battles | BA1–BA3 (built), Genji award at 456 (built). No swaps. | — |
+### Hard (Tactician) picks, for Regabond's review (not built)
+On Tactician, numbers match normal, and each story battle adds 1–2 extra or upgraded units (research/hard_mode.md).
+- **Extra units** copy one of the battle's own generics, so they cost no look. They're placed on a free tile next to
+  their original.
+- **Upgrades** change a loadout or move one job up a tier (inside the look budget).
+- **Caps:** party + enemies ≤ 16 drawn units.
+
+**Ch1**
+- 388 Gariland: an extra Squire.
+- 389 Mandalia: an extra Squire.
+- 385 Dorter Slums: an extra Archer on the second roof (a lesson echo).
+- 386 Sand Rat's Sietch: an extra Knight.
+- 395 Brigands' Den: an extra Thief.
+- 399 Lenalian: the Time Mage gets Black Magicks.
+- 400 Windmill: an extra Monk.
+- 401 Ziekden: an extra Knight with Arts of War.
+
+**Ch2**
+- 403 Dorter: an extra Black Mage.
+- 405 Zeirchele: a 6th Knight with Arts of War.
+- 407 Zaland: an extra Knight.
+- 409 Balias Tor: an extra Archer.
+- 411 Goug: an extra Thief.
+- 413 Balias Swale: an extra Knight with Steel.
+- 414 Golgollada: a second Time Mage (Haste).
+- 415 Lionel Gate: an extra Knight with Martial Arts.
+
+**Ch3**
+- 417 Gollund: an extra Chemist.
+- 420 Postern: an extra Monk.
+- 422 Vaults 2nd: an extra Dragoon.
+- 423 Vaults 3rd: an extra Archer.
+- 424 Vaults 1st: an extra Knight with Guardian.
+- 426 Grogh: an extra Squire with Steel.
+- 428 Yardrow: an extra Ninja.
+- 430 Yuguewood: an extra undead Black Mage.
+- 431 Riovanes Gate: an extra Archer on the wall.
+
+**Ch4**
+- 442 Dugeura: an extra Dragoon.
+- 443 Bervenia: an extra Archer.
+- 445 Church: an extra Knight with Guardian.
+- 447 Beddha: an extra Machinist.
+- 448 Besselat S: an extra Knight.
+- 449 Besselat N: an extra Dragoon.
+- 450 Sluice: an extra Black Mage.
+- 452 Germinas: an extra Ninja.
+- 453 Poescas: an extra Revenant.
+- 435 Vaults 4th: a second Performer.
+- 436 Vaults 5th: an extra Black Mage.
+- 438 Necrohol: an extra Ninja.
+- 457 Undercroft: an extra Knight.
+- 459 Eagrose: a 6th Knight.
+- 460 Mullonde: an extra Geomancer.
+
+Boss-only battles (BA1–BA3 bosses) get no extras.
+
+**Random battles (built):** one "randomly present" enemy on its own tile becomes always present (+1 unit). One human
+generic without a set secondary gets an upgraded loadout:
+- casters: Time (or Black) Magicks;
+- Chemist: White Magicks;
+- everyone else: Items + Throw Items.
+
 ### E3 trophies (built 2026-12-31)
 Each lieutenant drops a piece it wears as its war trophy. Rare pieces are skipped. Only an empty trophy slot is filled.
 - 395 Brigands' Den Knight: Iron Sword.

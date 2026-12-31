@@ -738,3 +738,10 @@ My calls inside it:
 - Performer (91) is used for both genders. Dark Knight (160) joins Ch4 only with WotL Restoration loaded.
 - Untested. The chapter marks are read from the Chapter table and logged once
   ("random squads: chapter progress marks …"). Check them on the first run.
+
+## 2026-12-31 Death heals undead for 30% of max HP (for Yuguewood's undead coven)
+- Death (ability 30, formula 14) heals an Undead target instead of killing it. Y = 30 sets the heal to 30% of max HP,
+  about one Curaga, which keeps healing modest. On a living target the KO still lands, so it's unchanged for players.
+- Set in every overrideabilityactiondata.nxd copy (tools/death_undead.py), including the Vanilla spell option, so
+  the coven behaves the same whichever spell option is picked.
+- AI check (AI4): does the AI cast Death on a hurt undead ally? The worth test handles the undead swap, so it should.

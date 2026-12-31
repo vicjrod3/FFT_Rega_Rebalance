@@ -83,3 +83,15 @@ upgraded units per story battle, in the same team style as the loadouts. Example
 3. B: a HardEdits table (battle, slot, field, value), applied to the entries in memory when the mode is 2, plus the
    random-battle +1 unit.
 4. Tests\nohard.txt turns all of it off. No per-frame work.
+
+## Built 2026-12-31 (Regabond picked "100/100, drop Speed bonus"; untested)
+- **Damage:** row 2 (Tactician) of our difficultylevel.nxd is now 100/100/100/100, in the shipped copy and in
+  Options/Difficulty/Regabond. The Vanilla option keeps vanilla's 70/120/35/120. The Configure Mod description still
+  says 90/110 and will be fixed in the final options pass (no option changes until then).
+- **Speed and HP growth bonuses:** HardMode.cs patches sub_1401EA910 (0x1EA93B), so play mode 2 reads element 0 (as
+  Knight). The Tactician-only Speed bonuses are gone. Squire keeps its element.
+- **Units:** HardMode.Apply runs from the battle-load call, after the squad redraw, on Tactician only.
+  - Random battles: +1 unit and one upgraded loadout (research/battle_audit.md, "Hard picks").
+  - Story picks: the StoryEdits table, empty until Regabond approves.
+- **Switch:** Tests\nohard.txt turns the units and the Speed fix off. The damage table is data, so it follows the
+  Difficulty option.

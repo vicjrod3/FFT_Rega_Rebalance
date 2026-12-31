@@ -326,3 +326,12 @@ With Logs\enable.txt:
 6. **E4:** a Deep Dungeon floor logs "enemy loot (battle K, 25%)".
 7. **Random squads:** random battles show the new jobs (Squires, Thieves and White Mages in Ch1 places). No
    missing or garbled sprites. Tests\vanillasquads.txt brings vanilla back.
+
+## Tonight: Hard (Tactician) and Death on undead
+8. **Hard:** on a Tactician save, the console shows "Hard (Tactician): same numbers as normal…".
+   - Damage previews match normal mode.
+   - A random battle logs "Hard: battle K: entry N always present, entry M upgraded loadout", with one more enemy than
+     on normal.
+   - Ch3–4 story enemies' Speed matches normal (compare one boss's Speed on both modes if possible).
+9. **Death heals undead:** at Yuguewood (or any undead), the undead mages cast Death on a hurt undead ally, and it
+   heals about 30% of max HP. Death on a living unit still KOs.

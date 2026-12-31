@@ -49,7 +49,7 @@ internal static unsafe class PartyScale
         _redraw = !File.Exists(Path.Combine(modDir, "Tests", "nosquadredraw.txt")) && !File.Exists(Path.Combine(modDir, "Tests", "vanillasquads.txt"));
         if (!_levelScale) log("level scale (E5/E7) off (Tests\\nolevelscale.txt).", false);
         if (!_redraw) log("random squad redraw at battle load off (Tests switch).", false);
-        if (!_levelScale && !_redraw) return;
+        if (!_levelScale && !_redraw && !HardMode.On) return;
         if (!Same(b + 0x271350, "88 05 55 F2 AC 00 E8 7D 1F FC FF") || !Same(b + 0x27640B, "44 3A D6 76 7D 8A 05 95 A1 AC 00"))
         { log("level scale (E5/E7): left off - the game's code isn't the stock code.", true); return; }
         _b = b;
@@ -115,6 +115,7 @@ internal static unsafe class PartyScale
             }
         }
         catch { }
+        try { if (entries != 0) HardMode.Apply((byte*)entries, *(int*)(_b + KeyRva)); } catch { } // after the redraw
         return _levelScale ? PartyLevelOf() : (byte)0;
     }
 
