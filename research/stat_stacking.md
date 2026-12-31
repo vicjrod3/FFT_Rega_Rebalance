@@ -17,7 +17,7 @@ swaps the shield for a second weapon. Support abilities and statuses (Haste) are
 - **Dual wield:** the MA +2 and +3 weapons (Runeblade, Wizard's Rod, Mage's Staff, Staff of the Magi, Nirvana,
   Dreamwaker, Stardust Rod, Crown Scepter) can't be dual-wielded. Their TwoSwords flag is off, so two of them
   can't stack.
-- **Dual wield +8:** the only route is the Materia Blade+ (MA +3, a single bonus copy) paired with a MA +1 weapon.
+- **Materia Blades** can't be dual-wielded either (H1), so MA +7 is the cap everywhere.
 - **Knives** give Speed +1 once (code), even with two.
 
 ## Max from gear
@@ -25,7 +25,7 @@ swaps the shield for a second weapon. Support abilities and statuses (Haste) are
 | Stat | Base (≈ vanilla) | Ours before trims | Ours now |
 |---|---|---|---|
 | PA | +9 (dual +11) | +7 | +5 |
-| MA | +13 (dual +16) | +11 (dual +15) | +7 (dual +8) |
+| MA | +13 (dual +16) | +11 (dual +15) | +7 |
 | Speed | +6 | +5 | +3 |
 
 ## Relative size (Lv50)
@@ -42,7 +42,7 @@ swaps the shield for a second weapon. Support abilities and statuses (Haste) are
 | PA | Ours now | +5 | 38% | 4.3 |
 | MA | Base (≈ vanilla) | +16 | 155% | 2.3 |
 | MA | Ours before trims | +15 | 115% | 2.8 |
-| MA | Ours now | +8 | 62% | 3.7 |
+| MA | Ours now | +7 | 54% | 3.9 |
 
 ## Best piece per slot (ours now)
 

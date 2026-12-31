@@ -193,29 +193,35 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>32</Id> <!-- Materia Blade -->
+      <AttackFlags>Throwable, TwoHands, Striking</AttackFlags>
       <Power>5</Power>
       <Evasion>30</Evasion>
     </ItemWeapon>
     <ItemWeapon>
       <Id>33</Id> <!-- Defender -->
+      <AttackFlags>Throwable, TwoHands, Striking</AttackFlags>
       <Power>7</Power>
       <Evasion>45</Evasion>
     </ItemWeapon>
     <ItemWeapon>
       <Id>34</Id> <!-- Save the Queen -->
+      <AttackFlags>Throwable, TwoHands, Striking</AttackFlags>
       <Power>7</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>35</Id> <!-- Excalibur -->
+      <AttackFlags>Throwable, TwoHands, Striking</AttackFlags>
       <Power>7</Power>
       <Elements>Holy</Elements>
     </ItemWeapon>
     <ItemWeapon>
       <Id>36</Id> <!-- Ragnarok -->
+      <AttackFlags>Throwable, TwoHands, Striking</AttackFlags>
       <Power>7</Power>
     </ItemWeapon>
     <ItemWeapon>
       <Id>37</Id> <!-- Chaos Blade -->
+      <AttackFlags>Throwable, TwoHands, Striking</AttackFlags>
       <Power>7</Power>
     </ItemWeapon>
     <ItemWeapon>
@@ -397,24 +403,28 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>67</Id> <!-- Iron Flail -->
+      <AttackFlags>ForcedTwoHands, Throwable, TwoHands, Striking</AttackFlags>
       <Formula>2</Formula>
       <Power>7</Power>
       <OptionsAbilityId>147</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>68</Id> <!-- Flail of Flame -->
+      <AttackFlags>ForcedTwoHands, Throwable, TwoHands, Striking</AttackFlags>
       <Power>7</Power>
       <OptionsAbilityId>0</OptionsAbilityId>
       <Formula>1</Formula>
     </ItemWeapon>
     <ItemWeapon>
       <Id>69</Id> <!-- Morning Star -->
+      <AttackFlags>ForcedTwoHands, Throwable, TwoHands, Striking</AttackFlags>
       <Formula>2</Formula>
       <Power>7</Power>
       <OptionsAbilityId>147</OptionsAbilityId>
     </ItemWeapon>
     <ItemWeapon>
       <Id>70</Id> <!-- Scorpion Tail -->
+      <AttackFlags>ForcedTwoHands, Throwable, TwoHands, Striking</AttackFlags>
       <Formula>1</Formula>
       <Power>7</Power>
       <OptionsAbilityId>22</OptionsAbilityId>

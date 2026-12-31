@@ -113,7 +113,7 @@ Any save; never save. Logs: Logs\battle-*.txt.
 7. **Axe cleave:** units on the side tiles take about half (log "axe side tile").
 8. **Wizard's Rod:** casts Fire, Thunder or Blizzard only.
 9. **Dual Wield (Zell, Ninja):** each strike logs "dual wield: XA a -> b (80%)". (Ninja-blade dual wield without the support was dropped: Ninjas have it innately.)
-   - Also check: does the Doublehand bonus apply to a two-handed-only weapon?
+   - Also check: does the Doublehand bonus apply to a two-handed-only weapon? Flails are now two-handed only (H3); try Doublehand with an Iron Flail. Check that knight swords and Materia Blades can no longer be dual-wielded.
 
 # Next test run (2.28.0)
 

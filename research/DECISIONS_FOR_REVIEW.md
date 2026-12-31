@@ -649,3 +649,11 @@ My calls inside it:
   - The MA +2/+3 weapons can't be dual-wielded any more (TwoSwords off): Runeblade, Wizard's Rod, Mage's Staff,
     Staff of the Magi, Nirvana, Dreamwaker, Stardust Rod, Crown Scepter.
   - Dual +8 only via the Materia Blade+ (a single bonus copy; flags not read, left alone).
+
+## 2026-12-31: weapon grips H1-H3 (Regabond: "H1, H2, and H3"; research/handedness.md)
+- **H1:** Materia Blades lose dual wield.
+- **H2:** knight swords lose dual wield. They keep Doublehand and a shield, as I proposed H2. The coordinator's relay
+  said "two-handed only", which wasn't the proposal; that would be a further step if Regabond wants it.
+- **H3:** flails become two-handed only.
+- **Hits to KO a same-level Squire are unchanged for a single weapon:** knight sword about 4.5, Iron Flail about 5.3.
+  Removed: dual knight swords (about 2.3) and dual flails.

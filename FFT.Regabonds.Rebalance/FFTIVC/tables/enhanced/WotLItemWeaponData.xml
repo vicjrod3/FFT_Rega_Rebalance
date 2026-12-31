@@ -38,6 +38,7 @@
     </ItemWeapon>
     <ItemWeapon>
       <Id>273</Id>
+      <AttackFlags>ForcedTwoHands, Throwable, TwoHands, Striking</AttackFlags>
       <Power>7</Power>
     </ItemWeapon>
     <ItemWeapon>
@@ -46,6 +47,7 @@
     </ItemWeapon>
     <ItemWeapon>
       <Id>275</Id>
+      <AttackFlags>Throwable, TwoHands, Striking</AttackFlags>
       <Power>7</Power>
     </ItemWeapon>
     <ItemWeapon>

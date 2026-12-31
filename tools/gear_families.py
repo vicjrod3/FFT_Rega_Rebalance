@@ -75,6 +75,12 @@ wr(p, s)
 # the MA +2/+3 weapons can't be dual-wielded any more (TwoSwords dropped), so two of them can't stack.
 NODUAL = {30: 'Throwable, TwoHands, Striking', 56: 'TwoHands, Striking', 63: 'TwoHands, Striking', 66: 'TwoHands, Striking'}
 NODUAL_W = {269: 'TwoHands, Striking', 270: 'TwoHands, Striking', 271: 'TwoHands, Striking', 272: 'TwoHands, Striking'}
+# Regabond 2026-12-31 (H1-H3, research/handedness.md): Materia Blades (row 32, shared with Materia Blade+) and knight
+# swords lose dual wield (keep Doublehand); flails become two-handed only.
+for k in (32, 33, 34, 35, 36, 37): NODUAL[k] = 'Throwable, TwoHands, Striking'
+for k in (67, 68, 69, 70): NODUAL[k] = 'ForcedTwoHands, Throwable, TwoHands, Striking'
+NODUAL_W[275] = 'Throwable, TwoHands, Striking'                  # Durandal (knight sword)
+NODUAL_W[273] = 'ForcedTwoHands, Throwable, TwoHands, Striking'  # Vesper (flail)
 p = os.path.join(TAB, 'ItemWeaponData.xml'); s = rd(p)
 for k, fl in NODUAL.items(): s = set_fields(s, 'ItemWeapon', k, [('AttackFlags', fl)])
 wr(p, s)

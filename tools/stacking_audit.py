@@ -83,7 +83,7 @@ SETS = [('Base (≈ vanilla)', dataset(None, ours=False)), ('Ours before trims',
 M = []
 for n, g in SETS:
     NODUAL_NAMES.clear()
-    if n == 'Ours now': NODUAL_NAMES.update({'Runeblade', "Wizard's Rod", "Mage's Staff", 'Staff of the Magi', 'Nirvana', 'Dreamwaker', 'Stardust Rod', 'Crown Scepter'})
+    if n == 'Ours now': NODUAL_NAMES.update({'Runeblade', "Wizard's Rod", "Mage's Staff", 'Staff of the Magi', 'Nirvana', 'Dreamwaker', 'Stardust Rod', 'Crown Scepter', 'Materia Blade', 'Materia Blade Plus'})
     M.append((n, maxima(g)))
 # Lv50 stat for scale: our growth (raw 6, C 40, x100%) gives 13; vanilla research (formula_map.md) uses raw 10.3
 OURS50, VAN50 = 13, 10.3
@@ -101,7 +101,7 @@ out = ['# Gear stacking: PA, MA and Speed', '', '*(tools/stacking_audit.py; reru
        '- **Dual wield:** the MA +2 and +3 weapons (Runeblade, Wizard\'s Rod, Mage\'s Staff, Staff of the Magi, Nirvana,',
        '  Dreamwaker, Stardust Rod, Crown Scepter) can\'t be dual-wielded. Their TwoSwords flag is off, so two of them',
        '  can\'t stack.',
-       '- **Dual wield +8:** the only route is the Materia Blade+ (MA +3, a single bonus copy) paired with a MA +1 weapon.',
+       '- **Materia Blades** can\'t be dual-wielded either (H1), so MA +7 is the cap everywhere.',
        '- **Knives** give Speed +1 once (code), even with two.', '',
        '## Max from gear', '', '| Stat | ' + ' | '.join(n for n, _ in M) + ' |', '|---|' + '---|' * len(M)]
 for k in ('PA', 'MA', 'Speed'):
