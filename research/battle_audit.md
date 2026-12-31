@@ -326,6 +326,69 @@ in the rows above where they differ. Reactions, supports, movement and the "why"
 | Aim | — (needs a bow) | 423, 424, 426, 431 Archers |
 | Arithmeticks | left out (the AI aims Math Skill badly; AI4) | — |
 
+### Ch1–3 re-review (rev), 2026-12-31
+Applied since the drafts:
+- **Oil:** allowed wherever the enemy team has fire (built: OilCheck).
+- **AI1/AI2:** Defend, Oil, Brave, Faith and stat buffs are now worth something to the AI.
+- **Ch1 loadouts:** units keep their jobs and get a loadout where the tier allows.
+- **Skillset showcase:** extended to Ch2.
+- **Hard extras:** champion where no story leader leads the enemy, elite where one does.
+
+Regabond's explicit picks are unchanged. Only changes are listed; everything else stays as in the rows above.
+
+**Chapter 1**
+- BA6 Gariland: no change (vanilla). The Chemist has no fire on its team, so OilCheck removes Oil Flask from it.
+  Hard: champion.
+- BA7 Mandalia (rev): one Squire that keeps its job gets Evasive Stance as its support. Now that the AI values
+  Defend (AI1), it guards when hurt. Hard: champion.
+- BA8 Dorter Slums (rev): the Knight gets Arts of War (Stand Fast, now valued by AI2). The two Black Mages give the
+  team fire, but nobody there has Items, so no Oil. Hard: elite (an extra Archer on the second roof).
+- BA9 Sand Rat's Sietch (rev): Monk B gets Martial Arts with Inner Calm as its pick (AI2). Hard: elite.
+- BA10 Brigands' Den (rev):
+  - one Thief gets Items (Potions; no fire, so no Oil);
+  - the White Mages' Prayer on the Knight lieutenant is now worth a turn to the AI.
+  - Hard: elite.
+- BA11 Lenalian (rev): one remaining Knight gets Items + Throw Items. With the Black Mages' Fire and the Flame Rod,
+  it can throw Oil Flask: oil, then fire, as an early lesson. Hard: elite.
+- BA12 Windmill Shed: no change. Hard: elite.
+- BA13 Ziekden (rev): one remaining Knight gets Items. The Black Mages bring fire, so Oil is live. Hard: no extra (a
+  boss fight).
+
+**Chapter 2**
+- BA14 Dorter (rev): no data change. Oil is now live: the Black Mages bring fire, so the roof Items Archer and the
+  Items Black Mage can oil whoever climbs before the Black Magicks mage casts. Hard: elite.
+- BA15 Zeirchele (rev):
+  - Knight D's Black Magicks gives fire, so Knight C (Items) can throw Oil;
+  - Knight E gets Arts of War (Stand Fast) instead of its vanilla setup (still a Knight; secondaries only).
+  - Hard: elite (a 6th Knight with Arts of War).
+- BA16 Zaland (rev): the Black Mages bring fire, so the Items Knight's Oil is live. Hard: champion.
+- BA17 Balias Tor (rev): Ifrit is the fire source, so the Lancer's Items and Archer A's Throw Items can oil. Hard:
+  champion.
+- BA18 Goug (rev): Archer B's secondary goes from Items + Archer's Bane to **Speechcraft** (Praise on the Thieves),
+  to show Speechcraft in Ch2. Fire only comes from the Summoners' Ifrit or Magma Surge on lava, so Oil depends on
+  the draw. Hard: champion.
+- BA19 Balias Swale (rev): the White Mage's Black Magicks and the Black Mage bring fire, so the Throw Items Archer's
+  Oil is live. Hard: champion.
+- BA20 Golgollada (rev): no fire, so no Oil. The White Mage's Prayer on Gafgarion is now valued. Hard: elite (a second
+  Haste Time Mage).
+- BA21 Lionel Gate (rev): the other Archer goes from Fundaments + Parry to **Throw** + Parry (throwing knives, to
+  show Throw in Ch2). The Summoner's Items gets Oil when Ifrit is in its kit. Hard: elite.
+
+**Chapter 3**
+- BA22 Gollund (rev): no fire, so the Chemists keep no Oil. That fits the dirty-tricks theme; nothing else changes.
+  Hard: champion.
+- BA23 Lesalia: no change (Regabond's Knight with Time Magicks). Hard: elite.
+- BA24 Vaults 2nd (rev): Time Mage A's Black Magicks gives fire, so the Chemist's Oil is live. Hard: elite.
+- BA25 Vaults 3rd: no change. Hard: elite.
+- BA26 Vaults 1st (rev): the Black Mage brings fire, so the Lancer's Items can oil. Hard: elite.
+- BA27 Grogh (rev): Chemist B's Black Magicks gives fire, so Chemist A's Throw Items can oil for it. The band now
+  has oil, then fire, on top of the Brave stack. Hard: champion.
+- BA28 Yardrow: no change. Hard: elite.
+- BA29 Yuguewood (rev): Death stays the coven's sustain (vanilla, no cap). The Ghoul, Ghast and Revenant also absorb
+  Dark, but nothing in the coven's kit is Dark, so it changes nothing. Hard: champion (an undead Black Mage at
+  party + 5).
+- BA30 Riovanes Gate: no fire unless the Geomancer draws Magma Surge on lava, so no change. Hard: elite.
+
 ### Chapter 4 (team loadouts, for Regabond's review)
 Every job is available: Arithmetician and Performer from the start, Mime from L36, Dark Knight (WotL) from L45.
 Loadouts lean on the late abilities: Encore Step, Dread March, Dual Wield and Doublehand, Swiftspell, and reactions
