@@ -65,18 +65,80 @@ g2d.dat (entries 1000/1004/1008/1028/1056, +2 for women).
   file, use them; else use the parent's sheet with a recoloured palette (new palette bytes, same sheet).
 - Each prestige look needs its **own sprite number**, because HD sheet and palette are chosen by sprite number.
 
-## Open items
-1. **Sprite numbers.** The sprite tables end at 169, and every row 0–169 is in use; 155–158 are special rows (−1 =
-   entry 160). Going past 169 means growing about 10 tables and bounds (SpriteTablesEndAtSprite169). The other way is
-   to reuse rows only needed in story scenes. That needs a survey before B4.
-2. **Classic file names.** These are needed for the palette in HD and for classic mode. Candidates are fftpack
-   entries the game never reads (handheld leftovers). WotL uses 880–890, so they must be avoided.
-3. **Texture numbers.** Entries 0–2449 are the game's. WotL replaces 522–532, 699–709, 1110–1130, 1159, 1160, 1177,
-   1179, 1252, 1263, 1271, 1275, 1278–1284. `tex_N` above 2449 is reported to load (TIC: inferred, not seen), so our
-   own sheets would go at 2450+, away from WotL. To be confirmed in a test.
-4. **Battle look limit.** About 10 distinct looks draw correctly in one battle. Each prestige look uses one of them.
+## Open items: what the exe says (read 2026-12-31 evening)
+Tables read from the exe: HD sheet 0x7151F0, classic file 0x784690 and its twin 0x784BE0, attributes 0x673300 and the
+three portrait-code tables. The g2d entries were compared from Mod Studio's unpacked g2d.dat. The named unit files
+were matched to fftpack numbers byte for byte.
 
-## Planned after B4: prestige face portraits (Regabond 2026-12-31, "yes add that to the list")
+1. **Sprite numbers: five free pairs, no table growth needed.**
+   - **87–92 are placeholders.** Their HD entries 980–991 are six identical copies of the Squire (male) sheet
+     (same checksum as entry 992). Their classic row is the Squire's file 140. Nothing else points at 980–991.
+   - **93** has no HD sheet (−1); its classic file is battle_dami_spr.bin (91, "dummy"). It's used only by row 93.
+   - **94 / 95** have no HD sheet; their classic files are battle_kasanek / kasanem (130 / 131). They're used only by
+     these rows. Whether anything draws 94 / 95 isn't known: it needs a check before use.
+   - **155–158** are empty rows (no files). The HD reader treats −1 there as "entry 160 with a palette from file kind 72",
+     so they need care.
+   - **159–169 are WotL Restoration's** (Dark Knight, Onion Knight, the handheld guests; it replaces tex 1110–1130).
+     Keep away.
+   - The game's sum is job × 2 − 0x34 (+1 for women), so a pair must be (even, odd). With the existing stubs, a
+     prestige job is given a "look job" value instead of its parent's:
+
+     | Prestige job | Pair | Look value | HD entries |
+     |---|---|---|---|
+     | Holy Knight | 88 / 89 | 70 | 982–985 (placeholders) |
+     | Divine Knight | 90 / 91 | 71 | 986–989 (placeholders) |
+     | Machinist | 92 / 93 | 72 | 990–991 + 980–981 (sprite 87's placeholder; row 93 is set to 980) |
+     | Sacred Blade | 94 / 95 or 156 / 157 | 73 or 104 | new entries 2450+ |
+     | Seer | the other of those two | 104 or 73 | new entries 2450+ |
+
+   - So **Holy Knight, Divine Knight and Machinist need nothing unknown**: placeholder entries replaced by loose
+     `tex_N.bin` files, as WotL does for 1110–1130. Sacred Blade and Seer need two checks in one launch: that
+     `tex_2450+` loads (TIC: inferred, not seen), and that nothing in the stock game draws 94 / 95 (or 156 / 157).
+   - Growing the tables past 169 instead is about ten tables, ten bounds and a moved attribute row 170. That's held as
+     the fallback.
+2. **Classic files: none are free.** All 138 named `*_spr.bin` unit files are used by some row (two unused ones,
+   battle_wep / battle_other, are weapon and effect sheets). Unnamed numbers can't be replaced by the mod loader.
+   - So the palette (and, for classic graphics mode, the whole classic sheet) comes from a load hook instead:
+     CharaPalette_LoadClassic reads the classic file at 0x26E7C1, and the battle loader at 0x26FE7B. After the read,
+     for our ten sprite numbers only, the hook copies our file's bytes over the buffer.
+   - This happens once per sprite load, not per frame. It gives the right colours in HD and the right sheet in
+     classic mode.
+   - Rows 88–93 point at the Squire's file 140, and that file itself is never touched.
+3. **Texture numbers:** covered under 1. 982–991 and 980–981 are safe; 2450+ needs the test.
+4. **Battle look limit:** unchanged. Each prestige look uses one of the ~10 distinct looks a battle draws correctly.
+5. **Team colours (new):** SceneUnit_BuildFromQueueEntry gives the unit's palette row (allies / enemies) only to
+   sprites 96–133 and 159–162 (TIC BattlePaletteSourceByLookRange). Our pairs need adding to that test (a one-time
+   patch), or an enemy Holy Knight is coloured like an ally.
+6. **Body type:** attribute row byte 1 picks the layout. Rogue (both), Enchanter (both) and the female Gambler are
+   robed (type 2); Paladin, Guardian and the male Gambler are standard (type 1). Each row is set per sprite.
+
+## Art status (2026-12-31)
+All five FFHacktics sets are converted for HD with Scale2x: Paladin, Guardian, Gambler, Rogue and Enchanter, both
+genders. The sheets (`*_sheet1.bin`, `*_sheet2.bin`) and palette previews are in art/hd/; nearest-neighbour copies are
+in art/hd/nearest/.
+- **Left for HD:** nothing. The 16-row palettes come straight from each .spr (5 body rows; Gambler 8 / 6).
+- **Left for classic mode:** re-packing each .spr into the game's classic layout. The run-length format is documented
+  in the TIC reference.
+- **Licence:** the art stays git-ignored until each author's terms are read (credits in art/CREDITS.md). The build
+  copies it into the local install only.
+
+## B4 stage 2: build steps
+1. Write the five pairs' table rows at load: HD entry (rows 93–95 / 156–157), classic row (kept, the hook supplies the
+   bytes), attribute byte 1. Byte-check first, behind Tests\noownsprites.txt.
+2. Change PrestigeLooks' map from parent job to look value (70, 71, 72, 73, 104). All its stubs already cover the ten
+   sprite sums, the preview, Unit_GetSpriteSetId and the job-change cells, so the battle, formation, party list and
+   job roster all follow. The face stub keeps the parent until B6.
+3. Add the classic-read hook (2 sites), serving each sprite's .spr bytes (palette; whole file for classic mode).
+4. Add the team-colour range patch.
+5. Ship the tex files: tex_980–991 for the first three jobs, tex_2450+ for the other two. They're copied from art/hd
+   at install, never committed.
+6. Test, in one launch: a party unit in each prestige job (list cell, header figure, formation, battle), enemy vs ally
+   colours, and a stock battle that might use sprites 94 / 95.
+
+**Effort:** about 1–1.5 days of code for steps 1–5, plus one test run. Classic-mode re-packing is half a day more, and
+can wait.
+
+## B6: prestige face portraits (planned after B4) (Regabond 2026-12-31, "yes add that to the list")
 - **Goal:** each prestige job shows its own face instead of its parent's on the job screen, status and unit card.
 - **Source:** the small classic portrait in each FFHacktics sheet. It's at (80,456)–(128,488) at 1×, lying sideways,
   palette row 8+. Turned upright it's 32×48.
@@ -89,3 +151,15 @@ g2d.dat (entries 1000/1004/1008/1028/1056, +2 for women).
   4. Pick a free face number and point each prestige sprite's portrait code at it. Face numbers are capped at 0xCD,
      and 170–204 are taken (UnitFaceFromSpriteNumber).
 - **Fallback:** the parent's face (current plan).
+
+### B6 notes (2026-12-31 evening)
+- WotL Restoration ships its own face textures (26 files under ui/ffto/common/face/texture + textureparts), so loose
+  replacements and new face numbers both load.
+- Sprite rows 87–95 have portrait code 0 in all three tables, so each pair needs a code written there (a one-time table
+  write), pointing at a free face number below 0xCD (battle readers cap at 0xCD).
+- **Steps:**
+  1. Learn the .tex / .utexpt format from the game's own files.
+  2. Survey free face numbers.
+  3. Upscale the 32×48 classic portraits 4×.
+  4. Write the code tables.
+- **Effort:** about 1–1.5 days after B4.
