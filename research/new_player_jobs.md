@@ -491,3 +491,31 @@ Squire, Chemist, Knight, Archer, White Mage and Black Mage already match.
 
 The Mod Studio Framework's handling of colours for its own jobs isn't in the files I have from it, so nothing from it
 is used here.
+
+## Dark Knight / Onion Knight requirements: where the gates live (research, 2026-12-31; build waits for Regabond's pick)
+Everything is in **Unit_BuildJobUnlockMask (0x348684)**. Its result is recomputed whenever the job screens build a
+party record.
+- **Row loop:** `mov r15d, 0x13` at 0x3486F8 (count byte at 0x3486FA). It checks 19 rows (Chemist..Mime), and the
+  bits run 0x400000 >> n. With a count of 21 (0x15) it also checks row 19 (bit 0x8, Dark Knight) and row 20 (bit 0x4,
+  Onion Knight).
+  - In the stock game the two bits are never set by the loop. So WotL Restoration (or GenericJobs) must raise this count
+    or hook the function: its strings name UnitUnlocks / OnionKnightMastered. Its code can't be read here.
+- **Story gate and "all abilities learned" check:** they sit at the tail, 0x348774:
+  `cmp r12d, 0x14; jl 0x348806` (41 83 FC 14 0F 8C 88 00 00 00).
+  - r12 is the story stage. Below 20, the code jumps to `and ebx, 0xFFFFFFF7`, which clears Dark Knight's bit.
+  - From 20 on it loops over the two job ids at 0x71EA38 (76 Knight, 80 Black Mage). Each job's 24 skillset entries
+    (from Skillset_BuildAbilityList) must be learned, else the same clear runs.
+  - Onion Knight (0x4) has no extra gate; only its row.
+- **Safe patch (proposal):**
+  1. Byte-check both sites. If the loop count is already 0x15 (WotL's doing), leave it; if it's 0x13, write 0x15.
+  2. Replace the 10 bytes at 0x348774 with `jmp 0x348809` (E9 + rel32, then 5 nops). That skips the story gate and the
+     ability check, so only the rows count.
+  3. If either site doesn't match (for example another mod replaced the function), leave everything off and log it.
+  4. A Tests switch (Tests\nodkgate.txt) turns it off. It's one-time; nothing runs per frame.
+  - Caveat: if WotL replaces the whole function instead of calling the original, our patch won't apply. The log will
+    say so, and the test run shows it.
+- **Rows:** JobNeedLevelData.xml Id 19 = Dark Knight, Id 20 = Onion Knight (Id n is job index n + 1; Id max 21; the
+  loader's fields include DarkKnight / OnionKnight). Set Regabond's pick there, zeroing every other job in those rows,
+  because the stock rows already hold Geomancer / Dragoon / Samurai / Ninja 8 and Squire / Chemist 6.
+- **Tree sync:** tools/job_tree_rows.py would read Ids 19 and 20 from the XML for tree rows 20 and 21, so the lists
+  follow the data like rows 1–19 do.
