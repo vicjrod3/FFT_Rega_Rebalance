@@ -73,7 +73,7 @@ ITEMS = {
     199: ('Rubber Suit', 'body', 3, 0, 7, 0, None, None),
     200: ('Hempen Robe', 'body', 0, 0, 0, 16, 0, None),             # plain now (drops MA +1)
     201: ('Silken Robe', 'body', 1, 0, 4, 9, None, None),             # B8e immune Sleep, drops MA +1 (bland_build)
-    202: ("Wizard's Robe", 'body', 2, 0, 1, 9, None, None),      # MA +2 -> +1 (MA cap +7, 2026-12-31)
+    202: ("Wizard's Robe", 'body', 3, 0, 1, 6, None, None),      # MA +2 -> +1 (MA cap +7, 2026-12-31); B34 immune Berserk (2027-01-01)
     203: ('Chameleon Robe', 'body', 3, 0, 2, 5, None, None),
     204: ('White Robe', 'body', 5, 0, 0, 1, None, None),
     205: ('Black Robe', 'body', 5, 0, 1, 0, None, None),

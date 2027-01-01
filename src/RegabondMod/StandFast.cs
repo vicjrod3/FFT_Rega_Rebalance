@@ -30,6 +30,8 @@ namespace FFT.Regabonds.Rebalance;
 /// knockback call back for Rush and makes the 80% roll itself (the game's battle random number) after the hit, then
 /// calls the same knockback step, so a braced Knight still isn't moved. Damage is unchanged; Throw Stone (148) keeps the
 /// game's rule.</item>
+/// <item>B38 Carabineer Mail (Regabond 2027-01-01, research/shop_audit.md): a unit wearing it is never moved by the same
+/// knockback step (criticals, flails, Rush, Vesper, Throw Stone); body slot at unit +0x1C, as in GearEffects.</item>
 /// </list></summary>
 internal static unsafe class StandFast
 {
@@ -47,6 +49,7 @@ internal static unsafe class StandFast
     private static readonly byte[] BracedId = new byte[21], GivenId = new byte[21];
     private static readonly int[] Given = new int[21];
     public const ushort Rush = 147; public const int RushKnockbackPercent = 80;
+    private const ushort CarabineerMail = 181; private const int UBody = 0x1C; // B38 (Regabond 2027-01-01): can't be knocked back
     private const string F55Sig = "40 53 48 83 EC 20 E8 ?? ?? ?? ?? 85 C0 0F 85 ?? ?? ?? ?? 48 8B 1D ?? ?? ?? ?? 0F B6 43 3E 66 89 05 ?? ?? ?? ?? 0F B6 05";
     [Function(CallingConventions.Microsoft)] public delegate int RandFn();
     private static IHook<VoidFn>? _f55; private static VoidFn? _f55Fn, _knock; private static RandFn? _rand;
@@ -174,6 +177,11 @@ internal static unsafe class StandFast
             if (s >= 0 && Braced[s])
             {
                 if (BattleLog.On && (_simulating == null || *_simulating == 0)) BattleLog.Write($"Stand Fast: unit {s} not knocked back");
+                return;
+            }
+            if (*_target != null && *(ushort*)(*_target + UBody) == CarabineerMail) // B38: a rider's heavy mail
+            {
+                if (BattleLog.On && (_simulating == null || *_simulating == 0)) BattleLog.Write("Carabineer Mail: not knocked back");
                 return;
             }
         }

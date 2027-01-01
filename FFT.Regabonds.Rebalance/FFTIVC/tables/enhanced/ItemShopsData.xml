@@ -23,14 +23,6 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
   <Version>1</Version>
   <Entries>
     <ItemShops>
-      <Id>46</Id> <!-- Masamune -->
-      <Shops>SalGhidos, Warjilis, Dorter</Shops>
-    </ItemShops>
-    <ItemShops>
-      <Id>47</Id> <!-- Chirijiraden -->
-      <Shops>SalGhidos, Warjilis, Dorter</Shops>
-    </ItemShops>
-    <ItemShops>
       <Id>61</Id> <!-- Healing Staff -->
       <Shops>Yardrow, Gariland, SalGhidos, Bervenia, Warjilis, Zaland, Dorter, Gollund</Shops>
     </ItemShops>

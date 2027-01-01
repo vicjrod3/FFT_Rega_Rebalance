@@ -84,8 +84,19 @@ ROWS = {  # item id: (name, wanted row content)
     192: ('Wizard Clothing', full(ImmuneStatus='Silence')),       # B8d (keeps its MP +20; drops MA +1)
     201: ('Silken Robe', full(ImmuneStatus='Sleep')),             # B8e (drops MA +1)
     206: ('Luminous Robe', full(HalveElements='Holy, Dark')),     # B30 (drops MA +1)
-    218: ('Bracers', full(PABonus=1)),                            # stacking cap: PA +2 -> +1 (Power Garb is +2 now)
+    218: ('Bracers', full(PABonus=1, ImmuneStatus='Disable')),    # stacking cap: PA +2 -> +1; B31 (2027-01-01): immune Disable
+    # research/shop_audit.md (Regabond 2027-01-01: "All")
+    159: ('Red Hood', full(HalveElements='Fire')),                # S2: Vampire is a Ch3 threat; Fire is Ch1
+    153: ('Circlet', full(MABonus=1, ImmuneStatus='Charm')),      # B32
+    161: ("Wizard's Hat", full(MABonus=1, ImmuneStatus='Toad')),  # B33
+    202: ("Wizard's Robe", full(MABonus=1, ImmuneStatus='Berserk')),  # B34 (robe budget: 3 points, evasion 1/9 -> 1/6)
+    217: ('Magepower Gloves', full(MABonus=1, ImmuneStatus='Silence')),  # B35
+    164: ("Celebrant's Miter", full(MABonus=2, ImmuneStatus='Undead')),  # B36
+    224: ('Diamond Bracelet', full(StartingStatus='Protect')),    # B37: Diamond family (drops PA +1, MA +1)
 }
+# research/shop_audit.md S3-S7, S9 (Regabond 2027-01-01): shop step moves
+SHOP = {220: 'Chapter3_SaveRafa', 154: 'Chapter3_SaveRafa', 74: 'Chapter3_SaveRafa', 75: 'Chapter4_Start',
+        76: 'Chapter4_Bethla', 94: 'Chapter4_Bethla', 11: 'Chapter2_SaveAgrias', 57: 'Chapter4_Bethla'}
 WEAP = {  # ItemWeaponData (id < 256) or WotLItemWeaponData (id >= 261): fields
     2: [('OptionsAbilityId', 10)],                                # B16 via the Mythril plan: 19% Silence (was Poison)
     21: [('AttackFlags', 'Throwable, TwoHands, Striking')],      # B14 Iron Sword: heavy, no dual wield (else two give PA +6)
@@ -142,6 +153,8 @@ for p in glob.glob(os.path.join(MOD, '**', 'ItemData.xml'), recursive=True):
         if item < 256: s = set_fields(s, 'Item', item, [('EquipBonusId', row)], None if re.search(rf'<Item>\s*<Id>{item}</Id> <!--', s) else ROWS[item][0])
     for item, flags in LEGENDARY.items():
         s = set_fields(s, 'Item', item, [('TypeFlags', flags), ('ShopAvailability', 'Unknown20')])
+    for item, step in SHOP.items():
+        s = set_fields(s, 'Item', item, [('ShopAvailability', step)])
     wr(p, s)
 pi = os.path.join(TAB, 'WotLItemData.xml')
 s = rd(pi) or ('<?xml version="1.0" encoding="utf-8"?>\n<!-- Regabond: WotL Restoration item overrides (only the edited elements). -->\n'
@@ -248,7 +261,7 @@ TEXT = {
     148: lambda L: eq(L, ['MA +1']),
     152: lambda L: put(L, 'Halves', 'Holy'),
     140: lambda L: put(drop(L, 'Halves'), 'Immune', 'Vampire'),
-    155: lambda L: put(eq(L, ['PA +1', 'MA +1']), 'Immune', 'Blind, Sleep'),
+    155: lambda L: put(eq(L, ['PA +1', 'MA +1']), 'Immune', 'Confuse, Berserk'),   # G1
     216: lambda L: eq(L, ['Dual Wield'], remove=('PA +1', 'MA +1')),
     183: lambda L: put(put(eq(L, ['PA +1', 'MA +1']), 'Grants', 'Regen (battle start)'), 'Immune', 'Doom'),
     32: lambda L: eq(L, ['MA +1', 'MP +30']),
@@ -269,7 +282,15 @@ TEXT = {
     192: lambda L: put(eq(L, remove=('MA +1',)), 'Immune', 'Silence'),
     201: lambda L: put(eq(L, remove=('MA +1',)), 'Immune', 'Sleep'),
     206: lambda L: put(eq(L, remove=('MA +1',)), 'Halves', 'Holy, Dark'),
-    218: lambda L: eq(L, ['PA +1']),
+    218: lambda L: put(eq(L, ['PA +1']), 'Immune', 'Disable'),
+    159: lambda L: put(drop(L, 'Immune'), 'Halves', 'Fire'),
+    153: lambda L: put(eq(L, ['MA +1'], remove=('PA +1',)), 'Immune', 'Charm'),
+    161: lambda L: put(eq(L, ['MA +1']), 'Immune', 'Toad'),
+    202: lambda L: put(eq(L, ['MA +1', 'Evasion +1%', 'Magic evasion +6%'], remove=('Magic evasion +9%',)), 'Immune', 'Berserk'),
+    217: lambda L: put(eq(L, ['MA +1']), 'Immune', 'Silence'),
+    164: lambda L: put(eq(L, ['MA +2']), 'Immune', 'Undead'),
+    224: lambda L: put(eq(L, remove=('PA +1', 'MA +1')), 'Grants', 'Protect (battle start)'),
+    181: lambda L: put(L, 'Grants', "can't be knocked back"),
 }
 def run(*a): subprocess.run([TOOL, *a, '-g', 'fft'], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 n = 0

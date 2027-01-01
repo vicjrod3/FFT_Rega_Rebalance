@@ -24,7 +24,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
   <Version>1</Version>
   <Entries>
     <ItemEquipBonus>
-      <Id>1</Id> <!-- Mythril Sword, Materia Blade, Mythril Gun, Mythril Bow, Catskin Bag, Mythril Helm, Wizard's Hat, Mythril Vest, Wizard's Robe, Magepower Gloves, Mage's Cloak, item 51, item 59 -->
+      <Id>1</Id> <!-- Mythril Sword, Materia Blade, Mythril Gun, Mythril Bow, Catskin Bag, Mythril Helm, Mythril Vest, Mage's Cloak, item 51, item 59 -->
       <MABonus>1</MABonus>
     </ItemEquipBonus>
     <ItemEquipBonus>
@@ -71,7 +71,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <StrongElements>None</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>9</Id> <!-- Giant's Axe, Circlet, Headgear, Jujitsu Gi, Power Gauntlets, Bracers, Iron Sword -->
+      <Id>9</Id> <!-- Giant's Axe, Headgear, Jujitsu Gi, Power Gauntlets, Iron Sword -->
       <PABonus>1</PABonus>
       <MABonus>0</MABonus>
     </ItemEquipBonus>
@@ -391,7 +391,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <StrongElements>Dark, Holy, Water, Earth, Wind, Ice, Lightning, Fire</StrongElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>67</Id> <!-- Genji Shield, Red Hood, Vampire Cape -->
+      <Id>67</Id> <!-- Genji Shield, Vampire Cape -->
       <MABonus>0</MABonus>
       <InnateStatus>None</InnateStatus>
       <ImmuneStatus>Vampire</ImmuneStatus>
@@ -471,7 +471,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <StartingStatus>Invisible</StartingStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>82</Id> <!-- Kiyomori, Diamond Armor, Diamond Shield, Diamond Helm -->
+      <Id>82</Id> <!-- Diamond Shield, Diamond Helm, Diamond Armor, Diamond Bracelet, item 43 -->
       <ImmuneStatus>None</ImmuneStatus>
       <StartingStatus>Protect</StartingStatus>
     </ItemEquipBonus>

@@ -167,6 +167,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>57</Id> <!-- Dragon Rod / とらこんろっと / sceptre de dragon / drachenstab -->
+      <ShopAvailability>Chapter4_Bethla</ShopAvailability>
       <RequiredLevel>95</RequiredLevel>
       <EquipBonusId>44</EquipBonusId>
       <Price>6600</Price>
@@ -235,14 +236,17 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>74</Id> <!-- Glacial Gun / くれいしゃるかん / cryopistolet / frostflinte -->
+      <ShopAvailability>Chapter3_SaveRafa</ShopAvailability>
       <RequiredLevel>91</RequiredLevel>
     </Item>
     <Item>
       <Id>75</Id> <!-- Blaze Gun / ふれいすかん / pyropistolet / feuertrommel -->
+      <ShopAvailability>Chapter4_Start</ShopAvailability>
       <RequiredLevel>92</RequiredLevel>
     </Item>
     <Item>
       <Id>76</Id> <!-- Blaster / ふらすとかん / foudropistolet / strahlenkanone -->
+      <ShopAvailability>Chapter4_Bethla</ShopAvailability>
       <RequiredLevel>93</RequiredLevel>
     </Item>
     <Item>
@@ -429,11 +433,12 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>153</Id> <!-- Circlet / さーくれっと / diademe / stirnreif -->
-      <EquipBonusId>9</EquipBonusId>
+      <EquipBonusId>122</EquipBonusId>
       <Price>2100</Price>
     </Item>
     <Item>
       <Id>154</Id> <!-- Crystal Helm / くりすたるへるむ / casque de cristal / kristallhelm -->
+      <ShopAvailability>Chapter3_SaveRafa</ShopAvailability>
       <EquipBonusId>63</EquipBonusId>
       <Price>3900</Price>
     </Item>
@@ -460,7 +465,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>159</Id> <!-- Red Hood / あかすきん / chaperon rouge / rote kappe -->
-      <EquipBonusId>67</EquipBonusId>
+      <EquipBonusId>121</EquipBonusId>
       <Price>110</Price>
     </Item>
     <Item>
@@ -470,7 +475,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>161</Id> <!-- Wizard's Hat / さんかくほうし / chapeau pointu / spitzhut -->
-      <EquipBonusId>1</EquipBonusId>
+      <EquipBonusId>123</EquipBonusId>
       <Price>280</Price>
     </Item>
     <Item>
@@ -485,7 +490,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>164</Id> <!-- Celebrant's Miter / しさいのほうし / coiffe de pretre / mitra -->
-      <EquipBonusId>14</EquipBonusId>
+      <EquipBonusId>126</EquipBonusId>
       <Price>1000</Price>
     </Item>
     <Item>
@@ -672,7 +677,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>202</Id> <!-- Wizard's Robe / ましゅつしのろーふ / robe denchanteur / zauberumhang -->
-      <EquipBonusId>1</EquipBonusId>
+      <EquipBonusId>124</EquipBonusId>
       <Price>1700</Price>
     </Item>
     <Item>
@@ -751,13 +756,13 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>217</Id> <!-- Magepower Gloves / まりょくのこて / gants mystiques / magus-handschuh -->
-      <EquipBonusId>1</EquipBonusId>
+      <EquipBonusId>125</EquipBonusId>
       <Price>3200</Price>
     </Item>
     <Item>
       <Id>218</Id> <!-- Bracers / ふれいさー / brassards / lederhandschuhe -->
       <RequiredLevel>50</RequiredLevel>
-      <EquipBonusId>9</EquipBonusId>
+      <EquipBonusId>120</EquipBonusId>
       <Price>8350</Price>
     </Item>
     <Item>
@@ -769,6 +774,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>220</Id> <!-- Protect Ring / まもりのゆひわ / anneau protecteur / schutzring -->
+      <ShopAvailability>Chapter3_SaveRafa</ShopAvailability>
       <EquipBonusId>62</EquipBonusId>
       <Price>1400</Price>
     </Item>
@@ -789,7 +795,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>224</Id> <!-- Diamond Bracelet / たいあのうてわ / bracelet de diamant / diamant-armreif -->
-      <EquipBonusId>10</EquipBonusId>
+      <EquipBonusId>82</EquipBonusId>
       <Price>1300</Price>
     </Item>
     <Item>
@@ -944,6 +950,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>11</Id>
+      <ShopAvailability>Chapter2_SaveAgrias</ShopAvailability>
       <Price>960</Price>
     </Item>
     <Item>
@@ -1080,6 +1087,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>94</Id>
+      <ShopAvailability>Chapter4_Bethla</ShopAvailability>
       <Price>16500</Price>
     </Item>
     <Item>

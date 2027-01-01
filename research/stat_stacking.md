@@ -49,16 +49,16 @@ swaps the shield for a second weapon. Support abilities and statuses (Haste) are
 **PA:**
 
 - weapon: Zeus Mace +1, Iron Sword +1, Giant's Axe +1
-- head: Headgear +1, Headband +1, Genji Helm +1, Circlet +1
+- head: Headgear +1, Headband +1, Genji Helm +1
 - body: Power Garb +2, Jujitsu Gi +1, Genji Armor +1
-- accessory: Tynar Rouge +1, Power Gauntlets +1, Diamond Bracelet +1, Cursed Ring +1, Bracers +1
+- accessory: Tynar Rouge +1, Power Gauntlets +1, Cursed Ring +1, Bracers +1
 
 **MA:**
 
 - weapon: Stardust Rod +3, Staff of the Magi +3, Nirvana +3, Materia Blade Plus +3, Dreamwaker +3, Crown Scepter +3
-- head: Celebrant's Miter +2, Brass Coronet +2, Wizard's Hat +1, Mythril Helm +1, Genji Helm +1
+- head: Celebrant's Miter +2, Brass Coronet +2, Wizard's Hat +1, Mythril Helm +1, Genji Helm +1, Circlet +1
 - body: Wizard's Robe +1, White Robe +1, Mythril Vest +1, Lordly Robe +1, Genji Armor +1, Black Robe +1
-- accessory: Tynar Rouge +1, Septième Sens +1, Red Shoes +1, Magepower Gloves +1, Mage's Cloak +1, Diamond Bracelet +1
+- accessory: Tynar Rouge +1, Septième Sens +1, Red Shoes +1, Magepower Gloves +1, Mage's Cloak +1, Cursed Ring +1
 
 **Speed:**
 

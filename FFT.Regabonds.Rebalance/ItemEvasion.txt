@@ -61,7 +61,7 @@
 199 7 0  # Rubber Suit
 200 0 16  # Hempen Robe
 201 4 9  # Silken Robe
-202 1 9  # Wizard's Robe
+202 1 6  # Wizard's Robe
 203 2 5  # Chameleon Robe
 204 0 1  # White Robe
 205 1 0  # Black Robe
