@@ -50,7 +50,9 @@ g2d.dat (entries 1000/1004/1008/1028/1056, +2 for women).
   256×488/2 pixels, padded). The game's own classic file (about 43–45 KB) is the same palettes and rows 0–255 raw, rows
   456–487 raw, then rows 256–455 in a small run-length stream. The stream format is documented in the TIC reference,
   and stock files have been re-packed from it byte-identically, so converting is safe.
-- **HD mode:** convert to tex_N/N+1 with **Scale2x** (EPX), the default from now on (Regabond 2026-12-31). Scale2x works
+- **HD mode:** convert to tex_N/N+1 with **Scale2xSFX** (Regabond 2027-01-01, picked from a preview against Scale2x and an
+  xBR-style 2x: "a small, safe step up", keeps single-pixel details; tools/install_sprites.py builds the sheets from the
+  .bmp). Before: **Scale2x** (EPX), the default from 2026-12-31. Scale2x works
   on the colour numbers, so it never adds a colour and the 16-colour palettes (and team colours) work unchanged.
   Edges are clamped and colour 0 is treated like any colour. Plain 2× doubling is kept as a fallback
   (art/hd/nearest/). Palettes come from the .spr. Script: scratchpad prest/hd2.py (to move into tools/ with B4).
@@ -116,7 +118,7 @@ were matched to fftpack numbers byte for byte.
    Paladin, Guardian and the male Gambler type 1. Each row is set per sprite.
 
 ## Art status (2026-12-31)
-All five FFHacktics sets are converted for HD with Scale2x: Paladin, Guardian, Gambler, Rogue and Enchanter, both
+All five FFHacktics sets are converted for HD with Scale2xSFX (Scale2x until 2027-01-01): Paladin, Guardian, Gambler, Rogue and Enchanter, both
 genders. The sheets (`*_sheet1.bin`, `*_sheet2.bin`) and palette previews are in art/hd/; nearest-neighbour copies are
 in art/hd/nearest/.
 - **Left for HD:** nothing. The 16-row palettes come straight from each .spr (5 body rows; Gambler 8 / 6).
@@ -161,7 +163,7 @@ in art/hd/nearest/.
   holds eight 128×192 parts (Eye00–02, Mouth00–03, All). WotL Restoration ships its own (wldface_159_*), so new faces
   can be added. Steps:
   1. Learn the .tex format.
-  2. Upscale 4× (Scale2x twice) into the 128×192 parts.
+  2. Upscale 4× (Scale2xSFX twice, Scale2x until 2027-01-01) into the 128×192 parts.
   3. Use one fixed eye/mouth set.
   4. Pick a free face number and point each prestige sprite's portrait code at it. Face numbers are capped at 0xCD,
      and 170–204 are taken (UnitFaceFromSpriteNumber).
@@ -181,7 +183,7 @@ in art/hd/nearest/.
 
 ## B6 built and seen in game (2026-12-31, commits 984dab4, ead2a99)
 - **Faces:** tools/install_sprites.py takes each set's 32×48 classic portrait from its .bmp, turns it upright and runs
-  Scale2x twice to 128×192. It writes one face per portrait palette row 8..12 as `wldface_<sprite>_<row>_uitx.tex`.
+  Scale2xSFX twice to 128×192. It writes one face per portrait palette row 8..12 as `wldface_<sprite>_<row>_uitx.tex`.
   - The background is the corner colour, made transparent.
   - The face goes into the stock part layout: a 520×388 atlas with Eye00–02, Mouth00–03 and All cells. The eye cells
     hold the top rows, the mouth cells the bottom rows.

@@ -3,7 +3,7 @@
 The prestige jobs' sprites and portraits are community sprites from the FFHacktics sprite repository
 (https://ffhacktics.com, archived copies on the Internet Archive, https://web.archive.org/web/*/ffhacktics.com*). Regabond
 confirmed on 2027-01-01 that they may be used with credit to their creators. The mod ships them converted for the HD
-game (Scale2x, tools/install_sprites.py):
+game (Scale2xSFX since 2027-01-01, was Scale2x; tools/install_sprites.py):
 - `FFT.Regabonds.Rebalance/FFTIVC/data/enhanced/system/ffto/g2d/tex_980-991.bin, tex_2450-2457.bin` (HD sheets);
 - `FFT.Regabonds.Rebalance/Sprites/pal_088-095.bin, pal_156-157.bin` (their palettes);
 - `FFT.Regabonds.Rebalance/FFTIVC/data/enhanced/ui/ffto/common/face/texture/wldface_088-095, 156-157_*.tex` (portraits).
@@ -32,10 +32,10 @@ Checked 2026-12-31 (Rogue, Guardian, Enchanter):
 - Rogue is type 2 while its parent Thief is type 1. The body type follows the sprite number (sprite attribute table,
   0x673300, byte 1 = 1 for robed), so Sacred Blade's own sprite rows will be set to type 2.
 - Guardian (type 1) matches Monk; Enchanter (type 2) matches Arithmetician.
-- All HD sheets are in art/hd/ (Scale2x).
+- All HD sheets are in art/hd/ (Scale2xSFX).
 
 Checked 2026-12-31 (Gambler):
 - Classic layout. The male has 8 body and 8 portrait palettes, the female 6 + 6.
 - The male is type 1 and the female type 2, so each gets its own body type through its own sprite row, the same way
   as Rogue.
-- HD sheets are in art/hd/ (Scale2x).
+- HD sheets are in art/hd/ (Scale2xSFX).

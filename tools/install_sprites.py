@@ -4,10 +4,11 @@ The art is third-party (FFHacktics, see art/CREDITS.md). Since 2027-01-01 (used 
 files ship with the mod; only the face part files (copies of a game file) stay git-ignored (the mod makes them itself
 from the player's game at the first encounter since 2027-01-01, src/RegabondMod/GameFiles.cs):
   FFT.Regabonds.Rebalance/Sprites/pal_<sprite>.bin            the set's 16 palettes (first 0x200 bytes of its .spr)
-  FFT.Regabonds.Rebalance/FFTIVC/data/enhanced/system/ffto/g2d/tex_<N>.bin   the Scale2x HD sheet pair (art/hd)
+  FFT.Regabonds.Rebalance/FFTIVC/data/enhanced/system/ffto/g2d/tex_<N>.bin   the HD sheet pair: the .bmp's 256x488
+      sheet at 2x with Scale2xSFX (Regabond 2027-01-01, was Scale2x), colour numbers kept (also written to art/hd)
   FFT.Regabonds.Rebalance/FFTIVC/data/enhanced/ui/ffto/common/face/texture/wldface_<sprite>_<08..12>_uitx.tex
       B6 faces: the set's small classic portrait (32x48, lying sideways at (80,456) in the .bmp), turned upright,
-      Scale2x twice to 128x192, one file per portrait palette row 8..12 (the game picks the row by team colour).
+      Scale2xSFX twice to 128x192, one file per portrait palette row 8..12 (the game picks the row by team colour).
       Made with FF16Tools.CLI img-conv (Nenkai, part of Mod Studio), from a 32-bit TGA.
 Sprite numbers and HD entries follow research/sprite_spec.md and PrestigeLooks.Own.
 Run: python tools/install_sprites.py
@@ -59,6 +60,38 @@ def scale2x(img):
     return out
 
 
+def scale2x_sfx(img):
+    """Scale2xSFX (Sp00kyFox's refinement of Scale2x): like Scale2x, but a corner also checks one pixel further along the
+    edge, so single-pixel details (eyes, buckles) survive and stair-steps come out cleaner. Picks only existing colour
+    numbers, so palettes and the transparent colour 0 stay exact."""
+    h, w = len(img), len(img[0])
+    def g(y, x):
+        return img[min(max(y, 0), h - 1)][min(max(x, 0), w - 1)]
+    out = [[0] * (2 * w) for _ in range(2 * h)]
+    for y in range(h):
+        for x in range(w):
+            E = g(y, x); B = g(y - 1, x); D = g(y, x - 1); F = g(y, x + 1); H = g(y + 1, x)
+            A = g(y - 1, x - 1); C = g(y - 1, x + 1); G = g(y + 1, x - 1); I = g(y + 1, x + 1)
+            J = g(y - 2, x); K = g(y, x - 2); L = g(y, x + 2); M = g(y + 2, x)
+            e0 = D if (B == D and B != F and D != H and (E != A or E == C or E == G or A == J or A == K)) else E
+            e1 = F if (B == F and B != D and F != H and (E != C or E == A or E == I or C == J or C == L)) else E
+            e2 = D if (H == D and H != F and D != B and (E != G or E == A or E == I or G == K or G == M)) else E
+            e3 = F if (H == F and H != D and F != B and (E != I or E == C or E == G or I == L or I == M)) else E
+            o, o2 = out[2 * y], out[2 * y + 1]
+            o[2 * x], o[2 * x + 1], o2[2 * x], o2[2 * x + 1] = e0, e1, e2, e3
+    return out
+
+
+def hd_sheets(bmp):
+    """The .bmp's 256x488 sheet (colour numbers 0-15) at 2x: the two g2d entries, 4 bpp, left pixel in the low nibble."""
+    w, h, rows = read_bmp8(bmp)
+    assert (w, h) == (256, 488), bmp
+    big = scale2x_sfx([[v & 15 for v in r] for r in rows])
+    px = [v for r in big for v in r]
+    raw = bytes(px[i] | (px[i + 1] << 4) for i in range(0, len(px), 2))
+    return raw[:131072], raw[131072:]
+
+
 def atlas(face, clear):
     """The 128x192 face in the stock part layout: whole in All, its top rows (0..123) in each eye cell and its bottom
     rows (117..191) in each mouth cell, like the stock faces; the rest of the atlas is the clear colour."""
@@ -86,7 +119,7 @@ def faces(sprite, bmp, spr):
     w, h, rows = read_bmp8(bmp)
     crop = [[rows[456 + y][80 + x] & 15 for x in range(48)] for y in range(32)]
     upright = [[crop[y][47 - x] for y in range(32)] for x in range(48)]     # rotate 90 degrees counter-clockwise
-    big = scale2x(scale2x(upright))                                          # 128 x 192
+    big = scale2x_sfx(scale2x_sfx(upright))                                  # 128 x 192
     data = open(spr, 'rb').read(0x200)
     tmp = tempfile.mkdtemp(prefix='regaface_')
     for row in range(8, 13):
@@ -122,17 +155,17 @@ def main():
     done = 0
     for sprite, spr, hd, entry in SETS:
         sp = os.path.join(ART, spr)
-        s1, s2 = (os.path.join(ART, 'hd', f'{hd}_sheet{i}.bin') for i in (1, 2))
-        if not all(os.path.exists(p) for p in (sp, s1, s2)):
+        bmp = sp[:-4] + '.bmp'
+        if not all(os.path.exists(p) for p in (sp, bmp)):
             print(f'sprite {sprite}: missing art, skipped'); continue
-        if os.path.getsize(s1) != 131072 or os.path.getsize(s2) != 118784:
-            print(f'sprite {sprite}: HD sheet has the wrong size, skipped'); continue
+        sheets = hd_sheets(bmp)
+        os.makedirs(os.path.join(ART, 'hd'), exist_ok=True)
+        for i, data in enumerate(sheets):
+            for path in (os.path.join(ART, 'hd', f'{hd}_sheet{i + 1}.bin'), os.path.join(G2D, f'tex_{entry + i}.bin')):
+                with open(path, 'wb') as f: f.write(data)
         with open(sp, 'rb') as f: pal = f.read(0x200)
         with open(os.path.join(PAL, f'pal_{sprite:03d}.bin'), 'wb') as f: f.write(pal)
-        shutil.copyfile(s1, os.path.join(G2D, f'tex_{entry}.bin'))
-        shutil.copyfile(s2, os.path.join(G2D, f'tex_{entry + 1}.bin'))
-        bmp = sp[:-4] + '.bmp'
-        if os.path.exists(bmp) and os.path.exists(FF16):
+        if os.path.exists(FF16):
             if faces(sprite, bmp, sp) != 5: print(f'sprite {sprite}: faces incomplete')
         else:
             print(f'sprite {sprite}: no faces (missing .bmp or FF16Tools)')
