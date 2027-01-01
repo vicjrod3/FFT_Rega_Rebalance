@@ -160,6 +160,7 @@ internal static unsafe class Missions
         _bonus = Bonus.None; _bonusLost = false; _leaderFirst = false; _quickTurns = 0; _noKoOwed = false;
         _gilStart = GilLog.Current; _found = 0; _lost = 0; _treasureWon = false; _fieldChests.Clear(); _chests.Clear();
         *_override = 0;
+        GameFiles.Run();
         if (e == null || !RandomSquads.IsRandomPlace(key)) return;
         // a random battle continued from a mid-battle save has no new world-map encounter: no mission, bonus or chests
         // (2027-01-01: a Continue rolled a treasure hunt again and slew 3 of the resumed battle's units)

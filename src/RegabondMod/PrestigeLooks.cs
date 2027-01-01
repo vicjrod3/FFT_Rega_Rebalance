@@ -206,7 +206,11 @@ internal static unsafe class PrestigeLooks
                 used.Add((sp, pal));
                 string faceFile = Path.Combine(modDir, "FFTIVC", "data", "enhanced", "ui", "ffto", "common", "face", "texture",
                                                $"wldface_{sp:D3}_08_uitx.tex");
-                int code = faces && File.Exists(faceFile) && nextCode < FreeCodes.Length
+                // the face part list is made from the game's own file (GameFiles) at the first encounter: until the
+                // launch after that, the look keeps its parent's face
+                string partsFile = Path.Combine(modDir, "FFTIVC", "data", "enhanced", "ui", "ffto", "common", "face", "textureparts",
+                                                $"wldface_{sp:D3}_08_uitx.utexpt");
+                int code = faces && File.Exists(faceFile) && File.Exists(partsFile) && nextCode < FreeCodes.Length
                          && *(int*)(b + SpriteIdToShape + 4 * FreeCodes[nextCode]) == -1 ? FreeCodes[nextCode++] : -1;
                 if (code >= 0)
                 {

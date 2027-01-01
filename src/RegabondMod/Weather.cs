@@ -249,7 +249,7 @@ internal static unsafe class Weather
     private static int OnRoll(int location, int road, byte fixedRoll)
     {
         int r = _roll!.OriginalFunction(location, road, fixedRoll);
-        if (r == 1) Encounters++;
+        if (r == 1) { Encounters++; GameFiles.Run(); }
         if (r != 1 || _off) return r;
         try
         {
@@ -482,6 +482,7 @@ internal static unsafe class Weather
     private static IHook<NameFn>? _name; private static NameFn? _nameFn;
     private static readonly Dictionary<int, nint> _snowNames = new();
 
+
     private static void InstallSnowGround(ExeImage exe, IReloadedHooks hooks, nint b, string modDir, List<object> keep)
     {
         if (File.Exists(Path.Combine(modDir, "Tests", "nosnowground.txt"))) { _log("weather: snowy ground off (Tests\\nosnowground.txt).", false); return; }
@@ -492,7 +493,7 @@ internal static unsafe class Weather
             if (!File.Exists(Path.Combine(dir, m.ToString("D3"), n))) continue;
             _snowNames[m] = Marshal.StringToHGlobalAnsi(n);
         }
-        if (_snowNames.Count == 0) { _log("weather: snowy ground off - no _snow textures in the mod folder (tools/snow_textures.py makes them).", false); return; }
+        // none yet: GameFiles makes them from the game's own files; they show from the next launch
         for (int i = 0; i < NameOfFrameStock.Length; i++)
             if (*(byte*)(b + NameOfFrameRva + i) != NameOfFrameStock[i]) { _log("weather: snowy ground off - the texture name code isn't the stock code.", true); return; }
         _name = hooks.CreateHook<NameFn>(_nameFn = OnName, (long)(b + NameOfFrameRva)).Activate();

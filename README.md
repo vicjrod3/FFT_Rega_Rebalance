@@ -39,6 +39,12 @@ Delete `enable.txt` to turn it off.
 1. Install Reloaded-II and the FFTIVC mod loader.
 2. Install WotL Restoration, then this mod, then the companions listed in `MODPACK.md`, in that order.
 3. Once releases are published here, Reloaded-II can update the mod automatically (GitHub release source).
+4. The snowy ground textures and the prestige jobs' face part lists are made from your own game files, not shipped: the
+   mod makes them at your first world-map encounter or battle (about half a second, logged as `[Regabond] game files:
+   made ...`) and uses them from the next launch. Until then snow falls on plain ground and prestige jobs show their
+   parent job's face.
+
+A download zip is built with `python tools/package.py` (DLL build + tracked mod files; no logs, settings or test switches).
 
 ## Options (Reloaded-II > right-click the mod > Configure Mod)
 

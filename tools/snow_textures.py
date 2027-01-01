@@ -4,7 +4,8 @@ Reads the game's own colour texture of each chosen random map (an unpacked copy,
 copy next to where the mod's files go: grass and light paths turn white, rock, wood and dark soil stay. The mod's DLL
 (Weather.cs) makes the map load ask for the _snow copy when the battle's weather roll is Snow.
 
-The output is derived from game art, so it stays local (ignored by git, like the sprites); this tool is what's shared.
+The output is derived from game art, so it stays local (ignored by git). Since 2027-01-01 the mod makes the same files
+itself from the player's game (src/RegabondMod/GameFiles.cs, byte-identical output); this tool is for development.
 
 Run: python -I tools/snow_textures.py [unpacked bg/textures folder [map ids...]]
 """

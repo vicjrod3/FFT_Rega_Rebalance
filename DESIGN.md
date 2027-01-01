@@ -373,6 +373,13 @@ for Battle (Tutorial lessons, written by `tools/guide_text.py`).
 - **Weather** (Configure Mod, on): area odds from `Weather.txt`, storm/snow/fog/firestorm effects, monthly seasons,
   snowy ground on the 16 green battlegrounds, never 3 in a row, set weather in 5 story battles, 1-in-4 winter snow in
   outdoor story battles. Details: [research/weather_plan.md](research/weather_plan.md).
+- **Game files** (2027-01-01, "Build them on first launch"): `src/RegabondMod/GameFiles.cs` makes the 16 snowy ground
+  textures and the 50 prestige face part lists from the player's own game files when missing: at the first world-map
+  encounter or battle load it reads them through the game's pack-first file read (fft-tic-reference sub_14006C6F4,
+  path key built as its callers build it; about 60-160 ms on the game thread), then filters and writes in the
+  background (byte-identical to tools/snow_textures.py and tools/install_sprites.py). The file layer only serves files
+  present at startup (a map asking for a newer _snow file drew black), so they are used from the next launch; prestige
+  looks keep the parent's face until their part list exists. `Tests\nogamefiles.txt` turns it off.
 - **Items / jobs / rewards**: Lion's Heart, Saint's Candle, Hare's Foot, Ash of Doubt, Oil Flask; Dark Knight and Onion
   Knight by job levels on job-screen page two; Ribbon won at Riovanes Castle Roof; Rare pass.
 - **HP cap 9999** (Configure Mod, on since 2027-01-01): `src/RegabondMod/HpCapTest.cs`: max HP/MP and damage caps

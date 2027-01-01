@@ -26,7 +26,8 @@ art/**/*.bin
 # Regabond confirmed they may be used with credit (art/CREDITS.md). The face part files are copies of a game file
 # (only the name changed), so they stay local.
 FFT.Regabonds.Rebalance/FFTIVC/data/enhanced/ui/ffto/common/face/textureparts/
-# Snowy ground textures made by tools/snow_textures.py from game art (local install only)
+# Snowy ground textures made from game art (local install only). Both sets are made by the mod itself from the
+# player's own game files at the first encounter (src/RegabondMod/GameFiles.cs, since 2027-01-01); the tools make the same files
 FFT.Regabonds.Rebalance/FFTIVC/data/enhanced/bg/textures/0*/
 
 # tools/package.py output (zip + staging)

@@ -132,6 +132,7 @@ if (!Skipped("DarkKnightKit")) try { DarkKnightKit.Install(exeBase, modDir, log)
         if (!Skipped("ZodiacMarks")) try { ZodiacMarks.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"zodiac marks failed: {e.Message}", true); }
         if (!Skipped("PerformerHooks")) try { PerformerHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Performer hooks failed: {e.Message}", true); }
         if (!Skipped("BraveStacks")) try { BraveStacks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Brave/Faith stacks failed: {e.Message}", true); }
+        if (!Skipped("GameFiles")) try { GameFiles.Install(exe, exeBase, modDir, log); } catch (Exception e) { log($"game files failed: {e.Message}", true); } // snowy ground + face parts from the player's game files (Regabond 2027-01-01)
         if (!Skipped("Missions")) try { Missions.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"Missions failed: {e.Message}", true); } // R1-R3, R6, random battles
         if (!Skipped("BattleItems")) try { BattleItems.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"N1 items failed: {e.Message}", true); }
         GeomancerInnate.On = config.GenericInnates == OnOff.On;

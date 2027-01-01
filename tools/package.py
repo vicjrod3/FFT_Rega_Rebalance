@@ -7,7 +7,8 @@
    (FFT.Regabonds.Rebalance.dll, .deps.json, .runtimeconfig.json when present).
    Left out: Logs\\ (enable.txt is tracked for test runs: it is skipped), Config.json (each player's own settings), the dev switches in Tests\\ (only README.txt and
    hpcap.off.txt are tracked), and the files made from game files (snowy ground textures bg/textures/0*/, face part
-   files face/textureparts/), which are not in git.
+   files face/textureparts/), which are not in git: the mod makes them from the player's own game files at the
+   first encounter or battle (GameFiles.cs) and uses them from the next launch.
 3. Zips it as DIR/RegaBalance-<ModVersion>.zip with the mod folder at the top, the layout Reloaded-II takes by drag and
    drop (or extract into Reloaded-II\\Mods).
 
@@ -94,7 +95,7 @@ def main():
     size = sum(os.path.getsize(os.path.join(stage, p)) for p in files)
     print(f"{zpath}: {len(files)} files, {size / 1e6:.1f} MB unpacked, {os.path.getsize(zpath) / 1e6:.1f} MB zipped")
     print(f"version {version}; DLL sha256 {sha(os.path.join(stage, MOD, MOD + '.dll'))[:16]}")
-    print("not included: Logs, Config.json, Tests switches, snowy ground textures, face part files")
+    print("not included: Logs, Config.json, Tests switches; snowy ground textures and face part files (the mod makes them on first run)")
 
 
 if __name__ == "__main__":
