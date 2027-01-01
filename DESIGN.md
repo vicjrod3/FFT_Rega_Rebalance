@@ -356,6 +356,22 @@ Delete `enable.txt` to turn it off.
 - Configure Mod options (below): rejected toggles are Knight innate swap, katana buff (Katana Reforged only re-sells
   broken katanas) and Monk PA.
 
+## 2027-01-01 batch: encounters, weather, rewards (what changed, what to look for)
+Player-facing summary: `FFT.Regabonds.Rebalance/Patch Notes - Other.docx`, last section. In game: Chronicle > Stratagems
+for Battle (Tutorial lessons, written by `tools/guide_text.py`).
+- **Missions** (1 random battle in 3): leader, VIP, survive 6 turns, defeat half, treasure hunt (3 field chests, open 2;
+  loot 3-10 levels under the party, never Rare). Reinforcements (2) with leader and survive. Details:
+  [research/encounter_missions.md](research/encounter_missions.md).
+- **Bonus goals** (1 in 3): nobody falls +25% gil, win fast +100 GJP each, leader first = a piece of its gear.
+- **Objective text**: mission, bonus and weather on separate lines.
+- **Weather** (Configure Mod, on): area odds from `Weather.txt`, storm/snow/fog/firestorm effects, monthly seasons,
+  snowy ground on the 16 green battlegrounds, never 3 in a row, set weather in 5 story battles, 1-in-4 winter snow in
+  outdoor story battles. Details: [research/weather_plan.md](research/weather_plan.md).
+- **Items / jobs / rewards**: Lion's Heart, Saint's Candle, Hare's Foot, Ash of Doubt, Oil Flask; Dark Knight and Onion
+  Knight by job levels on job-screen page two; Ribbon won at Riovanes Castle Roof; Rare pass.
+- **Still test-only (off for players)**: Brave/Faith stacks and gear (`Tests\bravestacks.txt`), prestige jobs on the job
+  screen (`Tests\prestigelist.txt`). Their in-game text waits until they are turned on.
+
 ## Configure Mod options (2.4.1)
 
 The mod ships a small DLL (`src/RegabondMod`). Saving on Reloaded-II's Configure Mod page writes the matching files into

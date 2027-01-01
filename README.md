@@ -14,6 +14,12 @@ wear off and need re-applying, and many viable gear combinations rather than one
 - **3.0.0** is the full release, after the final options pass and a complete play-through test.
 - No GitHub release or pre-release until Regabond asks.
 
+## What changed lately
+
+The 2027-01-01 batch (missions and bonus goals in random battles, weather and seasons, Brave/Faith items, hidden jobs,
+the Ribbon reward) is summed up in `FFT.Regabonds.Rebalance/Patch Notes - Other.docx` (last section) and in
+[DESIGN.md](DESIGN.md). In game, the Tutorial lessons (Chronicle > Stratagems for Battle) explain them.
+
 ## Test log
 
 While `Logs/enable.txt` exists in the mod folder, each session writes `Logs/battle-YYYYMMDD-HHMM.txt`: one line per

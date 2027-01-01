@@ -18,7 +18,12 @@
   "Talk skills: Insult and Condemn use Brave/5 in place of MA; Entice uses (100 - Brave)/5.",
   "Evasion: class evasion counts from the front only (physical), shields from front and sides, the accessory slot (cloaks, and Regabond's armor evasion) from every side; each layer rolls separately. Physical attacks roll P-Ev, magic formulas roll M-Ev (no class evasion). Abilities without the Evadeable flag skip evasion entirely: Holy, Meteor, summons, Geomancy, the -ja spells, Holy Sword skills, Crush, Shockwave, Duskblade...",
   "Armor evasion (ItemEvasion.txt) is added to the accessory slot, capped at 80%.",
-  "Spell power: x1.3 on damage spells (Configure Mod: Spell power)."
+  "Spell power: x1.3 on damage spells (Configure Mod: Spell power).",
+  "Missions: 1 random battle in 3 has one (Defeat the leader, Protect the VIP, Survive 6 turns, Defeat half of the enemies, Open 2 of 3 chests); defeating every enemy still wins.",
+  "Treasure hunt chests hold one item 3-10 levels under the party level, never Rare; a foe that reaches a chest first takes it.",
+  "Bonus goals: 1 random battle in 3; nobody falls = +25% gil, win fast = +100 GJP each, leader first = a piece of the leader's gear.",
+  "Weather (random battles, by area): storm Lightning +25% Fire -25% marsh slow; snow Ice +25% Fire -25%; fog = physical attacks from 3+ tiles miss +20%; firestorm Fire +25% Ice -25%; rain looks only. Seasons flip monthly (winter: rain -> snow).",
+  "Lion's Heart Brave +6, Saint's Candle Faith +6, Hare's Foot Brave -6, Ash of Doubt Faith -6: one use of each per unit per battle, nothing kept."
  ],
  "glossary": {
   "status": {
