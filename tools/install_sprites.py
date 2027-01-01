@@ -1,7 +1,7 @@
 """Copies the prestige jobs' own sprites (B4 stage 2) from art/ into the mod folder, for the local install only.
 
-The art is third-party (FFHacktics, see art/CREDITS.md) and stays out of the repo until its terms are read, so every
-file written here is git-ignored:
+The art is third-party (FFHacktics, see art/CREDITS.md). Since 2027-01-01 (used with credit, Regabond) the converted
+files ship with the mod; only the face part files (copies of a game file) stay git-ignored:
   FFT.Regabonds.Rebalance/Sprites/pal_<sprite>.bin            the set's 16 palettes (first 0x200 bytes of its .spr)
   FFT.Regabonds.Rebalance/FFTIVC/data/enhanced/system/ffto/g2d/tex_<N>.bin   the Scale2x HD sheet pair (art/hd)
   FFT.Regabonds.Rebalance/FFTIVC/data/enhanced/ui/ffto/common/face/texture/wldface_<sprite>_<08..12>_uitx.tex

@@ -79,3 +79,9 @@ mod folder.
 ## Credits
 - **Performer** by anshela (fftivc.jobs.performer): the Bard and Dancer merge into one Performer job, folded into Regabond's tables and text.
 - **FFT: The Ivalice Chronicles — Reference** by skeewirt ([fft-tic-reference](https://github.com/skeewirt/fft-tic-reference), CC BY 4.0): the reverse-engineering notes behind the Geomancy bonus's caster-result path and its turn-start expiry (Battle_ApplyCasterResult, BTurn_OnTurnStartStatus, the ActionResult layout).
+- **Prestige job sprites and portraits** from the FFHacktics sprite repository ([ffhacktics.com](https://ffhacktics.com)), used with credit to their creators ([art/CREDITS.md](art/CREDITS.md)):
+  - Holy Knight (Paladin): sprites and palettes **Lijj**; male portrait **Lijj**, female portrait **Twinees**.
+  - Divine Knight (Guardian): sprites **Kagebunji**; male portrait and palettes **Mav**; female portrait **Twinees**, female palettes **Kagebunji**.
+  - Machinist (Gambler): male sprite **MiKeMiTchi, Mando**, portrait **MiKeMiTchi**; female sprite **R999**, portrait **Mav, Mando**.
+  - Sacred Blade (Rogue): sprites **R999**; portraits and palettes **Lijj**.
+  - Seer (Enchanter): sprites **R999**; portraits **Celdia, RavenOfRazgriz, Square-Enix**; palettes **Celdia, RavenOfRazgriz**.

@@ -22,10 +22,9 @@ art/**/*.png
 art/**/*.bmp
 art/**/*.spr
 art/**/*.bin
-# Prestige sprites copied from art/ by tools/install_sprites.py (local install only)
-FFT.Regabonds.Rebalance/Sprites/
-FFT.Regabonds.Rebalance/FFTIVC/data/enhanced/system/ffto/g2d/
-FFT.Regabonds.Rebalance/FFTIVC/data/enhanced/ui/ffto/common/face/texture/
+# Prestige sprites (tools/install_sprites.py from the FFHacktics sets in art/) ship with the mod since 2027-01-01, when
+# Regabond confirmed they may be used with credit (art/CREDITS.md). The face part files are copies of a game file
+# (only the name changed), so they stay local.
 FFT.Regabonds.Rebalance/FFTIVC/data/enhanced/ui/ffto/common/face/textureparts/
 # Snowy ground textures made by tools/snow_textures.py from game art (local install only)
 FFT.Regabonds.Rebalance/FFTIVC/data/enhanced/bg/textures/0*/
