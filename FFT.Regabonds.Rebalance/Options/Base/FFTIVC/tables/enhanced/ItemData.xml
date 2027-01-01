@@ -833,6 +833,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>235</Id> <!-- Invisibility Cloak / きえるまんと / cape invisible / tarnmantel -->
+      <Price>3000</Price>
       <EquipBonusId>38</EquipBonusId>
     </Item>
     <Item>

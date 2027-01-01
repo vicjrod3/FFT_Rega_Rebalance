@@ -162,3 +162,4 @@ Featherweave Cloak (row 74). Silence: Mythril Shield, Wizard Clothing (row 59). 
 pieces share rows by family rule.
 
 Prices (2027-01-01, after "prices and descriptions have been updated?"): Glacial Gun 9000, Blaze Gun 11500, Blaster 14000 (were the unsold placeholder 10); Featherweave Cloak 9800 -> 1500 and Magick Ring 3800 -> 2600 (Optimize sorts accessories by price). tools/bland_build.py PRICE.
+Invisibility Cloak 10 -> 3000 (2027-01-01) so Optimize can pick it; Cursed Ring stays 10.

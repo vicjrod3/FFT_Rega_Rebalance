@@ -112,7 +112,8 @@ SHOP = {220: 'Chapter3_SaveRafa', 154: 'Chapter3_SaveRafa', 74: 'Chapter3_SaveRa
 # Ring come down.
 PRICE = {74: 9000, 75: 11500, 76: 14000,                          # Glacial Gun (Ch3 Save Rafa), Blaze Gun (Ch4), Blaster (Ch4 Bethla)
          234: 1500,                                               # Featherweave Cloak: Float like Winged Boots (800), 9800 -> 1500
-         221: 2600}                                               # Magick Ring: no Shell (PS7), 3800 -> 2600
+         221: 2600,                                               # Magick Ring: no Shell (PS7), 3800 -> 2600
+         235: 3000}                                               # Invisibility Cloak: 10 -> 3000 so Optimize can pick it
 WEAP = {  # ItemWeaponData (id < 256) or WotLItemWeaponData (id >= 261): fields
     28: [('Elements', 'Earth')],                                  # PS8 Diamond Sword
     2: [('OptionsAbilityId', 10)],                                # B16 via the Mythril plan: 19% Silence (was Poison)
