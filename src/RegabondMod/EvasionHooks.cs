@@ -56,6 +56,7 @@ internal sealed unsafe class EvasionHooks
             var k = new EvasionHooks(exe, bonus) { _log = log };
             k._defender = k.Rel(p + 13, p + 9);
             k._accEv = k.Rel(p + 0x31, p + 0x2C);
+            k._attacker = k.Rel(m + 0x93, m + 0x8F);
             k._physHook = hooks.CreateHook<VoidFn>(k._physFn = k.OnPhys, (long)p).Activate();
             keep.Add(k);
             return;
@@ -142,10 +143,28 @@ internal sealed unsafe class EvasionHooks
         finally { if (lent) d0[0x97] &= 0xBF; }
         byte* d = *(byte**)_defender;
         if (d != null && (d[6] & 0x20) == 0) Add(d, false);
+        if (d != null) Fog(d);
         // 2.9.6 check (research/multiple_reactions.md): is Parry on (reaction flags +0x97 bit 0x40, which the gather
         // above reads) next to the unit's equipped reaction (+0x14, as in the PSX unit layout)?
         if (d != null && BattleLog.On)
             BattleLog.Write($"parry: {BattleLog.Unit(d)} job {d[3]} parry {((d[0x97] & 0x40) != 0 || (lent && d == d0) ? "ON" : "off")}{(lent && d == d0 ? " (Knight)" : "")}, equipped reaction 0x{*(ushort*)(d + 0x14):X}, reaction flags {d[0x95]:X2} {d[0x96]:X2} {d[0x97]:X2}");
+    }
+
+    /// <summary>Fog (Regabond 2027-01-01, "miss chance by distance"): a physical attack from 3+ tiles away (Manhattan
+    /// distance of the tiles, unit +0x4F x, +0x50 y) gets +20 in the accessory evasion slot, the slot that counts from
+    /// every side: a 20% extra miss on its own roll. Both sides; spells use the magic gather and aren't touched.</summary>
+    public const int FogMiss = 20, FogDistance = 3;
+    private void Fog(byte* d)
+    {
+        if (!Weather.FogNow || _attacker == 0) return;
+        byte* at = *(byte**)_attacker;
+        if (at == null || at == d) return;
+        int dist = Math.Abs(at[0x4F] - d[0x4F]) + Math.Abs(at[0x50] - d[0x50]);
+        if (dist < FogDistance) return;
+        byte* slot = (byte*)_accEv;
+        int before = *slot;
+        *slot = (byte)Math.Min(Cap, before + FogMiss);
+        if (BattleLog.On) BattleLog.Write($"weather: fog - {BattleLog.Unit(at)} attacks from {dist} tiles: accessory evasion {before}% -> {*slot}%");
     }
 
     // Menus: the same bonus goes into the unit's stored accessory evasion. Battle rolls read the item records, not these.

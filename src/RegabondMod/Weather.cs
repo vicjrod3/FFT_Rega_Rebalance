@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using Reloaded.Hooks.Definitions;
 using Reloaded.Hooks.Definitions.X64;
 using IReloadedHooks = Reloaded.Hooks.ReloadedII.Interfaces.IReloadedHooks;
@@ -92,14 +93,16 @@ internal static unsafe class Weather
         _roll = hooks.CreateHook<RollFn>(_rollFn = OnRoll, (long)roll).Activate();
         _cmd = hooks.CreateHook<CmdFn>(_cmdFn = OnWeatherCmd, (long)cmd).Activate();
         _elem = hooks.CreateHook<VoidFn>(_elemFn = OnElem, (long)elem).Activate();
-        _reach = hooks.CreateHook<UnitFn>(_reachFn = OnReach, (long)reach).Activate();
-        keep.Add(_roll); keep.Add(_cmd); keep.Add(_elem); keep.Add(_reach);
+        // Fog's -1 reach replaced 2027-01-01 by a miss chance from 3+ tiles (EvasionHooks.Fog); Tests\fogreach.txt keeps the old rule
+        if (File.Exists(Path.Combine(modDir, "Tests", "fogreach.txt"))) { _reach = hooks.CreateHook<UnitFn>(_reachFn = OnReach, (long)reach).Activate(); keep.Add(_reach); }
+        keep.Add(_roll); keep.Add(_cmd); keep.Add(_elem);
         try { InstallFlakes(exe, hooks); } catch (Exception e) { log($"weather: flakes swap off ({e.Message})", true); }
+        try { InstallSnowGround(exe, hooks, baseAddress, modDir, keep); } catch (Exception e) { log($"weather: snowy ground off ({e.Message})", true); }
         {   // 2.40.0: always (the tint is set again at the first turn start; the probe also uses it)
             nint t = exe.Find(TurnStartSig);
             if (t != 0) { _turn = hooks.CreateHook<TurnFn>(_turnFn = OnTurn, (long)t).Activate(); keep.Add(_turn); }
         }
-        log($"weather: per-battle rolls for {_table.Count} random-battle maps{(_force != null ? $" (TEST: always {_force})" : "")}{(Probe ? " + probe" : "")}; snow cuts Fire, fog cuts ranged reach (hooks 0x{roll - baseAddress:X}, 0x{cmd - baseAddress:X}).", false);
+        log($"weather: per-battle rolls for {_table.Count} random-battle maps{(_force != null ? $" (TEST: always {_force})" : "")}{(Probe ? " + probe" : "")}; snow cuts Fire, fog adds a 20% miss from 3+ tiles (hooks 0x{roll - baseAddress:X}, 0x{cmd - baseAddress:X}).", false);
     }
 
     /// <summary>Weather.txt: "map clear rain storm snow fog [firestorm]  # name" (weights; the 6th is optional).</summary>
@@ -124,13 +127,16 @@ internal static unsafe class Weather
     /// <summary>The weather the last random-battle roll picked (null: none rolled); read by the mission banner.</summary>
     public static Kind? ThisBattle { get; private set; }
 
+    /// <summary>Fog is on in the battle now (read by EvasionHooks for fog's miss chance).</summary>
+    public static bool FogNow => _active == Kind.Fog && !_off;
+
     /// <summary>W4: the banner line for a weather and what it does ("" for clear).</summary>
     public static string BannerText(Kind? k) => k switch
     {
         Kind.Rain => "Rain.",
         Kind.Storm => "Storm: Lightning +25%, Fire -25%, marsh slow.",
         Kind.Snow => "Snow: Ice +25%, Fire -25%.",
-        Kind.Fog => "Fog: bows and guns -1 range.",
+        Kind.Fog => "Fog: attacks from 3+ tiles miss 20% more.",
         Kind.Firestorm => "Firestorm: Fire +25%, Ice -25%.",
         _ => "",
     };
@@ -366,5 +372,49 @@ internal static unsafe class Weather
         if (_off) return;
         _off = true;
         _log($"weather: error ({e.GetType().Name}: {e.Message}) - off until restart.", true);
+    }
+
+    // ---- snowy ground (Regabond 2027-01-01, research/snow_maps.md route B): on a Snow roll the map's colour texture is
+    // asked for as its _snow copy (made by tools/snow_textures.py, shipped under FFTIVC/data/enhanced/bg/textures/NNN).
+    // MapTextures_NameOfFrame (0xCAA54, skeewirt/fft-tic-reference CC BY 4.0) builds each texture name once per map load;
+    // the texture set's map id is at +0xC700. Frame 0 is the colour texture.
+    private const int NameOfFrameRva = 0xCAA54, TexSetMapId = 0xC700;
+    private static readonly byte[] NameOfFrameStock = { 0x40, 0x53, 0x55, 0x56, 0x57, 0x41, 0x56, 0x48, 0x83, 0xEC, 0x30 };
+    [Function(CallingConventions.Microsoft)] public delegate nint NameFn(nint set, int slot, int frame, int source);
+    private static IHook<NameFn>? _name; private static NameFn? _nameFn;
+    private static readonly Dictionary<int, nint> _snowNames = new();
+
+    private static void InstallSnowGround(ExeImage exe, IReloadedHooks hooks, nint b, string modDir, List<object> keep)
+    {
+        if (File.Exists(Path.Combine(modDir, "Tests", "nosnowground.txt"))) { _log("weather: snowy ground off (Tests\\nosnowground.txt).", false); return; }
+        string dir = Path.Combine(modDir, "FFTIVC", "data", "enhanced", "bg", "textures");
+        for (int m = 71; m <= 90; m++) // every random map with a _snow copy in the mod folder
+        {
+            string n = $"gt_0_map{m:D3}_map_color_snow.tga";
+            if (!File.Exists(Path.Combine(dir, m.ToString("D3"), n))) continue;
+            _snowNames[m] = Marshal.StringToHGlobalAnsi(n);
+        }
+        if (_snowNames.Count == 0) { _log("weather: snowy ground off - no _snow textures in the mod folder (tools/snow_textures.py makes them).", false); return; }
+        for (int i = 0; i < NameOfFrameStock.Length; i++)
+            if (*(byte*)(b + NameOfFrameRva + i) != NameOfFrameStock[i]) { _log("weather: snowy ground off - the texture name code isn't the stock code.", true); return; }
+        _name = hooks.CreateHook<NameFn>(_nameFn = OnName, (long)(b + NameOfFrameRva)).Activate();
+        keep.Add(_name);
+        _log($"weather: snowy ground on a Snow roll for maps {string.Join(", ", _snowNames.Keys)}.", false);
+    }
+
+    private static nint OnName(nint set, int slot, int frame, int source)
+    {
+        nint r = _name!.OriginalFunction(set, slot, frame, source);
+        if (frame != 0 || r == 0 || _off) return r;
+        try
+        {
+            int map = *(int*)(set + TexSetMapId);
+            if (!_snowNames.TryGetValue(map, out nint snow) || *_mode != 1 || ThisBattle != Kind.Snow || _pendingMap != map && _activeMap != map) return r;
+            string? n = Marshal.PtrToStringAnsi(r);
+            if (n == null || !n.EndsWith("_map_color.tga", StringComparison.OrdinalIgnoreCase)) return r;
+            BattleLog.Write($"weather: snowy ground - map {map} slot {slot} texture {n} -> {Marshal.PtrToStringAnsi(snow)}");
+            return snow;
+        }
+        catch (Exception e) { Off(e); return r; }
     }
 }

@@ -444,3 +444,5 @@ With Logs\enable.txt:
 - In random battles the objective line (banner, pause menu) ends with the weather, e.g. "Fog: bows and guns -1 range."
 - Tests\weather.txt was set aside (weather.txt.off-2027-01-01), so the rolls come from Weather.txt.
 - Firestorm only at Mount Bervenia (often) and Zeklaus/Beddha (rarely). No weather 3 times in a row on one map.
+- Fog: ranged attacks (3+ tiles) log "weather: fog - ... attacks from N tiles: accessory evasion A% -> B%" and miss more.
+- Snow at Germinas / Dugeura / Grogh / Lenalian: white ground (seen working at Mandalia with Snow forced).

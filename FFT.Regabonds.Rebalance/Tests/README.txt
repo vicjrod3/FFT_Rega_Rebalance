@@ -118,3 +118,5 @@ nobonus.txt       Turns off the mission bonuses (R7 nobody falls, R8 win fast, R
 bonusalways.txt   Every random battle gets a bonus (for testing; normally 1 in 3).
 
 weather.txt       (test) force every random battle to one weather kind (e.g. "fog"); weather itself is on by default now (Configure Mod > Weather).
+nosnowground.txt  turn off the snow-covered ground on Snow rolls.
+fogreach.txt      (test) fog cuts ranged reach by 1 again (the pre-2027-01-01 rule) on top of the miss chance.

@@ -1,4 +1,6 @@
-# Snow-covered random battles: research 2027-01-01 (not built)
+# Snow-covered random battles: research 2027-01-01
+
+**Regabond picked route B (5); built and seen in game 2027-01-01, see [weather_plan.md](weather_plan.md).**
 
 Regabond: "we also need to get snow tiles into some of the random encounters", and the idea "replacing a random
 node's map with a snowy map from the story". Sources: skeewirt/fft-tic-reference (CC BY 4.0), the game's own
