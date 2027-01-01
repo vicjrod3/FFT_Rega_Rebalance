@@ -63,9 +63,9 @@ Bombs all at Draclau; Shuriken Ch2 Start, Fuma Zalmo, Yagyu Ch4 Start.
 ## 2. Flags
 
 ### Defensive traits that come before their threat (rule: chapters introduce mechanics)
+Charm is a Ch1 threat, not Ch3 as in the shields_cloaks.md table: Thieves' Steal Heart inflicts it.
 | Item | Sold from | Trait | Threat first seen |
 |---|---|---|---|
-| Plumed Hat | Ch1 Igros | immune Charm | Ch3 (Mediators, vampires, Lucavi) |
 | Red Hood | Ch1 Save Elmdor | immune Vampire (same row as the Vampire Cape, Ch3 Save Rafa) | Ch3 |
 | Protect Ring | Ch2 Draclau | always Protect, immune Sleep | beats the Diamond family (Protect at battle start, Ch3 Zalmo/Velius) a chapter early |
 | Iron Helm, Silken Robe | Ch1 | immune Sleep | Ch2 (Oracles). Approved 2026-12-31 (B8e and the Iron Helm); listed only |
@@ -97,7 +97,7 @@ Bombs all at Draclau; Shuriken Ch2 Start, Fuma Zalmo, Yagyu Ch4 Start.
 
 | # | Item | From | To | Why |
 |---|---|---|---|---|
-| S1 | Plumed Hat | immune Charm | immune Poison (own row) | Charm is a Ch3 threat; Poison is Ch1. Leather Plate also has Poison, in the body slot |
+| S1 | Plumed Hat | immune Charm | **withdrawn** (Regabond 2027-01-01: "Steal Heart counts as Charm, right?") | Steal Heart inflicts Charm, and enemy Thieves have it from Ch1 (GenderLocks makes it work on either gender). So Charm is a Ch1 threat and the hat's timing is right |
 | S2 | Red Hood | immune Vampire (row 67, shared with the Vampire Cape) | halves Fire (own row) | Vampire is a Ch3 threat; Black Mages cast Fire from Ch1. A red hood against fire; no other Ch1 item halves an element |
 | S3 | Protect Ring | Chapter2_MeetDraclau | Chapter3_SaveRafa | Permanent Protect comes after the Diamond pieces (battle-start Protect) |
 | S4 | Crystal Helm | Chapter4_Bethla | Chapter3_SaveRafa | Same time as the Crystal Shield; Stone is a Ch2 threat |
@@ -143,7 +143,7 @@ best stacks (caps PA +5, MA +7, Speed +3); no proposal adds PA, MA or Speed.
 | # | Item | From | To | Kind | Rule check |
 |---|---|---|---|---|---|
 | B31 | Bracers | PA +1 | PA +1, immune Disable | table | Disable is a Ch2 threat (arm guard); PA unchanged |
-| B32 | Circlet | PA +1 | MA +1, immune Charm | table | Charm arrives in Ch3, the Circlet's chapter. Helm MA +1 matches the Mythril Helm, so the best MA stack stays +7; PA stack can only drop |
+| B32 | Circlet | PA +1 | MA +1, immune Charm | table | Charm is out from Ch1 (Steal Heart), so a Ch3 helm is in time. Helm MA +1 matches the Mythril Helm, so the best MA stack stays +7; PA stack can only drop |
 | B33 | Wizard's Hat | MA +1 | MA +1, immune Toad | table | Toad is a Black Magick spell (Ch2). MA unchanged |
 | B34 | Wizard's Robe | MA +1 | MA +1, immune Berserk | table | Berserk takes a mage's turns away; Ch2. Robe budget: evasion may drop a point |
 | B35 | Magepower Gloves | MA +1 | MA +1, immune Silence | table | Silence is Ch2 (Oracles). Other Silence pieces are shields and clothes, not accessories |
