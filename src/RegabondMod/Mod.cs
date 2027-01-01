@@ -116,6 +116,7 @@ if (!Skipped("DarkKnightKit")) try { DarkKnightKit.Install(exeBase, modDir, log)
         if (!Skipped("TrapHooks")) try { TrapHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Traps failed: {e.Message}", true); }
         if (!Skipped("HeavenNether")) try { HeavenNether.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Heaven/Nether failed: {e.Message}", true); }
         if (!Skipped("StandFast")) try { StandFast.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Stand Fast failed: {e.Message}", true); }
+        if (!Skipped("OptimizeGear")) try { OptimizeGear.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"Optimize failed: {e.Message}", true); } // OE2/OE4 (Regabond 2027-01-01)
         if (!Skipped("SquireGuard")) try { SquireGuard.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Defend / Guardian failed: {e.Message}", true); }
         if (!Skipped("DreadMarch")) try { DreadMarch.Install(exe, exeBase, log); } catch (Exception e) { log($"Dread March failed: {e.Message}", true); }
         if (!Skipped("SignatureGear")) try { SignatureGear.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"signature weapons failed: {e.Message}", true); }

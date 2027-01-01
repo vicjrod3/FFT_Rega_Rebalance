@@ -40,8 +40,8 @@ ITEMS = {
     133: ('Golden Shield', 'shield', 1, 0, 26, 18, None, None),
     134: ('Ice Shield', 'shield', 1, 0, 10, 34, None, None),       # absorb 3, two weaknesses -2
     135: ('Flame Shield', 'shield', 1, 0, 16, 28, None, None),
-    136: ('Aegis Shield', 'shield', 3, 0, 4, 28, None, None),
-    137: ('Diamond Shield', 'shield', 2, 0, 32, 6, 82, ('Grants', 'Protect (battle start)')),   # Diamond = Protect family
+    136: ('Aegis Shield', 'shield', 2, 0, 6, 32, None, None),       # PS4 (2027-01-01): Shell at battle start (2 points)
+    137: ('Diamond Shield', 'shield', 1, 0, 37, 7, None, ('Halves', 'Earth')),   # PS2 (2027-01-01): halves Earth; row set by bland_build
     138: ('Platinum Shield', 'shield', 2, 0, 24, 14, 84, ('Grants', 'Shell (battle start)')),   # Platinum = anti-magic family
     139: ('Crystal Shield', 'shield', 2, 0, 18, 20, 63, ('Immune', 'Stone')),
     140: ('Genji Shield', 'shield', 1, 1, 46, 8, None, ('Immune', 'Vampire')),   # Legendary (2026-12-31): budget 60   # Genji pieces (2026-12-31): row set by bland_build

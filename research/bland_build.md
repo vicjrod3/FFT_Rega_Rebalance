@@ -144,3 +144,8 @@ research/shop_audit.md B31-B38, each on its own row (120-126) except the Diamond
 | M-Spear | Mythril Spear | halves Lightning (Mythril plan) | Not in the approved list. |
 | M-Gun | Mythril Gun | halves Ice (Mythril plan) | Not in the approved list. |
 | B22-opt | Romandan Pistol | range 8 | Optional in the proposal. |
+
+## Less Protect/Shell batch (Regabond 2027-01-01; built, untested)
+See research/enemy_gear_audit.md section 6. Diamond Bracelet halves Earth (PS1, undoes B37's Protect); Diamond Helm immune
+Confuse, Diamond Shield halves Earth (PS2); Kiyomori no bonus (PS3); Protect Ring, Aegis Shield, Platinum Armor at battle
+start (PS4); Magick Ring no Shell (PS7); Diamond Armor boosts Earth, Diamond Sword Earth element instead of halves Earth (PS8).

@@ -303,7 +303,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <ImmuneStatus>Charm</ImmuneStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>50</Id> <!-- Lamia's Harp -->
+      <Id>50</Id> <!-- Lamia's Harp, Diamond Helm -->
       <PABonus>0</PABonus>
       <MABonus>0</MABonus>
       <ImmuneStatus>Confuse</ImmuneStatus>
@@ -476,12 +476,12 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <StartingStatus>Protect</StartingStatus>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>83</Id> <!-- Plate Mail, Diamond Sword -->
+      <Id>83</Id> <!-- Diamond Shield, Plate Mail, Diamond Bracelet -->
       <InnateStatus>None</InnateStatus>
       <HalveElements>Earth</HalveElements>
     </ItemEquipBonus>
     <ItemEquipBonus>
-      <Id>84</Id> <!-- Platinum Shield -->
+      <Id>84</Id> <!-- Aegis Shield, Platinum Armor, item 138 -->
       <MABonus>0</MABonus>
       <StartingStatus>Shell</StartingStatus>
     </ItemEquipBonus>

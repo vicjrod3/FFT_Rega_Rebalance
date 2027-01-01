@@ -66,8 +66,8 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemShield>
     <ItemShield>
       <Id>9</Id> <!-- Diamond Shield / たいあしーると / bouclier de diamant / diamantschild -->
-      <PhysicalEvasion>32</PhysicalEvasion>
-      <MagicalEvasion>6</MagicalEvasion>
+      <PhysicalEvasion>37</PhysicalEvasion>
+      <MagicalEvasion>7</MagicalEvasion>
     </ItemShield>
     <ItemShield>
       <Id>10</Id> <!-- Platinum Shield / ふらちなしーると / bouclier de platine / platinschild -->
@@ -101,8 +101,8 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemShield>
     <ItemShield>
       <Id>8</Id>
-      <PhysicalEvasion>4</PhysicalEvasion>
-      <MagicalEvasion>28</MagicalEvasion>
+      <PhysicalEvasion>6</PhysicalEvasion>
+      <MagicalEvasion>32</MagicalEvasion>
     </ItemShield>
   </Entries>
 </ItemShieldTable>

@@ -364,12 +364,12 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>136</Id> <!-- Aegis Shield / いーしすのたて / aegis / aegis-schild -->
-      <EquipBonusId>46</EquipBonusId>
+      <EquipBonusId>84</EquipBonusId>
       <Price>3400</Price>
     </Item>
     <Item>
       <Id>137</Id> <!-- Diamond Shield / たいあしーると / bouclier de diamant / diamantschild -->
-      <EquipBonusId>82</EquipBonusId>
+      <EquipBonusId>83</EquipBonusId>
       <Price>4550</Price>
     </Item>
     <Item>
@@ -423,7 +423,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <Item>
       <Id>151</Id> <!-- Diamond Helm / たいあへるむ / armet de diamant / diamanthelm -->
       <RequiredLevel>25</RequiredLevel>
-      <EquipBonusId>82</EquipBonusId>
+      <EquipBonusId>50</EquipBonusId>
       <Price>1700</Price>
     </Item>
     <Item>
@@ -565,13 +565,13 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>179</Id> <!-- Diamond Armor / たいああーまー / armure de diamant / diamantrustung -->
-      <EquipBonusId>82</EquipBonusId>
+      <EquipBonusId>127</EquipBonusId>
       <Price>3400</Price>
     </Item>
     <Item>
       <Id>180</Id> <!-- Platinum Armor / ふらちなあーまー / armure de platine / platinrustung -->
       <Price>5450</Price>
-      <EquipBonusId>77</EquipBonusId>
+      <EquipBonusId>84</EquipBonusId>
     </Item>
     <Item>
       <Id>181</Id> <!-- Carabineer Mail / きゃらひにえーる / carabiniere / karabinierrustung -->
@@ -775,12 +775,12 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <Item>
       <Id>220</Id> <!-- Protect Ring / まもりのゆひわ / anneau protecteur / schutzring -->
       <ShopAvailability>Chapter3_SaveRafa</ShopAvailability>
-      <EquipBonusId>62</EquipBonusId>
+      <EquipBonusId>128</EquipBonusId>
       <Price>1400</Price>
     </Item>
     <Item>
       <Id>221</Id> <!-- Magick Ring / まほうのりんく / bague de mage / magiering -->
-      <EquipBonusId>60</EquipBonusId>
+      <EquipBonusId>129</EquipBonusId>
       <Price>3800</Price>
     </Item>
     <Item>
@@ -795,7 +795,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>224</Id> <!-- Diamond Bracelet / たいあのうてわ / bracelet de diamant / diamant-armreif -->
-      <EquipBonusId>82</EquipBonusId>
+      <EquipBonusId>83</EquipBonusId>
       <Price>1300</Price>
     </Item>
     <Item>
@@ -906,8 +906,8 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <EquipBonusId>39</EquipBonusId>
     </Item>
     <Item>
-      <Id>43</Id>
-      <EquipBonusId>82</EquipBonusId>
+      <Id>43</Id> <!-- Kiyomori -->
+      <EquipBonusId>0</EquipBonusId>
       <Price>4150</Price>
     </Item>
     <Item>
@@ -997,7 +997,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>28</Id> <!-- Diamond Sword -->
-      <EquipBonusId>83</EquipBonusId>
+      <EquipBonusId>0</EquipBonusId>
       <Price>3050</Price>
     </Item>
     <Item>

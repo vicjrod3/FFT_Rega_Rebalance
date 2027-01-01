@@ -92,12 +92,23 @@ ROWS = {  # item id: (name, wanted row content)
     202: ("Wizard's Robe", full(MABonus=1, ImmuneStatus='Berserk')),  # B34 (robe budget: 3 points, evasion 1/9 -> 1/6)
     217: ('Magepower Gloves', full(MABonus=1, ImmuneStatus='Silence')),  # B35
     164: ("Celebrant's Miter", full(MABonus=2, ImmuneStatus='Undead')),  # B36
-    224: ('Diamond Bracelet', full(StartingStatus='Protect')),    # B37: Diamond family (drops PA +1, MA +1)
+    224: ('Diamond Bracelet', full(HalveElements='Earth')),       # B37 then PS1 (Regabond 2027-01-01, "Ps1, yes"): halves Earth, no Protect
+    # Less Protect/Shell (research/enemy_gear_audit.md section 6, Regabond 2027-01-01: PS2, PS3, PS4, PS7, PS8)
+    28: ('Diamond Sword', full()),                                # PS8: Earth element instead of halves Earth
+    43: ('Kiyomori', full()),                                     # PS3: no Protect (its Draw Out has it)
+    151: ('Diamond Helm', full(ImmuneStatus='Confuse')),          # PS2: its vanilla trait
+    137: ('Diamond Shield', full(HalveElements='Earth')),         # PS2
+    179: ('Diamond Armor', full(StrongElements='Earth')),         # PS8: boosts Earth instead of Protect
+    220: ('Protect Ring', full(StartingStatus='Protect', ImmuneStatus='Sleep')),  # PS4: battle start, not always
+    136: ('Aegis Shield', full(StartingStatus='Shell')),          # PS4
+    180: ('Platinum Armor', full(StartingStatus='Shell')),        # PS4
+    221: ('Magick Ring', full(ImmuneStatus='Silence, Berserk')),  # PS7: no Shell
 }
 # research/shop_audit.md S3-S7, S9 (Regabond 2027-01-01): shop step moves
 SHOP = {220: 'Chapter3_SaveRafa', 154: 'Chapter3_SaveRafa', 74: 'Chapter3_SaveRafa', 75: 'Chapter4_Start',
         76: 'Chapter4_Bethla', 94: 'Chapter4_Bethla', 11: 'Chapter2_SaveAgrias', 57: 'Chapter4_Bethla'}
 WEAP = {  # ItemWeaponData (id < 256) or WotLItemWeaponData (id >= 261): fields
+    28: [('Elements', 'Earth')],                                  # PS8 Diamond Sword
     2: [('OptionsAbilityId', 10)],                                # B16 via the Mythril plan: 19% Silence (was Poison)
     21: [('AttackFlags', 'Throwable, TwoHands, Striking')],      # B14 Iron Sword: heavy, no dual wield (else two give PA +6)
     38: [('Elements', 'Fire')],                                   # B19 Ashura
@@ -289,8 +300,17 @@ TEXT = {
     202: lambda L: put(eq(L, ['MA +1', 'Evasion +1%', 'Magic evasion +6%'], remove=('Magic evasion +9%',)), 'Immune', 'Berserk'),
     217: lambda L: put(eq(L, ['MA +1']), 'Immune', 'Silence'),
     164: lambda L: put(eq(L, ['MA +2']), 'Immune', 'Undead'),
-    224: lambda L: put(eq(L, remove=('PA +1', 'MA +1')), 'Grants', 'Protect (battle start)'),
+    224: lambda L: put(drop(eq(L, remove=('PA +1', 'MA +1')), 'Grants'), 'Halves', 'Earth'),
     181: lambda L: put(L, 'Grants', "can't be knocked back"),
+    28: lambda L: put(drop(L, 'Halves'), 'Element', 'Earth'),
+    43: lambda L: drop(L, 'Grants'),
+    151: lambda L: put(drop(L, 'Grants'), 'Immune', 'Confuse'),
+    137: lambda L: put(drop(L, 'Grants'), 'Halves', 'Earth'),
+    179: lambda L: put(drop(L, 'Grants'), 'Boosts', 'Earth'),
+    220: lambda L: put(L, 'Grants', 'Protect (battle start)'),
+    136: lambda L: put(L, 'Grants', 'Shell (battle start)'),
+    180: lambda L: put(L, 'Grants', 'Shell (battle start)'),
+    221: lambda L: drop(L, 'Grants'),
 }
 def run(*a): subprocess.run([TOOL, *a, '-g', 'fft'], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 n = 0

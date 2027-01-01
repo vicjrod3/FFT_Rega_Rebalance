@@ -173,6 +173,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>28</Id> <!-- Diamond Sword -->
+      <Elements>Earth</Elements>
       <Power>5</Power>
       <Evasion>15</Evasion>
     </ItemWeapon>

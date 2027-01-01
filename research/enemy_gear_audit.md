@@ -185,3 +185,20 @@ both at battle start. The only Shell items are the Aegis Shield (Ch3 Zalmo) and 
 start. Legendary gear keeps permanent ones. Spells, Draw Out and the Geomancer ground stay as they are.
 
 **Recommended:** PS1, PS3, PS4, PS5. Then PS2, PS6 and PS7 if the player side should also have fewer.
+
+### Built 2027-01-01 (untested)
+Regabond's picks: "OE2 and OE4", "Ps1, yes", "PS2, yes", "yes to ps3, ps4, and ps7", "PS8 should replace, make the sword
+deal Earth damage instead", "EG4, give him different armor"; Platinum Armor keeps its battle-start Shell (PS6 not built).
+- OE2/OE4: src/RegabondMod/OptimizeGear.cs (hooks the sort key sub_14028B354 and the party pick sub_1402875A4; only runs
+  when a menu sorts). Accessories sort by price x 2, the worn one +1. The equip list's accessory order follows the same key.
+  Off with Tests\nooptimize.txt.
+- PS1, PS2, PS3, PS4, PS7, PS8: tools/bland_build.py (rows, Diamond Sword Earth element, text), tools/shields_cloaks.py
+  (Diamond Shield 1 point, 32/6 -> 37/7; Aegis Shield 2 points, 4/28 -> 6/32). New rows 127 (boosts Earth), 128 (Protect at
+  start, immune Sleep), 129 (immune Silence, Berserk). Row 82 (Protect at start) has no item left.
+- EG4b: src/RegabondMod/EnemyLevels.cs Gear list: ENTD 423 slot 0 byte 19 (body) 180 -> 178 Golden Armor; trophy 178.
+- Not built: PS5 (Regabond: random enemies should have these sometimes; a chance-based PS5b is being looked at), PS6,
+  EG1-EG3, EG5, EG6.
+
+Left after the batch: Protect items = Protect Ring (battle start) + Legendary; Shell items = Aegis Shield, Platinum Armor,
+Platinum Shield (all battle start) + Legendary (Ragnarok, Akademy Tunic keep always Shell on row 46; Save the Queen keeps
+always Protect).

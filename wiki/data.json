@@ -1366,7 +1366,7 @@
    "wp": 9,
    "parry": 15,
    "formula": 1,
-   "element": null,
+   "element": "Earth",
    "range": "1",
    "attack_flags": "Throwable, TwoHands, TwoSwords, Striking",
    "on_hit": null,
@@ -1384,10 +1384,10 @@
    "accessory_evasion": null,
    "item_evasion": null,
    "bonuses": {},
-   "abilities": "range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 15",
+   "abilities": "Earth element; range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 15",
    "feature_score": 0.0,
    "effective_hp": null,
-   "description": "An extremely hard mineral is incorporated into the blade, making it far more lethal than most swords.\nScaling: PA",
+   "description": "An extremely hard mineral is incorporated into the blade, making it far more lethal than most swords.\nElement: Earth\nScaling: PA",
    "keywords": [
     "Doublehand-able",
     "Throw-able",
@@ -2043,17 +2043,14 @@
    "shield_evasion": null,
    "accessory_evasion": null,
    "item_evasion": null,
-   "bonuses": {
-    "Starts": "Protect"
-   },
-   "abilities": "starts with Protect; range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 5; damage scales with Brave; Draw Out",
+   "bonuses": {},
+   "abilities": "range 1 (melee); Throw-able, Doublehand-able, dual-wield; parry 5; damage scales with Brave; Draw Out",
    "feature_score": 1.2,
    "effective_hp": null,
-   "description": "This exquisitely crafted katana has a beautifully patterned blade and an incredible cutting edge.\nGrants: Protect (battle start)\nScaling: PA and Brave",
+   "description": "This exquisitely crafted katana has a beautifully patterned blade and an incredible cutting edge.\nScaling: PA and Brave",
    "keywords": [
     "Brave",
     "Doublehand-able",
-    "Protect",
     "Throw-able",
     "dual-wield"
    ]
@@ -6015,15 +6012,15 @@
    "hp": null,
    "mp": null,
    "shield_evasion": [
-    5,
-    40
+    6,
+    32
    ],
    "accessory_evasion": null,
    "item_evasion": null,
    "bonuses": {
-    "Always": "Shell"
+    "Starts": "Shell"
    },
-   "abilities": "always Shell; shield evasion 5/40 (front+side)",
+   "abilities": "starts with Shell; shield evasion 6/32 (front+side)",
    "feature_score": 2.0,
    "effective_hp": {
     "front": "x1.05",
@@ -6031,7 +6028,7 @@
     "back": "x1.00",
     "mag": "x2.50"
    },
-   "description": "A shield resembling the breastplate worn by a god. Enhances the wearer's arcane resistance.\nGrants: Shell",
+   "description": "A shield resembling the breastplate worn by a god. Enhances the wearer's arcane resistance.\nGrants: Shell (battle start)",
    "keywords": [
     "Shell"
    ]
@@ -6064,15 +6061,15 @@
    "hp": null,
    "mp": null,
    "shield_evasion": [
-    20,
-    25
+    37,
+    7
    ],
    "accessory_evasion": null,
    "item_evasion": null,
    "bonuses": {
-    "Half": "Earth"
+    "Halves": "Earth"
    },
-   "abilities": "halves Earth; shield evasion 20/25 (front+side)",
+   "abilities": "halves Earth; shield evasion 37/7 (front+side)",
    "feature_score": 0.5,
    "effective_hp": {
     "front": "x1.25",
@@ -7995,9 +7992,9 @@
    "accessory_evasion": null,
    "item_evasion": null,
    "bonuses": {
-    "Starts": "Protect"
+    "Boosts": "Earth"
    },
-   "abilities": "HP +138; starts with Protect",
+   "abilities": "HP +138; boosts Earth",
    "feature_score": 1.2,
    "effective_hp": {
     "front": 418,
@@ -8005,9 +8002,9 @@
     "back": 292,
     "mag": 234
    },
-   "description": "Armor that has been studded with incredibly hard gemstones.\nGrants: Protect (battle start)",
+   "description": "Armor that has been studded with incredibly hard gemstones.\nBoosts: Earth",
    "keywords": [
-    "Protect"
+    "Earth"
    ]
   },
   {
@@ -8041,9 +8038,9 @@
    "accessory_evasion": null,
    "item_evasion": null,
    "bonuses": {
-    "Always": "Shell"
+    "Starts": "Shell"
    },
-   "abilities": "HP +154; always Shell",
+   "abilities": "HP +154; starts with Shell",
    "feature_score": 2.0,
    "effective_hp": {
     "front": 377,
@@ -8051,7 +8048,7 @@
     "back": 264,
     "mag": 396
    },
-   "description": "Brilliantly shining armor made of a lustrous white alloy of platinum and mythril.\nGrants: Shell",
+   "description": "Brilliantly shining armor made of a lustrous white alloy of platinum and mythril.\nGrants: Shell (battle start)",
    "keywords": [
     "Shell"
    ]
@@ -9992,10 +9989,10 @@
    ],
    "item_evasion": null,
    "bonuses": {
-    "Always": "Protect",
+    "Starts": "Protect",
     "Immune": "Sleep"
    },
-   "abilities": "always Protect; immune Sleep",
+   "abilities": "starts with Protect; immune Sleep",
    "feature_score": 3.0,
    "effective_hp": {
     "front": "x1.50",
@@ -10003,7 +10000,7 @@
     "back": "x1.50",
     "mag": "x1.00"
    },
-   "description": "A ring forged from metal imbued with magick that prevents the wearer falling into a deep slumber.\nGrants: Protect\nImmune: Sleep",
+   "description": "A ring forged from metal imbued with magick that prevents the wearer falling into a deep slumber.\nGrants: Protect (battle start)\nImmune: Sleep",
    "keywords": [
     "Protect",
     "Sleep"
@@ -10043,10 +10040,9 @@
    ],
    "item_evasion": null,
    "bonuses": {
-    "Always": "Shell",
     "Immune": "Silence, Berserk"
    },
-   "abilities": "always Shell; immune Silence, Berserk; evasion 0/15 (all sides)",
+   "abilities": "immune Silence, Berserk; evasion 0/15 (all sides)",
    "feature_score": 2.8,
    "effective_hp": {
     "front": "x1.00",
@@ -10054,10 +10050,9 @@
     "back": "x1.00",
     "mag": "x1.76"
    },
-   "description": "A protective ring inlaid with a magickal gemstone.\nGrants: Shell\nImmune: Silence, Berserk",
+   "description": "A protective ring inlaid with a magickal gemstone.\nImmune: Silence, Berserk",
    "keywords": [
     "Berserk",
-    "Shell",
     "Silence"
    ]
   },
@@ -10204,10 +10199,9 @@
    ],
    "item_evasion": null,
    "bonuses": {
-    "PA": 1,
-    "MA": 1
+    "Halves": "Earth"
    },
-   "abilities": "starts with Protect",
+   "abilities": "halves Earth",
    "feature_score": 2.0,
    "effective_hp": {
     "front": "x1.00",
@@ -10215,8 +10209,9 @@
     "back": "x1.00",
     "mag": "x1.00"
    },
-   "description": "A bracelet embedded with shining jewels to enhance physicality.\nEquipped: PA +1, MA +1",
+   "description": "A bracelet embedded with shining jewels to enhance physicality.\nHalves: Earth",
    "keywords": [
+    "Earth",
     "MA",
     "PA"
    ]

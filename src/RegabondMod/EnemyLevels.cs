@@ -39,6 +39,14 @@ public static class EnemyLevels
         (499, 0, 12, 435), (499, 0, 14, 482), (499, 0, 16, 486), // Valmafra (Sacred Blade): Magick Counter, Swiftspell, Movement +1
     };
 
+    /// <summary>Fixed gear edits, one byte each (encounter, slot, byte offset, item). ENTD byte 19 is the body piece.
+    /// Regabond 2027-01-01 (EG4b, research/enemy_gear_audit.md): Izlude in the Vaults 3rd fight (423) wears Golden Armor
+    /// (halves Dark, boosts Holy) instead of Platinum Armor (Shell), and drops it as his trophy.</summary>
+    private static readonly (int Entry, int Slot, int Offset, byte Item)[] Gear =
+    {
+        (423, 0, 19, 178),
+    };
+
     /// <summary>N6 E3 (Regabond said yes 2026-12-31; research/battle_audit.md "E3 trophies"): story lieutenants drop one of
     /// the pieces they wear as their war trophy (ENTD byte 30), never a rare one (shop progress 16+). (encounter, slot,
     /// item). Only an empty trophy slot is filled.</summary>
@@ -48,7 +56,7 @@ public static class EnemyLevels
         (399, 1, 22),  // Lenalian Plateau, the Knight: Mythril Sword
         (400, 1, 22),  // Windmill Shed, the White Knight: Mythril Sword
         (401, 0, 78),  // Ziekden Fortress, the Knight: Knightslayer
-        (423, 0, 180), // Vaults 3rd, Izlude: Platinum Armor
+        (423, 0, 178), // Vaults 3rd, Izlude: Golden Armor (EG4b, was Platinum Armor)
         (424, 0, 28),  // Vaults 1st, Wiegraf: Diamond Sword
         (432, 0, 179), // Riovanes Keep, Wiegraf: Diamond Armor
         (438, 0, 198), // Necrohol, Kletian: Black Garb
@@ -67,7 +75,7 @@ public static class EnemyLevels
         foreach (var (file, first) in Files)
         {
             string rel = Path.Combine(Fftpack, file);
-            bool fixedHere = Fixed.Any(f => f.Entry >= first && f.Entry < first + 128) || Trophies.Any(t => t.Entry >= first && t.Entry < first + 128);
+            bool fixedHere = Fixed.Any(f => f.Entry >= first && f.Entry < first + 128) || Gear.Any(g => g.Entry >= first && g.Entry < first + 128) || Trophies.Any(t => t.Entry >= first && t.Entry < first + 128);
             bool squadsHere = squads && first < 256;
             if (story == 0 && random == 0 && boss == 0 && !fixedHere && !squadsHere)
             {
@@ -86,6 +94,12 @@ public static class EnemyLevels
                 {
                     int at = (f.Entry - first) * EntrySize + f.Slot * UnitSize + f.Offset;
                     bytes[at] = (byte)f.Value; bytes[at + 1] = (byte)(f.Value >> 8);
+                }
+            foreach (var g in Gear)
+                if (g.Entry >= first && (g.Entry - first) * EntrySize < bytes.Length)
+                {
+                    int at = (g.Entry - first) * EntrySize + g.Slot * UnitSize;
+                    if (bytes[at] != 0) bytes[at + g.Offset] = g.Item;
                 }
             if (squadsHere) RandomSquads.Apply(bytes, first);
             foreach (var t in Trophies)
