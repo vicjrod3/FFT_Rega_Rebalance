@@ -13,11 +13,12 @@ PAGES = {
     (3052, 2): ('Missions', "One random battle in three comes with a mission, named in the objective line as the battle "
         "begins:\n- Defeat the leader! At half HP, the leader calls two more foes.\n- Protect the VIP! An ally who must "
         "not fall.\n- Survive 6 turns! Two more foes arrive on your third turn.\n- Defeat half of the enemies!\n"
-        "- Open 2 of 3 chests! Step on a chest to take the item inside, a little below your party's level. A foe "
-        "that reaches a chest first takes it.\n\nDefeating every enemy wins as ever."),
+        "- Open 2 of 3 chests! Three treasure chests lie on the field, on top of the usual foes. Step on one to take "
+        "the item inside, a little below your party's level. A foe that reaches a chest first takes it.\n\nDefeating "
+        "every enemy wins as ever."),
     (3052, 3): ('Bonus Goals', "One random battle in three also sets a bonus goal, shown under the objective:\n"
-        "- Nobody falls: win with no ally KO'd for 25% more gil.\n- Win fast: win within the turns shown, and each unit "
-        "earns 100 General JP.\n- Leader first: defeat the leader before any other foe to win a piece of its gear.\n\n"
+        "- Nobody falls: win with no ally KO'd for 25% more gil.\n- Win fast: win within the number of your turns shown "
+        "(the enemy count + 2, at least 4), and each unit earns 100 General JP.\n- Leader first: defeat the leader before any other foe to win a piece of its gear.\n\n"
         "The objective line also names the season and the weather of the battle."),
     (3259, 0): ('Winter and Summer', "The seasons of Ivalice turn with every month: a month of winter, then a month of "
         "summer, and so on through the year. The objective line at the start of a random battle names the season.\n\n"

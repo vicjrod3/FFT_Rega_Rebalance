@@ -211,6 +211,14 @@ internal static unsafe class Weather
     }
 
     /// <summary>W4: the banner line for a weather and what it does ("" for clear).</summary>
+    /// <summary>The weather's name for the battle menu's short objective ("Winter storm").</summary>
+    public static string ShortName(Kind? k)
+    {
+        string n = k switch { Kind.Rain => "rain", Kind.Storm => "storm", Kind.Snow => "snow", Kind.Fog => "fog", Kind.Firestorm => "firestorm", _ => "" };
+        if (n.Length == 0) return "";
+        return Winter == true ? "Winter " + n : Winter == false ? "Summer " + n : char.ToUpper(n[0]) + n[1..];
+    }
+
     public static string BannerText(Kind? k) => k is null or Kind.Clear ? "" : (Winter == true ? "Winter. " : Winter == false ? "Summer. " : "") + k switch
     {
         Kind.Rain => "Rain.",

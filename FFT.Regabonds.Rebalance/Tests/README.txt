@@ -110,6 +110,7 @@ Missions for random battles (2026-12-31, untested; research/encounter_missions.m
  - on by default: about 1 random battle in 3 gets a mission (Defeat the leader / Protect the VIP / Survive 6 turns /
    Defeat half of the enemies), shown on the opening banner; Leader and Survive can bring 1-2 hidden reinforcements.
  - nomissions.txt - no missions. nomission_r1.txt / nomission_r2.txt / nomission_r3.txt / nomission_r5.txt / nomission_r6.txt - drop one.
+ - nobannerwait.txt - the objective banner at the start of a battle stays 1 second, as in the stock game (the mod keeps it 4 seconds).
  - missionsalways.txt - every random battle gets a mission (for testing). missionkind.txt holding a kind (Leader, Vip, Survive, Rout, Treasure) - every mission is that kind. noreinforcements.txt - no reinforcements.
  - novipai.txt - the enemy AI values the VIP like any other unit (normally half).
 nostoryloadouts.txt - the Ch1-4 story battles keep the vanilla enemy loadouts (research/battle_audit.md).

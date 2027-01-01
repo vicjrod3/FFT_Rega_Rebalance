@@ -238,3 +238,32 @@ The Move-Find version was built, then taken out before it shipped.
 The objective text takes a line break. The mission, the bonus and the weather now each get their own line.
 - Before: "Defeat all enemies! Bonus: win fast Winter. Fog: attacks from 3+ tiles miss 20% more."
 - After: "Defeat all enemies!" / "Bonus: win fast" / "Winter. Fog: attacks from 3+ tiles miss +20%."
+
+### R5 chests as extra, slain units (Regabond 2027-01-01)
+Regabond: "treasure hunt shouldn't reduce the number of enemies on the field" and "have the chest be enemies who are slain
+and crystallized into chests before showing visually".
+- **Extra units:** the 3 chests come from 3 empty formation entries (each a copy of an enemy entry, on a free standable
+  tile 2-6 tiles from the nearest enemy, 3+ tiles apart). The enemy count is kept. Needs 3 empty entries and at most 11
+  placed entries in all.
+- **Slain before the map shows:** as the formation is built (no sprites yet), each treasure unit gets HP 0, KO and its KO
+  countdown at 0, and its 7 equipment words hold the loot. The opening shows only the game's skull markers.
+- **The game makes the chest:** at each one's first turn the game's own KO-countdown step turns it into a chest, with its
+  own animation and message ("... disappeared forever, leaving behind a treasure chest."). The mod changes a queued
+  Crystal, or an Undead unit getting up, into a Chest right after that step (BTurn_OnTurnStartStatus, result block +29
+  / +30 / +34). Seen: all 3 chests within the first round (Mandalia, 2027-01-01).
+- **Tried and dropped (2027-01-01 runs):** putting Chest on with the status routine (with or without KO, modes 1 and 0,
+  with the chest look set by hand) or with the action-result routine: the unit stayed drawn as itself or as a chest, but a
+  foe stepping on it hung the battle (3 runs). Calling the status routines while the formation is built crashed the game.
+- **Not yet seen:** a unit opening one of these chests, and the win at 2.
+
+### Win fast: the turn limit (Regabond: "also define Win Fast")
+The bonus line names the limit: "Bonus: win within N turns", where N = the enemies on the field + 2, at least 4 (chests
+and reinforcements not counted). A turn = one turn of the first unit you control.
+
+### Objective banner (Regabond 2027-01-01)
+- Stays 4 seconds (was 1): BattleStart_ObjectiveTask waits 60 frames (mov ebx, 3Ch at 0x2CA58B); now 240.
+  Tests\nobannerwait.txt leaves it at 60.
+- A blank line above and below the text; the weather line sits below the frame after blank lines, with as many blank
+  lines above so the mission and bonus stay centred.
+- The battle menu's Objective box fits 2 lines: once turns begin it shows the mission, then the bonus and the weather's
+  short name ("Bonus: nobody falls · Winter storm"). Seen in game.
