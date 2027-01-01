@@ -224,6 +224,7 @@ internal sealed unsafe class DenReturns
     {
         try { GenjiAward(_units); } catch (Exception e) { _log($"Genji award: {e.Message}", true); }
         try { RibbonAward(); } catch (Exception e) { _log($"Ribbon award: {e.Message}", true); }
+        try { Missions.BattleEnd(); } catch (Exception e) { _log($"mission bonus: {e.Message}", true); }
         try
         {
             var lost = new List<(int unit, int id)>();

@@ -18,6 +18,8 @@ internal sealed class GilLog
     // variable 0x2C by the event scripts. Hooking the general variable setter would cost on every variable write, so
     // the gil total is read instead (GetVar, AddGil's first call) at each battle's first JP award and logged there.
     private static unsafe delegate* unmanaged<int, int> _getVar;
+    /// <summary>The game's AddGil (through our hook, so it's logged); null when not found.</summary>
+    public static AddGilFn? Adder;
     public static unsafe int Current => _getVar == null ? -1 : _getVar(0x2C);
 
     // 2.19.1 (currency plan, proposal 1): one line at each battle's end. The roster update 0x2C60E4 runs once when a
@@ -80,6 +82,7 @@ internal sealed class GilLog
         unsafe { if (exe.ByteAt(a + 13) == 0xE8) _getVar = (delegate* unmanaged<int, int>)(a + 18 + exe.Int32At(a + 14)); }
         var g = new GilLog(); _base = baseAddress;
         g._hook = hooks.CreateHook<AddGilFn>(g._fn = g.OnAddGil, (long)a).Activate();
+        Adder = hooks.CreateWrapper<AddGilFn>((long)a, out _);
         keep.Add(g);
         nint e = BattleLog.On ? exe.Find(BattleEndSig) : 0;
         if (e != 0) g._endHook = hooks.CreateHook<PassFn>(g._endFn = g.OnBattleEnd, (long)e).Activate();

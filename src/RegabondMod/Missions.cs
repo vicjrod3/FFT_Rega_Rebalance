@@ -80,7 +80,8 @@ internal static unsafe class Missions
     private static bool _bonusAlways;
     private static Bonus _bonus;
     private static bool _bonusLost, _leaderFirst;
-    private static int _quickTurns;
+    private static int _quickTurns, _gilStart = -1;
+    private static bool _noKoOwed;
 
     public static void Install(ExeImage exe, IReloadedHooks hooks, nint b, string modDir, Action<string, bool> log, List<object> keep)
     {
@@ -140,7 +141,8 @@ internal static unsafe class Missions
         if (!On) return;
         _kind = Kind.None; _row = 0; _slot = -1; _turns = 0; _turnUnit = -1; _startEnemies = 0; _text = 0;
         _wave.Clear(); _waveDue = false; _survived = false; _lastTurn = -1;
-        _bonus = Bonus.None; _bonusLost = false; _leaderFirst = false; _quickTurns = 0;
+        _bonus = Bonus.None; _bonusLost = false; _leaderFirst = false; _quickTurns = 0; _noKoOwed = false;
+        _gilStart = GilLog.Current;
         *_override = 0;
         if (e == null || !RandomSquads.IsRandomPlace(key)) return;
         if (Enabled.Count > 0 && (_always || Rng.Next(OneIn) == 0))
@@ -437,9 +439,11 @@ internal static unsafe class Missions
             {
                 Track();
                 if (_bonusLost) return gil;
-                int add = Math.Max(100, gil * NoKoGilPercent / 100);
-                if (BattleLog.On) BattleLog.Write($"mission bonus: nobody fell - gil {gil} + {add}");
-                return gil + add;
+                // the battle's gil isn't in the spoils block here (2027-01-01 run: 0, the game paid 18,700 later), so the
+                // bonus is paid at the battle's end from the gil gained since the battle loaded
+                _noKoOwed = true;
+                if (BattleLog.On) BattleLog.Write("mission bonus: nobody fell - the gil bonus comes at the battle's end");
+                return gil;
             }
             if (_bonus == Bonus.Quick && _turns <= _quickTurns)
             {
@@ -458,6 +462,19 @@ internal static unsafe class Missions
         }
         catch { }
         return gil;
+    }
+
+    /// <summary>R7's pay-out, from DenReturns' battle-end hook (AfterBattle_StoreUnits, after the game has paid the battle's
+    /// gil): +25% of the gil gained since the battle loaded, at least 100, through the game's AddGil.</summary>
+    public static void BattleEnd()
+    {
+        if (!_noKoOwed) return;
+        _noKoOwed = false;
+        int now = GilLog.Current, gain = _gilStart >= 0 && now >= 0 ? now - _gilStart : 0;
+        int add = Math.Max(100, gain * NoKoGilPercent / 100);
+        if (GilLog.Adder == null) return;
+        GilLog.Adder(add);
+        if (BattleLog.On) BattleLog.Write($"mission bonus: nobody fell - battle gil {gain}, bonus +{add}");
     }
 
     /// <summary>R9: a won battle where the leader fell first lists one piece of its gear (not Rare).</summary>

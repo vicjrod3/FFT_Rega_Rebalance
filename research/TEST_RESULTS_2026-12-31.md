@@ -100,3 +100,13 @@ Checks 1-16 of the level-scale list (NEXT_TEST_RUN.md, "1. Load" to "16. Hidden 
   of 47; not compared with Normal).
 - Unseen: 3 (E5 story level floor), 4 (E2 poach drops), 5 (E3 lieutenant pieces), 6 (E4 Deep Dungeon loot), 9 (Death
   heals undead), 13 (AI3 Arithmetician), 14 (Valmafra), 15 and 16 (invisible enemies). There is no check 10.
+
+## 2027-01-01 00:20 UTC: bonuses and Ribbon (build f6f3766, then one fix)
+- Load lines: "Ribbon award: a win at Riovanes Castle Roof (battle 433) lists the Ribbon." and "Mission bonuses (untested)..."
+- **Banner:** pass. The pause menu read "Survive 6 turns! Bonus: nobody falls", and with no primary mission "Defeat all
+  enemies! Bonus: win fast".
+- **R7 nobody falls: bug, fixed, not re-seen.** Survive was won with nobody down, but the spoils block's gil was 0 when the
+  victory list was built (the game paid the battle's 18,700 later), so the bonus came out at the 100 minimum. Now the
+  bonus is paid at the battle's end: +25% of the gil gained since the battle loaded, through AddGil. The save's RNG then
+  kept rolling "win fast" in a monster battle, so the fix wasn't seen in game.
+- R8 and R9: not played. Tests\bonusalways.txt removed afterwards.

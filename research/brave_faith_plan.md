@@ -189,3 +189,8 @@ Regabond: these are rare, poached or expensive in shops, never random loot. Poac
 5. ~~Mediator keeps any after a battle?~~ Answered: none.
 6. ~~Expiry A, B or C?~~ Answered: C, drift 2 per turn; an enemy KO gives 1 locked stack for the battle.
 7. ~~Items?~~ Answered (23:36): no permanent changes at all, even from consumables; in-battle items and gear only.
+
+## Decision 2027-01-01: hanging back keeps its cost
+Seen in a Survive mission run: a unit with no enemy within 5 drifts +2 toward its base, then Shaken takes -3, so it
+loses a net 1 Brave a turn (log: "drift: Brave 41 -> 43", then "hung back ... (Shaken): Brave 43 -> 40"). Regabond's
+call: "Keep it as is" (down to the 12-point limit). No change.
