@@ -447,3 +447,4 @@ With Logs\enable.txt:
 - Fog: ranged attacks (3+ tiles) log "weather: fog - ... attacks from N tiles: accessory evasion A% -> B%" and miss more.
 - Snow at Germinas / Dugeura / Grogh / Lenalian: white ground (seen working at Mandalia with Snow forced).
 - Seasons: in an odd month random battles show "Winter." and snow where rain would be; in an even month "Summer." and rain in place of snow.
+- Story weather: at Riovanes Roof, Golgollada, Besselat, Poescas, Finnath the log shows "weather: story battle K (map M): level A -> B"; A says what the game set itself.

@@ -161,6 +161,55 @@ internal static unsafe class Weather
         return w;
     }
 
+    // ---- story battles (Regabond 2027-01-01: W5 picks 1-6 yes; "tie the summer missions to snow during the winter
+    // months"). At the map load's last step of a story battle (mode not 1): a set weather for picked battles, and in a
+    // winter month any rain (vanilla's or ours) becomes snow. The battle key is the one DenReturns reads (+0x1856930).
+    private const int BattleKeyRva = 0x1856930, LoadedMapIdRva = 0x2FF9EB8;
+    private static readonly Dictionary<int, Kind> StoryPicks = new()
+    {
+        [433] = Kind.Storm,                                          // 1 Riovanes Castle Roof
+        [414] = Kind.Fog,                                            // 3 Golgollada Gallows
+        [448] = Kind.Storm, [449] = Kind.Storm, [450] = Kind.Storm,  // 4 Fort Besselat (south, north, sluice)
+        [453] = Kind.Fog,                                            // 5 Lake Poescas
+    };
+    private const int FinnathMap = 88;                              // 6 Finnath Creek (any story battle on its map): rain
+    public static bool StoryOn = true;
+
+    /// <summary>Regabond: "the chance would be lower for story missions to look different than random node battles get".
+    /// In a winter month an outdoor story battle that isn't a pick and isn't a storm turns to snow 1 time in 4 (rolled once
+    /// per battle, month and map, so the texture step and the weather step agree); otherwise it keeps its own weather.</summary>
+    public const int StorySnowPercent = 25;
+    private static readonly Dictionary<(int, int, int), bool> _storySnow = new();
+
+    private static Kind? StoryKind(int key, int map, int level)
+    {
+        if (StoryPicks.TryGetValue(key, out var pick)) return pick;
+        if (map == FinnathMap) return Kind.Rain;
+        Kind? own = level is 3 or 4 ? Kind.Storm : level is 1 or 2 ? Kind.Rain : null;
+        if (own == Kind.Storm || _eventVar == null) return own;
+        int month = _eventVar(MonthVar);
+        if (!IsWinterMonth(month)) return own;
+        if (!_storySnow.TryGetValue((key, map, month), out bool snow))
+            _storySnow[(key, map, month)] = snow = _rng.Next(100) < StorySnowPercent;
+        return snow ? Kind.Snow : own;
+    }
+
+    private static void Story()
+    {
+        if (!StoryOn) return;
+        int key = *(int*)(_base + BattleKeyRva), map = *(int*)(_base + LoadedMapIdRva), before = _read!(0x23);
+        bool dry = (*_bits & 2) != 0;                               // the map says "no weather here" (halls)
+        Kind? k = StoryKind(key, map, dry ? 0 : before);
+        bool picked = StoryPicks.ContainsKey(key) || map == FinnathMap;
+        // only our picks and our winter snow change anything: the game's own weather (its snow maps too) is left alone
+        if (k == null || !picked && (dry || k != Kind.Snow || (*_bits & 1) != 0)) return;
+        if (picked || k == Kind.Snow) _write!(0x23, k == Kind.Snow ? 2 : Level(k.Value), 0, 0);
+        if (k is Kind.Snow or Kind.Firestorm) *_bits = (*_bits & ~2) | 1; else *_bits &= ~3;
+        _active = k; _activeMap = map; _turns = 0; _retinted = false; _fogLogged.Clear();
+        Winter = _eventVar != null ? IsWinterMonth(_eventVar(MonthVar)) : null;
+        BattleLog.Write($"weather: story battle {key} (map {map}): level {before} -> {_read!(0x23)}, {k}{(picked ? " (set)" : "")}");
+    }
+
     /// <summary>W4: the banner line for a weather and what it does ("" for clear).</summary>
     public static string BannerText(Kind? k) => k is null or Kind.Clear ? "" : (Winter == true ? "Winter. " : Winter == false ? "Summer. " : "") + k switch
     {
@@ -234,7 +283,11 @@ internal static unsafe class Weather
                 // (research/firestorm_visuals.md); until then the flakes fall under an orange light.
                 if (_active is Kind.Snow or Kind.Firestorm) { *_bits = (*_bits & ~2) | 1; }
             }
-            else { _active = null; _pending = null; }
+            else
+            {
+                _active = null; _pending = null;
+                if (*_mode != 1) Story();
+            }
         }
         catch (Exception e) { Off(e); }
         _cmd!.OriginalFunction(code);
@@ -440,7 +493,10 @@ internal static unsafe class Weather
         try
         {
             int map = *(int*)(set + TexSetMapId);
-            if (!_snowNames.TryGetValue(map, out nint snow) || *_mode != 1 || ThisBattle != Kind.Snow || _pendingMap != map && _activeMap != map) return r;
+            if (!_snowNames.TryGetValue(map, out nint snow)) return r;
+            bool snowy = *_mode == 1 ? ThisBattle == Kind.Snow && (_pendingMap == map || _activeMap == map)
+                                     : StoryOn && StoryKind(*(int*)(_base + BattleKeyRva), map, _read!(0x23)) == Kind.Snow;
+            if (!snowy) return r;
             string? n = Marshal.PtrToStringAnsi(r);
             if (n == null || !n.EndsWith("_map_color.tga", StringComparison.OrdinalIgnoreCase)) return r;
             BattleLog.Write($"weather: snowy ground - map {map} slot {slot} texture {n} -> {Marshal.PtrToStringAnsi(snow)}");

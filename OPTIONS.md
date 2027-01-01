@@ -1124,7 +1124,10 @@ Damage is roughly power × MA, so Times1_3 is about +30% magic damage.
   - The enemy AI counts the weather: its trial runs use the same damage and reach rules, so it prefers Fire in a
     firestorm and sees the fog miss chance in its trials.
   - The objective line (opening banner, pause menu) adds the weather and its effect, e.g. "Fog: attacks from 3+ tiles miss 20% more."
-  - Enemies are affected the same way. Story battles keep the game's weather.
+  - Story battles: set weather at Riovanes Castle Roof (storm), Golgollada Gallows (fog), Fort Besselat (storm), Lake
+    Poescas (fog) and Finnath Creek (rain). In winter months any other outdoor story battle has a 1-in-4 chance of snow
+    (with snowy ground on the battleground maps); otherwise it keeps the game's own weather.
+  - Enemies are affected the same way.
 - **Off:** the game's own weather. Also off when Battle code changes is Off.
 
 ### Enemy levels (Encounters, 2.4.5, experimental)

@@ -47,3 +47,23 @@ plus the snow bit or tint where the kind needs it. First check for each that the
   76, 82); the textures are made locally by tools/snow_textures.py.
 - **Seen in game 2027-01-01:** month 1 -> "weather: month 1, winter", Mandalia's weights became 55 0 15 25 5 (rain 25
   moved to snow), the roll gave Storm and the banner read "Winter. Storm: Lightning +25%, Fire -25%, marsh slow.".
+
+## W5 built 2027-01-01 (Regabond: "yes to 1-6"), plus winter snow in story battles
+Set at the map load's last step of a story battle (battle key at +0x1856930, map id g_LoadedMapId), Weather.Story():
+| # | Battle | Weather | Built |
+|---|---|---|---|
+| 1 | 433 Riovanes Castle Roof | storm | yes |
+| 2 | "Mount Bervenia story battle" | firestorm | **no: there is no story battle on Mount Bervenia** (443 is Bervenia Free City, a town). Waiting for Regabond's call. |
+| 3 | 414 Golgollada Gallows | fog | yes |
+| 4 | 448 / 449 / 450 Fort Besselat (south wall, north wall, sluice) | storm | yes |
+| 5 | 453 Lake Poescas | fog | yes |
+| 6 | any story battle on Finnath Creek's map (88) | rain | yes (key not known, so by map) |
+
+The log line `weather: story battle K (map M): level A -> B, Kind (set)` shows the game's own level (A) for each, which
+answers whether vanilla already set weather there. Not seen in game yet (needs a story save at those battles).
+
+**Winter snow in story battles** (Regabond: "the chance would be lower for story missions to look different than
+random node battles get"): in a winter month, an outdoor story battle (not one of the picks above, not a storm, not
+already snowy, not a "no weather" hall) turns to snow **1 time in 4** (rolled once per battle, month and map). With
+snow, story battles fought on the 16 green battleground maps (71, 72, 74, 77-81, 83-90) also get the snowy ground;
+other story maps (towns, castles) get the falling snow only. The game's own story weather is otherwise left alone.

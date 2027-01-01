@@ -167,7 +167,7 @@ public class Config : Configurable<Config>
                  "orange light. Seasons flip every in-game month: odd months (January, March...) are winter, where a battleground's " +
                  "rain chance becomes snow; even months are summer, where its snow chance becomes rain. On a Snow roll every green battleground gets snow-covered ground. The weather follows the area only; the same " +
                  "weather (other than clear) never comes 3 times in a row on one battleground. The weather shows in the battle's objective " +
-                 "line. Applies to enemies too, and the enemy AI counts it when it picks an action. Story battles keep the game's weather. Off: the game's own weather. " +
+                 "line. Applies to enemies too, and the enemy AI counts it when it picks an action. Story battles: storm at Riovanes Castle Roof and Fort Besselat, fog at Golgollada Gallows and Lake Poescas, rain at Finnath Creek; in winter months other outdoor story battles turn to snow 1 time in 4. Off: the game's own weather. " +
                  "Needs Battle code changes on.")]
     [DefaultValue(OnOff.On)]
     public OnOff Weather { get; set; } = OnOff.On;
