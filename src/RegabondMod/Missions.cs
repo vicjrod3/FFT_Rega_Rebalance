@@ -337,13 +337,13 @@ internal static unsafe class Missions
             case Kind.Hold:
             {
                 // R14 (Regabond 2027-01-01 "Holding a tile for 4 turns could be a good objective"): one free ground tile
-                // near the middle, a little toward the enemies, drawn green (the game's range mark, ZodiacMarks)
+                // near the middle, a little toward the enemies, drawn orange (the game's tile mark kind 10, ZodiacMarks)
                 if (!ZodiacMarks.On || spots.Count < 2) return false;
                 var t = HoldTileAt(e, spots);
                 if (t.x < 0) return false;
                 _holdAt = t;
                 ZodiacMarks.HoldTile = t.x + t.y * *(byte*)(_b + MapSizeRva);
-                _row = 0; _text = Text($"Hold the green tile for {HoldTurns} turns!");
+                _row = 0; _text = Text($"Hold the orange tile for {HoldTurns} turns!");
                 if (BattleLog.On) BattleLog.Write($"mission: hold the tile at ({t.x},{t.y}) for {HoldTurns} party turns");
                 return true;
             }
@@ -668,7 +668,7 @@ internal static unsafe class Missions
         if (_hold >= HoldTurns) _held = true;
         if (_hold != was)
         {
-            string head = $"Hold the green tile: {Math.Min(_hold, HoldTurns)}/{HoldTurns}";
+            string head = $"Hold the orange tile: {Math.Min(_hold, HoldTurns)}/{HoldTurns}";
             _menuText = Text(_menuRest == null ? head : head + "\n" + _menuRest);
         }
         if (BattleLog.On) BattleLog.Write($"mission: hold - {(on ? "a party unit is on the tile" : "nobody on the tile")} ({_hold}/{HoldTurns})");

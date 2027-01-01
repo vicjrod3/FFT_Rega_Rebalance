@@ -359,7 +359,7 @@ Delete `enable.txt` to turn it off.
 ## 2027-01-01 batch: encounters, weather, rewards (what changed, what to look for)
 Player-facing summary: `FFT.Regabonds.Rebalance/Patch Notes - Other.docx`, last section. In game: Chronicle > Stratagems
 for Battle (Tutorial lessons, written by `tools/guide_text.py`).
-- **Missions** (1 random battle in 3): leader, VIP, survive 6 turns, defeat half, hold the green tile for 4 turns (R14), treasure hunt (3 chests on top of the
+- **Missions** (1 random battle in 3): leader, VIP, survive 6 turns, defeat half, hold the orange tile for 4 turns (R14), treasure hunt (3 chests on top of the
   usual foes, behind the enemy lines and scattered; open all 3). The chest units are slain humans of random generic jobs
   wearing the loot (gear that job can wear, 3-10 levels under the party, never Rare); they act first, so the game's own
   KO-countdown step turns each into a real chest before anyone moves (always a chest, never a crystal; a revive is undone).
@@ -378,8 +378,8 @@ for Battle (Tutorial lessons, written by `tools/guide_text.py`).
 - **HP cap lift (test only)**: `src/RegabondMod/HpCapTest.cs`, on with `Tests\hpcap.txt` (its number = HP given to the
   first player unit; 0 = lift only): max HP/MP and damage caps 999 -> 9999. Research: [research/hp_cap.md](research/hp_cap.md).
   `Tests\ramzahp.txt` (Ramza max HP x5 for test runs) uses 9999 while it is on, else 999.
-- **Zodiac compatibility tiles**: whole-tile colours (bright blue 150%, faint white 125%, red 75%) instead of the small
-  squares; bright blue steps aside for a target range. See [research/zodiac_indicator.md](research/zodiac_indicator.md).
+- **Zodiac compatibility tiles**: whole-tile colours (green 150%, blue 125%, white neutral, red 75%) instead of the
+  small squares; green and blue step aside for a target range. The R14 hold tile is orange. See [research/zodiac_indicator.md](research/zodiac_indicator.md).
 - **Genji Helm (G1)**: immune Confuse and Berserk (was Blind and Sleep); PA +1, MA +1 kept.
 - **Brave/Faith stacks** (Configure Mod, on since 2027-01-01): Valor/Shaken/Devotion/Doubt ±3, drift 2 a turn, KO locks,
   ±12 at most, gear +3 / +1 a turn, nothing kept. See [OPTIONS.md](OPTIONS.md).

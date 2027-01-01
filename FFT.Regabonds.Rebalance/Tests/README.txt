@@ -92,9 +92,9 @@ freejp.txt (2.41.x) - Guardian, Stand Fast, Inner Calm, Kotetsu and Murasame cos
 oilbomb.txt (2.41.x, obsolete: Regabond picked the Oil Flask item) - the Snowmelt Bomb stands in for the Oil Bomb (no element, on-hit Oil, options row 101); its name
   stays Snowmelt. Tells whether a thrown bomb applies its weapon's on-hit status (research/new_items.md).
 
-nozodiacmarks.txt - turns OFF the zodiac compatibility tiles (whole-tile colours since 2027-01-01: bright blue best, faint white good, red bad) (on by default since 2026-12-30). With the file
+nozodiacmarks.txt - turns OFF the zodiac compatibility tiles (whole-tile colours since 2027-01-01: green best, blue good, white neutral, red bad) (on by default since 2026-12-30). With the file
   present and the game restarted, no colours are drawn. During a unit's turn, every other unit's tile
-  shows bright blue (150%), faint white (125%) or red (75%) for its compatibility with the active unit.
+  shows green (150%), blue (125%), white (neutral) or red (75%) for its compatibility with the active unit.
 
 nooilarea.txt - the Oil Flask (item 248, was Echo Herbs) hits its target only, without the radius-1 area. For a
   crash or a wrong area in the Oil Flask test.
@@ -109,7 +109,7 @@ hdlooks.txt (N6 E14, 2026-12-31, research build, untested) - full HD look fix:
 Missions for random battles (2026-12-31, untested; research/encounter_missions.md):
  - on by default: about 1 random battle in 3 gets a mission (Defeat the leader / Protect the VIP / Survive 6 turns /
    Defeat half of the enemies), shown on the opening banner; Leader and Survive can bring 1-2 hidden reinforcements.
- - nomissions.txt - no missions. nomission_r1.txt / nomission_r2.txt / nomission_r3.txt / nomission_r5.txt / nomission_r6.txt / nomission_r14.txt - drop one (r14 = hold the green tile).
+ - nomissions.txt - no missions. nomission_r1.txt / nomission_r2.txt / nomission_r3.txt / nomission_r5.txt / nomission_r6.txt / nomission_r14.txt - drop one (r14 = hold the orange tile).
  - ramzahp.txt - test only: Ramza gets max HP x5 (up to 9999 while hpcap.txt lifts the cap, else 999) and full HP at the first turn of every battle. Battle only, nothing saved. Delete the file to turn it off.
  - nobannerwait.txt - the objective banner at the start of a battle stays 1 second, as in the stock game (the mod keeps it 4 seconds).
  - nobravestacks.txt - Brave/Faith stacks off (they are on by default since 2027-01-01; Configure Mod "Brave/Faith stacks" is the player switch). The old bravestacks.txt no longer does anything.

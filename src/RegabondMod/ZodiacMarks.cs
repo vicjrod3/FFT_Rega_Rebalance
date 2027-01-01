@@ -7,15 +7,15 @@ namespace FFT.Regabonds.Rebalance;
 /// N7 / Z1 (Regabond, 2026-12-30; research/zodiac_indicator.md): during a unit's turn, every other unit's tile shows a
 /// coloured tile (2027-01-01: the whole tile, was a small square) for its zodiac compatibility with the active unit:
 /// <list type="bullet">
-/// <item>bright blue = best (150%);</item>
-/// <item>faint white = good (125%);</item>
+/// <item>green = best (150%);</item>
+/// <item>bright blue = good (125%);</item>
 /// <item>red = bad (75%);</item>
-/// <item>nothing = neutral.</item>
+/// <item>faint white = neutral.</item>
 /// </list>
 /// Allies and enemies alike.
 ///
-/// The colours are the game's own tile marks, kinds 11 / 14 / 3 (TileMarks_ToOverlayIds, fft-tic-reference), set in the
-/// tile panel's mark word. Bright blue would hide a target range's yellow, so it comes off a tile when the yellow goes on.
+/// The colours are the game's own tile marks, kinds 12 / 11 / 14 / 3 (TileMarks_ToOverlayIds, fft-tic-reference), set in the
+/// tile panel's mark word. Green and bright blue would hide a target range's yellow, so they come off a tile when the yellow goes on.
 ///
 /// When it runs (no per-frame work):
 /// <list type="bullet">
@@ -42,10 +42,11 @@ internal static unsafe class ZodiacMarks
     // TileOverlay_ClearKind (0x0D9E80): SetMarkBit(overlay, kind, 0, tile) for tiles 0..0x1FF
     private const string ClearKindSig = "48 89 5C 24 08 57 48 83 EC 20 8B DA 48 8B F9 45 33 C9 45 33 C0 8B D3 48 8B CF E8 ?? ?? ?? ?? 41 FF C1 41 81 F9 00 02 00 00 72 E7";
     private const int TurnSlotRva = 0x7B0708, MapWidthRva = 0xC6AD6A; // g_BattleMapSize (width byte)
-    // Regabond 2027-01-01 ("hard to see", picked "Full coloured tiles"): whole-tile colours of the game's own marks:
-    // kind 11 bright blue = best, 14 faint white = good, 3 red = bad (was the small squares 6 / 8 / 7). Green (12) is
-    // the R14 tile. 11 would hide a target range's yellow (4) on that tile, so it is taken off while kind 4 is set there.
-    private const int KindBest = 11, KindBad = 3, KindGood = 14, KindTarget = 4;
+    // Regabond 2027-01-01 ("hard to see", picked "Full coloured tiles"; "Green, Blue, White, Red is probably the better
+    // order of colors"): whole-tile colours of the game's own marks: kind 12 green = best, 11 bright blue = good, 14 faint
+    // white = neutral, 3 red = bad (was the small squares 6 / 8 / 7). 12 and 11 would hide a target range's yellow (4) on
+    // that tile, so they are taken off while kind 4 is set there. The R14 tile is orange (10).
+    private const int KindBest = 12, KindGood = 11, KindNeutral = 14, KindBad = 3, KindTarget = 4;
     private const int KindLastCleared = 8;
     private const uint GameCleared = (1u << 2) | (1u << 3) | (1u << 4) | (1u << 6) | (1u << 7) | (1u << 8) | (1u << 9) | (1u << 10);
     private const int PanelEntries = 0x18, EntrySize = 12, Tiles = 0x200, Changed = 0x182C;
@@ -59,10 +60,10 @@ internal static unsafe class ZodiacMarks
     private static int* _turnSlot; private static byte* _width;
     private static readonly List<(int tile, uint bit)> Ours = new();
     public static bool On { get; private set; }
-    /// <summary>R14 (Missions): a ground tile (x + y * width) drawn with the game's green range mark (kind 12) at every
+    /// <summary>R14 (Missions): a ground tile (x + y * width) drawn with the game's orange tile mark (kind 10) at every
     /// refresh, or -1.</summary>
     public static int HoldTile = -1;
-    private const int KindHold = 12;
+    private const int KindHold = 10;
 
     public static void Install(ExeImage exe, IReloadedHooks hooks, nint b, string modDir, Action<string, bool> log, List<object> keep)
     {
@@ -79,7 +80,7 @@ internal static unsafe class ZodiacMarks
         _set = hooks.CreateHook<SetMarkFn>(_setFn = OnSetMark, (long)setMark).Activate();
         keep.Add(_set); keep.Add(_setFn);
         On = true;
-        log($"zodiac marks: compatibility tiles with the active unit (bright blue 150%, faint white 125%, red 75%; hook at 0x{f - b:X}).", false);
+        log($"zodiac marks: compatibility tiles with the active unit (green 150%, bright blue 125%, faint white neutral, red 75%; hook at 0x{f - b:X}).", false);
     }
 
     private static void OnClearKind(nint overlay, int kind)
@@ -88,6 +89,7 @@ internal static unsafe class ZodiacMarks
         try
         {
             _overlay = overlay;
+            if (kind == KindHold && HoldTile >= 0) { Ours.RemoveAll(o => o.tile == HoldTile && o.bit == 1u << KindHold); Refresh(null, holdOnly: true); return; }
             if (kind != KindLastCleared) return; // 2, 6, 7, 8 in that order: re-mark once 8 is cleared
             // the game just cleared kinds 2-4 and 6-10 (ours among them); 11, 12 and 14 stay ours to take back
             Ours.RemoveAll(o => (o.bit & GameCleared) != 0);
@@ -105,7 +107,7 @@ internal static unsafe class ZodiacMarks
         {
             for (int i = Ours.Count - 1; i >= 0; i--)
             {
-                if (Ours[i].tile != tile || Ours[i].bit != 1u << KindBest) continue;
+                if (Ours[i].tile != tile || (Ours[i].bit != 1u << KindBest && Ours[i].bit != 1u << KindGood)) continue;
                 byte* ov = (byte*)overlay;
                 *(uint*)(ov + PanelEntries + EntrySize * tile) &= ~Ours[i].bit;
                 Ours.RemoveAt(i);
@@ -122,11 +124,12 @@ internal static unsafe class ZodiacMarks
         try { Refresh(unit); } catch { }
     }
 
-    private static void Refresh(byte* active)
+    private static void Refresh(byte* active, bool holdOnly = false)
     {
         byte* ov = (byte*)_overlay;
         if (ov == null) return;
         bool changed = false;
+        if (holdOnly) goto hold;
         foreach (var (tile, bit) in Ours) // take back only what we set
         {
             uint* w = (uint*)(ov + PanelEntries + EntrySize * tile);
@@ -152,6 +155,7 @@ internal static unsafe class ZodiacMarks
                 Ours.Add((tile, bit));
             }
         }
+    hold:
         if (HoldTile >= 0 && HoldTile < Tiles)
         {
             uint* w = (uint*)(ov + PanelEntries + EntrySize * HoldTile);
@@ -170,6 +174,6 @@ internal static unsafe class ZodiacMarks
         if (sa >= 12 || st >= 12) return -1;
         int c = PairClass[Math.Abs(sa - st)];
         if (c == 3) c = ((a[6] | t[6]) & 0x20) != 0 ? 1 : 5;
-        return c switch { 5 => KindBest, 2 => KindGood, 1 => KindBad, _ => -1 };
+        return c switch { 5 => KindBest, 2 => KindGood, 1 => KindBad, _ => KindNeutral };
     }
 }

@@ -307,16 +307,16 @@ One chest, made as the treasure hunt's (a slain human of a random job wearing th
 treasure hunt's is -10..-3), not Rare. No room for the chest (entries, tiles, looks): no bonus that battle.
 Switch: Tests\nobonus_r4.txt. The "R4 reach the chest" mission above is replaced by this.
 
-## R14 hold the green tile: built 2027-01-01 (untested)
+## R14 hold the orange tile: built 2027-01-01 (untested)
 Regabond: "Holding a tile for 4 turns could be a good objective".
-- "Hold the green tile for 4 turns!" (primary mission; pairs with bonuses). The tile: free standable ground (the chests'
+- "Hold the orange tile for 4 turns!" (primary mission; pairs with bonuses). The tile: free standable ground (the chests'
   filter), 2+ from any enemy spot, one of the 5 nearest to a point a quarter of the way from the map's middle toward the
   enemies.
-- Marker: the game's own tile mark kind 12 (green, a full-tile range colour; TileMarks_ToOverlayIds, fft-tic-reference),
+- Marker: the game's own tile mark kind 10 (orange, a full-tile colour; re-set after the game clears it; TileMarks_ToOverlayIds, fft-tic-reference),
   set by ZodiacMarks at each of its refreshes (turn starts and the game's own mark clears). Needs ZodiacMarks on; without
   it the mission doesn't roll.
 - Count: at each turn of the party's lead unit (the R3 count), a standing party unit on the tile adds one; nobody there
-  resets it to 0. 4 wins; defeat-all still wins. The battle menu's Objective line reads "Hold the green tile: N/4" (plus
+  resets it to 0. 4 wins; defeat-all still wins. The battle menu's Objective line reads "Hold the orange tile: N/4" (plus
   the bonus line).
 - Switches: Tests\nomission_r14.txt; missionkind.txt "Hold".
 

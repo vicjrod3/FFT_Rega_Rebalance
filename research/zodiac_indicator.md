@@ -101,4 +101,7 @@ Sources:
 - The game clears 2-4 and 6-10 itself; 11, 12 and 14 are taken back by us at each refresh.
 - To check in game: the three colours read well; red (3) vs the game's own red ranges; the yellow target range shows on a
   bright-blue unit's tile.
+- Revised the same day (Regabond: "Green, Blue, White, Red is probably the better order of colors"): 12 green = best,
+  11 bright blue = good, 14 faint white = neutral, 3 red = bad. Green and blue step aside for the target yellow. The R14
+  hold tile moved to kind 10 (orange; the game clears it on state changes, so it is set again right after).
 
