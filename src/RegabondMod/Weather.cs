@@ -216,7 +216,7 @@ internal static unsafe class Weather
         Kind.Rain => "Rain.",
         Kind.Storm => "Storm: Lightning +25%, Fire -25%, marsh slow.",
         Kind.Snow => "Snow: Ice +25%, Fire -25%.",
-        Kind.Fog => "Fog: attacks from 3+ tiles miss 20% more.",
+        Kind.Fog => "Fog: attacks from 3+ tiles miss +20%.",
         Kind.Firestorm => "Firestorm: Fire +25%, Ice -25%.",
         _ => "",
     };

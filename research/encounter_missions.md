@@ -224,3 +224,17 @@ The Move-Find version was built, then taken out before it shipped.
 - **Seen in game (Mandalia):** two chests made at the first turn. The battle ran on (after the KO fix). **Not yet seen:**
   a party unit opening one, and the win at 2. The chests started 10 tiles from the party. Tests\missionkind.txt
   ("Treasure") plus missionsalways.txt force it.
+
+### R5 revised 2027-01-01 (Regabond): 3 field chests, no carriers, loot under the party's level
+- Always 3 chests on the field from the first turn; no enemy carries one. Open 2 to win. Banner: "Open 2 of 3 chests!".
+- Each chest holds one item picked when it is made: level (party level - 10) to (party level - 3), not Rare (flag 0x02)
+  and sold somewhere (shop step under 16); any kind, gear or item. The window widens downward when nothing fits. The
+  item is written into all 7 equipment words of the chest unit, so the game's own chest roll takes it.
+- Needs 5 or more enemy spots (3 chests + 2 foes).
+- Seen in game (Mandalia, party level 47): 3 chests made with items 0xE8, 0xD6, 0xA7. The Units list showed only the 2
+  standing foes. Objective page: "Open 2 of 3 chests!" / "Bonus: nobody falls" on two lines.
+
+### Objective text on separate lines (Regabond 2027-01-01: the one-line banner was unreadable)
+The objective text takes a line break. The mission, the bonus and the weather now each get their own line.
+- Before: "Defeat all enemies! Bonus: win fast Winter. Fog: attacks from 3+ tiles miss 20% more."
+- After: "Defeat all enemies!" / "Bonus: win fast" / "Winter. Fog: attacks from 3+ tiles miss +20%."

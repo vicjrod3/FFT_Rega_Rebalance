@@ -149,7 +149,7 @@ internal static unsafe class Missions
         _kind = Kind.None; _row = 0; _slot = -1; _turns = 0; _turnUnit = -1; _startEnemies = 0; _text = 0;
         _wave.Clear(); _waveDue = false; _survived = false; _lastTurn = -1;
         _bonus = Bonus.None; _bonusLost = false; _leaderFirst = false; _quickTurns = 0; _noKoOwed = false;
-        _gilStart = GilLog.Current; _found = 0; _lost = 0; _treasureWon = false; _fieldChests.Clear(); _carriers.Clear(); _chests.Clear(); _chestsMade = false;
+        _gilStart = GilLog.Current; _found = 0; _lost = 0; _treasureWon = false; _fieldChests.Clear(); _chests.Clear(); _chestsMade = false;
         *_override = 0;
         if (e == null || !RandomSquads.IsRandomPlace(key)) return;
         if (Enabled.Count > 0 && (_always || Rng.Next(OneIn) == 0))
@@ -177,7 +177,7 @@ internal static unsafe class Missions
                 _bonus = fit[Rng.Next(fit.Count)];
                 string line = _bonus switch { Bonus.NoKo => "nobody falls", Bonus.Quick => "win fast", _ => "leader falls first" };
                 string head = _kind == Kind.None ? "Defeat all enemies!" : Marshal.PtrToStringUTF8(_text) ?? "";
-                _text = Text($"{head} Bonus: {line}");
+                _text = Text($"{head}\nBonus: {line}");   // Regabond 2027-01-01: one part per line (one line was unreadable)
                 if (BattleLog.On) BattleLog.Write($"mission bonus: battle {key}: {_bonus}");
             }
         }
@@ -186,7 +186,7 @@ internal static unsafe class Missions
         if (wt.Length > 0)
         {
             string head = _text != 0 ? Marshal.PtrToStringUTF8(_text) ?? "" : "Defeat all enemies!";
-            _text = Text($"{head} {wt}");
+            _text = Text($"{head}\n{wt}");
             if (BattleLog.On) BattleLog.Write($"mission: banner weather line \"{wt}\"");
         }
     }
@@ -286,20 +286,18 @@ internal static unsafe class Missions
             }
             case Kind.Treasure:
             {
-                // R5 (Regabond 2027-01-01: "a chest on the field. and/or specific enemies have it"): 2-3 treasures a battle,
-                // 1-2 chests standing on the field from the start (enemies turned into chests at the first turn) and the
-                // rest carried by enemies that turn into a chest the moment they fall.
-                if (spots.Count < 4) return false;
-                int field = 1 + Rng.Next(2), total = 2 + Rng.Next(2), carry = total - field;
+                // R5 (Regabond 2027-01-01): 3 chests on the field from the first turn, no carriers; open 2 to win. Each chest
+                // holds one item a little under the party's level (not Rare), picked when the chest is made.
+                if (spots.Count < FieldChests + 2) return false;
                 var order = spots.OrderBy(_ => Rng.Next()).ToList();
-                for (int i = 0; i < field + carry; i++)
+                for (int i = 0; i < FieldChests; i++)
                 {
                     int u = order[i][0];
                     Claim(e, u, (byte)((e[u * UnitSize + 24] & 0x3F) | 0x80));
-                    (i < field ? _fieldChests : _carriers).Add(u);
+                    _fieldChests.Add(u);
                 }
-                _row = 0; _text = Text(carry > 0 ? $"Open {TreasureNeed} chests! {carry} foe{(carry > 1 ? "s carry" : " carries")} one." : $"Open {TreasureNeed} chests!");
-                if (BattleLog.On) BattleLog.Write($"mission: treasure hunt - field chests {string.Join(",", _fieldChests)}, carriers {string.Join(",", _carriers)}");
+                _row = 0; _text = Text($"Open {TreasureNeed} of {FieldChests} chests!");
+                if (BattleLog.On) BattleLog.Write($"mission: treasure hunt - field chests {string.Join(",", _fieldChests)}");
                 return true;
             }
             case Kind.Rout:
@@ -420,14 +418,35 @@ internal static unsafe class Missions
     // the KO countdown do (skeewirt/fft-tic-reference CC BY 4.0: EventUnitStatus_SetBit, CrystalStatusMakesACrystalFromAnyUnit,
     // ChestItemWhenNothingIsHeld: a chest holds one of the unit's 7 equipment items). Opening: a unit steps on it (the game's
     // pickup); the chest unit then leaves the field, and whoever stands on its tile opened it.
-    public const int TreasureNeed = 2;
+    public const int TreasureNeed = 2, FieldChests = 3, LootBelowMin = 3, LootBelowMax = 10;
     private const int ResolveRva = 0x30C87C, PendAdd = 475, PendRemove = 480;
     private static readonly byte[] ResolveOrig = { 0x48, 0x89, 0x5C, 0x24, 0x10, 0x48, 0x89, 0x6C, 0x24, 0x18, 0x48, 0x89, 0x74, 0x24, 0x20, 0x57 };
     [Function(CallingConventions.Microsoft)] public delegate long ResolveFn(int slot, uint mode);
     private static ResolveFn? _resolve;
     private static int _found, _lost; private static bool _treasureWon, _chestsMade;
-    private static readonly List<int> _fieldChests = new(), _carriers = new();
+    private static readonly List<int> _fieldChests = new();
     private static readonly Dictionary<int, (byte x, byte y)> _chests = new();
+
+    /// <summary>An item a little under the party's level: level (party - 10) .. (party - 3), not Rare, any kind (gear or
+    /// an item); the window widens downward when nothing fits. Item record (12 bytes): level +2, type +5.</summary>
+    private static int Loot()
+    {
+        int party = PartyScale.PartyLevel();
+        if (party <= 0) return 0;
+        for (int widen = 0; widen <= 40; widen += 10)
+        {
+            var pick = new List<int>();
+            for (int id = 1; id < 0xFE; id++)
+            {
+                byte* r = DenReturns.ItemRecord(id);
+                if (r == null || r[5] == 0 || (r[3] & 0x02) != 0 || DenReturns.IsRare(id)) continue;   // Rare flag, or never sold
+                int lv = r[2];
+                if (lv >= party - LootBelowMax - widen && lv <= party - LootBelowMin) pick.Add(id);
+            }
+            if (pick.Count > 0) return pick[Rng.Next(pick.Count)];
+        }
+        return 0;
+    }
 
     private static bool IsChest(byte* u) => (u[0x62] & 0x01) != 0;
 
@@ -435,13 +454,15 @@ internal static unsafe class Missions
     {
         byte* u = (byte*)(_b + Units + slot * URec);
         if (u[1] == 0xFF || IsChest(u) || (u[0x61] & 0x40) != 0 || _resolve == null) return;
+        int loot = Loot();
+        if (loot > 0) for (int w = 0; w < 7; w++) *(ushort*)(u + 0x1A + w * 2) = (ushort)loot;   // the chest holds one of these
         for (int i = 0; i < 5; i++) { u[PendAdd + i] = 0; u[PendRemove + i] = 0; }
         u[PendAdd + 1] = 0x01;                                   // Chest (status 15)
         u[PendAdd] = 0x20;                                       // with KO (status 2), as the game's own chests are: a standing
                                                                  // unit with Chest alone still gets turns (2027-01-01 run: the battle hung at its turn)
         _resolve(slot, 1);
         if (IsChest(u)) _chests[slot] = (u[0x4F], u[0x50]);
-        if (BattleLog.On) BattleLog.Write($"mission: treasure hunt - unit {slot} {why}: chest {(IsChest(u) ? "made" : "NOT made")} at ({u[0x4F]},{u[0x50]})");
+        if (BattleLog.On) BattleLog.Write($"mission: treasure hunt - unit {slot} {why}: chest {(IsChest(u) ? "made" : "NOT made")} at ({u[0x4F]},{u[0x50]}), item 0x{loot:X}");
     }
 
     private static void Chests()
@@ -450,11 +471,6 @@ internal static unsafe class Missions
         {
             _chestsMade = true;
             foreach (int s in _fieldChests) MakeChest(s, "stands as a chest");
-        }
-        foreach (int s in _carriers)
-        {
-            byte* u = (byte*)(_b + Units + s * URec);
-            if (!_chests.ContainsKey(s) && u[1] != 0xFF && (u[0x61] & 0x20) != 0) MakeChest(s, "fell, drops its chest");
         }
         CheckChests();
     }

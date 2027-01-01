@@ -448,4 +448,4 @@ With Logs\enable.txt:
 - Snow at Germinas / Dugeura / Grogh / Lenalian: white ground (seen working at Mandalia with Snow forced).
 - Seasons: in an odd month random battles show "Winter." and snow where rain would be; in an even month "Summer." and rain in place of snow.
 - Story weather: at Riovanes Roof, Golgollada, Besselat, Poescas, Finnath the log shows "weather: story battle K (map M): level A -> B"; A says what the game set itself.
-- R5 treasure hunt: banner "Open 2 chests!"; chests stand on the field from the first turn; a marked enemy drops one when it falls; stepping on 2 wins (log "mission: treasure hunt - chest ... opened by the party (n/2)").
+- R5 treasure hunt: banner "Open 2 of 3 chests!"; 3 chests stand on the field from the first turn, each with an item a little under the party level; stepping on 2 wins (log "mission: treasure hunt - chest ... opened by the party (n/2)").

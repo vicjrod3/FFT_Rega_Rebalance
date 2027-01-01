@@ -163,6 +163,8 @@ internal static unsafe class PartyScale
         return Math.Clamp(ch, 1, 4);
     }
 
+    internal static int PartyLevel() => _b == 0 ? 0 : PartyLevelOf();
+
     private static byte PartyLevelOf()
     {
         try
