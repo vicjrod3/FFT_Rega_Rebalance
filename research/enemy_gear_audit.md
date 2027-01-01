@@ -203,7 +203,7 @@ Left after the batch: Protect items = Protect Ring (battle start) + Legendary; S
 Platinum Shield (all battle start) + Legendary (Ragnarok, Akademy Tunic keep always Shell on row 46; Save the Queen keeps
 always Protect).
 
-## 7. PS5b: random enemies keep Protect/Shell gear only sometimes (research, not built)
+## 7. PS5b: random enemies keep Protect/Shell gear only sometimes (built 2027-01-01, untested)
 Regabond 2027-01-01: "PS5, we want random enemies to have these sometimes." So no Rare flag; a chance instead.
 
 **What Rare does (TIC reference, UnitWork_PickStartingItem / UnitWork_ApplyStartingEquipment):** only the game's level
@@ -226,3 +226,8 @@ not. Monsters never pick. Optimize (sub_1402875A4) doesn't check Rare either, an
 **Suggested chance:** 1 in 4 (25%) for generics, always for the champion. Effect at Lv 26-29 (armour wearers get
 Platinum Armor almost every time today): about 1 armoured generic in 4 starts with Shell instead of nearly all; ring
 Protect/Reraise drops from about 1 accessory in 3 to about 1 in 12. Named units keep their picks.
+
+**Built** (Regabond: "1 in 4, champions always"; EG5 Carabineer Mail stays out): src/RegabondMod/EnemyGearChance.cs.
+Instead of blind rerolls, a failed roll asks the game once more with the five items flagged Rare for that call (the
+game's own skip flag, restored right after), so the unit gets exactly the next item the game would have given; if
+nothing else fits, the first pick stays. Tests\nops5b.txt turns it off; with Logs\enable.txt each swap is logged.
