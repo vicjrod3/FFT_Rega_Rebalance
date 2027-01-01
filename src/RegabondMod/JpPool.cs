@@ -54,6 +54,9 @@ internal sealed unsafe class JpPool
     private const string List2Sig = "48 89 5C 24 10 48 89 6C 24 18 48 89 4C 24 08 56 57 41 54 41 55 41 57 48 83 EC 30 4C 0F BF E2 48 8D 3D ?? ?? ?? ?? 48 8B D9 41 0F B7 E8 4A 8B 84 E7 50 0F 80 01";
     private const string RosterSig = "32 D2 4C 8D 0D ?? ?? ?? ?? 41 BB 36 00 00 00 88 91 23 01 00 00 4C 8B D1 44 8A C2 41 8B CB 41 80 B9 DF FE FF FF FF";
 
+    /// <summary>Tests\skip.txt names; JpPool.Add, .Buy, .List1, .List2 and .Row leave out one hook each.</summary>
+    internal static ISet<string> Skip = new HashSet<string>();
+    private static bool On(string hook) => !Skip.Contains("JpPool." + hook);
     private readonly Action<string, bool> _log;
     private byte* _battleUnits, _roster;
     private nint* _menuUnits;
@@ -84,12 +87,12 @@ internal sealed unsafe class JpPool
             _menuUnits = (nint*)(buy + 0x3A + exe.Int32At(buy + 0x36));
             _roster = (byte*)(roster + 9 + exe.Int32At(roster + 5)) - 0x122;
             _cost = hooks.CreateWrapper<CostFn>((long)cost, out _);
-            _addHook = hooks.CreateHook(_addFn = OnAddJp, (long)add).Activate();
-            _buyHook = hooks.CreateHook(_buyFn = OnPurchase, (long)buy).Activate();
-            _list1Hook = hooks.CreateHook(_list1Fn = (a, b, c, d, e, f) => WithPool((short)a, () => _list1Hook!.OriginalFunction(a, b, c, d, e, f)), (long)l1).Activate();
-            _list2Hook = hooks.CreateHook(_list2Fn = (a, b, c, d, e, f) => WithPool((short)b, () => _list2Hook!.OriginalFunction(a, b, c, d, e, f)), (long)l2).Activate();
+            if (On("Add")) _addHook = hooks.CreateHook(_addFn = OnAddJp, (long)add).Activate();
+            if (On("Buy")) _buyHook = hooks.CreateHook(_buyFn = OnPurchase, (long)buy).Activate();
+            if (On("List1")) _list1Hook = hooks.CreateHook(_list1Fn = (a, b, c, d, e, f) => WithPool((short)a, () => _list1Hook!.OriginalFunction(a, b, c, d, e, f)), (long)l1).Activate();
+            if (On("List2")) _list2Hook = hooks.CreateHook(_list2Fn = (a, b, c, d, e, f) => WithPool((short)b, () => _list2Hook!.OriginalFunction(a, b, c, d, e, f)), (long)l2).Activate();
             nint rowFn = exe.Find(RowSig);
-            if (rowFn != 0) _rowHook = hooks.CreateHook(_rowFn = (a, b, c, d) => WithPool(*_selected, () => _rowHook!.OriginalFunction(a, b, c, d), log: false), (long)rowFn).Activate();
+            if (rowFn != 0 && On("Row")) _rowHook = hooks.CreateHook(_rowFn = (a, b, c, d) => WithPool(*_selected, () => _rowHook!.OriginalFunction(a, b, c, d), log: false), (long)rowFn).Activate();
             else log("GJP: the learn screen's ability rows weren't found; GJP can't be spent there.", true);
             UiTextProbe.SelectedPool = () => { byte* m = Enabled() ? SelectedMenuUnit() : null; return m == null ? -1 : *(ushort*)(m + MenuJp + 2 * PoolSlot); };
             // 2.8.4/2.8.5 hooked two JP callbacks (0x2B8FA8 job grid, 0x2B9384 learn screen); the 2.8.5 test showed the

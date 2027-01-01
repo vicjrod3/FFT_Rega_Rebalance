@@ -77,6 +77,7 @@ public class Mod : IMod
         catch (Exception e) { log($"could not read the game's exe ({e.Message}) - battle code changes are off.", true); return; }
         if (!Skipped("HardMode")) try { HardMode.Install(exeBase, modDir, log); } catch (Exception e) { log($"Hard mode failed: {e.Message}", true); } // Tactician: units, not stats
         if (!Skipped("StoryLoadouts")) try { StoryLoadouts.Install(modDir, log); } catch (Exception e) { log($"Story loadouts failed: {e.Message}", true); } // Ch1-4 battle_audit loadouts
+if (!Skipped("BombLookup")) try { BombLookup.Install(exeBase, log); } catch (Exception e) { log($"Throw Bombs lookup fix failed: {e.Message}", true); } // 2027-01-01 battle-load crash
 if (!Skipped("OilCheck")) try { OilCheck.Install(exeBase, modDir, log); } catch (Exception e) { log($"Oil check failed: {e.Message}", true); }
 if (!Skipped("AiTuning")) try { AiTuning.Install(exeBase, modDir, log); } catch (Exception e) { log($"enemy AI tuning failed: {e.Message}", true); }
 if (!Skipped("ArithAim")) try { ArithAim.Install(exeBase, modDir, log); } catch (Exception e) { log($"Arithmetician aim failed: {e.Message}", true); }
@@ -101,7 +102,7 @@ if (!Skipped("DarkKnightKit")) try { DarkKnightKit.Install(exeBase, modDir, log)
         WeaponHooks.ProcStackOn = File.Exists(Path.Combine(modDir, "Tests", "procstack.txt")); // 2.18.0 test: spell + status on one weapon
         DamageCore.On = !File.Exists(Path.Combine(modDir, "Tests", "oldcore.txt")); // core 3.0 step 2: on unless this test file exists
         if (!Skipped("DamageCore")) try { DamageCore.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { DamageCore.On = false; log($"damage core failed: {e.Message}", true); }
-        try { _weaponHooks = new WeaponHooks(exe, hooks, exeBase, log); } catch (Exception e) { log($"weapon hooks failed: {e.Message}", true); }
+        if (!Skipped("WeaponHooks")) try { _weaponHooks = new WeaponHooks(exe, hooks, exeBase, log); } catch (Exception e) { log($"weapon hooks failed: {e.Message}", true); }
         EvasionHooks.KnightParry = config.GenericInnates == OnOff.On;
         if (!Skipped("EvasionHooks")) try { EvasionHooks.Install(exe, hooks, exeBase, Path.Combine(modDir, "ItemEvasion.txt"), log, _keep); } catch (Exception e) { log($"item evasion failed: {e.Message}", true); }
         if (!Skipped("PotionHooks")) try { PotionHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"hybrid potions failed: {e.Message}", true); }
@@ -144,11 +145,11 @@ if (!Skipped("DarkKnightKit")) try { DarkKnightKit.Install(exeBase, modDir, log)
         if (!Skipped("HpCapTest")) try { HpCapTest.Install(exe, hooks, exeBase, modDir, log, config.HpCap == OnOff.On); } catch (Exception e) { log($"HP cap test failed: {e.Message}", true); }
         if (!Skipped("CrystalTimer")) try { CrystalTimer.Install(exe, exeBase, log); } catch (Exception e) { log($"crystal timer failed: {e.Message}", true); }
         if (!Skipped("GenderLocks")) try { GenderLocks.Install(exe, exeBase, log); } catch (Exception e) { log($"gender locks failed: {e.Message}", true); }
-        try { GenderLocks.InstallPerformer(exe, hooks, exeBase, log); } catch (Exception e) { log($"Performer job failed: {e.Message}", true); }
+        if (!Skipped("PerformerJob")) try { GenderLocks.InstallPerformer(exe, hooks, exeBase, log); } catch (Exception e) { log($"Performer job failed: {e.Message}", true); }
         FallenHooks.Dir = modDir;
-        try { _fallenHooks = new FallenHooks(exe, hooks, exeBase, log); } catch (Exception e) { log($"fallen units failed: {e.Message}", true); }
+        if (!Skipped("FallenHooks")) try { _fallenHooks = new FallenHooks(exe, hooks, exeBase, log); } catch (Exception e) { log($"fallen units failed: {e.Message}", true); }
         GuildHooks.AffordCheck = true; // 2.25.8: always on (was Tests\guildafford.txt since 2.21.0): with it off, any hire over vanilla's 1,500 check went through and gil dropped to 0
-        try { _guildHooks = new GuildHooks(exe, hooks, exeBase, log); } catch (Exception e) { log($"Guild recruits failed: {e.Message}", true); }
+        if (!Skipped("GuildHooks")) try { _guildHooks = new GuildHooks(exe, hooks, exeBase, log); } catch (Exception e) { log($"Guild recruits failed: {e.Message}", true); }
         bool sharedJp = false;
         try { sharedJp = loader.GetActiveMods().Any(m => m.Generic.ModId.Equals("fftivc.mechanics.sharedjp", StringComparison.OrdinalIgnoreCase)); } catch { }
         // 2.8.8: the safer probe (2.8.6's crashed opening the menu): reads 2.5 s after a request, on a frame tick.
@@ -159,8 +160,9 @@ if (!Skipped("DarkKnightKit")) try { DarkKnightKit.Install(exeBase, modDir, log)
         GilLog.DenProbe = BattleLog.On && File.Exists(Path.Combine(modDir, "Tests", "denprobe.txt")); // 2.21.0 probe
         UniqueReturn.TestMode = File.Exists(Path.Combine(modDir, "Tests", "uniquetest.txt")); // 2.21.0
         UiTextProbe.HudOn = File.Exists(Path.Combine(modDir, "Tests", "hudwatch.txt")); // 2.11.4: the HUD layout log cost up to 16 ms a look
-        try { MenuProbe.Init(exeBase, modDir); } catch (Exception e) { log($"menu probe failed: {e.Message}", true); }
-        try { _jpPool = new JpPool(exe, hooks, exeBase, modDir, sharedJp, log); } catch (Exception e) { log($"JP pool failed: {e.Message}", true); }
+        if (!Skipped("MenuProbe")) try { MenuProbe.Init(exeBase, modDir); } catch (Exception e) { log($"menu probe failed: {e.Message}", true); }
+        JpPool.Skip = skip; // per-hook names JpPool.Add/.Buy/.List1/.List2/.Row (crash hunt 2027-01-01)
+        if (!Skipped("JpPool")) try { _jpPool = new JpPool(exe, hooks, exeBase, modDir, sharedJp, log); } catch (Exception e) { log($"JP pool failed: {e.Message}", true); }
         // Text probe step 2 finished (2026-12-21 test): menu text is rebuilt every few seconds, so live numbers will come
         // from hooking the text lookup instead of rewriting memory. TextProbe.Start(log) stays available for later probes.
         // TextLookupProbe (2026-12-21 test) is off: hooking the text row lookup blanked UI text (title menu, battle
