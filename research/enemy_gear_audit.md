@@ -139,3 +139,49 @@ Rare only stops auto gear. Shops, trophies and fixed story gear are untouched.
 | OE4 | Keep the current accessory on a tie | Part of OE1/OE2: an item already worn wins when its score ties | code, inside the same hook |
 
 Recommendation: OE2 with OE4 now (small, predictable); OE1 if you want Optimize to know traits.
+
+## 6. Less Protect and Shell (Regabond 2027-01-01: "We likely need less protect and shell available")
+
+**Permanent vs battle start:** "always" (innate) Protect/Shell never ends and Dispel can't remove it. "At battle start"
+is the normal status: it runs out on the game's timer and Dispel Magic (Mystic, Ch2) or the Dark Knight's Dispel removes
+it, so it falls off mid-fight as the design goal wants.
+
+### Every source today
+| Source | Kind | Protect / Shell | When players get it | Auto-equipped by generics |
+|---|---|---|---|---|
+| Diamond Armor | body | Protect at start | Ch3 Zalmo | Lv 22-25 armour wearers |
+| Diamond Helm | head | Protect at start | Ch3 Zalmo | Lv 25-26 helmets |
+| Diamond Shield | shield | Protect at start | Ch3 Velius | Lv 25-28 shields |
+| Diamond Bracelet (B37, today) | accessory | Protect at start | Ch2 Save Agrias | Lv 26+ accessory pool |
+| Kiyomori | katana | Protect at start (shares the Diamond bonus row 82) | Ch3 Save Rafa | Lv 27+ Samurai |
+| Protect Ring | accessory | **always Protect** | Ch3 Save Rafa (Gafgarion trophy Ch2) | Lv 25+ accessory pool |
+| Aegis Shield | shield | **always Shell** | Ch3 Zalmo | Lv 22-24 shields |
+| Platinum Armor | body | **always Shell** | Ch3 Save Rafa | Lv 26-29 armour wearers |
+| Magick Ring | accessory | **always Shell** | Ch3 Velius | Lv 25+ accessory pool |
+| Platinum Shield | shield | Shell at start | Ch4 Start | Lv 29-35 shields |
+| Maximillian, Lordly Robe | body | always Protect (+ always Shell) | Legendary, not sold | no (Rare) |
+| Vanguard Helm, Gungnir (WotL) | head, spear | always Protect | Legendary (WotL) | no |
+| Tynar Rouge, perfumes | accessory | Tynar Rouge: Protect, Shell | Legendary / poach | no (Rare) |
+| White Magicks Protect, Protectja, Shell, Shellja | spells | timed status (Faith-based hit) | White Mage, Ch1 | story and random White Mages |
+| Kiyomori's Draw Out | Samurai skill | Protect + Shell on allies, timed | Samurai, Ch2+ | enemy Samurai |
+| Geomancer innate (ours) | on rock / wood ground | Protect / Shell until its next turn | Geomancer | enemy Geomancers |
+
+Counterplay: Dispel Magic (Mystic), the Dark Knight's Dispel (WotL), Break-type skills (Shell halves magic only; Protect
+only physical).
+
+### Proposals
+| # | What | From | To | Effect |
+|---|---|---|---|---|
+| PS1 | Diamond Bracelet | Protect at start (B37, today) | halves Earth (the Diamond Sword's trait) | Undo today's extra source |
+| PS2 | Diamond Helm, Diamond Shield | Protect at start | Helm immune Confuse (its vanilla trait), Shield halves Earth (its old trait); Protect stays on the Diamond Armor only | Narrows the "Diamond = Protect" rule to the armour |
+| PS3 | Kiyomori | Protect at start (row 82 shared) | no equip bonus (own row 0) | Its Draw Out already gives Protect/Shell |
+| PS4 | Protect Ring, Aegis Shield, Magick Ring, Platinum Armor | always | at battle start | Nothing permanent below Legendary; all of it runs out and can be dispelled |
+| PS5 | Diamond Armor/Helm/Shield, Platinum Armor/Shield, Aegis Shield, Protect Ring, Magick Ring, Angel Ring | auto gear for generics | Rare (shops, trophies and story units unchanged) | Random enemies stop starting with Protect/Shell/Reraise; replaces EG1, EG2 |
+| PS6 | Platinum Armor | Shell | magic evasion +10% (item evasion file) | Platinum stays anti-magic without a second Shell piece |
+| PS7 | Magick Ring | always Shell, immune Silence, Berserk | immune Silence, Berserk, magic evasion 15 (keeps its evasion) | One Shell item per tier |
+
+**Result with PS1-PS7:** the only Protect item is the Diamond Armor (Ch3 Zalmo) plus the Protect Ring (Ch3 Save Rafa),
+both at battle start. The only Shell items are the Aegis Shield (Ch3 Zalmo) and the Platinum Shield (Ch4), both at battle
+start. Legendary gear keeps permanent ones. Spells, Draw Out and the Geomancer ground stay as they are.
+
+**Recommended:** PS1, PS3, PS4, PS5. Then PS2, PS6 and PS7 if the player side should also have fewer.
