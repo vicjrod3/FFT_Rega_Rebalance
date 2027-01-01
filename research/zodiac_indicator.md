@@ -91,3 +91,14 @@ Sources:
   - no stale squares after a unit moves on its own turn (they refresh at the next turn start or state reset);
   - the look over move/target ranges.
 - Off with Tests\nozodiacmarks.txt.
+
+## Z2 built 2027-01-01 (Regabond: squares "hard to see", picked "Full coloured tiles")
+- Whole-tile colours, the game's own marks: kind 11 bright blue = best (150%), 14 faint white = good (125%), 3 red =
+  bad (75%); neutral nothing. Green (12) is left to the R14 mission tile.
+- Kind 11 is tested after the target yellow (4) and would hide it, so a hook on TileOverlay_SetMarkBit (the call inside
+  the clear routine) takes our bright blue off a tile when the yellow goes on it; it comes back at the next re-mark.
+  That hook runs only when the game sets or clears marks (state changes, range draws), not per frame.
+- The game clears 2-4 and 6-10 itself; 11, 12 and 14 are taken back by us at each refresh.
+- To check in game: the three colours read well; red (3) vs the game's own red ranges; the yellow target range shows on a
+  bright-blue unit's tile.
+

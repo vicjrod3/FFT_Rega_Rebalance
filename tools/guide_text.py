@@ -55,6 +55,9 @@ PAGES = {
         "(-3): a spell that misses, is nullified or absorbed, losing buffs, ending a turn alone near a foe.\n\nAt the end "
         "of each turn it drifts 2 back. It goes at most 12 from the unit's own faith, and nothing is kept after the battle. "
         "Hats and robes add 3 while worn; a Japa Mala adds 1 each turn and a Cursed Ring takes 1 (up to 6)."),
+    (3013, 2): ('Influence of the Zodiac', "During a unit's turn, the tile of every other unit is coloured by its zodiac "
+        "compatibility with the unit whose turn it is:\n- Bright blue: best (150%).\n- Faint white: good (125%).\n- Red: bad "
+        "(75%).\n- No colour: neutral.\n\nThe bright blue steps aside while a target range is shown on that tile."),
     (3105, 2): ('An Introduction to Jobs', "Five prestige jobs open for generic units when two job levels are met, and "
         "show on the job screen's second page:\n- Holy Knight: knight Lv. 6 and white mage Lv. 6.\n- Divine Knight: monk "
         "Lv. 6 and knight Lv. 6.\n- Machinist: archer Lv. 6 and chemist Lv. 6.\n- Sacred Blade: black mage Lv. 5 and "

@@ -378,6 +378,8 @@ for Battle (Tutorial lessons, written by `tools/guide_text.py`).
 - **HP cap lift (test only)**: `src/RegabondMod/HpCapTest.cs`, on with `Tests\hpcap.txt` (its number = HP given to the
   first player unit; 0 = lift only): max HP/MP and damage caps 999 -> 9999. Research: [research/hp_cap.md](research/hp_cap.md).
   `Tests\ramzahp.txt` (Ramza max HP x5 for test runs) uses 9999 while it is on, else 999.
+- **Zodiac compatibility tiles**: whole-tile colours (bright blue 150%, faint white 125%, red 75%) instead of the small
+  squares; bright blue steps aside for a target range. See [research/zodiac_indicator.md](research/zodiac_indicator.md).
 - **Genji Helm (G1)**: immune Confuse and Berserk (was Blind and Sleep); PA +1, MA +1 kept.
 - **Brave/Faith stacks** (Configure Mod, on since 2027-01-01): Valor/Shaken/Devotion/Doubt ±3, drift 2 a turn, KO locks,
   ±12 at most, gear +3 / +1 a turn, nothing kept. See [OPTIONS.md](OPTIONS.md).
