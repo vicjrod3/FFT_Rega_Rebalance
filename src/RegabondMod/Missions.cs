@@ -89,7 +89,7 @@ internal static unsafe class Missions
     {
         string tests = Path.Combine(modDir, "Tests");
         RamzaHp = File.Exists(Path.Combine(tests, "ramzahp.txt"));
-        if (RamzaHp) log("Test: Ramza's max HP x5 (up to 999) in every battle (Tests\\ramzahp.txt).", true);
+        if (RamzaHp) log("Test: Ramza's max HP x5 (up to 9999 with Tests\\hpcap.txt, else 999) in every battle (Tests\\ramzahp.txt).", true);
         if (File.Exists(Path.Combine(tests, "nomissions.txt"))) { log("Missions: off (Tests\\nomissions.txt).", false); return; }
         _b = b;
         foreach (var (k, f) in new[] { (Kind.Leader, "r1"), (Kind.Vip, "r2"), (Kind.Survive, "r3"), (Kind.Rout, "r6"), (Kind.Treasure, "r5") })
@@ -560,7 +560,7 @@ internal static unsafe class Missions
     }
 
     // Regabond 2027-01-01 "increase Ramza's HP for the next test run": Tests\ramzahp.txt. At the first turn of a battle,
-    // Ramza (character id 1-3, unit +0) in records 16-20 gets max HP x5 (up to 999) and full HP. Battle only: the save
+    // Ramza (character id 1-3, unit +0) in records 16-20 gets max HP x5 (up to 9999 while Tests\hpcap.txt lifts the cap, else 999) and full HP. Battle only: the save
     // record is not touched.
     private static bool RamzaHp, _ramzaDone;
     private static void BoostRamza()
@@ -570,7 +570,7 @@ internal static unsafe class Missions
         {
             byte* u = (byte*)(_b + Units + i * URec);
             if (u[1] == 0xFF || u[0] < 1 || u[0] > 3) continue;
-            ushort max = *(ushort*)(u + 0x32), hp = (ushort)Math.Min(999, max * 5);
+            ushort max = *(ushort*)(u + 0x32), hp = (ushort)Math.Min(HpCapTest.Lifted ? HpCapTest.Cap : 999, max * 5);
             *(ushort*)(u + 0x32) = hp; *(ushort*)(u + 0x30) = hp;
             if (BattleLog.On) BattleLog.Write($"test: Ramza (unit {i}) max HP {max} -> {hp}");
         }

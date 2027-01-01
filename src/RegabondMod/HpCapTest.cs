@@ -16,6 +16,8 @@ namespace FFT.Regabonds.Rebalance;
 internal static unsafe class HpCapTest
 {
     public const int Cap = 9999;
+    /// <summary>True once the 999 caps are patched to <see cref="Cap"/> (Tests\hpcap.txt).</summary>
+    public static bool Lifted;
     private const string StatSig = "1B F6 8D 5A 62 81 E6 18 FC 00 00 81 C6 E7 03 00 00 41 F6 D9";   // cap = flag ? 0xFFFF : 999
     private const string EquipSig = "E8 ?? ?? ?? ?? BF E7 03 00 00 41 0F B7 CB 0F B6 10 0F B7 43 32 03 D0 3B D7 0F 47 D7";
     private const string ShowSig = "0F B6 46 02 66 89 43 0A B8 E7 03 00 00 0F B7 4E 32 44 8D 40 01 66 41 3B C8";
@@ -54,6 +56,7 @@ internal static unsafe class HpCapTest
         // the stat cap is built as (flag ? -1 : 0) & 0xFC18 + 999; keep the flagged path at 0xFFFF
         if (!Patch(st + 7, 0xFFFF - Cap) || !Patch(st + 13, Cap) || !Patch(eq + 6, Cap) || !Patch(sh + 9, Cap))
         { log("HP cap test: memory is protected - HP stays capped at 999.", true); return; }
+        Lifted = true;
         var dmg = new List<string>();
         foreach (string sig in DamageSigs)
         {
