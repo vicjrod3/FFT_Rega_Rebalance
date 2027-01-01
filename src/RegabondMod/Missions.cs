@@ -42,7 +42,7 @@ internal static unsafe class Missions
     private const int ClaimRva = 0x2731E8, SceneList = 0xD3A410;           // ScenePreview_ClaimForUnit, the scene object list head
     private static readonly byte[] ClaimOrig = { 0x48, 0x83, 0xEC, 0x28, 0xE8 };
     private const string TurnStartSig = "48 89 5C 24 08 57 48 83 EC 20 48 8D 9A BE 01 00 00 48 8B FA 48 8B CB E8";
-    public const int SurviveTurns = 6, OneIn = 3, ProtectRow = 6;   // row 6 ("Protect the chocobo!") shows targets
+    public const int HoldTurns = 4, SurviveTurns = 6, OneIn = 3, ProtectRow = 6;   // row 6 ("Protect the chocobo!") shows targets
 
     [Function(CallingConventions.Microsoft)] public delegate nint GetTextFn(uint id, int* style);
     [Function(CallingConventions.Microsoft)] public delegate int PlaceFn(nint entries, nint a2, nint dwords, nint rows);
@@ -57,7 +57,7 @@ internal static unsafe class Missions
     private static IHook<OutcomeFn>? _outcome; private static OutcomeFn? _outcomeFn;
     private static IHook<TurnStartFn>? _turn; private static TurnStartFn? _turnFn;
 
-    public enum Kind { None, Leader, Vip, Survive, Rout, Treasure }
+    public enum Kind { None, Leader, Vip, Survive, Rout, Treasure, Hold }
     public static bool On { get; private set; }
     private static readonly List<Kind> Enabled = new();
     private static bool _always;
@@ -92,7 +92,7 @@ internal static unsafe class Missions
         if (RamzaHp) log("Test: Ramza's max HP x5 (up to 9999 with Tests\\hpcap.txt, else 999) in every battle (Tests\\ramzahp.txt).", true);
         if (File.Exists(Path.Combine(tests, "nomissions.txt"))) { log("Missions: off (Tests\\nomissions.txt).", false); return; }
         _b = b;
-        foreach (var (k, f) in new[] { (Kind.Leader, "r1"), (Kind.Vip, "r2"), (Kind.Survive, "r3"), (Kind.Rout, "r6"), (Kind.Treasure, "r5") })
+        foreach (var (k, f) in new[] { (Kind.Leader, "r1"), (Kind.Vip, "r2"), (Kind.Survive, "r3"), (Kind.Rout, "r6"), (Kind.Treasure, "r5"), (Kind.Hold, "r14") })
             if (!File.Exists(Path.Combine(tests, $"nomission_{f}.txt"))) Enabled.Add(k);
         // test: Tests\missionkind.txt names one kind (e.g. "Treasure") that every mission roll takes
         try { string mk = Path.Combine(tests, "missionkind.txt"); if (File.Exists(mk) && Enum.TryParse<Kind>(File.ReadAllText(mk).Trim(), true, out var only) && only != Kind.None) { Enabled.Clear(); Enabled.Add(only); } } catch { }
@@ -154,7 +154,8 @@ internal static unsafe class Missions
         if (!On) return;
         _ramzaDone = false;
         _kind = Kind.None; _turnsStarted = false; _row = 0; _slot = -1; _turns = 0; _turnUnit = -1; _startEnemies = 0; _text = 0;
-        _wave.Clear(); _waveDue = false; _survived = false; _lastTurn = -1;
+        _wave.Clear(); _waveDue = false; _survived = false; _lastTurn = -1; _hold = 0; _holdAt = (-1, -1); _held = false; _menuRest = null;
+        ZodiacMarks.HoldTile = -1;
         _bonus = Bonus.None; _bonusLost = false; _leaderFirst = false; _quickTurns = 0; _noKoOwed = false;
         _gilStart = GilLog.Current; _found = 0; _lost = 0; _treasureWon = false; _fieldChests.Clear(); _chests.Clear();
         *_override = 0;
@@ -226,6 +227,7 @@ internal static unsafe class Missions
             string inside = string.Join("\n", weatherLast ? lines[..^1] : lines);
             // the text is centred on the frame: as many blank lines above as the weather part takes below
             _bannerText = Text(weatherLast ? "\n\n\n\n" + inside + "\n\n\n\n" + wt : "\n" + inside + "\n");
+            if (_kind == Kind.Hold) _menuRest = lines.Length > 1 ? (lines[1].StartsWith("Bonus:") ? lines[1] + (Weather.ShortName(Weather.ThisBattle) is { Length: > 0 } sw ? " \u00b7 " + sw : "") : lines[1]) : null;
             if (lines.Length > 2)
             {
                 string w = Weather.ShortName(Weather.ThisBattle);
@@ -332,6 +334,19 @@ internal static unsafe class Missions
                 if (!MakeChests(e, spots, FieldChests, false)) return false;
                 _row = 0; _text = Text($"Open all {FieldChests} treasure chests!");
                 return true;
+            case Kind.Hold:
+            {
+                // R14 (Regabond 2027-01-01 "Holding a tile for 4 turns could be a good objective"): one free ground tile
+                // near the middle, a little toward the enemies, drawn green (the game's range mark, ZodiacMarks)
+                if (!ZodiacMarks.On || spots.Count < 2) return false;
+                var t = HoldTileAt(e, spots);
+                if (t.x < 0) return false;
+                _holdAt = t;
+                ZodiacMarks.HoldTile = t.x + t.y * *(byte*)(_b + MapSizeRva);
+                _row = 0; _text = Text($"Hold the green tile for {HoldTurns} turns!");
+                if (BattleLog.On) BattleLog.Write($"mission: hold the tile at ({t.x},{t.y}) for {HoldTurns} party turns");
+                return true;
+            }
             case Kind.Rout:
                 if (spots.Count < 4) return false;
                 _row = 0; _text = Text("Defeat half of the enemies!");
@@ -416,6 +431,7 @@ internal static unsafe class Missions
             try { CheckChests(); } catch { }
             if (_treasureWon) { if (BattleLog.On) BattleLog.Write($"mission: treasure hunt - {_found} chests opened - won"); return 0; }
         }
+        if (r == 1 && _kind == Kind.Hold && _held) { if (BattleLog.On) BattleLog.Write($"mission: held the tile {HoldTurns} turns - won"); return 0; }
         if (r != 1 || _kind is not (Kind.Survive or Kind.Rout)) return r;
         try
         {
@@ -609,6 +625,56 @@ internal static unsafe class Missions
         }
     }
 
+    /// <summary>R14's tile: free standable ground (as the chests'), not next to an enemy spot, among the 5 nearest to a
+    /// point a quarter of the way from the map's middle toward the enemies.</summary>
+    private static (int x, int y) HoldTileAt(byte* e, List<List<int>> spots)
+    {
+        int w = *(byte*)(_b + MapSizeRva), h = *(byte*)(_b + MapSizeRva + 1);
+        if (w == 0 || h == 0 || w * h > 256) return (-1, -1);
+        byte* T = (byte*)(_b + TileTableRva);
+        var taken = new HashSet<(int, int)>();
+        for (int u = 0; u < 16; u++) if (e[u * UnitSize] != 0) taken.Add((e[u * UnitSize + 25], e[u * UnitSize + 26]));
+        var foes = spots.Select(l => (x: (int)e[l[0] * UnitSize + 25], y: (int)e[l[0] * UnitSize + 26])).ToList();
+        double cx = (w - 1) / 2.0, cy = (h - 1) / 2.0;
+        double px = cx + (foes.Average(f => f.x) - cx) / 4, py = cy + (foes.Average(f => f.y) - cy) / 4;
+        var cand = new List<(int x, int y, double d)>();
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
+            {
+                byte* r = T + 8 * (x + y * w);
+                if ((r[0] & 0x3F) == 0x3F || (r[6] & 0x83) != 0 || (r[3] >> 5) != 0 || taken.Contains((x, y))) continue;
+                if (foes.Min(f => Math.Abs(f.x - x) + Math.Abs(f.y - y)) < 2) continue;
+                cand.Add((x, y, Math.Abs(x - px) + Math.Abs(y - py)));
+            }
+        if (cand.Count == 0) return (-1, -1);
+        var near = cand.OrderBy(c => c.d).Take(5).ToList();
+        var pick = near[Rng.Next(near.Count)];
+        return (pick.x, pick.y);
+    }
+
+    /// <summary>R14, at each turn of the party's lead unit (the end of a round): a party unit on the tile counts one more
+    /// turn held, nobody there starts the count over. The battle menu's Objective line shows the count.</summary>
+    private static void HoldCheck()
+    {
+        bool on = false;
+        for (int i = 0; i < 21 && !on; i++)
+        {
+            byte* u = (byte*)(_b + Units + i * URec);
+            if (u[1] == 0xFF || (u[USide] & 0x30) != 0 || Down(u)) continue;
+            on = u[0x4F] == _holdAt.x && u[0x50] == _holdAt.y && (u[0x51] & 0x80) == 0;
+        }
+        int was = _hold;
+        _hold = on ? _hold + 1 : 0;
+        if (_hold >= HoldTurns) _held = true;
+        if (_hold != was)
+        {
+            string head = $"Hold the green tile: {Math.Min(_hold, HoldTurns)}/{HoldTurns}";
+            _menuText = Text(_menuRest == null ? head : head + "\n" + _menuRest);
+        }
+        if (BattleLog.On) BattleLog.Write($"mission: hold - {(on ? "a party unit is on the tile" : "nobody on the tile")} ({_hold}/{HoldTurns})");
+    }
+    private static int _hold; private static (int x, int y) _holdAt; private static bool _held; private static string? _menuRest;
+
     private static bool IsChest(byte* u) => (u[0x62] & 0x01) != 0;
 
     /// <summary>As the formation is built (no sprites yet): the treasure unit lies KO'd from the start, HP 0, its countdown
@@ -722,7 +788,7 @@ internal static unsafe class Missions
             _turnsStarted = true;
             if (_waveDue && _wave.Count > 0) Reveal();
             if (HasChests) Chests();
-            if (_kind != Kind.Survive && _bonus != Bonus.Quick) return r;
+            if (_kind != Kind.Survive && _kind != Kind.Hold && _bonus != Bonus.Quick) return r;
             if (_kind == Kind.Survive && _turns >= SurviveTurns) { _survived = true; return r; }   // the Nth turn is over
             byte* u = (byte*)unit;
             if ((u[USide] & 0x38) != 0x08) return r;                  // party side, player-controlled
@@ -734,6 +800,7 @@ internal static unsafe class Missions
                 _turnUnit = s;
             }
             _turns++;
+            if (_kind == Kind.Hold) HoldCheck();
             if (BattleLog.On) BattleLog.Write(_kind == Kind.Survive ? $"mission: survive turn {_turns}/{SurviveTurns} (unit {s})" : $"mission bonus: party turn {_turns}/{_quickTurns} (unit {s})");
             if (_kind == Kind.Survive && _turns == WaveTurn && _wave.Count > 0) _waveDue = true;   // revealed at the next turn start
         }

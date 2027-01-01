@@ -359,7 +359,7 @@ Delete `enable.txt` to turn it off.
 ## 2027-01-01 batch: encounters, weather, rewards (what changed, what to look for)
 Player-facing summary: `FFT.Regabonds.Rebalance/Patch Notes - Other.docx`, last section. In game: Chronicle > Stratagems
 for Battle (Tutorial lessons, written by `tools/guide_text.py`).
-- **Missions** (1 random battle in 3): leader, VIP, survive 6 turns, defeat half, treasure hunt (3 chests on top of the
+- **Missions** (1 random battle in 3): leader, VIP, survive 6 turns, defeat half, hold the green tile for 4 turns (R14), treasure hunt (3 chests on top of the
   usual foes, behind the enemy lines and scattered; open all 3). The chest units are slain humans of random generic jobs
   wearing the loot (gear that job can wear, 3-10 levels under the party, never Rare); they act first, so the game's own
   KO-countdown step turns each into a real chest before anyone moves (always a chest, never a crystal; a revive is undone).

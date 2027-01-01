@@ -52,6 +52,10 @@ internal static unsafe class ZodiacMarks
     private static int* _turnSlot; private static byte* _width;
     private static readonly List<(int tile, uint bit)> Ours = new();
     public static bool On { get; private set; }
+    /// <summary>R14 (Missions): a ground tile (x + y * width) drawn with the game's green range mark (kind 12) at every
+    /// refresh, or -1.</summary>
+    public static int HoldTile = -1;
+    private const int KindHold = 12;
 
     public static void Install(ExeImage exe, IReloadedHooks hooks, nint b, string modDir, Action<string, bool> log, List<object> keep)
     {
@@ -116,6 +120,12 @@ internal static unsafe class ZodiacMarks
                 *w |= bit; changed = true;
                 Ours.Add((tile, bit));
             }
+        }
+        if (HoldTile >= 0 && HoldTile < Tiles)
+        {
+            uint* w = (uint*)(ov + PanelEntries + EntrySize * HoldTile);
+            uint bit = 1u << KindHold;
+            if ((*w & bit) == 0) { *w |= bit; changed = true; Ours.Add((HoldTile, bit)); }
         }
         if (changed) ov[Changed] |= 1; // the panel redraws once
     }

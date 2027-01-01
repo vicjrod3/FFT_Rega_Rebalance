@@ -109,12 +109,12 @@ hdlooks.txt (N6 E14, 2026-12-31, research build, untested) - full HD look fix:
 Missions for random battles (2026-12-31, untested; research/encounter_missions.md):
  - on by default: about 1 random battle in 3 gets a mission (Defeat the leader / Protect the VIP / Survive 6 turns /
    Defeat half of the enemies), shown on the opening banner; Leader and Survive can bring 1-2 hidden reinforcements.
- - nomissions.txt - no missions. nomission_r1.txt / nomission_r2.txt / nomission_r3.txt / nomission_r5.txt / nomission_r6.txt - drop one.
+ - nomissions.txt - no missions. nomission_r1.txt / nomission_r2.txt / nomission_r3.txt / nomission_r5.txt / nomission_r6.txt / nomission_r14.txt - drop one (r14 = hold the green tile).
  - ramzahp.txt - test only: Ramza gets max HP x5 (up to 9999 while hpcap.txt lifts the cap, else 999) and full HP at the first turn of every battle. Battle only, nothing saved. Delete the file to turn it off.
  - nobannerwait.txt - the objective banner at the start of a battle stays 1 second, as in the stock game (the mod keeps it 4 seconds).
  - nobravestacks.txt - Brave/Faith stacks off (they are on by default since 2027-01-01; Configure Mod "Brave/Faith stacks" is the player switch). The old bravestacks.txt no longer does anything.
  - noprestigelist.txt - prestige jobs are not listed on the job screen (on by default since 2027-01-01; Configure Mod "Prestige jobs" turns the whole feature off). noprestige.txt / noprestigelooks.txt / noownsprites.txt / noprestigefaces.txt - the job data / the figures / their own sprites / their faces off. The old prestigelist.txt no longer does anything.
- - missionsalways.txt - every random battle gets a mission (for testing). missionkind.txt holding a kind (Leader, Vip, Survive, Rout, Treasure) - every mission is that kind. noreinforcements.txt - no reinforcements.
+ - missionsalways.txt - every random battle gets a mission (for testing). missionkind.txt holding a kind (Hold, Leader, Vip, Survive, Rout, Treasure) - every mission is that kind. noreinforcements.txt - no reinforcements.
  - novipai.txt - the enemy AI values the VIP like any other unit (normally half).
 nostoryloadouts.txt - the Ch1-4 story battles keep the vanilla enemy loadouts (research/battle_audit.md).
 noribbonaward.txt Turns off the Ribbon award (a win at Riovanes Castle Roof, battle 433, lists the Ribbon once per save).
