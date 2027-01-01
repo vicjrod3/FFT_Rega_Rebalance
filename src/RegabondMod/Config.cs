@@ -198,6 +198,30 @@ public class Config : Configurable<Config>
                  "e.g. 'Scaling: PA and Speed  On hit: 19% Blind' or 'Scaling: MA and Faith', 'Hit: Speed'. Files: ability.en, item.en, jobcommand.en, job.en.")]
     [DefaultValue(TextChoice.Regabond)]
     public TextChoice Text { get; set; } = TextChoice.Regabond;
+
+    [Category("Battle pacing")]
+    [DisplayName("Brave/Faith stacks")]
+    [Description("On (default, Regabond 2027-01-01): Brave and Faith shift during a battle, and nothing is kept after it. " +
+                 "Valor +3 Brave: hitting a foe from the front or side, surviving a critical, landing a KO. Shaken -3 Brave: hit from behind, " +
+                 "an ally KO'd nearby, ending a turn with no foe within 5 tiles. Devotion +3 Faith: casting a spell, healed or buffed by a spell, " +
+                 "ending a turn next to an ally. Doubt -3 Faith: a spell missing, nullified or absorbed, losing buffs, ending a turn alone near a foe. " +
+                 "Each at most once per turn. At the end of each of its turns a unit drifts " +
+                 "2 back toward its own values. Each KO it lands locks +3 Brave for the battle (up to 4). At most 12 away; Brave never below 10. " +
+                 "Gear: helmets +3 Brave, hats and robes +3 Faith while worn; Bracers +1 Brave, Japa Mala +1 Faith, Cursed Ring -1 Faith each turn, up to 6. " +
+                 "Applies to enemies too. Off: the game's own Brave and Faith (vanilla: they change only by abilities and are partly kept).")]
+    [DefaultValue(OnOff.On)]
+    public OnOff BraveFaithStacks { get; set; } = OnOff.On;
+
+    [Category("Jobs and items")]
+    [DisplayName("Prestige jobs")]
+    [Description("On (default, Regabond 2027-01-01): generic units can take 5 prestige jobs, listed on page two of the job screen once " +
+                 "both job levels are met: Holy Knight (Knight 6 + White Mage 6), Divine Knight (Monk 6 + Knight 6), Machinist " +
+                 "(Archer 6 + Chemist 6), Sacred Blade (Black Mage 5 + Thief 4), Seer (Arithmetician 4 + Mystic 4). Each shares its " +
+                 "base job's level and JP (Knight, Monk, Archer, Thief, Arithmetician) and learns abilities of its own; the first four wear " +
+                 "Agrias', Meliadoul's, Mustadio's and Valmafra's gear. Own figure where its sprite is installed, else the base job's. " +
+                 "Off: the game's jobs only.")]
+    [DefaultValue(OnOff.On)]
+    public OnOff PrestigeJobs { get; set; } = OnOff.On;
 }
 
 /// <summary>Json-backed settings (adapted from the FFT Multiplayer mod, MIT-0).</summary>

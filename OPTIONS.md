@@ -29,6 +29,8 @@ At a glance (default first):
 | Weather (2.5, on by default) | On / Off | DLL hooks: random-battle weather rolls from Weather.txt (see below) |
 | Battle code changes | On / Off | DLL hooks (guns, axes/flails, Geomancy procs); Off also restores the 2.4.5 gun/axe/flail WP |
 | Text | Regabond / Vanilla / RegabondPlusScaling | ability.en, item.en, jobcommand.en, job.en |
+| Brave/Faith stacks (on by default since 2027-01-01) | On / Off | DLL hooks: Brave and Faith shift in battle, nothing kept (see below) |
+| Prestige jobs (on by default since 2027-01-01) | On / Off | DLL hooks: 5 prestige jobs for generics on the job screen's page two (see below) |
 
 **How options overlap:**
 - **Ability JP costs = Vanilla** includes Evasive Stance and Aim +20, so the separate JP-cost setting then makes no
@@ -1129,6 +1131,39 @@ Damage is roughly power × MA, so Times1_3 is about +30% magic damage.
     (with snowy ground on the battleground maps); otherwise it keeps the game's own weather.
   - Enemies are affected the same way.
 - **Off:** the game's own weather. Also off when Battle code changes is Off.
+
+### Brave/Faith stacks (Battle pacing, on by default since 2027-01-01)
+- **On:** Brave and Faith shift during a battle by 3 per event, each event at most once per unit per turn; nothing is kept
+  after the battle (the game's own after-battle carry-over then moves nothing).
+  - Valor +3 Brave: hitting a foe from the front or side, surviving a critical, landing a KO.
+  - Shaken -3 Brave: hit from behind, an ally KO'd nearby, ending a turn with no foe within 5 tiles (not on its first turn).
+  - Devotion +3 Faith: casting a spell, healed or buffed by a spell, ending a turn next to an ally.
+  - Doubt -3 Faith: a spell on it or by it missing, its spell nullified or absorbed, losing buffs, ending a turn with no
+    ally near and a foe within 3 tiles.
+  - At the end of each of its turns a unit drifts 2 back toward its own value. Each KO it lands locks +3 Brave for the
+    battle (up to 4 locks), which moves the drift target. Events move a stat at most 12 from the drift target; Brave never
+    goes below 10 from them.
+  - Gear: helmets +3 Brave, hats and robes +3 Faith while worn; Bracers +1 Brave, Japa Mala +1 Faith, Cursed Ring -1 Faith
+    at the end of each of the unit's turns, up to 6 for the battle. Gear moves the drift target too.
+  - Applies to enemies too.
+- **Off:** the game's own Brave and Faith. Tests\nobravestacks.txt also turns it off.
+
+### Prestige jobs (Jobs and items, on by default since 2027-01-01)
+- **On:** generic units can take 5 prestige jobs. Each is listed on page two of the job screen (after the hidden jobs)
+  once both job levels are met:
+
+  | Prestige job | Needs | Shares the level and JP of | Gear of |
+  |---|---|---|---|
+  | Holy Knight | Knight 6 + White Mage 6 | Knight | Agrias |
+  | Divine Knight | Monk 6 + Knight 6 | Monk | Meliadoul |
+  | Machinist | Archer 6 + Chemist 6 | Archer | Mustadio |
+  | Sacred Blade | Black Mage 5 + Thief 4 | Thief | Valmafra |
+  | Seer | Arithmetician 4 + Mystic 4 | Arithmetician | Arithmetician |
+
+  Each learns abilities of its own (in skillset positions its base job leaves empty). The unit shows its own figure where
+  the prestige sprite is installed, else its base job's.
+- **Off:** the game's jobs only. Tests\noprestigelist.txt hides the jobs from the list; noprestige.txt, noprestigelooks.txt
+  turn off the data and the figures.
 
 ### Enemy levels (Encounters, 2.4.5, experimental)
 - **Story enemy level**: Vanilla (default) / Plus2 / Plus4 / Plus6. Every enemy unit in story, side and WotL battles

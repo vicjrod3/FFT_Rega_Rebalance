@@ -85,15 +85,17 @@ if (!Skipped("InvisibleAim")) try { InvisibleAim.Install(exeBase, modDir, log); 
 if (!Skipped("InvisibleHide")) try { InvisibleHide.Install(exeBase, modDir, log); } catch (Exception e) { log($"hidden invisible enemies failed: {e.Message}", true); }
 if (!Skipped("JobTreePanels")) try { JobTreePanels.Install(exeBase, modDir, log); } catch (Exception e) { log($"Job Tree panels failed: {e.Message}", true); }
 if (!Skipped("HiddenJobUnlock")) try { HiddenJobUnlock.Install(exeBase, modDir, log); } catch (Exception e) { log($"Hidden job unlock failed: {e.Message}", true); }
+JobScreenPages.PrestigeOption = config.PrestigeJobs == OnOff.On;   // Regabond 2027-01-01: prestige jobs on by default
 if (!Skipped("JobScreenPages")) try { JobScreenPages.Install(exeBase, hooks, modDir, log); } catch (Exception e) { log($"Job screen page two failed: {e.Message}", true); }
-if (!Skipped("PrestigeJobs")) try { PrestigeJobs.Install(exeBase, modDir, log); } catch (Exception e) { log($"Prestige jobs failed: {e.Message}", true); }
-if (!Skipped("PrestigeLooks")) try { PrestigeLooks.Install(exeBase, modDir, log); } catch (Exception e) { log($"Prestige looks failed: {e.Message}", true); }
+if (config.PrestigeJobs == OnOff.On && !Skipped("PrestigeJobs")) try { PrestigeJobs.Install(exeBase, modDir, log); } catch (Exception e) { log($"Prestige jobs failed: {e.Message}", true); }
+if (config.PrestigeJobs == OnOff.On && !Skipped("PrestigeLooks")) try { PrestigeLooks.Install(exeBase, modDir, log); } catch (Exception e) { log($"Prestige looks failed: {e.Message}", true); }
 if (!Skipped("DarkKnightKit")) try { DarkKnightKit.Install(exeBase, modDir, log); } catch (Exception e) { log($"Dark Knight spells failed: {e.Message}", true); }
         if (!Skipped("PartyScale")) try { PartyScale.Install(exeBase, modDir, log); } catch (Exception e) { log($"level scale failed: {e.Message}", true); } // N6 E5/E7
         if (!Skipped("LookPoolWide")) try { LookPoolWide.Install(exeBase, modDir, log); } catch (Exception e) { log($"HD looks (test) failed: {e.Message}", true); } // N6 E14, Tests\\hdlooks.txt
         // core step 4 (2.36.0): Dual Wield x0.8 and the gear effects are defaults; Tests\nodwpenalty.txt / nogeareffects.txt turn them off
         WeaponHooks.DwPenaltyOn = !File.Exists(Path.Combine(modDir, "Tests", "nodwpenalty.txt"));
-        BraveStacks.On = File.Exists(Path.Combine(modDir, "Tests", "bravestacks.txt")); // 2.32.0 test: temporary Brave/Faith, nothing kept
+        // Regabond 2027-01-01 "Turn both on": Brave/Faith stacks on by default (Configure Mod option; Tests\nobravestacks.txt off)
+        BraveStacks.On = config.BraveFaithStacks == OnOff.On && !File.Exists(Path.Combine(modDir, "Tests", "nobravestacks.txt"));
         GuildHooks.RecruitStats = File.Exists(Path.Combine(modDir, "Tests", "recruitstats.txt")); // core 3.0 step 1 check
         GearEffects.On = !File.Exists(Path.Combine(modDir, "Tests", "nogeareffects.txt")); // knives +1 Speed, flails -1 Speed and knockback, armor -1 Move
         WeaponHooks.ProcStackOn = File.Exists(Path.Combine(modDir, "Tests", "procstack.txt")); // 2.18.0 test: spell + status on one weapon

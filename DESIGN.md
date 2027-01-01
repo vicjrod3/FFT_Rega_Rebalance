@@ -359,18 +359,23 @@ Delete `enable.txt` to turn it off.
 ## 2027-01-01 batch: encounters, weather, rewards (what changed, what to look for)
 Player-facing summary: `FFT.Regabonds.Rebalance/Patch Notes - Other.docx`, last section. In game: Chronicle > Stratagems
 for Battle (Tutorial lessons, written by `tools/guide_text.py`).
-- **Missions** (1 random battle in 3): leader, VIP, survive 6 turns, defeat half, treasure hunt (3 field chests, open 2;
-  loot 3-10 levels under the party, never Rare). Reinforcements (2) with leader and survive. Details:
-  [research/encounter_missions.md](research/encounter_missions.md).
-- **Bonus goals** (1 in 3): nobody falls +25% gil, win fast +100 GJP each, leader first = a piece of its gear.
-- **Objective text**: mission, bonus and weather on separate lines.
+- **Missions** (1 random battle in 3): leader, VIP, survive 6 turns, defeat half, treasure hunt (3 chests on top of the
+  usual foes, open 2; loot 3-10 levels under the party, never Rare). The chest units start slain (no sprite shows) and the
+  game's own KO-countdown step turns each into a real chest at its first turn (always a chest, never a crystal).
+  Reinforcements (2) with leader and survive. Details: [research/encounter_missions.md](research/encounter_missions.md).
+- **Bonus goals** (1 in 3): nobody falls +25% gil, win fast (within the enemy count + 2 of your turns, at least 4; the
+  line names the number) +100 GJP each, leader first = a piece of its gear.
+- **Objective text**: the start banner stays 4 s (was 1 s), mission and bonus centred in the frame, the weather line below
+  it; the battle menu's Objective box shows 2 lines (mission; bonus and the weather's short name).
 - **Weather** (Configure Mod, on): area odds from `Weather.txt`, storm/snow/fog/firestorm effects, monthly seasons,
   snowy ground on the 16 green battlegrounds, never 3 in a row, set weather in 5 story battles, 1-in-4 winter snow in
   outdoor story battles. Details: [research/weather_plan.md](research/weather_plan.md).
 - **Items / jobs / rewards**: Lion's Heart, Saint's Candle, Hare's Foot, Ash of Doubt, Oil Flask; Dark Knight and Onion
   Knight by job levels on job-screen page two; Ribbon won at Riovanes Castle Roof; Rare pass.
-- **Still test-only (off for players)**: Brave/Faith stacks and gear (`Tests\bravestacks.txt`), prestige jobs on the job
-  screen (`Tests\prestigelist.txt`). Their in-game text waits until they are turned on.
+- **Brave/Faith stacks** (Configure Mod, on since 2027-01-01): Valor/Shaken/Devotion/Doubt ±3, drift 2 a turn, KO locks,
+  ±12 at most, gear +3 / +1 a turn, nothing kept. See [OPTIONS.md](OPTIONS.md).
+- **Prestige jobs** (Configure Mod, on since 2027-01-01): Holy Knight, Divine Knight, Machinist, Sacred Blade, Seer on
+  job-screen page two once two job levels are met. See [OPTIONS.md](OPTIONS.md).
 
 ## Configure Mod options (2.4.1)
 

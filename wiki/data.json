@@ -186,6 +186,16 @@
    "name": "Ability, item and command text",
    "default": "Regabond",
    "description": "Regabond: names and descriptions match this mod's changes (English). Vanilla: Regabond's text files  are left out, so the game's (or WotL Restoration's) text shows; descriptions may then not match the numbers.  Job descriptions also list each generic job's innate abilities and correct element resistances.  RegabondPlusScaling (test): as Regabond, plus a line on each weapon and ability naming the stats it scales with,  e.g. 'Scaling: PA and Speed  On hit: 19% Blind' or 'Scaling: MA and Faith', 'Hit: Speed'. Files: ability.en, item.en, jobcommand.en, job.en."
+  },
+  {
+   "name": "Brave/Faith stacks",
+   "default": "On",
+   "description": "On (default, Regabond 2027-01-01): Brave and Faith shift during a battle, and nothing is kept after it. Valor +3 Brave: hitting a foe from the front or side, surviving a critical, landing a KO. Shaken -3 Brave: hit from behind, an ally KO'd nearby, ending a turn with no foe within 5 tiles. Devotion +3 Faith: casting a spell, healed or buffed by a spell, ending a turn next to an ally. Doubt -3 Faith: a spell missing, nullified or absorbed, losing buffs, ending a turn alone near a foe. Each at most once per turn. At the end of each of its turns a unit drifts 2 back toward its own values. Each KO it lands locks +3 Brave for the battle (up to 4). At most 12 away; Brave never below 10. Gear: helmets +3 Brave, hats and robes +3 Faith while worn; Bracers +1 Brave, Japa Mala +1 Faith, Cursed Ring -1 Faith each turn, up to 6. Applies to enemies too. Off: the game's own Brave and Faith (vanilla: they change only by abilities and are partly kept)."
+  },
+  {
+   "name": "Prestige jobs",
+   "default": "On",
+   "description": "On (default, Regabond 2027-01-01): generic units can take 5 prestige jobs, listed on page two of the job screen once both job levels are met: Holy Knight (Knight 6 + White Mage 6), Divine Knight (Monk 6 + Knight 6), Machinist (Archer 6 + Chemist 6), Sacred Blade (Black Mage 5 + Thief 4), Seer (Arithmetician 4 + Mystic 4). Each shares its base job's level and JP (Knight, Monk, Archer, Thief, Arithmetician) and learns abilities of its own; the first four wear Agrias', Meliadoul's, Mustadio's and Valmafra's gear. Own figure where its sprite is installed, else the base job's. Off: the game's jobs only."
   }
  ],
  "items": [

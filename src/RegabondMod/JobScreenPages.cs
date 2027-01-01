@@ -23,9 +23,9 @@ namespace FFT.Regabonds.Rebalance;
 ///
 /// The page logic works on the job screen's own list (0x3C51890, room for 48 entries) rather than the last list built.
 ///
-/// B3, opt-in (Tests\prestigelist.txt, off by default): a generic's prestige jobs are listed after the hidden jobs once
+/// B3, on by default since 2027-01-01 (Configure Mod "Prestige jobs"; Tests\noprestigelist.txt off): a generic's prestige jobs are listed after the hidden jobs once
 /// their two job levels are met (see <see cref="Prestige"/>), so they show on page two. Their figures (PrestigeLooks,
-/// B4) and names (tools/prestige_job_text.py, B5) are in; it stays opt-in until a test run has shown it works.
+/// B4) and names (tools/prestige_job_text.py, B5) are in.
 ///
 /// Hooks run only while the job screen is used (opening it, moving the cursor, choosing); nothing per frame.
 /// Every site is checked against the original bytes first (a hook site may already carry another Reloaded hook).
@@ -113,6 +113,7 @@ internal static unsafe class JobScreenPages
     private static readonly byte[] _pageOneData = new byte[JobDataLen];
     private static readonly byte[] _popupKeep = new byte[JobDataLen];
     private static bool _logOn, _quiet, _prestigeOn, _levelFix;
+    internal static bool PrestigeOption = true;   // Configure Mod "Prestige jobs"
     private static nint _fillMenu;              // the menu FillSlot last drew into
     private static int _lastUnit = -1;          // the menu unit the screen's list was last built for
     private static Action<string, bool>? _log;
@@ -130,7 +131,7 @@ internal static unsafe class JobScreenPages
         _b = b; _log = log; _logOn = File.Exists(Path.Combine(modDir, "Logs", "enable.txt"));
         _slotRoots = *(int*)(b + SlotRootsLea + 6);
         _jobList = b + ScreenList;
-        _prestigeOn = File.Exists(Path.Combine(modDir, "Tests", "prestigelist.txt"));
+        _prestigeOn = PrestigeOption && !File.Exists(Path.Combine(modDir, "Tests", "noprestigelist.txt"));   // on by default since 2027-01-01 (was Tests\\prestigelist.txt)
         _levelFix = !File.Exists(Path.Combine(modDir, "Tests", "nohiddenlevel.txt"));
 
         _select = hooks.CreateWrapper<SelectFn>((long)(b + SelectSlot), out _);

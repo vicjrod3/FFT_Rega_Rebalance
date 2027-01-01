@@ -40,6 +40,22 @@ PAGES = {
     (3012, 1): ('Changes in Faith', "Two items move faith for one battle: a Saint's Candle raises it by 6, an Ash of "
         "Doubt lowers it by 6. Each works once per unit per battle, the two cancel each other, and the change ends with "
         "the battle."),
+    (3010, 3): ('Changes in Bravery', "In battle, bravery shifts by 3 with how a unit fights, each at most once per "
+        "turn:\n- Valor (+3): hitting a foe from the front or side, surviving a critical hit, landing a KO.\n- Shaken "
+        "(-3): hit from behind, an ally knocked out nearby, ending a turn with no foe within 5 tiles.\n\nEach KO a unit "
+        "lands locks 3 of it for the battle (up to 4). At the end of each turn the rest drifts 2 back. It goes at most 12 "
+        "from the unit's own bravery, never below 10, and nothing is kept after the battle. Helmets add 3 while worn; "
+        "Bracers add 1 each turn (up to 6)."),
+    (3012, 2): ('Changes in Faith', "In battle, faith shifts by 3 with how a unit fights, each at most once per turn:"
+        "\n- Devotion (+3): casting a spell, being healed or buffed by a spell, ending a turn next to an ally.\n- Doubt "
+        "(-3): a spell that misses, is nullified or absorbed, losing buffs, ending a turn alone near a foe.\n\nAt the end "
+        "of each turn it drifts 2 back. It goes at most 12 from the unit's own faith, and nothing is kept after the battle. "
+        "Hats and robes add 3 while worn; a Japa Mala adds 1 each turn and a Cursed Ring takes 1 (up to 6)."),
+    (3105, 2): ('An Introduction to Jobs', "Five prestige jobs open for generic units when two job levels are met, and "
+        "show on the job screen's second page:\n- Holy Knight: knight Lv. 6 and white mage Lv. 6.\n- Divine Knight: monk "
+        "Lv. 6 and knight Lv. 6.\n- Machinist: archer Lv. 6 and chemist Lv. 6.\n- Sacred Blade: black mage Lv. 5 and "
+        "thief Lv. 4.\n- Seer: arithmetician Lv. 4 and mystic Lv. 4.\n\nEach shares the level and JP of its base job "
+        "(knight, monk, archer, thief, arithmetician) and learns abilities of its own."),
     (3105, 1): ('An Introduction to Jobs', "Two hidden jobs open by job levels alone: the dark knight (knight Lv. 5 and "
         "black mage Lv. 5) and the onion knight (squire Lv. 4 and chemist Lv. 4).\n\nScroll down past the bottom row of "
         "the job screen to find them on its second page."),

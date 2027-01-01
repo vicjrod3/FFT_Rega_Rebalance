@@ -16,8 +16,8 @@ wear off and need re-applying, and many viable gear combinations rather than one
 
 ## What changed lately
 
-The 2027-01-01 batch (missions and bonus goals in random battles, weather and seasons, Brave/Faith items, hidden jobs,
-the Ribbon reward) is summed up in `FFT.Regabonds.Rebalance/Patch Notes - Other.docx` (last section) and in
+The 2027-01-01 batch (missions and bonus goals in random battles, weather and seasons, Brave/Faith items and stacks,
+hidden and prestige jobs, the Ribbon reward) is summed up in `FFT.Regabonds.Rebalance/Patch Notes - Other.docx` (last section) and in
 [DESIGN.md](DESIGN.md). In game, the Tutorial lessons (Chronicle > Stratagems for Battle) explain them.
 
 ## Test log

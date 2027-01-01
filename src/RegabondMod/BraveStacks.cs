@@ -5,7 +5,7 @@ using IReloadedHooks = Reloaded.Hooks.ReloadedII.Interfaces.IReloadedHooks;
 namespace FFT.Regabonds.Rebalance;
 
 /// <summary>
-/// 2.32.0 test (Tests\bravestacks.txt; off without it): temporary Brave/Faith in battle, nothing kept after it
+/// On by default since 2027-01-01 (Configure Mod "Brave/Faith stacks"; Tests\nobravestacks.txt off; was the 2.32.0 test Tests\bravestacks.txt): temporary Brave/Faith in battle, nothing kept after it
 /// (Regabond, 2026-12-28; research/brave_faith_plan.md, "Change of direction").
 /// <list type="bullet">
 /// <item>Each event moves the unit's battle Brave (+0x2B) or Faith (+0x2D) by 3 (Valor / Shaken / Devotion / Doubt).</item>
@@ -95,7 +95,7 @@ internal sealed unsafe class BraveStacks
         _init = hooks.CreateHook<LongFn>(_initFn = OnInit, (long)i).Activate();
         _turn = hooks.CreateHook<TurnStartFn>(_turnFn = OnTurnStart, (long)t).Activate();
         keep.Add(_apply); keep.Add(_end); keep.Add(_after); keep.Add(_init); keep.Add(_turn);
-        log($"Brave/Faith stacks TEST ON: events move battle Brave/Faith by {Step}, drift {Drift} per turn, enemy KO locks +{Step} Brave, nothing kept " +
+        log($"Brave/Faith stacks on: events move battle Brave/Faith by {Step}, drift {Drift} per turn, enemy KO locks +{Step} Brave, nothing kept " +
             $"(hooks 0x{a - baseAddress:X}, 0x{e - baseAddress:X}, 0x{f - baseAddress:X}).", false);
     }
 
