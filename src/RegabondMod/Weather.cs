@@ -119,6 +119,22 @@ internal static unsafe class Weather
         }
     }
 
+    private static readonly Dictionary<int, (Kind a, Kind b)> _last = new(); // the last two rolls per map (session only)
+
+    /// <summary>The weather the last random-battle roll picked (null: none rolled); read by the mission banner.</summary>
+    public static Kind? ThisBattle { get; private set; }
+
+    /// <summary>W4: the banner line for a weather and what it does ("" for clear).</summary>
+    public static string BannerText(Kind? k) => k switch
+    {
+        Kind.Rain => "Rain.",
+        Kind.Storm => "Storm: Lightning +25%, Fire -25%, marsh slow.",
+        Kind.Snow => "Snow: Ice +25%, Fire -25%.",
+        Kind.Fog => "Fog: bows and guns -1 range.",
+        Kind.Firestorm => "Firestorm: Fire +25%, Ice -25%.",
+        _ => "",
+    };
+
     private static int Level(Kind k) => k switch
     {
         Kind.Rain => 2, Kind.Storm => _rng.Next(100) < 60 ? 3 : 4, Kind.Snow or Kind.Firestorm => 2 + _rng.Next(3), Kind.Fog => 1, _ => 0,
@@ -138,19 +154,25 @@ internal static unsafe class Weather
         try
         {
             int map = *_rollMap;
+            ThisBattle = null;
             if (!_table.TryGetValue(map, out var row)) { _pending = null; return r; }
             Kind k;
             ReadForce();
             if (_force != null) k = _force.Value;
             else
             {
-                int n = _rng.Next(row.w.Sum()), i = 0;
-                while (n >= row.w[i]) { n -= row.w[i]; i++; }
+                var w = (int[])row.w.Clone();
+                // W3 (Regabond 2027-01-01): a weather may come twice in a row on one battleground, never 3 times (clear excepted)
+                if (_last.TryGetValue(map, out var last) && last.a == last.b && last.a != Kind.Clear && w.Sum() - w[(int)last.a] > 0) w[(int)last.a] = 0;
+                int n = _rng.Next(w.Sum()), i = 0;
+                while (n >= w[i]) { n -= w[i]; i++; }
                 k = (Kind)i;
+                if (BattleLog.On) BattleLog.Write($"weather: weights {string.Join(" ", w)}");
             }
+            _last[map] = (_last.TryGetValue(map, out var pr) ? pr.b : (Kind)(-1), k);
             int before = _read!(0x23), level = Level(k);
             _write!(0x23, level, 0, 0);
-            _pending = k; _pendingMap = map; _cmdLogged = 0;
+            _pending = k; _pendingMap = map; _cmdLogged = 0; ThisBattle = k;
             BattleLog.Write($"weather: random battle at {row.name} (map {map}) rolls {k} (level {before} -> {level})");
         }
         catch (Exception e) { Off(e); }

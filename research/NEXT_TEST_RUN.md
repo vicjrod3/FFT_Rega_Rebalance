@@ -438,3 +438,9 @@ With Logs\enable.txt:
       pool grows by 100.
     - **R9 leader falls first:** with "Defeat the leader!" and a human leader, beat it first: one of its items is on the
       victory page.
+
+## Check 31: weather on by default (2027-01-01)
+- Configure Mod shows **Weather** (On). The load log says "weather: per-battle rolls for 19 random-battle maps".
+- In random battles the objective line (banner, pause menu) ends with the weather, e.g. "Fog: bows and guns -1 range."
+- Tests\weather.txt was set aside (weather.txt.off-2027-01-01), so the rolls come from Weather.txt.
+- Firestorm only at Mount Bervenia (often) and Zeklaus/Beddha (rarely). No weather 3 times in a row on one map.

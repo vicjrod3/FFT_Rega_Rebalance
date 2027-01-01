@@ -158,6 +158,19 @@ public class Config : Configurable<Config>
     [DefaultValue(BossBonus.Plus0)]
     public BossBonus BossBonus { get; set; } = BossBonus.Plus0;
 
+    [Category("Encounters")]
+    [DisplayName("Weather")]
+    [Description("On (default): each random battle rolls its weather from the battleground's row in Weather.txt. Rain: " +
+                 "looks only. Storm: Lightning +25%, Fire -25%, marsh and swamp tiles cost more to cross. Snow: Ice +25%, " +
+                 "Fire -25%. Fog: bows, guns and other weapons with reach 3+ reach 1 tile less, grey light. Firestorm " +
+                 "(Mount Bervenia, and rarely Zeklaus Desert and Beddha Sandwaste): Fire +25%, Ice -25%, embers and " +
+                 "orange light. The weather follows the area only; the same " +
+                 "weather (other than clear) never comes 3 times in a row on one battleground. The weather shows in the battle's objective " +
+                 "line. Applies to enemies too, and the enemy AI counts it when it picks an action. Story battles keep the game's weather. Off: the game's own weather. " +
+                 "Needs Battle code changes on.")]
+    [DefaultValue(OnOff.On)]
+    public OnOff Weather { get; set; } = OnOff.On;
+
     [Category("Compatibility")]
     [DisplayName("Battle code changes")]
     [Description("On (default): Regabond also changes a few battle rules in the game's code: guns deal WP x (3 + level/5); " +

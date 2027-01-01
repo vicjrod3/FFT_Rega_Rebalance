@@ -1,0 +1,23 @@
+# Weather.txt: per-battle weather weights for the random battlegrounds (Configure Mod > Weather turns it off).
+# map clear rain storm snow fog [firestorm]   # name   (weights per random battle)
+# The weights are by area only (every chapter). Firestorm only on Mount Bervenia and the deserts. The same weather
+# (other than clear) never rolls 3 times in a row on one battleground.
+71 30 30 15  0 25   # Dorvauldar Marsh
+72 50 25 20  0  5   # Fovoham Windflats
+74 35 25 10  0 30   # The Siedge Weald
+75 60  0  0  0 15 25   # Mount Bervenia (firestorm 2.39.1)
+76 80  0 10  0  5  5   # Zeklaus Desert (firestorm 5, Regabond 2027-01-01)
+77 50 25 10 10  5   # Lenalian Plateau
+78 30 30 10  0 30   # Tchigolith Fenlands
+79 35 25 10  0 30   # The Yuguewood
+80 45 25 10  0 20   # Araguay Woods
+81 45 20 10 20  5   # Grogh Heights
+82 80  0  5  0 10  5   # Beddha Sandwaste (firestorm 5, Regabond 2027-01-01)
+83 40 30 10  0 20   # Zeirchele Falls
+84 55 25 10  0 10   # Balias Tor
+85 55 25 15  0  5   # Mandalia Plain
+86 40 15  5 35  5   # Dugeura Pass
+87 50 25 10  0 15   # Balias Swale
+88 40 30 10  0 20   # Finnath Creek
+89 40 20 10  0 30   # Lake Poescas
+90 35 10  5 45  5   # Mount Germinas

@@ -134,7 +134,8 @@ if (!Skipped("DarkKnightKit")) try { DarkKnightKit.Install(exeBase, modDir, log)
         if (!Skipped("BattleItems")) try { BattleItems.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"N1 items failed: {e.Message}", true); }
         GeomancerInnate.On = config.GenericInnates == OnOff.On;
         if (!Skipped("GeomancerInnate")) try { GeomancerInnate.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Geomancer innate failed: {e.Message}", true); }
-        if (!Skipped("Weather")) try { Weather.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"weather failed: {e.Message}", true); } // 2.31.0 WIP: off unless Weather.txt is in the mod folder
+        if (config.Weather == OnOff.Off) log("weather: off (Configure Mod) - the game's own weather.", false);
+        else if (!Skipped("Weather")) try { Weather.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"weather failed: {e.Message}", true); } // on by default (Regabond 2027-01-01); Configure Mod > Weather
         if (!Skipped("HpCapTest")) try { HpCapTest.Install(exe, hooks, exeBase, modDir, log); } catch (Exception e) { log($"HP cap test failed: {e.Message}", true); }
         if (!Skipped("CrystalTimer")) try { CrystalTimer.Install(exe, exeBase, log); } catch (Exception e) { log($"crystal timer failed: {e.Message}", true); }
         if (!Skipped("GenderLocks")) try { GenderLocks.Install(exe, exeBase, log); } catch (Exception e) { log($"gender locks failed: {e.Message}", true); }

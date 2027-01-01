@@ -116,3 +116,5 @@ nostoryloadouts.txt - the Ch1-4 story battles keep the vanilla enemy loadouts (r
 noribbonaward.txt Turns off the Ribbon award (a win at Riovanes Castle Roof, battle 433, lists the Ribbon once per save).
 nobonus.txt       Turns off the mission bonuses (R7 nobody falls, R8 win fast, R9 leader first); nobonus_r7/r8/r9.txt one each.
 bonusalways.txt   Every random battle gets a bonus (for testing; normally 1 in 3).
+
+weather.txt       (test) force every random battle to one weather kind (e.g. "fog"); weather itself is on by default now (Configure Mod > Weather).

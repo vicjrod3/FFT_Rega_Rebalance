@@ -183,3 +183,26 @@ Switches: Tests\nobonus.txt, nobonus_r7 / r8 / r9, bonusalways.txt. Log lines st
 **R5 (treasure hunt) waits:** it needs a hook on the Move-Find pickup and each map's count of treasure tiles. Neither is in
 tonight's logs (no Move-Find pickup happened), and TrapHooks only sees traps. Next step: find the pickup routine next to
 MoveFind_ApplyTrap and count tiles per map from the map data.
+
+## R5 treasure hunt: research 2027-01-01 (not built)
+What the game does (skeewirt/fft-tic-reference, CC BY 4.0, plus the exe read-only):
+- **Hidden tiles per map:** table MoveFindItems (exe 0x783840, 128 rows x 24 bytes, keyed by map id), 4 tiles a map,
+  each with x/y, a trap kind and a common and a rare item. Of the random battlegrounds (maps 71-90) the 19 used
+  ones (71-72, 74-90; 73 isn't a battleground) all have **4 item tiles**; 71, 72 and 75 also have 4 traps, 74 one, 76 three.
+- **Pickup:** MoveFind_TakeItem (exe 0x271CA8) gives the item and sets the tile's taken bit. It runs only when the
+  unit that stopped there has **Move-Find Item** (battle unit +158 bit 0), or is a Chemist type while one mode gate is
+  set (sub_140271AC0 builds that tile event).
+- **Taken bits are per save and forever:** 4 bits a map at 0x11A7680, indexed by the current map. Once the party has
+  taken a map's items, that map has none left for later battles.
+
+Why it isn't built yet:
+1. Most parties don't carry Move-Find Item, so "find 2 treasures" would often be impossible. The mission would have to
+   give every party unit the pickup for that battle (setting +158 bit 0 on the battle records; those are rebuilt each
+   battle, but it's untested which other code reads that bit).
+2. The mission must only roll when at least 2 of the map's item tiles are still untaken, and the map id has to be
+   known at battle load (g_LoadedMapId / the working row: the order against our battle-load hook isn't checked).
+3. "Before the enemies do": the enemy AI never walks to hidden tiles, so that half needs its own AI nudge or goes.
+
+Proposal (for Regabond's pick): R5 = "Find 2 hidden treasures!"; rolls only on maps with 2+ untaken item tiles; every
+party unit can pick up during that battle; win at 2 pickups (defeating all enemies still wins); a hook on
+MoveFind_TakeItem counts pickups. Needs one live check of the +158 bit first.

@@ -174,6 +174,14 @@ internal static unsafe class Missions
                 if (BattleLog.On) BattleLog.Write($"mission bonus: battle {key}: {_bonus}");
             }
         }
+        // W4: the weather and what it does, after any mission text
+        string wt = Weather.BannerText(Weather.ThisBattle);
+        if (wt.Length > 0)
+        {
+            string head = _text != 0 ? Marshal.PtrToStringUTF8(_text) ?? "" : "Defeat all enemies!";
+            _text = Text($"{head} {wt}");
+            if (BattleLog.On) BattleLog.Write($"mission: banner weather line \"{wt}\"");
+        }
     }
 
     /// <summary>Random formations put pairs of coin-flip enemies (presence 0x40) on one tile, and the game drops the later

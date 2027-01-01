@@ -26,6 +26,7 @@ At a glance (default first):
 | Mythril magic bonus | On / Off | ItemData |
 | WotL legendary items in shops (experimental) | Never / LateGame / Always | WotLItemData (read by WotL Restoration) |
 | Evasive Stance / Aim +20 JP cost | Regabond / OtherMods | AbilityData |
+| Weather (2.5, on by default) | On / Off | DLL hooks: random-battle weather rolls from Weather.txt (see below) |
 | Battle code changes | On / Off | DLL hooks (guns, axes/flails, Geomancy procs); Off also restores the 2.4.5 gun/axe/flail WP |
 | Text | Regabond / Vanilla / RegabondPlusScaling | ability.en, item.en, jobcommand.en, job.en |
 
@@ -1106,6 +1107,20 @@ Damage is roughly power × MA, so Times1_3 is about +30% magic damage.
 - Job descriptions add a short "Innate: …" sentence to each generic job, and correct the element sentence for the
   Geomancer and the monster families Regabond changed. They follow the Generic innates and Monster toughness settings.
 - Files: `ability.en`, `item.en`, `jobcommand.en`, `job.en`.
+
+### Weather (Encounters, on by default since 2027-01-01)
+- **On:** each random battle rolls its weather from the battleground's row in `Weather.txt` (in the mod folder).
+  - Rain: looks only. Storm: Lightning +25%, Fire -25%, marsh/swamp tiles cost more to cross (the game's own rules).
+  - Snow: Ice +25%, Fire -25%. Fog: weapons with reach 3+ (bows, guns, crossbows) reach 1 tile less; grey light.
+  - Firestorm: Fire +25%, Ice -25%, embers and orange light. Only Mount Bervenia (weight 25) and the deserts Zeklaus
+    and Beddha (weight 5).
+  - By area only, the same odds in every chapter.
+  - The same weather (other than clear) never comes 3 times in a row on one battleground.
+  - The enemy AI counts the weather: its trial runs use the same damage and reach rules, so it prefers Fire in a
+    firestorm and finds bows one tile shorter in fog.
+  - The objective line (opening banner, pause menu) adds the weather and its effect, e.g. "Fog: bows and guns -1 range."
+  - Enemies are affected the same way. Story battles keep the game's weather.
+- **Off:** the game's own weather. Also off when Battle code changes is Off.
 
 ### Enemy levels (Encounters, 2.4.5, experimental)
 - **Story enemy level**: Vanilla (default) / Plus2 / Plus4 / Plus6. Every enemy unit in story, side and WotL battles
