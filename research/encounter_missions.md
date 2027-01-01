@@ -285,3 +285,18 @@ Regabond: "then you'll start on the other missions".
   10-12 were made chests and slain). Whether the resume then overwrote those units isn't known; resumed battles should
   skip missions. Needs a way to tell a resume from a fresh battle load.
 
+### R5 revised again 2027-01-01 (Regabond, after the first win at 2 chests)
+- **Open all 3** (was 2). A chest a foe takes makes 3 impossible: the battle is "defeat all" again. Banner "Open all 3
+  treasure chests!".
+- **Bodies:** each treasure unit is a human of a random generic job (Squire..Dancer, Bard male, Dancer female), a new look
+  only while the formation has fewer than 4 (gender + job, as RandomSquads counts them), else a human look already there;
+  with neither, no treasure hunt (another mission rolls). The loot is gear that job can wear (job row class bytes +9,
+  item category +5) and is simply worn in its slot, every other slot empty, so the chest gives that item.
+- **Placement:** at or behind the enemies' line seen from the map's middle, 9+ tiles from the party's side (the point
+  opposite the enemies) and 4+ apart; each limit eased step by step on small maps.
+- **Revive:** the treasure units get CT 100 and Speed 50 at formation build, so their turns (which make the chests) come
+  before anyone acts. Backstop: after each action a treasure unit brought back lies slain again (countdown done), so its
+  next turn still makes the chest.
+- R4's chest is made the same way (one body, one worn item).
+- Banner with weather: 4 blank lines above the mission (was 5); Regabond saw the 2 lines reach past the frame.
+

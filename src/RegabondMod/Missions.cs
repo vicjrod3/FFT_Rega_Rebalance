@@ -221,7 +221,7 @@ internal static unsafe class Missions
             bool weatherLast = wt.Length > 0 && lines.Length > 1 && lines[^1] == wt;
             string inside = string.Join("\n", weatherLast ? lines[..^1] : lines);
             // the text is centred on the frame: as many blank lines above as the weather part takes below
-            _bannerText = Text(weatherLast ? "\n\n\n\n\n" + inside + "\n\n\n\n" + wt : "\n" + inside + "\n");
+            _bannerText = Text(weatherLast ? "\n\n\n\n" + inside + "\n\n\n\n" + wt : "\n" + inside + "\n");
             if (lines.Length > 2)
             {
                 string w = Weather.ShortName(Weather.ThisBattle);
@@ -326,7 +326,7 @@ internal static unsafe class Missions
             }
             case Kind.Treasure:
                 if (!MakeChests(e, spots, FieldChests, false)) return false;
-                _row = 0; _text = Text($"Open {TreasureNeed} of {FieldChests} chests!");
+                _row = 0; _text = Text($"Open all {FieldChests} treasure chests!");
                 return true;
             case Kind.Reach:
                 // R4 (Regabond 2027-01-01, "reach the tile"): the marked tile is one chest behind the enemy lines, made as
@@ -412,6 +412,7 @@ internal static unsafe class Missions
             ushort hp = *(ushort*)(l + 0x30), max = *(ushort*)(l + 0x32);
             if (l[1] != 0xFF && max > 0 && hp * 2 <= max) { _waveDue = true; if (BattleLog.On) BattleLog.Write($"mission: leader at {hp}/{max} HP - calls reinforcements"); }
         }
+        if (HasChests) try { KeepSlain(); } catch { }
         if (r == 1 && HasChests)
         {
             try { CheckChests(); } catch { }
@@ -454,30 +455,45 @@ internal static unsafe class Missions
     // pickup); the chest unit then leaves the field, and whoever stands on its tile opened it.
     private static bool HasChests => _kind is Kind.Treasure or Kind.Reach;
     private static int Need => _kind == Kind.Reach ? 1 : TreasureNeed;
-    public const int TreasureNeed = 2, FieldChests = 3, LootBelowMin = 3, LootBelowMax = 10;
+    public const int TreasureNeed = 3, FieldChests = 3, LootBelowMin = 3, LootBelowMax = 10;
     private static int _found, _lost; private static bool _treasureWon;
     private static readonly List<int> _fieldChests = new();
     private static readonly Dictionary<int, (byte x, byte y)> _chests = new();
 
-    /// <summary>An item a little under the party's level: level (party - 10) .. (party - 3), not Rare, any kind (gear or
-    /// an item); the window widens downward when nothing fits. Item record (12 bytes): level +2, type +5.</summary>
-    private static int Loot()
+    /// <summary>A piece of gear a little under the party's level that the job can wear: level (party - 10) .. (party - 3),
+    /// not Rare, sold somewhere; the window widens downward when nothing fits. Item record (12 bytes, fft-tic-reference
+    /// Item_GetRecord): level +2, slot bits +3 (0x80 weapon, 0x40 shield, 0x20 head, 0x10 body, 0x08 accessory), equipment
+    /// category +5, a bit of the job row's 5 class bytes (+9, high bit first, as SignatureGear reads them).</summary>
+    private static int Loot(byte job)
     {
         int party = PartyScale.PartyLevel();
         if (party <= 0) return 0;
+        byte* row = (byte*)(_b + PrestigeJobs.JobTable + PrestigeJobs.JobRow * job);
         for (int widen = 0; widen <= 40; widen += 10)
         {
             var pick = new List<int>();
             for (int id = 1; id < 0xFE; id++)
             {
                 byte* r = DenReturns.ItemRecord(id);
-                if (r == null || r[5] == 0 || (r[3] & 0x02) != 0 || DenReturns.IsRare(id)) continue;   // Rare flag, or never sold
+                if (r == null || r[5] == 0 || (r[3] & 0xF8) == 0 || (r[3] & 0x02) != 0 || DenReturns.IsRare(id)) continue;
+                int c = r[5];
+                if (c >= 40 || (row[9 + c / 8] & (0x80 >> (c % 8))) == 0) continue;   // the job can't wear it
                 int lv = r[2];
                 if (lv >= party - LootBelowMax - widen && lv <= party - LootBelowMin) pick.Add(id);
             }
             if (pick.Count > 0) return pick[Rng.Next(pick.Count)];
         }
         return 0;
+    }
+    private static readonly Dictionary<int, int> _chestLoot = new();
+
+    /// <summary>The slot an item is worn in (unit +0x1A, 7 words: head, body, accessory, right weapon, right shield, left
+    /// weapon, left shield).</summary>
+    private static int SlotOf(int id)
+    {
+        byte* r = DenReturns.ItemRecord(id);
+        if (r == null) return 3;
+        return (r[3] & 0x80) != 0 ? 3 : (r[3] & 0x40) != 0 ? 4 : (r[3] & 0x20) != 0 ? 0 : (r[3] & 0x10) != 0 ? 1 : 2;
     }
 
     private const int TileTableRva = 0xD8DCB0, MapSizeRva = 0xC6AD6A;
@@ -494,24 +510,51 @@ internal static unsafe class Missions
         if (empty.Count < n || spots.Count < 2 || spots.Count + n > 11) return false;
         var tiles = ChestTiles(e, spots, n, far);
         if (tiles.Count < n) return false;
-        int tpl = spots[0][0];
+        // Regabond 2027-01-01: the treasure corpses are humans of random generic jobs. A look is gender + job (as in
+        // RandomSquads); a new look is added only while the formation has fewer than 4, else a human look already there is
+        // reused; with neither, no chests (another mission is rolled)
+        var looks = new HashSet<(byte, byte)>();
+        for (int u = 0; u < 16; u++) if (e[u * UnitSize] != 0) looks.Add((e[u * UnitSize], e[u * UnitSize + 0x0A]));
+        var human = spots.SelectMany(l => l).Where(u => e[u * UnitSize] is 0x80 or 0x81 && e[u * UnitSize + 0x0A] is >= 0x4A and <= 0x5C).ToList();
+        var bodies = new List<(byte g, byte job)>();
+        for (int i = 0; i < n; i++)
+        {
+            if (looks.Count < 4)
+            {
+                byte g = (byte)(Rng.Next(2) == 0 ? 0x80 : 0x81), job;
+                do job = (byte)(0x4A + Rng.Next(0x5C - 0x4A + 1)); while (job == 0x5B && g == 0x81 || job == 0x5C && g == 0x80);
+                looks.Add((g, job)); bodies.Add((g, job));
+            }
+            else if (looks.Any(l => l.Item1 is 0x80 or 0x81 && l.Item2 is >= 0x4A and <= 0x5C))
+            {
+                var hl = looks.Where(l => l.Item1 is 0x80 or 0x81 && l.Item2 is >= 0x4A and <= 0x5C).ToList();
+                bodies.Add(hl[Rng.Next(hl.Count)]);
+            }
+            else return false;
+        }
+        int tpl = human.Count > 0 ? human[Rng.Next(human.Count)] : spots[0][0];
+        _chestLoot.Clear();
         for (int i = 0; i < n; i++)
         {
             int u = empty[i];
             byte* x = e + u * UnitSize, t = e + tpl * UnitSize;
             for (int q = 0; q < UnitSize; q++) x[q] = t[q];
+            x[0] = bodies[i].g; x[0x0A] = bodies[i].job;
+            _chestLoot[u] = Loot(bodies[i].job);
             x[24] = (byte)((t[24] & 0x3F) | 0x80);                             // always placed
             x[25] = (byte)tiles[i].x; x[26] = (byte)tiles[i].y; x[27] = (byte)(t[27] & 0x7F);
             x[0x1E] = 0; x[0x1F] = 0; x[0x20] = 0xFF;                           // no spoils, own unit id
             for (int q = 0x21; q <= 0x27; q++) x[q] = 0;                         // no AI orders
             _fieldChests.Add(u);
         }
-        if (BattleLog.On) BattleLog.Write($"mission: {(far ? "reach" : "treasure hunt")} - chests in entries {string.Join(",", _fieldChests)} at {string.Join(" ", tiles.Take(n).Select(p => $"({p.x},{p.y})"))} (copies of entry {tpl})");
+        if (BattleLog.On) BattleLog.Write($"mission: {(far ? "reach" : "treasure hunt")} - chests in entries {string.Join(",", _fieldChests)} at {string.Join(" ", tiles.Take(n).Select(p => $"({p.x},{p.y})"))} (bodies {string.Join(" ", bodies.Select(b => $"{b.g:X}/{b.job:X}"))})");
         return true;
     }
 
-    /// <summary>Free ground tiles 2..6 tiles from the nearest enemy spot, 3+ apart, in random order. far (R4): one of the
-    /// 3 tiles furthest behind the enemies, seen from the map's middle (the party starts on the other side).</summary>
+    /// <summary>Regabond 2027-01-01 "in the enemy back lines and scattered. 2 moves shouldn't normally let you get them":
+    /// free ground tiles at or behind the enemies' line, seen from the map's middle (the party starts on the other side),
+    /// ChestFromParty+ tiles from the party's side (the point opposite the enemies), ChestSpread+ apart; each limit is
+    /// eased step by step on small maps.</summary>
     private static List<(int x, int y)> ChestTiles(byte* e, List<List<int>> spots, int n, bool far)
     {
         var res = new List<(int x, int y)>();
@@ -521,27 +564,51 @@ internal static unsafe class Missions
         var taken = new HashSet<(int, int)>();
         for (int u = 0; u < 16; u++) if (e[u * UnitSize] != 0) taken.Add((e[u * UnitSize + 25], e[u * UnitSize + 26]));
         var foes = spots.Select(l => (x: (int)e[l[0] * UnitSize + 25], y: (int)e[l[0] * UnitSize + 26])).ToList();
-        var cand = new List<(int x, int y)>();
+        double cx = (w - 1) / 2.0, cy = (h - 1) / 2.0, fx = foes.Average(f => f.x), fy = foes.Average(f => f.y);
+        double dx = fx - cx, dy = fy - cy, len = Math.Sqrt(dx * dx + dy * dy);
+        if (len < 0.5) { dx = 0; dy = 1; len = 1; }                        // enemies in the middle: any side
+        dx /= len; dy /= len;
+        double line = (fx - cx) * dx + (fy - cy) * dy;                    // the enemies' line, along the axis
+        (double x, double y) party = (cx - dx * Math.Max(len, Math.Min(w, h) / 3.0), cy - dy * Math.Max(len, Math.Min(w, h) / 3.0));
+        var cand = new List<(int x, int y, double depth, double fromParty)>();
         for (int y = 0; y < h; y++)
             for (int x = 0; x < w; x++)
             {
                 byte* r = T + 8 * (x + y * w);
                 if ((r[0] & 0x3F) == 0x3F || (r[6] & 0x83) != 0 || (r[3] >> 5) != 0 || taken.Contains((x, y))) continue;
-                int d = foes.Min(f => Math.Abs(f.x - x) + Math.Abs(f.y - y));
-                if (d >= 2 && d <= 6) cand.Add((x, y));
+                if (foes.Min(f => Math.Abs(f.x - x) + Math.Abs(f.y - y)) < 1) continue;
+                cand.Add((x, y, (x - cx) * dx + (y - cy) * dy - line, Math.Abs(x - party.x) + Math.Abs(y - party.y)));
             }
-        if (far && cand.Count > 0)
+        for (int ease = 0; ease <= 6 && res.Count < n; ease++)
         {
-            double cx = (w - 1) / 2.0, cy = (h - 1) / 2.0, fx = foes.Average(f => f.x) - cx, fy = foes.Average(f => f.y) - cy;
-            cand = cand.OrderByDescending(c => (c.x - cx) * fx + (c.y - cy) * fy).Take(3).ToList();
+            res.Clear();
+            double minDepth = -1 - ease, minParty = ChestFromParty - ease;
+            int spread = Math.Max(2, ChestSpread - ease / 2);
+            var ok = cand.Where(c => c.depth >= minDepth && c.fromParty >= minParty).OrderBy(_ => Rng.Next()).ToList();
+            foreach (var c in ok)
+            {
+                if (res.Any(p => Math.Abs(p.x - c.x) + Math.Abs(p.y - c.y) < spread)) continue;
+                res.Add((c.x, c.y));
+                if (res.Count == n) break;
+            }
         }
-        foreach (var c in cand.OrderBy(_ => Rng.Next()))
+        return res.Count >= n ? res : new List<(int x, int y)>();
+    }
+    private const int ChestFromParty = 9, ChestSpread = 4;
+
+    /// <summary>Backstop for "what if someone casts revive on the corpses" (Regabond 2027-01-01): after each action, a
+    /// treasure unit that isn't a chest yet and was brought back (HP above 0 or KO gone) lies slain again, countdown done,
+    /// so its next turn still makes the chest.</summary>
+    private static void KeepSlain()
+    {
+        foreach (int s in _fieldChests)
         {
-            if (res.Any(p => Math.Abs(p.x - c.x) + Math.Abs(p.y - c.y) < 3)) continue;
-            res.Add(c);
-            if (res.Count == n) break;
+            byte* u = (byte*)(_b + Units + s * URec);
+            if (u[1] == 0xFF || IsChest(u) || _chests.ContainsKey(s)) continue;
+            if (*(ushort*)(u + 0x30) == 0 && (u[0x61] & 0x20) != 0) continue;
+            *(ushort*)(u + 0x30) = 0; u[0x61] |= 0x20; u[0x1EF] |= 0x20; u[0x07] = 0; u[0x41] = 100;
+            if (BattleLog.On) BattleLog.Write($"mission: treasure unit {s} was brought back - it lies slain again");
         }
-        return res;
     }
 
     private static bool IsChest(byte* u) => (u[0x62] & 0x01) != 0;
@@ -553,8 +620,13 @@ internal static unsafe class Missions
     {
         byte* u = (byte*)(_b + Units + slot * URec);
         if (u[1] == 0xFF) return;
-        int loot = Loot();
-        if (loot > 0) for (int w = 0; w < 7; w++) *(ushort*)(u + 0x1A + w * 2) = (ushort)loot;   // the chest holds one of these
+        int loot = _chestLoot.TryGetValue(slot, out int l) ? l : 0;
+        // the item is simply worn; with every other slot empty, the chest (one of the worn items) is that item
+        for (int w = 0; w < 7; w++) *(ushort*)(u + 0x1A + w * 2) = 0xFF;
+        if (loot > 0) *(ushort*)(u + 0x1A + SlotOf(loot) * 2) = (ushort)loot;
+        // Regabond 2027-01-01 "what if someone casts revive on the corpses in the first round?": the treasure units take
+        // the first turns (CT 100, Speed 50), so the game turns them into chests before anyone acts
+        u[0x41] = 100; u[0x3A] = 50; u[0x40] = 50;
         // KO'd from the start with its KO countdown done: at its first turn the game itself turns it into a chest, with its
         // own animation, and ChestNotCrystal makes sure it is a chest (2027-01-01 runs: every way of putting Chest on from
         // here left the unit's sprite as it was, and a unit stepping on it hung the battle)

@@ -13,8 +13,9 @@ PAGES = {
     (3052, 2): ('Missions', "One random battle in three comes with a mission, named in the objective line as the battle "
         "begins:\n- Defeat the leader! At half HP, the leader calls two more foes.\n- Protect the VIP! An ally who must "
         "not fall.\n- Survive 6 turns! Two more foes arrive on your third turn.\n- Defeat half of the enemies!\n"
-        "- Open 2 of 3 chests! Three treasure chests lie on the field, on top of the usual foes. Step on one to take "
-        "the item inside, a little below your party's level. A foe that reaches a chest first takes it.\n- Reach the chest "
+        "- Open all 3 treasure chests! Three fallen soldiers behind the enemy lines turn into chests before anyone "
+        "moves, on top of the usual foes. Step on one to take the gear it held, a little below your party's level. A foe "
+        "that reaches a chest first takes it.\n- Reach the chest "
         "behind the enemy lines! Open the one chest there to win.\n\nDefeating "
         "every enemy wins as ever."),
     (3052, 3): ('Bonus Goals', "One random battle in three also sets a bonus goal, shown under the objective:\n"
