@@ -73,7 +73,8 @@ internal static unsafe class HpCapTest
         log($"HP cap TEST ON: max HP/MP cap {Cap} (sites 0x{st - baseAddress:X}, 0x{eq - baseAddress:X}, 0x{sh - baseAddress:X}); " +
             $"damage cap {Cap} at {dmg.Count} of {DamageSigs.Length} sites ({string.Join(", ", dmg)}). Delete Tests\\hpcap.txt to turn it off." +
             (boost > 999 ? $" The first player unit in battle gets {boost} HP." : ""), true);
-        try { ProbeText(exe, hooks, baseAddress); } catch (Exception e) { BattleLog.Write($"HP cap test: text probe off ({e.Message})"); }
+        // 2027-01-01: the status-screen text probe (a hook on every text the game sets) is no longer installed: it was a
+        // one-off diagnostic, it did work on every UI text, and the game crashed at a battle start with it on.
         if (boost > 999) new Thread(() => Boost(boost, log)) { IsBackground = true, Name = "Regabond HP cap test" }.Start();
     }
 
