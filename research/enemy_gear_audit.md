@@ -202,3 +202,27 @@ deal Earth damage instead", "EG4, give him different armor"; Platinum Armor keep
 Left after the batch: Protect items = Protect Ring (battle start) + Legendary; Shell items = Aegis Shield, Platinum Armor,
 Platinum Shield (all battle start) + Legendary (Ragnarok, Akademy Tunic keep always Shell on row 46; Save the Queen keeps
 always Protect).
+
+## 7. PS5b: random enemies keep Protect/Shell gear only sometimes (research, not built)
+Regabond 2027-01-01: "PS5, we want random enemies to have these sometimes." So no Rare flag; a chance instead.
+
+**What Rare does (TIC reference, UnitWork_PickStartingItem / UnitWork_ApplyStartingEquipment):** only the game's level
+picker checks it. The picker runs for a slot whose battle-entry byte is 0xFE ("the game picks"): generic enemies in random
+and story battles, story units that leave a slot open (Izlude's helmet), and the Tactician champion (its gear is set to
+0xFE). A slot with a fixed item id (story bosses' gear, our EnemyLevels Gear and Trophy edits) is used as it is, Rare or
+not. Monsters never pick. Optimize (sub_1402875A4) doesn't check Rare either, and the shops go by the shop step.
+
+**Hook (battle setup only):**
+- UnitWork_ApplyStartingEquipment 0x140277564 (args: work, battle entry): remember the entry while it runs, so the
+  pick knows whether the unit is a generic (entry byte 2 = 0xFE/0xFF) and whether it is the champion (level byte =
+  party + 3 before the shift).
+- UnitWork_PickStartingItem 0x140277F10 (work, kind, weapon flags, category): call the original; when the answer is in the
+  list (Protect Ring 220, Aegis Shield 136, Platinum Armor 180, Platinum Shield 138, Angel Ring 223) and the unit is a
+  generic, keep it at the chance, else call the original again (up to 4 times) for an item not in the list; if every try
+  gives a listed item, keep the last (no empty slot).
+- Runs about 5 times per generic unit while a battle loads. No per-frame work, no text. Tests\nops5b.txt off.
+- Effort: one new file (about 90 lines), like OptimizeGear.cs.
+
+**Suggested chance:** 1 in 4 (25%) for generics, always for the champion. Effect at Lv 26-29 (armour wearers get
+Platinum Armor almost every time today): about 1 armoured generic in 4 starts with Shell instead of nearly all; ring
+Protect/Reraise drops from about 1 accessory in 3 to about 1 in 12. Named units keep their picks.
