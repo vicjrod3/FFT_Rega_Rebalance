@@ -45,7 +45,7 @@ internal static unsafe class ZodiacMarks
     // Regabond 2027-01-01 ("hard to see", picked "Full coloured tiles"; "Green, Blue, White, Red is probably the better
     // order of colors"): whole-tile colours of the game's own marks: kind 12 green = best, 11 bright blue = good, 14 faint
     // white = neutral, 3 red = bad (was the small squares 6 / 8 / 7). 12 and 11 would hide a target range's yellow (4) on
-    // that tile, so they are taken off while kind 4 is set there. The R14 tile is orange (10).
+    // that tile, so they are taken off while kind 4 is set there. The R14 tile has the yellow-green outline (9; was the full orange tile 10, "the hold tile could be a small square or a tile outline").
     private const int KindBest = 12, KindGood = 11, KindNeutral = 14, KindBad = 3, KindTarget = 4;
     private const int KindLastCleared = 8;
     private const uint GameCleared = (1u << 2) | (1u << 3) | (1u << 4) | (1u << 6) | (1u << 7) | (1u << 8) | (1u << 9) | (1u << 10);
@@ -60,10 +60,10 @@ internal static unsafe class ZodiacMarks
     private static int* _turnSlot; private static byte* _width;
     private static readonly List<(int tile, uint bit)> Ours = new();
     public static bool On { get; private set; }
-    /// <summary>R14 (Missions): a ground tile (x + y * width) drawn with the game's orange tile mark (kind 10) at every
+    /// <summary>R14 (Missions): a ground tile (x + y * width) drawn with the game's yellow-green tile outline (kind 9) at every
     /// refresh, or -1.</summary>
     public static int HoldTile = -1;
-    private const int KindHold = 10;
+    private const int KindHold = 9;
 
     public static void Install(ExeImage exe, IReloadedHooks hooks, nint b, string modDir, Action<string, bool> log, List<object> keep)
     {

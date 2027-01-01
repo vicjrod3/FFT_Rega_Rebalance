@@ -103,5 +103,5 @@ Sources:
   bright-blue unit's tile.
 - Revised the same day (Regabond: "Green, Blue, White, Red is probably the better order of colors"): 12 green = best,
   11 bright blue = good, 14 faint white = neutral, 3 red = bad. Green and blue step aside for the target yellow. The R14
-  hold tile moved to kind 10 (orange; the game clears it on state changes, so it is set again right after).
+  hold tile moved to kind 10 (orange; the game clears it on state changes, so it is set again right after), then to kind 9 (a yellow-green outline, seen in game; it stays through the move range).
 

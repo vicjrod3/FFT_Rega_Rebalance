@@ -15,8 +15,8 @@ PAGES = {
         "not fall.\n- Survive 6 turns! Two more foes arrive on your third turn.\n- Defeat half of the enemies!\n"
         "- Open all 3 treasure chests! Three fallen soldiers behind the enemy lines turn into chests before anyone "
         "moves, on top of the usual foes. Step on one to take the gear it held, a little below your party's level. A foe "
-        "that reaches a chest first takes it.\n- Hold the orange tile for 4 turns! Keep one of your units on the "
-        "orange tile through 4 of your turns in a row; the battle menu shows the count.\n\nDefeating "
+        "that reaches a chest first takes it.\n- Hold the outlined tile for 4 turns! Keep one of your units on the "
+        "yellow-green outlined tile through 4 of your turns in a row; the battle menu shows the count.\n\nDefeating "
         "every enemy wins as ever."),
     (3052, 3): ('Bonus Goals', "One random battle in three also sets a bonus goal, shown under the objective:\n"
         "- Nobody falls: win with no ally KO'd for 25% more gil.\n- Win fast: win within the number of your turns shown "
