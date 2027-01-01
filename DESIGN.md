@@ -364,9 +364,9 @@ for Battle (Tutorial lessons, written by `tools/guide_text.py`).
   wearing the loot (gear that job can wear, 3-10 levels under the party, never Rare); they act first, so the game's own
   KO-countdown step turns each into a real chest before anyone moves (always a chest, never a crystal; a revive is undone).
   Reinforcements (2) with leader and survive. Details: [research/encounter_missions.md](research/encounter_missions.md).
-  Also reach the chest behind the enemy lines (R4: one chest, opening it wins).
 - **Bonus goals** (1 in 3): nobody falls +25% gil, win fast (within the enemy count + 2 of your turns, at least 4; the
-  line names the number) +100 GJP each, leader first = a piece of its gear, spare a foe (R10: a human foe asleep,
+  line names the number) +100 GJP each, leader first = a piece of its gear, open the chest behind their lines (R4: one more chest behind the enemies, gear at party level -3..0),
+  spare a foe (R10: a human foe asleep,
   stopped, charmed or petrified when a mission wins asks to join on the game's own New Party Member screen).
 - **Objective text**: the start banner stays 4 s (was 1 s), mission and bonus centred in the frame, the weather line below
   it; the battle menu's Objective box shows 2 lines (mission; bonus and the weather's short name).

@@ -300,3 +300,10 @@ Regabond: "then you'll start on the other missions".
 - R4's chest is made the same way (one body, one worn item).
 - Banner with weather: 4 blank lines above the mission (was 5); Regabond saw the 2 lines reach past the frame.
 
+### R4 is a bonus (Regabond 2027-01-01: "yes R4 should be a bonus")
+"Bonus: open the chest behind their lines": rolls in the bonus pool with R7-R10 (equal share), never with the treasure hunt.
+One chest, made as the treasure hunt's (a slain human of a random job wearing the item, at or behind the enemies' line,
+9+ tiles from the party's side). The battle's goal is unchanged; the reward is the chest's gear, party level -3..0 (the
+treasure hunt's is -10..-3), not Rare. No room for the chest (entries, tiles, looks): no bonus that battle.
+Switch: Tests\nobonus_r4.txt. The "R4 reach the chest" mission above is replaced by this.
+
