@@ -231,3 +231,5 @@ Protect/Reraise drops from about 1 accessory in 3 to about 1 in 12. Named units 
 Instead of blind rerolls, a failed roll asks the game once more with the five items flagged Rare for that call (the
 game's own skip flag, restored right after), so the unit gets exactly the next item the game would have given; if
 nothing else fits, the first pick stays. Tests\nops5b.txt turns it off; with Logs\enable.txt each swap is logged.
+
+Decided 2027-01-01 (Regabond: "keeping them as legendary perks is good"): the permanent Protect/Shell on Legendary and WotL gear (Save the Queen, Ragnarok, Akademy Tunic, Maximillian, Lordly Robe, Vanguard Helm, Gungnir) stays.
