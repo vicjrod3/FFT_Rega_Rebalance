@@ -18,8 +18,9 @@ SRC = sys.argv[1] if len(sys.argv) > 1 else \
     'E:/Dev/FFT/Tools/The-Ivalice-Chronicles-Mod-Studio-0.13.1/local_data/UnpackedGame/bg/textures'
 OUT = os.path.join(ROOT, 'FFT.Regabonds.Rebalance', 'FFTIVC', 'data', 'enhanced', 'bg', 'textures')
 
-# Mount Germinas, Dugeura Pass, Grogh Heights, Lenalian Plateau (maps with a Snow weight in Weather.txt)
-MAPS = [90, 86, 81, 77]
+# Every random battleground that can snow: with seasons (2027-01-01) winter turns rain weight into snow, so all but
+# Mount Bervenia (75) and the deserts Zeklaus (76) and Beddha (82), which have no rain or snow weight.
+MAPS = [71, 72, 74, 77, 78, 79, 80, 81, 83, 84, 85, 86, 87, 88, 89, 90]
 
 
 def snow_amount(r, g, b):

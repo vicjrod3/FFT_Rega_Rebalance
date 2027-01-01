@@ -35,3 +35,15 @@ plus the snow bit or tint where the kind needs it. First check for each that the
   `tools/snow_textures.py` from the game's own textures (game art, not in the repo). **Seen in game 2027-01-01** (test
   with Snow forced at Mandalia Plain): white ground, rock stays grey, snow falling; banner "Snow: Ice +25%, Fire -25%.".
   Tests\nosnowground.txt turns it off.
+
+## Seasons (Regabond 2027-01-01: "split the year into monthly seasons"; "each month it flips")
+- The calendar month is event variable 46 (1..12; skeewirt/fft-tic-reference CC BY 4.0,
+  TodaysCalendarDateIsHeldInEventVariables46And47), read through EventVar_Read (0x2E9898, stock bytes checked) at
+  each encounter roll.
+- **Odd months are winter, even months summer** (January winter, so the story's April start is summer). Winter: the
+  map's rain weight moves to snow. Summer: its snow weight moves to rain. Storm, fog and firestorm keep their weights.
+- The objective line starts with "Winter." or "Summer." when there is weather.
+- Snowy ground now covers every map that can snow in winter: 71, 72, 74, 77-81, 83-90 (not Bervenia 75 or the deserts
+  76, 82); the textures are made locally by tools/snow_textures.py.
+- **Seen in game 2027-01-01:** month 1 -> "weather: month 1, winter", Mandalia's weights became 55 0 15 25 5 (rain 25
+  moved to snow), the roll gave Storm and the banner read "Winter. Storm: Lightning +25%, Fire -25%, marsh slow.".

@@ -97,6 +97,12 @@ internal static unsafe class Weather
         if (File.Exists(Path.Combine(modDir, "Tests", "fogreach.txt"))) { _reach = hooks.CreateHook<UnitFn>(_reachFn = OnReach, (long)reach).Activate(); keep.Add(_reach); }
         keep.Add(_roll); keep.Add(_cmd); keep.Add(_elem);
         try { InstallFlakes(exe, hooks); } catch (Exception e) { log($"weather: flakes swap off ({e.Message})", true); }
+        {
+            bool ok = true;
+            for (int i = 0; i < EventVarReadStock.Length; i++) ok &= *(byte*)(baseAddress + EventVarReadRva + i) == EventVarReadStock[i];
+            if (ok) _eventVar = hooks.CreateWrapper<ReadFn>((long)(baseAddress + EventVarReadRva), out _);
+            else log("weather: seasons off - the calendar code isn't the stock code.", true);
+        }
         try { InstallSnowGround(exe, hooks, baseAddress, modDir, keep); } catch (Exception e) { log($"weather: snowy ground off ({e.Message})", true); }
         {   // 2.40.0: always (the tint is set again at the first turn start; the probe also uses it)
             nint t = exe.Find(TurnStartSig);
@@ -130,8 +136,33 @@ internal static unsafe class Weather
     /// <summary>Fog is on in the battle now (read by EvasionHooks for fog's miss chance).</summary>
     public static bool FogNow => _active == Kind.Fog && !_off;
 
+    // ---- seasons (Regabond 2027-01-01: "split the year into monthly seasons ... summer has rain chances while winter has
+    // snow chances"). The calendar month is event variable 46 (1..12, skeewirt/fft-tic-reference CC BY 4.0:
+    // TodaysCalendarDateIsHeldInEventVariables46And47), read through EventVar_Read (0x2E9898).
+    private const int EventVarReadRva = 0x2E9898, MonthVar = 46;
+    private static readonly byte[] EventVarReadStock = { 0x48, 0x89, 0x5C, 0x24, 0x08, 0x48, 0x89, 0x74, 0x24, 0x10, 0x57, 0x48, 0x83, 0xEC, 0x30 };
+    private static ReadFn? _eventVar;
+    /// <summary>The season flips every month (Regabond: "each month it flips"): odd months (January, March, ...) are winter,
+    /// even months summer, so January is winter and the story's spring start (April) is summer.</summary>
+    public static bool IsWinterMonth(int month) => (month & 1) == 1;
+    /// <summary>The season of the last roll (null: calendar not read).</summary>
+    public static bool? Winter { get; private set; }
+
+    /// <summary>Summer: the snow weight becomes rain. Winter: the rain weight becomes snow. Storm, fog, firestorm stay.</summary>
+    private static int[] Season(int[] w0)
+    {
+        var w = (int[])w0.Clone();
+        if (_eventVar == null) return w;
+        int month = _eventVar(MonthVar);
+        if (month < 1 || month > 12) return w;
+        Winter = IsWinterMonth(month);
+        if (Winter.Value) { w[3] += w[1]; w[1] = 0; } else { w[1] += w[3]; w[3] = 0; }
+        if (BattleLog.On) BattleLog.Write($"weather: month {month}, {(Winter.Value ? "winter" : "summer")}");
+        return w;
+    }
+
     /// <summary>W4: the banner line for a weather and what it does ("" for clear).</summary>
-    public static string BannerText(Kind? k) => k switch
+    public static string BannerText(Kind? k) => k is null or Kind.Clear ? "" : (Winter == true ? "Winter. " : Winter == false ? "Summer. " : "") + k switch
     {
         Kind.Rain => "Rain.",
         Kind.Storm => "Storm: Lightning +25%, Fire -25%, marsh slow.",
@@ -160,14 +191,14 @@ internal static unsafe class Weather
         try
         {
             int map = *_rollMap;
-            ThisBattle = null;
+            ThisBattle = null; Winter = null;
             if (!_table.TryGetValue(map, out var row)) { _pending = null; return r; }
             Kind k;
             ReadForce();
             if (_force != null) k = _force.Value;
             else
             {
-                var w = (int[])row.w.Clone();
+                var w = Season(row.w);
                 // W3 (Regabond 2027-01-01): a weather may come twice in a row on one battleground, never 3 times (clear excepted)
                 if (_last.TryGetValue(map, out var last) && last.a == last.b && last.a != Kind.Clear && w.Sum() - w[(int)last.a] > 0) w[(int)last.a] = 0;
                 int n = _rng.Next(w.Sum()), i = 0;

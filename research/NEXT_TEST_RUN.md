@@ -446,3 +446,4 @@ With Logs\enable.txt:
 - Firestorm only at Mount Bervenia (often) and Zeklaus/Beddha (rarely). No weather 3 times in a row on one map.
 - Fog: ranged attacks (3+ tiles) log "weather: fog - ... attacks from N tiles: accessory evasion A% -> B%" and miss more.
 - Snow at Germinas / Dugeura / Grogh / Lenalian: white ground (seen working at Mandalia with Snow forced).
+- Seasons: in an odd month random battles show "Winter." and snow where rain would be; in an even month "Summer." and rain in place of snow.
