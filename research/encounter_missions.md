@@ -267,3 +267,21 @@ and reinforcements not counted). A turn = one turn of the first unit you control
   lines above so the mission and bonus stay centred.
 - The battle menu's Objective box fits 2 lines: once turns begin it shows the mission, then the bonus and the weather's
   short name ("Bonus: nobody falls · Winter storm"). Seen in game.
+
+## R4 reach the chest and R10 spare a foe: built 2027-01-01 (untested)
+Regabond: "then you'll start on the other missions".
+- **R4 "Reach the chest behind the enemy lines!"** (primary mission): the marked tile is one chest, made exactly as the
+  treasure hunt's are (an extra slain unit the game turns into a chest at its first turn; holds an item 3-10 levels under
+  the party). Its tile is one of the 3 free tiles 2-6 from the enemies that lie furthest behind them, seen from the
+  map's middle (the party starts on the other side). The party opening it wins; a foe that takes it first puts the battle
+  back to "defeat all". Switch: Tests\nomission_r4.txt; missionkind.txt "Reach" forces it.
+- **R10 "Bonus: spare a foe"**: rolls only with a mission that can end with foes still up (leader, survive, rout, treasure,
+  reach) and a human foe (character byte 0x80/0x81) in the formation. At the victory list, the highest-level human foe
+  that is asleep, stopped, charmed or petrified (status +0x65 0x10 / +0x64 0x02 / +0x65 0x20 / +0x62 0x80) and not down
+  gets bit 0x10 of battle unit +6, the stock "offered" bit: the game's own after-battle pass lists it on the 'New Party
+  Member' screen (Recruit / Refuse) (skeewirt/fft-tic-reference CC BY 4.0: AfterBattleUnitsJoinOrStayAsGuestsByTheirFlags).
+  Switch: Tests\nobonus_r10.txt. Open: what the screen does when the roster is full.
+- **Open bug (seen 2027-01-01):** a battle continued from a mid-battle save rolled a treasure hunt again at load (entries
+  10-12 were made chests and slain). Whether the resume then overwrote those units isn't known; resumed battles should
+  skip missions. Needs a way to tell a resume from a fresh battle load.
+

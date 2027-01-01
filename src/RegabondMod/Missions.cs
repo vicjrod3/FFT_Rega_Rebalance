@@ -57,7 +57,7 @@ internal static unsafe class Missions
     private static IHook<OutcomeFn>? _outcome; private static OutcomeFn? _outcomeFn;
     private static IHook<TurnStartFn>? _turn; private static TurnStartFn? _turnFn;
 
-    public enum Kind { None, Leader, Vip, Survive, Rout, Treasure }
+    public enum Kind { None, Leader, Vip, Survive, Rout, Treasure, Reach }
     public static bool On { get; private set; }
     private static readonly List<Kind> Enabled = new();
     private static bool _always;
@@ -76,7 +76,7 @@ internal static unsafe class Missions
     private static int _lastTurn = -1;
 
     // Secondary objectives R7-R9 (research/encounter_missions.md): a bonus on top of the win, rolled on its own.
-    public enum Bonus { None, NoKo, Quick, LeaderFirst }
+    public enum Bonus { None, NoKo, Quick, LeaderFirst, Spare }
     public const int BonusOneIn = 3, NoKoGilPercent = 25, QuickJp = 100;
     private static readonly List<Bonus> BonusEnabled = new();
     private static bool _bonusAlways;
@@ -92,14 +92,14 @@ internal static unsafe class Missions
         if (RamzaHp) log("Test: Ramza's max HP x5 (up to 9999 with Tests\\hpcap.txt, else 999) in every battle (Tests\\ramzahp.txt).", true);
         if (File.Exists(Path.Combine(tests, "nomissions.txt"))) { log("Missions: off (Tests\\nomissions.txt).", false); return; }
         _b = b;
-        foreach (var (k, f) in new[] { (Kind.Leader, "r1"), (Kind.Vip, "r2"), (Kind.Survive, "r3"), (Kind.Rout, "r6"), (Kind.Treasure, "r5") })
+        foreach (var (k, f) in new[] { (Kind.Leader, "r1"), (Kind.Vip, "r2"), (Kind.Survive, "r3"), (Kind.Rout, "r6"), (Kind.Treasure, "r5"), (Kind.Reach, "r4") })
             if (!File.Exists(Path.Combine(tests, $"nomission_{f}.txt"))) Enabled.Add(k);
         // test: Tests\missionkind.txt names one kind (e.g. "Treasure") that every mission roll takes
         try { string mk = Path.Combine(tests, "missionkind.txt"); if (File.Exists(mk) && Enum.TryParse<Kind>(File.ReadAllText(mk).Trim(), true, out var only) && only != Kind.None) { Enabled.Clear(); Enabled.Add(only); } } catch { }
         _always = File.Exists(Path.Combine(tests, "missionsalways.txt"));
         _reinforce = !File.Exists(Path.Combine(tests, "noreinforcements.txt"));
         if (!File.Exists(Path.Combine(tests, "nobonus.txt")))
-            foreach (var (k, f) in new[] { (Bonus.NoKo, "r7"), (Bonus.Quick, "r8"), (Bonus.LeaderFirst, "r9") })
+            foreach (var (k, f) in new[] { (Bonus.NoKo, "r7"), (Bonus.Quick, "r8"), (Bonus.LeaderFirst, "r9"), (Bonus.Spare, "r10") })
                 if (!File.Exists(Path.Combine(tests, $"nobonus_{f}.txt"))) BonusEnabled.Add(k);
         _bonusAlways = File.Exists(Path.Combine(tests, "bonusalways.txt"));
         if (!Same(b + ObjRead, ObjReadOrig) || !Same(b + GetTextRva, GetTextOrig) || !Same(b + PlaceRva, PlaceOrig) || !Same(b + OutcomeRva, OutcomeOrig))
@@ -178,7 +178,14 @@ internal static unsafe class Missions
         }
         if (BonusEnabled.Count > 0 && (_bonusAlways || Rng.Next(BonusOneIn) == 0))
         {
-            var fit = BonusEnabled.Where(k => k != Bonus.LeaderFirst || _kind == Kind.Leader && e[_slot * UnitSize + 0x0A] < 0x5E).ToList();
+            var fit = BonusEnabled.Where(k => k switch
+            {
+                Bonus.LeaderFirst => _kind == Kind.Leader && e[_slot * UnitSize + 0x0A] < 0x5E,
+                // R10 needs a battle that can end with foes still up (a mission win) and a human foe to spare
+                Bonus.Spare => _kind is Kind.Leader or Kind.Survive or Kind.Rout or Kind.Treasure or Kind.Reach &&
+                               Spots(e).Any(l => l.Any(u => !_fieldChests.Contains(u) && !_wave.Contains(u) && e[u * UnitSize] is 0x80 or 0x81)),
+                _ => true
+            }).ToList();
             if (fit.Count > 0)
             {
                 _bonus = fit[Rng.Next(fit.Count)];
@@ -187,7 +194,7 @@ internal static unsafe class Missions
                     int foes = Spots(e).Count(l => !l.Any(u => _fieldChests.Contains(u) || _wave.Contains(u)));
                     _quickTurns = Math.Max(4, foes + 2);
                 }
-                string line = _bonus switch { Bonus.NoKo => "nobody falls", Bonus.Quick => $"win within {_quickTurns} turns", _ => "leader falls first" };
+                string line = _bonus switch { Bonus.NoKo => "nobody falls", Bonus.Quick => $"win within {_quickTurns} turns", Bonus.Spare => "spare a foe", _ => "leader falls first" };
                 string head = _kind == Kind.None ? "Defeat all enemies!" : Marshal.PtrToStringUTF8(_text) ?? "";
                 _text = Text($"{head}\nBonus: {line}");   // Regabond 2027-01-01: one part per line (one line was unreadable)
                 if (BattleLog.On) BattleLog.Write($"mission bonus: battle {key}: {_bonus}");
@@ -318,34 +325,15 @@ internal static unsafe class Missions
                 return true;
             }
             case Kind.Treasure:
-            {
-                // R5 (Regabond 2027-01-01: "treasure hunt shouldn't reduce the number of enemies on the field"): the 3 chests
-                // are extra units, built in empty entries as copies of an enemy (same look, so no new sprite for the
-                // 4-look budget of a random battle; 11 placed units at most) on free tiles near the enemies, and turned
-                // into chests at the first turn. Tiles: g_BattleTileTable (8 bytes a tile, index x + y * width), standable
-                // (byte 6 bits 0x83 clear), no water (byte 3 bits 5..7), surface not 0x3F (fft-tic-reference BattleTileRecord).
-                var empty = new List<int>();
-                for (int u = 0; u < 16; u++) if (e[u * UnitSize] == 0) empty.Add(u);
-                int placed = spots.Count;                                              // entries placed (the party is not counted)
-                if (empty.Count < FieldChests || spots.Count < 2 || placed + FieldChests > 11) return false;
-                var tiles = ChestTiles(e, spots);
-                if (tiles.Count < FieldChests) return false;
-                int tpl = spots[0][0];
-                for (int i = 0; i < FieldChests; i++)
-                {
-                    int u = empty[i];
-                    byte* x = e + u * UnitSize, t = e + tpl * UnitSize;
-                    for (int q = 0; q < UnitSize; q++) x[q] = t[q];
-                    x[24] = (byte)((t[24] & 0x3F) | 0x80);                             // always placed
-                    x[25] = (byte)tiles[i].x; x[26] = (byte)tiles[i].y; x[27] = (byte)(t[27] & 0x7F);
-                    x[0x1E] = 0; x[0x1F] = 0; x[0x20] = 0xFF;                           // no spoils, own unit id
-                    for (int q = 0x21; q <= 0x27; q++) x[q] = 0;                         // no AI orders
-                    _fieldChests.Add(u);
-                }
+                if (!MakeChests(e, spots, FieldChests, false)) return false;
                 _row = 0; _text = Text($"Open {TreasureNeed} of {FieldChests} chests!");
-                if (BattleLog.On) BattleLog.Write($"mission: treasure hunt - chests in entries {string.Join(",", _fieldChests)} at {string.Join(" ", tiles.Take(FieldChests).Select(p => $"({p.x},{p.y})"))} (copies of entry {tpl})");
                 return true;
-            }
+            case Kind.Reach:
+                // R4 (Regabond 2027-01-01, "reach the tile"): the marked tile is one chest behind the enemy lines, made as
+                // the treasure hunt's are; the party opening it wins
+                if (!MakeChests(e, spots, 1, true)) return false;
+                _row = 0; _text = Text("Reach the chest behind the enemy lines!");
+                return true;
             case Kind.Rout:
                 if (spots.Count < 4) return false;
                 _row = 0; _text = Text("Defeat half of the enemies!");
@@ -384,7 +372,7 @@ internal static unsafe class Missions
         int r = _place!.OriginalFunction(entries, a2, dwords, rows);
         try
         {
-            if (_kind == Kind.Treasure) foreach (int c in _fieldChests) SlayChest(c);
+            if (HasChests) foreach (int c in _fieldChests) SlayChest(c);
             if (_slot >= 0 && _kind is Kind.Leader or Kind.Vip)
             {
                 int* flags = (int*)(_b + Units + _slot * URec + UFlags);
@@ -424,7 +412,7 @@ internal static unsafe class Missions
             ushort hp = *(ushort*)(l + 0x30), max = *(ushort*)(l + 0x32);
             if (l[1] != 0xFF && max > 0 && hp * 2 <= max) { _waveDue = true; if (BattleLog.On) BattleLog.Write($"mission: leader at {hp}/{max} HP - calls reinforcements"); }
         }
-        if (r == 1 && _kind == Kind.Treasure)
+        if (r == 1 && HasChests)
         {
             try { CheckChests(); } catch { }
             if (_treasureWon) { if (BattleLog.On) BattleLog.Write($"mission: treasure hunt - {_found} chests opened - won"); return 0; }
@@ -464,6 +452,8 @@ internal static unsafe class Missions
     // the KO countdown do (skeewirt/fft-tic-reference CC BY 4.0: EventUnitStatus_SetBit, CrystalStatusMakesACrystalFromAnyUnit,
     // ChestItemWhenNothingIsHeld: a chest holds one of the unit's 7 equipment items). Opening: a unit steps on it (the game's
     // pickup); the chest unit then leaves the field, and whoever stands on its tile opened it.
+    private static bool HasChests => _kind is Kind.Treasure or Kind.Reach;
+    private static int Need => _kind == Kind.Reach ? 1 : TreasureNeed;
     public const int TreasureNeed = 2, FieldChests = 3, LootBelowMin = 3, LootBelowMax = 10;
     private static int _found, _lost; private static bool _treasureWon;
     private static readonly List<int> _fieldChests = new();
@@ -492,8 +482,37 @@ internal static unsafe class Missions
 
     private const int TileTableRva = 0xD8DCB0, MapSizeRva = 0xC6AD6A;
 
-    /// <summary>Free ground tiles 2..6 tiles from the nearest enemy spot, 3+ apart, in random order.</summary>
-    private static List<(int x, int y)> ChestTiles(byte* e, List<List<int>> spots)
+    /// <summary>R5 (Regabond 2027-01-01: "treasure hunt shouldn't reduce the number of enemies on the field") and R4: the
+    /// chests are extra units, built in empty entries as copies of an enemy (same look, so no new sprite for the 4-look
+    /// budget of a random battle; 11 placed units at most) on free tiles near the enemies, and turned into chests at the
+    /// first turn. Tiles: g_BattleTileTable (8 bytes a tile, index x + y * width), standable (byte 6 bits 0x83 clear), no
+    /// water (byte 3 bits 5..7), surface not 0x3F (fft-tic-reference BattleTileRecord).</summary>
+    private static bool MakeChests(byte* e, List<List<int>> spots, int n, bool far)
+    {
+        var empty = new List<int>();
+        for (int u = 0; u < 16; u++) if (e[u * UnitSize] == 0) empty.Add(u);
+        if (empty.Count < n || spots.Count < 2 || spots.Count + n > 11) return false;
+        var tiles = ChestTiles(e, spots, n, far);
+        if (tiles.Count < n) return false;
+        int tpl = spots[0][0];
+        for (int i = 0; i < n; i++)
+        {
+            int u = empty[i];
+            byte* x = e + u * UnitSize, t = e + tpl * UnitSize;
+            for (int q = 0; q < UnitSize; q++) x[q] = t[q];
+            x[24] = (byte)((t[24] & 0x3F) | 0x80);                             // always placed
+            x[25] = (byte)tiles[i].x; x[26] = (byte)tiles[i].y; x[27] = (byte)(t[27] & 0x7F);
+            x[0x1E] = 0; x[0x1F] = 0; x[0x20] = 0xFF;                           // no spoils, own unit id
+            for (int q = 0x21; q <= 0x27; q++) x[q] = 0;                         // no AI orders
+            _fieldChests.Add(u);
+        }
+        if (BattleLog.On) BattleLog.Write($"mission: {(far ? "reach" : "treasure hunt")} - chests in entries {string.Join(",", _fieldChests)} at {string.Join(" ", tiles.Take(n).Select(p => $"({p.x},{p.y})"))} (copies of entry {tpl})");
+        return true;
+    }
+
+    /// <summary>Free ground tiles 2..6 tiles from the nearest enemy spot, 3+ apart, in random order. far (R4): one of the
+    /// 3 tiles furthest behind the enemies, seen from the map's middle (the party starts on the other side).</summary>
+    private static List<(int x, int y)> ChestTiles(byte* e, List<List<int>> spots, int n, bool far)
     {
         var res = new List<(int x, int y)>();
         int w = *(byte*)(_b + MapSizeRva), h = *(byte*)(_b + MapSizeRva + 1);
@@ -511,11 +530,16 @@ internal static unsafe class Missions
                 int d = foes.Min(f => Math.Abs(f.x - x) + Math.Abs(f.y - y));
                 if (d >= 2 && d <= 6) cand.Add((x, y));
             }
+        if (far && cand.Count > 0)
+        {
+            double cx = (w - 1) / 2.0, cy = (h - 1) / 2.0, fx = foes.Average(f => f.x) - cx, fy = foes.Average(f => f.y) - cy;
+            cand = cand.OrderByDescending(c => (c.x - cx) * fx + (c.y - cy) * fy).Take(3).ToList();
+        }
         foreach (var c in cand.OrderBy(_ => Rng.Next()))
         {
             if (res.Any(p => Math.Abs(p.x - c.x) + Math.Abs(p.y - c.y) < 3)) continue;
             res.Add(c);
-            if (res.Count == FieldChests) break;
+            if (res.Count == n) break;
         }
         return res;
     }
@@ -604,8 +628,8 @@ internal static unsafe class Missions
                 break;
             }
             if (party) _found++; else _lost++;
-            if (_found >= TreasureNeed) _treasureWon = true;
-            if (BattleLog.On) BattleLog.Write($"mission: treasure hunt - chest at ({at.x},{at.y}) opened by {(party ? "the party" : "an enemy")} ({_found}/{TreasureNeed}, lost {_lost})");
+            if (_found >= Need) _treasureWon = true;
+            if (BattleLog.On) BattleLog.Write($"mission: treasure hunt - chest at ({at.x},{at.y}) opened by {(party ? "the party" : "an enemy")} ({_found}/{Need}, lost {_lost})");
         }
     }
 
@@ -613,7 +637,7 @@ internal static unsafe class Missions
     private static int OnTurnStart(int ct, nint unit)
     {
         int r = _turn!.OriginalFunction(ct, unit);
-        if (_kind == Kind.Treasure) try { r = ChestNotCrystal(unit, r); } catch { }
+        if (HasChests) try { r = ChestNotCrystal(unit, r); } catch { }
         if (RamzaHp && !_ramzaDone) try { BoostRamza(); } catch { }
         if (_kind == Kind.None) return r;
         try
@@ -627,7 +651,7 @@ internal static unsafe class Missions
             _lastTurn = s;
             _turnsStarted = true;
             if (_waveDue && _wave.Count > 0) Reveal();
-            if (_kind == Kind.Treasure) Chests();
+            if (HasChests) Chests();
             if (_kind != Kind.Survive && _bonus != Bonus.Quick) return r;
             if (_kind == Kind.Survive && _turns >= SurviveTurns) { _survived = true; return r; }   // the Nth turn is over
             byte* u = (byte*)unit;
@@ -681,6 +705,7 @@ internal static unsafe class Missions
                 if (BattleLog.On) BattleLog.Write("mission bonus: nobody fell - the gil bonus comes at the battle's end");
                 return gil;
             }
+            if (_bonus == Bonus.Spare) Spare();
             if (_bonus == Bonus.Quick && _turns <= _quickTurns)
             {
                 if (!JpPool.LastOn) { if (BattleLog.On) BattleLog.Write("mission bonus: quick win, but the JP pool is off - no GJP"); return gil; }
@@ -698,6 +723,28 @@ internal static unsafe class Missions
         }
         catch { }
         return gil;
+    }
+
+    /// <summary>R10 (Regabond 2027-01-01): a won battle that ends with a human foe (generic, character byte 0x80/0x81)
+    /// asleep, stopped, charmed or petrified, instead of down: that foe asks to join. It gets bit 0x10 of battle unit +6,
+    /// the stock "offered" bit, so the game's own after-battle pass (AfterBattle_StoreUnits) lists it on the 'New Party
+    /// Member' screen, Recruit / Refuse (skeewirt/fft-tic-reference CC BY 4.0: AfterBattleUnitsJoinOrStayAsGuestsByTheirFlags;
+    /// seen there for an enemy put on the player's side in a random battle). Status bytes: +0x62 0x80 Petrify, +0x64 0x02
+    /// Stop, +0x65 0x20 Charm, 0x10 Sleep.</summary>
+    private static void Spare()
+    {
+        int pick = -1, best = -1;
+        for (int i = 0; i < 16; i++)
+        {
+            byte* u = (byte*)(_b + Units + i * URec);
+            if (u[1] == 0xFF || (u[USide] & 0x30) == 0 || u[0] is not (0x80 or 0x81) || _fieldChests.Contains(i) || Down(u)) continue;
+            if ((u[0x62] & 0x80) == 0 && (u[0x64] & 0x02) == 0 && (u[0x65] & 0x30) == 0) continue;
+            if (u[0x29] > best) { best = u[0x29]; pick = i; }   // the highest level
+        }
+        if (pick < 0) { if (BattleLog.On) BattleLog.Write("mission bonus: no foe spared (asleep, stopped, charmed or petrified) - no bonus"); return; }
+        byte* p = (byte*)(_b + Units + pick * URec);
+        p[6] = (byte)((p[6] | 0x10) & ~0x01);
+        if (BattleLog.On) BattleLog.Write($"mission bonus: unit {pick} was spared - it asks to join after the battle");
     }
 
     /// <summary>R7's pay-out, from DenReturns' battle-end hook (AfterBattle_StoreUnits, after the game has paid the battle's
