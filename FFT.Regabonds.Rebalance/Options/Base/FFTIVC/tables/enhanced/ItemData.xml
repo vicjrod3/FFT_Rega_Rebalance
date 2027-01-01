@@ -35,22 +35,22 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>10</Id> <!-- Zwill Straightblade -->
-      <RequiredLevel>50</RequiredLevel>
+      <RequiredLevel>95</RequiredLevel>
       <Price>6600</Price>
     </Item>
     <Item>
       <Id>16</Id> <!-- Sasuke's Blade -->
-      <RequiredLevel>50</RequiredLevel>
+      <RequiredLevel>95</RequiredLevel>
       <EquipBonusId>19</EquipBonusId>
     </Item>
     <Item>
       <Id>17</Id> <!-- Iga Blade -->
-      <RequiredLevel>50</RequiredLevel>
+      <RequiredLevel>96</RequiredLevel>
       <EquipBonusId>6</EquipBonusId>
     </Item>
     <Item>
       <Id>18</Id> <!-- Koga Blade -->
-      <RequiredLevel>50</RequiredLevel>
+      <RequiredLevel>96</RequiredLevel>
     </Item>
     <Item>
       <Id>22</Id> <!-- Mythril Sword -->
@@ -79,37 +79,37 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>31</Id> <!-- Nagnarok / なくらろく / nagrarok / nagrarok -->
-      <RequiredLevel>50</RequiredLevel>
+      <RequiredLevel>95</RequiredLevel>
     </Item>
     <Item>
       <Id>32</Id> <!-- Materia Blade / まてりあふれいと / lame materia / materia-klinge -->
       <EquipBonusId>1</EquipBonusId>
-      <RequiredLevel>50</RequiredLevel>
+      <RequiredLevel>96</RequiredLevel>
     </Item>
     <Item>
       <Id>33</Id> <!-- Defender / てぃふぇんたー / defenderesse / verteidiger -->
-      <RequiredLevel>50</RequiredLevel>
+      <RequiredLevel>92</RequiredLevel>
       <EquipBonusId>43</EquipBonusId>
       <Price>20000</Price>
     </Item>
     <Item>
       <Id>34</Id> <!-- Save the Queen / せいふさくぃーん / garde la reine / koniginnenwache -->
-      <RequiredLevel>50</RequiredLevel>
+      <RequiredLevel>95</RequiredLevel>
       <EquipBonusId>40</EquipBonusId>
     </Item>
     <Item>
       <Id>35</Id> <!-- Excalibur / えくすかりはー / excalibur / excalibur -->
-      <RequiredLevel>50</RequiredLevel>
+      <RequiredLevel>96</RequiredLevel>
       <EquipBonusId>37</EquipBonusId>
     </Item>
     <Item>
       <Id>36</Id> <!-- Ragnarok / らくなろく / ragnarok / ragnarok -->
-      <RequiredLevel>50</RequiredLevel>
+      <RequiredLevel>97</RequiredLevel>
       <EquipBonusId>46</EquipBonusId>
     </Item>
     <Item>
       <Id>37</Id> <!-- Chaos Blade / かおすふれいと / lame du chaos / fatalis -->
-      <RequiredLevel>50</RequiredLevel>
+      <RequiredLevel>98</RequiredLevel>
       <EquipBonusId>22</EquipBonusId>
     </Item>
     <Item>
@@ -167,13 +167,13 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>57</Id> <!-- Dragon Rod / とらこんろっと / sceptre de dragon / drachenstab -->
-      <RequiredLevel>50</RequiredLevel>
+      <RequiredLevel>95</RequiredLevel>
       <EquipBonusId>44</EquipBonusId>
       <Price>6600</Price>
     </Item>
     <Item>
       <Id>58</Id> <!-- Rod of Faith / ふぇいすろっと / sceptre de la foi / ener-rute -->
-      <RequiredLevel>50</RequiredLevel>
+      <RequiredLevel>96</RequiredLevel>
       <EquipBonusId>35</EquipBonusId>
     </Item>
     <Item>
@@ -204,17 +204,17 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>65</Id> <!-- Zeus Mace / めいすおふせうす / masse de zeus / zeus kolben -->
-      <RequiredLevel>50</RequiredLevel>
+      <RequiredLevel>95</RequiredLevel>
       <EquipBonusId>16</EquipBonusId>
     </Item>
     <Item>
       <Id>66</Id> <!-- Staff of the Magi / けんしゃのつえ / baton de sage / weisenstock -->
-      <RequiredLevel>50</RequiredLevel>
+      <RequiredLevel>96</RequiredLevel>
       <EquipBonusId>21</EquipBonusId>
     </Item>
     <Item>
       <Id>70</Id> <!-- Scorpion Tail / さそりのしっほ / queue de scorpion / skorpion -->
-      <RequiredLevel>50</RequiredLevel>
+      <RequiredLevel>90</RequiredLevel>
       <Price>20000</Price>
     </Item>
     <Item>
@@ -230,20 +230,20 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>73</Id> <!-- Stoneshooter / せきかしゅう / fusil petrifiant / steinflinte -->
-      <RequiredLevel>50</RequiredLevel>
+      <RequiredLevel>95</RequiredLevel>
       <EquipBonusId>20</EquipBonusId>
     </Item>
     <Item>
       <Id>74</Id> <!-- Glacial Gun / くれいしゃるかん / cryopistolet / frostflinte -->
-      <RequiredLevel>50</RequiredLevel>
+      <RequiredLevel>91</RequiredLevel>
     </Item>
     <Item>
       <Id>75</Id> <!-- Blaze Gun / ふれいすかん / pyropistolet / feuertrommel -->
-      <RequiredLevel>50</RequiredLevel>
+      <RequiredLevel>92</RequiredLevel>
     </Item>
     <Item>
       <Id>76</Id> <!-- Blaster / ふらすとかん / foudropistolet / strahlenkanone -->
-      <RequiredLevel>50</RequiredLevel>
+      <RequiredLevel>93</RequiredLevel>
     </Item>
     <Item>
       <Id>78</Id> <!-- Knightslayer / ないときらー / galanticide / ritterschreck -->
@@ -262,11 +262,11 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>90</Id> <!-- Yoichi Bow / よいちのゆみ / arc de yoichi / yoichi-bogen -->
-      <RequiredLevel>50</RequiredLevel>
+      <RequiredLevel>52</RequiredLevel>
     </Item>
     <Item>
       <Id>91</Id> <!-- Perseus Bow / へるせうすのゆみ / arc de persee / perseus' bogen -->
-      <RequiredLevel>50</RequiredLevel>
+      <RequiredLevel>53</RequiredLevel>
     </Item>
     <Item>
       <Id>92</Id> <!-- Lamia's Harp / らみあのたてこと / lyre de lamia / lamia-harfe -->
@@ -275,7 +275,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>98</Id> <!-- Omnilex / またれむしえん / omnilex / omnilex -->
-      <RequiredLevel>50</RequiredLevel>
+      <RequiredLevel>95</RequiredLevel>
       <Price>16500</Price>
     </Item>
     <Item>
@@ -285,29 +285,29 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>104</Id> <!-- Holy Lance / ほーりーらんす / lance sacree / heilige lanze -->
-      <RequiredLevel>50</RequiredLevel>
+      <RequiredLevel>95</RequiredLevel>
       <EquipBonusId>2</EquipBonusId>
       <Price>20000</Price>
     </Item>
     <Item>
       <Id>105</Id> <!-- Dragon Whisker / りゅうのひけ / barbe de dragon / drachenbart -->
-      <RequiredLevel>50</RequiredLevel>
+      <RequiredLevel>96</RequiredLevel>
       <Price>20000</Price>
     </Item>
     <Item>
       <Id>106</Id> <!-- Javelin / しゃへりん / javelot / wurfspeer -->
-      <RequiredLevel>50</RequiredLevel>
+      <RequiredLevel>97</RequiredLevel>
       <Price>550</Price>
     </Item>
     <Item>
       <Id>112</Id> <!-- Ivory Pole / そうけのほう / baton divoire / elfenbeinstab -->
-      <RequiredLevel>50</RequiredLevel>
+      <RequiredLevel>95</RequiredLevel>
       <EquipBonusId>34</EquipBonusId>
       <Price>5500</Price>
     </Item>
     <Item>
       <Id>114</Id> <!-- Whale Whisker / くしらのひけ / barbe de cachalot / walbart -->
-      <RequiredLevel>50</RequiredLevel>
+      <RequiredLevel>96</RequiredLevel>
       <Price>20000</Price>
     </Item>
     <Item>
@@ -318,7 +318,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>116</Id> <!-- Fallingstar Bag / ふぁすてのはっく / sac de marque f.s. / fastait-tasche -->
-      <RequiredLevel>50</RequiredLevel>
+      <RequiredLevel>81</RequiredLevel>
       <Price>11000</Price>
     </Item>
     <Item>
@@ -335,7 +335,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>121</Id> <!-- Wyrmweave Silk / りょうさんけん / etoffe de brocart / seidentuch -->
-      <RequiredLevel>50</RequiredLevel>
+      <RequiredLevel>95</RequiredLevel>
       <Price>20000</Price>
     </Item>
     <Item>
@@ -371,7 +371,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <Item>
       <Id>140</Id> <!-- Genji Shield / けんしのたて / bouclier genji / genji-schild -->
       <EquipBonusId>67</EquipBonusId>
-      <RequiredLevel>50</RequiredLevel>
+      <RequiredLevel>36</RequiredLevel>
       <TypeFlags>Rare, Shield</TypeFlags>
       <Price>30000</Price>
       <ShopAvailability>Unknown20</ShopAvailability>
@@ -440,7 +440,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <Item>
       <Id>155</Id> <!-- Genji Helm / けんしのかふと / casque genji / genji-helm -->
       <EquipBonusId>109</EquipBonusId>
-      <RequiredLevel>50</RequiredLevel>
+      <RequiredLevel>36</RequiredLevel>
       <TypeFlags>Rare, Headgear</TypeFlags>
       <Price>11000</Price>
       <ShopAvailability>Unknown20</ShopAvailability>
@@ -526,7 +526,6 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <RequiredLevel>50</RequiredLevel>
       <EquipBonusId>69</EquipBonusId>
       <Price>19000</Price>
-      <ShopAvailability>Chapter4_KillElmdor</ShopAvailability>
     </Item>
     <Item>
       <Id>172</Id> <!-- Leather Armor / かわのよろい / armure de cuir / lederrustung -->
@@ -583,7 +582,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <Id>183</Id> <!-- Genji Armor / けんしのよろい / armure genji / genji-rustung -->
       <TypeFlags>Rare, Armor</TypeFlags>
       <EquipBonusId>110</EquipBonusId>
-      <RequiredLevel>50</RequiredLevel>
+      <RequiredLevel>37</RequiredLevel>
       <Price>22000</Price>
       <ShopAvailability>Unknown20</ShopAvailability>
     </Item>
@@ -878,7 +877,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>256</Id> <!-- Materia Blade Plus / まてりあふれいとかい / lame materia ii / materia-klinge plus -->
-      <RequiredLevel>50</RequiredLevel>
+      <RequiredLevel>97</RequiredLevel>
       <EquipBonusId>21</EquipBonusId>
     </Item>
     <Item>

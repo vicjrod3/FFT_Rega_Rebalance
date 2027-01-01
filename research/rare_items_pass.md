@@ -1,7 +1,23 @@
-# Rare and level pass: items whose RequiredLevel or Rare flag differ from vanilla (2026-12-31, proposal only)
+# Rare and level pass: items whose RequiredLevel or Rare flag differ from vanilla (2026-12-31; applied 2027-01-01)
 
 Regabond: the Masamune and Chirijiraden were set to level 50 and not Rare only because rewards could not be granted
-before; the same was done to other high-level vanilla items, so they get a pass. **Nothing is changed yet.**
+before; the same was done to other high-level vanilla items, so they get a pass.
+
+## Applied 2027-01-01 (Regabond: "yes to your item recommendations")
+- Rows 1-33: vanilla RequiredLevel restored in ItemData.xml and Options/Base (Rare stays on). Lv 50+ enemy Ninjas can no
+  longer throw the restored blades, swords, knives, flails, books, polearms and poles.
+- Row 52 Materia Blade+ (256): Lv 97, treated as Legendary. Source today: none we place; the source list's only entries
+  are a Ch1 shop row and move-find rows, which look like a data quirk of the extended table (shop step 1 in the exe's
+  extended record, but it isn't in any shop list we've seen). Worth a look in game.
+- Row 51 Ribbon (171): no longer sold (the Ch4 shop entry is gone, so the vanilla "never sold" applies); Rare stays.
+  It can still be poached (rare poach, Wild Boar). Earned source, for Regabond to pick:
+  1. **Limberry Castle Gate (ENTD 454, Ch4):** beating Celia and Lettie lists the Ribbon on the victory page, once per
+     save. Built as a stub: `Tests\ribbonaward.txt` (off by default; the file can hold another battle key).
+  2. **Riovanes Castle Roof (ENTD 433, Ch3):** the same award after the assassins' rooftop fight: earlier, so the
+     strongest status guard comes a chapter sooner.
+  3. Poach only (vanilla-like, rare and slow).
+- Rows 49-50 Hairband and Barrette stay sold from Ch4; row 53 Ring of Aptitude unchanged. Groups C and D otherwise as
+  listed.
 
 **Compared:** our `FFTIVC/tables/enhanced/ItemData.xml`, its `Options/Base` copy (identical), and `WotLItemData.xml` (only
 equip bonuses on 277 Gungnir and 292 Vanguard Helm: no level or Rare change). Vanilla = the game exe's item records
