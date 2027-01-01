@@ -372,6 +372,7 @@ for Battle (Tutorial lessons, written by `tools/guide_text.py`).
   outdoor story battles. Details: [research/weather_plan.md](research/weather_plan.md).
 - **Items / jobs / rewards**: Lion's Heart, Saint's Candle, Hare's Foot, Ash of Doubt, Oil Flask; Dark Knight and Onion
   Knight by job levels on job-screen page two; Ribbon won at Riovanes Castle Roof; Rare pass.
+- **Genji Helm (G1)**: immune Confuse and Berserk (was Blind and Sleep); PA +1, MA +1 kept.
 - **Brave/Faith stacks** (Configure Mod, on since 2027-01-01): Valor/Shaken/Devotion/Doubt ±3, drift 2 a turn, KO locks,
   ±12 at most, gear +3 / +1 a turn, nothing kept. See [OPTIONS.md](OPTIONS.md).
 - **Prestige jobs** (Configure Mod, on since 2027-01-01): Holy Knight, Divine Knight, Machinist, Sacred Blade, Seer on

@@ -108,10 +108,10 @@ changed it.
   - Armor: HP 36 → 44, the same step as the Onion set.
   - Caps unchanged: PA +5, MA +7, Speed +3.
 
-## Genji blend: vampire lord + samurai (proposal, not built)
+## Genji blend: vampire lord + samurai (G1 built 2027-01-01; the rest proposals)
 
 Regabond (2026-12-31): Elmdor is a samurai type too, so samurai theming fits. Built now: Shield immune Vampire, Helm
-immune Blind and Sleep, Armor Regen at battle start and immune Doom, Gloves PA +1 MA +1. Every option below was
+immune Confuse and Berserk (G1, Regabond 2027-01-01; was Blind and Sleep), Armor Regen at battle start and immune Doom, Gloves PA +1 MA +1. Every option below was
 checked against research/gear_rules.md: no Protect (Diamond), Shell (Platinum) or Dark resistance (Gold); the shield
 keeps its budget; chapter 4 timing; the caps PA +5, MA +7 and Speed +3 hold. G1 and G2 are the ones already sent.
 
@@ -119,7 +119,7 @@ keeps its budget; chapter 4 timing; the caps PA +5, MA +7 and Speed +3 hold. G1 
 
 | Ref | Piece | Proposal | Theme | Kind | Rule check |
 |---|---|---|---|---|---|
-| G1 | Genji Helm | immune Confuse and Berserk (instead of Blind and Sleep) | samurai focus | table | 2 minor immunities, like now |
+| G1 | Genji Helm | immune Confuse and Berserk (instead of Blind and Sleep): **built 2027-01-01** | samurai focus | table | 2 minor immunities, like before |
 | G2 | Genji Gloves | (superseded: the Gloves grant Dual Wield now) | | | |
 | G3 | Genji Helm (alt) | Brave +5 at battle start | samurai resolve | code (battle-start hook, like the starting statuses) | Brave feeds the katana core damage: watch it with knight swords |
 | G4 | Genji Gloves (alt) | Draw Out never breaks the katana while worn | samurai, Iaido | code (needs the break roll found first) | no stats |

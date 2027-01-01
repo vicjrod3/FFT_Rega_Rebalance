@@ -88,6 +88,8 @@ internal static unsafe class Missions
     public static void Install(ExeImage exe, IReloadedHooks hooks, nint b, string modDir, Action<string, bool> log, List<object> keep)
     {
         string tests = Path.Combine(modDir, "Tests");
+        RamzaHp = File.Exists(Path.Combine(tests, "ramzahp.txt"));
+        if (RamzaHp) log("Test: Ramza's max HP x5 (up to 999) in every battle (Tests\\ramzahp.txt).", true);
         if (File.Exists(Path.Combine(tests, "nomissions.txt"))) { log("Missions: off (Tests\\nomissions.txt).", false); return; }
         _b = b;
         foreach (var (k, f) in new[] { (Kind.Leader, "r1"), (Kind.Vip, "r2"), (Kind.Survive, "r3"), (Kind.Rout, "r6"), (Kind.Treasure, "r5") })
@@ -150,6 +152,7 @@ internal static unsafe class Missions
     {
         DenReturns.LoadedKey = key;
         if (!On) return;
+        _ramzaDone = false;
         _kind = Kind.None; _turnsStarted = false; _row = 0; _slot = -1; _turns = 0; _turnUnit = -1; _startEnemies = 0; _text = 0;
         _wave.Clear(); _waveDue = false; _survived = false; _lastTurn = -1;
         _bonus = Bonus.None; _bonusLost = false; _leaderFirst = false; _quickTurns = 0; _noKoOwed = false;
@@ -556,6 +559,23 @@ internal static unsafe class Missions
         return r;
     }
 
+    // Regabond 2027-01-01 "increase Ramza's HP for the next test run": Tests\ramzahp.txt. At the first turn of a battle,
+    // Ramza (character id 1-3, unit +0) in records 16-20 gets max HP x5 (up to 999) and full HP. Battle only: the save
+    // record is not touched.
+    private static bool RamzaHp, _ramzaDone;
+    private static void BoostRamza()
+    {
+        _ramzaDone = true;
+        for (int i = 16; i <= 20; i++)
+        {
+            byte* u = (byte*)(_b + Units + i * URec);
+            if (u[1] == 0xFF || u[0] < 1 || u[0] > 3) continue;
+            ushort max = *(ushort*)(u + 0x32), hp = (ushort)Math.Min(999, max * 5);
+            *(ushort*)(u + 0x32) = hp; *(ushort*)(u + 0x30) = hp;
+            if (BattleLog.On) BattleLog.Write($"test: Ramza (unit {i}) max HP {max} -> {hp}");
+        }
+    }
+
     private static void Chests()
     {
         foreach (int s in _fieldChests)
@@ -594,6 +614,7 @@ internal static unsafe class Missions
     {
         int r = _turn!.OriginalFunction(ct, unit);
         if (_kind == Kind.Treasure) try { r = ChestNotCrystal(unit, r); } catch { }
+        if (RamzaHp && !_ramzaDone) try { BoostRamza(); } catch { }
         if (_kind == Kind.None) return r;
         try
         {

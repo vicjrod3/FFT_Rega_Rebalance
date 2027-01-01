@@ -68,7 +68,7 @@ ROWS = {  # item id: (name, wanted row content)
     # (the set is sold after Kill Elmdor, chapter 4). Regabond 2026-12-31: the Gloves grant Dual Wield (code, GearEffects)
     # and their PA +2 / MA +2 is split over the Helm and the Armor (the Shield can't take any: the caps).
     140: ('Genji Shield', full(ImmuneStatus='Vampire')),          # the master can't be bitten (1 point, evasion 38/6 kept)
-    155: ('Genji Helm', full(PABonus=1, MABonus=1, ImmuneStatus='Blind, Sleep')),  # a night lord: sees in the dark, never sleeps
+    155: ('Genji Helm', full(PABonus=1, MABonus=1, ImmuneStatus='Confuse, Berserk')),  # G1 (Regabond 2027-01-01): samurai focus
     183: ('Genji Armor', full(PABonus=1, MABonus=1, StartingStatus='Regen', ImmuneStatus='Doom')),  # undying: Regen at battle start, immune Doom
     216: ('Genji Gloves', full()),                                # no table bonus: Dual Wield comes from code
     292: ('Vanguard Helm', full(InnateStatus='Protect', ImmuneStatus='Stop')),  # B5g

@@ -708,7 +708,7 @@ My calls inside it:
 
 ## 2026-12-31: Genji Gloves grant Dual Wield (Regabond)
 - The Gloves set the Dual Wield bit after each equipment rebuild. Their PA +2 / MA +2 is split over the Helm and the Armor, +1 each on both.
-- Kept the Helm's built traits (immune Blind, Sleep). G1 (Confuse, Berserk) is still Regabond's call. The Shield gets no stats because of the caps.
+- Kept the Helm's built traits (immune Blind, Sleep). G1 (Confuse, Berserk) was Regabond's call: built 2027-01-01. The Shield gets no stats because of the caps.
 - Caps still hold: PA +5, MA +7, Speed +3.
 
 ## 2026-12-31: Genji set Legendary, awarded for beating Elmdor (Regabond)

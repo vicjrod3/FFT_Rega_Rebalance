@@ -99,7 +99,7 @@
       <MoveBonus>0</MoveBonus>
       <JumpBonus>0</JumpBonus>
       <InnateStatus>None</InnateStatus>
-      <ImmuneStatus>Blind, Sleep</ImmuneStatus>
+      <ImmuneStatus>Confuse, Berserk</ImmuneStatus>
       <StartingStatus>None</StartingStatus>
       <AbsorbElements>None</AbsorbElements>
       <NullifyElements>None</NullifyElements>
