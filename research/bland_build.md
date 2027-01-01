@@ -128,6 +128,15 @@ keeps its budget; chapter 4 timing; the caps PA +5, MA +7 and Speed +3 hold. G1 
 | G7 | Genji Armor (alt) | keep Regen at battle start and immune Doom | vampire (built now) | table | as built |
 | G8 | Genji Shield | keep immune Vampire | vampire (built now) | table | as built |
 
+## Shop audit batch (Regabond 2027-01-01: "All"; built, untested)
+research/shop_audit.md B31-B38, each on its own row (120-126) except the Diamond Bracelet (row 82, the Diamond family):
+- Bracers PA +1, immune Disable; Circlet MA +1, immune Charm (was PA +1); Wizard's Hat MA +1, immune Toad.
+- Wizard's Robe MA +1, immune Berserk, evasion 1/9 -> 1/6 (robe budget, 3 points); Magepower Gloves MA +1, immune Silence.
+- Celebrant's Miter MA +2, immune Undead; Diamond Bracelet Protect at battle start (drops PA +1, MA +1).
+- Carabineer Mail: can't be knocked back (code, StandFast's knockback step).
+- S2 Red Hood halves Fire (own row 121; was immune Vampire on the Vampire Cape's row 67).
+- Stacking maxima unchanged (tools/stacking_audit.py).
+
 ## Pending (not built)
 
 | Ref | Item | What | Why not yet |

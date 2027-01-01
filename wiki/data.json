@@ -631,8 +631,8 @@
    "name": "Ninja Blade",
    "kind": "Weapon",
    "family": "NinjaBlade",
-   "chapter": "Ch3",
-   "source": "Chapter3_Start",
+   "chapter": "Ch2",
+   "source": "Chapter2_SaveAgrias",
    "unlock_level": 27,
    "price": 960,
    "wotl": false,
@@ -2625,8 +2625,8 @@
    "name": "Dragon Rod",
    "kind": "Weapon",
    "family": "Rod",
-   "chapter": "rare",
-   "source": "not sold",
+   "chapter": "Ch4",
+   "source": "Chapter4_Bethla",
    "unlock_level": null,
    "price": 6600,
    "wotl": false,
@@ -3371,8 +3371,8 @@
    "name": "Glacial Gun",
    "kind": "Weapon",
    "family": "Gun",
-   "chapter": "rare",
-   "source": "not sold",
+   "chapter": "Ch3",
+   "source": "Chapter3_SaveRafa",
    "unlock_level": null,
    "price": 10,
    "wotl": false,
@@ -3414,8 +3414,8 @@
    "name": "Blaze Gun",
    "kind": "Weapon",
    "family": "Gun",
-   "chapter": "rare",
-   "source": "not sold",
+   "chapter": "Ch4",
+   "source": "Chapter4_Start",
    "unlock_level": null,
    "price": 10,
    "wotl": false,
@@ -3457,8 +3457,8 @@
    "name": "Blaster",
    "kind": "Weapon",
    "family": "Gun",
-   "chapter": "rare",
-   "source": "not sold",
+   "chapter": "Ch4",
+   "source": "Chapter4_Bethla",
    "unlock_level": null,
    "price": 10,
    "wotl": false,
@@ -4181,8 +4181,8 @@
    "name": "Faerie Harp",
    "kind": "Weapon",
    "family": "Instrument",
-   "chapter": "rare",
-   "source": "not sold",
+   "chapter": "Ch4",
+   "source": "Chapter4_Bethla",
    "unlock_level": null,
    "price": 16500,
    "wotl": false,
@@ -6790,7 +6790,7 @@
    "bonuses": {
     "PA": 1
    },
-   "abilities": "HP +70; PA +1",
+   "abilities": "HP +16; MA +1; immune Charm",
    "feature_score": 1.0,
    "effective_hp": {
     "front": 257,
@@ -6808,8 +6808,8 @@
    "name": "Crystal Helm",
    "kind": "Head",
    "family": "Helmet",
-   "chapter": "Ch4",
-   "source": "Chapter4_Bethla",
+   "chapter": "Ch3",
+   "source": "Chapter3_SaveRafa",
    "unlock_level": 44,
    "price": 3900,
    "wotl": false,
@@ -7059,7 +7059,7 @@
    "bonuses": {
     "Immune": "Vampire"
    },
-   "abilities": "HP +16; immune Vampire",
+   "abilities": "HP +10; halves Fire",
    "feature_score": 0.5,
    "effective_hp": {
     "front": 91,
@@ -7151,7 +7151,7 @@
    "bonuses": {
     "MA": 1
    },
-   "abilities": "HP +26; MA +1",
+   "abilities": "HP +10; MA +1; immune Toad",
    "feature_score": 1.0,
    "effective_hp": {
     "front": 142,
@@ -7289,7 +7289,7 @@
    "bonuses": {
     "MA": 2
    },
-   "abilities": "HP +36; MA +2",
+   "abilities": "HP +10; MA +2; immune Undead",
    "feature_score": 2.0,
    "effective_hp": {
     "front": 198,
@@ -8089,7 +8089,7 @@
    "bonuses": {
     "Immune": "Immobilize"
    },
-   "abilities": "HP +176; immune Immobilize",
+   "abilities": "HP +36; immune Immobilize; can't be knocked back",
    "feature_score": 0.2,
    "effective_hp": {
     "front": 421,
@@ -9089,7 +9089,7 @@
    "bonuses": {
     "MA": 2
    },
-   "abilities": "HP +48; MA +2; item evasion 0/8 (all sides); MP +36",
+   "abilities": "HP +16; MA +1; immune Berserk; item evasion 1/6 (all sides); MP +36",
    "feature_score": 3.4,
    "effective_hp": {
     "front": 124,
@@ -9847,7 +9847,7 @@
    "bonuses": {
     "MA": 2
    },
-   "abilities": "MA +2",
+   "abilities": "MA +1; immune Silence",
    "feature_score": 2.0,
    "effective_hp": {
     "front": "x1.00",
@@ -9896,7 +9896,7 @@
    "bonuses": {
     "PA": 2
    },
-   "abilities": "PA +2",
+   "abilities": "PA +1; immune Disable",
    "feature_score": 2.0,
    "effective_hp": {
     "front": "x1.00",
@@ -9963,8 +9963,8 @@
    "name": "Protect Ring",
    "kind": "Accessory",
    "family": "Ring",
-   "chapter": "Ch2",
-   "source": "Chapter2_MeetDraclau",
+   "chapter": "Ch3",
+   "source": "Chapter3_SaveRafa",
    "unlock_level": 21,
    "price": 1400,
    "wotl": false,
@@ -10207,7 +10207,7 @@
     "PA": 1,
     "MA": 1
    },
-   "abilities": "PA +1; MA +1",
+   "abilities": "starts with Protect",
    "feature_score": 2.0,
    "effective_hp": {
     "front": "x1.00",

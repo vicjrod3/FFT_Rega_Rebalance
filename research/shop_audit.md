@@ -6,8 +6,10 @@ didn't leave any boring armors did we?"
 **Read from:** our `FFTIVC/tables/enhanced/ItemData.xml` (identical to `Options/Base`), `ItemShopsData.xml`,
 `ItemEquipBonusData.xml`, `ItemArmorData.xml`, the game exe's item records (read-only: shop step at +10, 16 and up =
 never sold) and research/item_sources.tsv. Checked against research/gear_rules.md and the threat table in
-research/shields_cloaks.md. **No table was changed.** Proposals S1.. (shops) and B31.. (plain gear; the bland list
-ended at B30) are for Regabond.
+research/shields_cloaks.md. Proposals S1.. (shops) and B31.. (plain gear; the bland list ended at B30).
+
+**Built 2027-01-01 (Regabond: "All"):** S2-S9 and B31-B38, commit 2550d13 (tools/bland_build.py: ROWS, SHOP, TEXT;
+B38 in StandFast.cs). S1 withdrawn. Untested in game. Enemy-side effects: research/enemy_gear_audit.md.
 
 ## 1. What opens when
 
