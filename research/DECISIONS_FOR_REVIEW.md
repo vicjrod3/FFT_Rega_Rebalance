@@ -136,14 +136,15 @@ Each entry: the question, what I chose, why. Everything here can be changed with
 - Grid font sizes: values 86% and labels 70% of the row's "Lv." text size, set in the pieces' size fields. Guess
   from the "Next" vs number comparison; the log prints the sizes used.
 
-## 14. Unique tag (Regabond, 2026-12-26; proposal, not built)
+## 14. Unique tag (Regabond, 2026-12-26; built in 2.24.3 / 2.25.0, see section 15; Cursed Ring OK'd by Regabond 2027-01-01)
 - Unique = can be had at most twice per playthrough (story steals, trophies, joining gear, Move-Find tiles), none
   repeatable (shop, Den products, random-battle steals). Independent of Legendary; an item can be both.
 - Display: no marker for Unique (Regabond). The tier line reads "Tier: Unique" or "Tier: Legendary, Unique"; the star
   stays Legendary's alone.
 - Lists in research/legendary_sources.md: 18 vanilla items both (+ the WotL items, which have no repeatable source
   unless the WotL shops option is on), Save the Queen and Yoichi Bow Legendary only, Rod of Faith, Ninja Gear and
-  Cursed Ring Unique only. Waiting on Regabond's OK before the item text changes.
+  Cursed Ring Unique only. Built: tools/item_tiers.py UNIQUE; the Cursed Ring's text ends "Tier: Unique" in every
+  item.en copy (checked 2027-01-01).
 
 ## 15. Unique retag and WotL routes (2.25.0)
 - Regabond: Rendezvous replays are repeatable. Unique kept on 15 items (list in research/wotl_item_acquisition.md).
