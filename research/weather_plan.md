@@ -53,7 +53,7 @@ Set at the map load's last step of a story battle (battle key at +0x1856930, map
 | # | Battle | Weather | Built |
 |---|---|---|---|
 | 1 | 433 Riovanes Castle Roof | storm | yes |
-| 2 | "Mount Bervenia story battle" | firestorm | **no: there is no story battle on Mount Bervenia** (443 is Bervenia Free City, a town). Waiting for Regabond's call. |
+| 2 | "Mount Bervenia story battle" | firestorm | **dropped** (Regabond 2027-01-01: "Drop it"): there is no story battle on Mount Bervenia; 443 is Bervenia Free City, a town, which keeps its normal weather. |
 | 3 | 414 Golgollada Gallows | fog | yes |
 | 4 | 448 / 449 / 450 Fort Besselat (south wall, north wall, sluice) | storm | yes |
 | 5 | 453 Lake Poescas | fog | yes |

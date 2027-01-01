@@ -206,3 +206,21 @@ Why it isn't built yet:
 Proposal (for Regabond's pick): R5 = "Find 2 hidden treasures!"; rolls only on maps with 2+ untaken item tiles; every
 party unit can pick up during that battle; win at 2 pickups (defeating all enemies still wins); a hook on
 MoveFind_TakeItem counts pickups. Needs one live check of the +158 bit first.
+
+## R5 treasure hunt: built 2027-01-01 as chests (untested win)
+Regabond: "lets not make it a hidden item" and "lets have it be a chest on the field. and/or specific enemies have it".
+The Move-Find version was built, then taken out before it shipped.
+- **What the player sees:** the banner "Open 2 chests!" (with "N foe(s) carry one." when some do). Each battle has 2 or 3
+  treasures: 1 or 2 chests on the field from the first turn, and the rest carried by marked enemies. A carrier drops its
+  chest the moment it falls.
+- **How:** a field chest is an enemy (its spot always filled) that gets the game's own Chest status plus KO at the first turn
+  start. This goes through Battle_StatusResolve(slot, 1), the same path as the event status command. Chest alone on a
+  standing unit hung the battle at its turn, so KO goes with it. A carrier gets Chest when it is KO'd. A chest holds one
+  of the unit's equipment items, or a random potion-type item for a monster (ChestItemWhenNothingIsHeld,
+  skeewirt/fft-tic-reference).
+- **Opening:** stepping on a chest is the game's own pickup. When the chest unit leaves the field, the unit standing on its
+  tile opened it. The party's count goes toward the win (2 wins the battle). An enemy that gets there first takes that
+  chest, and it is lost. Once too few chests are left, the battle is "defeat all" as usual.
+- **Seen in game (Mandalia):** two chests made at the first turn. The battle ran on (after the KO fix). **Not yet seen:**
+  a party unit opening one, and the win at 2. The chests started 10 tiles from the party. Tests\missionkind.txt
+  ("Treasure") plus missionsalways.txt force it.
