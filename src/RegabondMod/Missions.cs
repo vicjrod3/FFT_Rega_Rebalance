@@ -84,6 +84,7 @@ internal static unsafe class Missions
     private static bool _bonusLost, _leaderFirst;
     private static int _quickTurns, _gilStart = -1;
     private static bool _noKoOwed;
+    private static int _lastEncounter;
 
     public static void Install(ExeImage exe, IReloadedHooks hooks, nint b, string modDir, Action<string, bool> log, List<object> keep)
     {
@@ -160,6 +161,11 @@ internal static unsafe class Missions
         _gilStart = GilLog.Current; _found = 0; _lost = 0; _treasureWon = false; _fieldChests.Clear(); _chests.Clear();
         *_override = 0;
         if (e == null || !RandomSquads.IsRandomPlace(key)) return;
+        // a random battle continued from a mid-battle save has no new world-map encounter: no mission, bonus or chests
+        // (2027-01-01: a Continue rolled a treasure hunt again and slew 3 of the resumed battle's units)
+        if (Weather.EncounterHooked && Weather.Encounters == _lastEncounter)
+        { if (BattleLog.On) BattleLog.Write($"mission: battle {key} continued from a save - no mission"); return; }
+        _lastEncounter = Weather.Encounters;
         if (Enabled.Count > 0 && (_always || Rng.Next(OneIn) == 0))
         {
             var kinds = new List<Kind>(Enabled);
@@ -521,9 +527,10 @@ internal static unsafe class Missions
     {
         var empty = new List<int>();
         for (int u = 0; u < 16; u++) if (e[u * UnitSize] == 0) empty.Add(u);
-        if (empty.Count < n || spots.Count < 2 || spots.Count + n > 11) return false;
+        if (empty.Count < n || spots.Count < 2 || spots.Count + n > 11)
+        { if (BattleLog.On) BattleLog.Write($"mission: no chests - {empty.Count} empty entries, {spots.Count} enemy spots"); return false; }
         var tiles = ChestTiles(e, spots, n, far);
-        if (tiles.Count < n) return false;
+        if (tiles.Count < n) { if (BattleLog.On) BattleLog.Write($"mission: no chests - only {tiles.Count} free tiles"); return false; }
         // Regabond 2027-01-01: the treasure corpses are humans of random generic jobs. A look is gender + job (as in
         // RandomSquads); a new look is added only while the formation has fewer than 4, else a human look already there is
         // reused; with neither, no chests (another mission is rolled)
@@ -544,7 +551,12 @@ internal static unsafe class Missions
                 var hl = looks.Where(l => l.Item1 is 0x80 or 0x81 && l.Item2 is >= 0x4A and <= 0x5C).ToList();
                 bodies.Add(hl[Rng.Next(hl.Count)]);
             }
-            else return false;
+            else
+            {   // no room for a human look (4 looks, all monsters): the body is one of the formation's own monsters; the
+                // worn item is still picked as for a random generic job, and the chest gives it
+                int m = spots[Rng.Next(spots.Count)][0];
+                bodies.Add((e[m * UnitSize], e[m * UnitSize + 0x0A]));
+            }
         }
         int tpl = human.Count > 0 ? human[Rng.Next(human.Count)] : spots[0][0];
         _chestLoot.Clear();
@@ -554,7 +566,8 @@ internal static unsafe class Missions
             byte* x = e + u * UnitSize, t = e + tpl * UnitSize;
             for (int q = 0; q < UnitSize; q++) x[q] = t[q];
             x[0] = bodies[i].g; x[0x0A] = bodies[i].job;
-            _chestLoot[u] = far ? Loot(bodies[i].job, 0, 3) : Loot(bodies[i].job, LootBelowMin, LootBelowMax);   // R4's a bit better
+            byte lj = bodies[i].g is 0x80 or 0x81 ? bodies[i].job : (byte)(0x4A + Rng.Next(0x5A - 0x4A + 1));
+            _chestLoot[u] = far ? Loot(lj, 0, 3) : Loot(lj, LootBelowMin, LootBelowMax);   // R4's a bit better
             x[24] = (byte)((t[24] & 0x3F) | 0x80);                             // always placed
             x[25] = (byte)tiles[i].x; x[26] = (byte)tiles[i].y; x[27] = (byte)(t[27] & 0x7F);
             x[0x1E] = 0; x[0x1F] = 0; x[0x20] = 0xFF;                           // no spoils, own unit id

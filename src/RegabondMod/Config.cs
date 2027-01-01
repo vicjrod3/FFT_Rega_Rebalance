@@ -222,6 +222,13 @@ public class Config : Configurable<Config>
                  "Off: the game's jobs only.")]
     [DefaultValue(OnOff.On)]
     public OnOff PrestigeJobs { get; set; } = OnOff.On;
+
+    [Category("Battle pacing")]
+    [DisplayName("HP cap 9999")]
+    [Description("On (default, Regabond 2027-01-01): max HP and MP go up to 9999 (vanilla 999), and one hit can deal up to 9999 " +
+                 "damage (vanilla 999). Off: the game's 999 caps.")]
+    [DefaultValue(OnOff.On)]
+    public OnOff HpCap { get; set; } = OnOff.On;
 }
 
 /// <summary>Json-backed settings (adapted from the FFT Multiplayer mod, MIT-0).</summary>

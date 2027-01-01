@@ -45,12 +45,15 @@ internal static unsafe class HpCapTest
     [DllImport("kernel32.dll")]
     private static extern bool VirtualProtect(nint address, nuint size, uint protect, out uint old);
 
-    public static void Install(ExeImage exe, IReloadedHooks hooks, nint baseAddress, string modDir, Action<string, bool> log)
+    public static void Install(ExeImage exe, IReloadedHooks hooks, nint baseAddress, string modDir, Action<string, bool> log, bool option)
     {
         string flag = Path.Combine(modDir, "Tests", "hpcap.txt");
-        if (!File.Exists(flag)) return;
-        int boost = 1500;
-        try { string s = File.ReadAllText(flag).Trim(); if (s.Length > 0 && int.TryParse(s, out int n)) boost = Math.Clamp(n, 0, Cap); } catch { }
+        // Regabond 2027-01-01 "HP cap should be just active by default": the Configure Mod option (default On) lifts the caps;
+        // Tests\hpcap.txt still works, and only its number (when set) boosts the first player unit for a screen check
+        bool file = File.Exists(flag);
+        if (!option && !file) return;
+        int boost = file ? 1500 : 0;
+        if (file) try { string s = File.ReadAllText(flag).Trim(); if (s.Length > 0 && int.TryParse(s, out int n)) boost = Math.Clamp(n, 0, Cap); } catch { }
         nint st = exe.Find(StatSig), eq = exe.Find(EquipSig), sh = exe.Find(ShowSig);
         if (st == 0 || eq == 0 || sh == 0) { log("HP cap test: a cap site wasn't found - HP stays capped at 999.", true); return; }
         // the stat cap is built as (flag ? -1 : 0) & 0xFC18 + 999; keep the flagged path at 0xFFFF
@@ -70,8 +73,8 @@ internal static unsafe class HpCapTest
             if (d != 0 && *(int*)(d + 1) == 1000 && Patch(d + 1, Cap + 1)) stat.Add($"0x{d - baseAddress:X}");
         }
         BattleLog.Write($"HP cap test: status screen copies {Cap} at {stat.Count} of {StatusSigs.Length} sites ({string.Join(", ", stat)})");
-        log($"HP cap TEST ON: max HP/MP cap {Cap} (sites 0x{st - baseAddress:X}, 0x{eq - baseAddress:X}, 0x{sh - baseAddress:X}); " +
-            $"damage cap {Cap} at {dmg.Count} of {DamageSigs.Length} sites ({string.Join(", ", dmg)}). Delete Tests\\hpcap.txt to turn it off." +
+        log($"HP cap {(file ? "TEST ON" : "on")}: max HP/MP cap {Cap} (sites 0x{st - baseAddress:X}, 0x{eq - baseAddress:X}, 0x{sh - baseAddress:X}); " +
+            $"damage cap {Cap} at {dmg.Count} of {DamageSigs.Length} sites ({string.Join(", ", dmg)}). Configure Mod \"HP cap 9999\" turns it off." +
             (boost > 999 ? $" The first player unit in battle gets {boost} HP." : ""), true);
         // 2027-01-01: the status-screen text probe (a hook on every text the game sets) is no longer installed: it was a
         // one-off diagnostic, it did work on every UI text, and the game crashed at a battle start with it on.

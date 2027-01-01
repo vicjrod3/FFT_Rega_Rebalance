@@ -375,9 +375,10 @@ for Battle (Tutorial lessons, written by `tools/guide_text.py`).
   outdoor story battles. Details: [research/weather_plan.md](research/weather_plan.md).
 - **Items / jobs / rewards**: Lion's Heart, Saint's Candle, Hare's Foot, Ash of Doubt, Oil Flask; Dark Knight and Onion
   Knight by job levels on job-screen page two; Ribbon won at Riovanes Castle Roof; Rare pass.
-- **HP cap lift (test only)**: `src/RegabondMod/HpCapTest.cs`, on with `Tests\hpcap.txt` (its number = HP given to the
-  first player unit; 0 = lift only): max HP/MP and damage caps 999 -> 9999. Research: [research/hp_cap.md](research/hp_cap.md).
-  `Tests\ramzahp.txt` (Ramza max HP x5 for test runs) uses 9999 while it is on, else 999.
+- **HP cap 9999** (Configure Mod, on since 2027-01-01): `src/RegabondMod/HpCapTest.cs`: max HP/MP and damage caps
+  999 -> 9999; the status page shows the full number (seen: 1113/1590). `Tests\hpcap.txt` with a number still boosts the first player unit for a screen check. Research: [research/hp_cap.md](research/hp_cap.md).
+  `Tests\ramzahp.txt` (Ramza max HP x5 for test runs) uses 9999 while it is on, else 999. A random battle continued
+  from a mid-battle save gets no mission (no new world-map encounter since the last one).
 - **Zodiac compatibility tiles**: whole-tile colours (green 150%, blue 125%, white neutral, red 75%) instead of the
   small squares; green and blue step aside for a target range. The R14 hold tile is orange. See [research/zodiac_indicator.md](research/zodiac_indicator.md).
 - **Genji Helm (G1)**: immune Confuse and Berserk (was Blind and Sleep); PA +1, MA +1 kept.

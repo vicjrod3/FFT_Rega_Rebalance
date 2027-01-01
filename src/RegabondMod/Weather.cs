@@ -91,6 +91,7 @@ internal static unsafe class Weather
         _result = (byte**)(baseAddress + 0x186AF70);   // g_BattleActionBlock (the R of the formula blocks)
         _mode = (int*)(baseAddress + BattleModeRva);
         _roll = hooks.CreateHook<RollFn>(_rollFn = OnRoll, (long)roll).Activate();
+        EncounterHooked = true;
         _cmd = hooks.CreateHook<CmdFn>(_cmdFn = OnWeatherCmd, (long)cmd).Activate();
         _elem = hooks.CreateHook<VoidFn>(_elemFn = OnElem, (long)elem).Activate();
         // Fog's -1 reach replaced 2027-01-01 by a miss chance from 3+ tiles (EvasionHooks.Fog); Tests\fogreach.txt keeps the old rule
@@ -241,9 +242,14 @@ internal static unsafe class Weather
         catch (IOException) { }
     }
 
+    /// <summary>World-map encounters started since the game was launched (Missions: a random battle loaded with no new
+    /// encounter is one resumed from a mid-battle save). EncounterHooked: the count is kept.</summary>
+    public static int Encounters; public static bool EncounterHooked;
+
     private static int OnRoll(int location, int road, byte fixedRoll)
     {
         int r = _roll!.OriginalFunction(location, road, fixedRoll);
+        if (r == 1) Encounters++;
         if (r != 1 || _off) return r;
         try
         {

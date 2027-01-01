@@ -31,6 +31,7 @@ At a glance (default first):
 | Text | Regabond / Vanilla / RegabondPlusScaling | ability.en, item.en, jobcommand.en, job.en |
 | Brave/Faith stacks (on by default since 2027-01-01) | On / Off | DLL hooks: Brave and Faith shift in battle, nothing kept (see below) |
 | Prestige jobs (on by default since 2027-01-01) | On / Off | DLL hooks: 5 prestige jobs for generics on the job screen's page two (see below) |
+| HP cap 9999 (on by default since 2027-01-01) | On / Off | DLL patches: max HP/MP and one hit's damage capped at 9999 (vanilla 999) |
 
 **How options overlap:**
 - **Ability JP costs = Vanilla** includes Evasive Stance and Aim +20, so the separate JP-cost setting then makes no
