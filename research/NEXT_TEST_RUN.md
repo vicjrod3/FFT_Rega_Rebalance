@@ -429,3 +429,12 @@ With Logs\enable.txt:
       ... on the field").
 28. **E14 + Prestige looks:** with Tests\hdlooks.txt, the console no longer says "HD looks (test): left off - 0x26E88B";
     prestige-job portraits in battle still show their parent job's face.
+29. **Ribbon and the rare pass (2027-01-01):** no shop sells the Ribbon (Ch4 shops); winning Riovanes Castle Roof lists
+    it on the victory page ("Ribbon award: battle 433 won"). Ragnarok shows Lv 97 in the shop/item info if shown there.
+30. **Mission bonuses R7-R9** - make `Tests\bonusalways.txt` (delete afterwards). The banner ends with "Bonus: ...".
+    - **R7 nobody falls:** win with nobody down: the victory page's gil is 25% higher ("mission bonus: nobody fell - gil
+      X + Y"). Let a unit fall in another run: "no bonus".
+    - **R8 win fast:** "win within N party turns" at the start; a win in time logs "N GJP to K unit(s)" and the units'
+      pool grows by 100.
+    - **R9 leader falls first:** with "Defeat the leader!" and a human leader, beat it first: one of its items is on the
+      victory page.

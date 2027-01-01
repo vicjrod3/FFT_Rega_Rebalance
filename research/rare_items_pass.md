@@ -10,12 +10,10 @@ before; the same was done to other high-level vanilla items, so they get a pass.
   are a Ch1 shop row and move-find rows, which look like a data quirk of the extended table (shop step 1 in the exe's
   extended record, but it isn't in any shop list we've seen). Worth a look in game.
 - Row 51 Ribbon (171): no longer sold (the Ch4 shop entry is gone, so the vanilla "never sold" applies); Rare stays.
-  It can still be poached (rare poach, Wild Boar). Earned source, for Regabond to pick:
-  1. **Limberry Castle Gate (ENTD 454, Ch4):** beating Celia and Lettie lists the Ribbon on the victory page, once per
-     save. Built as a stub: `Tests\ribbonaward.txt` (off by default; the file can hold another battle key).
-  2. **Riovanes Castle Roof (ENTD 433, Ch3):** the same award after the assassins' rooftop fight: earlier, so the
-     strongest status guard comes a chapter sooner.
-  3. Poach only (vanilla-like, rare and slow).
+  It can still be poached (rare poach, Wild Boar). **Earned at Riovanes Castle Roof (ENTD 433, Ch3)** (Regabond
+  2027-01-01, "Riovanes Castle Roof (Ch3)"): a win there lists the Ribbon on the victory page, once per save (a story
+  battle is won once; if no victory page lists it, the battle-end hook gives it). On by default;
+  `Tests\noribbonaward.txt` turns it off. (Other options were Limberry Castle Gate, ENTD 454, or poaching only.)
 - Rows 49-50 Hairband and Barrette stay sold from Ch4; row 53 Ring of Aptitude unchanged. Groups C and D otherwise as
   listed.
 

@@ -73,6 +73,15 @@ internal static unsafe class Missions
     private static bool _waveDue, _survived;
     private static int _lastTurn = -1;
 
+    // Secondary objectives R7-R9 (research/encounter_missions.md): a bonus on top of the win, rolled on its own.
+    public enum Bonus { None, NoKo, Quick, LeaderFirst }
+    public const int BonusOneIn = 3, NoKoGilPercent = 25, QuickJp = 100;
+    private static readonly List<Bonus> BonusEnabled = new();
+    private static bool _bonusAlways;
+    private static Bonus _bonus;
+    private static bool _bonusLost, _leaderFirst;
+    private static int _quickTurns;
+
     public static void Install(ExeImage exe, IReloadedHooks hooks, nint b, string modDir, Action<string, bool> log, List<object> keep)
     {
         string tests = Path.Combine(modDir, "Tests");
@@ -82,6 +91,10 @@ internal static unsafe class Missions
             if (!File.Exists(Path.Combine(tests, $"nomission_{f}.txt"))) Enabled.Add(k);
         _always = File.Exists(Path.Combine(tests, "missionsalways.txt"));
         _reinforce = !File.Exists(Path.Combine(tests, "noreinforcements.txt"));
+        if (!File.Exists(Path.Combine(tests, "nobonus.txt")))
+            foreach (var (k, f) in new[] { (Bonus.NoKo, "r7"), (Bonus.Quick, "r8"), (Bonus.LeaderFirst, "r9") })
+                if (!File.Exists(Path.Combine(tests, $"nobonus_{f}.txt"))) BonusEnabled.Add(k);
+        _bonusAlways = File.Exists(Path.Combine(tests, "bonusalways.txt"));
         if (!Same(b + ObjRead, ObjReadOrig) || !Same(b + GetTextRva, GetTextOrig) || !Same(b + PlaceRva, PlaceOrig) || !Same(b + OutcomeRva, OutcomeOrig))
         { log("Missions: left off - the game's code isn't the stock code (another mod or a game update).", true); return; }
         if (_reinforce && Same(b + ClaimRva, ClaimOrig)) _claim = hooks.CreateWrapper<ClaimFn>((long)(b + ClaimRva), out _);
@@ -107,6 +120,14 @@ internal static unsafe class Missions
         _outcome = hooks.CreateHook<OutcomeFn>(_outcomeFn = OnOutcome, (long)(b + OutcomeRva)).Activate();
         _turn = hooks.CreateHook<TurnStartFn>(_turnFn = OnTurnStart, (long)turnStart).Activate();
         keep.Add(_getText); keep.Add(_place); keep.Add(_outcome); keep.Add(_turn);
+        if (BonusEnabled.Count > 0 && ExtraSpoils.On)
+        {
+            ExtraSpoils.GilHooks.Add(OnVictoryGil);
+            ExtraSpoils.Providers.Add(LeaderSpoils);
+            log($"Mission bonuses (untested): {(_bonusAlways ? "every" : $"1 in {BonusOneIn}")} random battle gets one of {string.Join(", ", BonusEnabled)} " +
+                $"(no KO: +{NoKoGilPercent}% gil; quick win: +{QuickJp} GJP each; leader first: a piece of its gear).", false);
+        }
+        else if (BonusEnabled.Count > 0) log("Mission bonuses: left off - the victory list hook isn't there.", true);
         On = true;
         log($"Missions (untested): {(_always ? "every" : $"1 in {OneIn}")} random battle gets one of {string.Join(", ", Enabled)}" +
             (_reinforce ? $"; R13 reinforcements ({WaveSize}) with Leader (at half HP) and Survive (party turn {WaveTurn})." : "."), false);
@@ -115,24 +136,42 @@ internal static unsafe class Missions
     /// <summary>Called once per battle load with this battle's 16 entries, after Hard's edits.</summary>
     public static void Apply(byte* e, int key)
     {
+        DenReturns.LoadedKey = key;
         if (!On) return;
         _kind = Kind.None; _row = 0; _slot = -1; _turns = 0; _turnUnit = -1; _startEnemies = 0; _text = 0;
         _wave.Clear(); _waveDue = false; _survived = false; _lastTurn = -1;
+        _bonus = Bonus.None; _bonusLost = false; _leaderFirst = false; _quickTurns = 0;
         *_override = 0;
-        if (e == null || Enabled.Count == 0 || !RandomSquads.IsRandomPlace(key)) return;
-        if (!_always && Rng.Next(OneIn) != 0) return;
-        var kinds = new List<Kind>(Enabled);
-        while (kinds.Count > 0 && _kind == Kind.None)
+        if (e == null || !RandomSquads.IsRandomPlace(key)) return;
+        if (Enabled.Count > 0 && (_always || Rng.Next(OneIn) == 0))
         {
-            Kind k = kinds[Rng.Next(kinds.Count)];
-            kinds.Remove(k);
-            if (Set(e, k)) _kind = k;
+            var kinds = new List<Kind>(Enabled);
+            while (kinds.Count > 0 && _kind == Kind.None)
+            {
+                Kind k = kinds[Rng.Next(kinds.Count)];
+                kinds.Remove(k);
+                if (Set(e, k)) _kind = k;
+            }
+            if (_kind != Kind.None)
+            {
+                *_override = _row;
+                if (_reinforce && _kind is Kind.Leader or Kind.Survive) Hide(e);
+                if (BattleLog.On) BattleLog.Write($"mission: battle {key}: {_kind}{(_slot >= 0 ? $" (entry {_slot})" : "")}, banner row {_row}" +
+                                                  (_wave.Count > 0 ? $", reinforcements: entries {string.Join(",", _wave)}" : ""));
+            }
         }
-        if (_kind == Kind.None) return;
-        *_override = _row;
-        if (_reinforce && _kind is Kind.Leader or Kind.Survive) Hide(e);
-        if (BattleLog.On) BattleLog.Write($"mission: battle {key}: {_kind}{(_slot >= 0 ? $" (entry {_slot})" : "")}, banner row {_row}" +
-                                          (_wave.Count > 0 ? $", reinforcements: entries {string.Join(",", _wave)}" : ""));
+        if (BonusEnabled.Count > 0 && (_bonusAlways || Rng.Next(BonusOneIn) == 0))
+        {
+            var fit = BonusEnabled.Where(k => k != Bonus.LeaderFirst || _kind == Kind.Leader && e[_slot * UnitSize + 0x0A] < 0x5E).ToList();
+            if (fit.Count > 0)
+            {
+                _bonus = fit[Rng.Next(fit.Count)];
+                string line = _bonus switch { Bonus.NoKo => "nobody falls", Bonus.Quick => "win fast", _ => "leader falls first" };
+                string head = _kind == Kind.None ? "Defeat all enemies!" : Marshal.PtrToStringUTF8(_text) ?? "";
+                _text = Text($"{head} Bonus: {line}");
+                if (BattleLog.On) BattleLog.Write($"mission bonus: battle {key}: {_bonus}");
+            }
+        }
     }
 
     /// <summary>Random formations put pairs of coin-flip enemies (presence 0x40) on one tile, and the game drops the later
@@ -252,7 +291,7 @@ internal static unsafe class Missions
 
     private static nint OnGetText(uint id, int* style)
     {
-        if (_kind != Kind.None && _text != 0 && id == _row)
+        if (_text != 0 && id == _row)
         {
             if (style != null) *style = 0;
             return _text;
@@ -271,6 +310,17 @@ internal static unsafe class Missions
                 int* flags = (int*)(_b + Units + _slot * URec + UFlags);
                 *flags |= _kind == Kind.Leader ? 0x10 : 0x04;
             }
+            if (_bonus == Bonus.Quick)
+            {
+                int foes = 0;
+                for (int i = 0; i < 16; i++)
+                {
+                    byte* u = (byte*)(_b + Units + i * URec);
+                    if (u[1] != 0xFF && (u[USide] & 0x30) != 0) foes++;
+                }
+                _quickTurns = Math.Max(4, foes + 2);
+                if (BattleLog.On) BattleLog.Write($"mission bonus: win within {_quickTurns} party turns ({foes} enemies)");
+            }
             if (_kind == Kind.Rout)
             {
                 _startEnemies = 0;
@@ -288,6 +338,7 @@ internal static unsafe class Missions
     private static int OnOutcome()
     {
         int r = _outcome!.OriginalFunction();
+        if (_bonus is Bonus.NoKo or Bonus.LeaderFirst && !_bonusLost) try { Track(); } catch { }
         if (r == 1 && _kind == Kind.Leader && _wave.Count > 0 && !_waveDue)
         {
             byte* l = (byte*)(_b + Units + _slot * URec);
@@ -339,8 +390,8 @@ internal static unsafe class Missions
             if (s == _lastTurn) return r;                             // the same turn met again (2026-12-31 run: turns 4-6 came 5 s apart)
             _lastTurn = s;
             if (_waveDue && _wave.Count > 0) Reveal();
-            if (_kind != Kind.Survive) return r;
-            if (_turns >= SurviveTurns) { _survived = true; return r; }   // the Nth turn is over
+            if (_kind != Kind.Survive && _bonus != Bonus.Quick) return r;
+            if (_kind == Kind.Survive && _turns >= SurviveTurns) { _survived = true; return r; }   // the Nth turn is over
             byte* u = (byte*)unit;
             if ((u[USide] & 0x38) != 0x08) return r;                  // party side, player-controlled
             if (_turnUnit < 0) _turnUnit = s;
@@ -351,11 +402,78 @@ internal static unsafe class Missions
                 _turnUnit = s;
             }
             _turns++;
-            if (BattleLog.On) BattleLog.Write($"mission: survive turn {_turns}/{SurviveTurns} (unit {s})");
-            if (_turns == WaveTurn && _wave.Count > 0) _waveDue = true;   // revealed at the next turn start
+            if (BattleLog.On) BattleLog.Write(_kind == Kind.Survive ? $"mission: survive turn {_turns}/{SurviveTurns} (unit {s})" : $"mission bonus: party turn {_turns}/{_quickTurns} (unit {s})");
+            if (_kind == Kind.Survive && _turns == WaveTurn && _wave.Count > 0) _waveDue = true;   // revealed at the next turn start
         }
         catch { }
         return r;
+    }
+
+    private static bool Down(byte* u) => *(ushort*)(u + 0x30) == 0 || (u[0x61] & 0x60) != 0 || (u[0x62] & 0x01) != 0;
+
+    /// <summary>After each action: R7 fails when a player-controlled unit is down; R9 is decided by the first enemy down.</summary>
+    private static void Track()
+    {
+        bool leaderDown = false, otherDown = false;
+        for (int i = 0; i < 21; i++)
+        {
+            byte* u = (byte*)(_b + Units + i * URec);
+            if (u[1] == 0xFF || !Down(u)) continue;
+            if (_bonus == Bonus.NoKo && (u[USide] & 0x38) == 0x08) { _bonusLost = true; if (BattleLog.On) BattleLog.Write($"mission bonus: unit {i} fell - no bonus"); return; }
+            if (_bonus == Bonus.LeaderFirst && (u[USide] & 0x30) != 0) { if (i == _slot) leaderDown = true; else otherDown = true; }
+        }
+        if (_bonus != Bonus.LeaderFirst || _leaderFirst || !(leaderDown || otherDown)) return;
+        if (leaderDown) _leaderFirst = true; else _bonusLost = true;
+        if (BattleLog.On) BattleLog.Write(leaderDown ? "mission bonus: the leader fell first" : "mission bonus: another enemy fell before the leader - no bonus");
+    }
+
+    /// <summary>Victory list (a won battle only; ExtraSpoils): R7 adds to the battle's gil, R8 gives GJP to the party's
+    /// units on the field (before the game stores them back into the roster).</summary>
+    private static int OnVictoryGil(int gil)
+    {
+        try
+        {
+            if (_bonus == Bonus.NoKo && !_bonusLost)
+            {
+                Track();
+                if (_bonusLost) return gil;
+                int add = Math.Max(100, gil * NoKoGilPercent / 100);
+                if (BattleLog.On) BattleLog.Write($"mission bonus: nobody fell - gil {gil} + {add}");
+                return gil + add;
+            }
+            if (_bonus == Bonus.Quick && _turns <= _quickTurns)
+            {
+                if (!JpPool.LastOn) { if (BattleLog.On) BattleLog.Write("mission bonus: quick win, but the JP pool is off - no GJP"); return gil; }
+                int n = 0;
+                for (int i = 0; i < 21; i++)
+                {
+                    byte* u = (byte*)(_b + Units + i * URec);
+                    if (u[1] == 0xFF || (u[USide] & 0x38) != 0x08 || Down(u)) continue;
+                    ushort* cur = (ushort*)(u + 0xF0 + 2 * 22), tot = (ushort*)(u + 0x11E + 2 * 22);
+                    *cur = (ushort)Math.Min(9999, *cur + QuickJp); *tot = (ushort)Math.Min(9999, *tot + QuickJp);
+                    n++;
+                }
+                if (BattleLog.On) BattleLog.Write($"mission bonus: won in {_turns} of {_quickTurns} party turns - {QuickJp} GJP to {n} unit(s)");
+            }
+        }
+        catch { }
+        return gil;
+    }
+
+    /// <summary>R9: a won battle where the leader fell first lists one piece of its gear (not Rare).</summary>
+    private static void LeaderSpoils(nint units, Func<int, bool> tryAdd)
+    {
+        if (_bonus != Bonus.LeaderFirst || !_leaderFirst || _slot < 0) return;
+        byte* u = (byte*)units + _slot * URec;
+        var pool = new List<int>();
+        for (int k = 0; k < 7; k++)
+        {
+            int id = *(ushort*)(u + 0x1A + k * 2) & 0x3FF;
+            if (id != 0 && id < 0xFE && id <= ExtraSpoils.MaxId && !DenReturns.IsRare(id)) pool.Add(id);
+        }
+        if (pool.Count == 0) { if (BattleLog.On) BattleLog.Write("mission bonus: the leader had no gear to give"); return; }
+        int pick = pool[Rng.Next(pool.Count)];
+        if (tryAdd(pick) && BattleLog.On) BattleLog.Write($"mission bonus: leader's item 0x{pick:X} on the victory list");
     }
 
     /// <summary>R13: puts each waiting hidden enemy on the field the way event opcode 0x44 does

@@ -113,5 +113,6 @@ Missions for random battles (2026-12-31, untested; research/encounter_missions.m
  - missionsalways.txt - every random battle gets a mission (for testing). noreinforcements.txt - no reinforcements.
  - novipai.txt - the enemy AI values the VIP like any other unit (normally half).
 nostoryloadouts.txt - the Ch1-4 story battles keep the vanilla enemy loadouts (research/battle_audit.md).
-ribbonaward.txt   Ribbon award stub (off by default): a win in the story battle whose key is in the file (empty = 454,
-                  Limberry Castle Gate) lists the Ribbon. The Ribbon is no longer sold; its real source isn't picked yet.
+noribbonaward.txt Turns off the Ribbon award (a win at Riovanes Castle Roof, battle 433, lists the Ribbon once per save).
+nobonus.txt       Turns off the mission bonuses (R7 nobody falls, R8 win fast, R9 leader first); nobonus_r7/r8/r9.txt one each.
+bonusalways.txt   Every random battle gets a bonus (for testing; normally 1 in 3).

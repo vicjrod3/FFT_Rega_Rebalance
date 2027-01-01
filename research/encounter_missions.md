@@ -168,3 +168,18 @@ Switches: Tests\nomissions.txt (all), Tests\nomission_r1.txt / r2 / r3 / r6, Tes
 battle gets a mission; for the probes). Logged lines start with "mission:" (Logs\enable.txt).
 Limits: a battle resumed from a mid-battle save keeps its key units and hidden entries, but the banner line and the
 R3/R6/R13 counters start over (stock line, no win rule until the next battle). R4, R5 and R7-R10 are next.
+
+## Built 2027-01-01 (untested): bonuses R7, R8, R9; R5 waits
+A random battle rolls a bonus on its own (1 in 3, with or without a primary mission), picked among those that fit.
+The banner and pause menu read the line plus "Bonus: ..." ("Defeat all enemies! Bonus: nobody falls" when there is no
+primary mission). Rewards go through the victory list (ExtraSpoils: BattleSpoils_Collect runs only for a won battle),
+so a retreat gets nothing.
+| Id | Line | Check | Reward |
+|---|---|---|---|
+| R7 | Bonus: nobody falls | after each action (the outcome check) and at the victory list, no player-controlled unit is down (HP 0, crystal, chest) | the battle's gil +25% (at least 100), on the victory page |
+| R8 | Bonus: win fast | party turns (counted as in R3) <= enemies placed + 2 (at least 4), logged at the battle start | 100 GJP to each party unit still standing (only while the JP pool is on) |
+| R9 | Bonus: leader falls first | only with R1 and a human leader; the first enemy down is the leader | one piece of the leader's gear (not Rare) on the victory list |
+Switches: Tests\nobonus.txt, nobonus_r7 / r8 / r9, bonusalways.txt. Log lines start with "mission bonus:".
+**R5 (treasure hunt) waits:** it needs a hook on the Move-Find pickup and each map's count of treasure tiles. Neither is in
+tonight's logs (no Move-Find pickup happened), and TrapHooks only sees traps. Next step: find the pickup routine next to
+MoveFind_ApplyTrap and count tiles per map from the map data.

@@ -24,6 +24,8 @@ internal sealed unsafe class JpPool
     private const int BattleJp = 0xF0, BattleTotal = 0x11E, MenuJp = 0xCA, MenuTotal = 0xF8, RecordJp = 0x80;
     private const int RosterCount = 0x36, RosterSize = 0x258;
 
+    /// <summary>The pool's state at its last check (Missions' R8 gives GJP only when it's on).</summary>
+    public static bool LastOn;
     [ThreadStatic] public static bool NoSplit; // set by our own AddJp calls (crystal JP)
 
     [Function(CallingConventions.Microsoft)] public delegate int AddJpFn(int unitIndex, int amount, int team, int slot);
@@ -137,7 +139,7 @@ internal sealed unsafe class JpPool
             BattleLog.Write($"jp pool {(on ? "on" : "off")}: {why}");
             if (on) LogPools("pools");
         }
-        _state = on;
+        _state = on; LastOn = on;
         return on;
     }
 

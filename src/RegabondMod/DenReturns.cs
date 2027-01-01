@@ -85,12 +85,10 @@ internal sealed unsafe class DenReturns
         };
         _file = Path.Combine(modDir, "Fallen", "den.txt");
         if (File.Exists(Path.Combine(modDir, "Tests", "nomasamune.txt"))) GenjiSet = GenjiSet.Where(id => id != Masamune).ToArray();
-        string rf = Path.Combine(modDir, "Tests", "ribbonaward.txt");
-        if (File.Exists(rf))
-        {   // stub, off by default: the battle key in the file (empty: 454, Limberry Castle Gate) lists the Ribbon on a win
-            string t = File.ReadAllText(rf).Trim();
-            _ribbonKey = int.TryParse(t, out int k) ? k : 454;
-            log($"Ribbon award (test): battle {_ribbonKey} lists the Ribbon on a win.", false);
+        if (!File.Exists(Path.Combine(modDir, "Tests", "noribbonaward.txt")))
+        {   // Regabond 2027-01-01: the Ribbon is earned at Riovanes Castle Roof (ENTD 433), once per save
+            _ribbonKey = RibbonBattle;
+            log($"Ribbon award: a win at Riovanes Castle Roof (battle {RibbonBattle}) lists the Ribbon.", false);
         }
         nint ai = exe.Find(AddItemSig);
         if (ai != 0) _addItem = hooks.CreateWrapper<AddItemFn>((long)ai, out _);
@@ -150,16 +148,31 @@ internal sealed unsafe class DenReturns
     }
     private static readonly List<int> _genjiListed = new();
 
-    /// <summary>Ribbon (Regabond 2027-01-01: earned, no longer sold; the source isn't picked yet, see
-    /// research/rare_items_pass.md). Stub behind Tests\ribbonaward.txt: a win in that story battle lists the Ribbon.
-    /// A story battle is won once per save, so it's once per save.</summary>
+    /// <summary>Ribbon (Regabond 2027-01-01: earned, no longer sold; "Riovanes Castle Roof (Ch3)"): a win in that story
+    /// battle (the assassins' rooftop fight, ENTD 433) lists the Ribbon on the victory page. A story battle is won once per
+    /// save (a loss there is a game over), so it's once per save. If no victory page listed it, the battle-end hook gives
+    /// it directly. Poaching still gives it too. Tests\noribbonaward.txt turns it off.</summary>
     public static void RibbonSpoils(nint units, Func<int, bool> tryAdd)
     {
         if (_ribbonKey < 0 || KeyBase == 0 || *(int*)(KeyBase + 0x1856930) != _ribbonKey) return;
-        if (tryAdd(Ribbon) && BattleLog.On) BattleLog.Write($"Ribbon award (test): battle {_ribbonKey} won - Ribbon on the victory list.");
+        if (!tryAdd(Ribbon)) return;
+        _ribbonListed = true;
+        if (BattleLog.On) BattleLog.Write($"Ribbon award: battle {_ribbonKey} won - Ribbon on the victory list.");
+    }
+    private static bool _ribbonListed;
+    /// <summary>The battle key at the last battle load (Missions.Apply).</summary>
+    public static int LoadedKey = -1;
+
+    private static void RibbonAward()
+    {
+        bool listed = _ribbonListed; _ribbonListed = false;
+        int key = LoadedKey; LoadedKey = -1;                          // this hook runs from the next scene's init
+        if (_ribbonKey < 0 || key != _ribbonKey || listed || _addItem == null) return;
+        _addItem(Ribbon, 1);
+        if (BattleLog.On) BattleLog.Write($"Ribbon award: battle {_ribbonKey} over - Ribbon given directly (no victory list).");
     }
     private static int _ribbonKey = -1;
-    private const int Ribbon = 171;
+    private const int Ribbon = 171, RibbonBattle = 433;
     internal static nint KeyBase;                                 // battle key at +0x1856930 (as DynamicLoot)
 
     /// <summary>Victory list: gear stolen from party units this battle (Regabond 2026-12-31). Listed items are noted so the
@@ -210,6 +223,7 @@ internal sealed unsafe class DenReturns
     private nint OnBattleEnd(nint a, nint b, nint c, nint d)
     {
         try { GenjiAward(_units); } catch (Exception e) { _log($"Genji award: {e.Message}", true); }
+        try { RibbonAward(); } catch (Exception e) { _log($"Ribbon award: {e.Message}", true); }
         try
         {
             var lost = new List<(int unit, int id)>();

@@ -63,6 +63,8 @@ internal sealed unsafe class ExtraSpoils
     public static bool On;
     /// <summary>Called on a won battle with the battle unit table; return the item ids to add.</summary>
     public static readonly List<Action<nint, Func<int, bool>>> Providers = new();
+    /// <summary>Change the battle's gil (spoils +0x2C) before the items are added: Missions' R7.</summary>
+    public static readonly List<Func<int, int>> GilHooks = new();
 
     public static void Install(ExeImage exe, IReloadedHooks hooks, nint baseAddress, Action<string, bool> log, List<object> keep)
     {
@@ -85,6 +87,7 @@ internal sealed unsafe class ExtraSpoils
         {
             MaxId = BagCheck(out string bag) ? 0x13B : 0x104;
             if (BattleLog.On && bag != _lastCheck) { BattleLog.Write($"extra spoils probe: {bag}"); _lastCheck = bag; }
+            foreach (var g in GilHooks) *(int*)(spoils + GilAt) = g(*(int*)(spoils + GilAt));
             int count = spoils[CountAt];
             int cap = Math.Min(Words, Entries - (*(int*)(spoils + GilAt) != 0 ? 1 : 0));
             var added = new List<int>();
