@@ -28,3 +28,6 @@ art/**/*.bin
 FFT.Regabonds.Rebalance/FFTIVC/data/enhanced/ui/ffto/common/face/textureparts/
 # Snowy ground textures made by tools/snow_textures.py from game art (local install only)
 FFT.Regabonds.Rebalance/FFTIVC/data/enhanced/bg/textures/0*/
+
+# tools/package.py output (zip + staging)
+dist/
