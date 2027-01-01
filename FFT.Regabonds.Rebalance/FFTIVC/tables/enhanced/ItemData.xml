@@ -236,16 +236,19 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>74</Id> <!-- Glacial Gun / くれいしゃるかん / cryopistolet / frostflinte -->
+      <Price>9000</Price>
       <ShopAvailability>Chapter3_SaveRafa</ShopAvailability>
       <RequiredLevel>91</RequiredLevel>
     </Item>
     <Item>
       <Id>75</Id> <!-- Blaze Gun / ふれいすかん / pyropistolet / feuertrommel -->
+      <Price>11500</Price>
       <ShopAvailability>Chapter4_Start</ShopAvailability>
       <RequiredLevel>92</RequiredLevel>
     </Item>
     <Item>
       <Id>76</Id> <!-- Blaster / ふらすとかん / foudropistolet / strahlenkanone -->
+      <Price>14000</Price>
       <ShopAvailability>Chapter4_Bethla</ShopAvailability>
       <RequiredLevel>93</RequiredLevel>
     </Item>
@@ -781,7 +784,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <Item>
       <Id>221</Id> <!-- Magick Ring / まほうのりんく / bague de mage / magiering -->
       <EquipBonusId>129</EquipBonusId>
-      <Price>3800</Price>
+      <Price>2600</Price>
     </Item>
     <Item>
       <Id>222</Id> <!-- Cursed Ring / のろいのゆひわ / bague maudite / fluchring -->
@@ -1223,7 +1226,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <Item>
       <Id>234</Id>
       <EquipBonusId>74</EquipBonusId>
-      <Price>9800</Price>
+      <Price>1500</Price>
     </Item>
     <Item>
       <Id>240</Id>

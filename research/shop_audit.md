@@ -160,3 +160,5 @@ simple piece.
 Sleep: Iron Helm, Silken Robe, Elven Cloak (row 61). Blind: Buckler, Close Helmet (row 76). Float: Winged Boots,
 Featherweave Cloak (row 74). Silence: Mythril Shield, Wizard Clothing (row 59). Crystal (Stone) and Diamond (Protect)
 pieces share rows by family rule.
+
+Prices (2027-01-01, after "prices and descriptions have been updated?"): Glacial Gun 9000, Blaze Gun 11500, Blaster 14000 (were the unsold placeholder 10); Featherweave Cloak 9800 -> 1500 and Magick Ring 3800 -> 2600 (Optimize sorts accessories by price). tools/bland_build.py PRICE.

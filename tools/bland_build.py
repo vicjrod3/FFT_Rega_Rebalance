@@ -107,6 +107,12 @@ ROWS = {  # item id: (name, wanted row content)
 # research/shop_audit.md S3-S7, S9 (Regabond 2027-01-01): shop step moves
 SHOP = {220: 'Chapter3_SaveRafa', 154: 'Chapter3_SaveRafa', 74: 'Chapter3_SaveRafa', 75: 'Chapter4_Start',
         76: 'Chapter4_Bethla', 94: 'Chapter4_Bethla', 11: 'Chapter2_SaveAgrias', 57: 'Chapter4_Bethla'}
+# Prices (Regabond 2027-01-01: "prices and descriptions have been updated?"): the guns newly sold by S4-S6 had the
+# unsold placeholder 10 gil; Optimize sorts accessories by price now (OE2), so the Float cloak and the Shell-less Magick
+# Ring come down.
+PRICE = {74: 9000, 75: 11500, 76: 14000,                          # Glacial Gun (Ch3 Save Rafa), Blaze Gun (Ch4), Blaster (Ch4 Bethla)
+         234: 1500,                                               # Featherweave Cloak: Float like Winged Boots (800), 9800 -> 1500
+         221: 2600}                                               # Magick Ring: no Shell (PS7), 3800 -> 2600
 WEAP = {  # ItemWeaponData (id < 256) or WotLItemWeaponData (id >= 261): fields
     28: [('Elements', 'Earth')],                                  # PS8 Diamond Sword
     2: [('OptionsAbilityId', 10)],                                # B16 via the Mythril plan: 19% Silence (was Poison)
@@ -166,6 +172,8 @@ for p in glob.glob(os.path.join(MOD, '**', 'ItemData.xml'), recursive=True):
         s = set_fields(s, 'Item', item, [('TypeFlags', flags), ('ShopAvailability', 'Unknown20')])
     for item, step in SHOP.items():
         s = set_fields(s, 'Item', item, [('ShopAvailability', step)])
+    for item, price in PRICE.items():
+        s = set_fields(s, 'Item', item, [('Price', price)])
     wr(p, s)
 pi = os.path.join(TAB, 'WotLItemData.xml')
 s = rd(pi) or ('<?xml version="1.0" encoding="utf-8"?>\n<!-- Regabond: WotL Restoration item overrides (only the edited elements). -->\n'
