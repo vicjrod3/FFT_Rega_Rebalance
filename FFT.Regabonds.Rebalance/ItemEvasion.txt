@@ -36,7 +36,7 @@
 174 0 0  # Bronze Armor
 175 5 0  # Chainmail
 176 0 8  # Mythril Armor
-177 0 0  # Plate Mail
+177 5 0  # Plate Mail (Regabond 2027-01-02: was Halves Earth)
 178 0 0  # Golden Armor
 179 0 0  # Diamond Armor
 180 0 0  # Platinum Armor

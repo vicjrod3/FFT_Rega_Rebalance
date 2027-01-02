@@ -137,3 +137,26 @@ Regabond's picks (2027-01-02):
 | 303 | ★ Mirage Vest | Max HP +116%, Max MP +12%; grants immunity to Stone, Poison and Sleep. (legendary) | "Bends the light": body wards. |
 | 304 | ★ Brave Suit | Max HP +100%, Max MP +100%; grants Reraise and Regen. (legendary) | "Fills with courage": Reraise, Regen. |
 | 305 | ★ Sage's Robe | Max HP +67%, Max MP +120%; halves damage from all elements. (legendary) | "Wards against every element". |
+
+## Perk fits, round 2 (Regabond 2027-01-02)
+
+**Regabond's verdicts:**
+- Plumed Hat keeps Immune Charm ("it's charming").
+- **Plate Mail: built.** Halves Earth -> Evasion +5% (ItemEvasion.txt; EquipBonusId 83 -> 0, since row 83 is shared with the Diamond Shield and Bracelet). Perk score stays .5 (like the Chainmail's Evasion +5%), so HP +144% is unchanged.
+- Knights, Dragoons and Samurai keep Move 2 in heavy armor.
+- Bad fits that need a new perk: Barbut (not Poison), Iron Helm (not Sleep), Ringmail (not Oil, not halves Lightning), Adamant Vest (not Immobilize), Brigandine (not Disable), Silken Robe (not Sleep, not Poison).
+
+**Proposals (nothing below is built yet).** Two options each.
+- Every option uses an existing equip-bonus row or ItemEvasion.txt. No free rows are left.
+- "No perk" means perk score .5 -> 0, which is about +4% HP.
+
+| Item | A (recommended) | B | Feasibility |
+|---|---|---|---|
+| Barbut 147 | Immune Blind: the T-shaped face opening keeps grit and ink out of the eyes. | Immune Confuse: the closed helm takes the dazing blows. | A: row 76 (Close Helmet, Buckler). B: row 50 (Diamond Helm). |
+| Iron Helm 146 | No perk: plain, honest iron, the fullest helm HP. | Immune Confuse (if the Barbut takes Blind). | A: text and PERKS only. B: row 50. |
+| Ringmail 189 | Immune Poison: the rings turn fangs and stings. | No perk, more HP. | A: row 58 (Leather Plate, Poison Rod). |
+| Adamant Vest 191 | Halves Earth: adamant is ore from deep earth. It takes the perk Plate Mail gave up. | No perk, more HP. | A: row 83. Immune Stone was left out because Stone wards belong to the Crystal family (gear_rules.md). |
+| Brigandine 193 | Evasion +4% (7 -> 11): a soldier's light jacket of sewn-in plates, built for moving. | No perk, more HP. | A: ItemEvasion.txt. Immune Slow would need a new row (none free). Steal resistance would need new code. |
+| Silken Robe 201 | Magick evasion +5% (9 -> 14): the smooth silk turns spells aside. | Immune Silence: a fine mage's robe, like Wizard Clothing. | A: ItemEvasion.txt. B: row 59 (Wizard Clothing). |
+
+Knockback immunity (an idea for the Ringmail): the game has no such item flag, and our code could only block Regabond's own pushes (flails, Heave), not critical hits. Left out.

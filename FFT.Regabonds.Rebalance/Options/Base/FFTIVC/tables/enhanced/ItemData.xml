@@ -559,7 +559,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>177</Id> <!-- Plate Mail / ふれいとめいる / cotte de plates / plattenpanzer -->
-      <EquipBonusId>83</EquipBonusId>
+      <EquipBonusId>0</EquipBonusId> <!-- Regabond 2027-01-02: Halves Earth (row 83) -> Evasion +5% (ItemEvasion.txt) -->
       <Price>1150</Price>
     </Item>
     <Item>

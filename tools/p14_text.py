@@ -1,5 +1,5 @@
 """P14 armor pass text (Regabond 2027-01-02, research/armor_pass.md): the Chapter 1 starters Clothing and Hempen Robe
-lose their evasion, the Barbut gains Immune: Poison. Exact-text edits in every item.en.nxd copy; running it again
+lose their evasion, the Barbut gains Immune: Poison; Plate Mail trades Halves Earth for Evasion +5%. Exact-text edits in every item.en.nxd copy; running it again
 changes nothing. HP / MP percents come from tools/armor_hp_percent.py.
 Usage: python tools/p14_text.py <FF16Tools.CLI.exe> <work dir>"""
 import glob, os, shutil, sqlite3, subprocess, sys
@@ -9,6 +9,7 @@ C = '<color=151>'
 EDITS = {
     186: [(', Evasion +10%, Magic evasion +6%', '')],
     200: [(', Magic evasion +16%', '')],
+    177: [('Max HP +144%, Move -1\n<color=151>Halves:</color> Earth', 'Max HP +144%, Evasion +5%, Move -1')],  # Plate Mail: Halves Earth -> Evasion +5%
 }
 ADD = {147: f'\n{C}Immune:</color> Poison'}  # appended once
 def run(*a): subprocess.run([TOOL, *a, '-g', 'fft'], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
