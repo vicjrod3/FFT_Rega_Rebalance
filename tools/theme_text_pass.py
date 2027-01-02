@@ -1,6 +1,6 @@
 """Theme-break text fixes (Regabond's picks, 2027-01-02; research/gear_rules.md "Theme breaks"):
 Coral Sword / Icebrand state the spellblade sub-theme, cloths say PA and MA (the game's cloth stat is (PA+MA)/2),
-Faerie Harp and Stoneshooter state their exception, Yagyu Darkrood shows Attack Power like the other stars.
+Faerie Harp and Stoneshooter state their exception, Zeus Mace loses its PA +1 (and the text that went with it), Yagyu Darkrood shows Attack Power like the other stars.
 Exact-text edits in every item.en.nxd copy; running it again changes nothing.
 Usage: python tools/theme_text_pass.py <FF16Tools.CLI.exe> <work dir>"""
 import glob, os, shutil, sqlite3, subprocess, sys
@@ -15,6 +15,8 @@ EDITS = {
     121: [(f'{C}Scaling:</color> PA\n', f'{C}Scaling:</color> PA and MA\n')],
     94: [('MA (heals the target)', 'MA (heals the target; the one healing harp)')],
     124: [(f'damage.\n{C}Element:', f'damage.\n{C}Attack Power:</color> 8\n{C}Element:')],
+    65: [('A staff that increases the might of its user.', 'A staff crackling with the thunder of the heavens.'),
+         (f'\n{C}Equipped:</color> PA +1', '')],
     73: [('Immobilize (battle start)', 'Immobilize (battle start; the price of the strongest gun)')],
 }
 def run(*a): subprocess.run([TOOL, *a, '-g', 'fft'], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -31,7 +33,7 @@ for p in sorted(glob.glob(os.path.join(MOD, '**', 'item.en.nxd'), recursive=True
         if not row or not row[0]: continue
         new = row[0]
         for a, b in pairs:
-            if b not in new: new = new.replace(a, b, 1)
+            if (b not in new) if b else (a in new): new = new.replace(a, b, 1)
         if new != row[0]: c.execute(f'update {t} set Description=? where Key=?', (new, k)); n += 1
     c.commit(); c.close()
     if n:

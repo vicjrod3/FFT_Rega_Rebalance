@@ -34,7 +34,7 @@
 - **Cloths (PA and MA):** the game's cloth stat is (PA+MA)/2 (Formula_WeaponAB, category 18; the damage core keeps
   it), which is what we want. The text said PA; it now says PA and MA. Built.
 - **Harps (PA and MA):** Faerie Harp heals and scales on MA: a stated exception, "the one healing harp". Built.
-- **Staves (MA):** Zeus Mace drops its PA +1; its new theme waits for Regabond's pick (proposal: boosts Lightning
-  spells). Not built.
+- **Staves (MA):** Zeus Mace drops its PA +1 and gets nothing in its place (Regabond's pick): it keeps its
+  Lightning boost, half Lightning and Thundara on hit. Its text no longer speaks of the wielder's might. Built.
 - **Throwing stars:** every star shows its Attack Power line; Yagyu Darkrood got "Attack Power: 8". Built.
 - **Guns:** Stoneshooter's self-Immobilize is a stated exception, the price of the strongest gun. Built.

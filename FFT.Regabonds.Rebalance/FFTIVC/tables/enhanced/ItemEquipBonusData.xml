@@ -110,7 +110,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemEquipBonus>
     <ItemEquipBonus>
       <Id>16</Id> <!-- Zeus Mace -->
-      <PABonus>1</PABonus>
+      <PABonus>0</PABonus> <!-- PA +1 dropped (Regabond 2027-01-02) -->
       <AbsorbElements>None</AbsorbElements>
       <HalveElements>Lightning</HalveElements>
       <WeakElements>None</WeakElements>
