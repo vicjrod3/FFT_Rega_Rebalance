@@ -27,17 +27,14 @@
 | Job magick evasion | The magick check's class slot (0 in the game) holds a per-job value from JobMagickEvasion.txt: every side, evadable abilities only, statuses clear it, cap 80. Shown in the status screen's job M-Ev cell. All 0 until the list in research/job_magick_evasion.md is approved. | 2027-01-02 | EvasionHooks.cs, JobMEvDisplay.cs |
 | Armor MP is a percent | Same as HP, bands reversed: robe 100% of pre-gear MP (legendary 120), clothing 10%, armor, helms, hats and hair 0. MP-themed pieces (today's flat MP / 40, the pre-gear MP of a Lv20 caster): Mythril Helm/Armor/Vest and Lambent Hat 25, Gaia Gear 25, Wizard Clothing, Grand Helm, Genji Armor, Vanguard Helm and Acacia Hat 50, Maximillian and Rubber Suit 75, Brave Suit 100, Brass Coronet 150. Job MP unchanged. | 2027-01-02 | ArmorHp.cs, tools/armor_hp_percent.py |
 
-## Theme breaks found (2027-01-02, for a later pick; nothing changed)
+## Theme breaks (found 2027-01-02; Regabond's picks the same day)
 
-From the item descriptions against their category's theme:
-
-- **Swords (PA):** Coral Sword and Icebrand scale on PA and MA (they're spellblades in code). Either a spellblade
-  sub-theme stated in their text, or PA like the other swords.
-- **Cloths:** the text says PA, while the code comment says the game's cloth stat is (PA+MA)/2 like books and harps.
-  One of the two is wrong; check in a test battle, then fix the text.
-- **Harps (PA and MA):** Faerie Harp heals and scales on MA only. It's the one healing harp; fine as a stated
-  exception, or make its healing (PA+MA)/2.
-- **Staves (MA):** Zeus Mace gives PA +1 on an MA weapon.
-- **Throwing stars:** Shuriken and Fuma Shuriken show an "Attack Power" line; Yagyu Darkrood doesn't. Same label on
-  all three, or none.
-- **Guns:** Stoneshooter immobilizes its own wielder at battle start; the only gun with a drawback.
+- **Swords (PA):** Coral Sword and Icebrand keep PA and MA ((PA+MA)/2 in code) as a stated **spellblade** sub-theme:
+  magick-infused swords. Their Scaling line reads "PA and MA (spellblade)". Built (tools/theme_text_pass.py).
+- **Cloths (PA and MA):** the game's cloth stat is (PA+MA)/2 (Formula_WeaponAB, category 18; the damage core keeps
+  it), which is what we want. The text said PA; it now says PA and MA. Built.
+- **Harps (PA and MA):** Faerie Harp heals and scales on MA: a stated exception, "the one healing harp". Built.
+- **Staves (MA):** Zeus Mace drops its PA +1; its new theme waits for Regabond's pick (proposal: boosts Lightning
+  spells). Not built.
+- **Throwing stars:** every star shows its Attack Power line; Yagyu Darkrood got "Attack Power: 8". Built.
+- **Guns:** Stoneshooter's self-Immobilize is a stated exception, the price of the strongest gun. Built.
