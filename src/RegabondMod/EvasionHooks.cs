@@ -44,13 +44,14 @@ internal sealed unsafe class EvasionHooks
     public static void Install(ExeImage exe, IReloadedHooks hooks, nint baseAddress, string table, Action<string, bool> log, List<object> keep)
     {
         var bonus = Load(table, log);
+        LoadJobs(Path.Combine(Path.GetDirectoryName(table)!, "JobMagickEvasion.txt"), log);
         nint p = exe.Find(PhysSig), m = exe.Find(MagicSig), a = exe.Find(AfterSig);
         if (p == 0 || m == 0 || a == 0 || exe.ByteAt(m + 0x8C) != 0x48 || exe.ByteAt(m + 0x8D) != 0x8B || exe.ByteAt(m + 0x8E) != 0x05)
         {
             log("evasion code not found - armor/helm evasion bonuses are off.", true);
             return;
         }
-        if (bonus.Count == 0)
+        if (bonus.Count == 0 && !JobMEvOn)
         {
             log($"item evasion: code found (0x{p - baseAddress:X}, 0x{m - baseAddress:X}); no bonuses set in ItemEvasion.txt (Knight Parry still hooked).", false);
             var k = new EvasionHooks(exe, bonus) { _log = log };
@@ -92,6 +93,40 @@ internal sealed unsafe class EvasionHooks
             if (pe != 0 || me != 0) d[id] = (Math.Clamp(pe, 0, Cap), Math.Clamp(me, 0, Cap));
         }
         return d;
+    }
+
+    // Job magick evasion (Regabond 2027-01-02, "class magick evasion"): the game's magick gather fills the accessory
+    // and hand slots and leaves the class slot (0x7B0784) at 0; this puts the defender's job value there. The gate's
+    // own steps then apply (no facing step on the magick path, statuses clear it, only evadable abilities roll it).
+    internal static readonly byte[] JobMEv = new byte[256];
+    internal static bool JobMEvOn;
+    private static void LoadJobs(string path, Action<string, bool> log)
+    {
+        Array.Clear(JobMEv);
+        if (!File.Exists(path)) return;
+        int n = 0;
+        foreach (string raw in File.ReadAllLines(path))
+        {
+            string line = raw.Split('#')[0].Trim();
+            if (line.Length == 0) continue;
+            string[] t = line.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+            if (t.Length < 2 || !byte.TryParse(t[0], out byte job) || !int.TryParse(t[1], out int v)) { log($"JobMagickEvasion.txt: skipped '{raw}'.", true); continue; }
+            JobMEv[job] = (byte)Math.Clamp(v, 0, Cap);
+            if (v > 0) n++;
+        }
+        bool off = File.Exists(Path.Combine(Path.GetDirectoryName(path)!, "Tests", "nojobmev.txt"));
+        JobMEvOn = n > 0 && !off;
+        log($"job magick evasion: {n} jobs have it{(off ? " (off: Tests\\nojobmev.txt)" : "")}.", false);
+    }
+
+    private void AddJob(byte* d)
+    {
+        if (!JobMEvOn) return;
+        int v = JobMEv[d[3]];
+        if (v == 0) return;
+        byte* slot = (byte*)_accEv + 3;
+        *slot = (byte)Math.Min(Cap, *slot + v);
+        if (BattleLog.On) BattleLog.Write($"evasion: magick roll on {BattleLog.Unit(d)}: job {d[3]} magick evasion {v}% (class slot {*slot}%)");
     }
 
     private int Sum(byte* unit, bool magic)
@@ -191,7 +226,7 @@ internal sealed unsafe class EvasionHooks
         {
             _magic = false;
             byte* d = *(byte**)_defender, at = *(byte**)_attacker;
-            if (d != null && (d[6] & 0x20) == 0 && (at == null || (at[0x63] & 0x10) == 0)) Add(d, true);
+            if (d != null && (d[6] & 0x20) == 0 && (at == null || (at[0x63] & 0x10) == 0)) { Add(d, true); AddJob(d); }
         }
         _afterHook!.OriginalFunction();
     }

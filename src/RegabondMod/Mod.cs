@@ -106,6 +106,7 @@ if (!Skipped("DarkKnightKit")) try { DarkKnightKit.Install(exeBase, modDir, log)
         if (!Skipped("WeaponHooks")) try { _weaponHooks = new WeaponHooks(exe, hooks, exeBase, log); } catch (Exception e) { log($"weapon hooks failed: {e.Message}", true); }
         EvasionHooks.KnightParry = config.GenericInnates == OnOff.On;
         if (!Skipped("EvasionHooks")) try { EvasionHooks.Install(exe, hooks, exeBase, Path.Combine(modDir, "ItemEvasion.txt"), log, _keep); } catch (Exception e) { log($"item evasion failed: {e.Message}", true); }
+        if (!Skipped("JobMEvDisplay")) try { JobMEvDisplay.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"job magick evasion display failed: {e.Message}", true); }
         if (!Skipped("PotionHooks")) try { PotionHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"hybrid potions failed: {e.Message}", true); }
         AreaPreview.On = File.Exists(Path.Combine(modDir, "Tests", "areapreview.txt")); // 2.20.0 probe; 2.24.0 area damage in the forecast box (logs need Logs\enable.txt)
         if (!Skipped("AreaPreview")) try { AreaPreview.Install(exe, hooks, log); } catch (Exception e) { log($"area preview failed: {e.Message}", true); }

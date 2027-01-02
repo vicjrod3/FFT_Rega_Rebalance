@@ -1,0 +1,161 @@
+# Job magick evasion (Regabond battle code; needs "Battle code changes" on). Regabond 2027-01-02.
+# One line per job: <job id> <magick evasion %>  # name
+# Rolled in the magick evasion check as its own slot (the class slot the game leaves at 0 for magick): counts from every
+# side, only against evadable abilities, removed by Sleep/Stop/Disable/Confusion/Charging/Performing; capped at 80%.
+# Shown in the status screen's job M-Ev cell. All 0 until the per-job values are approved (research/job_magick_evasion.md).
+1 0  # Squire Ramza
+2 0  # Squire Ramza
+3 0  # Gallant Knight Ramza
+4 0  # Squire Delita
+5 0  # Holy Knight Delita
+7 0  # Squire Argath
+8 0  # Ark Knight (Zalbag)
+9 0  # Rune Knight (Dycedarg)
+12 0  # Princess (Ovelia)
+13 0  # Sword Saint (Cid)
+15 0  # Dragonkin (Reis)
+16 0  # Celebrant (Zalmo)
+17 0  # Fell Knight (Gafgarion)
+18 0  # Netherseer
+20 0  # Cleric
+21 0  # Astrologer (Orrin)
+22 0  # Machinist (Mustadio)
+23 0  # Fell Knight (Gafgarion)
+25 0  # Skyseer (Rafa)
+26 0  # Netherseer (Malak)
+27 0  # Ark Knight
+30 0  # Holy Knight (Agrias)
+31 0  # Templar (Beowulf)
+32 0  # White Knight
+33 0  # Sacred Blade (Valmafra; Regabond 2026-12-31 V1): skillset 142 set at runtime (ValmafraJob.cs), starts hidden
+34 0  # Machinist (Mustadio)
+36 0  # Divine Knight
+37 0  # Divine Knight
+38 0  # Nightblade (Izlude)
+39 0  # Sorcerer (Kletian)
+40 0  # White Knight
+41 0  # Skyseer (Rafa)
+42 0  # Divine Knight
+43 0  # Machinist
+44 0  # Cleric
+45 0  # Assassin
+46 0  # Assassin
+47 0  # Divine Knight
+48 0  # Cleric (Alma)
+50 0  # Solider (Cloud)
+51 0  # Ark Knight (Elmdor)
+52 0  # Holy Knight
+60 0  # Gigas
+61 0  # Knight
+62 0  # Death Seraph
+63 0  # Archer
+64 0  # Bringer of Order
+65 0  # High Seraph
+66 0  # Black Mage
+67 0  # The Impure
+68 0  # Time Mage
+69 0  # The Wroth
+70 0  # Mystic
+71 0  # Summoner
+72 0  # Holy Dragon (Reis)
+73 0  # Arch Seraph
+74 0  # Squire
+75 0  # Chemist
+76 0  # Knight
+77 0  # Archer
+78 0  # Monk
+79 0  # White Mage
+80 0  # Black Mage
+81 0  # Time Mage
+82 0  # Summoner
+83 0  # Thief
+84 0  # Orator
+85 0  # Mystic
+86 0  # Geomancer
+87 0  # Dragoon
+88 0  # Samurai
+89 0  # Ninja
+90 0  # Arithmetician
+91 0  # Bard
+92 0  # Dancer
+93 0  # Mime
+94 0  # Chocobo
+95 0  # Black Chocobo
+96 0  # Red Chocobo
+97 0  # Goblin
+98 0  # Black Goblin
+99 0  # Gobbledyguck
+100 0  # Bomb
+101 0  # Grenade
+102 0  # Exploder
+103 0  # Red Panther
+104 0  # Coeurl
+105 0  # Vampire Cat
+106 0  # Piscodaemon
+107 0  # Squidraken
+108 0  # Mindflayer
+109 0  # Skeleton
+110 0  # Bonesnatch
+111 0  # Skeletal Fiend
+112 0  # Ghoul
+113 0  # Ghast
+114 0  # Revenant
+115 0  # Floating Eye
+116 0  # Ahriman
+117 0  # Plague Horror
+118 0  # Jura Aevis
+119 0  # Steelhawk
+120 0  # Cockatrice
+121 0  # Pig
+122 0  # Swine
+123 0  # Wild Boar
+124 0  # Dryad
+125 0  # Treant
+126 0  # Elder Treant
+127 0  # Wisenkin
+128 0  # Minotaur
+129 0  # Sekhret
+130 0  # Malboro
+131 0  # Ochu
+132 0  # Greater Malboro
+133 0  # Behemoth
+134 0  # Behemoth King
+135 0  # Dark Behemoth
+136 0  # Dragon
+137 0  # Blue Dragon
+138 0  # Red Dragon
+139 0  # Hydra
+140 0  # Greater Hydra
+141 0  # Tiamat
+142 0  # monster/boss job (vanilla HP 100/11); 2.10 monster base 120
+143 0  # monster/boss job (vanilla HP 100/11); 2.10 monster base 120
+144 0  # Byblos
+145 0  # Automaton
+146 0  # monster/boss job (vanilla HP 100/11); 2.10 monster base 120
+147 0  # monster/boss job (vanilla HP 100/11); 2.10 monster base 120
+148 0  # monster/boss job (vanilla HP 100/11); 2.10 monster base 120
+149 0  # monster/boss job (vanilla HP 100/11); 2.10 monster base 120
+150 0  # Reaver
+151 0  # Keeper of Darkness
+152 0  # monster/boss job (vanilla HP 100/11); 2.10 monster base 120
+153 0  # Archaeodaemon
+154 0  # Ultima Demon
+155 0  # monster/boss job (vanilla HP 100/11); 2.10 monster base 120
+156 0  # monster/boss job (vanilla HP 100/11); 2.10 monster base 120
+157 0  # monster/boss job (vanilla HP 100/11); 2.10 monster base 120
+158 0  # monster/boss job (vanilla HP 100/11); 2.10 monster base 120
+159 0  # monster/boss job (vanilla HP 100/11); 2.10 monster base 120
+160 0  # Dark Knight
+161 0  # Onion Knight
+162 0  # WotL job
+163 0  # WotL job
+164 0  # WotL job
+165 0  # WotL job
+166 0  # WotL job
+167 0  # WotL job
+168 0  # WotL job
+169 0  # Red Panther
+170 0  # Goblin
+171 0  # Black Goblin
+172 0  # Bomb
+173 0  # Chocobo
