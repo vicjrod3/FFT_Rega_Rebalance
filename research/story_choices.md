@@ -46,10 +46,10 @@ Regabond: "sounds like a good plan", with one change: C1's first option drops **
   - Route: at load, park the units that depend on the answer (presence 0x00: built, off the field, not counted for
     victory). After the choice, bring them in for the answer that has them, the way the game's own scripts do
     (ShowPreviewUnit / BattleUnit_RevealOnField).
-    - C1: the Chemist and Squire are parked and come in on the merciful answer.
+    - C1: a Squire and the Red Panther (slot 7) are parked and come in on the merciful answer.
     - C2: two extra Goblins (9,4), (10,4) and a Red Panther (9,7) are parked and come in on the hard answer.
     - C3: one Knight is parked and comes in on the merciful answer.
   - This calls game routines mid-battle, so it needs a test session to build safely (the 2027-01-01 chest runs
     showed what happens when a unit's state is changed without the game's own routine).
 - **Note on C1:** Mandalia (battle 389) has no Chemist: it's Thief, Squire x4 and Red Panther (and no entry
-  override changes that). Proposal: drop two Squires, or the Thief and a Squire.
+  override changes that). Regabond 2027-01-02: drop **a Squire and the Red Panther** instead.
