@@ -1,5 +1,5 @@
 """P14 armor pass text (Regabond 2027-01-02, research/armor_pass.md): the Chapter 1 starters Clothing and Hempen Robe
-lose their evasion, the Barbut gains Immune: Blind; Plate Mail trades Halves Earth for Evasion +5%. Exact-text edits in every item.en.nxd copy; running it again
+lose their evasion, the Barbut gains Immune: Blind; the Iron Helm's Sleep becomes Confuse; Plate Mail trades Halves Earth for Evasion +5%. Exact-text edits in every item.en.nxd copy; running it again
 changes nothing. HP / MP percents come from tools/armor_hp_percent.py.
 Usage: python tools/p14_text.py <FF16Tools.CLI.exe> <work dir>"""
 import glob, os, shutil, sqlite3, subprocess, sys
@@ -10,6 +10,7 @@ EDITS = {
     186: [(', Evasion +10%, Magic evasion +6%', '')],
     200: [(', Magic evasion +16%', '')],
     147: [('Immune:</color> Poison', 'Immune:</color> Blind')],  # Barbut: Poison -> Blind (Regabond 2027-01-02)
+    146: [('Immune:</color> Sleep', 'Immune:</color> Confuse')],  # Iron Helm: Sleep -> Confuse (Regabond 2027-01-02)
     177: [('Max HP +144%, Move -1\n<color=151>Halves:</color> Earth', 'Max HP +144%, Evasion +5%, Move -1')],  # Plate Mail: Halves Earth -> Evasion +5%
 }
 ADD = {147: f'\n{C}Immune:</color> Blind'}  # appended once

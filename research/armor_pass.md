@@ -65,7 +65,7 @@ Regabond's picks (2027-01-02):
 |---|---|---|---|
 | 144 | Leather Helm | Max HP +45% | Starter: worse on purpose (x0.8), no perk. |
 | 145 | Bronze Helm | Max HP +56% | "An ordinary bronze helm": the plain one, full HP. |
-| 146 | Iron Helm | Max HP +54%; Immune: Sleep | Iron, "sturdy": keeps you awake under blows. Weak fit (see flags). |
+| 146 | Iron Helm | Max HP +54%; Immune: Confuse | Sturdy iron takes the dazing blows (Regabond 2027-01-02, was Sleep). |
 | 147 | Barbut | Max HP +54%; Immune: Blind | The T-shaped face opening keeps grit and ink out of the eyes (Regabond 2027-01-02, was Poison). |
 | 148 | Mythril Helm | Max HP +52%, Max MP +25%, MA +1 | Mythril is the magick metal: MP and MA. |
 | 149 | Golden Helm | Max HP +52%; Grants: Faith (battle start) | Gold ornament, the divine metal: Faith. |

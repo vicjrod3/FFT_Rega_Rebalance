@@ -401,7 +401,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>146</Id> <!-- Iron Helm / あいあんへるむ / armet de fer / eisenhelm -->
-      <EquipBonusId>61</EquipBonusId>
+      <EquipBonusId>50</EquipBonusId> <!-- Regabond 2027-01-02: Immune Sleep -> Immune Confuse (row 50, Diamond Helm): the sturdy iron takes the dazing blows -->
       <Price>170</Price>
     </Item>
     <Item>
