@@ -81,6 +81,9 @@ Thieves and Ninjas stay visible.
   its restore), so zeroing it is the game's own hide.
 
 ## Route (a) removed 2027-01-02 (Regabond's call)
+Regabond (2027-01-02): "lets scrap trying to make invisible units actually invisible. Just giving hidden enemies a
+benefit that works against players too will be enough." The benefit is route (b) plus the game's own unevadable
+physical hits from an invisible attacker.
 The sprite hide (InvisibleHide.cs, Tests\invishide.txt, commit ee06dee) was taken out before it was tested. The
 targeting rule stays: the player's single-target actions can't pick an invisible enemy, areas still hit it, and the AI
 already ignores invisible foes. The notes below are kept as research.
