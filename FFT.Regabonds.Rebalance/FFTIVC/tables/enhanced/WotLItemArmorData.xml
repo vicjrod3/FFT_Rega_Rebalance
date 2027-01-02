@@ -6,44 +6,52 @@
     <ItemArmor>
       <Id>292</Id>
       <HPBonus>56</HPBonus> <!-- B: percent of pre-gear HP -->
+      <MPBonus>50</MPBonus> <!-- percent of pre-gear MP -->
     </ItemArmor>
     <ItemArmor>
       <Id>293</Id>
       <HPBonus>67</HPBonus> <!-- B: percent of pre-gear HP -->
+      <MPBonus>0</MPBonus> <!-- percent of pre-gear MP -->
     </ItemArmor>
     <ItemArmor>
       <Id>294</Id>
       <HPBonus>35</HPBonus> <!-- B: percent of pre-gear HP -->
+      <MPBonus>50</MPBonus> <!-- percent of pre-gear MP -->
     </ItemArmor>
     <ItemArmor>
       <Id>295</Id>
       <HPBonus>38</HPBonus> <!-- B: percent of pre-gear HP -->
-      <MPBonus>60</MPBonus>
+      <MPBonus>150</MPBonus> <!-- percent of pre-gear MP -->
     </ItemArmor>
     <ItemArmor>
       <Id>300</Id>
       <HPBonus>119</HPBonus> <!-- B: percent of pre-gear HP -->
+      <MPBonus>0</MPBonus> <!-- percent of pre-gear MP -->
     </ItemArmor>
     <ItemArmor>
       <Id>301</Id>
       <HPBonus>94</HPBonus> <!-- B: percent of pre-gear HP -->
+      <MPBonus>0</MPBonus> <!-- percent of pre-gear MP -->
     </ItemArmor>
     <ItemArmor>
       <Id>302</Id>
       <HPBonus>79</HPBonus> <!-- B: percent of pre-gear HP -->
+      <MPBonus>12</MPBonus> <!-- percent of pre-gear MP -->
     </ItemArmor>
     <ItemArmor>
       <Id>303</Id>
       <HPBonus>116</HPBonus> <!-- B: percent of pre-gear HP -->
+      <MPBonus>12</MPBonus> <!-- percent of pre-gear MP -->
     </ItemArmor>
     <ItemArmor>
       <Id>304</Id>
       <HPBonus>100</HPBonus> <!-- B: percent of pre-gear HP -->
+      <MPBonus>100</MPBonus> <!-- percent of pre-gear MP -->
     </ItemArmor>
     <ItemArmor>
       <Id>305</Id>
       <HPBonus>67</HPBonus> <!-- B: percent of pre-gear HP -->
-      <MPBonus>60</MPBonus>
+      <MPBonus>120</MPBonus> <!-- percent of pre-gear MP -->
     </ItemArmor>
   </Entries>
 </ItemArmorTable>

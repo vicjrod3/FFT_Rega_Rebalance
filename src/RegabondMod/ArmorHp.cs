@@ -14,11 +14,13 @@ namespace FFT.Regabonds.Rebalance;
 /// hook takes those flat adds off again (the pre-gear HP), then adds pre-gear x sum% / 100, capped like the game (999,
 /// or 9,999 with the HP cap lifted). Pieces at or above the limit (WotL items, which the routine skips) count too.
 /// A unit at full HP stays full. Runs when a unit is built or its equipment changes, never per frame.
+/// MP the same way (Regabond 2027-01-02): record byte 1 is a percent of pre-gear MP (+0x36; robes 100, clothing 10,
+/// MP-themed pieces more). A unit at full MP stays full. Tests\noarmormp.txt turns only the MP part off.
 /// Tests\noarmorhp.txt turns it off (the bytes then add flat, as the game does).
 /// </summary>
 internal sealed unsafe class ArmorHp
 {
-    private const int UMaxHp = 0x32, UHp = 0x30, UGear = 0x1A, UFlags = 6;
+    private const int UMaxHp = 0x32, UHp = 0x30, UMaxMp = 0x36, UMp = 0x34, UGear = 0x1A, UFlags = 6;
     private const string ApplySig = "48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 48 89 78 20 41 54 41 55 41 56 48 83 EC 20 " +
                                     "66 83 61 3C 00 4C 8D 71 3B FF C2 41 C6 06 00 48 8B D9 E8";
     private const string ItemDataSig = "0F B7 C1 BA 00 01 00 00 66 3B CA 48 8D 0D ?? ?? ?? ?? 48 8D 04 40 73 0A";
@@ -33,7 +35,7 @@ internal sealed unsafe class ArmorHp
 
     private IHook<ApplyFn>? _hook; private ApplyFn? _fn; private ItemDataFn? _itemData; private ArmorRecFn? _rec;
     private Action<string, bool>? _log; private int _logged; private bool _logOn;
-    private readonly Dictionary<ushort, byte> _pct = new(); private bool _synced;
+    private readonly Dictionary<ushort, byte> _pct = new(), _mpct = new(); private bool _synced, _mpOn;
 
     /// <summary>The percents from the mod's own tables (ItemArmorData Id + 144 = item id; WotLItemArmorData Id = item id),
     /// so the math and the item panels don't depend on another loader having applied the table.</summary>
@@ -46,8 +48,11 @@ internal sealed unsafe class ArmorHp
             if (!File.Exists(f)) continue;
             var doc = System.Xml.Linq.XDocument.Load(f);
             foreach (var e in doc.Descendants("ItemArmor"))
-                if (int.TryParse((string?)e.Element("Id"), out int id) && int.TryParse((string?)e.Element("HPBonus"), out int hp))
-                    _pct[(ushort)(id + add)] = (byte)Math.Clamp(hp, 0, 255);
+                if (int.TryParse((string?)e.Element("Id"), out int id))
+                {
+                    if (int.TryParse((string?)e.Element("HPBonus"), out int hp)) _pct[(ushort)(id + add)] = (byte)Math.Clamp(hp, 0, 255);
+                    if (int.TryParse((string?)e.Element("MPBonus"), out int mp)) _mpct[(ushort)(id + add)] = (byte)Math.Clamp(mp, 0, 255);
+                }
         }
     }
 
@@ -61,6 +66,11 @@ internal sealed unsafe class ArmorHp
             nint ar = _rec!(id);
             if (ar == 0) { miss++; continue; }
             if (*(byte*)ar != v) { LookPoolWide.Write(ar, new[] { v }); n++; }
+        }
+        foreach (var (id, v) in _mpct)
+        {
+            nint ar = _rec!(id);
+            if (ar != 0 && *(byte*)(ar + 1) != v) { LookPoolWide.Write(ar + 1, new[] { v }); n++; }
         }
         _log!($"armor HP %: {_pct.Count} armor records checked, {n} set to their percent" + (miss > 0 ? $", {miss} without a record" : "") + ".", false);
     }
@@ -81,6 +91,7 @@ internal sealed unsafe class ArmorHp
             _log = log,
             _logOn = File.Exists(Path.Combine(modDir, "Logs", "enable.txt")),
         };
+        h._mpOn = !File.Exists(Path.Combine(modDir, "Tests", "noarmormp.txt"));
         try { h.LoadTable(modDir); } catch (Exception e) { log($"armor HP %: table not read ({e.Message}) - using the game's records.", true); }
         h._hook = hooks.CreateHook<ApplyFn>(h._fn = h.OnApply, (long)a).Activate();
         keep.Add(h);
@@ -92,7 +103,7 @@ internal sealed unsafe class ArmorHp
         if (!_synced) try { Sync(); } catch (Exception e) { _synced = true; _log!($"armor HP %: record sync failed: {e.Message}", true); }
         nint r = _hook!.OriginalFunction(u, mode, extra, d);
         if (u == null || (u[UFlags] & 0x20) != 0) return r; // the game skips the equipment loop for these units too
-        int flat = 0, pct = 0;
+        int flat = 0, pct = 0, mflat = 0, mpct = 0;
         for (int s = 0; s < 7; s++)
         {
             ushort id = *(ushort*)(u + UGear + 2 * s);
@@ -104,9 +115,20 @@ internal sealed unsafe class ArmorHp
             int hp = *(byte*)ar;
             if (id < 0x105) flat += hp; // what the game added
             pct += _pct.TryGetValue(id, out byte v) ? v : hp;
+            int mp = *(byte*)(ar + 1);
+            if (id < 0x105) mflat += mp;
+            mpct += _mpct.TryGetValue(id, out byte mv) ? mv : mp;
+        }
+        int cap = HpCapTest.Lifted ? HpCapTest.Cap : 999;
+        if (_mpOn && mpct + mflat > 0)
+        {
+            int mmax = *(ushort*)(u + UMaxMp), mcur = *(ushort*)(u + UMp);
+            int mpre = Math.Max(0, mmax - mflat);
+            int nm = Math.Min(cap, mpre + mpre * mpct / 100);
+            *(ushort*)(u + UMaxMp) = (ushort)nm;
+            *(ushort*)(u + UMp) = (ushort)(mcur >= mmax ? nm : Math.Min(mcur, nm));
         }
         if (pct == 0) return r;
-        int cap = HpCapTest.Lifted ? HpCapTest.Cap : 999;
         int max = *(ushort*)(u + UMaxHp), cur = *(ushort*)(u + UHp);
         int pre = Math.Max(1, max - flat);
         int nmax = Math.Min(cap, pre + pre * pct / 100);
