@@ -1487,6 +1487,7 @@
       <CharacterEvasion>15</CharacterEvasion>
       <PAMultiplier>115</PAMultiplier>
       <MAMultiplier>109</MAMultiplier>
+      <HalveElements>Earth</HalveElements> <!-- MR4 (Regabond 2027-01-02): the plain Dragon halves Earth (was none) -->
     </Job>
     <Job>
       <Id>137</Id> <!-- Blue Dragon -->

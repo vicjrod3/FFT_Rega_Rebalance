@@ -255,7 +255,8 @@ line that means nothing for a monster. I'd leave it.
       - Dark damage is rare on the player side.
       - "Dark Behemoth weak to Dark" would read wrong.
   - **Bombs:** weak to Ice and Water; the half-Ice is gone.
-  - The plain Dragon's "halves Earth" wasn't in Regabond's answer, so it's not built.
+  - **Plain Dragon:** halves Earth (Regabond's yes, 2027-01-02, built).
+  - The monster job texts show the new element lines (tools/mr4_job_text.py).
 - **MR5 yes, built:** Jura Aevis, Steelhawk and Cockatrice class evasion 50 -> 35.
 - **MR6 yes, built:** monster magick evasion in JobMagickEvasion.txt (the family table above; the third variant +5;
   rows 169-173 as their main row). The job texts got their "Magick evasion N%." (tools/job_mev_text.py).
