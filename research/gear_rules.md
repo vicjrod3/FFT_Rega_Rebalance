@@ -21,3 +21,19 @@
 | Onion set | Onion Knight only (game lock). Legendary tier, a bit above flat: sword WP 7, shield 40/40, helm HP 20, armour HP 44. | 2026-12-30 | research/bland_items.md |
 | Unique characters | Each keeps their signature weapon class in any job (Mustadio guns, Agrias/Meliadoul/Orlandeau swords and knight swords, Cloud every sword type, and so on). | 2026-12-30 | SignatureGear.cs |
 | Bonus rows | Rows 0-84 are the game's; WotL Restoration's 85-105 are its items; 106-254 are free for new bonuses (WotL Restoration's header). A row shared by items is never edited for one of them. | 2026-12-31 | tools/bland_build.py |
+| Category themes | Every item of a category shares its category's theme so players can learn it once: the scaling stat (all rods and staves MA, all knight swords and katanas PA and Brave, all guns and crossbows Level, and so on), and descriptions state that theme with the same words across the category. An item that breaks its theme is listed for a pick, not changed quietly. | 2027-01-02 | Regabond's call (P11) |
+
+## Theme breaks found (2027-01-02, for a later pick; nothing changed)
+
+From the item descriptions against their category's theme:
+
+- **Swords (PA):** Coral Sword and Icebrand scale on PA and MA (they're spellblades in code). Either a spellblade
+  sub-theme stated in their text, or PA like the other swords.
+- **Cloths:** the text says PA, while the code comment says the game's cloth stat is (PA+MA)/2 like books and harps.
+  One of the two is wrong; check in a test battle, then fix the text.
+- **Harps (PA and MA):** Faerie Harp heals and scales on MA only. It's the one healing harp; fine as a stated
+  exception, or make its healing (PA+MA)/2.
+- **Staves (MA):** Zeus Mace gives PA +1 on an MA weapon.
+- **Throwing stars:** Shuriken and Fuma Shuriken show an "Attack Power" line; Yagyu Darkrood doesn't. Same label on
+  all three, or none.
+- **Guns:** Stoneshooter immobilizes its own wielder at battle start; the only gun with a drawback.

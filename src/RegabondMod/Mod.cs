@@ -77,6 +77,7 @@ public class Mod : IMod
         catch (Exception e) { log($"could not read the game's exe ({e.Message}) - battle code changes are off.", true); return; }
         if (!Skipped("HardMode")) try { HardMode.Install(exeBase, modDir, log); } catch (Exception e) { log($"Hard mode failed: {e.Message}", true); } // Tactician: units, not stats
         if (!Skipped("StoryLoadouts")) try { StoryLoadouts.Install(modDir, log); } catch (Exception e) { log($"Story loadouts failed: {e.Message}", true); } // Ch1-4 battle_audit loadouts
+if (!Skipped("AutoProceed")) try { AutoProceed.Install(exeBase, log); } catch (Exception e) { log($"Auto-proceed start failed: {e.Message}", true); } // P13
 if (!Skipped("BombLookup")) try { BombLookup.Install(exeBase, log); } catch (Exception e) { log($"Throw Bombs lookup fix failed: {e.Message}", true); } // 2027-01-01 battle-load crash
 if (!Skipped("OilCheck")) try { OilCheck.Install(exeBase, modDir, log); } catch (Exception e) { log($"Oil check failed: {e.Message}", true); }
 if (!Skipped("AiTuning")) try { AiTuning.Install(exeBase, modDir, log); } catch (Exception e) { log($"enemy AI tuning failed: {e.Message}", true); }

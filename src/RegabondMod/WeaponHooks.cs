@@ -25,7 +25,7 @@ namespace FFT.Regabonds.Rebalance;
 internal sealed unsafe class WeaponHooks
 {
     public const int GunBase = 6, GunLevelDivisor = 20; // Regabond, 2026-12-21: WP does the heavy lifting, level is a light term
-    private const byte TypeAxe = 6, TypeFlail = 9, TypeBag = 0x11, TypeGun = 10;
+    private const byte TypeAxe = 6, TypeRod = 7, TypeFlail = 9, TypeBag = 0x11, TypeGun = 10;
     /// <summary>Magic guns (Regabond, 2026-12-21): weapon formula 2 (the gun damage below, then a chance to cast their
     /// spell), the chance being the wielder's Faith / MagicGunFaithDivisor.</summary>
     private static readonly HashSet<ushort> MagicGuns = new() { 74, 75, 76 };
@@ -575,7 +575,7 @@ internal sealed unsafe class WeaponHooks
     public static int CoreGunStat(int level) => CoreGunBase + level * CoreGunPerLv20 / 20;
 
     /// <summary>Sets XA for the core and returns true; false leaves the game's XA (types whose vanilla stat is already
-    /// the family stat: PA for swords, rods, spears; MA for staves, poles; (PA+MA)/2 for books, harps, cloths).</summary>
+    /// the family stat: PA for swords, spears; MA for staves, poles; (PA+MA)/2 for books, harps, cloths).</summary>
     private bool CoreXa(ushort id, byte* a)
     {
         int pa = a[0x3E];
@@ -594,6 +594,7 @@ internal sealed unsafe class WeaponHooks
             case TypeAxe: case TypeFlail: case TypeBag: v = (short)pa; break;
             case TypeKnightSword: case TypeKatana: case TypeFellSword: v = (short)(pa * (a[0x2B] + CoreBraveAdd) / CoreBraveDiv); break;
             case TypeGun: case TypeCrossbow: v = (short)CoreGunStat(a[0x29]); break;
+            case TypeRod: v = a[0x3F]; break; // P11 (Regabond 2027-01-02): every rod scales on MA (the plain Rod and Dragon Rod are WP 1; the spell rods' hit is 1 anyway)
             case TypeBomb: v = (short)ThrowAim.BombStat(a[0x29]); break; // N2 / AT3: if a bomb ever resolves on a weapon formula
             default: return false;
         }

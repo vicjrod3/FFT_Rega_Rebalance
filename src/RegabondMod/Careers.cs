@@ -94,6 +94,15 @@ internal sealed unsafe class Careers
         return Math.Max(1, lv);
     }
 
+    /// <summary>P10 (Regabond 2027-01-02: "Guild recruits showed up as Summoners and Dragoons at party average level 2"):
+    /// a job's tier is the number of other jobs its whole unlock chain needs (Squire, Chemist 0; Knight, Archer, White
+    /// and Black Mage 1; Monk, Thief, Time Mage, Mystic 2; Summoner, Orator, Geomancer 3; Dragoon, Samurai 4; Ninja,
+    /// Arithmetician 6, Bard, Dancer 8). A picked career's tier may be at most <see cref="MaxTier"/> for the recruit's
+    /// level (about the party's average): levels 1-7 tier 1, 8-14 tier 2, 15-21 tier 3, 22-29 tier 4, 30+ any.
+    /// Returning uniques keep their own job.</summary>
+    public static int Tier(int[] chain, int job) { int n = 0; for (int k = 0; k < chain.Length; k++) if (chain[k] >= 2 && k != job) n++; return n; } // a need of 1 is the free Squire level every chain gets
+    public static int MaxTier(int level) => level < 8 ? 1 : level < 15 ? 2 : level < 22 ? 3 : level < 30 ? 4 : 99;
+
     /// <summary>All the job levels the target's unlock needs, following each needed job's own needs too.</summary>
     private int[] Chain(int target)
     {
@@ -130,6 +139,7 @@ internal sealed unsafe class Careers
             int[] chain = Chain(j);
             int cost = 0;
             for (int k = 0; k < Jobs; k++) if (chain[k] > 1 && k != j) cost += Math.Max(0, _threshold(k, chain[k]) - total[k]);
+            if (forceTarget < 0 && Tier(chain, j) > MaxTier(level)) continue; // P10 tier gate
             if (forceTarget >= 0 ? j == forceTarget : cost <= cap * 80 / 100) options.Add((j, chain, cost));
         }
         if (options.Count == 0)

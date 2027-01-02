@@ -32,3 +32,5 @@ FFT.Regabonds.Rebalance/FFTIVC/data/enhanced/bg/textures/0*/
 
 # tools/package.py output (zip + staging)
 dist/
+# P3 Oil Flask icon: made from game art by tools/oil_flask_icon.py (local install only)
+FFT.Regabonds.Rebalance/FFTIVC/data/enhanced/ui/ffto/icon/

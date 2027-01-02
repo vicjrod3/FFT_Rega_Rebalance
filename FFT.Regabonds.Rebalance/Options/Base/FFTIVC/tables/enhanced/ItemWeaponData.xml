@@ -311,7 +311,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>51</Id> <!-- Rod -->
-      <Power>2</Power>
+      <Power>1</Power> <!-- P11 (Regabond 2027-01-02): WP 1, damage scales on MA (was 2) -->
       <Evasion>5</Evasion>
     </ItemWeapon>
     <ItemWeapon>
@@ -349,7 +349,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemWeapon>
     <ItemWeapon>
       <Id>57</Id> <!-- Dragon Rod -->
-      <Power>2</Power>
+      <Power>1</Power> <!-- P11 (Regabond 2027-01-02): WP 1, damage scales on MA (was 2) -->
       <Evasion>5</Evasion>
     </ItemWeapon>
     <ItemWeapon>
