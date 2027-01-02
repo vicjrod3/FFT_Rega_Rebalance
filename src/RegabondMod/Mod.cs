@@ -109,6 +109,7 @@ if (!Skipped("DarkKnightKit")) try { DarkKnightKit.Install(exeBase, modDir, log)
         if (!Skipped("PotionHooks")) try { PotionHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"hybrid potions failed: {e.Message}", true); }
         AreaPreview.On = File.Exists(Path.Combine(modDir, "Tests", "areapreview.txt")); // 2.20.0 probe; 2.24.0 area damage in the forecast box (logs need Logs\enable.txt)
         if (!Skipped("AreaPreview")) try { AreaPreview.Install(exe, hooks, log); } catch (Exception e) { log($"area preview failed: {e.Message}", true); }
+        if (!Skipped("DarkFaith")) try { DarkFaith.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"Dark Knight low Faith failed: {e.Message}", true); } // Regabond 2027-01-02
         if (!Skipped("ArmorHp")) try { ArmorHp.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"armor HP % failed: {e.Message}", true); } // option B (Regabond 2027-01-02)
         if (!Skipped("GearEffects")) try { GearEffects.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"gear effects test failed: {e.Message}", true); }
         if (!Skipped("ThrowAim")) try { ThrowAim.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"Throw/Aimed Shot stats failed: {e.Message}", true); }
