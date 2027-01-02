@@ -234,3 +234,32 @@ The Geomancy texts (Torrent, Tanglevine, Wind Blast) are shared with the Geomanc
 line that means nothing for a monster. I'd leave it.
 
 **Needs Regabond's call:** MR8-MR14.
+
+---
+## Regabond's picks (2027-01-02) and what is built
+
+- **MR1 a:** natural weapon power stays 5.5.
+- **MR2 yes, built:** the signature skills (Choco Meteor, Breathe Fire, Gigaflare, Ice / Fire / Thunder Breath,
+  Tri-Flame, Tri-Thunder, Dark Whisper) are 1.35x the monster's attack (was 1.5), MonkArts.MonsterMagicPercent 150 ->
+  135. About 1.8 of a player hit at Lv30 (was 2.0). Their texts give no multiple, so no text change.
+- **MR3 c, built:**
+  - In the game's battle entries, only row 169 (the second Red Panther) is used: battles 513 and 527 (WotL's added
+    battles, one enemy in 513, one parked ally in 527). Rows 170-173 appear in no battle entry.
+  - MonsterTwins.cs: at battle load, any entry on 169-173 takes its main row (103, 97, 98, 100, 94).
+  - So the five rows are free for other use. Their own data stays, unused. Tests\nomonstertwins.txt turns it off.
+- **MR4, built:**
+  - **Behemoths** (Behemoth, Behemoth King, Dark Behemoth) are weak to **Lightning** (they had no elements).
+    - Why Lightning over Dark:
+      - Only one family (the Piscodaemons) was weak to Lightning.
+      - Almost every party has Lightning (Thunder spells, Thunder Rod, Lightning Bow), so the weakness gets used.
+      - Dark damage is rare on the player side.
+      - "Dark Behemoth weak to Dark" would read wrong.
+  - **Bombs:** weak to Ice and Water; the half-Ice is gone.
+  - The plain Dragon's "halves Earth" wasn't in Regabond's answer, so it's not built.
+- **MR5 yes, built:** Jura Aevis, Steelhawk and Cockatrice class evasion 50 -> 35.
+- **MR6 yes, built:** monster magick evasion in JobMagickEvasion.txt (the family table above; the third variant +5;
+  rows 169-173 as their main row). The job texts got their "Magick evasion N%." (tools/job_mev_text.py).
+- **MR7, built (tools/mr7_text.py):** "distant units" for Ice / Fire / Thunder Breath, Breathe Fire and Ink (all hit an
+  area). Tail Sweep: "a unit up to 2 tiles away". Tri-Attack: "an adjacent unit and those beside it".
+  - Spark's heal line waits for a test.
+- **MR8-MR14:** waiting for Regabond's picks (their text fixes are done under MR7).

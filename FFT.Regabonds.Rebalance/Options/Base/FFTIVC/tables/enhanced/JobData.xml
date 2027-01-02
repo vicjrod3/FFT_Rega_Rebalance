@@ -1032,6 +1032,8 @@
       <MAGrowth>37</MAGrowth>
       <CharacterEvasion>15</CharacterEvasion>
       <MAMultiplier>114</MAMultiplier>
+      <HalveElements>None</HalveElements> <!-- MR4 (Regabond 2027-01-02): was Ice -->
+      <WeakElements>Ice, Water</WeakElements> <!-- MR4: was Water -->
     </Job>
     <Job>
       <Id>101</Id> <!-- Grenade -->
@@ -1044,6 +1046,8 @@
       <MAGrowth>37</MAGrowth> <!-- N3 M3: was the game's 7 (every other monster was raised to 25-37); Fira hit 2.6x a normal hit -->
       <CharacterEvasion>15</CharacterEvasion>
       <MAMultiplier>114</MAMultiplier>
+      <HalveElements>None</HalveElements> <!-- MR4 (Regabond 2027-01-02): was Ice -->
+      <WeakElements>Ice, Water</WeakElements> <!-- MR4: was Water -->
     </Job>
     <Job>
       <Id>102</Id> <!-- Exploder -->
@@ -1056,6 +1060,8 @@
       <MAGrowth>34</MAGrowth>
       <CharacterEvasion>15</CharacterEvasion>
       <MAMultiplier>110</MAMultiplier>
+      <HalveElements>None</HalveElements> <!-- MR4 (Regabond 2027-01-02): was Ice -->
+      <WeakElements>Ice, Water</WeakElements> <!-- MR4: was Water -->
     </Job>
     <Job>
       <Id>103</Id> <!-- Red Panther -->
@@ -1259,7 +1265,7 @@
       <PAGrowth>37</PAGrowth>
       <PAMultiplier>121</PAMultiplier>
       <MAGrowth>37</MAGrowth>
-      <CharacterEvasion>50</CharacterEvasion>
+      <CharacterEvasion>35</CharacterEvasion> <!-- MR5 (Regabond 2027-01-02): was 50 -->
       <MAMultiplier>114</MAMultiplier>
     </Job>
     <Job>
@@ -1272,7 +1278,7 @@
       <PAGrowth>37</PAGrowth>
       <PAMultiplier>121</PAMultiplier>
       <MAGrowth>37</MAGrowth>
-      <CharacterEvasion>50</CharacterEvasion>
+      <CharacterEvasion>35</CharacterEvasion> <!-- MR5 (Regabond 2027-01-02): was 50 -->
       <MAMultiplier>114</MAMultiplier>
     </Job>
     <Job>
@@ -1285,7 +1291,7 @@
       <PAGrowth>37</PAGrowth>
       <PAMultiplier>121</PAMultiplier>
       <MAGrowth>37</MAGrowth>
-      <CharacterEvasion>50</CharacterEvasion>
+      <CharacterEvasion>35</CharacterEvasion> <!-- MR5 (Regabond 2027-01-02): was 50 -->
       <MAMultiplier>114</MAMultiplier>
     </Job>
     <Job>
@@ -1443,6 +1449,7 @@
       <CharacterEvasion>20</CharacterEvasion>
       <PAMultiplier>111</PAMultiplier>
       <MAMultiplier>111</MAMultiplier>
+      <WeakElements>Lightning</WeakElements> <!-- MR4 (Regabond 2027-01-02): Behemoths weak to Lightning (was none) -->
     </Job>
     <Job>
       <Id>134</Id> <!-- Behemoth King -->
@@ -1454,6 +1461,7 @@
       <CharacterEvasion>20</CharacterEvasion>
       <PAMultiplier>111</PAMultiplier>
       <MAMultiplier>109</MAMultiplier>
+      <WeakElements>Lightning</WeakElements> <!-- MR4 (Regabond 2027-01-02): Behemoths weak to Lightning (was none) -->
     </Job>
     <Job>
       <Id>135</Id> <!-- Dark Behemoth -->
@@ -1465,6 +1473,7 @@
       <MAGrowth>26</MAGrowth>
       <MAMultiplier>98</MAMultiplier>
       <CharacterEvasion>25</CharacterEvasion>
+      <WeakElements>Lightning</WeakElements> <!-- MR4 (Regabond 2027-01-02): Behemoths weak to Lightning (was none) -->
     </Job>
     <Job>
       <Id>136</Id> <!-- Dragon -->

@@ -99,6 +99,7 @@ if (!Skipped("DarkKnightKit")) try { DarkKnightKit.Install(exeBase, modDir, log)
         // Regabond 2027-01-01 "Turn both on": Brave/Faith stacks on by default (Configure Mod option; Tests\nobravestacks.txt off)
         BraveStacks.On = config.BraveFaithStacks == OnOff.On && !File.Exists(Path.Combine(modDir, "Tests", "nobravestacks.txt"));
         GuildHooks.RecruitStats = File.Exists(Path.Combine(modDir, "Tests", "recruitstats.txt")); // core 3.0 step 1 check
+        MonsterTwins.On = !File.Exists(Path.Combine(modDir, "Tests", "nomonstertwins.txt")); // MR3
         GearEffects.On = !File.Exists(Path.Combine(modDir, "Tests", "nogeareffects.txt")); // knives +1 Speed, flails -1 Speed and knockback, armor -1 Move
         WeaponHooks.ProcStackOn = File.Exists(Path.Combine(modDir, "Tests", "procstack.txt")); // 2.18.0 test: spell + status on one weapon
         DamageCore.On = !File.Exists(Path.Combine(modDir, "Tests", "oldcore.txt")); // core 3.0 step 2: on unless this test file exists

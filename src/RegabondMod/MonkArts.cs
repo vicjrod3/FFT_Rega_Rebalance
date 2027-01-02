@@ -103,7 +103,7 @@ internal static unsafe class MonkArts
     public static int MonsterMagicPercent(ushort id) => id switch
     {
         276 or 278 or 279 or 291 or 292 or 293 or 294 or 308 or 315 or 322 => 100, // Bomblet, Flame Attack, Spark, the Animas, Featherbomb, Leaf Rain, Earthsplitter
-        267 or 324 or 334 or 337 or 338 or 339 or 342 or 343 or 344 => 150,      // Choco Meteor, Breathe Fire, Gigaflare, the breaths, Tri-Thunder, Tri-Flame, Dark Whisper (was formula 94)
+        267 or 324 or 334 or 337 or 338 or 339 or 342 or 343 or 344 => 135,      // MR2 (Regabond 2027-01-02): 150 -> 135. Choco Meteor, Breathe Fire, Gigaflare, the breaths, Tri-Thunder, Tri-Flame, Dark Whisper (was formula 94)
         // monster heals (formulas 76 and 84, not in the core: no x0.65). Healing pass target 1.5-2 hits: MA x 5.5 x 1.05;
         // Magick Nymph's MP a quarter of that, like Chakra's MP
         269 or 318 => 105, // Choco Cure, Life Nymph

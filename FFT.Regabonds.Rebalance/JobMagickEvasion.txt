@@ -3,7 +3,7 @@
 # Rolled in the magick evasion check as its own slot (the class slot the game leaves at 0 for magick): counts from every
 # side, only against evadable abilities, removed by Sleep/Stop/Disable/Confusion/Charging/Performing; capped at 80%.
 # Shown in the status screen's job M-Ev cell. Values: Regabond 2027-01-02 (research/job_magick_evasion.md); story and prestige jobs
-# copy their base job; monsters 0 until the monster review.
+# copy their base job; monsters per family (MR6, Regabond 2027-01-02): the third variant of a family +5, twins 169-173 as their main row.
 1 5  # Squire Ramza (as job 74)
 2 5  # Squire Ramza (as job 74)
 3 5  # Gallant Knight Ramza (as job 74)
@@ -82,52 +82,52 @@
 93 10  # Mime
 94 0  # Chocobo
 95 0  # Black Chocobo
-96 0  # Red Chocobo
+96 5  # Red Chocobo
 97 0  # Goblin
 98 0  # Black Goblin
-99 0  # Gobbledyguck
-100 0  # Bomb
-101 0  # Grenade
-102 0  # Exploder
+99 5  # Gobbledyguck
+100 10  # Bomb
+101 10  # Grenade
+102 15  # Exploder
 103 0  # Red Panther
 104 0  # Coeurl
-105 0  # Vampire Cat
-106 0  # Piscodaemon
-107 0  # Squidraken
-108 0  # Mindflayer
-109 0  # Skeleton
-110 0  # Bonesnatch
-111 0  # Skeletal Fiend
-112 0  # Ghoul
-113 0  # Ghast
-114 0  # Revenant
-115 0  # Floating Eye
-116 0  # Ahriman
-117 0  # Plague Horror
-118 0  # Jura Aevis
-119 0  # Steelhawk
-120 0  # Cockatrice
+105 5  # Vampire Cat
+106 15  # Piscodaemon
+107 15  # Squidraken
+108 20  # Mindflayer
+109 10  # Skeleton
+110 10  # Bonesnatch
+111 15  # Skeletal Fiend
+112 25  # Ghoul
+113 25  # Ghast
+114 30  # Revenant
+115 20  # Floating Eye
+116 20  # Ahriman
+117 25  # Plague Horror
+118 5  # Jura Aevis
+119 5  # Steelhawk
+120 10  # Cockatrice
 121 0  # Pig
 122 0  # Swine
-123 0  # Wild Boar
-124 0  # Dryad
-125 0  # Treant
-126 0  # Elder Treant
+123 5  # Wild Boar
+124 15  # Dryad
+125 15  # Treant
+126 20  # Elder Treant
 127 0  # Wisenkin
 128 0  # Minotaur
-129 0  # Sekhret
-130 0  # Malboro
-131 0  # Ochu
-132 0  # Greater Malboro
-133 0  # Behemoth
-134 0  # Behemoth King
-135 0  # Dark Behemoth
-136 0  # Dragon
-137 0  # Blue Dragon
-138 0  # Red Dragon
-139 0  # Hydra
-140 0  # Greater Hydra
-141 0  # Tiamat
+129 5  # Sekhret
+130 5  # Malboro
+131 5  # Ochu
+132 10  # Greater Malboro
+133 10  # Behemoth
+134 10  # Behemoth King
+135 15  # Dark Behemoth
+136 10  # Dragon
+137 10  # Blue Dragon
+138 15  # Red Dragon
+139 15  # Hydra
+140 15  # Greater Hydra
+141 20  # Tiamat
 142 0  # monster/boss job (vanilla HP 100/11); 2.10 monster base 120 (as job 76)
 143 10  # monster/boss job (vanilla HP 100/11); 2.10 monster base 120 (as job 78)
 144 0  # Byblos
@@ -158,5 +158,5 @@
 169 0  # Red Panther
 170 0  # Goblin
 171 0  # Black Goblin
-172 0  # Bomb
+172 10  # Bomb
 173 0  # Chocobo
