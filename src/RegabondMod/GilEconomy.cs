@@ -41,12 +41,35 @@ internal static unsafe class GilEconomy
         }
         if (!skip.Contains("GilEconomy.Battle"))
         {
+            if (ExtraSpoils.On)
+            {
+                // ExtraSpoils already hooks BattleSpoils_Collect (a second hook there fails the stock-byte check), so
+                // the scaling runs first in its gil list, before mission and story-choice bonuses are added
+                ExtraSpoils.GilHooks.Insert(0, Scale);
+                log($"Battle gil: {BattlePercent}% of the game's victory gil (through the extra-spoils hook).", false);
+                return;
+            }
             byte* c = (byte*)(b + CollectRva);
             for (int i = 0; i < CollectStock.Length; i++) if (c[i] != CollectStock[i]) { log("Battle gil: left at 100% - the game's code isn't the stock code.", true); return; }
             _hook = hooks.CreateHook<CollectFn>(_fn = OnCollect, (long)(b + CollectRva)).Activate();
             keep.Add(_hook); keep.Add(_fn);
             log($"Battle gil: {BattlePercent}% of the game's victory gil.", false);
         }
+    }
+
+    private static int Scale(int units)
+    {
+        try
+        {
+            byte* s = (byte*)(_base + SpoilsRva);
+            int g1 = *(int*)(s + 48), g2 = *(int*)(s + 52);
+            *(int*)(s + 48) = g1 * BattlePercent / 100;
+            *(int*)(s + 52) = g2 * BattlePercent / 100;
+            int r = units * BattlePercent / 100;
+            if (BattleLog.On) BattleLog.Write($"battle gil x{BattlePercent}%: units {units} level {g1} gap {g2} -> {r} {*(int*)(s + 48)} {*(int*)(s + 52)}");
+            return r;
+        }
+        catch { return units; }
     }
 
     private static nint OnCollect(nint a, nint b, nint c, nint d)
