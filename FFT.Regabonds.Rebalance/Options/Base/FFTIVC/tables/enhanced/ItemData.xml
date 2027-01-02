@@ -406,7 +406,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </Item>
     <Item>
       <Id>147</Id> <!-- Barbut / はるひゅーた / barbute / barbuta -->
-      <EquipBonusId>58</EquipBonusId> <!-- P14 (Regabond 2027-01-02): Immune Poison, the closed face keeps venom and spores out -->
+      <EquipBonusId>76</EquipBonusId> <!-- Regabond 2027-01-02: Immune Blind, the T-shaped face opening keeps grit and ink out of the eyes (row 76, Close Helmet) -->
       <Price>330</Price>
     </Item>
     <Item>
