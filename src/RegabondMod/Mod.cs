@@ -128,6 +128,7 @@ if (!Skipped("DarkKnightKit")) try { DarkKnightKit.Install(exeBase, modDir, log)
         if (!Skipped("ShopRepair")) try { ShopRepair.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"Repair failed: {e.Message}", true); }
         if (!Skipped("DenReturns")) try { DenReturns.Install(exe, hooks, exeBase, modDir, log, _keep); } catch (Exception e) { log($"Den returns failed: {e.Message}", true); }
         if (!Skipped("ExtraSpoils")) try { ExtraSpoils.Install(exe, hooks, exeBase, log, _keep); ExtraSpoils.Providers.Add(DenReturns.GenjiSpoils); ExtraSpoils.Providers.Add(DenReturns.StolenSpoils); DenReturns.KeyBase = exeBase; ExtraSpoils.Providers.Add(DenReturns.RibbonSpoils); DynamicLoot.Base = exeBase; ExtraSpoils.Providers.Add(DynamicLoot.Provide); } catch (Exception e) { log($"extra spoils failed: {e.Message}", true); }
+        if (!Skipped("GilEconomy")) try { GilEconomy.Install(hooks, exeBase, log, _keep, skip); } catch (Exception e) { log($"gil economy failed: {e.Message}", true); } // P15
         if (!Skipped("GilLog")) try { GilLog.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"gil log failed: {e.Message}", true); }
         if (!Skipped("ReactionHooks")) try { ReactionHooks.Install(exe, hooks, exeBase, log, _keep); } catch (Exception e) { log($"reaction hooks failed: {e.Message}", true); }
         PerformerHooks.HurtAllies = File.Exists(Path.Combine(modDir, "Tests", "hurtallies.txt"));
