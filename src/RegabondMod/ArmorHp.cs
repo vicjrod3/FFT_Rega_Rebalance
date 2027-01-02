@@ -14,13 +14,17 @@ namespace FFT.Regabonds.Rebalance;
 /// hook takes those flat adds off again (the pre-gear HP), then adds pre-gear x sum% / 100, capped like the game (999,
 /// or 9,999 with the HP cap lifted). Pieces at or above the limit (WotL items, which the routine skips) count too.
 /// A unit at full HP stays full. Runs when a unit is built or its equipment changes, never per frame.
+/// Heavy armor and helms (Regabond 2027-01-02, the vanilla Equip Armor feel): their percent applies to a knight frame,
+/// the unit's raw HP on the Knight's multiplier, counted 75% of the way up from its own HP when that is lower (a Black
+/// Mage in plain heavy armor + helm sits near 80% of a Knight, as in vanilla). Clothing, hats and robes use the unit's
+/// own HP. Tests\noknightframe.txt puts heavy armor back on the unit's own HP.
 /// MP the same way (Regabond 2027-01-02): record byte 1 is a percent of pre-gear MP (+0x36; robes 100, clothing 10,
 /// MP-themed pieces more). A unit at full MP stays full. Tests\noarmormp.txt turns only the MP part off.
 /// Tests\noarmorhp.txt turns it off (the bytes then add flat, as the game does).
 /// </summary>
 internal sealed unsafe class ArmorHp
 {
-    private const int UMaxHp = 0x32, UHp = 0x30, UMaxMp = 0x36, UMp = 0x34, UGear = 0x1A, UFlags = 6;
+    private const int UHpMult = 0x8B, UMaxHp = 0x32, UHp = 0x30, UMaxMp = 0x36, UMp = 0x34, UGear = 0x1A, UFlags = 6;
     private const string ApplySig = "48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 48 89 78 20 41 54 41 55 41 56 48 83 EC 20 " +
                                     "66 83 61 3C 00 4C 8D 71 3B FF C2 41 C6 06 00 48 8B D9 E8";
     private const string ItemDataSig = "0F B7 C1 BA 00 01 00 00 66 3B CA 48 8D 0D ?? ?? ?? ?? 48 8D 04 40 73 0A";
@@ -35,7 +39,10 @@ internal sealed unsafe class ArmorHp
 
     private IHook<ApplyFn>? _hook; private ApplyFn? _fn; private ItemDataFn? _itemData; private ArmorRecFn? _rec;
     private Action<string, bool>? _log; private int _logged; private bool _logOn;
-    private readonly Dictionary<ushort, byte> _pct = new(), _mpct = new(); private bool _synced, _mpOn;
+    private readonly Dictionary<ushort, byte> _pct = new(), _mpct = new(); private bool _synced, _mpOn, _frameOn;
+    private const byte TypeHelmet = 20, TypeArmor = 23; // ItemData +5 (20 helm, 21 hat, 22 hair, 23 armor, 24 clothing, 25 robe)
+    /// <summary>The Knight's HP multiplier (JobData job 76) and how far toward that frame heavy armor counts (Regabond 2027-01-02, "match vanilla, about 80%").</summary>
+    public const int KnightMult = 88, FrameShare = 75;
 
     /// <summary>The percents from the mod's own tables (ItemArmorData Id + 144 = item id; WotLItemArmorData Id = item id),
     /// so the math and the item panels don't depend on another loader having applied the table.</summary>
@@ -91,6 +98,7 @@ internal sealed unsafe class ArmorHp
             _log = log,
             _logOn = File.Exists(Path.Combine(modDir, "Logs", "enable.txt")),
         };
+        h._frameOn = !File.Exists(Path.Combine(modDir, "Tests", "noknightframe.txt"));
         h._mpOn = !File.Exists(Path.Combine(modDir, "Tests", "noarmormp.txt"));
         try { h.LoadTable(modDir); } catch (Exception e) { log($"armor HP %: table not read ({e.Message}) - using the game's records.", true); }
         h._hook = hooks.CreateHook<ApplyFn>(h._fn = h.OnApply, (long)a).Activate();
@@ -103,7 +111,7 @@ internal sealed unsafe class ArmorHp
         if (!_synced) try { Sync(); } catch (Exception e) { _synced = true; _log!($"armor HP %: record sync failed: {e.Message}", true); }
         nint r = _hook!.OriginalFunction(u, mode, extra, d);
         if (u == null || (u[UFlags] & 0x20) != 0) return r; // the game skips the equipment loop for these units too
-        int flat = 0, pct = 0, mflat = 0, mpct = 0;
+        int flat = 0, pct = 0, heavy = 0, mflat = 0, mpct = 0;
         for (int s = 0; s < 7; s++)
         {
             ushort id = *(ushort*)(u + UGear + 2 * s);
@@ -114,7 +122,9 @@ internal sealed unsafe class ArmorHp
             if (ar == 0) continue;
             int hp = *(byte*)ar;
             if (id < 0x105) flat += hp; // what the game added
-            pct += _pct.TryGetValue(id, out byte v) ? v : hp;
+            int p = _pct.TryGetValue(id, out byte v) ? v : hp;
+            byte type = *(byte*)(item + 5);
+            if (_frameOn && (type == TypeHelmet || type == TypeArmor)) heavy += p; else pct += p;
             int mp = *(byte*)(ar + 1);
             if (id < 0x105) mflat += mp;
             mpct += _mpct.TryGetValue(id, out byte mv) ? mv : mp;
@@ -128,10 +138,14 @@ internal sealed unsafe class ArmorHp
             *(ushort*)(u + UMaxMp) = (ushort)nm;
             *(ushort*)(u + UMp) = (ushort)(mcur >= mmax ? nm : Math.Min(mcur, nm));
         }
-        if (pct == 0) return r;
+        if (pct + heavy == 0) return r;
         int max = *(ushort*)(u + UMaxHp), cur = *(ushort*)(u + UHp);
         int pre = Math.Max(1, max - flat);
-        int nmax = Math.Min(cap, pre + pre * pct / 100);
+        // heavy armor and helms: their percent of the knight frame (the unit's raw HP on the Knight's multiplier), 75% of
+        // the way up from the unit's own HP when that is lower; a Black Mage in heavy armor sits near 80% of a Knight
+        int mult = u[UHpMult], frame = pre;
+        if (heavy > 0 && mult > 0 && mult < KnightMult) frame = pre + (pre * KnightMult / mult - pre) * FrameShare / 100;
+        int nmax = Math.Min(cap, pre + pre * pct / 100 + frame * heavy / 100);
         *(ushort*)(u + UMaxHp) = (ushort)nmax;
         *(ushort*)(u + UHp) = (ushort)(cur >= max ? nmax : Math.Min(cur, nmax));
         if (_logOn && _logged < 12) { _logged++; _log!($"armor HP %: job {u[3]} pre-gear {pre}, armor +{pct}% -> max HP {nmax} (flat would be {max}).", false); }
