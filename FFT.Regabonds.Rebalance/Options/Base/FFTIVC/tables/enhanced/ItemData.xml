@@ -859,8 +859,8 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     <Item>
       <Id>241</Id> <!-- High Potion / はいほーしょん / super potion / supertrank -->
       <RequiredLevel>10</RequiredLevel>
-      <ShopAvailability>Chapter2_Start</ShopAvailability>
-      <Price>120</Price>
+      <ShopAvailability>Chapter3_Start</ShopAvailability> <!-- P7 (Regabond 2027-01-02): Ch3 (was Ch2), 250 gil (was 120) for 60 + 15% -->
+      <Price>250</Price>
     </Item>
     <Item>
       <Id>242</Id> <!-- Lion's Heart (was X-Potion; N1) -->

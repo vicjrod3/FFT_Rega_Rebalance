@@ -183,13 +183,13 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <Id>25</Id> <!-- Mettle / ガッツ / Vaillance / Einsatz -->
       <ExtendAbilityIdFlagBits>0</ExtendAbilityIdFlagBits>
       <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
-      <ReactionSupportMovementId2>456</ReactionSupportMovementId2>
+      <ReactionSupportMovementId2>460</ReactionSupportMovementId2> <!-- P17 (Regabond 2027-01-02): Equip Axes again (was Equip Swords 456) -->
     </JobCommand>
     <JobCommand>
       <Id>26</Id> <!-- Mettle / ガッツ / Vaillance / Einsatz -->
       <ExtendAbilityIdFlagBits>0</ExtendAbilityIdFlagBits>
       <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
-      <ReactionSupportMovementId2>456</ReactionSupportMovementId2>
+      <ReactionSupportMovementId2>460</ReactionSupportMovementId2> <!-- P17 (Regabond 2027-01-02): Equip Axes again (was Equip Swords 456) -->
     </JobCommand>
     <JobCommand>
       <Id>27</Id> <!-- Mettle / ガッツ / Vaillance / Einsatz -->
@@ -197,7 +197,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
       <ExtendReactionSupportMovementIdFlagBits>ExtendRSMId6, ExtendRSMId5, ExtendRSMId4, ExtendRSMId3, ExtendRSMId2, ExtendRSMId1</ExtendReactionSupportMovementIdFlagBits>
       <AbilityId10>165</AbilityId10>
       <AbilityId11>166</AbilityId11>
-      <ReactionSupportMovementId2>456</ReactionSupportMovementId2>
+      <ReactionSupportMovementId2>460</ReactionSupportMovementId2> <!-- P17 (Regabond 2027-01-02): Equip Axes again (was Equip Swords 456) -->
     </JobCommand>
     <JobCommand>
       <Id>32</Id> <!-- Fell Sword / 暗黒剣 / Lames ténébreuses / Schwarzschwert -->

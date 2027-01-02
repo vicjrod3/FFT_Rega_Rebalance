@@ -253,6 +253,7 @@ internal static unsafe class PrestigeLooks
             a.Raw(0x81, 0xFE); a.Raw(BitConverter.GetBytes(used[i].sprite)); a.JccL(0x85, next);        // cmp esi, sprite
             a.Raw(0x56, 0x57, 0x51);                                                                  // push rsi, rdi, rcx
             a.Raw(0x48, 0xB8); a.Imm64(b + BattleBuf); a.Raw(0x48, 0x8B, 0x38);                       // mov rax, &buf; mov rdi, [rax]
+            a.Raw(0x48, 0x85, 0xFF, 0x74, 0x11);                                                      // test rdi, rdi; jz past the copy (P19 2027-01-02: the buffer is gone after a battle -> crash at Dorter)
             a.Raw(0x48, 0xBE); a.Imm64(used[i].pal);                                                  // mov rsi, palette
             a.Raw(0xB9, 0x00, 0x02, 0x00, 0x00, 0xF3, 0xA4);                                          // mov ecx, 0x200; rep movsb
             a.Raw(0x59, 0x5F, 0x5E);                                                                  // pop rcx, rdi, rsi
