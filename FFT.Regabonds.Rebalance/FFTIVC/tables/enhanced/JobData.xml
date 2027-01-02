@@ -13,8 +13,8 @@
       <MAGrowth>40</MAGrowth>
       <MAMultiplier>110</MAMultiplier>
       <CharacterEvasion>25</CharacterEvasion>
-      <HPMultiplier>162</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 190 --> <!-- core 3.0 step 1: was 96 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>85</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 162 --> <!-- P1 (Regabond 2027-01-02): -15%, was 190 --> <!-- core 3.0 step 1: was 96 -->
+      <HPGrowth>40</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
@@ -25,8 +25,8 @@
       <MAGrowth>40</MAGrowth>
       <MAMultiplier>110</MAMultiplier>
       <CharacterEvasion>25</CharacterEvasion>
-      <HPMultiplier>171</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 201 --> <!-- core 3.0 step 1: was 102 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>87</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 171 --> <!-- P1 (Regabond 2027-01-02): -15%, was 201 --> <!-- core 3.0 step 1: was 102 -->
+      <HPGrowth>44</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
@@ -39,61 +39,61 @@
       <MAGrowth>40</MAGrowth>
       <MAMultiplier>120</MAMultiplier>
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>171</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 201 --> <!-- core 3.0 step 1: was 102 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>87</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 171 --> <!-- P1 (Regabond 2027-01-02): -15%, was 201 --> <!-- core 3.0 step 1: was 102 -->
+      <HPGrowth>44</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>4</Id> <!-- Squire Delita -->
       <InnateAbilityId1>480</InnateAbilityId1>
-      <HPGrowth>30</HPGrowth>
+      <HPGrowth>40</HPGrowth> <!-- armor HP %: was 30 -->
       <PAMultiplier>115</PAMultiplier>
       <MAMultiplier>110</MAMultiplier>
       <CharacterEvasion>25</CharacterEvasion>
-      <HPMultiplier>162</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 190 --> <!-- core 3.0 step 1: was 96 -->
+      <HPMultiplier>85</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 162 --> <!-- P1 (Regabond 2027-01-02): -15%, was 190 --> <!-- core 3.0 step 1: was 96 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>5</Id> <!-- Holy Knight Delita -->
       <InnateAbilityId1>466</InnateAbilityId1>
-      <HPGrowth>30</HPGrowth>
+      <HPGrowth>43</HPGrowth> <!-- armor HP %: was 30 -->
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>184</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 217 --> <!-- core 3.0 step 1: was 110 -->
+      <HPMultiplier>92</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 184 --> <!-- P1 (Regabond 2027-01-02): -15%, was 217 --> <!-- core 3.0 step 1: was 110 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>6</Id>
       <CharacterEvasion>35</CharacterEvasion>
-      <HPMultiplier>215</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 253 --> <!-- core 3.0 step 1: was 128 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>103</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 215 --> <!-- P1 (Regabond 2027-01-02): -15%, was 253 --> <!-- core 3.0 step 1: was 128 -->
+      <HPGrowth>41</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>7</Id> <!-- Squire Argath -->
       <InnateAbilityId1>480</InnateAbilityId1>
-      <HPGrowth>30</HPGrowth>
+      <HPGrowth>40</HPGrowth> <!-- armor HP %: was 30 -->
       <CharacterEvasion>25</CharacterEvasion>
-      <HPMultiplier>162</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 190 --> <!-- core 3.0 step 1: was 96 -->
+      <HPMultiplier>85</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 162 --> <!-- P1 (Regabond 2027-01-02): -15%, was 190 --> <!-- core 3.0 step 1: was 96 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>8</Id> <!-- Ark Knight (Zalbag) -->
       <InnateAbilityId1>466</InnateAbilityId1>
-      <HPMultiplier>217</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 255 --> <!-- core 3.0 step 1: was 144 -->
+      <HPMultiplier>103</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 217 --> <!-- P1 (Regabond 2027-01-02): -15%, was 255 --> <!-- core 3.0 step 1: was 144 -->
       <CharacterEvasion>40</CharacterEvasion>
-      <HPGrowth>17</HPGrowth> <!-- BA boss premium 2026-12-31: was 30 -->
+      <HPGrowth>24</HPGrowth> <!-- armor HP %: was 17 --> <!-- BA boss premium 2026-12-31: was 30 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>9</Id> <!-- Rune Knight (Dycedarg) -->
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>217</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 255 --> <!-- core 3.0 step 1: was 144 -->
-      <HPGrowth>24</HPGrowth> <!-- BA boss premium 2026-12-31: was 30 -->
+      <HPMultiplier>103</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 217 --> <!-- P1 (Regabond 2027-01-02): -15%, was 255 --> <!-- core 3.0 step 1: was 144 -->
+      <HPGrowth>33</HPGrowth> <!-- armor HP %: was 24 --> <!-- BA boss premium 2026-12-31: was 30 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -114,15 +114,15 @@
     <Job>
       <Id>12</Id> <!-- Princess (Ovelia) -->
       <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Clothing, HairAdornment, Hat, Bag, Staff, Unarmed</EquippableItems>
-      <HPMultiplier>134</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 158 --> <!-- core 3.0 step 1: was 80 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>74</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 134 --> <!-- P1 (Regabond 2027-01-02): -15%, was 158 --> <!-- core 3.0 step 1: was 80 -->
+      <HPGrowth>42</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>13</Id> <!-- Sword Saint (Cid) -->
       <InnateAbilityId1>466</InnateAbilityId1>
-      <HPGrowth>30</HPGrowth>
+      <HPGrowth>41</HPGrowth> <!-- armor HP %: was 30 -->
       <MPGrowth>12</MPGrowth>
       <SpeedGrowth>100</SpeedGrowth>
       <PAGrowth>40</PAGrowth>
@@ -130,13 +130,13 @@
       <MAGrowth>40</MAGrowth>
       <MAMultiplier>120</MAMultiplier>
       <CharacterEvasion>35</CharacterEvasion>
-      <HPMultiplier>217</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 255 --> <!-- core 3.0 step 1: was 136 -->
+      <HPMultiplier>103</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 217 --> <!-- P1 (Regabond 2027-01-02): -15%, was 255 --> <!-- core 3.0 step 1: was 136 -->
     </Job>
     <Job>
       <Id>14</Id>
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>134</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 158 --> <!-- core 3.0 step 1: was 80 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>78</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 134 --> <!-- P1 (Regabond 2027-01-02): -15%, was 158 --> <!-- core 3.0 step 1: was 80 -->
+      <HPGrowth>39</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -156,8 +156,8 @@
       <Id>16</Id> <!-- Celebrant (Zalmo) -->
       <InnateAbilityId1>468</InnateAbilityId1>
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>215</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 253 --> <!-- core 3.0 step 1: was 128 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>106</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 215 --> <!-- P1 (Regabond 2027-01-02): -15%, was 253 --> <!-- core 3.0 step 1: was 128 -->
+      <HPGrowth>37</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -165,8 +165,8 @@
       <Id>17</Id> <!-- Fell Knight (Gafgarion) -->
       <InnateAbilityId1>466</InnateAbilityId1>
       <CharacterEvasion>35</CharacterEvasion>
-      <HPMultiplier>215</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 253 --> <!-- core 3.0 step 1: was 128 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>103</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 215 --> <!-- P1 (Regabond 2027-01-02): -15%, was 253 --> <!-- core 3.0 step 1: was 128 -->
+      <HPGrowth>41</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -187,16 +187,16 @@
     <Job>
       <Id>20</Id> <!-- Cleric -->
       <CharacterEvasion>45</CharacterEvasion>
-      <HPMultiplier>134</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 158 --> <!-- core 3.0 step 1: was 80 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>74</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 134 --> <!-- P1 (Regabond 2027-01-02): -15%, was 158 --> <!-- core 3.0 step 1: was 80 -->
+      <HPGrowth>42</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>21</Id> <!-- Astrologer (Orrin) -->
-      <HPMultiplier>148</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 174 --> <!-- core 3.0 step 1: was 88 -->
+      <HPMultiplier>79</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 148 --> <!-- P1 (Regabond 2027-01-02): -15%, was 174 --> <!-- core 3.0 step 1: was 88 -->
       <CharacterEvasion>35</CharacterEvasion>
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPGrowth>40</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -207,8 +207,8 @@
       <MPGrowth>12</MPGrowth>
       <PAMultiplier>100</PAMultiplier>
       <CharacterEvasion>35</CharacterEvasion>
-      <HPMultiplier>134</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 158 --> <!-- core 3.0 step 1: was 80 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>74</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 134 --> <!-- P1 (Regabond 2027-01-02): -15%, was 158 --> <!-- core 3.0 step 1: was 80 -->
+      <HPGrowth>42</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -216,16 +216,16 @@
       <Id>23</Id> <!-- Fell Knight (Gafgarion) -->
       <InnateAbilityId1>466</InnateAbilityId1>
       <CharacterEvasion>35</CharacterEvasion>
-      <HPMultiplier>215</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 253 --> <!-- core 3.0 step 1: was 128 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>103</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 215 --> <!-- P1 (Regabond 2027-01-02): -15%, was 253 --> <!-- core 3.0 step 1: was 128 -->
+      <HPGrowth>41</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>24</Id>
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>134</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 158 --> <!-- core 3.0 step 1: was 80 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>78</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 134 --> <!-- P1 (Regabond 2027-01-02): -15%, was 158 --> <!-- core 3.0 step 1: was 80 -->
+      <HPGrowth>39</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -237,20 +237,20 @@
       <PAMultiplier>100</PAMultiplier>
       <MAMultiplier>110</MAMultiplier>
       <CharacterEvasion>20</CharacterEvasion>
-      <HPMultiplier>121</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 142 --> <!-- core 3.0 step 1: was 72 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>68</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 121 --> <!-- P1 (Regabond 2027-01-02): -15%, was 142 --> <!-- core 3.0 step 1: was 72 -->
+      <HPGrowth>43</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>26</Id> <!-- Netherseer (Malak) -->
       <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Clothing, HairAdornment, Hat, Bag, Pole, Rod, Unarmed</EquippableItems>
-      <HPGrowth>30</HPGrowth>
+      <HPGrowth>42</HPGrowth> <!-- armor HP %: was 30 -->
       <MPGrowth>12</MPGrowth>
       <PAMultiplier>110</PAMultiplier>
       <MAMultiplier>110</MAMultiplier>
       <CharacterEvasion>20</CharacterEvasion>
-      <HPMultiplier>134</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 158 --> <!-- core 3.0 step 1: was 80 -->
+      <HPMultiplier>74</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 134 --> <!-- P1 (Regabond 2027-01-02): -15%, was 158 --> <!-- core 3.0 step 1: was 80 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -258,16 +258,16 @@
       <Id>27</Id> <!-- Ark Knight -->
       <InnateAbilityId1>466</InnateAbilityId1>
       <CharacterEvasion>40</CharacterEvasion>
-      <HPMultiplier>217</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 255 --> <!-- core 3.0 step 1: was 162 -->
-      <HPGrowth>17</HPGrowth> <!-- BA boss premium 2026-12-31: was 30 -->
+      <HPMultiplier>103</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 217 --> <!-- P1 (Regabond 2027-01-02): -15%, was 255 --> <!-- core 3.0 step 1: was 162 -->
+      <HPGrowth>24</HPGrowth> <!-- armor HP %: was 17 --> <!-- BA boss premium 2026-12-31: was 30 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>29</Id>
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>134</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 158 --> <!-- core 3.0 step 1: was 80 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>78</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 134 --> <!-- P1 (Regabond 2027-01-02): -15%, was 158 --> <!-- core 3.0 step 1: was 80 -->
+      <HPGrowth>39</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -275,20 +275,20 @@
       <Id>30</Id> <!-- Holy Knight (Agrias) -->
       <InnateAbilityId1>466</InnateAbilityId1>
       <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Armor, HairAdornment, Helmet, Shield, Bag, KnightSword, Sword, Unarmed</EquippableItems>
-      <HPGrowth>30</HPGrowth>
+      <HPGrowth>42</HPGrowth> <!-- armor HP %: was 30 -->
       <MPGrowth>12</MPGrowth>
       <PAMultiplier>120</PAMultiplier>
       <MAMultiplier>110</MAMultiplier>
       <CharacterEvasion>35</CharacterEvasion>
-      <HPMultiplier>200</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 235 --> <!-- core 3.0 step 1: was 119 -->
+      <HPMultiplier>97</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 200 --> <!-- P1 (Regabond 2027-01-02): -15%, was 235 --> <!-- core 3.0 step 1: was 119 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>31</Id> <!-- Templar (Beowulf) -->
       <InnateAbilityId1>466</InnateAbilityId1>
-      <HPGrowth>30</HPGrowth>
-      <HPMultiplier>171</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 201 --> <!-- core 3.0 step 1: was 102 -->
+      <HPGrowth>44</HPGrowth> <!-- armor HP %: was 30 -->
+      <HPMultiplier>87</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 171 --> <!-- P1 (Regabond 2027-01-02): -15%, was 201 --> <!-- core 3.0 step 1: was 102 -->
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>150</MPMultiplier>
       <PAGrowth>40</PAGrowth>
@@ -301,8 +301,8 @@
       <Id>32</Id> <!-- White Knight -->
       <InnateAbilityId1>466</InnateAbilityId1>
       <CharacterEvasion>20</CharacterEvasion>
-      <HPMultiplier>215</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 253 --> <!-- core 3.0 step 1: was 128 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>103</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 215 --> <!-- P1 (Regabond 2027-01-02): -15%, was 253 --> <!-- core 3.0 step 1: was 128 -->
+      <HPGrowth>41</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -315,8 +315,8 @@
       <MAMultiplier>120</MAMultiplier>
       <SpeedMultiplier>100</SpeedMultiplier>
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>134</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 158 --> <!-- core 3.0 step 1: was 80 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>74</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 134 --> <!-- P1 (Regabond 2027-01-02): -15%, was 158 --> <!-- core 3.0 step 1: was 80 -->
+      <HPGrowth>42</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -326,16 +326,16 @@
       <MPGrowth>12</MPGrowth>
       <PAMultiplier>100</PAMultiplier>
       <CharacterEvasion>35</CharacterEvasion>
-      <HPMultiplier>134</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 158 --> <!-- core 3.0 step 1: was 80 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>74</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 134 --> <!-- P1 (Regabond 2027-01-02): -15%, was 158 --> <!-- core 3.0 step 1: was 80 -->
+      <HPGrowth>42</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>35</Id>
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>134</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 158 --> <!-- core 3.0 step 1: was 80 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>78</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 134 --> <!-- P1 (Regabond 2027-01-02): -15%, was 158 --> <!-- core 3.0 step 1: was 80 -->
+      <HPGrowth>39</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -343,8 +343,8 @@
       <Id>36</Id> <!-- Divine Knight -->
       <InnateAbilityId1>466</InnateAbilityId1>
       <CharacterEvasion>45</CharacterEvasion>
-      <HPMultiplier>217</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 255 --> <!-- core 3.0 step 1: was 140 -->
-      <HPGrowth>22</HPGrowth> <!-- BA boss premium 2026-12-31: was 30 -->
+      <HPMultiplier>103</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 217 --> <!-- P1 (Regabond 2027-01-02): -15%, was 255 --> <!-- core 3.0 step 1: was 140 -->
+      <HPGrowth>30</HPGrowth> <!-- armor HP %: was 22 --> <!-- BA boss premium 2026-12-31: was 30 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -352,24 +352,24 @@
       <Id>37</Id> <!-- Divine Knight -->
       <InnateAbilityId1>466</InnateAbilityId1>
       <CharacterEvasion>40</CharacterEvasion>
-      <HPMultiplier>215</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 253 --> <!-- core 3.0 step 1: was 128 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>103</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 215 --> <!-- P1 (Regabond 2027-01-02): -15%, was 253 --> <!-- core 3.0 step 1: was 128 -->
+      <HPGrowth>41</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>38</Id> <!-- Nightblade (Izlude) -->
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>217</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 255 --> <!-- core 3.0 step 1: was 132 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>103</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 217 --> <!-- P1 (Regabond 2027-01-02): -15%, was 255 --> <!-- core 3.0 step 1: was 132 -->
+      <HPGrowth>41</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>39</Id> <!-- Sorcerer (Kletian) -->
       <CharacterEvasion>35</CharacterEvasion>
-      <HPMultiplier>168</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 198 --> <!-- core 3.0 step 1: was 100 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>87</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 168 --> <!-- P1 (Regabond 2027-01-02): -15%, was 198 --> <!-- core 3.0 step 1: was 100 -->
+      <HPGrowth>39</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -377,8 +377,8 @@
       <Id>40</Id> <!-- White Knight -->
       <InnateAbilityId1>466</InnateAbilityId1>
       <CharacterEvasion>35</CharacterEvasion>
-      <HPMultiplier>217</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 255 --> <!-- core 3.0 step 1: was 170 -->
-      <HPGrowth>17</HPGrowth> <!-- BA boss premium 2026-12-31: was 30 -->
+      <HPMultiplier>103</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 217 --> <!-- P1 (Regabond 2027-01-02): -15%, was 255 --> <!-- core 3.0 step 1: was 170 -->
+      <HPGrowth>24</HPGrowth> <!-- armor HP %: was 17 --> <!-- BA boss premium 2026-12-31: was 30 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -388,28 +388,28 @@
       <MPGrowth>12</MPGrowth>
       <MAMultiplier>110</MAMultiplier>
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>134</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 158 --> <!-- core 3.0 step 1: was 80 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>74</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 134 --> <!-- P1 (Regabond 2027-01-02): -15%, was 158 --> <!-- core 3.0 step 1: was 80 -->
+      <HPGrowth>42</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>42</Id> <!-- Divine Knight -->
       <InnateAbilityId1>466</InnateAbilityId1>
-      <HPGrowth>30</HPGrowth>
+      <HPGrowth>44</HPGrowth> <!-- armor HP %: was 30 -->
       <MPGrowth>12</MPGrowth>
       <PAGrowth>40</PAGrowth>
       <PAMultiplier>130</PAMultiplier>
       <MAMultiplier>100</MAMultiplier>
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>178</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 209 --> <!-- core 3.0 step 1: was 106 -->
+      <HPMultiplier>90</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 178 --> <!-- P1 (Regabond 2027-01-02): -15%, was 209 --> <!-- core 3.0 step 1: was 106 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>43</Id> <!-- Machinist -->
       <CharacterEvasion>35</CharacterEvasion>
-      <HPMultiplier>200</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 235 --> <!-- core 3.0 step 1: was 119 -->
-      <HPGrowth>22</HPGrowth> <!-- BA boss premium 2026-12-31: was 30 -->
+      <HPMultiplier>100</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 200 --> <!-- P1 (Regabond 2027-01-02): -15%, was 235 --> <!-- core 3.0 step 1: was 119 -->
+      <HPGrowth>30</HPGrowth> <!-- armor HP %: was 22 --> <!-- BA boss premium 2026-12-31: was 30 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -424,16 +424,16 @@
     <Job>
       <Id>45</Id> <!-- Assassin -->
       <CharacterEvasion>50</CharacterEvasion>
-      <HPMultiplier>215</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 253 --> <!-- core 3.0 step 1: was 128 -->
-      <HPGrowth>23</HPGrowth> <!-- BA boss premium 2026-12-31: was 30 -->
+      <HPMultiplier>106</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 215 --> <!-- P1 (Regabond 2027-01-02): -15%, was 253 --> <!-- core 3.0 step 1: was 128 -->
+      <HPGrowth>29</HPGrowth> <!-- armor HP %: was 23 --> <!-- BA boss premium 2026-12-31: was 30 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>46</Id> <!-- Assassin -->
       <CharacterEvasion>45</CharacterEvasion>
-      <HPMultiplier>208</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 245 --> <!-- core 3.0 step 1: was 124 -->
-      <HPGrowth>23</HPGrowth> <!-- BA boss premium 2026-12-31: was 30 -->
+      <HPMultiplier>103</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 208 --> <!-- P1 (Regabond 2027-01-02): -15%, was 245 --> <!-- core 3.0 step 1: was 124 -->
+      <HPGrowth>29</HPGrowth> <!-- armor HP %: was 23 --> <!-- BA boss premium 2026-12-31: was 30 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -441,8 +441,8 @@
       <Id>47</Id> <!-- Divine Knight -->
       <InnateAbilityId1>466</InnateAbilityId1>
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>178</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 209 --> <!-- core 3.0 step 1: was 106 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>90</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 178 --> <!-- P1 (Regabond 2027-01-02): -15%, was 209 --> <!-- core 3.0 step 1: was 106 -->
+      <HPGrowth>44</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -453,16 +453,16 @@
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>110</MPMultiplier>
       <CharacterEvasion>35</CharacterEvasion>
-      <HPMultiplier>121</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 142 --> <!-- core 3.0 step 1: was 72 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>68</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 121 --> <!-- P1 (Regabond 2027-01-02): -15%, was 142 --> <!-- core 3.0 step 1: was 72 -->
+      <HPGrowth>43</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>49</Id>
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>134</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 158 --> <!-- core 3.0 step 1: was 80 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>78</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 134 --> <!-- P1 (Regabond 2027-01-02): -15%, was 158 --> <!-- core 3.0 step 1: was 80 -->
+      <HPGrowth>39</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -470,21 +470,21 @@
       <Id>50</Id> <!-- Solider (Cloud) -->
       <InnateAbilityId1>476</InnateAbilityId1>
       <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Clothing, HairAdornment, Hat, Sword, KnightSword, Katana, NinjaBlade, Unarmed</EquippableItems>
-      <HPMultiplier>162</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 190 --> <!-- core 3.0 step 1: was 96 -->
+      <HPMultiplier>85</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 162 --> <!-- P1 (Regabond 2027-01-02): -15%, was 190 --> <!-- core 3.0 step 1: was 96 -->
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>120</MPMultiplier>
       <SpeedMultiplier>110</SpeedMultiplier>
       <PAMultiplier>115</PAMultiplier>
       <MAMultiplier>115</MAMultiplier>
       <CharacterEvasion>40</CharacterEvasion>
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPGrowth>40</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>51</Id> <!-- Ark Knight (Elmdor) -->
       <InnateAbilityId1>466</InnateAbilityId1>
-      <HPGrowth>19</HPGrowth> <!-- BA boss premium 2026-12-31: was 30 -->
+      <HPGrowth>26</HPGrowth> <!-- armor HP %: was 19 --> <!-- BA boss premium 2026-12-31: was 30 -->
       <MPGrowth>12</MPGrowth>
       <SpeedGrowth>100</SpeedGrowth>
       <PAGrowth>40</PAGrowth>
@@ -492,7 +492,7 @@
       <MAGrowth>40</MAGrowth>
       <MAMultiplier>115</MAMultiplier>
       <CharacterEvasion>40</CharacterEvasion>
-      <HPMultiplier>217</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 255 --> <!-- core 3.0 step 1: was 144 -->
+      <HPMultiplier>103</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 217 --> <!-- P1 (Regabond 2027-01-02): -15%, was 255 --> <!-- core 3.0 step 1: was 144 -->
     </Job>
     <Job>
       <Id>52</Id> <!-- Holy Knight -->
@@ -501,43 +501,43 @@
       <MAGrowth>40</MAGrowth>
       <MAMultiplier>110</MAMultiplier>
       <CharacterEvasion>45</CharacterEvasion>
-      <HPMultiplier>215</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 253 --> <!-- core 3.0 step 1: was 128 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>103</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 215 --> <!-- P1 (Regabond 2027-01-02): -15%, was 253 --> <!-- core 3.0 step 1: was 128 -->
+      <HPGrowth>41</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>53</Id>
-      <HPMultiplier>121</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 142 --> <!-- core 3.0 step 1: was 72 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>70</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 121 --> <!-- P1 (Regabond 2027-01-02): -15%, was 142 --> <!-- core 3.0 step 1: was 72 -->
+      <HPGrowth>50</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>54</Id>
-      <HPMultiplier>128</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 150 --> <!-- core 3.0 step 1: was 76 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>72</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 128 --> <!-- P1 (Regabond 2027-01-02): -15%, was 150 --> <!-- core 3.0 step 1: was 76 -->
+      <HPGrowth>49</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>55</Id>
-      <HPMultiplier>121</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 142 --> <!-- core 3.0 step 1: was 72 -->
+      <HPMultiplier>70</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 121 --> <!-- P1 (Regabond 2027-01-02): -15%, was 142 --> <!-- core 3.0 step 1: was 72 -->
       <PAGrowth>40</PAGrowth>
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPGrowth>50</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>56</Id>
-      <HPMultiplier>121</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 142 --> <!-- core 3.0 step 1: was 72 -->
+      <HPMultiplier>70</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 121 --> <!-- P1 (Regabond 2027-01-02): -15%, was 142 --> <!-- core 3.0 step 1: was 72 -->
       <PAGrowth>40</PAGrowth>
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPGrowth>50</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>58</Id>
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>134</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 158 --> <!-- core 3.0 step 1: was 80 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>78</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 134 --> <!-- P1 (Regabond 2027-01-02): -15%, was 158 --> <!-- core 3.0 step 1: was 80 -->
+      <HPGrowth>39</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -560,8 +560,8 @@
       <Id>61</Id> <!-- Knight -->
       <InnateAbilityId2>466</InnateAbilityId2>
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>184</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 217 --> <!-- core 3.0 step 1: was 110 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>92</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 184 --> <!-- P1 (Regabond 2027-01-02): -15%, was 217 --> <!-- core 3.0 step 1: was 110 -->
+      <HPGrowth>43</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -578,8 +578,8 @@
       <Id>63</Id> <!-- Archer -->
       <InnateAbilityId2>469</InnateAbilityId2>
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>148</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 174 --> <!-- core 3.0 step 1: was 88 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>79</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 148 --> <!-- P1 (Regabond 2027-01-02): -15%, was 174 --> <!-- core 3.0 step 1: was 88 -->
+      <HPGrowth>40</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -603,9 +603,9 @@
     <Job>
       <Id>66</Id> <!-- Black Mage -->
       <InnateAbilityId2>467</InnateAbilityId2>
-      <HPMultiplier>148</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 174 --> <!-- core 3.0 step 1: was 88 -->
+      <HPMultiplier>79</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 148 --> <!-- P1 (Regabond 2027-01-02): -15%, was 174 --> <!-- core 3.0 step 1: was 88 -->
       <CharacterEvasion>20</CharacterEvasion>
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPGrowth>40</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -621,8 +621,8 @@
       <Id>68</Id> <!-- Time Mage -->
       <InnateAbilityId2>482</InnateAbilityId2>
       <CharacterEvasion>20</CharacterEvasion>
-      <HPMultiplier>134</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 158 --> <!-- core 3.0 step 1: was 80 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>74</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 134 --> <!-- P1 (Regabond 2027-01-02): -15%, was 158 --> <!-- core 3.0 step 1: was 80 -->
+      <HPGrowth>42</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -638,17 +638,17 @@
       <Id>70</Id> <!-- Mystic -->
       <InnateAbilityId2>478</InnateAbilityId2>
       <CharacterEvasion>20</CharacterEvasion>
-      <HPMultiplier>121</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 142 --> <!-- core 3.0 step 1: was 72 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>68</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 121 --> <!-- P1 (Regabond 2027-01-02): -15%, was 142 --> <!-- core 3.0 step 1: was 72 -->
+      <HPGrowth>43</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>71</Id> <!-- Summoner -->
       <InnateAbilityId2>462</InnateAbilityId2>
-      <HPMultiplier>121</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 142 --> <!-- core 3.0 step 1: was 72 -->
+      <HPMultiplier>68</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 121 --> <!-- P1 (Regabond 2027-01-02): -15%, was 142 --> <!-- core 3.0 step 1: was 72 -->
       <CharacterEvasion>20</CharacterEvasion>
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPGrowth>43</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -681,29 +681,29 @@
       <MPMultiplier>80</MPMultiplier>
       <PAGrowth>40</PAGrowth>
       <CharacterEvasion>25</CharacterEvasion>
-      <HPMultiplier>134</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 158 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>74</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 134 --> <!-- P1 (Regabond 2027-01-02): -15%, was 158 -->
+      <HPGrowth>42</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>75</Id> <!-- Chemist -->
       <InnateAbilityId2>471</InnateAbilityId2>
       <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Clothing, HairAdornment, Hat, Bag, Gun, Knife, Unarmed</EquippableItems>
-      <HPGrowth>30</HPGrowth>
+      <HPGrowth>48</HPGrowth> <!-- armor HP %: was 30 -->
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>80</MPMultiplier>
       <PAGrowth>40</PAGrowth>
       <PAMultiplier>70</PAMultiplier>
       <MAMultiplier>100</MAMultiplier>
       <CharacterEvasion>20</CharacterEvasion>
-      <HPMultiplier>87</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 102 -->
+      <HPMultiplier>55</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 87 --> <!-- P1 (Regabond 2027-01-02): -15%, was 102 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>76</Id> <!-- Knight -->
       <InnateAbilityId2>0</InnateAbilityId2> <!-- Parry; slot 1 left free for Rampart -->
-      <HPGrowth>30</HPGrowth>
-      <HPMultiplier>174</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 205 -->
+      <HPGrowth>44</HPGrowth> <!-- armor HP %: was 30 -->
+      <HPMultiplier>88</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 174 --> <!-- P1 (Regabond 2027-01-02): -15%, was 205 -->
       <MPGrowth>12</MPGrowth>
       <SpeedMultiplier>95</SpeedMultiplier>
       <PAGrowth>40</PAGrowth>
@@ -719,15 +719,15 @@
       <MPMultiplier>80</MPMultiplier>
       <PAGrowth>40</PAGrowth>
       <CharacterEvasion>30</CharacterEvasion>
-      <HPMultiplier>134</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 158 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>74</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 134 --> <!-- P1 (Regabond 2027-01-02): -15%, was 158 -->
+      <HPGrowth>42</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>78</Id> <!-- Monk -->
       <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Clothing, HairAdornment, Hat, Unarmed</EquippableItems>
-      <HPGrowth>30</HPGrowth>
-      <HPMultiplier>191</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 225 -->
+      <HPGrowth>38</HPGrowth> <!-- armor HP %: was 30 -->
+      <HPMultiplier>96</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 191 --> <!-- P1 (Regabond 2027-01-02): -15%, was 225 -->
       <MPGrowth>12</MPGrowth>
       <PAGrowth>40</PAGrowth>
       <PAMultiplier>130</PAMultiplier>
@@ -738,8 +738,8 @@
     <Job>
       <Id>79</Id> <!-- White Mage -->
       <InnateAbilityId1>468</InnateAbilityId1>
-      <HPGrowth>30</HPGrowth>
-      <HPMultiplier>99</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 116 -->
+      <HPGrowth>46</HPGrowth> <!-- armor HP %: was 30 -->
+      <HPMultiplier>60</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 99 --> <!-- P1 (Regabond 2027-01-02): -15%, was 116 -->
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>140</MPMultiplier>
       <PAMultiplier>80</PAMultiplier>
@@ -751,8 +751,8 @@
     <Job>
       <Id>80</Id> <!-- Black Mage -->
       <InnateAbilityId1>467</InnateAbilityId1>
-      <HPGrowth>30</HPGrowth>
-      <HPMultiplier>87</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 102 -->
+      <HPGrowth>48</HPGrowth> <!-- armor HP %: was 30 -->
+      <HPMultiplier>55</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 87 --> <!-- P1 (Regabond 2027-01-02): -15%, was 102 -->
       <MPGrowth>12</MPGrowth>
       <PAGrowth>40</PAGrowth>
       <PAMultiplier>70</PAMultiplier>
@@ -764,8 +764,8 @@
       <Id>81</Id> <!-- Time Mage -->
       <InnateAbilityId1>482</InnateAbilityId1>
       <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Clothing, HairAdornment, Hat, Staff, Book, Unarmed</EquippableItems>
-      <HPGrowth>30</HPGrowth>
-      <HPMultiplier>87</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 102 -->
+      <HPGrowth>48</HPGrowth> <!-- armor HP %: was 30 -->
+      <HPMultiplier>55</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 87 --> <!-- P1 (Regabond 2027-01-02): -15%, was 102 -->
       <MPGrowth>12</MPGrowth>
       <SpeedMultiplier>110</SpeedMultiplier>
       <PAGrowth>40</PAGrowth>
@@ -778,8 +778,8 @@
       <Id>82</Id> <!-- Summoner -->
       <InnateAbilityId1>462</InnateAbilityId1>
       <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Clothing, HairAdornment, Hat, Rod, Instrument, Unarmed</EquippableItems>
-      <HPGrowth>30</HPGrowth>
-      <HPMultiplier>134</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 158 -->
+      <HPGrowth>42</HPGrowth> <!-- armor HP %: was 30 -->
+      <HPMultiplier>74</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 134 --> <!-- P1 (Regabond 2027-01-02): -15%, was 158 -->
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>130</MPMultiplier>
       <PAGrowth>40</PAGrowth>
@@ -800,8 +800,8 @@
       <MAMultiplier>80</MAMultiplier>
       <CharacterEvasion>45</CharacterEvasion>
       <StartingStatus>Invisible</StartingStatus>
-      <HPMultiplier>110</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 130 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>64</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 110 --> <!-- P1 (Regabond 2027-01-02): -15%, was 130 -->
+      <HPGrowth>44</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -815,16 +815,16 @@
       <PAGrowth>40</PAGrowth>
       <MAMultiplier>80</MAMultiplier>
       <CharacterEvasion>25</CharacterEvasion>
-      <HPMultiplier>87</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 102 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>55</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 87 --> <!-- P1 (Regabond 2027-01-02): -15%, was 102 -->
+      <HPGrowth>48</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>85</Id> <!-- Mystic -->
       <InnateAbilityId1>478</InnateAbilityId1>
       <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Clothing, HairAdornment, Hat, Pole, Book, Bag, Staff, Rod, Unarmed</EquippableItems>
-      <HPGrowth>30</HPGrowth>
-      <HPMultiplier>110</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 130 -->
+      <HPGrowth>44</HPGrowth> <!-- armor HP %: was 30 -->
+      <HPMultiplier>64</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 110 --> <!-- P1 (Regabond 2027-01-02): -15%, was 130 -->
       <MPGrowth>12</MPGrowth>
       <PAGrowth>40</PAGrowth>
       <PAMultiplier>80</PAMultiplier>
@@ -836,21 +836,21 @@
       <Id>86</Id> <!-- Geomancer -->
       <InnateAbilityId1>501</InnateAbilityId1>
       <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Clothing, HairAdornment, Hat, Shield, Rod, Axe, Flail, Sword, Knife, Unarmed</EquippableItems>
-      <HPGrowth>30</HPGrowth>
+      <HPGrowth>40</HPGrowth> <!-- armor HP %: was 30 -->
       <MPGrowth>12</MPGrowth>
       <PAGrowth>40</PAGrowth>
       <PAMultiplier>85</PAMultiplier> <!-- 2.26.0 (Regabond): was 115; the on-hit Geomancy pays for it -->
       <MAMultiplier>85</MAMultiplier> <!-- 2.26.0: was 115 -->
       <CharacterEvasion>30</CharacterEvasion>
       <HalveElements>Ice, Water, Earth, Lightning, Fire, Wind</HalveElements>
-      <HPMultiplier>157</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 185 -->
+      <HPMultiplier>83</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 157 --> <!-- P1 (Regabond 2027-01-02): -15%, was 185 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>87</Id> <!-- Dragoon -->
       <InnateAbilityId1>492</InnateAbilityId1>
-      <HPGrowth>30</HPGrowth>
-      <HPMultiplier>174</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 205 -->
+      <HPGrowth>44</HPGrowth> <!-- armor HP %: was 30 -->
+      <HPMultiplier>88</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 174 --> <!-- P1 (Regabond 2027-01-02): -15%, was 205 -->
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>80</MPMultiplier>
       <SpeedMultiplier>95</SpeedMultiplier>
@@ -862,8 +862,8 @@
     <Job>
       <Id>88</Id> <!-- Samurai -->
       <InnateAbilityId1>476</InnateAbilityId1>
-      <HPGrowth>30</HPGrowth>
-      <HPMultiplier>149</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 175 -->
+      <HPGrowth>46</HPGrowth> <!-- armor HP %: was 30 -->
+      <HPMultiplier>80</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 149 --> <!-- P1 (Regabond 2027-01-02): -15%, was 175 -->
       <MPGrowth>12</MPGrowth>
       <SpeedMultiplier>105</SpeedMultiplier>
       <PAGrowth>40</PAGrowth>
@@ -873,8 +873,8 @@
     </Job>
     <Job>
       <Id>89</Id> <!-- Ninja -->
-      <HPGrowth>30</HPGrowth>
-      <HPMultiplier>87</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 102 -->
+      <HPGrowth>48</HPGrowth> <!-- armor HP %: was 30 -->
+      <HPMultiplier>55</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 87 --> <!-- P1 (Regabond 2027-01-02): -15%, was 102 -->
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>80</MPMultiplier>
       <SpeedGrowth>100</SpeedGrowth>
@@ -889,8 +889,8 @@
       <Id>90</Id> <!-- Arithmetician -->
       <InnateAbilityId1>463</InnateAbilityId1>
       <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Robe, Clothing, HairAdornment, Hat, Bag, Pole, Book, Unarmed</EquippableItems>
-      <HPGrowth>30</HPGrowth>
-      <HPMultiplier>87</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 102 -->
+      <HPGrowth>48</HPGrowth> <!-- armor HP %: was 30 -->
+      <HPMultiplier>55</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 87 --> <!-- P1 (Regabond 2027-01-02): -15%, was 102 -->
       <MPGrowth>12</MPGrowth>
       <SpeedMultiplier>75</SpeedMultiplier>
       <PAGrowth>40</PAGrowth>
@@ -902,8 +902,8 @@
       <Id>91</Id> <!-- Bard -->
       <InnateAbilityId1>480</InnateAbilityId1> <!-- 2.39.1 (Regabond 12-29): Reequip (Equip Change) innate, Defense Boost dropped; Perform abilities +2 range (code) -->
       <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Clothing, HairAdornment, Hat, Bag, Cloth, Instrument, Book, Knife, Unarmed</EquippableItems>
-      <HPGrowth>30</HPGrowth>
-      <HPMultiplier>87</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 102 -->
+      <HPGrowth>48</HPGrowth> <!-- armor HP %: was 30 -->
+      <HPMultiplier>55</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 87 --> <!-- P1 (Regabond 2027-01-02): -15%, was 102 -->
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>80</MPMultiplier>
       <PAGrowth>40</PAGrowth>
@@ -916,8 +916,8 @@
       <Id>92</Id> <!-- Dancer -->
       <InnateAbilityId1>480</InnateAbilityId1> <!-- 2.39.1 (Regabond 12-29): Reequip (Equip Change) innate, Defense Boost dropped; Perform abilities +2 range (code) -->
       <EquippableItems>Perfume, Cloak, Armlet, Ring, Armguard, Shoes, Clothing, HairAdornment, Hat, Cloth, Instrument, Book, Bag, Knife, Unarmed</EquippableItems>
-      <HPGrowth>30</HPGrowth>
-      <HPMultiplier>87</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 102 -->
+      <HPGrowth>48</HPGrowth> <!-- armor HP %: was 30 -->
+      <HPMultiplier>55</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 87 --> <!-- P1 (Regabond 2027-01-02): -15%, was 102 -->
       <MPGrowth>12</MPGrowth>
       <MPMultiplier>80</MPMultiplier>
       <PAMultiplier>95</PAMultiplier>
@@ -1646,59 +1646,59 @@
     </Job>
     <Job>
       <Id>160</Id>
-      <HPMultiplier>158</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 186 --> <!-- core 3.0 step 1: was 94 -->
+      <HPMultiplier>83</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 158 --> <!-- P1 (Regabond 2027-01-02): -15%, was 186 --> <!-- core 3.0 step 1: was 94 -->
       <MPGrowth>12</MPGrowth>
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPGrowth>45</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>161</Id>
-      <HPMultiplier>114</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 134 --> <!-- core 3.0 step 1: was 68 -->
+      <HPMultiplier>67</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 114 --> <!-- P1 (Regabond 2027-01-02): -15%, was 134 --> <!-- core 3.0 step 1: was 68 -->
       <MPMultiplier>80</MPMultiplier>
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPGrowth>51</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>162</Id>
-      <HPMultiplier>200</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 235 --> <!-- core 3.0 step 1: was 119 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>97</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 200 --> <!-- P1 (Regabond 2027-01-02): -15%, was 235 --> <!-- core 3.0 step 1: was 119 -->
+      <HPGrowth>42</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>163</Id>
-      <HPMultiplier>215</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 253 --> <!-- core 3.0 step 1: was 128 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>103</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 215 --> <!-- P1 (Regabond 2027-01-02): -15%, was 253 --> <!-- core 3.0 step 1: was 128 -->
+      <HPGrowth>41</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>164</Id>
-      <HPMultiplier>217</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 255 --> <!-- core 3.0 step 1: was 153 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>103</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 217 --> <!-- P1 (Regabond 2027-01-02): -15%, was 255 --> <!-- core 3.0 step 1: was 153 -->
+      <HPGrowth>41</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>165</Id>
-      <HPMultiplier>217</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 255 --> <!-- core 3.0 step 1: was 153 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>103</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 217 --> <!-- P1 (Regabond 2027-01-02): -15%, was 255 --> <!-- core 3.0 step 1: was 153 -->
+      <HPGrowth>41</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>166</Id>
-      <HPMultiplier>215</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 253 --> <!-- core 3.0 step 1: was 128 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>103</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 215 --> <!-- P1 (Regabond 2027-01-02): -15%, was 253 --> <!-- core 3.0 step 1: was 128 -->
+      <HPGrowth>41</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
     <Job>
       <Id>167</Id>
-      <HPMultiplier>217</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 255 --> <!-- core 3.0 step 1: was 152 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>107</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 217 --> <!-- P1 (Regabond 2027-01-02): -15%, was 255 --> <!-- core 3.0 step 1: was 152 -->
+      <HPGrowth>37</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>
@@ -1761,8 +1761,8 @@
     </Job>
     <Job>
       <Id>57</Id>
-      <HPMultiplier>134</HPMultiplier> <!-- P1 (Regabond 2027-01-02): -15%, was 158 --> <!-- core 3.0 step 1: was 80 -->
-      <HPGrowth>30</HPGrowth> <!-- core 3.0 step 1 -->
+      <HPMultiplier>78</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 134 --> <!-- P1 (Regabond 2027-01-02): -15%, was 158 --> <!-- core 3.0 step 1: was 80 -->
+      <HPGrowth>39</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
       <MAGrowth>40</MAGrowth> <!-- core 3.0 step 1 -->
     </Job>

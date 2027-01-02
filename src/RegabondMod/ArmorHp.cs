@@ -1,0 +1,85 @@
+using Reloaded.Hooks.Definitions;
+using Reloaded.Hooks.Definitions.X64;
+using IReloadedHooks = Reloaded.Hooks.ReloadedII.Interfaces.IReloadedHooks;
+
+namespace FFT.Regabonds.Rebalance;
+
+/// <summary>
+/// Armor HP as a percent (option B, Regabond 2027-01-02): each helm, hat, hair adornment, armor, clothing or robe adds
+/// its HP byte as a percent of the unit's HP before gear (summed over the pieces, applied once to the pre-gear value),
+/// instead of a flat amount. Heavy armor + helm at the plain values give x2.86 (gear 65% of max HP), clothing + hat x2.5
+/// (60%), robe + hat x2.22 (55%); job HP multipliers and growth were cut to keep today's totals (research/gear_rules.md).
+/// How: Unit_ApplyEquipment (0x2779EC) starts max HP (+0x32) from the job's HP and adds each armor piece's HP byte
+/// (record byte 0, items whose ItemData byte 3 has 0x30 and id below the routine's limit 0x105). After it returns, the
+/// hook takes those flat adds off again (the pre-gear HP), then adds pre-gear x sum% / 100, capped like the game (999,
+/// or 9,999 with the HP cap lifted). Pieces at or above the limit (WotL items, which the routine skips) count too.
+/// A unit at full HP stays full. Runs when a unit is built or its equipment changes, never per frame.
+/// Tests\noarmorhp.txt turns it off (the bytes then add flat, as the game does).
+/// </summary>
+internal sealed unsafe class ArmorHp
+{
+    private const int UMaxHp = 0x32, UHp = 0x30, UGear = 0x1A, UFlags = 6;
+    private const string ApplySig = "48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 48 89 78 20 41 54 41 55 41 56 48 83 EC 20 " +
+                                    "66 83 61 3C 00 4C 8D 71 3B FF C2 41 C6 06 00 48 8B D9 E8";
+    private const string ItemDataSig = "0F B7 C1 BA 00 01 00 00 66 3B CA 48 8D 0D ?? ?? ?? ?? 48 8D 04 40 73 0A";
+    // offsets inside Unit_ApplyEquipment (stock 1.0 exe): the id limit (mov eax,0x105), the armor-record call, the HP add
+    private const int LimitAt = 0xAD, RecCallAt = 0x19A, HpAddAt = 0x1A8;
+    private static readonly byte[] LimitBytes = { 0xB8, 0x05, 0x01, 0x00, 0x00 };
+    private static readonly byte[] HpAddBytes = { 0x0F, 0xB6, 0x10, 0x0F, 0xB7, 0x43, 0x32, 0x03, 0xD0 };
+
+    [Function(CallingConventions.Microsoft)] public delegate nint ApplyFn(byte* unit, int mode, nint extra, nint d);
+    [Function(CallingConventions.Microsoft)] public delegate nint ItemDataFn(ushort itemId);
+    [Function(CallingConventions.Microsoft)] public delegate nint ArmorRecFn(ushort itemId);
+
+    private IHook<ApplyFn>? _hook; private ApplyFn? _fn; private ItemDataFn? _itemData; private ArmorRecFn? _rec;
+    private Action<string, bool>? _log; private int _logged; private bool _logOn;
+
+    public static void Install(ExeImage exe, IReloadedHooks hooks, nint baseAddress, string modDir, Action<string, bool> log, List<object> keep)
+    {
+        if (File.Exists(Path.Combine(modDir, "Tests", "noarmorhp.txt"))) { log("armor HP %: off (Tests\\noarmorhp.txt) - armor HP adds flat.", false); return; }
+        nint a = exe.Find(ApplySig), i = exe.Find(ItemDataSig);
+        if (a == 0 || i == 0) { log("armor HP %: equipment routine not found - off (armor HP adds flat).", true); return; }
+        for (int k = 0; k < LimitBytes.Length; k++) if (*(byte*)(a + LimitAt + k) != LimitBytes[k]) { log("armor HP %: unexpected bytes at the id limit - off.", true); return; }
+        for (int k = 0; k < HpAddBytes.Length; k++) if (*(byte*)(a + HpAddAt + k) != HpAddBytes[k]) { log("armor HP %: unexpected bytes at the HP add - off.", true); return; }
+        if (*(byte*)(a + RecCallAt) != 0xE8) { log("armor HP %: armor record call not found - off.", true); return; }
+        nint rec = a + RecCallAt + 5 + *(int*)(a + RecCallAt + 1);
+        var h = new ArmorHp
+        {
+            _itemData = hooks.CreateWrapper<ItemDataFn>((long)i, out _),
+            _rec = hooks.CreateWrapper<ArmorRecFn>((long)rec, out _),
+            _log = log,
+            _logOn = File.Exists(Path.Combine(modDir, "Logs", "enable.txt")),
+        };
+        h._hook = hooks.CreateHook<ApplyFn>(h._fn = h.OnApply, (long)a).Activate();
+        keep.Add(h);
+        log($"armor HP %: on - armor HP is a percent of the unit's HP before gear (hook at 0x{a - baseAddress:X}, record 0x{rec - baseAddress:X}).", false);
+    }
+
+    private nint OnApply(byte* u, int mode, nint extra, nint d)
+    {
+        nint r = _hook!.OriginalFunction(u, mode, extra, d);
+        if (u == null || (u[UFlags] & 0x20) != 0) return r; // the game skips the equipment loop for these units too
+        int flat = 0, pct = 0;
+        for (int s = 0; s < 7; s++)
+        {
+            ushort id = *(ushort*)(u + UGear + 2 * s);
+            if (id == 0 || id == 0xFF || id >= 0x200) continue;
+            nint item = _itemData!(id);
+            if (item == 0 || (*(byte*)(item + 3) & 0x30) == 0) continue;
+            nint ar = _rec!(id);
+            if (ar == 0) continue;
+            int hp = *(byte*)ar;
+            if (id < 0x105) flat += hp; // what the game added
+            pct += hp;
+        }
+        if (pct == 0) return r;
+        int cap = HpCapTest.Lifted ? HpCapTest.Cap : 999;
+        int max = *(ushort*)(u + UMaxHp), cur = *(ushort*)(u + UHp);
+        int pre = Math.Max(1, max - flat);
+        int nmax = Math.Min(cap, pre + pre * pct / 100);
+        *(ushort*)(u + UMaxHp) = (ushort)nmax;
+        *(ushort*)(u + UHp) = (ushort)(cur >= max ? nmax : Math.Min(cur, nmax));
+        if (_logOn && _logged < 12) { _logged++; _log!($"armor HP %: job {u[3]} pre-gear {pre}, armor +{pct}% -> max HP {nmax} (flat would be {max}).", false); }
+        return r;
+    }
+}
