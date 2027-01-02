@@ -282,8 +282,13 @@ internal static unsafe class UiTextProbe
         if (bytes.Length > 512) return;
         if (_buffer == 0) _buffer = Marshal.AllocHGlobal(512);
         Marshal.Copy(bytes, 0, _buffer, bytes.Length);
+        long w0 = _profClock.ElapsedTicks;
         _setText(n, (byte*)_buffer);
+        _p8Writes++; _p8WriteTicks += _profClock.ElapsedTicks - w0;
     }
+    // P8 (Regabond 2027-01-02, job menu speed): finer parts of the values pass for the timing line: the node-liveness walk
+    // (AliveCached), the game's set-text calls, and the job screen hooks' own time (JobScreenPages.Ticks).
+    internal static long _p8Writes, _p8WriteTicks, _p8WalkTicks, _p8WalkMax;
 
     // 2.24.0 area damage in the game's forecast box (AreaPreview.Wanted): the box's damage text piece
     // (AttackInfo/.../TextDamage) is found once (a walk of the battle HUD, then cached) and, while it shows one of the
@@ -467,7 +472,7 @@ internal static unsafe class UiTextProbe
     private static string Printable(string t) { var b = new StringBuilder(); foreach (char ch in t) b.Append(ch < 0x20 || char.IsSurrogate(ch) ? '·' : ch); return b.ToString(); }
 
     // timing log (battle log on): every 5 s while UI work ran, the mod's share of the frame and the frame gaps
-    private static readonly System.Diagnostics.Stopwatch _profClock = System.Diagnostics.Stopwatch.StartNew();
+    internal static readonly System.Diagnostics.Stopwatch _profClock = System.Diagnostics.Stopwatch.StartNew();
     private static long _profLastFrame, _profSince, _profWork, _profWorkMax, _profGapMax, _profFrames, _profActive;
     private static int _profLines;
     private static long _secTick, _secLocate, _secGuild, _secValues, _secHud;
@@ -550,10 +555,11 @@ internal static unsafe class UiTextProbe
             BattleLog.Write($"ui timing: {_profFrames} frames ({(now - _profSince) * f / _profFrames:F1} ms avg, longest gap {_profGapMax * f:F0} ms), " +
                 $"UI work on {_profActive}; mod time per frame avg {_profWork * f / _profFrames:F3} ms, max {_profWorkMax * f:F1} ms; " +
                 $"max by part: tick {_secTick * f:F1}, locate {_secLocate * f:F1}, guild {_secGuild * f:F1}, values {_secValues * f:F1}, hud {_secHud * f:F1} ms; " +
-                $"page checks {_vqCalls}; gate {(GateOff ? "OFF" : "on")} (changes seen: input {_trigInput}, mouse {_trigMouse}, menu {_trigMenu}){(_guildMode ? $"; guild hooks: menu unit {MenuUnitCalls}, fee {FeeCalls}, shown fee {FeeShownCalls}, fee value writes {GateWrites}" : "")}");
+                $"page checks {_vqCalls}; text writes {_p8Writes} ({_p8WriteTicks * f:F1} ms), liveness walks {_p8WalkTicks * f:F1} ms (max {_p8WalkMax * f:F1}), job screen hooks {JobScreenPages.Ticks * f:F1} ms (max {JobScreenPages.TickMax * f:F1}, {JobScreenPages.Calls} calls); gate {(GateOff ? "OFF" : "on")} (changes seen: input {_trigInput}, mouse {_trigMouse}, menu {_trigMenu}){(_guildMode ? $"; guild hooks: menu unit {MenuUnitCalls}, fee {FeeCalls}, shown fee {FeeShownCalls}, fee value writes {GateWrites}" : "")}");
         }
         _profSince = now; _profFrames = _profActive = _profWork = _profWorkMax = _profGapMax = 0;
         _secTick = _secLocate = _secGuild = _secValues = _secHud = 0; _vqCalls = 0;
+        _p8Writes = _p8WriteTicks = _p8WalkTicks = _p8WalkMax = 0; JobScreenPages.Ticks = JobScreenPages.TickMax = JobScreenPages.Calls = 0;
         MenuUnitCalls = FeeCalls = FeeShownCalls = GateWrites = 0; _trigInput = _trigMouse = _trigMenu = 0;
     }
 
@@ -1324,6 +1330,7 @@ internal static unsafe class UiTextProbe
         if (c.Ui == 0 || !IsUi(c.Ui)) return false;
         if (!_vlKids.TryGetValue(c.Parent, out var kids))
         {
+            long k0 = _profClock.ElapsedTicks;
             kids = new HashSet<nint>();
             byte* parent = (byte*)c.Parent;
             if (Readable(c.Parent, LayerFirst + 8))
@@ -1332,6 +1339,7 @@ internal static unsafe class UiTextProbe
                 for (byte* n = *(byte**)(parent + LayerFirst); n != null && guard++ < 256 && Readable((nint)n, 0x40); n = *(byte**)(n + NodeNext)) kids.Add((nint)n);
             }
             _vlKids[c.Parent] = kids;
+            long kt = _profClock.ElapsedTicks - k0; _p8WalkTicks += kt; _p8WalkMax = Math.Max(_p8WalkMax, kt);
         }
         return kids.Contains(c.Node);
     }
@@ -1507,7 +1515,9 @@ internal static unsafe class UiTextProbe
                 byte[] bytes = Encoding.UTF8.GetBytes(text + "\0");
                 if (_buffer == 0) _buffer = Marshal.AllocHGlobal(512);
                 Marshal.Copy(bytes, 0, _buffer, bytes.Length);
+                long w0 = _profClock.ElapsedTicks;
                 _setText(n, (byte*)_buffer);
+                _p8Writes++; _p8WriteTicks += _profClock.ElapsedTicks - w0;
                 c.Shown = text;
             }
         }

@@ -137,10 +137,10 @@ internal static unsafe class JobScreenPages
         _select = hooks.CreateWrapper<SelectFn>((long)(b + SelectSlot), out _);
         _cursor = hooks.CreateWrapper<CursorFn>((long)(b + RefreshCursor), out _);
         _visible = hooks.CreateWrapper<VisibleFn>((long)(b + SlotVisible), out _);
-        _build = hooks.CreateHook<BuildFn>(_buildFn = OnBuild, (long)(b + Build)).Activate();
-        _nav = hooks.CreateHook<NavFn>(_navFn = OnNavigate, (long)(b + Navigate)).Activate();
-        _list = hooks.CreateHook<ListFn>(_listFn = OnList, (long)(b + ListWrap)).Activate();
-        _fill = hooks.CreateHook<FillFn>(_fillFn = OnFillSlot, (long)(b + FillSlot)).Activate();
+        _build = hooks.CreateHook<BuildFn>(_buildFn = () => { long t = T0(); try { return OnBuild(); } finally { T1(t); } }, (long)(b + Build)).Activate();
+        _nav = hooks.CreateHook<NavFn>(_navFn = (a, b2, c, d) => { long t = T0(); try { OnNavigate(a, b2, c, d); } finally { T1(t); } }, (long)(b + Navigate)).Activate();
+        _list = hooks.CreateHook<ListFn>(_listFn = (u, l, m) => { long t = T0(); try { return OnList(u, l, m); } finally { T1(t); } }, (long)(b + ListWrap)).Activate();
+        _fill = hooks.CreateHook<FillFn>(_fillFn = (a, j, i) => { long t = T0(); try { OnFillSlot(a, j, i); } finally { T1(t); } }, (long)(b + FillSlot)).Activate();
         _popup = hooks.CreateHook<PopupFn>(_popupFn = OnReqPopup, (long)(b + ReqPopup)).Activate();
         _name = hooks.CreateHook<NameFn>(_nameFn = OnReqName, (long)(b + ReqName)).Activate();
         _click = hooks.CreateHook<ClickFn>(_clickFn = OnClick, (long)(b + Click)).Activate();
@@ -204,6 +204,12 @@ internal static unsafe class JobScreenPages
         for (int i = TopRow; i < ListMax; i++)
             list[i] = i - TopRow < _hidden ? _orig[Hidden0 + i - TopRow] : (ushort)0xFFFF;
     }
+
+    // P8 (Regabond 2027-01-02): time spent in the job screen hooks (the game's own work inside them included), for the
+    // timing line in UiTextProbe. Two clock reads per call; no per-frame work.
+    internal static long Ticks, TickMax, Calls;
+    private static long T0() => UiTextProbe._profClock.ElapsedTicks;
+    private static void T1(long t0) { long d = UiTextProbe._profClock.ElapsedTicks - t0; Ticks += d; Calls++; if (d > TickMax) TickMax = d; }
 
     private static byte OnBuild()
     {
