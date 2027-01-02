@@ -8,6 +8,7 @@ MOD = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 
 IDS = (234, 240, 246, 247, 244, 239)  # Blind, Silence, Sleep, Break, Dispel, Zombie
 OLD = '<color=151>Hit:</color> MA and Faith'
 NEW = OLD + '; low Faith from the Dark Knight command'
+PLAIN = 'From the Dark Knight command it uses low Faith instead.'
 def run(*a): subprocess.run([TOOL, *a, '-g', 'fft'], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 for p in sorted(glob.glob(os.path.join(MOD, '**', 'ability.en.nxd'), recursive=True)):
     d = os.path.join(WORK, 'in'); shutil.rmtree(d, ignore_errors=True); os.makedirs(d); shutil.copy(p, d)
@@ -18,8 +19,12 @@ for p in sorted(glob.glob(os.path.join(MOD, '**', 'ability.en.nxd'), recursive=T
     n = 0
     for k in IDS:
         row = c.execute(f'select Description from {t} where Key=?', (k,)).fetchone()
-        if row and row[0] and OLD in row[0] and NEW not in row[0]:
-            c.execute(f'update {t} set Description=? where Key=?', (row[0].replace(OLD, NEW), k)); n += 1
+        if not row or not row[0]: continue
+        d0 = row[0]
+        if OLD in d0 and NEW not in d0: d1 = d0.replace(OLD, NEW)
+        elif OLD not in d0 and PLAIN not in d0: d1 = d0 + '\n' + PLAIN  # the plain-text option copy (no Hit line)
+        else: continue
+        c.execute(f'update {t} set Description=? where Key=?', (d1, k)); n += 1
     c.commit(); c.close()
     if n:
         out = os.path.join(WORK, 'out'); shutil.rmtree(out, ignore_errors=True)

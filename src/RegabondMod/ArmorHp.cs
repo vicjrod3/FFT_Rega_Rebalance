@@ -33,6 +33,37 @@ internal sealed unsafe class ArmorHp
 
     private IHook<ApplyFn>? _hook; private ApplyFn? _fn; private ItemDataFn? _itemData; private ArmorRecFn? _rec;
     private Action<string, bool>? _log; private int _logged; private bool _logOn;
+    private readonly Dictionary<ushort, byte> _pct = new(); private bool _synced;
+
+    /// <summary>The percents from the mod's own tables (ItemArmorData Id + 144 = item id; WotLItemArmorData Id = item id),
+    /// so the math and the item panels don't depend on another loader having applied the table.</summary>
+    private void LoadTable(string modDir)
+    {
+        string t = Path.Combine(modDir, "FFTIVC", "tables", "enhanced");
+        foreach (var (file, add) in new[] { ("ItemArmorData.xml", 144), ("WotLItemArmorData.xml", 0) })
+        {
+            string f = Path.Combine(t, file);
+            if (!File.Exists(f)) continue;
+            var doc = System.Xml.Linq.XDocument.Load(f);
+            foreach (var e in doc.Descendants("ItemArmor"))
+                if (int.TryParse((string?)e.Element("Id"), out int id) && int.TryParse((string?)e.Element("HPBonus"), out int hp))
+                    _pct[(ushort)(id + add)] = (byte)Math.Clamp(hp, 0, 255);
+        }
+    }
+
+    /// <summary>Writes the percents into the game's armor records (HP byte), once: the equip loop and the item panels
+    /// read those. Records already holding the value are left alone.</summary>
+    private void Sync()
+    {
+        _synced = true; int n = 0, miss = 0;
+        foreach (var (id, v) in _pct)
+        {
+            nint ar = _rec!(id);
+            if (ar == 0) { miss++; continue; }
+            if (*(byte*)ar != v) { LookPoolWide.Write(ar, new[] { v }); n++; }
+        }
+        _log!($"armor HP %: {_pct.Count} armor records checked, {n} set to their percent" + (miss > 0 ? $", {miss} without a record" : "") + ".", false);
+    }
 
     public static void Install(ExeImage exe, IReloadedHooks hooks, nint baseAddress, string modDir, Action<string, bool> log, List<object> keep)
     {
@@ -50,6 +81,7 @@ internal sealed unsafe class ArmorHp
             _log = log,
             _logOn = File.Exists(Path.Combine(modDir, "Logs", "enable.txt")),
         };
+        try { h.LoadTable(modDir); } catch (Exception e) { log($"armor HP %: table not read ({e.Message}) - using the game's records.", true); }
         h._hook = hooks.CreateHook<ApplyFn>(h._fn = h.OnApply, (long)a).Activate();
         keep.Add(h);
         log($"armor HP %: on - armor HP is a percent of the unit's HP before gear (hook at 0x{a - baseAddress:X}, record 0x{rec - baseAddress:X}).", false);
@@ -57,6 +89,7 @@ internal sealed unsafe class ArmorHp
 
     private nint OnApply(byte* u, int mode, nint extra, nint d)
     {
+        if (!_synced) try { Sync(); } catch (Exception e) { _synced = true; _log!($"armor HP %: record sync failed: {e.Message}", true); }
         nint r = _hook!.OriginalFunction(u, mode, extra, d);
         if (u == null || (u[UFlags] & 0x20) != 0) return r; // the game skips the equipment loop for these units too
         int flat = 0, pct = 0;
@@ -70,7 +103,7 @@ internal sealed unsafe class ArmorHp
             if (ar == 0) continue;
             int hp = *(byte*)ar;
             if (id < 0x105) flat += hp; // what the game added
-            pct += hp;
+            pct += _pct.TryGetValue(id, out byte v) ? v : hp;
         }
         if (pct == 0) return r;
         int cap = HpCapTest.Lifted ? HpCapTest.Cap : 999;
