@@ -41,10 +41,9 @@ A job's C-Ev + M-Ev stays at 50 or below (Ninja's 50 C-Ev is the ceiling).
 | 15 | Samurai | 40 | 5 | spirit from Iaido, small |
 | 16 | Ninja | 50 | 0 | already the most evasive |
 | 17 | Arithmetician | 20 | 15 | caster, fragile |
-| 18 | Bard / Performer | 20 | 10 | support |
-| 19 | Dancer | 20 | 10 | support |
-| 20 | Mime | 20 | 10 | copies spells |
-| 21 | Dark Knight | stock | 10 | the low-Faith knight shrugs off magick |
-| 22 | Onion Knight | stock | 5 | all-rounder like Squire |
-| 23 | Story and prestige jobs | - | as their base job | e.g. Ramza's Squire 5 |
-| 24 | Monsters | - | 0 | a later pass if wanted (ghosts, Mindflayers) |
+| 18 | Performer (Bard and Dancer merged) | 20 | 10 | support |
+| 19 | Mime | 20 | 10 | copies spells |
+| 20 | Dark Knight | stock | 10 | the low-Faith knight shrugs off magick |
+| 21 | Onion Knight | stock | 5 | all-rounder like Squire |
+| 22 | Story and prestige jobs | - | as their base job | e.g. Ramza's Squire 5 |
+| 23 | Monsters | - | 0 | a later pass if wanted (ghosts, Mindflayers) |
