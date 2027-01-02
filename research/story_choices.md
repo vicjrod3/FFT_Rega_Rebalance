@@ -28,3 +28,28 @@ edits story battle units by battle id) and removes or adds the listed units; the
 won (items to the inventory, gil to the party) with a line in the battle log. Tests\nostorychoice.txt turns it off.
 
 **Needs Regabond's call:** the rule (hard option = enemies, merciful = reward) and the nine changes above.
+
+## Regabond's answer (2027-01-02) and what is built
+
+Regabond: "sounds like a good plan", with one change: C1's first option drops **a Chemist and a Squire**.
+
+- **Rewards, built (StoryChoices.cs, Tests\nostorychoice.txt off).**
+  - They show on the victory page: the items through the victory-list hook (ExtraSpoils, like the Genji set), the
+    gil through its gil hook. The game lists and gives them itself.
+  - C1: Phoenix Down x2 + 800 gil. C2: High Potion x2 + Ether x2. C3: Romandan Pistol.
+  - No reward is a non-item, so nothing needs another way to be shown.
+  - The answer is read from event variable 24 when the battle is won. The battle log writes the value, so a test
+    confirms it.
+- **Enemy lists, not built yet.**
+  - Each choice is made in the battle's opening scene, after the game has placed the battle's units (the balloon
+    runs with the units already on the map), so the entry edits at battle load can't know the answer.
+  - Route: at load, park the units that depend on the answer (presence 0x00: built, off the field, not counted for
+    victory). After the choice, bring them in for the answer that has them, the way the game's own scripts do
+    (ShowPreviewUnit / BattleUnit_RevealOnField).
+    - C1: the Chemist and Squire are parked and come in on the merciful answer.
+    - C2: two extra Goblins (9,4), (10,4) and a Red Panther (9,7) are parked and come in on the hard answer.
+    - C3: one Knight is parked and comes in on the merciful answer.
+  - This calls game routines mid-battle, so it needs a test session to build safely (the 2027-01-01 chest runs
+    showed what happens when a unit's state is changed without the game's own routine).
+- **Note on C1:** Mandalia (battle 389) has no Chemist: it's Thief, Squire x4 and Red Panther (and no entry
+  override changes that). Proposal: drop two Squires, or the Thief and a Squire.
