@@ -949,8 +949,8 @@ internal static unsafe class Missions
         {
             int s = _wave[i];
             byte* u = (byte*)(_b + Units + s * URec);
-            if (u[1] != 0xFF) { _wave.RemoveAt(i); continue; }       // already on the field
-            if (u[0x1B5] != 0) { _wave.RemoveAt(i); continue; }      // dropped by the game
+            if (u[1] != 0xFF) { _wave.RemoveAt(i); if (BattleLog.On) BattleLog.Write($"reveal: entry {s} is already on the field"); continue; }
+            if (u[0x1B5] != 0) { _wave.RemoveAt(i); if (BattleLog.On) BattleLog.Write($"reveal: entry {s} was dropped by the game (+0x1B5 = {u[0x1B5]}, record tile ({u[79]},{u[80]}) layer {u[81] >> 7}, slot byte {u[1]})"); continue; }
             if (Taken(s, u[79], u[80], u[81] & 0x80)) continue;
             nint node = Node((nint)u);
             if (node == 0) { _wave.RemoveAt(i); if (BattleLog.On) BattleLog.Write($"mission: reinforcement entry {s} has no scene unit"); continue; }

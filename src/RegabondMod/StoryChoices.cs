@@ -17,7 +17,7 @@ namespace FFT.Regabonds.Rebalance;
 /// (the game's ScenePreview_ClaimForUnit, as event opcode 0x44 does) when the answer wants them. Otherwise they stay off.</para>
 /// <list type="bullet">
 /// <item>389: a Squire (entry 6) and the Red Panther (entry 7) come in on the merciful answer (Regabond: the hard answer drops them).</item>
-/// <item>404: two more Goblins at (9,4), (10,4) and a Red Panther at (9,7) (copies of Goblin entry 3 in empty entries 9-11) come in on the hard answer.</item>
+/// <item>404 (off by default, see AraguayClones): two more Goblins at (9,4), (10,4) and a Red Panther at (9,7) (copies of Goblin entry 3 in empty entries 9-11) come in on the hard answer.</item>
 /// <item>407: not built - the opening event reveals the Knights itself (opcodes 0x45/0x44), so a hidden Knight would come in either way.</item>
 /// </list>
 /// Tests\nostoryenemies.txt turns the enemy lists off (the rewards stay).
@@ -32,9 +32,12 @@ internal static unsafe class StoryChoices
     private static int _wantAnswer = -1, _key;
     /// <summary>True from a story-choice battle's load until its first real turn start.</summary>
     public static bool Waiting;
-    /// <summary>Tests\\storychoiceprobe.txt: in any other story battle (key 383-419), the last placed enemy entry is built
-    /// hidden and comes in at the first turn, so the path can be tested without reaching the three battles.</summary>
+    /// <summary>Tests\\storychoiceprobe.txt: in Dorter (key 385) a copy of entry 8 is added hidden at (1,2) and comes in at the first turn, so the path can be tested without reaching the three battles.</summary>
     public static bool Probe;
+    /// <summary>Araguay Woods' added units (copies in empty entries 9-11). Off by default: the 2027-01-02 Dorter probe showed
+    /// that the game builds no record from an entry filled in at load (record tile (0,0), slot 0xFF), so the copies never
+    /// come in. Tests\\araguayclones.txt turns them on for testing.</summary>
+    public static bool AraguayClones;
 
     private static readonly Dictionary<int, (int[] items, int gil, string what)> Rewards = new()
     {
@@ -50,10 +53,11 @@ internal static unsafe class StoryChoices
         Base = b; On = true;
         EnemiesOn = !File.Exists(Path.Combine(modDir, "Tests", "nostoryenemies.txt"));
         Probe = File.Exists(Path.Combine(modDir, "Tests", "storychoiceprobe.txt"));
+        AraguayClones = File.Exists(Path.Combine(modDir, "Tests", "araguayclones.txt"));
         ExtraSpoils.Providers.Add(Provide);
         ExtraSpoils.GilHooks.Add(Gil);
         log("story choice rewards: on (Mandalia, Araguay Woods, Zaland: the second answer adds its reward to the victory page)" +
-            (EnemiesOn ? "; enemy lists on (Mandalia, Araguay Woods)." : "; enemy lists off (Tests\\nostoryenemies.txt)."), false);
+            (EnemiesOn ? (AraguayClones ? "; enemy lists on (Mandalia, Araguay Woods)." : "; enemy lists on (Mandalia; Araguay Woods off until its added units work).") : "; enemy lists off (Tests\\nostoryenemies.txt)."), false);
     }
 
     private static bool Merciful(out int key, out (int[] items, int gil, string what) r)
@@ -95,7 +99,7 @@ internal static unsafe class StoryChoices
             foreach (int u in new[] { 6, 7 }) if (Hide(e, u)) _wait.Add(u);
             _wantAnswer = 1;
         }
-        else if (key == 404)
+        else if (key == 404 && AraguayClones)
         {
             byte* src = e + 3 * UnitSize;
             if (src[0] == 0 || src[0x0A] != 97) return;
@@ -110,14 +114,16 @@ internal static unsafe class StoryChoices
             }
             _wantAnswer = 0;
         }
-        else if (Probe && key >= 383 && key <= 419)
+        else if (Probe && key == 385)
         {
-            for (int u = 15; u >= 0; u--)
+            // Dorter: every enemy there is placed by the opening event, so the probe adds a copy of entry 8 (Black Mage) in
+            // entry 9 with a unit id no event uses (0xF0), at the free tile (1,2), built hidden - the Araguay Woods case
+            byte* src = e + 8 * UnitSize, d = e + 9 * UnitSize;
+            if (src[0] != 0 && d[0] == 0)
             {
-                byte* x = e + u * UnitSize;
-                if (x[0] == 0 || (x[24] & 0x30) != 0x10 || (x[24] & 0xC0) != 0x80) continue;
-                if (Hide(e, u)) _wait.Add(u);
-                break;
+                Buffer.MemoryCopy(src, d, UnitSize, UnitSize);
+                d[0x19] = 1; d[0x1A] = 2; d[0x1B] &= 0x7F; d[0x20] = 0xF0;   // lower layer
+                if (Hide(e, 9)) _wait.Add(9);
             }
             _wantAnswer = int.MinValue; // any answer
         }
