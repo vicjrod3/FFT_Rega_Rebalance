@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using Reloaded.Hooks.Definitions;
 using Reloaded.Hooks.Definitions.X64;
 using IReloadedHooks = Reloaded.Hooks.ReloadedII.Interfaces.IReloadedHooks;
@@ -44,6 +45,8 @@ internal sealed unsafe class EvasionHooks
     public static void Install(ExeImage exe, IReloadedHooks hooks, nint baseAddress, string table, Action<string, bool> log, List<object> keep)
     {
         var bonus = Load(table, log);
+        InitRanged(exe, log);
+        if (File.Exists(Path.Combine(Path.GetDirectoryName(table)!, "Tests", "nop4.txt"))) P4On = false;
         LoadJobs(Path.Combine(Path.GetDirectoryName(table)!, "JobMagickEvasion.txt"), log);
         nint p = exe.Find(PhysSig), m = exe.Find(MagicSig), a = exe.Find(AfterSig);
         if (p == 0 || m == 0 || a == 0 || exe.ByteAt(m + 0x8C) != 0x48 || exe.ByteAt(m + 0x8D) != 0x8B || exe.ByteAt(m + 0x8E) != 0x05)
@@ -99,6 +102,35 @@ internal sealed unsafe class EvasionHooks
     // and hand slots and leaves the class slot (0x7B0784) at 0; this puts the defender's job value there. The gate's
     // own steps then apply (no facing step on the magick path, statuses clear it, only evadable abilities roll it).
     internal static readonly byte[] JobMEv = new byte[256];
+
+    // P4 (Regabond 2027-01-02, option A). The action's weapon id word and the item record lookup, from Archer's Bane's
+    // own category check in Reaction_RollHitEvades (movzx ecx,[weapon]; call Item_GetRecord; movzx ecx,[rax+5]; sub 0xB).
+    private const string RangedSig = "0F B7 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 0F B6 48 05 83 E9 0B 74 05 83 F9 01 75";
+    internal static ushort* WeaponWord;
+    [Function(CallingConventions.Microsoft)] public delegate nint ItemRecFn(ushort id);
+    internal static ItemRecFn? ItemRec;
+    internal const byte CatGun = 10, CatCrossbow = 11, CatBow = 12, CatStar = 32;
+    /// <summary>Archer's Bane's cloak-style bonus against ranged physical attacks (P4 a).</summary>
+    public const int ArchersBaneEvade = 20;
+    internal static bool P4On = true;
+    internal static void InitRanged(ExeImage exe, Action<string, bool> log)
+    {
+        nint r = exe.Find(RangedSig);
+        if (r == 0) { log("P4: Archer's Bane weapon check not found - Concentration and Archer's Bane stay vanilla.", true); P4On = false; return; }
+        WeaponWord = (ushort*)(r + 7 + exe.Int32At(r + 3));
+        ItemRec = Marshal.GetDelegateForFunctionPointer<ItemRecFn>(r + 12 + exe.Int32At(r + 8));
+    }
+    /// <summary>Item category (ItemData +5) of the action's weapon, or -1.</summary>
+    internal static int WeaponCategory()
+    {
+        if (WeaponWord == null || ItemRec == null) return -1;
+        ushort id = *WeaponWord;
+        if (id == 0 || id == 0xFF || id >= 0x105) return -1;
+        nint rec = ItemRec(id);
+        return rec == 0 ? -1 : *(byte*)(rec + 5);
+    }
+    internal static bool IsRanged(int cat) => cat == CatGun || cat == CatCrossbow || cat == CatBow || cat == CatStar;
+    private uint _savedSlots; private bool _physSaved;
     internal static bool JobMEvOn;
     private static void LoadJobs(string path, Action<string, bool> log)
     {
@@ -179,6 +211,13 @@ internal sealed unsafe class EvasionHooks
         byte* d = *(byte**)_defender;
         if (d != null && (d[6] & 0x20) == 0) Add(d, false);
         if (d != null) Fog(d);
+        if (d != null && P4On && (d[6] & 0x20) == 0 && (d[0x97] & 0x02) != 0 && IsRanged(WeaponCategory()))
+        {
+            byte* slot = (byte*)_accEv; int before = *slot;
+            *slot = (byte)Math.Min(Cap, before + ArchersBaneEvade);
+            if (BattleLog.On) BattleLog.Write($"archer's bane: ranged attack on {BattleLog.Unit(d)}: accessory evasion {before}% -> {*slot}%");
+        }
+        _savedSlots = *(uint*)_accEv; _physSaved = true;
         // 2.9.6 check (research/multiple_reactions.md): is Parry on (reaction flags +0x97 bit 0x40, which the gather
         // above reads) next to the unit's equipped reaction (+0x14, as in the PSX unit layout)?
         if (d != null && BattleLog.On)
@@ -222,8 +261,21 @@ internal sealed unsafe class EvasionHooks
     // Magical: added once the gather (and its "can't evade" clear) is done, before the defender's status checks.
     private void OnAfter()
     {
+        if (!_magic && _physSaved)
+        {
+            _physSaved = false;
+            // P4 a: Concentration (attacker +0x99 bit 1) ignores only job (class) evasion: the caller cleared every slot,
+            // so the accessory and hand slots come back; Transparent (+0x63 0x10) still clears them all.
+            byte* at = *(byte**)_attacker;
+            if (P4On && at != null && (at[0x99] & 1) != 0 && (at[0x63] & 0x10) == 0 && *(uint*)_accEv == 0)
+            {
+                *(uint*)_accEv = _savedSlots & 0x00FFFFFF;
+                if (BattleLog.On && _savedSlots != 0) BattleLog.Write($"concentration: {BattleLog.Unit(at)} ignores job evasion only (slots {_savedSlots:X8} -> {*(uint*)_accEv:X8})");
+            }
+        }
         if (_magic)
         {
+            _physSaved = false;
             _magic = false;
             byte* d = *(byte**)_defender, at = *(byte**)_attacker;
             if (d != null && (d[6] & 0x20) == 0 && (at == null || (at[0x63] & 0x10) == 0)) { Add(d, true); AddJob(d); }

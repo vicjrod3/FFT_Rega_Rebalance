@@ -1,6 +1,7 @@
 # Job magick evasion (Regabond 2027-01-02)
 
-**Built, all values 0** (FFT.Regabonds.Rebalance/JobMagickEvasion.txt). Values go on after Regabond approves the list below.
+**Built and on** (FFT.Regabonds.Rebalance/JobMagickEvasion.txt). Regabond's values (2027-01-02), below. Monsters stay 0 until
+the monster review (research/monster_review.md).
 
 ## How it works
 
@@ -15,9 +16,23 @@
 - Status screens: the job M-Ev cell is always written as 0 by three fills (no unit field behind it). JobMEvDisplay
   writes the job's value after each: PartyUnit_FillFromWork (party record +0x4E), PartyUnit_FillFromWorkRecord
   (battle roster copies) and the battle stats block (word 0x1407832FE). Not hooked while every job is 0.
-- Tests\nojobmev.txt turns it off. Job descriptions get "Magick evasion N%" once values are set.
+- Tests\nojobmev.txt turns it off. Job descriptions end with "Magick evasion N%." (tools/job_mev_text.py).
 
-## Proposed values (for approval)
+## Values (Regabond's, 2027-01-02)
+
+Squire 5, Chemist 5, Knight 0, Archer 0, Monk 10, White Mage 15, Black Mage 10, Time Mage 10, Summoner 10, Thief 0,
+Orator 10, Mystic 30, Geomancer 10, Dragoon 0, Samurai 10, Ninja 0, Arithmetician 5, Performer 15, Mime 10,
+Dark Knight 10, Onion Knight 5.
+
+Story and prestige jobs copy their base job (the mapping is the comment on each line of JobMagickEvasion.txt): Ramza and
+Delita's and Argath's Squires as Squire; Holy, Ark, Rune, White, Templar, Sword Saint, Soldier knights as Knight; Fell
+Knight as Dark Knight; Princess, Celebrant and Clerics as White Mage; Astrologer as Time Mage; Sorcerer as Black Mage;
+Machinists as Archer; Skyseer and Netherseer as Mystic (flag: 30 on story enemies); Divine Knight as Monk (its prestige
+base); Sacred Blade and Nightblade as Thief; Assassins as Ninja; Dragonkin as Dragoon; prestige Seer as Arithmetician.
+Lucavi and the Holy Dragon count as monsters (0 for now).
+
+## First proposal (superseded)
+
 
 Rule: casters, who have the lowest physical evasion (20), get the most; physical fighters, who have 30-50 C-Ev, get 0.
 A job's C-Ev + M-Ev stays at 50 or below (Ninja's 50 C-Ev is the ceiling).

@@ -2,83 +2,84 @@
 # One line per job: <job id> <magick evasion %>  # name
 # Rolled in the magick evasion check as its own slot (the class slot the game leaves at 0 for magick): counts from every
 # side, only against evadable abilities, removed by Sleep/Stop/Disable/Confusion/Charging/Performing; capped at 80%.
-# Shown in the status screen's job M-Ev cell. All 0 until the per-job values are approved (research/job_magick_evasion.md).
-1 0  # Squire Ramza
-2 0  # Squire Ramza
-3 0  # Gallant Knight Ramza
-4 0  # Squire Delita
-5 0  # Holy Knight Delita
-7 0  # Squire Argath
-8 0  # Ark Knight (Zalbag)
-9 0  # Rune Knight (Dycedarg)
-12 0  # Princess (Ovelia)
-13 0  # Sword Saint (Cid)
-15 0  # Dragonkin (Reis)
-16 0  # Celebrant (Zalmo)
-17 0  # Fell Knight (Gafgarion)
-18 0  # Netherseer
-20 0  # Cleric
-21 0  # Astrologer (Orrin)
-22 0  # Machinist (Mustadio)
-23 0  # Fell Knight (Gafgarion)
-25 0  # Skyseer (Rafa)
-26 0  # Netherseer (Malak)
-27 0  # Ark Knight
-30 0  # Holy Knight (Agrias)
-31 0  # Templar (Beowulf)
-32 0  # White Knight
-33 0  # Sacred Blade (Valmafra; Regabond 2026-12-31 V1): skillset 142 set at runtime (ValmafraJob.cs), starts hidden
-34 0  # Machinist (Mustadio)
-36 0  # Divine Knight
-37 0  # Divine Knight
-38 0  # Nightblade (Izlude)
-39 0  # Sorcerer (Kletian)
-40 0  # White Knight
-41 0  # Skyseer (Rafa)
-42 0  # Divine Knight
-43 0  # Machinist
-44 0  # Cleric
-45 0  # Assassin
-46 0  # Assassin
-47 0  # Divine Knight
-48 0  # Cleric (Alma)
-50 0  # Solider (Cloud)
-51 0  # Ark Knight (Elmdor)
-52 0  # Holy Knight
+# Shown in the status screen's job M-Ev cell. Values: Regabond 2027-01-02 (research/job_magick_evasion.md); story and prestige jobs
+# copy their base job; monsters 0 until the monster review.
+1 5  # Squire Ramza (as job 74)
+2 5  # Squire Ramza (as job 74)
+3 5  # Gallant Knight Ramza (as job 74)
+4 5  # Squire Delita (as job 74)
+5 0  # Holy Knight Delita (as job 76)
+7 5  # Squire Argath (as job 74)
+8 0  # Ark Knight (Zalbag) (as job 76)
+9 0  # Rune Knight (Dycedarg) (as job 76)
+12 15  # Princess (Ovelia) (as job 79)
+13 0  # Sword Saint (Cid) (as job 76)
+15 0  # Dragonkin (Reis) (as job 87)
+16 15  # Celebrant (Zalmo) (as job 79)
+17 10  # Fell Knight (Gafgarion) (as job 160)
+18 30  # Netherseer (as job 85)
+20 15  # Cleric (as job 79)
+21 10  # Astrologer (Orrin) (as job 81)
+22 0  # Machinist (Mustadio) (as job 77)
+23 10  # Fell Knight (Gafgarion) (as job 160)
+25 30  # Skyseer (Rafa) (as job 85)
+26 30  # Netherseer (Malak) (as job 85)
+27 0  # Ark Knight (as job 76)
+30 0  # Holy Knight (Agrias) (as job 76)
+31 0  # Templar (Beowulf) (as job 76)
+32 0  # White Knight (as job 76)
+33 0  # Sacred Blade (Valmafra; Regabond 2026-12-31 V1): skillset 142 set at runtime (ValmafraJob.cs), starts hidden (as job 83)
+34 0  # Machinist (Mustadio) (as job 77)
+36 10  # Divine Knight (as job 78)
+37 10  # Divine Knight (as job 78)
+38 0  # Nightblade (Izlude) (as job 83)
+39 10  # Sorcerer (Kletian) (as job 80)
+40 0  # White Knight (as job 76)
+41 30  # Skyseer (Rafa) (as job 85)
+42 10  # Divine Knight (as job 78)
+43 0  # Machinist (as job 77)
+44 15  # Cleric (as job 79)
+45 0  # Assassin (as job 89)
+46 0  # Assassin (as job 89)
+47 10  # Divine Knight (as job 78)
+48 15  # Cleric (Alma) (as job 79)
+50 0  # Solider (Cloud) (as job 76)
+51 0  # Ark Knight (Elmdor) (as job 76)
+52 0  # Holy Knight (as job 76)
 60 0  # Gigas
-61 0  # Knight
+61 0  # Knight (as job 76)
 62 0  # Death Seraph
-63 0  # Archer
+63 0  # Archer (as job 77)
 64 0  # Bringer of Order
 65 0  # High Seraph
-66 0  # Black Mage
+66 10  # Black Mage (as job 80)
 67 0  # The Impure
-68 0  # Time Mage
+68 10  # Time Mage (as job 81)
 69 0  # The Wroth
-70 0  # Mystic
-71 0  # Summoner
+70 30  # Mystic (as job 85)
+71 10  # Summoner (as job 82)
 72 0  # Holy Dragon (Reis)
 73 0  # Arch Seraph
-74 0  # Squire
-75 0  # Chemist
+74 5  # Squire
+75 5  # Chemist
 76 0  # Knight
 77 0  # Archer
-78 0  # Monk
-79 0  # White Mage
-80 0  # Black Mage
-81 0  # Time Mage
-82 0  # Summoner
+78 10  # Monk
+79 15  # White Mage
+80 10  # Black Mage
+81 10  # Time Mage
+82 10  # Summoner
 83 0  # Thief
-84 0  # Orator
-85 0  # Mystic
-86 0  # Geomancer
+84 10  # Orator
+85 30  # Mystic
+86 10  # Geomancer
 87 0  # Dragoon
-88 0  # Samurai
+88 10  # Samurai
 89 0  # Ninja
-90 0  # Arithmetician
-91 0  # Bard
-92 0  # Dancer
-93 0  # Mime
+90 5  # Arithmetician
+91 15  # Bard
+92 15  # Dancer
+93 10  # Mime
 94 0  # Chocobo
 95 0  # Black Chocobo
 96 0  # Red Chocobo
@@ -127,13 +128,13 @@
 139 0  # Hydra
 140 0  # Greater Hydra
 141 0  # Tiamat
-142 0  # monster/boss job (vanilla HP 100/11); 2.10 monster base 120
-143 0  # monster/boss job (vanilla HP 100/11); 2.10 monster base 120
+142 0  # monster/boss job (vanilla HP 100/11); 2.10 monster base 120 (as job 76)
+143 10  # monster/boss job (vanilla HP 100/11); 2.10 monster base 120 (as job 78)
 144 0  # Byblos
 145 0  # Automaton
-146 0  # monster/boss job (vanilla HP 100/11); 2.10 monster base 120
-147 0  # monster/boss job (vanilla HP 100/11); 2.10 monster base 120
-148 0  # monster/boss job (vanilla HP 100/11); 2.10 monster base 120
+146 0  # monster/boss job (vanilla HP 100/11); 2.10 monster base 120 (as job 77)
+147 0  # monster/boss job (vanilla HP 100/11); 2.10 monster base 120 (as job 83)
+148 5  # monster/boss job (vanilla HP 100/11); 2.10 monster base 120 (as job 90)
 149 0  # monster/boss job (vanilla HP 100/11); 2.10 monster base 120
 150 0  # Reaver
 151 0  # Keeper of Darkness
@@ -145,8 +146,8 @@
 157 0  # monster/boss job (vanilla HP 100/11); 2.10 monster base 120
 158 0  # monster/boss job (vanilla HP 100/11); 2.10 monster base 120
 159 0  # monster/boss job (vanilla HP 100/11); 2.10 monster base 120
-160 0  # Dark Knight
-161 0  # Onion Knight
+160 10  # Dark Knight
+161 5  # Onion Knight
 162 0  # WotL job
 163 0  # WotL job
 164 0  # WotL job

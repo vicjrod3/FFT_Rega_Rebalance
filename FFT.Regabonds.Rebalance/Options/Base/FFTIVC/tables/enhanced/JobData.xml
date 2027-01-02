@@ -16,6 +16,7 @@
       <HPMultiplier>85</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 162 --> <!-- P1 (Regabond 2027-01-02): -15%, was 190 --> <!-- core 3.0 step 1: was 96 -->
       <HPGrowth>40</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <Move>3</Move> <!-- P16 (Regabond 2027-01-02): keeps his stat edge, Move 4 -> 3 -->
     </Job>
     <Job>
       <Id>2</Id> <!-- Squire Ramza -->
@@ -28,6 +29,7 @@
       <HPMultiplier>87</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 171 --> <!-- P1 (Regabond 2027-01-02): -15%, was 201 --> <!-- core 3.0 step 1: was 102 -->
       <HPGrowth>44</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <Move>3</Move> <!-- P16 (Regabond 2027-01-02): keeps his stat edge, Move 4 -> 3 -->
     </Job>
     <Job>
       <Id>3</Id> <!-- Gallant Knight Ramza -->
@@ -42,6 +44,7 @@
       <HPMultiplier>87</HPMultiplier> <!-- armor HP % (Regabond 2027-01-02): was 171 --> <!-- P1 (Regabond 2027-01-02): -15%, was 201 --> <!-- core 3.0 step 1: was 102 -->
       <HPGrowth>44</HPGrowth> <!-- armor HP %: was 30 --> <!-- core 3.0 step 1 -->
       <PAGrowth>40</PAGrowth> <!-- core 3.0 step 1 -->
+      <Move>3</Move> <!-- P16 (Regabond 2027-01-02): keeps his stat edge, Move 4 -> 3 -->
     </Job>
     <Job>
       <Id>4</Id> <!-- Squire Delita -->

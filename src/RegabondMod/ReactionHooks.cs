@@ -207,6 +207,7 @@ internal sealed unsafe class ReactionHooks
 
     // Shirahadori, then Archer's Bane: Brave rolls inline. The roll also sets the hit's shown chance (+0x2C = 100 - Brave),
     // which is moved to match the capped chance.
+    private const ushort BowForCheck = 83; // Long Bow, item category 12
     private void OnEvade()
     {
         if (_off) { _evade!.OriginalFunction(); return; }
@@ -215,9 +216,18 @@ internal sealed unsafe class ReactionHooks
         if (!Valid(slot)) slot = null;
         _rollId = u == null ? 0 : (u[0x97] & 4) != 0 ? 0x1C3 : (u[0x97] & 2) != 0 ? 0x1C4 : 0;
         ushort old = slot == null ? (ushort)0 : *(ushort*)(slot + 0x2C);
+        // P4 a (Regabond 2027-01-02): Archer's Bane blocks every ranged physical attack. The game's check accepts bows and
+        // crossbows only; for a gun or throwing star the action's weapon word reads as a bow during this check and is put back.
+        ushort swapped = 0;
+        if (EvasionHooks.P4On && _rollId == 0x1C4 && EvasionHooks.WeaponWord != null)
+        {
+            int cat = EvasionHooks.WeaponCategory();
+            if (cat == EvasionHooks.CatGun || cat == EvasionHooks.CatStar) { swapped = *EvasionHooks.WeaponWord; *EvasionHooks.WeaponWord = BowForCheck; }
+        }
         try { _evade!.OriginalFunction(); }
         finally
         {
+            if (swapped != 0) *EvasionHooks.WeaponWord = swapped;
             int id = _rollId; _rollId = 0;
             slot = *_slot;
             if (!Valid(slot)) slot = null;

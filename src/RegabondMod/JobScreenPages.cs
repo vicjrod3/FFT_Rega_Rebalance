@@ -266,11 +266,12 @@ internal static unsafe class JobScreenPages
     // unit's level nibbles (+0xBD, even index = high nibble, as the game's own job screen reads them).
     internal static readonly (int job, string name, int jobA, int levelA, int jobB, int levelB)[] Prestige =
     {
-        (142, "Holy Knight", 2, 6, 5, 6),       // Knight 6 + White Mage 6
-        (143, "Divine Knight", 4, 6, 2, 6),     // Monk 6 + Knight 6
-        (146, "Machinist", 3, 6, 1, 6),         // Archer 6 + Chemist 6
-        (147, "Sacred Blade", 6, 5, 9, 4),      // Black Mage 5 + Thief 4
-        (148, "Seer", 16, 4, 11, 4),            // Arithmetician 4 + Mystic 4
+        // P9 (Regabond 2027-01-02): every unlock needs one more job level
+        (142, "Holy Knight", 2, 7, 5, 7),       // Knight 7 + White Mage 7
+        (143, "Divine Knight", 4, 7, 2, 7),     // Monk 7 + Knight 7
+        (146, "Machinist", 3, 7, 1, 7),         // Archer 7 + Chemist 7
+        (147, "Sacred Blade", 6, 6, 9, 5),      // Black Mage 6 + Thief 5
+        (148, "Seer", 16, 5, 11, 5),            // Arithmetician 5 + Mystic 5
     };
 
     internal static int Level(byte* levels, int index) { byte v = levels[index / 2]; return (index & 1) == 0 ? v >> 4 : v & 0xF; }

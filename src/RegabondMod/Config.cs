@@ -215,8 +215,8 @@ public class Config : Configurable<Config>
     [Category("Jobs and items")]
     [DisplayName("Prestige jobs")]
     [Description("On (default, Regabond 2027-01-01): generic units can take 5 prestige jobs, listed on page two of the job screen once " +
-                 "both job levels are met: Holy Knight (Knight 6 + White Mage 6), Divine Knight (Monk 6 + Knight 6), Machinist " +
-                 "(Archer 6 + Chemist 6), Sacred Blade (Black Mage 5 + Thief 4), Seer (Arithmetician 4 + Mystic 4). Each shares its " +
+                 "both job levels are met: Holy Knight (Knight 7 + White Mage 7), Divine Knight (Monk 7 + Knight 7), Machinist " +
+                 "(Archer 7 + Chemist 7), Sacred Blade (Black Mage 6 + Thief 5), Seer (Arithmetician 5 + Mystic 5). Each shares its " +
                  "base job's level and JP (Knight, Monk, Archer, Thief, Arithmetician) and learns abilities of its own; the first four wear " +
                  "Agrias', Meliadoul's, Mustadio's and Valmafra's gear. Own figure where its sprite is installed, else the base job's. " +
                  "Off: the game's jobs only.")]
