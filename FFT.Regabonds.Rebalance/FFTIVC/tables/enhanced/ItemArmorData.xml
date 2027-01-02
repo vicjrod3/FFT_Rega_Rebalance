@@ -241,7 +241,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemArmor>
     <ItemArmor>
       <Id>45</Id> <!-- Ringmail / ちぇいんふれいと / plastron de mailles / ringpanzer -->
-      <HPBonus>106</HPBonus> <!-- B: percent of pre-gear HP -->
+      <HPBonus>110</HPBonus> <!-- B: percent of pre-gear HP -->
       <MPBonus>10</MPBonus> <!-- percent of pre-gear MP -->
     </ItemArmor>
     <ItemArmor>

@@ -96,7 +96,7 @@ Regabond's picks (2027-01-02):
 | 174 | Bronze Armor | Max HP +150%, Move -1 | "Simple armor": the plain one, full HP. |
 | 175 | Chainmail | Max HP +144%, Evasion +5%, Move -1 | Interlocking rings turn glancing blows: evasion 5. |
 | 176 | Mythril Armor | Max HP +144%, Max MP +25%, Magic evasion +8%, Move -1 | Mythril, "light and sturdy": MP and magick evasion. |
-| 177 | Plate Mail | Max HP +144%, Move -1; Halves: Earth | "Special design": halves Earth. Weak fit (see flags). |
+| 177 | Plate Mail | Max HP +144%, Evasion +5%, Move -1 | Evasion +5% (Regabond 2027-01-02, was Halves Earth). |
 | 178 | Golden Armor | Max HP +138%, Move -1; Boosts: Holy; Halves: Dark | Gold: boosts Holy, halves Dark. |
 | 179 | Diamond Armor | Max HP +144%, Move -1; Boosts: Earth | Gemstones from the earth: boosts Earth. |
 | 180 | Platinum Armor | Max HP +138%, Move -1; Grants: Shell (battle start) | White alloy: Shell. |
@@ -108,11 +108,11 @@ Regabond's picks (2027-01-02):
 | 186 | Clothing | Max HP +88%, Max MP +10% | Starter: worse on purpose (x0.8), evasion removed. |
 | 187 | Leather Clothing | Max HP +106%, Max MP +10%, Jump +1, Evasion +13% | Supple leather: Jump +1, evasion. |
 | 188 | Leather Plate | Max HP +106%, Max MP +10%, Evasion +13%; Immune: Poison | Thick leather: no Poison, evasion. |
-| 189 | Ringmail | Max HP +106%, Max MP +10%, Evasion +9%, Magic evasion +4%; Immune: Oil | Rings: no Oil. Weak fit (see flags). |
+| 189 | Ringmail | Max HP +110%, Max MP +10%, Evasion +9%, Magic evasion +4% | No perk: plain rings, more HP (Regabond 2027-01-02, was Immune Oil). |
 | 190 | Mythril Vest | Max HP +101%, Max MP +25%, MA +1, Evasion +4%, Magic evasion +6% | Mythril plates: MP, MA. |
-| 191 | Adamant Vest | Max HP +106%, Max MP +10%, Evasion +11%, Magic evasion +2%; Immune: Immobilize | "Incredibly hard metal": no Immobilize. Weak fit (see flags). |
+| 191 | Adamant Vest | Max HP +106%, Max MP +10%, Evasion +11%, Magic evasion +2%; Halves: Earth | Adamant is ore from deep earth (Regabond 2027-01-02, was Immune Immobilize). |
 | 192 | Wizard Clothing | Max HP +106%, Max MP +50%, Evasion +3%, Magic evasion +10%; Immune: Silence | Mage's outfit: MP, magick evasion, no Silence. |
-| 193 | Brigandine | Max HP +106%, Max MP +10%, Evasion +7%, Magic evasion +6%; Immune: Disable | Plates sewn in: no Disable. Weak fit (see flags). |
+| 193 | Brigandine | Max HP +106%, Max MP +10%, Evasion +11%, Magic evasion +6% | A light soldier's jacket built for moving: Evasion 7 -> 11 (Regabond 2027-01-02, was Immune Disable). |
 | 194 | Jujitsu Gi | Max HP +101%, Max MP +10%, PA +1, Evasion +10% | Martial arts: PA. |
 | 195 | Power Garb | Max HP +92%, Max MP +10%, PA +2, Evasion +4% | "Strength surges": PA +2. |
 | 196 | Gaia Gear | Max HP +97%, Max MP +25%, Evasion +4%; Absorbs: Earth; Boosts: Earth | "Power of the earth": absorbs and boosts Earth. |
@@ -120,7 +120,7 @@ Regabond's picks (2027-01-02):
 | 198 | Black Garb | Max HP +106%, Max MP +10%, Evasion +8%, Magic evasion +2%; Immune: Stop | "Immune to the passage of time": no Stop. |
 | 199 | Rubber Suit | Max HP +101%, Max MP +75%, Evasion +7%; Nullifies: Lightning | "Electrically insulated": nullifies Lightning; MP. |
 | 200 | Hempen Robe | Max HP +66%, Max MP +100% | Starter: worse on purpose (x0.8), magick evasion removed. |
-| 201 | Silken Robe | Max HP +79%, Max MP +100%, Evasion +4%, Magic evasion +9%; Immune: Sleep | Fine silk: no Sleep. Weak fit (see flags). |
+| 201 | Silken Robe | Max HP +79%, Max MP +100%, Evasion +4%, Magic evasion +14% | Smooth silk turns spells aside: magic evasion 9 -> 14 (Regabond 2027-01-02, was Immune Sleep). |
 | 202 | Wizard's Robe | Max HP +72%, Max MP +100%, MA +1, Evasion +1%, Magic evasion +6%; Immune: Berserk | Covers the body: MA, no Berserk. |
 | 203 | Chameleon Robe | Max HP +75%, Max MP +100%, Evasion +2%, Magic evasion +5%; Grants: Invisible (battle start) | "Blessed, shining pigments": Invisible. |
 | 204 | White Robe | Max HP +66%, Max MP +100%, MA +1, Magic evasion +1%; Halves: Fire, Ice, Lightning | "Protection against elemental magicks": halves three elements, MA. |
@@ -146,7 +146,9 @@ Regabond's picks (2027-01-02):
 - Knights, Dragoons and Samurai keep Move 2 in heavy armor.
 - Bad fits that need a new perk: Barbut (not Poison), Iron Helm (not Sleep), Ringmail (not Oil, not halves Lightning), Adamant Vest (not Immobilize), Brigandine (not Disable), Silken Robe (not Sleep, not Poison).
 
-**Proposals (nothing below is built yet).** Two options each.
+**Regabond's picks (2027-01-02), all built:** Barbut A, Iron Helm B, Ringmail B, Adamant Vest A, Brigandine A, Silken Robe A. The per-item table above shows the results.
+
+**The proposals as shown:** two options each.
 - Every option uses an existing equip-bonus row or ItemEvasion.txt. No free rows are left.
 - "No perk" means perk score .5 -> 0, which is about +4% HP.
 

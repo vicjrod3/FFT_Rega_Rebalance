@@ -27,7 +27,7 @@ PERKS = {
     172: ('Armor', 0, 0), 173: ('Armor', 1, 0), 174: ('Armor', 0, 0), 175: ('Armor', .5, 0), 176: ('Armor', .5, 0),
     177: ('Armor', .5, 0), 178: ('Armor', 1, 0), 179: ('Armor', .5, 0), 180: ('Armor', 1, 0), 181: ('Armor', 1, 0),
     182: ('Armor', 1, 0), 183: ('Armor', 3.5, 1), 184: ('Armor', 1.5, 0), 185: ('Armor', 2.5, 1),
-    186: ('Clothing', 0, 0), 187: ('Clothing', .5, 0), 188: ('Clothing', .5, 0), 189: ('Clothing', .5, 0), 190: ('Clothing', 1, 0),
+    186: ('Clothing', 0, 0), 187: ('Clothing', .5, 0), 188: ('Clothing', .5, 0), 189: ('Clothing', 0, 0), 190: ('Clothing', 1, 0),
     191: ('Clothing', .5, 0), 192: ('Clothing', .5, 0), 193: ('Clothing', .5, 0), 194: ('Clothing', 1, 0), 195: ('Clothing', 2, 0),
     196: ('Clothing', 1.5, 0), 197: ('Clothing', 1, 0), 198: ('Clothing', .5, 0), 199: ('Clothing', 1, 0),
     200: ('Robe', 0, 0), 201: ('Robe', .5, 0), 202: ('Robe', 1.5, 0), 203: ('Robe', 1, 0), 204: ('Robe', 2.5, 0),
