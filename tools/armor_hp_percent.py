@@ -11,10 +11,14 @@ Usage: python -I -X utf8 tools/armor_hp_percent.py <FF16Tools.CLI.exe> <work dir
 import glob, os, re, shutil, sqlite3, subprocess, sys
 MOD = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'FFT.Regabonds.Rebalance')
 T = os.path.join(MOD, 'FFTIVC', 'tables', 'enhanced')
-BAND = {'Helmet': 56, 'Hat': 40, 'Hair': 40, 'Armor': 130, 'Clothing': 110, 'Robe': 82}
+BAND = {'Helmet': 56, 'Hat': 40, 'Hair': 40, 'Armor': 150, 'Clothing': 110, 'Robe': 82}
+# P14 (Regabond 2027-01-02): body armor 130 -> 150 to pay for its -1 Move (GearEffects/ArmorHp); no HP progression by
+# tier, but each category's Chapter 1 starter is worse: x0.8 and no perks (STARTER).
+STARTER = {144: 'Leather Helm', 157: 'Leather Cap', 172: 'Leather Armor', 186: 'Clothing', 200: 'Hempen Robe'}
+STARTER_FACTOR = 0.8
 # item id: (category, perk score, legendary)
 PERKS = {
-    144: ('Helmet', 0, 0), 145: ('Helmet', 0, 0), 146: ('Helmet', .5, 0), 147: ('Helmet', 0, 0), 148: ('Helmet', 1, 0),
+    144: ('Helmet', 0, 0), 145: ('Helmet', 0, 0), 146: ('Helmet', .5, 0), 147: ('Helmet', .5, 0), 148: ('Helmet', 1, 0),
     149: ('Helmet', 1, 0), 150: ('Helmet', .5, 0), 151: ('Helmet', .5, 0), 152: ('Helmet', .5, 0), 153: ('Helmet', 1.5, 0),
     154: ('Helmet', .5, 0), 155: ('Helmet', 3, 1), 156: ('Helmet', 1, 1),
     157: ('Hat', 0, 0), 158: ('Hat', .5, 0), 159: ('Hat', .5, 0), 160: ('Hat', 1, 0), 161: ('Hat', 1.5, 0), 162: ('Hat', 2, 0),
@@ -44,7 +48,7 @@ def mpct(i):
 
 def pct(i):
     c, s, leg = PERKS[i]
-    return round(BAND[c] * (1.2 if leg else 1) * max(0.6, 1 - 0.08 * s))
+    return round(BAND[c] * (1.2 if leg else 1) * max(0.6, 1 - 0.08 * s) * (STARTER_FACTOR if i in STARTER else 1))
 
 def set_table(path, key_of, tag='ItemArmor'):
     t = open(path, encoding='utf-8').read(); n = 0

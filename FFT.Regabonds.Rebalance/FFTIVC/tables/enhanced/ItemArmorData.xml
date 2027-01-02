@@ -26,7 +26,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
   <Entries>
     <ItemArmor>
       <Id>0</Id> <!-- Leather Helm / れさーへるむ / casque de cuir / lederhelm -->
-      <HPBonus>56</HPBonus> <!-- B: percent of pre-gear HP -->
+      <HPBonus>45</HPBonus> <!-- B: percent of pre-gear HP -->
       <MPBonus>0</MPBonus> <!-- percent of pre-gear MP -->
     </ItemArmor>
     <ItemArmor>
@@ -41,7 +41,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemArmor>
     <ItemArmor>
       <Id>3</Id> <!-- Barbut / はるひゅーた / barbute / barbuta -->
-      <HPBonus>56</HPBonus> <!-- B: percent of pre-gear HP -->
+      <HPBonus>54</HPBonus> <!-- B: percent of pre-gear HP -->
       <MPBonus>0</MPBonus> <!-- percent of pre-gear MP -->
     </ItemArmor>
     <ItemArmor>
@@ -91,7 +91,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemArmor>
     <ItemArmor>
       <Id>13</Id> <!-- Leather Cap / かわのほうし / chapeau de cuir / lederhut -->
-      <HPBonus>40</HPBonus> <!-- B: percent of pre-gear HP -->
+      <HPBonus>32</HPBonus> <!-- B: percent of pre-gear HP -->
       <MPBonus>0</MPBonus> <!-- percent of pre-gear MP -->
     </ItemArmor>
     <ItemArmor>
@@ -156,77 +156,77 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemArmor>
     <ItemArmor>
       <Id>28</Id> <!-- Leather Armor / かわのよろい / armure de cuir / lederrustung -->
-      <HPBonus>130</HPBonus> <!-- B: percent of pre-gear HP -->
+      <HPBonus>120</HPBonus> <!-- B: percent of pre-gear HP -->
       <MPBonus>0</MPBonus> <!-- percent of pre-gear MP -->
     </ItemArmor>
     <ItemArmor>
       <Id>29</Id> <!-- Linen Cuirass / りねんきゅらっさ / cuirasse de lin / leinenkurass -->
-      <HPBonus>120</HPBonus> <!-- B: percent of pre-gear HP -->
+      <HPBonus>138</HPBonus> <!-- B: percent of pre-gear HP -->
       <MPBonus>0</MPBonus> <!-- percent of pre-gear MP -->
     </ItemArmor>
     <ItemArmor>
       <Id>30</Id> <!-- Bronze Armor / ふろんすあーまー / armure de bronze / bronzerustung -->
-      <HPBonus>130</HPBonus> <!-- B: percent of pre-gear HP -->
+      <HPBonus>150</HPBonus> <!-- B: percent of pre-gear HP -->
       <MPBonus>0</MPBonus> <!-- percent of pre-gear MP -->
     </ItemArmor>
     <ItemArmor>
       <Id>31</Id> <!-- Chainmail / ちぇいんめいる / cotte de mailles / kettenhemd -->
-      <HPBonus>125</HPBonus> <!-- B: percent of pre-gear HP -->
+      <HPBonus>144</HPBonus> <!-- B: percent of pre-gear HP -->
       <MPBonus>0</MPBonus> <!-- percent of pre-gear MP -->
     </ItemArmor>
     <ItemArmor>
       <Id>32</Id> <!-- Mythril Armor / みすりるあーまー / armure de mithril / mithril-rustung -->
-      <HPBonus>125</HPBonus> <!-- B: percent of pre-gear HP -->
+      <HPBonus>144</HPBonus> <!-- B: percent of pre-gear HP -->
       <MPBonus>25</MPBonus> <!-- percent of pre-gear MP -->
     </ItemArmor>
     <ItemArmor>
       <Id>33</Id> <!-- Plate Mail / ふれいとめいる / cotte de plates / plattenpanzer -->
-      <HPBonus>125</HPBonus> <!-- B: percent of pre-gear HP -->
+      <HPBonus>144</HPBonus> <!-- B: percent of pre-gear HP -->
       <MPBonus>0</MPBonus> <!-- percent of pre-gear MP -->
     </ItemArmor>
     <ItemArmor>
       <Id>34</Id> <!-- Golden Armor ItemArmorData id -->
-      <HPBonus>120</HPBonus> <!-- B: percent of pre-gear HP -->
+      <HPBonus>138</HPBonus> <!-- B: percent of pre-gear HP -->
       <MPBonus>0</MPBonus> <!-- percent of pre-gear MP -->
     </ItemArmor>
     <ItemArmor>
       <Id>35</Id> <!-- Diamond Armor / たいああーまー / armure de diamant / diamantrustung -->
-      <HPBonus>125</HPBonus> <!-- B: percent of pre-gear HP -->
+      <HPBonus>144</HPBonus> <!-- B: percent of pre-gear HP -->
       <MPBonus>0</MPBonus> <!-- percent of pre-gear MP -->
     </ItemArmor>
     <ItemArmor>
       <Id>36</Id> <!-- Platinum Armor / ふらちなあーまー / armure de platine / platinrustung -->
-      <HPBonus>120</HPBonus> <!-- B: percent of pre-gear HP -->
+      <HPBonus>138</HPBonus> <!-- B: percent of pre-gear HP -->
       <MPBonus>0</MPBonus> <!-- percent of pre-gear MP -->
     </ItemArmor>
     <ItemArmor>
       <Id>37</Id> <!-- Carabineer Mail / きゃらひにえーる / carabiniere / karabinierrustung -->
-      <HPBonus>120</HPBonus> <!-- B: percent of pre-gear HP -->
+      <HPBonus>138</HPBonus> <!-- B: percent of pre-gear HP -->
       <MPBonus>0</MPBonus> <!-- percent of pre-gear MP -->
     </ItemArmor>
     <ItemArmor>
       <Id>38</Id> <!-- Crystal Mail / くりすたるめいる / cotte de cristal / kristallrustung -->
-      <HPBonus>120</HPBonus> <!-- B: percent of pre-gear HP -->
+      <HPBonus>138</HPBonus> <!-- B: percent of pre-gear HP -->
       <MPBonus>0</MPBonus> <!-- percent of pre-gear MP -->
     </ItemArmor>
     <ItemArmor>
       <Id>39</Id> <!-- Genji Armor / けんしのよろい / armure genji / genji-rustung -->
-      <HPBonus>112</HPBonus> <!-- B: percent of pre-gear HP -->
+      <HPBonus>130</HPBonus> <!-- B: percent of pre-gear HP -->
       <MPBonus>50</MPBonus> <!-- percent of pre-gear MP -->
     </ItemArmor>
     <ItemArmor>
       <Id>40</Id> <!-- Mirror Mail / りふれくとめいる / cotte reflectrice / reflek-rustung -->
-      <HPBonus>114</HPBonus> <!-- B: percent of pre-gear HP -->
+      <HPBonus>132</HPBonus> <!-- B: percent of pre-gear HP -->
       <MPBonus>0</MPBonus> <!-- percent of pre-gear MP -->
     </ItemArmor>
     <ItemArmor>
       <Id>41</Id> <!-- Maximillian / まくしみりあん / maximilien / maximiliansharnisch -->
-      <HPBonus>125</HPBonus> <!-- B: percent of pre-gear HP -->
+      <HPBonus>144</HPBonus> <!-- B: percent of pre-gear HP -->
       <MPBonus>75</MPBonus> <!-- percent of pre-gear MP -->
     </ItemArmor>
     <ItemArmor>
       <Id>42</Id> <!-- Clothing / ふく / habit / gewand -->
-      <HPBonus>110</HPBonus> <!-- B: percent of pre-gear HP -->
+      <HPBonus>88</HPBonus> <!-- B: percent of pre-gear HP -->
       <MPBonus>10</MPBonus> <!-- percent of pre-gear MP -->
     </ItemArmor>
     <ItemArmor>
@@ -291,7 +291,7 @@ For available flags, refer to https://github.com/Nenkai/fftivc.utility.modloader
     </ItemArmor>
     <ItemArmor>
       <Id>56</Id> <!-- Hempen Robe / あさのろーふ / robe de lin / hanfrobe -->
-      <HPBonus>82</HPBonus> <!-- B: percent of pre-gear HP -->
+      <HPBonus>66</HPBonus> <!-- B: percent of pre-gear HP -->
       <MPBonus>100</MPBonus> <!-- percent of pre-gear MP -->
     </ItemArmor>
     <ItemArmor>

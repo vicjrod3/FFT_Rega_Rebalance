@@ -45,7 +45,7 @@
 183 0 0  # Genji Armor
 184 0 0  # Mirror Mail
 185 0 0  # Maximillian
-186 10 6  # Clothing
+186 0 0  # Clothing (P14 2027-01-02: Chapter 1 starter, no perks; was 10 6)
 187 13 0  # Leather Clothing
 188 13 0  # Leather Plate
 189 9 4  # Ringmail
@@ -59,7 +59,7 @@
 197 7 0  # Ninja Gear
 198 8 2  # Black Garb
 199 7 0  # Rubber Suit
-200 0 16  # Hempen Robe
+200 0 0  # Hempen Robe (P14 2027-01-02: Chapter 1 starter, no perks; was 0 16)
 201 4 9  # Silken Robe
 202 1 6  # Wizard's Robe
 203 2 5  # Chameleon Robe

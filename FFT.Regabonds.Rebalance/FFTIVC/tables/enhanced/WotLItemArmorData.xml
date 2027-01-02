@@ -25,12 +25,12 @@
     </ItemArmor>
     <ItemArmor>
       <Id>300</Id>
-      <HPBonus>119</HPBonus> <!-- B: percent of pre-gear HP -->
+      <HPBonus>137</HPBonus> <!-- B: percent of pre-gear HP -->
       <MPBonus>0</MPBonus> <!-- percent of pre-gear MP -->
     </ItemArmor>
     <ItemArmor>
       <Id>301</Id>
-      <HPBonus>94</HPBonus> <!-- B: percent of pre-gear HP -->
+      <HPBonus>108</HPBonus> <!-- B: percent of pre-gear HP -->
       <MPBonus>0</MPBonus> <!-- percent of pre-gear MP -->
     </ItemArmor>
     <ItemArmor>
