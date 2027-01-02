@@ -32,6 +32,9 @@ internal static unsafe class StoryChoices
     private static int _wantAnswer = -1, _key;
     /// <summary>True from a story-choice battle's load until its first real turn start.</summary>
     public static bool Waiting;
+    /// <summary>Tests\\storychoiceprobe.txt: in any other story battle (key 383-419), the last placed enemy entry is built
+    /// hidden and comes in at the first turn, so the path can be tested without reaching the three battles.</summary>
+    public static bool Probe;
 
     private static readonly Dictionary<int, (int[] items, int gil, string what)> Rewards = new()
     {
@@ -46,6 +49,7 @@ internal static unsafe class StoryChoices
         if (!ExtraSpoils.On) { log("story choice rewards: off - the victory-list hook isn't in.", true); return; }
         Base = b; On = true;
         EnemiesOn = !File.Exists(Path.Combine(modDir, "Tests", "nostoryenemies.txt"));
+        Probe = File.Exists(Path.Combine(modDir, "Tests", "storychoiceprobe.txt"));
         ExtraSpoils.Providers.Add(Provide);
         ExtraSpoils.GilHooks.Add(Gil);
         log("story choice rewards: on (Mandalia, Araguay Woods, Zaland: the second answer adds its reward to the victory page)" +
@@ -106,6 +110,17 @@ internal static unsafe class StoryChoices
             }
             _wantAnswer = 0;
         }
+        else if (Probe && key >= 383 && key <= 419)
+        {
+            for (int u = 15; u >= 0; u--)
+            {
+                byte* x = e + u * UnitSize;
+                if (x[0] == 0 || (x[24] & 0x30) != 0x10 || (x[24] & 0xC0) != 0x80) continue;
+                if (Hide(e, u)) _wait.Add(u);
+                break;
+            }
+            _wantAnswer = int.MinValue; // any answer
+        }
         Waiting = _wait.Count > 0;
         if (Waiting && BattleLog.On) BattleLog.Write($"story choice: battle {key} entries {string.Join(",", _wait)} built hidden - they come in on answer {_wantAnswer}");
     }
@@ -124,7 +139,7 @@ internal static unsafe class StoryChoices
         Waiting = false;
         if (*(int*)(Base + KeyRva) != _key) return;
         int v = *(int*)(Base + Var24Rva);
-        bool come = v == _wantAnswer;
+        bool come = v == _wantAnswer || _wantAnswer == int.MinValue;
         if (BattleLog.On) BattleLog.Write($"story choice: battle {_key}, event variable 24 = {v} - entries {string.Join(",", _wait)} {(come ? "come in" : "stay off")}");
         if (come) Missions.RevealEntries(_wait);
     }
