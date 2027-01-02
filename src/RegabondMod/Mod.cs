@@ -75,6 +75,7 @@ public class Mod : IMod
         ExeImage exe;
         try { exe = new ExeImage(exeBase); }
         catch (Exception e) { log($"could not read the game's exe ({e.Message}) - battle code changes are off.", true); return; }
+        if (!Skipped("ShoutAi")) try { ShoutAi.Install(exeBase, modDir, log); } catch (Exception e) { log($"Shout AI failed: {e.Message}", true); } // MR9
         if (!Skipped("HardMode")) try { HardMode.Install(exeBase, modDir, log); } catch (Exception e) { log($"Hard mode failed: {e.Message}", true); } // Tactician: units, not stats
         if (!Skipped("StoryLoadouts")) try { StoryLoadouts.Install(modDir, log); } catch (Exception e) { log($"Story loadouts failed: {e.Message}", true); } // Ch1-4 battle_audit loadouts
 if (!Skipped("AutoProceed")) try { AutoProceed.Install(exeBase, log); } catch (Exception e) { log($"Auto-proceed start failed: {e.Message}", true); } // P13
@@ -99,6 +100,7 @@ if (!Skipped("DarkKnightKit")) try { DarkKnightKit.Install(exeBase, modDir, log)
         // Regabond 2027-01-01 "Turn both on": Brave/Faith stacks on by default (Configure Mod option; Tests\nobravestacks.txt off)
         BraveStacks.On = config.BraveFaithStacks == OnOff.On && !File.Exists(Path.Combine(modDir, "Tests", "nobravestacks.txt"));
         GuildHooks.RecruitStats = File.Exists(Path.Combine(modDir, "Tests", "recruitstats.txt")); // core 3.0 step 1 check
+        WeaponHooks.HeaveOn = !File.Exists(Path.Combine(modDir, "Tests", "noheaveknockback.txt")); // MR12
         MonsterTwins.On = !File.Exists(Path.Combine(modDir, "Tests", "nomonstertwins.txt")); // MR3
         GearEffects.On = !File.Exists(Path.Combine(modDir, "Tests", "nogeareffects.txt")); // knives +1 Speed, flails -1 Speed and knockback, armor -1 Move
         WeaponHooks.ProcStackOn = File.Exists(Path.Combine(modDir, "Tests", "procstack.txt")); // 2.18.0 test: spell + status on one weapon

@@ -128,11 +128,10 @@ internal sealed unsafe class WeaponHooks
         if (_procHook == null) return;
         nint h = exe.Find(HitRollSig);
         if (h != 0) InstallHitRoll(h); else _log("hit roll not found - target Brave doesn't change status chances.", true);
-        if (GearEffects.On)
-        {
+        {   // flails (GearEffects) and Heave (MR12) use the game's knockback step
             nint kb = exe.Find(KnockbackSig);
             if (kb != 0) _knockback = _hooks.CreateWrapper<VoidFn>((long)kb, out _);
-            else _log("gear effects TEST: knockback step not found - flails keep Rush.", true);
+            else _log("knockback step not found - flails keep Rush, Heave keeps its KO.", true);
         }
         InstallGunProc(exe, p);
         InstallProcStack(exe);
@@ -415,6 +414,14 @@ internal sealed unsafe class WeaponHooks
             byte[] spells = GearEffects.On || DamageCore.On ? WizardsRodTier1 : WizardsRodSpells; // the cantrip is always tier 1 (step 3, 2.35.0)
             *(byte*)(_abilityId + 5) = spells[Math.Max(0, Damage()) % spells.Length];
         }
+        // MR12 (Regabond 2027-01-02): the Behemoths' Heave always knocks the target back and no longer rolls its KO. The
+        // game's own knockback step does the push and its checks, as for flails.
+        if (bypass != 2 && HeaveOn && _knockback != null && *(ushort*)_abilityId == Heave)
+        {
+            _knockback();
+            if (BattleLog.On) LogAction("Heave knockback (100%, no KO)");
+            return 1;
+        }
         if (bypass != 2 && GearEffects.On && _knockback != null && IsFlailAttack())
         {
             // Flails knock the target back 40% of the time instead of casting Rush (Regabond, 2026-12-28). The game's own
@@ -462,6 +469,10 @@ internal sealed unsafe class WeaponHooks
                                         "0F 85 ?? ?? ?? ?? 48 8B 35 ?? ?? ?? ??";
 
     private static readonly HashSet<ushort> StatusFlails = new() { 69, 70 }; // Morning Star (Immobilize, 2026-12-31), Scorpion Tail (Poison, 2026-12-29): knockback and their status
+    private const ushort Heave = 331;
+    /// <summary>MR12 Heave knockback; Tests\\noheaveknockback.txt turns it off (set in Mod).</summary>
+    public static bool HeaveOn = true;
+
     private bool IsFlailAttack()
     {
         byte f = *(byte*)_formula;

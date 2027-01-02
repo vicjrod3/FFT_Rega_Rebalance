@@ -263,3 +263,20 @@ line that means nothing for a monster. I'd leave it.
   area). Tail Sweep: "a unit up to 2 tiles away". Tri-Attack: "an adjacent unit and those beside it".
   - Spark's heal line waits for a test.
 - **MR8-MR14:** waiting for Regabond's picks (their text fixes are done under MR7).
+
+### MR8-MR14 picks (Regabond 2027-01-02)
+- **MR8:** no change. Throw Stone is the ability Squires share, a weak backup ranged attack on purpose.
+- **MR9, built (ShoutAi.cs):** the Dragon now uses Shout.
+  - Shout's AI hint word goes 0x40008009 -> 0x80008009 (bit 31, as on Focus and Beef Up).
+  - Tests\noshoutai.txt turns it off.
+- **MR10 / MR11, built:** texts fixed (see MR7 above).
+  - A second pass over every monster ability, comparing range and area with the wording ("distant" / "adjacent",
+    singular / plural, self), found nothing else.
+  - Spark's heal line waits for a test.
+- **MR12, built:** Heave always knocks the target back and no longer rolls its KO.
+  - The push is the game's own knockback step, as for flails (WeaponHooks). Tests\noheaveknockback.txt turns it off.
+  - New text: "Attacks an adjacent unit and knocks it back."
+  - Dark Whisper is unchanged.
+- **MR13, built:** Tri-Breath takes 40% of max HP (Y 50 -> 40).
+- **MR14, built:** Choco Meteor range 5 -> 4. The 1.35x multiplier came with MR2.
+- **Tool:** tools/mr_picks_data.py (Tri-Breath, Choco Meteor, Heave text).
