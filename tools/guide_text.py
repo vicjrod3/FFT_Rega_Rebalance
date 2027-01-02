@@ -88,9 +88,9 @@ PAGES = {
         "further, but it will rarely turn a battle by itself."),
     (3052, 4): ('Story Choices', "Three battles open with a choice: at Mandalia Plain, in the Araguay Woods and at "
         "Zaland. The merciful answer brings a reward, listed on the victory page:\n- Mandalia Plain: two Phoenix Downs "
-        "and 800 gil.\n- Araguay Woods: two High Potions and two Ethers.\n- Zaland: a Romandan Pistol.\n\nAt Mandalia "
-        "Plain the hard answer also keeps a squire and a red panther away from the fight; with the merciful answer they "
-        "join it on your first turn."),
+        "and 800 gil.\n- Araguay Woods: two High Potions and two Ethers.\n- Zaland: a Romandan Pistol.\n\nThe hard "
+        "answer changes the fight instead, on your first turn: at Mandalia Plain a squire and a red panther stay away, "
+        "in the Araguay Woods two more goblins and a red panther come in, and at Zaland one knight leaves."),
 }
 TITLES = {3259: 'Winter and Summer'}   # the list entry's own title
 

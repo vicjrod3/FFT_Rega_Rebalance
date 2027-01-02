@@ -135,9 +135,8 @@ fogreach.txt      (test) fog cuts ranged reach by 1 again (the pre-2027-01-01 ru
  - nojobmev.txt     no job magick evasion.
  - nop4.txt         Concentration and Archer's Bane as before P4 (Concentration ignores all evasion; the Bane blocks
                     arrows and bolts only).
- - nostorychoice.txt no story-choice rewards. nostoryenemies.txt - Mandalia's enemy list stays the same on both answers.
- - araguayclones.txt TEST ONLY (off by default): Araguay Woods adds two Goblins and a Red Panther on the hard answer.
-                    They don't appear yet (the game builds no unit from an entry added at load).
+ - nostorychoice.txt no story-choice rewards. nostoryenemies.txt - the enemy lists stay the same on both answers
+                    (Mandalia, Araguay Woods, Zaland).
  - noshoutai.txt    monsters with Shout don't favour it.
  - noheaveknockback.txt Heave without the sure knockback.
  - nomonstertwins.txt the duplicate monster jobs 169-173 keep their own stats.

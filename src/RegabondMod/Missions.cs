@@ -50,6 +50,12 @@ internal static unsafe class Missions
     [Function(CallingConventions.Microsoft)] public delegate int TurnStartFn(int ct, nint unit);
     [Function(CallingConventions.Microsoft)] public delegate long ClaimFn(short key);
     private static ClaimFn? _claim;
+    // SceneUnit_Release (fft-tic-reference, 0x14026E0F4): frees a drawn unit's scene unit and unlinks its node; event opcode
+    // 0x3E (take a unit off) calls it, then sets the record's slot byte to 0xFF and its on-field byte to 0 (parked).
+    private const int ReleaseRva = 0x26E0F4;
+    private static readonly byte[] ReleaseOrig = { 0x48, 0x89, 0x5C, 0x24, 0x08, 0x0F, 0xB6, 0x41, 0x08 };
+    [Function(CallingConventions.Microsoft)] public delegate void ReleaseFn(nint node);
+    private static ReleaseFn? _release;
     private static bool _reinforce;
     internal static bool EnemiesOneHp;
     public const int WaveTurn = 3, WaveSize = 2;
@@ -110,6 +116,7 @@ internal static unsafe class Missions
         { log("Missions: left off - the game's code isn't the stock code (another mod or a game update).", true); return; }
         if (_reinforce && Same(b + ClaimRva, ClaimOrig)) _claim = hooks.CreateWrapper<ClaimFn>((long)(b + ClaimRva), out _);
         else if (_reinforce) { _reinforce = false; log("Missions: reinforcements left off - unexpected bytes at the reveal routine.", true); }
+        if (Same(b + ReleaseRva, ReleaseOrig)) _release = hooks.CreateWrapper<ReleaseFn>((long)(b + ReleaseRva), out _);
         nint turnStart = exe.Find(TurnStartSig);
         if (turnStart == 0) { log("Missions: left off - the turn-start routine wasn't found.", true); return; }
         int imageSize = *(int*)(b + *(int*)(b + 0x3C) + 0x50);
@@ -988,6 +995,21 @@ internal static unsafe class Missions
     }
 
     internal static bool CanReveal => _claim != null;
+    internal static bool CanTakeOff => _release != null;
+
+    /// <summary>P5 (Zaland): takes an entry's unit off the field the way event opcode 0x3E does: SceneUnit_Release on its
+    /// scene object, then slot byte 0xFF and on-field byte 0 (parked: not on the field, not counted).</summary>
+    internal static bool TakeOff(int s)
+    {
+        if (_release == null || s < 0 || s > 15) return false;
+        byte* u = (byte*)(_b + Units + s * URec);
+        if (u[1] == 0xFF) return false;
+        nint node = Node((nint)u);
+        if (node != 0) _release(node);
+        u[1] = 0xFF; u[0x1B5] = 0;
+        if (BattleLog.On) BattleLog.Write($"story choice: entry {s} taken off the field (scene unit {(node != 0 ? "released" : "none")})");
+        return true;
+    }
 
     private static bool Taken(int self, int x, int y, int layer)
     {

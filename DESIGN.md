@@ -54,8 +54,11 @@ Player-facing summary: `FFT.Regabonds.Rebalance/Patch Notes - Other.docx`, its 2
   halves Earth and uses Shout (`ShoutAi.cs`), Heave knockback, Tri-Breath 40%, Choco Meteor range 4, twins 169-173 use
   the main rows (`MonsterTwins.cs`), texts match areas.
 - **P5 story choices** (`StoryChoices.cs`): merciful-answer rewards on the victory page (3 battles); Mandalia's Squire and
-  Red Panther built hidden and revealed on the first turn on the merciful answer. Araguay's added units are off (entries
-  filled at load never get a unit record); Zaland needs another route (its opening event reveals the Knights itself).
+  Red Panther built hidden and revealed on the first turn on the merciful answer. Araguay Woods' hard-answer Goblins x2
+  and Red Panther are entries 9-11 of the shipped battle_entd4 (tools/story_choice_entd.py; entries filled at load never
+  get a unit record), built hidden the same way (not run in game: no save before that battle). Zaland: on the hard
+  answer the first turn takes Knight entry 4 off the field with event opcode 0x3E's steps (Missions.TakeOff; seen
+  working 2027-01-02: 5 foes, battle won, no pistol on the victory page).
 - **Invisible targeting**: player single-target actions can't pick an invisible enemy; areas still hit. The full sprite
   hide was dropped (Regabond's call, 2027-01-02).
 - **Fixes**: P19 Dorter post-battle crash (Prestige looks palette copy into a freed buffer), Throw Bombs battle-load

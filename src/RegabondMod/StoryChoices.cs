@@ -17,8 +17,10 @@ namespace FFT.Regabonds.Rebalance;
 /// (the game's ScenePreview_ClaimForUnit, as event opcode 0x44 does) when the answer wants them. Otherwise they stay off.</para>
 /// <list type="bullet">
 /// <item>389: a Squire (entry 6) and the Red Panther (entry 7) come in on the merciful answer (Regabond: the hard answer drops them).</item>
-/// <item>404 (off by default, see AraguayClones): two more Goblins at (9,4), (10,4) and a Red Panther at (9,7) (copies of Goblin entry 3 in empty entries 9-11) come in on the hard answer.</item>
-/// <item>407: not built - the opening event reveals the Knights itself (opcodes 0x45/0x44), so a hidden Knight would come in either way.</item>
+/// <item>404: two more Goblins at (9,4), (10,4) and a Red Panther at (9,7) come in on the hard answer. They are entries 9-11 of
+/// the shipped battle entries (tools/story_choice_entd.py): copies written at load got no unit record (2027-01-02 Dorter probe).</item>
+/// <item>407: the opening event reveals the Knights itself (opcodes 0x45/0x44), so nothing can wait hidden; on the hard answer
+/// the first turn start takes Knight entry 4 off the field instead, with event opcode 0x3E's steps (Missions.TakeOff).</item>
 /// </list>
 /// Tests\nostoryenemies.txt turns the enemy lists off (the rewards stay).
 /// </summary>
@@ -28,16 +30,15 @@ internal static unsafe class StoryChoices
     public static nint Base;
     public static bool On, EnemiesOn;
     private const int UnitSize = 40;
-    private static readonly List<int> _wait = new();
+    private static readonly List<int> _wait = new(), _takeOff = new();
     private static int _wantAnswer = -1, _key;
     /// <summary>True from a story-choice battle's load until its first real turn start.</summary>
     public static bool Waiting;
     /// <summary>Tests\\storychoiceprobe.txt: in Dorter (key 385) a copy of entry 8 is added hidden at (1,2) and comes in at the first turn, so the path can be tested without reaching the three battles.</summary>
     public static bool Probe;
-    /// <summary>Araguay Woods' added units (copies in empty entries 9-11). Off by default: the 2027-01-02 Dorter probe showed
-    /// that the game builds no record from an entry filled in at load (record tile (0,0), slot 0xFF), so the copies never
-    /// come in. Tests\\araguayclones.txt turns them on for testing.</summary>
-    public static bool AraguayClones;
+
+    /// <summary>Araguay Woods' hard-answer units in the shipped entries (entry, job, unit id).</summary>
+    private static readonly (int slot, byte job, byte id)[] AraguayAdded = { (9, 97, 0x87), (10, 97, 0x88), (11, 103, 0x89) };
 
     private static readonly Dictionary<int, (int[] items, int gil, string what)> Rewards = new()
     {
@@ -53,11 +54,10 @@ internal static unsafe class StoryChoices
         Base = b; On = true;
         EnemiesOn = !File.Exists(Path.Combine(modDir, "Tests", "nostoryenemies.txt"));
         Probe = File.Exists(Path.Combine(modDir, "Tests", "storychoiceprobe.txt"));
-        AraguayClones = File.Exists(Path.Combine(modDir, "Tests", "araguayclones.txt"));
         ExtraSpoils.Providers.Add(Provide);
         ExtraSpoils.GilHooks.Add(Gil);
         log("story choice rewards: on (Mandalia, Araguay Woods, Zaland: the second answer adds its reward to the victory page)" +
-            (EnemiesOn ? (AraguayClones ? "; enemy lists on (Mandalia, Araguay Woods)." : "; enemy lists on (Mandalia; Araguay Woods off until its added units work).") : "; enemy lists off (Tests\\nostoryenemies.txt)."), false);
+            (EnemiesOn ? "; enemy lists on (Mandalia, Araguay Woods, Zaland)." : "; enemy lists off (Tests\\nostoryenemies.txt)."), false);
     }
 
     private static bool Merciful(out int key, out (int[] items, int gil, string what) r)
@@ -92,27 +92,37 @@ internal static unsafe class StoryChoices
     /// <summary>At battle load (PartyScale, after Hard mode): builds the answer-dependent units hidden.</summary>
     public static void Apply(byte* e, int key)
     {
-        Waiting = false; _wait.Clear(); _wantAnswer = -1; _key = key;
-        if (!On || !EnemiesOn || e == null || !Missions.CanReveal) return;
+        Waiting = false; _wait.Clear(); _takeOff.Clear(); _wantAnswer = -1; _key = key;
+        if (e == null) return;
+        if (!On || !EnemiesOn || !Missions.CanReveal)
+        {
+            // the story choices can't manage Araguay Woods' added entries: they stay off the field (the vanilla list)
+            if (key == 404) foreach (var a in AraguayAdded) { byte* d = e + a.slot * UnitSize; if (d[0] != 0 && d[0x0A] == a.job && d[0x20] == a.id) Hide(e, a.slot); }
+            return;
+        }
         if (key == 389)
         {
             foreach (int u in new[] { 6, 7 }) if (Hide(e, u)) _wait.Add(u);
             _wantAnswer = 1;
         }
-        else if (key == 404 && AraguayClones)
+        else if (key == 404)
         {
-            byte* src = e + 3 * UnitSize;
-            if (src[0] == 0 || src[0x0A] != 97) return;
-            (int slot, byte x, byte y, byte job)[] add = { (9, 9, 4, 97), (10, 10, 4, 97), (11, 9, 7, 103) };
-            for (int i = 0; i < add.Length; i++)
+            // the three units are in the shipped battle entries (tools/story_choice_entd.py): entries the game built.
+            // Checked by job and unit id, so another mod's entries (or Encounters = Vanilla) are left alone.
+            foreach (var a in AraguayAdded)
             {
-                byte* d = e + add[i].slot * UnitSize;
-                if (d[0] != 0) continue;
-                Buffer.MemoryCopy(src, d, UnitSize, UnitSize);
-                d[0x0A] = add[i].job; d[0x19] = add[i].x; d[0x1A] = add[i].y; d[0x20] = (byte)(135 + i);
-                if (Hide(e, add[i].slot)) _wait.Add(add[i].slot);
+                byte* d = e + a.slot * UnitSize;
+                if (d[0] == 0 || d[0x0A] != a.job || d[0x20] != a.id) continue;
+                if (Hide(e, a.slot)) _wait.Add(a.slot);
             }
             _wantAnswer = 0;
+        }
+        else if (key == 407 && Missions.CanTakeOff)
+        {
+            // Zaland: the opening event reveals the Knights itself, so nothing is hidden at load; on the hard answer the
+            // first turn start takes Knight entry 4 off the field instead (event opcode 0x3E's steps, Missions.TakeOff)
+            byte* k = e + 4 * UnitSize;
+            if (k[0] != 0 && k[0x0A] == 76 && k[0x20] == 0x83) { _takeOff.Add(4); _wantAnswer = 0; }
         }
         else if (Probe && key == 385)
         {
@@ -127,8 +137,8 @@ internal static unsafe class StoryChoices
             }
             _wantAnswer = int.MinValue; // any answer
         }
-        Waiting = _wait.Count > 0;
-        if (Waiting && BattleLog.On) BattleLog.Write($"story choice: battle {key} entries {string.Join(",", _wait)} built hidden - they come in on answer {_wantAnswer}");
+        Waiting = _wait.Count > 0 || _takeOff.Count > 0;
+        if (Waiting && BattleLog.On) BattleLog.Write($"story choice: battle {key} entries {string.Join(",", _wait)} built hidden, entries {string.Join(",", _takeOff)} to take off - on answer {_wantAnswer}");
     }
 
     private static bool Hide(byte* e, int u)
@@ -147,6 +157,8 @@ internal static unsafe class StoryChoices
         int v = *(int*)(Base + Var24Rva);
         bool come = v == _wantAnswer || _wantAnswer == int.MinValue;
         if (BattleLog.On) BattleLog.Write($"story choice: battle {_key}, event variable 24 = {v} - entries {string.Join(",", _wait)} {(come ? "come in" : "stay off")}");
-        if (come) Missions.RevealEntries(_wait);
+        if (come && _wait.Count > 0) Missions.RevealEntries(_wait);
+        if (come) foreach (int s in _takeOff) Missions.TakeOff(s);
+        else if (_takeOff.Count > 0 && BattleLog.On) BattleLog.Write($"story choice: battle {_key} entries {string.Join(",", _takeOff)} stay");
     }
 }

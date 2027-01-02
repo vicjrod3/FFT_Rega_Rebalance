@@ -7,7 +7,7 @@ Units go into each battle's always-present slots first, then its random slots, i
   Red Dragon (Dragonheart, innate), Knight with First Strike, Archer with Archer's Bane, White Mage with Mana Shield,
   Chemist with Auto-Potion, Monk with Cup of Life, Knight with Soulbind, two Lv1 Goblins (die fast: crystals),
   Dragon (Dragonheart).
-Usage: python -I -X utf8 tools/gen_test_battle.py <FF16Tools.CLI.exe> <vanilla overrideentrydata.nxd> <Mod Studio dir> <work dir>
+Usage: python -I -X utf8 tools/gen_test_battle.py <FF16Tools.CLI.exe> <vanilla overrideentrydata.nxd> <Mod Studio dir> <work dir> [2]
 """
 import os, shutil, sqlite3, subprocess, sys
 
@@ -28,6 +28,20 @@ UNITS = [  # (label, sprite set, job, reaction or -1, level or -1)
     ('Goblin Lv1', MONSTER, 97, -1, 1),
     ('Dragon', MONSTER, 136, -1, -1),
 ]
+# Set 2 (2027-01-02, pass "2" as a fifth argument): the checks the 2027-01-02 run couldn't reach - Choco Meteor (Red
+# Chocobo), Heave (Behemoth), Spark (Exploder), the Dark Knight command's low Faith, Archer's Bane against a gun.
+UNITS2 = [
+    ('Red Chocobo', MONSTER, 96, -1, -1),
+    ('Dark Knight', MALE, 160, -1, -1),
+    ("Archer / Archer's Bane", MALE, 77, 452, -1),
+    ('Behemoth', MONSTER, 133, -1, -1),
+    ('Exploder', MONSTER, 102, -1, -1),
+    ('Dark Knight', FEMALE, 160, -1, -1),
+    ('Red Chocobo', MONSTER, 96, -1, -1),
+    ('Behemoth', MONSTER, 133, -1, -1),
+    ('Exploder', MONSTER, 102, -1, -1),
+]
+if len(sys.argv) > 5 and sys.argv[5] == '2': UNITS = UNITS2
 
 
 def run(*a):

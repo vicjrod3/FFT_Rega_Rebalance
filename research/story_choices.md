@@ -51,5 +51,14 @@ Regabond: "sounds like a good plan", with one change: C1's first option drops **
     - C3: one Knight is parked and comes in on the merciful answer.
   - This calls game routines mid-battle, so it needs a test session to build safely (the 2027-01-01 chest runs
     showed what happens when a unit's state is changed without the game's own routine).
+- **Enemy lists, built 2027-01-02 (second pass):**
+  - C2 Araguay Woods: the two Goblins (9,4), (10,4) and the Red Panther (9,7) are entries 9-11 of battle 404 in the
+    shipped battle_entd4_ent.bin (tools/story_choice_entd.py). Copies written at load were never built (the Dorter
+    probe: record tile (0,0), slot 0xFF). Built hidden at load, revealed on the first turn on the hard answer; with the
+    enemy lists off they stay hidden. Not run in game yet: no save before Araguay Woods.
+  - C3 Zaland: the opening event reveals the Knights itself, so instead the first turn takes Knight entry 4 off the field
+    on the hard answer, with event opcode 0x3E's steps (SceneUnit_Release, slot byte 0xFF, on-field 0: parked, not
+    counted). Seen 2027-01-02 from slot 15 (loaded, never saved): log "entry 4 taken off the field", 5 enemies on the
+    field, the battle won normally, no pistol on the victory page (hard answer), 3,500 gil (halved).
 - **Note on C1:** Mandalia (battle 389) has no Chemist: it's Thief, Squire x4 and Red Panther (and no entry
   override changes that). Regabond 2027-01-02: drop **a Squire and the Red Panther** instead.

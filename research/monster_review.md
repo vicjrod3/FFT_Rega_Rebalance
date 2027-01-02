@@ -262,7 +262,8 @@ line that means nothing for a monster. I'd leave it.
   rows 169-173 as their main row). The job texts got their "Magick evasion N%." (tools/job_mev_text.py).
 - **MR7, built (tools/mr7_text.py):** "distant units" for Ice / Fire / Thunder Breath, Breathe Fire and Ink (all hit an
   area). Tail Sweep: "a unit up to 2 tiles away". Tri-Attack: "an adjacent unit and those beside it".
-  - Spark's heal line waits for a test.
+  - Spark (tested 2027-01-02): an Exploder's Spark hit three units and gave its user no HP, so the text lost "while
+    restoring one's HP" (tools/mr7_text.py).
 - **MR8-MR14:** waiting for Regabond's picks (their text fixes are done under MR7).
 
 ### MR8-MR14 picks (Regabond 2027-01-02)
@@ -273,7 +274,7 @@ line that means nothing for a monster. I'd leave it.
 - **MR10 / MR11, built:** texts fixed (see MR7 above).
   - A second pass over every monster ability, comparing range and area with the wording ("distant" / "adjacent",
     singular / plural, self), found nothing else.
-  - Spark's heal line waits for a test.
+  - Spark's heal line: fixed after the 2027-01-02 test (no heal).
 - **MR12, built:** Heave always knocks the target back and no longer rolls its KO.
   - The push is the game's own knockback step, as for flails (WeaponHooks). Tests\noheaveknockback.txt turns it off.
   - New text: "Attacks an adjacent unit and knocks it back."
