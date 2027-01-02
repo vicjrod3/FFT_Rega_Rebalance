@@ -18,7 +18,7 @@ namespace FFT.Regabonds.Rebalance;
 /// <list type="bullet">
 /// <item>389: a Squire (entry 6) and the Red Panther (entry 7) come in on the merciful answer (Regabond: the hard answer drops them).</item>
 /// <item>404: two more Goblins at (9,4), (10,4) and a Red Panther at (9,7) come in on the hard answer. They are entries 9-11 of
-/// the shipped battle entries (tools/story_choice_entd.py): copies written at load got no unit record (2027-01-02 Dorter probe).</item>
+/// the battle entries the mod writes at start (EnemyLevels.Added): copies written at load got no unit record (2027-01-02 Dorter probe).</item>
 /// <item>407: the opening event reveals the Knights itself (opcodes 0x45/0x44), so nothing can wait hidden; on the hard answer
 /// the first turn start takes Knight entry 4 off the field instead, with event opcode 0x3E's steps (Missions.TakeOff).</item>
 /// </list>
@@ -107,7 +107,7 @@ internal static unsafe class StoryChoices
         }
         else if (key == 404)
         {
-            // the three units are in the shipped battle entries (tools/story_choice_entd.py): entries the game built.
+            // the three units are in the battle entries the mod writes at start (EnemyLevels.Added): entries the game built.
             // Checked by job and unit id, so another mod's entries (or Encounters = Vanilla) are left alone.
             foreach (var a in AraguayAdded)
             {

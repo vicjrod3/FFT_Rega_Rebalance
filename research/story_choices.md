@@ -53,7 +53,7 @@ Regabond: "sounds like a good plan", with one change: C1's first option drops **
     showed what happens when a unit's state is changed without the game's own routine).
 - **Enemy lists, built 2027-01-02 (second pass):**
   - C2 Araguay Woods: the two Goblins (9,4), (10,4) and the Red Panther (9,7) are entries 9-11 of battle 404 in the
-    shipped battle_entd4_ent.bin (tools/story_choice_entd.py). Copies written at load were never built (the Dorter
+    battle entries the mod writes at start into battle_entd4_ent.bin (EnemyLevels.Added). Copies written at load were never built (the Dorter
     probe: record tile (0,0), slot 0xFF). Built hidden at load, revealed on the first turn on the hard answer; with the
     enemy lists off they stay hidden. Not run in game yet: no save before Araguay Woods.
   - C3 Zaland: the opening event reveals the Knights itself, so instead the first turn takes Knight entry 4 off the field

@@ -66,6 +66,16 @@ public static class EnemyLevels
         (461, 2, 196), // Mullonde Nave, Kletian: Gaia Gear
     };
 
+    /// <summary>P5 story choices (Regabond 2027-01-02, research/story_choices.md): units added to empty entries, copies of
+    /// another entry of the same battle with their own job, tile, facing and unit id (encounter, slot, copy of slot, job, x,
+    /// y, facing, unit id). Copies written at battle load never get a unit record (the 2027-01-02 Dorter probe), so they
+    /// go into the files here; StoryChoices builds them hidden and brings them in on the answer that wants them.
+    /// Araguay Woods (404): two Goblins and a Red Panther, copies of Goblin entry 3 (level 8), for the hard answer.</summary>
+    internal static readonly (int Entry, int Slot, int From, byte Job, byte X, byte Y, byte Facing, byte Id)[] Added =
+    {
+        (404, 9, 3, 97, 9, 4, 3, 0x87), (404, 10, 3, 97, 10, 4, 3, 0x88), (404, 11, 3, 103, 9, 7, 3, 0x89),
+    };
+
     /// <summary>Returns the files to write (relative path, bytes), or null when every option is at its default.</summary>
     public static List<(string Path, byte[]? Bytes)> Build(string modDir, Config config)
     {
@@ -75,7 +85,7 @@ public static class EnemyLevels
         foreach (var (file, first) in Files)
         {
             string rel = Path.Combine(Fftpack, file);
-            bool fixedHere = Fixed.Any(f => f.Entry >= first && f.Entry < first + 128) || Gear.Any(g => g.Entry >= first && g.Entry < first + 128) || Trophies.Any(t => t.Entry >= first && t.Entry < first + 128);
+            bool fixedHere = Fixed.Any(f => f.Entry >= first && f.Entry < first + 128) || Gear.Any(g => g.Entry >= first && g.Entry < first + 128) || Added.Any(a => a.Entry >= first && a.Entry < first + 128) || Trophies.Any(t => t.Entry >= first && t.Entry < first + 128);
             bool squadsHere = squads && first < 256;
             if (story == 0 && random == 0 && boss == 0 && !fixedHere && !squadsHere)
             {
@@ -100,6 +110,14 @@ public static class EnemyLevels
                 {
                     int at = (g.Entry - first) * EntrySize + g.Slot * UnitSize;
                     if (bytes[at] != 0) bytes[at + g.Offset] = g.Item;
+                }
+            foreach (var a in Added)
+                if (a.Entry >= first && (a.Entry - first) * EntrySize < bytes.Length)
+                {
+                    int e0 = (a.Entry - first) * EntrySize, at = e0 + a.Slot * UnitSize, src = e0 + a.From * UnitSize;
+                    if (bytes[at] != 0 || bytes[src] == 0) continue;   // the slot is in use, or the source is gone (another mod)
+                    Array.Copy(bytes, src, bytes, at, UnitSize);
+                    bytes[at + 0x0A] = a.Job; bytes[at + 0x19] = a.X; bytes[at + 0x1A] = a.Y; bytes[at + 0x1B] = a.Facing; bytes[at + 0x20] = a.Id;
                 }
             if (squadsHere) RandomSquads.Apply(bytes, first);
             foreach (var t in Trophies)
