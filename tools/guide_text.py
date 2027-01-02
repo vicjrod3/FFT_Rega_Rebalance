@@ -59,13 +59,38 @@ PAGES = {
         "compatibility with the unit whose turn it is:\n- Green: best (150%).\n- Blue: good (125%).\n- White: neutral.\n- "
         "Red: bad (75%).\n\nGreen and blue step aside while a target range is shown on that tile."),
     (3105, 2): ('An Introduction to Jobs', "Five prestige jobs open for generic units when two job levels are met, and "
-        "show on the job screen's second page:\n- Holy Knight: knight Lv. 6 and white mage Lv. 6.\n- Divine Knight: monk "
-        "Lv. 6 and knight Lv. 6.\n- Machinist: archer Lv. 6 and chemist Lv. 6.\n- Sacred Blade: black mage Lv. 5 and "
-        "thief Lv. 4.\n- Seer: arithmetician Lv. 4 and mystic Lv. 4.\n\nEach shares the level and JP of its base job "
+        "show on the job screen's second page:\n- Holy Knight: knight Lv. 7 and white mage Lv. 7.\n- Divine Knight: monk "
+        "Lv. 7 and knight Lv. 7.\n- Machinist: archer Lv. 7 and chemist Lv. 7.\n- Sacred Blade: black mage Lv. 6 and "
+        "thief Lv. 5.\n- Seer: arithmetician Lv. 5 and mystic Lv. 5.\n\nEach shares the level and JP of its base job "
         "(knight, monk, archer, thief, arithmetician) and learns abilities of its own."),
-    (3105, 1): ('An Introduction to Jobs', "Two hidden jobs open by job levels alone: the dark knight (knight Lv. 5 and "
-        "black mage Lv. 5) and the onion knight (squire Lv. 4 and chemist Lv. 4).\n\nScroll down past the bottom row of "
-        "the job screen to find them on its second page."),
+    (3105, 1): ('An Introduction to Jobs', "Two hidden jobs open by job levels alone: the dark knight (knight Lv. 7 and "
+        "black mage Lv. 7) and the onion knight (squire Lv. 7 and chemist Lv. 7).\n\nScroll down past the bottom row of "
+        "the job screen to find them on its second page.\n\nEvery job asks one job level more than you may remember: "
+        "knights and archers need squire Lv. 3, white and black mages chemist Lv. 3, and so on up the tree."),
+    # 2027-01-02 batch (docs pass): armor as a percent, armor MP, job magick evasion, potions, story choices
+    (3007, 0): ('Raising Maximum HP', "Raising a unit's maximum HP is crucial to ensure it will not fall easily to "
+        "enemy attacks. This can be achieved by increasing the unit's level, or equipping it with better helms and armor.\n\n"
+        "Helms, hats, hair adornments, armor, clothing and robes add a share of the unit's own HP, shown as Max HP +N% in "
+        "each description: the sturdier the unit, the more a piece adds. Helms and armor count from a knight's HP, so a "
+        "mage in full plate stands at about four fifths of a knight. The first pieces sold in Chapter 1 add a little less."),
+    (3008, 0): ('Raising Maximum MP', "Raising a unit's maximum MP is crucial to ensure it can continue to perform "
+        "abilities throughout battle, as well as cast powerful magicks with high MP costs.\n\nAs with HP, a unit's maximum "
+        "MP can be raised by increasing its level, or by equipping it with different gear. Gear adds a share of the "
+        "unit's own MP, shown as Max MP +N%: a robe doubles it (+100%), clothing adds 10%, and a few pieces made for "
+        "magick add more."),
+    (3016, 0): ('Physical and Magick Evasion', "A unit's physical evasion and magick evasion attributes are determined "
+        "by its current job. These attributes do not change when the unit's level or job level increases.\n\nEach job's "
+        "description ends with its magick evasion: mystics 30%, white mages, bards and dancers 15%, most other casters "
+        "10%, squires, chemists and arithmeticians 5%, knights, archers, thieves, dragoons and ninja none. Creatures have "
+        "their own by kind.\n\nConcentration ignores only this job evasion; shields, cloaks and accessories still count."),
+    (3152, 2): ('Healing Items', "Potions restore a share of the target's maximum HP:\n- Potion: 15 HP plus 10% of "
+        "maximum HP.\n- High Potion: 60 HP plus 15% of maximum HP, sold from Chapter 3.\n\nOn a sturdy unit a potion goes "
+        "further, but it will rarely turn a battle by itself."),
+    (3052, 4): ('Story Choices', "Three battles open with a choice: at Mandalia Plain, in the Araguay Woods and at "
+        "Zaland. The merciful answer brings a reward, listed on the victory page:\n- Mandalia Plain: two Phoenix Downs "
+        "and 800 gil.\n- Araguay Woods: two High Potions and two Ethers.\n- Zaland: a Romandan Pistol.\n\nAt Mandalia "
+        "Plain the hard answer also keeps a squire and a red panther away from the fight; with the merciful answer they "
+        "join it on your first turn."),
 }
 TITLES = {3259: 'Winter and Summer'}   # the list entry's own title
 

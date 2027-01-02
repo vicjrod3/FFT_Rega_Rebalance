@@ -37,6 +37,32 @@ Delete `enable.txt` to turn it off.
 6. **Bosses scale too, and their fights are engaging in new, unique ways.**
 7. **Monsters feel fresh.** They get new abilities that use the game's unique systems (already started in v2).
 
+## 2027-01-02 batch: playtest P1-P19, armor percent, monster review (what changed, what to look for)
+Player-facing summary: `FFT.Regabonds.Rebalance/Patch Notes - Other.docx`, its 2027-01-02 section. Notes and picks:
+[research/playtest_2027-01-01.md](research/playtest_2027-01-01.md), [research/monster_review.md](research/monster_review.md),
+[research/armor_pass.md](research/armor_pass.md), [research/story_choices.md](research/story_choices.md).
+- **Armor HP/MP percent** (`ArmorHp.cs`): pre-gear HP x (1 + sum of percents); heavy armor and helms count from the knight
+  frame (KnightMult 88, 75% of the way up), so a mage in plate keeps about 80% of a Knight, as vanilla. Job HP multipliers
+  re-based (Squire 74, growth 42). The id limit check accepts WotL Restoration's raised limit (0x13C). Look for: status
+  and equip-preview HP/MP; Lv1 Squire in Leather Cap + Clothing about 105-120.
+- **P1** max HP -15% humans / -20% monsters. **P6/P7** potions. **P15** gil 2,500 start, victory x50% through ExtraSpoils'
+  gil hook (`GilEconomy.cs`; look for "battle gil x50%" in the log).
+- **Job magick evasion** (`JobMagickEvasion.txt`, EvasionHooks), **P4** Concentration/Archer's Bane, **Dark Knight low
+  Faith** (`DarkFaith.cs`), **P9** +1 unlock level, **P10** recruit tiers, **P16** Ramza Move 3, **P17** Mettle Equip Axes.
+- **Armor pass P14**: Chapter 1 starters x0.8 no perks; body armor band 150% with Move -1; perks by name and look.
+- **Monster review MR1-MR14**: signature x1.35, bird evasion 35%, Behemoth weak Lightning, Bomb weak Ice/Water, Dragon
+  halves Earth and uses Shout (`ShoutAi.cs`), Heave knockback, Tri-Breath 40%, Choco Meteor range 4, twins 169-173 use
+  the main rows (`MonsterTwins.cs`), texts match areas.
+- **P5 story choices** (`StoryChoices.cs`): merciful-answer rewards on the victory page (3 battles); Mandalia's Squire and
+  Red Panther built hidden and revealed on the first turn on the merciful answer. Araguay's added units are off (entries
+  filled at load never get a unit record); Zaland needs another route (its opening event reveals the Knights itself).
+- **Invisible targeting**: player single-target actions can't pick an invisible enemy; areas still hit. The full sprite
+  hide was dropped (Regabond's call, 2027-01-02).
+- **Fixes**: P19 Dorter post-battle crash (Prestige looks palette copy into a freed buffer), Throw Bombs battle-load
+  crash (BombLookup v2), gil and armor HP % switched off under WotL Restoration.
+- Tutorial pages (tools/guide_text.py): Raising Maximum HP / MP, Physical and Magick Evasion, Healing Items, Story
+  Choices (Enemy Encounters page 5), An Introduction to Jobs (unlock levels).
+
 ## Equipment rules (Regabond, 2026-12-24)
 
 - **Everything an item does counts.** Auto-statuses, immunities, elements, procs, range and hand flags are part of its
@@ -48,7 +74,8 @@ Delete `enable.txt` to turn it off.
   Damage type, range, statuses and abilities tell pieces apart, not raw numbers.
 - **Labels (Regabond, 2026-12-26).** Only Legendary items are labelled: a star before the name and a "Tier: Legendary"
   line. Other gear has no tier label; it is plain that some early pieces are meant to be left behind.
-- **HP from gear.** Gear is a hefty chunk of a unit's HP, generally at least 60%. Heavy armor gives the largest share,
+- **HP from gear.** (Since 2027-01-02 armor HP and MP are a percent of the unit's own, heavy armor on a knight frame;
+  see [research/gear_rules.md](research/gear_rules.md) "Armor HP is a percent".) Gear is a hefty chunk of a unit's HP, generally at least 60%. Heavy armor gives the largest share,
   clothing low-to-middle, robes the least. Evasion and HP are compared together as effective HP
   (EHP = HP x Protect/Shell / product of (1 - each evasion layer that applies)).
 - **MP.** Robes and a very few other items grant MP. Base MP was raised so many abilities can cost a little MP without
@@ -357,7 +384,7 @@ Delete `enable.txt` to turn it off.
   broken katanas) and Monk PA.
 
 ## 2027-01-01 batch: encounters, weather, rewards (what changed, what to look for)
-Player-facing summary: `FFT.Regabonds.Rebalance/Patch Notes - Other.docx`, last section. In game: Chronicle > Stratagems
+Player-facing summary: `FFT.Regabonds.Rebalance/Patch Notes - Other.docx`, its 2027-01-01 section. In game: Chronicle > Stratagems
 for Battle (Tutorial lessons, written by `tools/guide_text.py`).
 - **Missions** (1 random battle in 3): leader, VIP, survive 6 turns, defeat half, hold the outlined tile for 4 turns (R14), treasure hunt (3 chests on top of the
   usual foes, behind the enemy lines and scattered; open all 3). The chest units are slain humans of random generic jobs

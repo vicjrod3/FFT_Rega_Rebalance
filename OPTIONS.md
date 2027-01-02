@@ -1187,6 +1187,19 @@ Damage is roughly power × MA, so Times1_3 is about +30% magic damage.
     but not built.
 - Not yet tested in game. Details: `research/encounters.md`.
 
+## 2027-01-02 batch: always on, no option yet
+
+These are on for everyone until the final options pass; each has a test switch in
+[Tests/README.txt](FFT.Regabonds.Rebalance/Tests/README.txt) and is described in the Patch Notes (Other, 2027-01-02 section).
+
+- Armor HP and MP as a percent of the unit's own (heavy armor on a knight frame). Known gap for the options pass: the
+  vanilla-pacing choices still treat the armor HP bytes as percents.
+- Job magick evasion, P4 Concentration / Archer's Bane, Dark Knight low Faith.
+- P9 job unlocks +1 level, P10 recruit jobs by level, P16 Ramza Move 3, P17 Mettle Equip Axes.
+- P15 starting gil 2,500 and victory gil x50%; P6/P7 potions.
+- P5 story-choice rewards and the Mandalia enemy list; the monster review (MR1-MR14).
+- Candidates for a toggle in the final pass: victory gil (x50% / x100%) and armor HP (percent / flat).
+
 ## Already the case, so no option
 
 - **Equalized genders**: Regabond already gives men and women the same base stats.

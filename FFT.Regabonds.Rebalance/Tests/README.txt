@@ -125,3 +125,22 @@ bonusalways.txt   Every random battle gets a bonus (for testing; normally 1 in 3
 weather.txt       (test) force every random battle to one weather kind (e.g. "fog"); weather itself is on by default now (Configure Mod > Weather).
 nosnowground.txt  turn off the snow-covered ground on Snow rolls.
 fogreach.txt      (test) fog cuts ranged reach by 1 again (the pre-2027-01-01 rule) on top of the miss chance.
+
+2027-01-02 batch (all on by default; each file turns one piece off):
+ - skip.txt         one class name per line (# comments): those pieces don't install (e.g. BombLookup, AutoProceed,
+                    GilEconomy.Start, GilEconomy.Battle). For finding which piece breaks something.
+ - noarmorhp.txt    armor HP back to flat amounts (the percent hook off). noarmormp.txt - only the MP percent off.
+ - noknightframe.txt heavy armor and helms count from the unit's own HP, not the knight frame.
+ - nodkfaith.txt    the Dark Knight command's spells use normal Faith.
+ - nojobmev.txt     no job magick evasion.
+ - nop4.txt         Concentration and Archer's Bane as before P4 (Concentration ignores all evasion; the Bane blocks
+                    arrows and bolts only).
+ - nostorychoice.txt no story-choice rewards. nostoryenemies.txt - Mandalia's enemy list stays the same on both answers.
+ - araguayclones.txt TEST ONLY (off by default): Araguay Woods adds two Goblins and a Red Panther on the hard answer.
+                    They don't appear yet (the game builds no unit from an entry added at load).
+ - noshoutai.txt    monsters with Shout don't favour it.
+ - noheaveknockback.txt Heave without the sure knockback.
+ - nomonstertwins.txt the duplicate monster jobs 169-173 keep their own stats.
+ - nooptimize.txt   Optimize picks gear in the game's order.
+ - nops5b.txt       enemies keep the game's gear roll.
+ - storychoiceprobe.txt TEST ONLY: Dorter Slums adds a hidden unit that comes in on the first turn (the enemy-list path).

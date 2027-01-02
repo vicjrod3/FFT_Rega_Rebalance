@@ -18,8 +18,13 @@ wear off and need re-applying, and many viable gear combinations rather than one
 
 The 2027-01-01 batch (missions and bonus goals in random battles, weather and seasons, Brave/Faith items and stacks,
 hidden and prestige jobs, the Ribbon reward, treasure hunts with 3 chests, the Hold mission, the chest and Spare bonuses,
-zodiac tile colours, the 9999 HP cap, snowy ground and prestige faces made from your own game files) is summed up in `FFT.Regabonds.Rebalance/Patch Notes - Other.docx` (last section) and in
+zodiac tile colours, the 9999 HP cap, snowy ground and prestige faces made from your own game files) is summed up in `FFT.Regabonds.Rebalance/Patch Notes - Other.docx` (its 2027-01-01 section) and in
 [DESIGN.md](DESIGN.md). In game, the Tutorial lessons (Chronicle > Stratagems for Battle) explain them.
+
+The 2027-01-02 batch (armor HP and MP as a share of the unit's own, job magick evasion, one more level for every job
+unlock, starting gil 2,500 and victory gil x50%, new potion values, the monster review, armor perks, story-choice
+rewards, and fixes for two crashes) is the section after it in the same file. Tutorial pages updated: Raising Maximum
+HP / MP, Physical and Magick Evasion, Story Choices, An Introduction to Jobs, Healing Items.
 
 For a test playthrough, [research/PLAYTHROUGH_WATCH.md](research/PLAYTHROUGH_WATCH.md) lists what to watch and the log lines that help.
 
