@@ -104,7 +104,6 @@ internal static unsafe class PartyScale
         OilCheck.Entries = entries;
         try { ValmafraJob.Ensure(); } catch { }
         try { PrestigeJobs.Ensure(); } catch { }
-        InvisibleHide.Reset();
         try
         {
             if (_redraw && entries != 0)

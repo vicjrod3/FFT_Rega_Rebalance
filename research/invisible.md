@@ -80,7 +80,12 @@ Thieves and Ninjas stay visible.
 - **The deployment screen itself** saves and restores that word to take units off the picture (Deployment_Start and
   its restore), so zeroing it is the game's own hide.
 
-## Built 2026-12-31: route (a) as a test (InvisibleHide.cs; OFF unless Tests\invishide.txt exists; untested)
+## Route (a) removed 2027-01-02 (Regabond's call)
+The sprite hide (InvisibleHide.cs, Tests\invishide.txt, commit ee06dee) was taken out before it was tested. The
+targeting rule stays: the player's single-target actions can't pick an invisible enemy, areas still hit it, and the AI
+already ignores invisible foes. The notes below are kept as research.
+
+### What was built 2026-12-31 (removed)
 - **Hook:** the entry of BattleUnit_SetStatusVisual (0x1FB064). It runs only when a status look changes.
 - **Hiding:** when Invisible turns on for a unit that is neither player-controlled nor on team 0, the body word is
   saved and zeroed. When it turns off (its own action, end of the effect, KO), the saved value is put back. The saved

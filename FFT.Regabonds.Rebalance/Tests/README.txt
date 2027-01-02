@@ -115,6 +115,7 @@ Missions for random battles (2026-12-31, untested; research/encounter_missions.m
  - nobravestacks.txt - Brave/Faith stacks off (they are on by default since 2027-01-01; Configure Mod "Brave/Faith stacks" is the player switch). The old bravestacks.txt no longer does anything.
  - noprestigelist.txt - prestige jobs are not listed on the job screen (on by default since 2027-01-01; Configure Mod "Prestige jobs" turns the whole feature off). noprestige.txt / noprestigelooks.txt / noownsprites.txt / noprestigefaces.txt - the job data / the figures / their own sprites / their faces off. The old prestigelist.txt no longer does anything.
  - missionsalways.txt - every random battle gets a mission (for testing). missionkind.txt holding a kind (Hold, Leader, Vip, Survive, Rout, Treasure) - every mission is that kind. noreinforcements.txt - no reinforcements.
+ - enemies1hp.txt - TEST ONLY: every enemy drops to 1 HP at the start of each turn, to reach a battle's end fast.
  - novipai.txt - the enemy AI values the VIP like any other unit (normally half).
 nostoryloadouts.txt - the Ch1-4 story battles keep the vanilla enemy loadouts (research/battle_audit.md).
 noribbonaward.txt Turns off the Ribbon award (a win at Riovanes Castle Roof, battle 433, lists the Ribbon once per save).

@@ -85,7 +85,6 @@ if (!Skipped("AiTuning")) try { AiTuning.Install(exeBase, modDir, log); } catch 
 if (!Skipped("ArithAim")) try { ArithAim.Install(exeBase, modDir, log); } catch (Exception e) { log($"Arithmetician aim failed: {e.Message}", true); }
 if (!Skipped("ValmafraJob")) try { ValmafraJob.Install(exeBase, log); } catch (Exception e) { log($"Valmafra job failed: {e.Message}", true); }
 if (!Skipped("InvisibleAim")) try { InvisibleAim.Install(exeBase, modDir, log); } catch (Exception e) { log($"invisible aim failed: {e.Message}", true); }
-if (!Skipped("InvisibleHide")) try { InvisibleHide.Install(exeBase, modDir, log); } catch (Exception e) { log($"hidden invisible enemies failed: {e.Message}", true); }
 if (!Skipped("JobTreePanels")) try { JobTreePanels.Install(exeBase, modDir, log); } catch (Exception e) { log($"Job Tree panels failed: {e.Message}", true); }
 if (!Skipped("HiddenJobUnlock")) try { HiddenJobUnlock.Install(exeBase, modDir, log); } catch (Exception e) { log($"Hidden job unlock failed: {e.Message}", true); }
 JobScreenPages.PrestigeOption = config.PrestigeJobs == OnOff.On;   // Regabond 2027-01-01: prestige jobs on by default

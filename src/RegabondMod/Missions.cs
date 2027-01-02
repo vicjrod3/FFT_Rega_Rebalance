@@ -51,6 +51,7 @@ internal static unsafe class Missions
     [Function(CallingConventions.Microsoft)] public delegate long ClaimFn(short key);
     private static ClaimFn? _claim;
     private static bool _reinforce;
+    internal static bool EnemiesOneHp;
     public const int WaveTurn = 3, WaveSize = 2;
     private static IHook<GetTextFn>? _getText; private static GetTextFn? _getTextFn;
     private static IHook<PlaceFn>? _place; private static PlaceFn? _placeFn;
@@ -99,6 +100,8 @@ internal static unsafe class Missions
         try { string mk = Path.Combine(tests, "missionkind.txt"); if (File.Exists(mk) && Enum.TryParse<Kind>(File.ReadAllText(mk).Trim(), true, out var only) && only != Kind.None) { Enabled.Clear(); Enabled.Add(only); } } catch { }
         _always = File.Exists(Path.Combine(tests, "missionsalways.txt"));
         _reinforce = !File.Exists(Path.Combine(tests, "noreinforcements.txt"));
+        EnemiesOneHp = File.Exists(Path.Combine(tests, "enemies1hp.txt"));
+        if (EnemiesOneHp) log("TEST: enemies1hp.txt - every enemy drops to 1 HP at each turn start.", true);
         if (!File.Exists(Path.Combine(tests, "nobonus.txt")))
             foreach (var (k, f) in new[] { (Bonus.NoKo, "r7"), (Bonus.Quick, "r8"), (Bonus.LeaderFirst, "r9"), (Bonus.Spare, "r10"), (Bonus.Reach, "r4") })
                 if (!File.Exists(Path.Combine(tests, $"nobonus_{f}.txt"))) BonusEnabled.Add(k);
@@ -789,6 +792,20 @@ internal static unsafe class Missions
         int r = _turn!.OriginalFunction(ct, unit);
         if (HasChests) try { r = ChestNotCrystal(unit, r); } catch { }
         if (RamzaHp && !_ramzaDone) try { BoostRamza(); } catch { }
+        // Tests\\enemies1hp.txt (test only, off by default): every enemy on the field drops to 1 HP at each turn start, so a
+        // test run can reach a battle's end quickly
+        if (EnemiesOneHp)
+            try
+            {
+                for (int i = 0; i < 16; i++)
+                {
+                    byte* e1 = (byte*)(_b + Units + i * URec);
+                    if (e1[1] == 0xFF || (e1[USide] & 0x30) == 0) continue;
+                    ushort* hp = (ushort*)(e1 + 0x30);
+                    if (*hp > 1) *hp = 1;
+                }
+            }
+            catch { }
         // P5 story choices (Regabond 2027-01-02): the answer's units come in at the first real turn after the opening scene
         if (StoryChoices.Waiting || _kind == Kind.None && _waveDue && _wave.Count > 0)
             try

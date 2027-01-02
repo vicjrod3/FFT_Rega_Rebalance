@@ -355,12 +355,7 @@ With Logs\enable.txt:
     - Attack, a single-target spell or Steal can't pick its tile.
     - An area spell (Fira, Curaga on yourself next to it) can be centred on or next to it and hits it.
     - Your own vanished units are unaffected, and enemies still can't target them.
-16. **Hidden invisible enemies (a), opt-in:** only with an empty file Tests\invishide.txt in the mod folder (plus
-    Logs\enable.txt for the probe):
-    - Is an enemy Thief, Ninja or Valmafra that starts hidden, or vanishes, not drawn at all?
-    - Does it reappear when it acts or the effect ends?
-    - Do its shadow, icons or tag still show?
-    - Send me the battle log lines starting "hidden invisible enemies".
+16. *(Removed 2027-01-02, Regabond's call: hidden invisible enemies were scrapped; the targeting rule in 15 stays.)*
 17. **Job Tree panels (Dark Knight, Onion Knight):** on a unit's Job Tree:
     - Two new panels at the top corners (Dark Knight right, Onion Knight left), with the right figure, name and level
       (or locked).
