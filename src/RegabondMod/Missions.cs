@@ -789,6 +789,18 @@ internal static unsafe class Missions
         int r = _turn!.OriginalFunction(ct, unit);
         if (HasChests) try { r = ChestNotCrystal(unit, r); } catch { }
         if (RamzaHp && !_ramzaDone) try { BoostRamza(); } catch { }
+        // P5 story choices (Regabond 2027-01-02): the answer's units come in at the first real turn after the opening scene
+        if (StoryChoices.Waiting || _kind == Kind.None && _waveDue && _wave.Count > 0)
+            try
+            {
+                int* au = ReactionHooks.AutoPtr;
+                if (au == null || *au == 0)
+                {
+                    if (StoryChoices.Waiting) StoryChoices.OnFirstTurn();
+                    else if (_kind == Kind.None) Reveal();
+                }
+            }
+            catch { }
         if (_kind == Kind.None) return r;
         try
         {
@@ -948,6 +960,17 @@ internal static unsafe class Missions
         }
         if (_wave.Count == 0) _waveDue = false;
     }
+
+    /// <summary>P5: puts these hidden entries on the field now (the R13 reveal); one whose tile is taken waits for the next
+    /// turn start.</summary>
+    internal static void RevealEntries(IEnumerable<int> slots)
+    {
+        foreach (int s in slots) if (!_wave.Contains(s)) _wave.Add(s);
+        _waveDue = true;
+        Reveal();
+    }
+
+    internal static bool CanReveal => _claim != null;
 
     private static bool Taken(int self, int x, int y, int layer)
     {
